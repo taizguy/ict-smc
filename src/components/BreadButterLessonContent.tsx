@@ -59,12 +59,12 @@ const contextTerms: Array<[string[], string]> = [
   [['Order Block', 'Order Blocks', 'آرڈر بلاک'], '/learn/order-blocks-ob-and-mitigation/'],
   [['Breaker Block', 'Breaker Blocks', 'بریکر بلاک'], '/learn/breaker-blocks-trading-failed-order-blocks/'],
   [['Market Structure Shift', 'MSS', 'مارکیٹ اسٹرکچر شفٹ'], '/learn/market-structure-shift-mss-verified-directional-shift/'],
-  [['Optimal Trade Entry', 'OTE', 'آپٹیمل ٹریڈ انٹری'], '/learn/optimal-trade-entry-ote-fibonacci-62-79-retracement/'],
-  [['Power of 3', 'پاور آف تھری'], '/learn/power-of-3-amd-accumulation-manipulation-distribution/'],
-  [['Silver Bullet', 'سلور بلٹ'], '/learn/ict-silver-bullet-time-anchored-fvg-entry-model/'],
-  [['2022 Model', '2022 ماڈل'], '/learn/the-ict-2022-mentorship-model-step-by-step/'],
+  [['Optimal Trade Entry', 'OTE', 'آپٹیمل ٹریڈ انٹری'], '/learn/optimal-trade-entry-ote/'],
+  [['Power of 3', 'پاور آف تھری'], '/learn/daily-profiles-and-intraday-power-of-three-po3/'],
+  [['Silver Bullet', 'سلور بلٹ'], '/learn/silver-bullet-model/'],
+  [['2022 Model', '2022 ماڈل'], '/learn/ict-charter-model-13-2022-youtube-model/'],
   [['Venom Model', 'وینم ماڈل'], '/learn/the-ict-venom-model-five-stage-delivery/'],
-  [['Average Daily Range', 'ADR', 'اوسط یومیہ رینج'], '/learn/daily-range-projection-adr-and-stdv-targets/'],
+  [['Average Daily Range', 'ADR', 'اوسط یومیہ رینج'], '/learn/ict-time-price-grids-quadrants-octants/'],
   [['Trade Simulator', 'ٹریڈ سمیولیٹر'], '/tools/simulator/'],
 ];
 
@@ -342,15 +342,15 @@ export const BreadButterRelatedLinks: React.FC = () => {
   const links = [
     {
       title: 'Study Power of 3 (AMD: Accumulation, Manipulation & Distribution)',
-      path: '/learn/power-of-3-amd-accumulation-manipulation-distribution/',
+      path: '/learn/daily-profiles-and-intraday-power-of-three-po3/',
     },
     {
       title: 'Master Daily Range Projection, ADR & Standard Deviation Targets',
-      path: '/learn/daily-range-projection-adr-and-stdv-targets/',
+      path: '/learn/ict-time-price-grids-quadrants-octants/',
     },
     {
       title: 'Compare ICT Silver Bullet (Time-Anchored 1-Hour FVG Model)',
-      path: '/learn/ict-silver-bullet-time-anchored-fvg-entry-model/',
+      path: '/learn/silver-bullet-model/',
     },
     {
       title: 'Study Venom Model (08:00–09:30 Opening Range & Two Fangs)',

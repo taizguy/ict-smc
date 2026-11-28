@@ -5,6 +5,8 @@ export const breadButterTranslations: Record<string, string> = {
   'A Bread-and-Butter setup is a repeatable, time-anchored intraday entry taken when price exits a pre-defined consolidation range, sweeps an external liquidity boundary (or expands cleanly in higher-timeframe direction), and retraces into an interior fair value gap, order block, or optimal trade entry pocket for a modest, cost-aware intraday objective.': 'بریڈ اینڈ بٹر سیٹ اپ ایک قابلِ تکرار، وقت سے جڑی انٹرا ڈے انٹری ہے جو اس وقت لی جاتی ہے جب قیمت پہلے سے متعین کنسالیڈیشن رینج سے باہر نکلے، بیرونی لیکویڈیٹی کی حد کو سویپ کرے (یا بڑے ٹائم فریم کی سمت میں واضح توسیع کرے) اور ایک معتدل، لاگت سے آگاہ انٹرا ڈے ہدف کے لیے اندرونی فیئر ویلیو گیپ، آرڈر بلاک یا آپٹیمل ٹریڈ انٹری زون میں واپس آئے۔',
   'Jump to any of the 21 sections in this chapter': 'اس باب کے کسی بھی 21 حصے پر جائیں',
   'Chapter sections': 'باب کے حصے',
+  'All synthetic EUR/USD, GBP/USD, and MNQ consolidation boxes, 20-pip arithmetic tables, 3D range-sweep models, and stick-figure stories are educational chart-geometry studies, not live quotes or daily profit schedules.':
+    'تمام مصنوعی EUR/USD، GBP/USD اور MNQ کنسالیڈیشن باکسز، 20-پِپ حسابی جدول، 3D رینج سویپ ماڈلز اور اسٹک فِگر کہانیاں تعلیمی چارٹ جیومیٹری مطالعات ہیں، لائیو کوٹس یا روزانہ منافع کا شیڈول نہیں۔',
   'Continue Studying Bread-and-Butter Setups & Related Tools': 'بریڈ اینڈ بٹر سیٹ اپس اور متعلقہ ٹولز کا مطالعہ جاری رکھیں',
   'Study Power of 3 (AMD: Accumulation, Manipulation & Distribution)': 'پاور آف تھری (AMD: ایکومولیشن، مینیپولیشن اور ڈسٹری بیوشن) کا مطالعہ کریں',
   'Master Daily Range Projection, ADR & Standard Deviation Targets': 'یومیہ رینج پروجیکشن، ADR اور اسٹینڈرڈ ڈیوی ایشن اہداف پر مہارت حاصل کریں',

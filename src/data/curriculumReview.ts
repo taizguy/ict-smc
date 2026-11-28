@@ -135,7 +135,7 @@ const interpretation = {
   masood: 'This chapter summarizes a separate educator. Preserve Abdullah Masood’s authorship of his linked videos. ICT’s official accounts are primary references for ICT terminology, not evidence that ICT authored or endorsed this chapter or its exercises.',
 };
 
-function baseCurriculumReview(chapter: TextbookChapter) {
+function baseCurriculumReview(chapter: TextbookChapter): { sources: CurriculumSource[]; interpretation: string } {
   if(chapter.id===1064)return {sources:silverLessonSources,interpretation:silverLessonInterpretation};
   if(breakTopic(chapter.id))return {sources:breakSources,interpretation:breakInterpretation};
   if(chapter.id===1010)return {sources:structureSources,interpretation:structureInterpretation};

@@ -6,6 +6,8 @@ export const orderBlockTranslations: Record<string, string> = {
   'An Order Block (OB) is a selected opposing candle or consecutive same-direction candle run immediately preceding a forceful directional departure that breaks a structural reference. Traders map its Opening Price, Body Range, Full Wick Range, and 50% Mean Threshold to study later mitigation returns—while keeping observable OHLC geometry strictly separate from unverified institutional order-book assumptions.': 'آرڈر بلاک (OB) ایک منتخب مخالف کینڈل یا مسلسل یک سمتی کینڈلز کا سلسلہ ہوتا ہے جو کسی تیز سمتی حرکت (Displacement) اور اسٹرکچرل حوالے کے بریک سے فوراً پہلے بنتا ہے۔ ٹریڈرز اس کی اوپننگ قیمت، باڈی رینج، مکمل وِک رینج اور 50% مین تھریش ہولڈ (Mean Threshold) نشان زد کر کے بعد کی مٹیگیشن واپسی کا مطالعہ کرتے ہیں—اور مشاہداتی OHLC جیومیٹری کو غیر مصدقہ ادارہ جاتی آرڈر بک مفروضوں سے بالکل الگ رکھتے ہیں۔',
   'Jump to any of the 22 sections in this chapter': 'اس باب کے کسی بھی 22 حصوں میں جائیں',
   '28 November 2026': '28 نومبر 2026',
+  'Selecting one candle or a consecutive run changes the reference. Opening, body, and full-wick boundaries must be labelled before calculating mean threshold. OHLC never identifies actual institutional inventory or guarantees a hold.':
+    'ایک کینڈل یا مسلسل کینڈلز کی قطار منتخب کرنے سے حوالہ بدل جاتا ہے۔ مین تھریش ہولڈ کا حساب لگانے سے پہلے اوپننگ، باڈی اور مکمل وِک کی حدود کو لیبل کرنا ضروری ہے۔ OHLC کبھی بھی حقیقی ادارہ جاتی انوینٹری کی شناخت نہیں کرتا اور نہ ہی ہولڈ کی ضمانت دیتا ہے۔',
 
   // Section 1
   'What Is an Order Block? Plain-English Definition & Core Purpose': 'آرڈر بلاک کیا ہے؟ سادہ تعریف اور بنیادی مقصد',

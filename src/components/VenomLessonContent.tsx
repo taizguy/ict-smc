@@ -63,15 +63,15 @@ const iconMap: Record<
 const contextTerms: Array<[string[], string]> = [
   [['Fair Value Gap', 'Fair Value Gaps', 'FVG', 'فیئر ویلیو گیپ'], '/learn/fair-value-gaps-fvg-and-consequent-encroachment/'],
   [['Inverse Fair Value Gap', 'IFVG', 'انورس فیئر ویلیو گیپ'], '/learn/inverse-fair-value-gaps-ifvg-role-reversal-imbalances/'],
-  [['Balanced Price Range', 'BPR', 'بیلنسڈ پرائس رینج'], '/learn/pd-array-matrix-bpr-nwog-ndog-and-volume-imbalances/'],
+  [['Balanced Price Range', 'BPR', 'بیلنسڈ پرائس رینج'], '/learn/rdrb-balanced-price-range-and-enigma-fvg/'],
   [['Breaker Block', 'Breaker Blocks', 'بریکر بلاک'], '/learn/breaker-blocks-trading-failed-order-blocks/'],
   [['Order Block', 'Order Blocks', 'آرڈر بلاک'], '/learn/order-blocks-ob-and-mitigation/'],
   [['Market Structure Shift', 'MSS', 'مارکیٹ اسٹرکچر شفٹ'], '/learn/market-structure-shift-mss-verified-directional-shift/'],
-  [['SMT Divergence', 'ایس ایم ٹی ڈائیورجنس'], '/learn/smart-money-technique-smt-divergence/'],
-  [['Silver Bullet', 'سلور بلٹ'], '/learn/ict-silver-bullet-time-anchored-fvg-entry-model/'],
-  [['2022 Model', '2022 ماڈل'], '/learn/the-ict-2022-mentorship-model-step-by-step/'],
-  [['Unicorn Model', 'یونیکورن ماڈل'], '/learn/the-unicorn-model-breaker-fvg-high-confluence-setup/'],
-  [['First Presented Fair Value Gap', 'First Presented FVG', '1st PFVG', 'فرسٹ پریزنٹڈ فیئر ویلیو گیپ'], '/learn/first-presented-fvg-opening-session-reference/'],
+  [['SMT Divergence', 'ایس ایم ٹی ڈائیورجنس'], '/learn/smt-divergence-mechanics/'],
+  [['Silver Bullet', 'سلور بلٹ'], '/learn/silver-bullet-model/'],
+  [['2022 Model', '2022 ماڈل'], '/learn/ict-charter-model-13-2022-youtube-model/'],
+  [['Unicorn Model', 'یونیکورن ماڈل'], '/learn/breaker-blocks-trading-failed-order-blocks/'],
+  [['First Presented Fair Value Gap', 'First Presented FVG', '1st PFVG', 'فرسٹ پریزنٹڈ فیئر ویلیو گیپ'], '/learn/the-1st-presented-fvg-the-0931-rule/'],
   [['Draw on Liquidity', 'لیکویڈیٹی ڈرا'], '/learn/liquidity-engineering-and-liquidity-runs/'],
   [['Trade Simulator', 'ٹریڈ سمیولیٹر'], '/tools/simulator/'],
 ];
@@ -369,23 +369,23 @@ export const VenomRelatedLinks: React.FC = () => {
   const links = [
     {
       title: 'Study First Presented FVG (09:30 Opening Session Reference)',
-      path: '/learn/first-presented-fvg-opening-session-reference/',
+      path: '/learn/the-1st-presented-fvg-the-0931-rule/',
     },
     {
       title: 'Compare ICT Silver Bullet (Time-Anchored 1-Hour FVG Model)',
-      path: '/learn/ict-silver-bullet-time-anchored-fvg-entry-model/',
+      path: '/learn/silver-bullet-model/',
     },
     {
       title: 'Master the ICT 2022 Mentorship Model Step-by-Step',
-      path: '/learn/the-ict-2022-mentorship-model-step-by-step/',
+      path: '/learn/ict-charter-model-13-2022-youtube-model/',
     },
     {
       title: 'Study The Unicorn Model (Breaker Block + Overlapping FVG)',
-      path: '/learn/the-unicorn-model-breaker-fvg-high-confluence-setup/',
+      path: '/learn/breaker-blocks-trading-failed-order-blocks/',
     },
     {
       title: 'Explore Smart Money Technique (SMT) Divergence Across NQ & ES',
-      path: '/learn/smart-money-technique-smt-divergence/',
+      path: '/learn/smt-divergence-mechanics/',
     },
     {
       title: 'Practice Opening-Session Entry Sequences in Trade Simulator',

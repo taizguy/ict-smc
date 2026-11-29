@@ -1,7 +1,7 @@
+import { mentorship2025Ids, hasMentorship2025Edition } from '../../utils/deliveryEdition';
 export const mentorshipVisualUrdu:Record<string,string>={};
 const c=(en:string,ur:string)=>{mentorshipVisualUrdu[en]=ur;return en;};
-export const mentorship2025Ids=[24,58,25,59,26,60,53,61,62,27,63,64];
-export const hasMentorship2025Edition=(id:number)=>mentorship2025Ids.includes(id);
+export { mentorship2025Ids, hasMentorship2025Edition };
 export const visualLabels={
  example:c('Explore the decision, not just the pattern','صرف پیٹرن نہیں، فیصلہ سمجھیں'),
  invented:c('Original schematic · invented prices · no performance claim','اصل خاکہ · فرضی اعداد · کارکردگی کا دعویٰ نہیں'),

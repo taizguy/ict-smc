@@ -1,6 +1,5 @@
 import './index.css';
 import './styles/study-workbench.css';
-import './styles/urdu.css';
 import './styles/design-details.css';
 import './styles/playground.css';
 import './styles/search-focus.css';

@@ -15,3 +15,7 @@
 @media(prefers-reduced-motion:reduce){.site-header *{animation:none!important;transition:none!important}}
 @media print{.site-header{position:static}.site-nav-utilities,.mobile-library{display:none!important}}
 html[data-theme=dark] .site-header .language-toggle a[aria-current=page]{background:none}
+.language-switcher { display: inline-flex; flex-wrap: nowrap; flex-shrink: 0; gap: .25rem; border: 1px solid #d8dfdb; border-radius: .75rem; padding: .25rem; background: white; }
+.language-switcher a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .25rem .5rem; font-size: .875rem; white-space: nowrap; color: #121c32; text-decoration: none; }
+.language-switcher a[aria-current=page] { background: #e9f1ed; border-radius: .5rem; font-weight: 600; }
+.language-switcher a:focus-visible { outline: 2px solid #2453ef; outline-offset: 2px; }

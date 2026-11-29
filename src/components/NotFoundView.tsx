@@ -26,8 +26,9 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
   onNavigate,
   onSelectChapter
 }) => {
-  const { t: translateSearch, message } = useTranslation();
+  const { t: translateSearch, href, message } = useTranslation();
   const [query, setQuery] = useState('');
+  const isPlainLeftClick = (e: React.MouseEvent) => !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && e.button === 0;
 
   const matchingChapters = query.trim()
     ? textbookChapters.filter(ch =>
@@ -79,9 +80,15 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
               </span>
               <div className="space-y-1.5">
                 {matchingChapters.map(ch => (
-                  <button
+                  <a
                     key={ch.id}
-                    onClick={() => onSelectChapter ? onSelectChapter(ch.id, ch.slug) : onNavigate('chapter_room')}
+                    href={href(`/learn/${ch.slug}/`)}
+                    onClick={(e) => {
+                      if (isPlainLeftClick(e)) {
+                        e.preventDefault();
+                        onSelectChapter ? onSelectChapter(ch.id, ch.slug) : onNavigate('chapter_room');
+                      }
+                    }}
                     className="w-full text-left p-2.5 rounded-lg bg-ink/[0.03] hover:bg-ink/[0.07] border border-ink/[0.06] text-xs flex items-center justify-between group transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
                   >
                     <div>
@@ -89,7 +96,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
                       <span className="text-ink group-hover:text-teal transition-colors">{ch.title}</span>
                     </div>
                     <ArrowRight className="w-3.5 h-3.5 text-ink-muted group-hover:text-teal group-hover:translate-x-1 transition-[color,background-color,border-color,box-shadow,opacity,transform]" />
-                  </button>
+                  </a>
                 ))}
               </div>
             </div>
@@ -100,9 +107,10 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
       {/* Suggested Primary Navigation Destinations */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
-        <button
-          onClick={() => onNavigate('curriculum')}
-          className="p-5 rounded-xl bg-ink/[0.02] hover:bg-ink/[0.05] border border-ink/[0.08] hover:border-brand/40 text-left space-y-2 group transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
+        <a
+          href={href('/curriculum/')}
+          onClick={(e) => { if (isPlainLeftClick(e)) { e.preventDefault(); onNavigate('curriculum'); } }}
+          className="block p-5 rounded-xl bg-ink/[0.02] hover:bg-ink/[0.05] border border-ink/[0.08] hover:border-brand/40 text-left space-y-2 group transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
         >
           <div className="w-8 h-8 rounded-lg bg-brand/10 border border-brand/20 flex items-center justify-center text-brand">
             <BookOpen className="w-4 h-4" />
@@ -113,11 +121,12 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
           <p className="text-xs text-ink-secondary leading-relaxed">
             {message('Browse all {count} curriculum chapters, from foundations to execution.',{count:textbookChapters.length})}
           </p>
-        </button>
+        </a>
 
-        <button
-          onClick={() => onNavigate('masood')}
-          className="p-5 rounded-xl bg-ink/[0.02] hover:bg-ink/[0.05] border border-ink/[0.08] hover:border-negative/40 text-left space-y-2 group transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
+        <a
+          href={href('/masood/')}
+          onClick={(e) => { if (isPlainLeftClick(e)) { e.preventDefault(); onNavigate('masood'); } }}
+          className="block p-5 rounded-xl bg-ink/[0.02] hover:bg-ink/[0.05] border border-ink/[0.08] hover:border-negative/40 text-left space-y-2 group transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
         >
           <div className="w-8 h-8 rounded-lg bg-negative/10 border border-negative/20 flex items-center justify-center text-negative">
             <Youtube className="w-4 h-4" />
@@ -128,11 +137,12 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
           <p className="text-xs text-ink-secondary leading-relaxed">
             52 institutional masterclasses, Daily Bias tool, and 10 Golden Execution Rules.
           </p>
-        </button>
+        </a>
 
-        <button
-          onClick={() => onNavigate('tools')}
-          className="p-5 rounded-xl bg-ink/[0.02] hover:bg-ink/[0.05] border border-ink/[0.08] hover:border-teal/40 text-left space-y-2 group transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
+        <a
+          href={href('/tools/')}
+          onClick={(e) => { if (isPlainLeftClick(e)) { e.preventDefault(); onNavigate('tools'); } }}
+          className="block p-5 rounded-xl bg-ink/[0.02] hover:bg-ink/[0.05] border border-ink/[0.08] hover:border-teal/40 text-left space-y-2 group transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
         >
           <div className="w-8 h-8 rounded-lg bg-teal/10 border border-teal/20 flex items-center justify-center text-teal">
             <Wrench className="w-4 h-4" />
@@ -143,11 +153,12 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
           <p className="text-xs text-ink-secondary leading-relaxed">
             Chart Lab, Trade Simulator, Monte Carlo Backtesting, and Concept Explorer.
           </p>
-        </button>
+        </a>
 
-        <button
-          onClick={() => onNavigate('welcome')}
-          className="p-5 rounded-xl bg-ink/[0.02] hover:bg-ink/[0.05] border border-ink/[0.08] hover:border-ink/30 text-left space-y-2 group transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
+        <a
+          href={href('/')}
+          onClick={(e) => { if (isPlainLeftClick(e)) { e.preventDefault(); onNavigate('welcome'); } }}
+          className="block p-5 rounded-xl bg-ink/[0.02] hover:bg-ink/[0.05] border border-ink/[0.08] hover:border-ink/30 text-left space-y-2 group transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
         >
           <div className="w-8 h-8 rounded-lg bg-ink/[0.04] border border-ink/[0.08] flex items-center justify-center text-ink">
             <Home className="w-4 h-4" />
@@ -158,7 +169,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
           <p className="text-xs text-ink-secondary leading-relaxed">
             Go back to the LearnSMC overview and institutional codex entrance.
           </p>
-        </button>
+        </a>
 
       </div>
 

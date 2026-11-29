@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import Lenis from 'lenis';
+import type Lenis from 'lenis';
 
 let lenisInstance: Lenis | null = null;
 
@@ -56,75 +56,113 @@ export const useModalScrollLock = (isOpen: boolean) => {
 
 /**
  * Hook to initialize Lenis momentum smooth scrolling across the website.
- * Configured with prevent handlers and allowNestedScroll so all modals,
- * dialogs, and scrollable containers preserve silky native scrolling.
+ * Dynamically imports Lenis during browser idle time and skips reduced-motion
+ * or touch/coarse-pointer devices so initial page load stays light.
  */
 export const useSmoothScroll = () => {
   useEffect(() => {
-    // Respect user's motion preference
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
       document.documentElement.style.scrollBehavior = 'auto';
       return;
     }
 
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Exponential deceleration
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.5,
-      allowNestedScroll: true,
-      prevent: (node) => {
-        if (!node || !(node instanceof HTMLElement)) return false;
-
-        // 1. Explicit data-lenis-prevent attribute anywhere in hierarchy
-        if (node.hasAttribute('data-lenis-prevent') || node.closest('[data-lenis-prevent]')) {
-          return true;
-        }
-
-        // 2. Any modal, dialog, or fullscreen overlay
-        if (node.closest('[role="dialog"], [aria-modal="true"], .modal, .modal-scrollable, [data-modal]')) {
-          return true;
-        }
-
-        // 3. Fixed overlay containers
-        if (node.closest('.fixed.inset-0')) {
-          return true;
-        }
-
-        // 4. Any container with active vertical or horizontal overflow
-        try {
-          const style = window.getComputedStyle(node);
-          const isScrollY = (style.overflowY === 'auto' || style.overflowY === 'scroll') && node.scrollHeight > node.clientHeight;
-          const isScrollX = (style.overflowX === 'auto' || style.overflowX === 'scroll') && node.scrollWidth > node.clientWidth;
-          if (isScrollY || isScrollX) {
-            return true;
-          }
-        } catch {
-          // ignore
-        }
-
-        return false;
-      },
-    });
-
-    lenisInstance = lenis;
-
-    let rafId: number;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
+    const isTouchDevice =
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(hover: none)').matches;
+    if (isTouchDevice) {
+      return;
     }
 
-    rafId = requestAnimationFrame(raf);
+    let cancelled = false;
+    let rafId = 0;
+    let idleId: number | undefined;
+    let timerId: number | undefined;
+    let lenis: Lenis | null = null;
+
+    const init = async () => {
+      try {
+        const { default: LenisCtor } = await import('lenis');
+        if (cancelled) return;
+
+        lenis = new LenisCtor({
+          duration: 1.15,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          orientation: 'vertical',
+          gestureOrientation: 'vertical',
+          smoothWheel: true,
+          wheelMultiplier: 0.95,
+          touchMultiplier: 1.5,
+          allowNestedScroll: true,
+          prevent: (node) => {
+            if (!node || !(node instanceof HTMLElement)) return false;
+
+            if (node.hasAttribute('data-lenis-prevent') || node.closest('[data-lenis-prevent]')) {
+              return true;
+            }
+
+            if (node.closest('[role="dialog"], [aria-modal="true"], .modal, .modal-scrollable, [data-modal]')) {
+              return true;
+            }
+
+            if (node.closest('.fixed.inset-0')) {
+              return true;
+            }
+
+            try {
+              const style = window.getComputedStyle(node);
+              const isScrollY = (style.overflowY === 'auto' || style.overflowY === 'scroll') && node.scrollHeight > node.clientHeight;
+              const isScrollX = (style.overflowX === 'auto' || style.overflowX === 'scroll') && node.scrollWidth > node.clientWidth;
+              if (isScrollY || isScrollX) {
+                return true;
+              }
+            } catch {
+              // ignore
+            }
+
+            return false;
+          },
+        });
+
+        lenisInstance = lenis;
+
+        const raf = (time: number) => {
+          if (cancelled || !lenis) return;
+          lenis.raf(time);
+          rafId = requestAnimationFrame(raf);
+        };
+
+        rafId = requestAnimationFrame(raf);
+      } catch {
+        // Native scrolling remains active if dynamic import fails.
+      }
+    };
+
+    if (typeof window.requestIdleCallback === 'function') {
+      idleId = window.requestIdleCallback(() => {
+        void init();
+      }, { timeout: 2000 });
+    } else {
+      timerId = window.setTimeout(() => {
+        void init();
+      }, 1200);
+    }
 
     return () => {
+      cancelled = true;
+      if (idleId !== undefined && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timerId !== undefined) {
+        window.clearTimeout(timerId);
+      }
       cancelAnimationFrame(rafId);
-      lenis.destroy();
-      lenisInstance = null;
+      if (lenis) {
+        lenis.destroy();
+        if (lenisInstance === lenis) {
+          lenisInstance = null;
+        }
+      }
     };
   }, []);
 };

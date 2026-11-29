@@ -12,7 +12,12 @@ const languagePreview = !URDU_PUBLISHED && import.meta.env.VITE_URDU_PREVIEW ===
 const locale = languagePreview || URDU_PUBLISHED ? localeFromPath(window.location.pathname) : 'en';
 document.documentElement.lang = locale;
 document.documentElement.dir = locale === 'ur' ? 'rtl' : 'ltr';
-const catalog = locale === 'ur' ? await (await import('./i18n/loadCatalog')).loadUrduCatalog(window.location.pathname) : undefined;
+const catalog = locale === 'ur'
+  ? (await Promise.all([
+      import('./styles/urdu.css'),
+      import('./i18n/loadCatalog').then(m => m.loadUrduCatalog(window.location.pathname)),
+    ]))[1]
+  : undefined;
 
 const container = document.getElementById('root')!;
 // Preserve the original document for script/network failures; no-JS visitors use it directly.

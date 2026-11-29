@@ -1,6 +1,7 @@
 import { TERMS_SECTIONS, ABOUT_GUIDANCE, CONTACT_GUIDANCE, publisherPageRevision } from '../data/publisherPageCopy';
 import { authorContact, lessonAuthor, authorProfileRevision } from '../utils/publisher';
 import { chapterCount, lectureCount } from '../utils/catalogCounts';
+import { useTranslation } from '../i18n/TranslationProvider';
 import React, { useState, useEffect } from 'react';
 import {
   ShieldAlert,
@@ -33,6 +34,8 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
   onTabChange,
   onBackToCurriculum
 }) => {
+  const { href } = useTranslation();
+  const isPlainLeftClick = (e: React.MouseEvent) => !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && e.button === 0;
   const [copiedAdsTxt, setCopiedAdsTxt] = useState(false);
   const [contactSubmitted, setContactSubmitted] = useState(false);
   const [contactForm, setContactForm] = useState({
@@ -73,13 +76,14 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
     <div className="min-h-screen pb-20 pt-6 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
       {/* Top Breadcrumb & Return Bar */}
       <nav aria-label="Breadcrumb" className="flex items-center justify-between gap-4 mb-8 pb-4 border-b border-ink/[0.08]">
-        <button
-          onClick={onBackToCurriculum}
+        <a
+          href={href('/curriculum/')}
+          onClick={(e) => { if (isPlainLeftClick(e)) { e.preventDefault(); onBackToCurriculum(); } }}
           className="inline-flex items-center gap-2 text-xs font-sans tabular-nums text-ink-secondary hover:text-teal transition-colors py-2 px-3 rounded-lg hover:bg-ink/[0.04]"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>&larr; Return to Curriculum Directory</span>
-        </button>
+        </a>
 
         <div className="flex items-center gap-2 text-xs font-sans tabular-nums text-ink-muted">
           <span>learnsmc.xyz</span>
@@ -104,9 +108,10 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
           {navTabs.map((t) => {
             const isActive = currentTab === t.id;
             return (
-              <button
+              <a
                 key={t.id}
-                onClick={() => onTabChange(t.id)}
+                href={href(`/${t.id}/`)}
+                onClick={(e) => { if (isPlainLeftClick(e)) { e.preventDefault(); onTabChange(t.id); } }}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-sans tabular-nums font-medium transition-[color,background-color,border-color,box-shadow,opacity,transform] ${
                   isActive
                     ? 'bg-brand on-accent border border-brand shadow-sm [&_svg]:text-current'
@@ -116,7 +121,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
               >
                 {t.icon}
                 <span>{t.label}</span>
-              </button>
+              </a>
             );
           })}
         </div>
@@ -309,7 +314,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
             <h3 id="editorial-policy" className="text-xl font-semibold">Editorial policy</h3>
             <p>Lessons explain the frameworks, definitions, examples and practice rules used in this curriculum. A trading framework is not proof of future results. Check the source material, test assumptions in a demo account and examine cases where a setup fails. Independent expert or peer review is not claimed.</p>
             <h3 className="text-xl font-semibold">Corrections and questions</h3>
-            <p>To suggest a correction, include the page URL, the statement in question and a source supporting the correction. <a className="underline text-teal" href="/contact/">Contact the publisher</a>.</p>
+            <p>To suggest a correction, include the page URL, the statement in question and a source supporting the correction. <a className="underline text-teal" href={href('/contact/')}>Contact the publisher</a>.</p>
           </section>
         )}
 
@@ -494,7 +499,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
           </section>
         )}
 
-        {(currentTab === 'about' || currentTab === 'contact') && <p className="text-sm">Page updated: <time dateTime={currentTab === 'about' ? authorProfileRevision.iso : publisherPageRevision.iso}>{currentTab === 'about' ? authorProfileRevision.label : publisherPageRevision.label}</time>. <a href="/about/#editorial-policy" className="underline">Editorial policy</a>.</p>}
+        {(currentTab === 'about' || currentTab === 'contact') && <p className="text-sm">Page updated: <time dateTime={currentTab === 'about' ? authorProfileRevision.iso : publisherPageRevision.iso}>{currentTab === 'about' ? authorProfileRevision.label : publisherPageRevision.label}</time>. <a href={href('/about/#editorial-policy')} className="underline">Editorial policy</a>.</p>}
       </article>
     </div>
   );

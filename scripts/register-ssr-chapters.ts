@@ -1,6 +1,18 @@
 import { createElement } from 'react';
 import { registerChapterModule } from '../src/components/chapterContentRegistry';
 import { registerLegacyChapterSupport } from '../src/components/legacyChapterSupport';
+import { registerChapterWidgets } from '../src/components/chapterWidgetsRegistry';
+import { ChapterQuiz } from '../src/components/ChapterQuiz';
+import { DeliveryLessonFigure } from '../src/components/DeliveryLessonFigure';
+import { Mentorship2025Replay } from '../src/components/Mentorship2025Replay';
+import {
+  AlchemyIntent,
+  AlchemyRisk,
+  AlchemyTakeaways,
+  AlchemyAuthor,
+  AlchemyLimits,
+  AlchemyGlossary,
+} from '../src/components/Mentorship2026AlchemyContext';
 import { textbookChapters, originalTextbookChapters } from '../src/data/chaptersData';
 import { mergedChapterIds } from '../src/data/curriculumPhase1';
 import { curriculumQuiz } from '../src/data/curriculumQuizzes';
@@ -99,6 +111,18 @@ registerLegacyChapterSupport({
     return curriculumReview(full);
   },
   getReviewRevision: (id) => chapterReviewRevision(id),
+});
+
+registerChapterWidgets({
+  ChapterQuiz,
+  DeliveryLessonFigure,
+  Mentorship2025Replay,
+  AlchemyIntent,
+  AlchemyRisk,
+  AlchemyTakeaways,
+  AlchemyAuthor,
+  AlchemyLimits,
+  AlchemyGlossary,
 });
 
 registerChapterModule(1064, { Content: SilverLessonContent, dates: silverLessonDates, quickAnswer: silverLessonDocument.quickAnswer, reviewScope: silverLessonScope });

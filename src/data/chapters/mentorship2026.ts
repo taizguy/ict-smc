@@ -1,7 +1,6 @@
 import edition from './mentorship2026Edition.json';
 import type {TextbookChapter} from '../../types';
-export const mentorship2026Ids = [47,48,65,50,66,67,68,69,49,52,51,70];
-export const hasMentorship2026Edition = (id:number) => mentorship2026Ids.includes(id);
+export { mentorship2026Ids, hasMentorship2026Edition } from '../../utils/deliveryEdition';
 export const mentorship2026Chapters = edition as TextbookChapter[];
 export const mentorship2026Hub = '/curriculum/the-2026-ict-smart-money-concepts-master-lectures-tape-reading-series/';
 export const mentorship2026Related:Record<number,number[]> = {

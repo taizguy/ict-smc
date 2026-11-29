@@ -1,11 +1,15 @@
-import {useState} from 'react';
-import {Mentorship2025Replay} from './Mentorship2025Replay';
-import {useTranslation} from '../i18n/TranslationProvider';
-export {hasMentorship2025Edition} from '../data/chapters/mentorship2025Visuals';
+import { Suspense, useState } from 'react';
+import { getRegisteredChapterWidgets, LazyMentorship2025Replay } from './chapterWidgetsRegistry';
+import { useTranslation } from '../i18n/TranslationProvider';
+export { hasMentorship2025Edition } from '../utils/deliveryEdition';
 
 /** Real historical candles teach the chart context; option arithmetic remains explicitly hypothetical. */
 export function Mentorship2025Diagram({chapterId,caseId,staticOnly=false}:{chapterId:number;caseId?:string;staticOnly?:boolean}){
- return <><Mentorship2025Replay key={chapterId} chapterId={chapterId} caseId={caseId} staticOnly={staticOnly}/>{chapterId===63&&<OptionsPayoff/>}</>;
+ const SyncReplay = getRegisteredChapterWidgets()?.Mentorship2025Replay;
+ const replay = SyncReplay
+   ? <SyncReplay key={chapterId} chapterId={chapterId} caseId={caseId} staticOnly={staticOnly}/>
+   : <Suspense fallback={null}><LazyMentorship2025Replay key={chapterId} chapterId={chapterId} caseId={caseId} staticOnly={staticOnly}/></Suspense>;
+ return <>{replay}{chapterId===63&&<OptionsPayoff/>}</>;
 }
 function OptionsPayoff(){
  const {t}=useTranslation();const [settlement,setSettlement]=useState(102);

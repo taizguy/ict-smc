@@ -1,11 +1,11 @@
 import {AlchemySetupScreenshots,AlchemySourceSnapshot} from './Mentorship2026AlchemyScreenshots';
 import {Mentorship2026Diagram} from './Mentorship2026Diagram';
 import {Mentorship2026AlchemyFigure} from './Mentorship2026AlchemyFigure';
-import {hasMentorship2026Edition} from '../data/chapters/mentorship2026';
+import { hasDeliveryEdition, hasMentorship2025Edition, hasMentorship2026Edition } from '../utils/deliveryEdition';
 import {useEffect, useId, useState} from 'react';
 import {ArrowLeft, ArrowRight, Pause, Play, RotateCcw} from 'lucide-react';
 import figures from '../data/chapters/deliveryFigures.json';
-import {Mentorship2025Diagram, hasMentorship2025Edition} from './Mentorship2025Diagram';
+import {Mentorship2025Diagram} from './Mentorship2025Diagram';
 import {useTranslation} from '../i18n/TranslationProvider';
 
 type Candle = number[];
@@ -13,7 +13,7 @@ interface Stage {count:number; title:string; note:string}
 interface Variant {label:string; candles:Candle[]; steps:Stage[]; zone?:number[]|null; levels:(number|string)[][]; labels:string[]; intervals?:(number|string)[][]}
 interface Figure {id:string;chapter:number;section:number;title:string;description:string;variants:Variant[]}
 const examples=figures as Figure[];
-export const hasDeliveryEdition=(id:number)=>(id>=13&&id<=16)||hasMentorship2025Edition(id)||hasMentorship2026Edition(id);
+export { hasDeliveryEdition };
 
 /** One source of OHLC truth drives the picture, inspection readout and accessible table. */
 function Example({example,staticOnly=false}:{example:Figure;staticOnly?:boolean}){

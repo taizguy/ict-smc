@@ -14,12 +14,12 @@ import {
   syntheticBullishSuspensionBars,
   syntheticInvalidatedSuspensionBars,
 } from '../utils/suspensionReaperMath';
-import {
-  createSuspensionReaperScene,
-  type SrCinemaScenario,
-  type SrScenarioSpec,
-  type SrSceneController,
+import type {
+  SrCinemaScenario,
+  SrScenarioSpec,
+  SrSceneController,
 } from '../utils/suspensionReaperSceneRenderer';
+import { useInViewOnce } from '../hooks/useInViewOnce';
 import { useTranslation } from '../i18n/TranslationProvider';
 
 const SCENARIOS: Record<SrCinemaScenario, SrScenarioSpec> = {
@@ -205,34 +205,48 @@ export function SuspensionReaperScene({ staticOnly = false }: { staticOnly?: boo
 
   const stageRef = useRef<HTMLDivElement>(null);
   const ctrlRef = useRef<SrSceneController | null>(null);
+  const inView = useInViewOnce(stageRef, staticOnly);
 
   const spec = SCENARIOS[scenario];
 
   useEffect(() => {
-    if (staticOnly || !stageRef.current) return;
+    if (staticOnly || !inView || !stageRef.current) return;
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
-    const ctrl = createSuspensionReaperScene(stageRef.current, SCENARIOS, scenario, count);
-    if (!ctrl) {
-      setWebglReady(false);
-      return;
-    }
-    ctrlRef.current = ctrl;
-    setWebglReady(true);
+    let cancelled = false;
+    let onResize: (() => void) | undefined;
+    import('../utils/suspensionReaperSceneRenderer')
+      .then(({ createSuspensionReaperScene }) => {
+        if (cancelled || !stageRef.current) return;
+        const ctrl = createSuspensionReaperScene(stageRef.current, SCENARIOS, scenario, count);
+        if (!ctrl) {
+          setWebglReady(false);
+          return;
+        }
+        ctrlRef.current = ctrl;
+        setWebglReady(true);
 
-    const onResize = () => {
-      if (stageRef.current && ctrlRef.current) {
-        ctrlRef.current.resize(stageRef.current.clientWidth, stageRef.current.clientHeight);
+        onResize = () => {
+          if (stageRef.current && ctrlRef.current) {
+            ctrlRef.current.resize(stageRef.current.clientWidth, stageRef.current.clientHeight);
+          }
+        };
+        window.addEventListener('resize', onResize);
+      })
+      .catch(() => {
+        if (!cancelled) setWebglReady(false);
+      });
+
+    return () => {
+      cancelled = true;
+      if (onResize) window.removeEventListener('resize', onResize);
+      if (ctrlRef.current) {
+        ctrlRef.current.dispose();
+        ctrlRef.current = null;
       }
     };
-    window.addEventListener('resize', onResize);
-    return () => {
-      window.removeEventListener('resize', onResize);
-      ctrl.dispose();
-      ctrlRef.current = null;
-    };
-  }, [staticOnly]);
+  }, [staticOnly, inView]);
 
   useEffect(() => {
     ctrlRef.current?.setScenario(scenario);

@@ -67,6 +67,11 @@ import {inverseFvgTranslations} from '../src/data/chapters/inverseFvgTranslation
 import {pdArraysComparedDocument,pdArraysComparedSources,pdArraysComparedQuizzes,pdArraysComparedDates} from '../src/data/chapters/pdArraysComparedLesson';
 import {pdArraysComparedTranslations} from '../src/data/chapters/pdArraysComparedTranslations';
 import {priceMovementLesson,priceMovementSources,priceMovementQuizzes,priceMovementDates} from '../src/data/chapters/priceMovementLesson';
+import {orderMatchingDocument,orderMatchingSources,orderMatchingDates} from '../src/data/chapters/orderMatchingLesson';
+import {displacementDocument,displacementSources,displacementDates} from '../src/data/chapters/displacementLesson';
+import {candlestickBasicsDocument,candlestickBasicsSources,candlestickBasicsDates} from '../src/data/chapters/candlestickBasicsLesson';
+import {feedDifferencesDocument,feedDifferencesSources,feedDifferencesDates} from '../src/data/chapters/feedDifferencesLesson';
+import {chartSetupDocument,chartSetupSources,chartSetupDates} from '../src/data/chapters/chartSetupLesson';
 import fs from 'node:fs';
 import path from 'node:path';
 import { textbookChapters, originalTextbookChapters } from '../src/data/chaptersData';
@@ -131,6 +136,11 @@ const CHAPTER_COMPONENT_FILES: Record<number, string[]> = {
   14: ['src/components/InverseFvgContent.tsx', 'src/components/InverseFvgVisual.tsx', 'src/components/InverseFvgScene.tsx', 'src/utils/inverseFvgMath.ts'],
   1036: ['src/components/PdArraysComparedContent.tsx', 'src/components/PdArraysComparedVisual.tsx', 'src/components/PdArraysComparedScene.tsx', 'src/utils/pdArraysComparedMath.ts'],
   1064: ['src/components/SilverLessonContent.tsx', 'src/components/SilverLessonVisual.tsx', 'src/components/SilverLessonScene.tsx', 'src/components/SilverLessonAtlas.tsx', 'src/components/silverSceneRenderer.ts'],
+  2: ['src/components/OrderMatchingContent.tsx', 'src/components/OrderMatchingVisual.tsx', 'src/components/OrderMatchingScene.tsx'],
+  5: ['src/components/DisplacementContent.tsx', 'src/components/DisplacementVisual.tsx', 'src/components/DisplacementScene.tsx', 'src/utils/displacementMath.ts'],
+  1006: ['src/components/CandlestickBasicsContent.tsx', 'src/components/CandlestickBasicsVisual.tsx', 'src/components/CandlestickBasicsScene.tsx'],
+  1007: ['src/components/FeedDifferencesContent.tsx', 'src/components/FeedDifferencesVisual.tsx', 'src/components/FeedDifferencesScene.tsx'],
+  1008: ['src/components/ChartSetupContent.tsx', 'src/components/ChartSetupVisual.tsx', 'src/components/ChartSetupScene.tsx'],
 };
 
 function collectComponentStrings(filePath: string): string[] {
@@ -199,6 +209,11 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
   if(chapter.id===1036){visit(pdArraysComparedDocument);visit(pdArraysComparedSources);visit(pdArraysComparedQuizzes);visit(pdArraysComparedDates);}
   if(chapter.id===7){visit(swingDocument);visit(swingSources);visit(swingQuizzes);visit(swingDates);}
   if(chapter.id===1010){visit(structureDocument);visit(structureSources);visit(structureQuizzes);visit(structureDates);visit(structureReviewScope);visit(structureInterpretation);}
+  if(chapter.id===2){visit(orderMatchingDocument);visit(orderMatchingSources);visit(orderMatchingDates);}
+  if(chapter.id===5){visit(displacementDocument);visit(displacementSources);visit(displacementDates);}
+  if(chapter.id===1006){visit(candlestickBasicsDocument);visit(candlestickBasicsSources);visit(candlestickBasicsDates);}
+  if(chapter.id===1007){visit(feedDifferencesDocument);visit(feedDifferencesSources);visit(feedDifferencesDates);}
+  if(chapter.id===1008){visit(chartSetupDocument);visit(chartSetupSources);visit(chartSetupDates);}
   const ownedIds=[chapter.id,...Object.entries(mergedChapterIds).filter(([,host])=>host===chapter.id).map(([id])=>Number(id))];
   for(const oid of ownedIds){
    if(oid!==chapter.id){const merged=originalTextbookChapters.find(c=>c.id===oid);if(merged){visit(merged);visit(chapterQuiz(merged));}}

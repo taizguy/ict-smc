@@ -4,7 +4,7 @@ import { articleCatalog as articles } from '../data/catalog.generated';
 import {displayChapterNumber} from '../data/curriculumPhase1';
 import React, { useState, useEffect, useRef } from 'react';
 import { ictConcepts } from '../data/conceptsData';
-import {activeCurriculumChapters as textbookChapters} from '../data/chaptersData';
+import {chapterDirectory as textbookChapters} from '../data/catalog.generated';
 import { Search, BookOpen, Layers, X, ArrowRight } from 'lucide-react';
 import { useModalScrollLock } from '../hooks/useSmoothScroll';
 
@@ -72,7 +72,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     : ictConcepts.filter(c => matchesSearch(query, [c.name, c.shortDefinition, c.category], t));
   const filteredChapters = query.trim() === ''
     ? textbookChapters.slice(0, 4)
-    : textbookChapters.filter(ch => matchesSearch(query, [ch.title, ...ch.summary, ...ch.keyTerms.map(kt => kt.term)], t));
+    : textbookChapters.filter(ch => matchesSearch(query, [ch.title, ...ch.summary, ...ch.keyTerms], t));
   const filteredArticles = articles.filter(a => matchesSearch(query, [a.title, a.description, a.topic], t));
   return (
     <div 
@@ -192,7 +192,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                         </span>
                       </div>
                       <p className="text-xs text-ink-secondary line-clamp-1 italic">
-                        {ch.status==='in-progress'?t("We're working on this chapter."):`"${t(ch.quote)}"`}
+                        {ch.status==='in-progress'?t("We're working on this chapter."):(ch.summary[0]?t(ch.summary[0]):'')}
                       </p>
                     </div>
                     <ArrowRight className="w-4 h-4 text-ink-muted group-hover:text-ink group-hover:translate-x-0.5 transition-[color,background-color,border-color,box-shadow,opacity,transform] shrink-0" />

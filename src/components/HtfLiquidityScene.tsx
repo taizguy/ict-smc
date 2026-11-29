@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import * as THREE from 'three';
+import type * as ThreeNS from 'three';
 import { Compass, Layers, Pause, Play, RotateCcw } from 'lucide-react';
+import { useInViewOnce } from '../hooks/useInViewOnce';
 import { useTranslation } from '../i18n/TranslationProvider';
 
 type AtlasBranch = 'sweep' | 'lrlr' | 'chop';
@@ -42,6 +43,7 @@ const branchMeta: Record<
 export function HtfLiquidityScene({ staticOnly = false }: { staticOnly?: boolean }) {
   const { t } = useTranslation();
   const mountRef = useRef<HTMLDivElement | null>(null);
+  const inView = useInViewOnce(mountRef, staticOnly);
   const [branch, setBranch] = useState<AtlasBranch>('sweep');
   const [cameraMode, setCameraMode] = useState<CameraMode>('atlas');
   const [playing, setPlaying] = useState(false);
@@ -57,152 +59,159 @@ export function HtfLiquidityScene({ staticOnly = false }: { staticOnly?: boolean
   cameraModeRef.current = cameraMode;
 
   useEffect(() => {
-    if (staticOnly || !mountRef.current) return;
+    if (staticOnly || !inView || !mountRef.current) return;
     const container = mountRef.current;
-    let renderer: THREE.WebGLRenderer | null = null;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    } catch {
-      return;
-    }
-
-    const width = container.clientWidth || 680;
     const height = 340;
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    container.innerHTML = '';
-    container.appendChild(renderer.domElement);
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(5.4, 3.2, 6.8);
-    camera.lookAt(0, 0.1, 0);
-
-    const ambient = new THREE.AmbientLight(0xffffff, 0.85);
-    scene.add(ambient);
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
-    dirLight.position.set(4, 8, 5);
-    scene.add(dirLight);
-
-    // Topographic HTF elevation planes: PWH (top), Equilibrium (mid), PDL (bottom)
-    const planeSpecs = [
-      { y: 1.65, color: 0x6366f1, opacity: 0.16 }, // PWH / BSL
-      { y: 0.0, color: 0x64748b, opacity: 0.1 },   // 50% Equilibrium
-      { y: -1.45, color: 0xf43f5e, opacity: 0.16 }, // PDL / SSL
-    ];
-    planeSpecs.forEach((spec) => {
-      const geo = new THREE.PlaneGeometry(7.2, 2.8);
-      const mat = new THREE.MeshBasicMaterial({
-        color: spec.color,
-        transparent: true,
-        opacity: spec.opacity,
-        side: THREE.DoubleSide,
-      });
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.rotation.x = Math.PI / 2;
-      mesh.position.y = spec.y;
-      scene.add(mesh);
-
-      const edges = new THREE.EdgesGeometry(geo);
-      const line = new THREE.LineSegments(
-        edges,
-        new THREE.LineBasicMaterial({ color: spec.color, transparent: true, opacity: 0.65 }),
-      );
-      line.rotation.x = Math.PI / 2;
-      line.position.y = spec.y;
-      scene.add(line);
-    });
-
-    // Trajectory bars & probe sphere
-    const candleGroup = new THREE.Group();
-    scene.add(candleGroup);
-
-    const probe = new THREE.Mesh(
-      new THREE.SphereGeometry(0.16, 20, 20),
-      new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.4 }),
-    );
-    scene.add(probe);
-
-    const buildCandles = (b: AtlasBranch) => {
-      while (candleGroup.children.length) {
-        candleGroup.remove(candleGroup.children[0]);
-      }
-      const ys = branchMeta[b].pathY;
-      ys.forEach((yVal, i) => {
-        const prev = i > 0 ? ys[i - 1] : yVal - 0.15;
-        const h = Math.max(0.22, Math.abs(yVal - prev) + 0.14);
-        const bull = yVal >= prev;
-        const geo = new THREE.BoxGeometry(0.34, h, 0.34);
-        const mat = new THREE.MeshStandardMaterial({
-          color: bull ? 0x10b981 : 0xef4444,
-          roughness: 0.35,
-        });
-        const bar = new THREE.Mesh(geo, mat);
-        bar.position.set(-3.0 + i * 0.75, (yVal + prev) / 2, 0);
-        candleGroup.add(bar);
-      });
-      (probe.material as THREE.MeshStandardMaterial).color.setHex(branchMeta[b].color);
-    };
-
-    let lastBranch: AtlasBranch = branchRef.current;
-    buildCandles(lastBranch);
-
+    let cancelled = false;
     let rafId = 0;
-    let lastTime = performance.now();
+    let renderer: ThreeNS.WebGLRenderer | null = null;
+    let onResize: (() => void) | undefined;
 
-    const animate = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
-
-      if (branchRef.current !== lastBranch) {
-        lastBranch = branchRef.current;
-        buildCandles(lastBranch);
+    import('three').then((THREE) => {
+      if (cancelled || !mountRef.current) return;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      } catch {
+        return;
       }
 
-      if (playingRef.current) {
-        const next = progressRef.current + dt * 0.24;
-        const wrapped = next >= 1 ? 0 : next;
-        progressRef.current = wrapped;
-        setProgress(wrapped);
-      }
+      const width = container.clientWidth || 680;
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
 
-      const ys = branchMeta[lastBranch].pathY;
-      const exactIdx = progressRef.current * (ys.length - 1);
-      const lo = Math.floor(exactIdx);
-      const hi = Math.min(ys.length - 1, lo + 1);
-      const frac = exactIdx - lo;
-      const py = ys[lo] * (1 - frac) + ys[hi] * frac;
-      const px = -3.0 + exactIdx * 0.75;
-      probe.position.set(px, py, 0.35);
-
-      const targetCam =
-        cameraModeRef.current === 'ruler'
-          ? new THREE.Vector3(0, 0.15, 7.6)
-          : new THREE.Vector3(5.2, 3.1, 6.6);
-      camera.position.lerp(targetCam, 0.08);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+      camera.position.set(5.4, 3.2, 6.8);
       camera.lookAt(0, 0.1, 0);
 
-      renderer!.render(scene, camera);
+      const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+      scene.add(ambient);
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+      dirLight.position.set(4, 8, 5);
+      scene.add(dirLight);
+
+      // Topographic HTF elevation planes: PWH (top), Equilibrium (mid), PDL (bottom)
+      const planeSpecs = [
+        { y: 1.65, color: 0x6366f1, opacity: 0.16 }, // PWH / BSL
+        { y: 0.0, color: 0x64748b, opacity: 0.1 },   // 50% Equilibrium
+        { y: -1.45, color: 0xf43f5e, opacity: 0.16 }, // PDL / SSL
+      ];
+      planeSpecs.forEach((spec) => {
+        const geo = new THREE.PlaneGeometry(7.2, 2.8);
+        const mat = new THREE.MeshBasicMaterial({
+          color: spec.color,
+          transparent: true,
+          opacity: spec.opacity,
+          side: THREE.DoubleSide,
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.rotation.x = Math.PI / 2;
+        mesh.position.y = spec.y;
+        scene.add(mesh);
+
+        const edges = new THREE.EdgesGeometry(geo);
+        const line = new THREE.LineSegments(
+          edges,
+          new THREE.LineBasicMaterial({ color: spec.color, transparent: true, opacity: 0.65 }),
+        );
+        line.rotation.x = Math.PI / 2;
+        line.position.y = spec.y;
+        scene.add(line);
+      });
+
+      // Trajectory bars & probe sphere
+      const candleGroup = new THREE.Group();
+      scene.add(candleGroup);
+
+      const probe = new THREE.Mesh(
+        new THREE.SphereGeometry(0.16, 20, 20),
+        new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.4 }),
+      );
+      scene.add(probe);
+
+      const buildCandles = (b: AtlasBranch) => {
+        while (candleGroup.children.length) {
+          candleGroup.remove(candleGroup.children[0]);
+        }
+        const ys = branchMeta[b].pathY;
+        ys.forEach((yVal, i) => {
+          const prev = i > 0 ? ys[i - 1] : yVal - 0.15;
+          const h = Math.max(0.22, Math.abs(yVal - prev) + 0.14);
+          const bull = yVal >= prev;
+          const geo = new THREE.BoxGeometry(0.34, h, 0.34);
+          const mat = new THREE.MeshStandardMaterial({
+            color: bull ? 0x10b981 : 0xef4444,
+            roughness: 0.35,
+          });
+          const bar = new THREE.Mesh(geo, mat);
+          bar.position.set(-3.0 + i * 0.75, (yVal + prev) / 2, 0);
+          candleGroup.add(bar);
+        });
+        (probe.material as ThreeNS.MeshStandardMaterial).color.setHex(branchMeta[b].color);
+      };
+
+      let lastBranch: AtlasBranch = branchRef.current;
+      buildCandles(lastBranch);
+
+      let lastTime = performance.now();
+
+      const animate = (now: number) => {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (branchRef.current !== lastBranch) {
+          lastBranch = branchRef.current;
+          buildCandles(lastBranch);
+        }
+
+        if (playingRef.current) {
+          const next = progressRef.current + dt * 0.24;
+          const wrapped = next >= 1 ? 0 : next;
+          progressRef.current = wrapped;
+          setProgress(wrapped);
+        }
+
+        const ys = branchMeta[lastBranch].pathY;
+        const exactIdx = progressRef.current * (ys.length - 1);
+        const lo = Math.floor(exactIdx);
+        const hi = Math.min(ys.length - 1, lo + 1);
+        const frac = exactIdx - lo;
+        const py = ys[lo] * (1 - frac) + ys[hi] * frac;
+        const px = -3.0 + exactIdx * 0.75;
+        probe.position.set(px, py, 0.35);
+
+        const targetCam =
+          cameraModeRef.current === 'ruler'
+            ? new THREE.Vector3(0, 0.15, 7.6)
+            : new THREE.Vector3(5.2, 3.1, 6.6);
+        camera.position.lerp(targetCam, 0.08);
+        camera.lookAt(0, 0.1, 0);
+
+        renderer!.render(scene, camera);
+        rafId = requestAnimationFrame(animate);
+      };
+
       rafId = requestAnimationFrame(animate);
-    };
 
-    rafId = requestAnimationFrame(animate);
-
-    const onResize = () => {
-      if (!container || !renderer) return;
-      const w = container.clientWidth || 680;
-      camera.aspect = w / height;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, height);
-    };
-    window.addEventListener('resize', onResize);
+      onResize = () => {
+        if (!container || !renderer) return;
+        const w = container.clientWidth || 680;
+        camera.aspect = w / height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, height);
+      };
+      window.addEventListener('resize', onResize);
+    });
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', onResize);
+      if (onResize) window.removeEventListener('resize', onResize);
       renderer?.dispose();
     };
-  }, [staticOnly]);
+  }, [staticOnly, inView]);
 
   const activeMeta = branchMeta[branch];
 

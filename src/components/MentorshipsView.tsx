@@ -4,7 +4,7 @@ import {displayChapterNumber} from '../data/curriculumPhase1';
 import { ChapterDiagram } from './ChapterDiagram';
 import { mentorshipTracks, mentorshipPath, mentorshipLessonPath } from '../data/mentorshipTracks';
 import { mentorshipRecordings } from '../data/mentorshipRecordings.generated';
-import { textbookChapters } from '../data/chaptersData';
+import { allChapterMeta as textbookChapters } from '../data/catalog.generated';
 import { getStoredProgress } from '../utils/academyProgress';
 import { FinancialDisclaimer } from './FinancialDisclaimer';
 

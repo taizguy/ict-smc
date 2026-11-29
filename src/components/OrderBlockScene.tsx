@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Play, Pause, RotateCcw, SkipBack, SkipForward, Camera, Ruler } from 'lucide-react';
 import { useTranslation } from '../i18n/TranslationProvider';
+import { useInViewOnce } from '../hooks/useInViewOnce';
 import {
   getObSceneCandles,
   type OrderBlockBranch,
   type OrderBlockCameraMode,
-} from '../utils/orderBlockSceneRenderer';
+} from '../utils/orderBlockMath';
 
 interface OrderBlockSceneProps {
   staticOnly?: boolean;
@@ -273,6 +274,7 @@ export const OrderBlockScene: React.FC<OrderBlockSceneProps> = ({ staticOnly = f
   const mountRef = useRef<HTMLDivElement | null>(null);
   const labelsRef = useRef<HTMLDivElement | null>(null);
   const rendererRef = useRef<import('../utils/orderBlockSceneRenderer').OrderBlockSceneRenderer | null>(null);
+  const inView = useInViewOnce(mountRef, staticOnly);
 
   const activeBranch = useMemo(
     () => BRANCHES.find((b) => b.id === branch) || BRANCHES[0],
@@ -290,7 +292,7 @@ export const OrderBlockScene: React.FC<OrderBlockSceneProps> = ({ staticOnly = f
   );
 
   useEffect(() => {
-    if (staticOnly || typeof window === 'undefined') return;
+    if (staticOnly || !inView || typeof window === 'undefined') return;
     const syncTheme = () => setIsDark(document.documentElement.getAttribute('data-theme') === 'dark');
     syncTheme();
     const obs = new MutationObserver(syncTheme);
@@ -338,9 +340,9 @@ export const OrderBlockScene: React.FC<OrderBlockSceneProps> = ({ staticOnly = f
         rendererRef.current = null;
       }
     };
-    // Mount once on client hydration
+    // Mount once when scrolled near viewport
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [staticOnly]);
+  }, [staticOnly, inView]);
 
   useEffect(() => {
     if (!webglReady || !rendererRef.current) return;

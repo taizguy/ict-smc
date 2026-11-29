@@ -5,7 +5,7 @@ import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import { TranslationProvider } from './i18n/TranslationProvider';
 import { localeFromPath } from './i18n/locale';
 import { URDU_PUBLISHED } from './i18n/release';
-import { auditedReadingRoute } from './utils/auditedReadingRoutes';
+import { progressiveReadingRoute } from './utils/auditedReadingRoutes';
 
 // Review builds only; publication waits for the complete Urdu catalog.
 const languagePreview = !URDU_PUBLISHED && import.meta.env.VITE_URDU_PREVIEW === 'true';
@@ -18,7 +18,7 @@ const container = document.getElementById('root')!;
 // Preserve the original document for script/network failures; no-JS visitors use it directly.
 const readingHtml = container.innerHTML;
 const hasReadingFallback = !!readingHtml.trim();
-const progressive = document.documentElement.dataset.readingEnhancement === 'true' && !!auditedReadingRoute(window.location.pathname) && hasReadingFallback;
+const progressive = document.documentElement.dataset.readingEnhancement === 'true' && progressiveReadingRoute(window.location.pathname) && hasReadingFallback;
 if (document.documentElement.dataset.appStartup !== 'fallback' || progressive || !hasReadingFallback) {
   // Verified routes retain their real reading DOM until the complete view commits.
   // This is a staged createRoot enhancement, not hydration of a different tree.
@@ -47,8 +47,8 @@ if (document.documentElement.dataset.appStartup !== 'fallback' || progressive ||
       if (href) Array.from(mount.querySelectorAll<HTMLAnchorElement>('a[href]')).find(link => link.getAttribute('href') === href)?.focus({preventScroll:true});
     }
   };
-  // Only restore pre-existing static HTML on timeout; an empty SPA container has no fallback to restore.
-  if (!progressive && hasReadingFallback) window.addEventListener('learnsmc:startup-timeout', restoreReadingView, { once: true });
+  // Clean up timed-out enhancement roots on progressive routes too, keeping the static reading view intact.
+  if (hasReadingFallback) window.addEventListener('learnsmc:startup-timeout', restoreReadingView, { once: true });
   window.addEventListener('learnsmc:page-ready', finishStartup, { once: true });
   appRoot.render(
     <StrictMode>

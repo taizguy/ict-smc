@@ -1,5 +1,5 @@
 import {displayChapterNumber,curriculumMetadata} from '../data/curriculumPhase1';
-import {activeCurriculumChapters as textbookChapters} from '../data/chaptersData';
+import {chapterDirectory as textbookChapters} from '../data/catalog.generated';
 import {topicClusters} from '../utils/topicClusters';
 import {chapterIllustrationRevision} from '../data/chapters/diagrams';
 import {ArrowRight,ArrowUpRight} from 'lucide-react';

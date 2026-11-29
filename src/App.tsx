@@ -6,7 +6,8 @@ import { useTranslation } from './i18n/TranslationProvider';
 import { withoutLocale } from './i18n/locale';
 import { mentorshipTracks } from './data/mentorshipTracks';
 import { articleCatalog } from './data/catalog.generated';
-import { loadChapterModule } from './components/chapterContentRegistry';
+import { hasRebuiltChapterContent, loadChapterModule } from './components/chapterContentRegistry';
+import { loadLegacyChapterSupport } from './components/legacyChapterSupport';
 import { PageReady } from './components/PageReady';
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { AdsenseLoader } from './components/AdsenseLoader';
@@ -174,7 +175,7 @@ export const App: React.FC = () => {
       if (rawLegacyChapter) {
         const resolved = resolveLegacyChapter(rawLegacyChapter, textbookChapters);
         if (resolved) {
-          await loadChapterModule(resolved.id);
+          await (hasRebuiltChapterContent(resolved.id) ? loadChapterModule(resolved.id) : loadLegacyChapterSupport());
           setSelectedChapterId(resolved.id);
           setActiveTab('chapter_room');
           return;
@@ -192,7 +193,7 @@ export const App: React.FC = () => {
         const match = textbookChapters.find(c => c.slug === slugOrId || String(c.id) === slugOrId);
         if (match) {
           const cid = canonicalChapterId(match.id);
-          await loadChapterModule(cid);
+          await (hasRebuiltChapterContent(cid) ? loadChapterModule(cid) : loadLegacyChapterSupport());
           setSelectedChapterId(cid);
           setActiveTab('chapter_room');
           return;

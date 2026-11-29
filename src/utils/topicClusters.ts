@@ -1,4 +1,4 @@
-import {activeCurriculumChapters} from '../data/chaptersData';
+import {chapterDirectory as activeCurriculumChapters} from '../data/catalog.generated';
 import {phase1Parts} from '../data/curriculumPhase1';
 import {curriculumHubContent} from '../data/curriculumHubContent';
 export function topicSlug(part: string) {

@@ -1,66 +1,21 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-
-export type OrderBlockBranch = 'opening-bounce' | 'mean-threshold' | 'closing-failure';
-export type OrderBlockCameraMode = 'cinema' | 'ruler';
-
-export interface ObSceneCandle {
-  index: number;
-  time: string;
-  open: number;
-  high: number;
-  low: number;
-  close: number;
-  role: 'approach' | 'ob-run' | 'departure' | 'return' | 'outcome';
-}
-
-export interface ObSceneLabels {
-  obOpen: string;
-  mt50: string;
-  distalLow: string;
-  swingRef: string;
-}
-
-export interface ObSceneConfig {
-  branch: OrderBlockBranch;
-  stepIndex: number;
-  cameraMode: OrderBlockCameraMode;
-  darkTheme: boolean;
-  reducedMotion: boolean;
-  labels?: ObSceneLabels;
-}
-
-const BASE_CANDLES: ObSceneCandle[] = [
-  { index: 0, time: '09:15', open: 108.0, high: 109.0, low: 105.6, close: 106.0, role: 'approach' },
-  { index: 1, time: '09:20', open: 106.0, high: 107.0, low: 103.6, close: 104.0, role: 'ob-run' },
-  { index: 2, time: '09:25', open: 104.0, high: 104.6, low: 101.6, close: 102.0, role: 'ob-run' },
-  { index: 3, time: '09:30', open: 102.0, high: 102.5, low: 99.0, close: 101.0, role: 'ob-run' },
-  { index: 4, time: '09:35', open: 101.0, high: 108.6, low: 100.8, close: 108.0, role: 'departure' },
-  { index: 5, time: '09:40', open: 108.0, high: 112.0, low: 107.5, close: 111.0, role: 'departure' },
-  { index: 6, time: '09:45', open: 111.0, high: 111.4, low: 107.8, close: 108.4, role: 'return' },
-];
-
-const BRANCH_TAILS: Record<OrderBlockBranch, ObSceneCandle[]> = {
-  'opening-bounce': [
-    { index: 7, time: '09:50', open: 108.4, high: 108.6, low: 105.8, close: 107.4, role: 'return' },
-    { index: 8, time: '09:55', open: 107.4, high: 112.6, low: 107.1, close: 112.2, role: 'outcome' },
-    { index: 9, time: '10:00', open: 112.2, high: 115.6, low: 111.8, close: 115.0, role: 'outcome' },
-  ],
-  'mean-threshold': [
-    { index: 7, time: '09:50', open: 108.4, high: 108.5, low: 103.5, close: 105.6, role: 'return' },
-    { index: 8, time: '09:55', open: 105.6, high: 111.5, low: 105.0, close: 110.8, role: 'outcome' },
-    { index: 9, time: '10:00', open: 110.8, high: 115.2, low: 110.4, close: 114.6, role: 'outcome' },
-  ],
-  'closing-failure': [
-    { index: 7, time: '09:50', open: 108.4, high: 108.5, low: 102.2, close: 102.8, role: 'return' },
-    { index: 8, time: '09:55', open: 102.8, high: 103.2, low: 97.8, close: 98.4, role: 'outcome' },
-    { index: 9, time: '10:00', open: 98.4, high: 101.2, low: 95.8, close: 96.2, role: 'outcome' },
-  ],
+import {
+  getObSceneCandles,
+  type OrderBlockBranch,
+  type OrderBlockCameraMode,
+  type ObSceneCandle,
+  type ObSceneLabels,
+  type ObSceneConfig,
+} from './orderBlockMath';
+export {
+  getObSceneCandles,
+  type OrderBlockBranch,
+  type OrderBlockCameraMode,
+  type ObSceneCandle,
+  type ObSceneLabels,
+  type ObSceneConfig,
 };
-
-export function getObSceneCandles(branch: OrderBlockBranch): ObSceneCandle[] {
-  return [...BASE_CANDLES, ...BRANCH_TAILS[branch]];
-}
 
 const PRICE_MIN = 94;
 const PRICE_MAX = 117;

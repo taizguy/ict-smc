@@ -1,12 +1,48 @@
-import { useState, type Dispatch, type SetStateAction } from 'react';
+import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 import type { TextbookChapter } from '../types';
-import { curriculumQuiz as chapterQuiz } from '../data/curriculumQuizzes';
+import type { ChapterQuizQuestion } from '../utils/quizRotate';
+import { getRegisteredLegacySupport, loadLegacyChapterSupport } from './legacyChapterSupport';
 import { useTranslation } from '../i18n/TranslationProvider';
 
 /** A fresh attempt belongs to one chapter. Answers never mark a chapter completed. */
-export function ChapterQuiz({ chapter, staticOnly = false, heading = true, attempt, onAttemptChange }: { chapter: TextbookChapter; staticOnly?: boolean; heading?: boolean; attempt?: Record<string, number>; onAttemptChange?: Dispatch<SetStateAction<Record<string, number>>> }) {
+export function ChapterQuiz({
+  chapter,
+  questions: providedQuestions,
+  staticOnly = false,
+  heading = true,
+  attempt,
+  onAttemptChange,
+}: {
+  chapter: Pick<TextbookChapter, 'id'>;
+  questions?: ChapterQuizQuestion[];
+  staticOnly?: boolean;
+  heading?: boolean;
+  attempt?: Record<string, number>;
+  onAttemptChange?: Dispatch<SetStateAction<Record<string, number>>>;
+}) {
   const { t, message } = useTranslation();
-  const questions = chapterQuiz(chapter);
+  const syncQuestions = providedQuestions ?? getRegisteredLegacySupport()?.getQuiz(chapter.id);
+  const [lazyQuestions, setLazyQuestions] = useState<ChapterQuizQuestion[] | undefined>(syncQuestions);
+
+  useEffect(() => {
+    if (providedQuestions) {
+      setLazyQuestions(providedQuestions);
+      return;
+    }
+    const sync = getRegisteredLegacySupport()?.getQuiz(chapter.id);
+    if (sync) {
+      setLazyQuestions(sync);
+      return;
+    }
+    if (staticOnly) return;
+    let active = true;
+    loadLegacyChapterSupport().then(support => {
+      if (active) setLazyQuestions(support.getQuiz(chapter.id));
+    });
+    return () => { active = false; };
+  }, [chapter.id, providedQuestions, staticOnly]);
+
+  const questions = providedQuestions ?? lazyQuestions ?? [];
   const [localAnswers, setLocalAnswers] = useState<Record<string, number>>({});
   const answers = attempt ?? localAnswers;
   const setAnswers = onAttemptChange ?? setLocalAnswers;

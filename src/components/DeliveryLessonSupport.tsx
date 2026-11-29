@@ -1,7 +1,7 @@
 import {hasMentorship2026Edition,mentorship2026Related,mentorship2026Hub} from '../data/chapters/mentorship2026';
 import {hasMentorship2025Edition,mentorship2025Ids} from '../data/chapters/mentorship2025Visuals';
 import { deliverySupport, deliverySupportLabels, deliveryLinkReasons } from '../data/chapters/deliverySupport';
-import { textbookChapters } from '../data/chaptersData';
+import { allChapterMeta as textbookChapters } from '../data/catalog.generated';
 import { useTranslation } from '../i18n/TranslationProvider';
 import { currentDocumentHref } from '../i18n/navigation';
 

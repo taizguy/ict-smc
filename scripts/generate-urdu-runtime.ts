@@ -33,7 +33,17 @@ import {volumeImbalanceTranslations} from '../src/data/chapters/volumeImbalanceT
 import {inverseFvgTranslations} from '../src/data/chapters/inverseFvgTranslations';
 import {pdArraysComparedTranslations} from '../src/data/chapters/pdArraysComparedTranslations';
 import {priceMovementTranslations} from '../src/data/chapters/priceMovementTranslations';
-import {phase1Entries,curriculumPhase1Urdu} from '../src/data/curriculumPhase1';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import assert from 'node:assert/strict';
+import { CurriculumView } from '../src/components/CurriculumView';
+import { TranslationProvider } from '../src/i18n/TranslationProvider';
+import { topicClusters } from '../src/utils/topicClusters';
+import { mentorshipTracks } from '../src/data/mentorshipTracks';
+import { curriculumHubContent } from '../src/data/curriculumHubContent';
+import { topicJourneys, journeyCopy } from '../src/data/topicJourneys';
+import { audit4Headings } from '../src/data/audit4Headings';
+import {phase1Entries,phase1Parts,curriculumPhase1Urdu} from '../src/data/curriculumPhase1';
 import {legacyPracticeUrdu} from '../src/data/legacyPracticeMetadata';
 import practiceLoopUrdu from '../src/i18n/practice-loop-urdu.json';
 import retiredPracticeStrings from '../src/i18n/retired-practice-strings.json';
@@ -211,3 +221,124 @@ for (const group of groups) {
   console.log(`Urdu ${group}: ${Object.keys(catalog).length} entries / ${Math.round(Buffer.byteLength(JSON.stringify(catalog)) / 1024)} KB`);
 }
 splitUrduLessons(output,chapterUiKeys);
+
+// Lightweight directory-only Urdu pack for /ur/curriculum/ and /ur/curriculum/*/
+{
+  const sharedCatalog = JSON.parse(fs.readFileSync(path.join(output, 'shared.json'), 'utf8')) as Record<string, string>;
+  const urduByLower = new Map(Object.keys(urdu).map(k => [k.toLowerCase(), k]));
+  const escapeRx = (v: string) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const templatePatterns = Object.keys(urdu)
+    .filter(k => /\{\w+\}/.test(k))
+    .map(k => {
+      let pat = '^', from = 0;
+      for (const m of k.matchAll(/\{(\w+)\}/g)) {
+        pat += escapeRx(k.slice(from, m.index)) + '(.*?)';
+        from = m.index! + m[0].length;
+      }
+      pat += escapeRx(k.slice(from)) + '$';
+      return { key: k, regex: new RegExp(pat) };
+    });
+  const dirKeys = new Set<string>();
+  const addExact = (k: string | undefined) => {
+    if (k && !Object.hasOwn(sharedCatalog, k)) dirKeys.add(k);
+  };
+  const lookupDir = (norm: string): string | undefined => {
+    const exact = Object.hasOwn(urdu, norm) ? norm : urduByLower.get(norm.toLowerCase());
+    if (exact) {
+      addExact(exact);
+      return urdu[exact];
+    }
+    for (const tp of templatePatterns) {
+      const m = norm.match(tp.regex);
+      if (!m) continue;
+      addExact(tp.key);
+      for (let i = 1; i < m.length; i++) {
+        const slot = m[i];
+        const slotKey = Object.hasOwn(urdu, slot) ? slot : urduByLower.get(slot.toLowerCase());
+        addExact(slotKey);
+      }
+      return undefined;
+    }
+    return undefined;
+  };
+  const addDir = (text: string) => {
+    for (const source of [text, ...lessonParagraphs(text)]) {
+      for (const candidate of [source, source.replace(/^\d+\.\s+/, ''), source.replace(/^Part\s+[IVXLCDM]+\s*[-–—:]\s*/i, ''), source.replace(/^(?:Chapter|LEC)\s*\d+\s*:\s*/i, '')]) {
+        const first = lookupDir(normalize(candidate));
+        if (first) lookupDir(normalize(first));
+      }
+    }
+  };
+  const collectStrings = (value: unknown): void => {
+    if (typeof value === 'string') addDir(value);
+    else if (Array.isArray(value)) value.forEach(collectStrings);
+    else if (value && typeof value === 'object') Object.values(value).forEach(collectStrings);
+  };
+  const dirUiFiles = [
+    'src/components/CurriculumView.tsx',
+    'src/components/ReadingRoomLayout.tsx',
+    'src/components/MentorshipsView.tsx',
+    'src/components/TopicLearningGuide.tsx',
+    'src/components/SearchFocusGuide.tsx',
+    'src/components/ChapterDiagram.tsx',
+    'src/components/Mentorship2026Diagram.tsx',
+    'src/components/Mentorship2026AlchemyFigure.tsx',
+    'src/components/Mentorship2026AlchemyScreenshots.tsx',
+    'src/components/FvgBlueprint.tsx',
+    'src/components/PriceMovementVisual.tsx',
+    'src/components/FinancialDisclaimer.tsx',
+    'src/components/AccentText.tsx',
+    'src/data/chapters/diagrams.ts',
+    'src/data/chapters/marketAlchemyPilot.ts',
+    'src/data/chapterStories.ts',
+    'src/data/fvgLesson.ts',
+    'src/data/searchFocusGuides.ts',
+    'src/data/lessonBreadcrumbs.ts',
+  ];
+  for (const jsonFile of ['src/data/chapters/mentorship2026Visuals.json']) {
+    if (fs.existsSync(jsonFile)) collectStrings(JSON.parse(fs.readFileSync(jsonFile, 'utf8')));
+  }
+  for (const file of dirUiFiles) {
+    if (!fs.existsSync(file)) continue;
+    const source = ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+    const visitNode = (node: ts.Node) => {
+      if (ts.isJsxText(node) || ts.isStringLiteralLike(node)) addDir(node.text);
+      else if (ts.isTemplateExpression(node)) addDir(node.head.text + node.templateSpans.map((span, index) => `{${index}}${span.literal.text}`).join(''));
+      ts.forEachChild(node, visitNode);
+    };
+    visitNode(source);
+  }
+  collectStrings(phase1Parts);
+  collectStrings(phase1Entries);
+  collectStrings(curriculumHubContent);
+  collectStrings(mentorshipTracks);
+  collectStrings(audit4Headings['/curriculum/']);
+  collectStrings(journeyCopy);
+  for (const j of topicJourneys) { addDir(j.title.en); addDir(j.purpose.en); }
+  for (const ch of textbookChapters) {
+    addDir(ch.title);
+    addDir(ch.part);
+    if (ch.summary[0]) addDir(ch.summary[0]);
+    for (const kt of ch.keyTerms) addDir(kt.term);
+  }
+  for (const [pathname, pair] of Object.entries({ ...audit4Priority, ...audit4Numbered })) {
+    if (pathname.startsWith('/curriculum/')) addDir(pair.en);
+  }
+  const dirCatalog = Object.fromEntries([...dirKeys].sort().map(k => [k, urdu[k]]));
+  const fullCurriculumCatalog = { ...sharedCatalog, ...dirCatalog };
+  const dirPaths = ['/curriculum/', '/curriculum/mentorships/', ...topicClusters.map(p => `/curriculum/${p.slug}/`), ...mentorshipTracks.map(t => `/curriculum/mentorships/${t.slug}/`)];
+  const renderDir = (p: string, cat: Record<string, string>) =>
+    renderToStaticMarkup(createElement(TranslationProvider, { locale: 'ur', catalog: cat, children: createElement(CurriculumView, { path: p, onSelectChapter: () => {}, onOpenSearch: () => {} }) }));
+  for (const p of dirPaths) {
+    const actual = renderDir(p, fullCurriculumCatalog);
+    const expected = renderDir(p, urdu);
+    if (actual !== expected) {
+      let i = 0;
+      while (i < actual.length && i < expected.length && actual[i] === expected[i]) i++;
+      console.error(`DIFF at ${p} char ${i}:\n  ACTUAL:   ${actual.slice(Math.max(0, i - 60), i + 160)}\n  EXPECTED: ${expected.slice(Math.max(0, i - 60), i + 160)}`);
+    }
+    assert.equal(actual, expected, `Curriculum directory Urdu parity failed for ${p}`);
+  }
+  fs.writeFileSync(path.join(output, 'curriculum-directory.json'), JSON.stringify(dirCatalog) + '\n');
+  console.log(`Urdu curriculum-directory: ${Object.keys(dirCatalog).length} entries / ${Math.round(Buffer.byteLength(JSON.stringify(dirCatalog)) / 1024)} KB (verified ${dirPaths.length} routes)`);
+}

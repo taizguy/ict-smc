@@ -1,17 +1,22 @@
 import { createElement } from 'react';
 import { registerChapterModule } from '../src/components/chapterContentRegistry';
+import { registerLegacyChapterSupport } from '../src/components/legacyChapterSupport';
+import { textbookChapters, originalTextbookChapters } from '../src/data/chaptersData';
+import { mergedChapterIds } from '../src/data/curriculumPhase1';
+import { curriculumQuiz } from '../src/data/curriculumQuizzes';
+import { curriculumReview, chapterReviewRevision } from '../src/data/curriculumReview';
 import { SilverLessonContent } from '../src/components/SilverLessonContent';
-import { silverLessonDates } from '../src/data/chapters/silverBulletLesson';
+import { silverLessonDates, silverLessonDocument, silverLessonScope } from '../src/data/chapters/silverBulletLesson';
 import { BreakDocumentContent } from '../src/components/BreakDocumentContent';
-import { breakDates } from '../src/data/chapters/breakDocuments';
+import { breakDates, breakDocuments, breakReviewScope } from '../src/data/chapters/breakDocuments';
 import { StructureDocumentContent } from '../src/components/StructureDocumentContent';
-import { structureRoomDates } from '../src/data/chapters/structureDocument';
+import { structureRoomDates, structureDocument, structureReviewScope } from '../src/data/chapters/structureDocument';
 import { SwingDocumentContent } from '../src/components/SwingDocumentContent';
-import { swingDates } from '../src/data/chapters/swingDocument';
+import { swingDates, swingDocument } from '../src/data/chapters/swingDocument';
 import { LiquidityDocumentContent, LiquidityRelatedLinks } from '../src/components/LiquidityDocumentContent';
-import { liquidityDates } from '../src/data/chapters/liquidityDocument';
+import { liquidityDates, liquidityDocument } from '../src/data/chapters/liquidityDocument';
 import { OrderBookContent, OrderBookRelatedLinks } from '../src/components/OrderBookContent';
-import { orderBookDates } from '../src/data/chapters/orderBookLesson';
+import { orderBookDates, orderBookDocument } from '../src/data/chapters/orderBookLesson';
 import { MarketMakerContent, MarketMakerRelatedLinks } from '../src/components/MarketMakerContent';
 import { marketMakerDates, marketMakerDocument } from '../src/data/chapters/marketMakerLesson';
 import { Model2022Content, Model2022RelatedLinks } from '../src/components/Model2022Content';
@@ -47,10 +52,10 @@ import { pdArrayDates, pdArrayDocument } from '../src/data/chapters/pdArrayLesso
 import { SuspensionReaperContent, SuspensionReaperRelatedLinks } from '../src/components/SuspensionReaperContent';
 import { suspensionReaperDates, suspensionReaperDocument } from '../src/data/chapters/suspensionReaperLesson';
 import { MitigationDocumentContent, MitigationRelatedLinks } from '../src/components/MitigationDocumentContent';
-import { mitigationDates } from '../src/data/chapters/mitigationDocument';
-import { fvgDocumentDates } from '../src/data/chapters/fvgDocument';
+import { mitigationDates, mitigationDocument } from '../src/data/chapters/mitigationDocument';
+import { fvgDocumentDates, fvgDocument } from '../src/data/chapters/fvgDocument';
 import { FvgDocumentContent } from '../src/components/FvgDocumentContent';
-import { priceMovementDates } from '../src/data/chapters/priceMovementLesson';
+import { priceMovementDates, priceMovementLesson } from '../src/data/chapters/priceMovementLesson';
 import { PriceMovementContent } from '../src/components/PriceMovementContent';
 import { BreakerBlockContent, BreakerBlockRelatedLinks } from '../src/components/BreakerBlockContent';
 import { breakerBlockDates, breakerBlockDocument } from '../src/data/chapters/breakerBlockLesson';
@@ -81,19 +86,38 @@ import { inverseFvgDates, inverseFvgDocument } from '../src/data/chapters/invers
 import { PdArraysComparedContent, PdArraysComparedRelatedLinks } from '../src/components/PdArraysComparedContent';
 import { pdArraysComparedDates, pdArraysComparedDocument } from '../src/data/chapters/pdArraysComparedLesson';
 
-registerChapterModule(1064, { Content: SilverLessonContent, dates: silverLessonDates });
+registerLegacyChapterSupport({
+  getChapter: (id) => textbookChapters.find((c) => c.id === id),
+  getAbsorbedChapters: (chapterId) =>
+    originalTextbookChapters.filter((c) => mergedChapterIds[c.id] === chapterId),
+  getQuiz: (chapterId) => {
+    const ch = textbookChapters.find((c) => c.id === chapterId);
+    return ch ? curriculumQuiz(ch) : [];
+  },
+  getReview: (chapter) => {
+    const full = textbookChapters.find((c) => c.id === chapter.id) ?? ({ id: chapter.id, slug: chapter.slug } as typeof textbookChapters[number]);
+    return curriculumReview(full);
+  },
+  getReviewRevision: (id) => chapterReviewRevision(id),
+});
+
+registerChapterModule(1064, { Content: SilverLessonContent, dates: silverLessonDates, quickAnswer: silverLessonDocument.quickAnswer, reviewScope: silverLessonScope });
 registerChapterModule(9, {
   Content: (props) => createElement(BreakDocumentContent, { topic: 'bos', ...props }),
   dates: breakDates,
+  quickAnswer: breakDocuments.bos.quickAnswer,
+  reviewScope: breakReviewScope,
 });
 registerChapterModule(10, {
   Content: (props) => createElement(BreakDocumentContent, { topic: 'choch', ...props }),
   dates: breakDates,
+  quickAnswer: breakDocuments.choch.quickAnswer,
+  reviewScope: breakReviewScope,
 });
-registerChapterModule(1010, { Content: StructureDocumentContent, dates: structureRoomDates });
-registerChapterModule(7, { Content: SwingDocumentContent, dates: swingDates });
-registerChapterModule(4, { Content: LiquidityDocumentContent, RelatedLinks: LiquidityRelatedLinks, dates: liquidityDates });
-registerChapterModule(3, { Content: OrderBookContent, RelatedLinks: OrderBookRelatedLinks, dates: orderBookDates });
+registerChapterModule(1010, { Content: StructureDocumentContent, dates: structureRoomDates, quickAnswer: structureDocument.quickAnswer, reviewScope: structureReviewScope });
+registerChapterModule(7, { Content: SwingDocumentContent, dates: swingDates, quickAnswer: swingDocument.quickAnswer });
+registerChapterModule(4, { Content: LiquidityDocumentContent, RelatedLinks: LiquidityRelatedLinks, dates: liquidityDates, quickAnswer: liquidityDocument.quickAnswer });
+registerChapterModule(3, { Content: OrderBookContent, RelatedLinks: OrderBookRelatedLinks, dates: orderBookDates, quickAnswer: orderBookDocument.quickAnswer });
 registerChapterModule(33, {
   Content: MarketMakerContent,
   RelatedLinks: MarketMakerRelatedLinks,
@@ -281,9 +305,9 @@ registerChapterModule(1034, {
   })),
   quickAnswer: oteDocument.quickAnswer,
 });
-registerChapterModule(1031, { Content: MitigationDocumentContent, RelatedLinks: MitigationRelatedLinks, dates: mitigationDates });
-registerChapterModule(1, { Content: PriceMovementContent, dates: priceMovementDates });
-registerChapterModule(13, { Content: FvgDocumentContent, dates: fvgDocumentDates });
+registerChapterModule(1031, { Content: MitigationDocumentContent, RelatedLinks: MitigationRelatedLinks, dates: mitigationDates, quickAnswer: mitigationDocument.quickAnswer });
+registerChapterModule(1, { Content: PriceMovementContent, dates: priceMovementDates, quickAnswer: priceMovementLesson.quickAnswer[0] });
+registerChapterModule(13, { Content: FvgDocumentContent, dates: fvgDocumentDates, quickAnswer: fvgDocument.quickAnswer });
 registerChapterModule(15, {
   Content: OrderBlockLessonContent,
   RelatedLinks: OrderBlockRelatedLinks,

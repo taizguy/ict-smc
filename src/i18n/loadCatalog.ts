@@ -4,8 +4,12 @@ import fallbackParts from './runtime/chapter-fallback-parts.json';
 const lessonCatalogs = import.meta.glob<{default:TranslationCatalog}>('./runtime/lessons/*.json');
 
 export async function loadUrduCatalog(pathname: string): Promise<TranslationCatalog> {
-  const path = withoutLocale(pathname);
+  const path = withoutLocale(pathname).replace(/\/?$/, '/');
   const shared = await import('./runtime/shared.json');
+  if (path === '/curriculum/' || path.startsWith('/curriculum/')) {
+    const dir = await import('./runtime/curriculum-directory.json');
+    return { ...shared.default, ...dir.default };
+  }
   const slug=path.match(/^\/learn\/([^/]+)\/$/)?.[1];
   const loadLesson=slug&&lessonCatalogs[`./runtime/lessons/${slug}.json`];
   if(loadLesson) {

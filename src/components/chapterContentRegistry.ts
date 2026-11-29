@@ -1,4 +1,7 @@
 import type { ComponentType } from 'react';
+import { curriculumSources, type CurriculumSource } from '../data/curriculumSources';
+import { reviewed2022Sources as r } from '../data/ict2022Sources';
+import { rotateQuizQuestion, type ChapterQuizQuestion } from '../utils/quizRotate';
 
 export interface ChapterDatePair {
   published: { iso: string; label: string };
@@ -17,6 +20,9 @@ export interface LoadedChapterModule {
   dates: ChapterDatePair;
   tocSections?: ChapterTocSection[];
   quickAnswer?: string;
+  review?: { sources: CurriculumSource[]; interpretation: string };
+  reviewScope?: string;
+  quizzes?: ChapterQuizQuestion[];
 }
 
 export const REBUILT_CONTENT_CHAPTER_IDS = new Set([
@@ -25,6 +31,13 @@ export const REBUILT_CONTENT_CHAPTER_IDS = new Set([
 
 const registry = new Map<number, LoadedChapterModule>();
 const inflight = new Map<number, Promise<LoadedChapterModule | undefined>>();
+
+const mapQuiz = (
+  items: Omit<ChapterQuizQuestion, 'id'>[],
+  idPrefix: string,
+  seedOffset = 1,
+): ChapterQuizQuestion[] =>
+  items.map((q, i) => rotateQuizQuestion({ ...q, id: `${idPrefix}-${i}` }, seedOffset + i));
 
 export function registerChapterModule(chapterId: number, mod: LoadedChapterModule): void {
   registry.set(chapterId, mod);
@@ -49,17 +62,24 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
   const promise = (async (): Promise<LoadedChapterModule | undefined> => {
     switch (chapterId) {
       case 1064: {
-        const [{ SilverLessonContent }, { silverLessonDates }] = await Promise.all([
+        const [{ SilverLessonContent }, { silverLessonDates, silverLessonDocument, silverLessonSources, silverLessonInterpretation, silverLessonScope, silverLessonQuizzes }] = await Promise.all([
           import('./SilverLessonContent'),
           import('../data/chapters/silverBulletLesson'),
         ]);
-        const mod: LoadedChapterModule = { Content: SilverLessonContent, dates: silverLessonDates };
+        const mod: LoadedChapterModule = {
+          Content: SilverLessonContent,
+          dates: silverLessonDates,
+          quickAnswer: silverLessonDocument.quickAnswer,
+          review: { sources: silverLessonSources, interpretation: silverLessonInterpretation },
+          reviewScope: silverLessonScope,
+          quizzes: mapQuiz(silverLessonQuizzes, 'silver-1064-v1'),
+        };
         registry.set(chapterId, mod);
         return mod;
       }
       case 9:
       case 10: {
-        const [{ BreakDocumentContent }, { breakDates, breakTopic }] = await Promise.all([
+        const [{ BreakDocumentContent }, { breakDates, breakDocuments, breakTopic, breakSources, breakInterpretation, breakReviewScope, breakQuizzes }] = await Promise.all([
           import('./BreakDocumentContent'),
           import('../data/chapters/breakDocuments'),
         ]);
@@ -67,30 +87,50 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
         const mod: LoadedChapterModule = {
           Content: ({ staticOnly }) => BreakDocumentContent({ topic, staticOnly }),
           dates: breakDates,
+          quickAnswer: breakDocuments[topic].quickAnswer,
+          review: { sources: breakSources, interpretation: breakInterpretation },
+          reviewScope: breakReviewScope,
+          quizzes: mapQuiz(breakQuizzes[topic], `${topic}-${chapterId}-v1`),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 1010: {
-        const [{ StructureDocumentContent }, { structureRoomDates }] = await Promise.all([
+        const [{ StructureDocumentContent }, { structureRoomDates, structureDocument, structureSources, structureInterpretation, structureReviewScope, structureQuizzes }] = await Promise.all([
           import('./StructureDocumentContent'),
           import('../data/chapters/structureDocument'),
         ]);
-        const mod: LoadedChapterModule = { Content: StructureDocumentContent, dates: structureRoomDates };
+        const mod: LoadedChapterModule = {
+          Content: StructureDocumentContent,
+          dates: structureRoomDates,
+          quickAnswer: structureDocument.quickAnswer,
+          review: { sources: structureSources, interpretation: structureInterpretation },
+          reviewScope: structureReviewScope,
+          quizzes: mapQuiz(structureQuizzes, 'structure-1010-v1'),
+        };
         registry.set(chapterId, mod);
         return mod;
       }
       case 7: {
-        const [{ SwingDocumentContent }, { swingDates }] = await Promise.all([
+        const [{ SwingDocumentContent }, { swingDates, swingDocument, swingSources, swingQuizzes }] = await Promise.all([
           import('./SwingDocumentContent'),
           import('../data/chapters/swingDocument'),
         ]);
-        const mod: LoadedChapterModule = { Content: SwingDocumentContent, dates: swingDates };
+        const mod: LoadedChapterModule = {
+          Content: SwingDocumentContent,
+          dates: swingDates,
+          quickAnswer: swingDocument.quickAnswer,
+          review: {
+            sources: swingSources,
+            interpretation: 'The three-candle rule and swing hierarchy are stated study conventions. Protected and weak labels describe selected structural roles; they do not reveal resting orders, prove institutional motives or guarantee a hold or break.',
+          },
+          quizzes: mapQuiz(swingQuizzes, 'swing-7-v1'),
+        };
         registry.set(chapterId, mod);
         return mod;
       }
       case 4: {
-        const [{ LiquidityDocumentContent, LiquidityRelatedLinks }, { liquidityDates }] = await Promise.all([
+        const [{ LiquidityDocumentContent, LiquidityRelatedLinks }, { liquidityDates, liquidityDocument, liquiditySources, liquidityQuizzes }] = await Promise.all([
           import('./LiquidityDocumentContent'),
           import('../data/chapters/liquidityDocument'),
         ]);
@@ -98,12 +138,18 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
           Content: LiquidityDocumentContent,
           RelatedLinks: LiquidityRelatedLinks,
           dates: liquidityDates,
+          quickAnswer: liquidityDocument.quickAnswer,
+          review: {
+            sources: liquiditySources,
+            interpretation: 'All example prices and quantities are invented. The displayed books are teaching snapshots, not live market data.',
+          },
+          quizzes: mapQuiz(liquidityQuizzes, 'liquidity-4-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 3: {
-        const [{ OrderBookContent, OrderBookRelatedLinks }, { orderBookDates }] = await Promise.all([
+        const [{ OrderBookContent, OrderBookRelatedLinks }, { orderBookDates, orderBookDocument, orderBookSources, orderBookQuizzes }] = await Promise.all([
           import('./OrderBookContent'),
           import('../data/chapters/orderBookLesson'),
         ]);
@@ -111,12 +157,18 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
           Content: OrderBookContent,
           RelatedLinks: OrderBookRelatedLinks,
           dates: orderBookDates,
+          quickAnswer: orderBookDocument.quickAnswer,
+          review: {
+            sources: orderBookSources,
+            interpretation: 'All example prices, book snapshots, OBI scores, and auction sizes in this chapter are illustrative synthetic teaching figures, not historical trades or live venue quotes. Cancellation of resting liquidity never establishes unlawful intent by itself.',
+          },
+          quizzes: mapQuiz(orderBookQuizzes, 'order-book-3-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 33: {
-        const [{ MarketMakerContent, MarketMakerRelatedLinks }, { marketMakerDates, marketMakerDocument }] = await Promise.all([
+        const [{ MarketMakerContent, MarketMakerRelatedLinks }, { marketMakerDates, marketMakerDocument, marketMakerQuizzes }] = await Promise.all([
           import('./MarketMakerContent'),
           import('../data/chapters/marketMakerLesson'),
         ]);
@@ -130,12 +182,13 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: `rr-section-${i}`,
           })),
           quickAnswer: marketMakerDocument.quickAnswer,
+          quizzes: mapQuiz(marketMakerQuizzes, 'market-maker-33-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 36: {
-        const [{ Model2022Content, Model2022RelatedLinks }, { model2022Dates, model2022Document }] = await Promise.all([
+        const [{ Model2022Content, Model2022RelatedLinks }, { model2022Dates, model2022Document, model2022Sources, model2022Quizzes }] = await Promise.all([
           import('./Model2022Content'),
           import('../data/chapters/model2022Lesson'),
         ]);
@@ -149,12 +202,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: `rr-section-${i}`,
           })),
           quickAnswer: model2022Document.quickAnswer,
+          review: {
+            sources: model2022Sources,
+            interpretation: 'All synthetic NQ-style 2022 sequences, Killzone clocks, OTE calculations, and stick-figure illustrations in this chapter are educational diagrams, not live market quotes, historical fills, or guaranteed setups. Completing every condition filters chart study; it never predicts profits.',
+          },
+          quizzes: mapQuiz(model2022Quizzes, 'model-2022-36-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 55: {
-        const [{ SuspensionReaperContent, SuspensionReaperRelatedLinks }, { suspensionReaperDates, suspensionReaperDocument }] = await Promise.all([
+        const [{ SuspensionReaperContent, SuspensionReaperRelatedLinks }, { suspensionReaperDates, suspensionReaperDocument, suspensionReaperSources, suspensionReaperQuizzes }] = await Promise.all([
           import('./SuspensionReaperContent'),
           import('../data/chapters/suspensionReaperLesson'),
         ]);
@@ -168,12 +226,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: `rr-section-${i}`,
           })),
           quickAnswer: suspensionReaperDocument.quickAnswer,
+          review: {
+            sources: suspensionReaperSources,
+            interpretation: 'All synthetic NQ and EUR/USD Suspension Block candles, Reaper IFVG overlaps, futures contract drift examples, and stick-figure comics in this chapter are illustrative chart-geometry studies, not live quotes or trading promises. Body gaps never guarantee a bounce or disclose participant intent.',
+          },
+          quizzes: mapQuiz(suspensionReaperQuizzes, 'sr-55-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 56: {
-        const [{ RdrbContent, RdrbRelatedLinks }, { rdrbDates, rdrbDocument }] = await Promise.all([
+        const [{ RdrbContent, RdrbRelatedLinks }, { rdrbDates, rdrbDocument, rdrbSources, rdrbQuizzes }] = await Promise.all([
           import('./RdrbContent'),
           import('../data/chapters/rdrbLesson'),
         ]);
@@ -187,12 +250,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: `rr-section-${i}`,
           })),
           quickAnswer: rdrbDocument.quickAnswer,
+          review: {
+            sources: rdrbSources,
+            interpretation: 'All synthetic NQ and EUR/USD BPR examples, RDRB visit timelines, Enigma 1.25x projections, and stick-figure comics in this chapter are illustrative chart-geometry studies, not live quotes or guaranteed outcomes.',
+          },
+          quizzes: mapQuiz(rdrbQuizzes, 'rdrb-56-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 59: {
-        const [{ PdArrayContent, PdArrayRelatedLinks }, { pdArrayDates, pdArrayDocument }] = await Promise.all([
+        const [{ PdArrayContent, PdArrayRelatedLinks }, { pdArrayDates, pdArrayDocument, pdArraySources, pdArrayQuizzes }] = await Promise.all([
           import('./PdArrayContent'),
           import('../data/chapters/pdArrayLesson'),
         ]);
@@ -206,12 +274,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: `rr-section-${i}`,
           })),
           quickAnswer: pdArrayDocument.quickAnswer,
+          review: {
+            sources: pdArraySources,
+            interpretation: 'All synthetic Dealing Range quadrants, 9-array ladders, Suspension vs. Wick FVG dissections, and MTF fractal diagrams in this chapter are illustrative chart-geometry studies, not live quotes or trading promises. Anchoring a lookback requires judgment and never predicts future returns.',
+          },
+          quizzes: mapQuiz(pdArrayQuizzes, 'pd-array-59-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 1011: {
-        const [{ TrendRangeContent, TrendRangeRelatedLinks }, { trendRangeDates, trendRangeDocument }] =
+        const [{ TrendRangeContent, TrendRangeRelatedLinks }, { trendRangeDates, trendRangeDocument, trendRangeSources, trendRangeQuizzes }] =
           await Promise.all([
             import('./TrendRangeContent'),
             import('../data/chapters/trendRangeLesson'),
@@ -226,12 +299,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: `rr-section-${i}`,
           })),
           quickAnswer: trendRangeDocument.quickAnswer,
+          review: {
+            sources: trendRangeSources,
+            interpretation: 'All synthetic trend/range state machines and NQ/Asia blueprints are educational chart-reference studies, not live quotes or trade recommendations.',
+          },
+          quizzes: mapQuiz(trendRangeQuizzes, 'tr-1011-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 11: {
-        const [{ MssContent, MssRelatedLinks }, { mssDates, mssDocument }] =
+        const [{ MssContent, MssRelatedLinks }, { mssDates, mssDocument, mssSources }] =
           await Promise.all([
             import('./MssContent'),
             import('../data/chapters/mssLesson'),
@@ -246,12 +324,16 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: `rr-section-${i}`,
           })),
           quickAnswer: mssDocument.quickAnswer,
+          review: {
+            sources: mssSources,
+            interpretation: 'All synthetic MSS displacement engines and FVG retest diagrams are educational chart-reference studies, not live quotes or trade recommendations.',
+          },
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 1015: {
-        const [{ BosChochMssContent, BosChochMssRelatedLinks }, { bosChochMssDates, bosChochMssDocument }] =
+        const [{ BosChochMssContent, BosChochMssRelatedLinks }, { bosChochMssDates, bosChochMssDocument, bosChochMssSources, bosChochMssQuizzes }] =
           await Promise.all([
             import('./BosChochMssContent'),
             import('../data/chapters/bosChochMssLesson'),
@@ -266,12 +348,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: `rr-section-${i}`,
           })),
           quickAnswer: bosChochMssDocument.quickAnswer,
+          review: {
+            sources: bosChochMssSources,
+            interpretation: 'All synthetic BOS/CHoCH/MSS comparators and NQ/NY blueprints are educational chart-reference studies, not live quotes or trade recommendations.',
+          },
+          quizzes: mapQuiz(bosChochMssQuizzes, 'bcm-1015-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 1016: {
-        const [{ DealingRangeContent, DealingRangeRelatedLinks }, { dealingRangeDates, dealingRangeDocument }] =
+        const [{ DealingRangeContent, DealingRangeRelatedLinks }, { dealingRangeDates, dealingRangeDocument, dealingRangeSources, dealingRangeQuizzes }] =
           await Promise.all([
             import('./DealingRangeContent'),
             import('../data/chapters/dealingRangeLesson'),
@@ -286,12 +373,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: `rr-section-${i}`,
           })),
           quickAnswer: dealingRangeDocument.quickAnswer,
+          review: {
+            sources: dealingRangeSources,
+            interpretation: 'All synthetic dealing-range cubes, quadrant calculators, and NQ/EURUSD blueprints are educational chart-reference studies, not live quotes or trade recommendations.',
+          },
+          quizzes: mapQuiz(dealingRangeQuizzes, 'dr-1016-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 1017: {
-        const [{ BslSslContent, BslSslRelatedLinks }, { bslSslDates, bslSslDocument }] =
+        const [{ BslSslContent, BslSslRelatedLinks }, { bslSslDates, bslSslDocument, bslSslSources, bslSslQuizzes }] =
           await Promise.all([
             import('./BslSslContent'),
             import('../data/chapters/bslSslLesson'),
@@ -306,12 +398,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: `rr-section-${i}`,
           })),
           quickAnswer: bslSslDocument.quickAnswer,
+          review: {
+            sources: bslSslSources,
+            interpretation: 'All synthetic BSL/SSL towers, NQ/EURUSD diagrams, and distance calculators are educational chart-reference studies, not live quotes or trade recommendations.',
+          },
+          quizzes: mapQuiz(bslSslQuizzes, 'bsl-1017-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 1018: {
-        const [{ EqhEqlContent, EqhEqlRelatedLinks }, { eqhEqlDates, eqhEqlDocument }] =
+        const [{ EqhEqlContent, EqhEqlRelatedLinks }, { eqhEqlDates, eqhEqlDocument, eqhEqlSources, eqhEqlQuizzes }] =
           await Promise.all([
             import('./EqhEqlContent'),
             import('../data/chapters/eqhEqlLesson'),
@@ -326,12 +423,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: `rr-section-${i}`,
           })),
           quickAnswer: eqhEqlDocument.quickAnswer,
+          review: {
+            sources: eqhEqlSources,
+            interpretation: 'All synthetic EQH/EQL tolerance bands, cluster scores, and NQ/XAUUSD diagrams are educational chart-reference studies, not live quotes or trade recommendations.',
+          },
+          quizzes: mapQuiz(eqhEqlQuizzes, 'eq-1018-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 1019: {
-        const [{ SweepHuntContent, SweepHuntRelatedLinks }, { sweepHuntDates, sweepHuntDocument }] =
+        const [{ SweepHuntContent, SweepHuntRelatedLinks }, { sweepHuntDates, sweepHuntDocument, sweepHuntSources, sweepHuntQuizzes }] =
           await Promise.all([
             import('./SweepHuntContent'),
             import('../data/chapters/sweepHuntLesson'),
@@ -346,12 +448,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: `rr-section-${i}`,
           })),
           quickAnswer: sweepHuntDocument.quickAnswer,
+          review: {
+            sources: sweepHuntSources,
+            interpretation: 'All synthetic sweep-vs-stop-hunt engines, slippage calculators, and ES/CPI diagrams are educational chart-reference studies, not live quotes or trade recommendations.',
+          },
+          quizzes: mapQuiz(sweepHuntQuizzes, 'sh-1019-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 18: {
-        const [{ LiquidityRunContent, LiquidityRunRelatedLinks }, { liquidityRunDates, liquidityRunDocument }] =
+        const [{ LiquidityRunContent, LiquidityRunRelatedLinks }, { liquidityRunDates, liquidityRunDocument, liquidityRunSources, liquidityRunQuizzes }] =
           await Promise.all([
             import('./LiquidityRunContent'),
             import('../data/chapters/liquidityRunLesson'),
@@ -366,12 +473,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: `rr-section-${i}`,
           })),
           quickAnswer: liquidityRunDocument.quickAnswer,
+          review: {
+            sources: liquidityRunSources,
+            interpretation: 'All synthetic NQ and EUR/USD liquidity engineering maps, LRLR/HRLR corridor scores, and stick-figure stories are educational chart-reference studies, not live quotes or trade recommendations.',
+          },
+          quizzes: mapQuiz(liquidityRunQuizzes, 'lr-18-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 60: {
-        const [{ TurtleSoupContent, TurtleSoupRelatedLinks }, { turtleSoupDates, turtleSoupDocument }] =
+        const [{ TurtleSoupContent, TurtleSoupRelatedLinks }, { turtleSoupDates, turtleSoupDocument, turtleSoupSources, turtleSoupQuizzes }] =
           await Promise.all([
             import('./TurtleSoupContent'),
             import('../data/chapters/turtleSoupLesson'),
@@ -386,12 +498,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: `rr-section-${i}`,
           })),
           quickAnswer: turtleSoupDocument.quickAnswer,
+          review: {
+            sources: turtleSoupSources,
+            interpretation: 'All synthetic 110–112 Rejection Block examples, NQ/EURUSD Turtle Soup presets, and stick-figure stories are educational chart-geometry studies, not live quotes or trade recommendations.',
+          },
+          quizzes: mapQuiz(turtleSoupQuizzes, 'ts-60-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 1023: {
-        const [{ DolContent, DolRelatedLinks }, { drawOnLiquidityDates, drawOnLiquidityDocument }] =
+        const [{ DolContent, DolRelatedLinks }, { drawOnLiquidityDates, drawOnLiquidityDocument, drawOnLiquiditySources, drawOnLiquidityQuizzes }] =
           await Promise.all([
             import('./DolContent'),
             import('../data/chapters/drawOnLiquidityLesson'),
@@ -406,12 +523,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: `rr-section-${i}`,
           })),
           quickAnswer: drawOnLiquidityDocument.quickAnswer,
+          review: {
+            sources: drawOnLiquiditySources,
+            interpretation: 'All synthetic EUR/USD and NQ Draw on Liquidity maps, priority scores, and stick-figure stories are educational chart-reference illustrations, not live quotes or trade recommendations.',
+          },
+          quizzes: mapQuiz(drawOnLiquidityQuizzes, 'dol-1023-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 1024: {
-        const [{ HtfLiquidityContent, HtfLiquidityRelatedLinks }, { htfLiquidityDates, htfLiquidityDocument }] =
+        const [{ HtfLiquidityContent, HtfLiquidityRelatedLinks }, { htfLiquidityDates, htfLiquidityDocument, htfLiquiditySources, htfLiquidityQuizzes }] =
           await Promise.all([
             import('./HtfLiquidityContent'),
             import('../data/chapters/htfLiquidityLesson'),
@@ -426,12 +548,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: `rr-section-${i}`,
           })),
           quickAnswer: htfLiquidityDocument.quickAnswer,
+          review: {
+            sources: htfLiquiditySources,
+            interpretation: 'All synthetic NQ, EUR/USD, and XAU/USD HTF liquidity maps, dealing-range calculations, and stick-figure stories are educational chart-reference illustrations, not live quotes or trade recommendations.',
+          },
+          quizzes: mapQuiz(htfLiquidityQuizzes, 'htf-liquidity-1024-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 1034: {
-        const [{ OteContent, OteRelatedLinks }, { oteDates, oteDocument }] = await Promise.all([
+        const [{ OteContent, OteRelatedLinks }, { oteDates, oteDocument, oteSources, oteQuizzes }] = await Promise.all([
           import('./OteContent'),
           import('../data/chapters/oteLesson'),
         ]);
@@ -445,12 +572,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: `rr-section-${i}`,
           })),
           quickAnswer: oteDocument.quickAnswer,
+          review: {
+            sources: oteSources,
+            interpretation: 'All synthetic NQ and EUR/USD OTE examples, Fibonacci grids, and stick-figure stories are educational range-arithmetic illustrations, not live quotes or trade recommendations.',
+          },
+          quizzes: mapQuiz(oteQuizzes, 'ote-1034-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 1031: {
-        const [{ MitigationDocumentContent, MitigationRelatedLinks }, { mitigationDates }] = await Promise.all([
+        const [{ MitigationDocumentContent, MitigationRelatedLinks }, { mitigationDates, mitigationDocument, mitigationSources, mitigationQuizzes }] = await Promise.all([
           import('./MitigationDocumentContent'),
           import('../data/chapters/mitigationDocument'),
         ]);
@@ -458,30 +590,56 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
           Content: MitigationDocumentContent,
           RelatedLinks: MitigationRelatedLinks,
           dates: mitigationDates,
+          quickAnswer: mitigationDocument.quickAnswer,
+          review: {
+            sources: mitigationSources,
+            interpretation: mitigationDocument.sections[4].blocks[0].text!,
+          },
+          quizzes: mapQuiz(mitigationQuizzes, 'mitigation-1031-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 1: {
-        const [{ PriceMovementContent }, { priceMovementDates }] = await Promise.all([
+        const [{ PriceMovementContent }, { priceMovementDates, priceMovementLesson, priceMovementSources, priceMovementQuizzes }] = await Promise.all([
           import('./PriceMovementContent'),
           import('../data/chapters/priceMovementLesson'),
         ]);
-        const mod: LoadedChapterModule = { Content: PriceMovementContent, dates: priceMovementDates };
+        const mod: LoadedChapterModule = {
+          Content: PriceMovementContent,
+          dates: priceMovementDates,
+          quickAnswer: priceMovementLesson.quickAnswer[0],
+          review: {
+            sources: priceMovementSources,
+            interpretation: 'A chart records price behaviour, not every participant’s orders or motives. The three lenses and five-question analyser are teaching aids, not causal tests or performance models. Separate observed evidence, plausible explanations and unknowns.',
+          },
+          quizzes: mapQuiz(priceMovementQuizzes, 'price-movement-1-v1'),
+        };
         registry.set(chapterId, mod);
         return mod;
       }
       case 13: {
-        const [{ FvgDocumentContent }, { fvgDocumentDates }] = await Promise.all([
+        const [{ FvgDocumentContent }, { fvgDocumentDates, fvgDocument }, deliveryQuizzesMod] = await Promise.all([
           import('./FvgDocumentContent'),
           import('../data/chapters/fvgDocument'),
+          import('../data/chapters/deliveryQuizzes.json'),
         ]);
-        const mod: LoadedChapterModule = { Content: FvgDocumentContent, dates: fvgDocumentDates };
+        const raw = (deliveryQuizzesMod.default as Record<string, Omit<ChapterQuizQuestion, 'id'>[]>)['13'] ?? [];
+        const mod: LoadedChapterModule = {
+          Content: FvgDocumentContent,
+          dates: fvgDocumentDates,
+          quickAnswer: fvgDocument.quickAnswer,
+          review: {
+            sources: [curriculumSources.gaps, r[4], r[24], curriculumSources.stops],
+            interpretation: 'Wick boundaries and CE can be calculated. Range anchors, displacement filters, observation windows and the definition of a successful reaction require stated choices. Geometry alone does not establish a trading edge.',
+          },
+          quizzes: mapQuiz(raw, 'delivery-13-edition-1', 13),
+        };
         registry.set(chapterId, mod);
         return mod;
       }
       case 15: {
-        const [{ OrderBlockLessonContent, OrderBlockRelatedLinks }, { orderBlockDates, orderBlockDocument }] =
+        const [{ OrderBlockLessonContent, OrderBlockRelatedLinks }, { orderBlockDates, orderBlockDocument, orderBlockSources, orderBlockQuizzes }] =
           await Promise.all([
             import('./OrderBlockLessonContent'),
             import('../data/chapters/orderBlockLesson'),
@@ -496,12 +654,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: sec.faqs?.length ? 'order-block-faq' : `rr-section-${i}`,
           })),
           quickAnswer: orderBlockDocument.quickAnswer,
+          review: {
+            sources: [curriculumSources.orderBlocks2022, r[18], curriculumSources.stops, ...orderBlockSources],
+            interpretation: 'Selecting one candle or a consecutive run changes the reference. Opening, body, and full-wick boundaries must be labelled before calculating mean threshold. OHLC never identifies actual institutional inventory or guarantees a hold.',
+          },
+          quizzes: mapQuiz(orderBlockQuizzes, 'order-block-15-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 16: {
-        const [{ BreakerBlockContent, BreakerBlockRelatedLinks }, { breakerBlockDates, breakerBlockDocument }] =
+        const [{ BreakerBlockContent, BreakerBlockRelatedLinks }, { breakerBlockDates, breakerBlockDocument, breakerBlockSources, breakerBlockQuizzes }] =
           await Promise.all([
             import('./BreakerBlockContent'),
             import('../data/chapters/breakerBlockLesson'),
@@ -516,12 +679,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: sec.faqs?.length ? 'breaker-block-faq' : `rr-section-${i}`,
           })),
           quickAnswer: breakerBlockDocument.quickAnswer,
+          review: {
+            sources: [curriculumSources.breaker2022, curriculumSources.blocks, curriculumSources.gaps, curriculumSources.stops, ...breakerBlockSources],
+            interpretation: 'All synthetic EUR/USD and NQ Breaker Block sequences, Unicorn overlaps, 3D candlestick scenes, and stick-figure illustrations are educational chart-geometry models, not live market quotes or guaranteed reversals.',
+          },
+          quizzes: mapQuiz(breakerBlockQuizzes, 'breaker-16-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 45: {
-        const [{ BreadButterLessonContent, BreadButterRelatedLinks }, { breadButterDates, breadButterDocument }] =
+        const [{ BreadButterLessonContent, BreadButterRelatedLinks }, { breadButterDates, breadButterDocument, breadButterSources, breadButterQuizzes }] =
           await Promise.all([
             import('./BreadButterLessonContent'),
             import('../data/chapters/breadButterLesson'),
@@ -536,12 +704,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: sec.faqs?.length ? 'bread-butter-faq' : `rr-section-${i}`,
           })),
           quickAnswer: breadButterDocument.quickAnswer,
+          review: {
+            sources: [curriculumSources.twentyPipsCore, curriculumSources.routineCore, curriculumSources.reversalsCore, ...breadButterSources],
+            interpretation: 'All synthetic EUR/USD, GBP/USD, and MNQ consolidation boxes, 20-pip arithmetic tables, 3D range-sweep models, and stick-figure stories are educational chart-geometry studies, not live quotes or daily profit schedules.',
+          },
+          quizzes: mapQuiz(breadButterQuizzes, 'bread-butter-45-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 53: {
-        const [{ VenomLessonContent, VenomRelatedLinks }, { venomModelDates, venomModelDocument }] =
+        const [{ VenomLessonContent, VenomRelatedLinks }, { venomModelDates, venomModelDocument, venomModelSources, venomModelQuizzes }] =
           await Promise.all([
             import('./VenomLessonContent'),
             import('../data/chapters/venomModelLesson'),
@@ -556,12 +729,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: sec.faqs?.length ? 'venom-model-faq' : `rr-section-${i}`,
           })),
           quickAnswer: venomModelDocument.quickAnswer,
+          review: {
+            sources: [curriculumSources.venom2025, curriculumSources.clock, curriculumSources.stops, ...venomModelSources],
+            interpretation: 'All synthetic NQ and ES 08:00–09:30 NY opening-range boxes, sweep-and-fang diagrams, 3D candlestick scenes, and stick-figure stories are educational chart-geometry models, not live quotes or guaranteed setups.',
+          },
+          quizzes: mapQuiz(venomModelQuizzes, 'venom-53-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 2: {
-        const [{ OrderMatchingContent, OrderMatchingRelatedLinks }, { orderMatchingDates, orderMatchingDocument }] =
+        const [{ OrderMatchingContent, OrderMatchingRelatedLinks }, { orderMatchingDates, orderMatchingDocument, orderMatchingSources }] =
           await Promise.all([
             import('./OrderMatchingContent'),
             import('../data/chapters/orderMatchingLesson'),
@@ -576,12 +754,16 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: sec.number === 9 ? 'order-matching-faq' : `rr-section-${i}`,
           })),
           quickAnswer: orderMatchingDocument.quickAnswer,
+          review: {
+            sources: orderMatchingSources,
+            interpretation: 'All example prices and quantities are invented. The displayed books are teaching snapshots, not live market data.',
+          },
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 5: {
-        const [{ DisplacementContent, DisplacementRelatedLinks }, { displacementDates, displacementDocument }] =
+        const [{ DisplacementContent, DisplacementRelatedLinks }, { displacementDates, displacementDocument, displacementSources }] =
           await Promise.all([
             import('./DisplacementContent'),
             import('../data/chapters/displacementLesson'),
@@ -596,15 +778,20 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: sec.number === 8 ? 'displacement-faq' : `rr-section-${i}`,
           })),
           quickAnswer: displacementDocument.quickAnswer,
+          review: {
+            sources: displacementSources,
+            interpretation: 'All example prices and quantities are invented. The displayed books are teaching snapshots, not live market data.',
+          },
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 1006: {
-        const [{ CandlestickBasicsContent, CandlestickBasicsRelatedLinks }, { candlestickBasicsDates, candlestickBasicsDocument }] =
+        const [{ CandlestickBasicsContent, CandlestickBasicsRelatedLinks }, { candlestickBasicsDates, candlestickBasicsDocument, candlestickBasicsSources }, { inlineLessonQuizzes }] =
           await Promise.all([
             import('./CandlestickBasicsContent'),
             import('../data/chapters/candlestickBasicsLesson'),
+            import('../data/chapters/inlineLessonQuizzes'),
           ]);
         const mod: LoadedChapterModule = {
           Content: CandlestickBasicsContent,
@@ -616,15 +803,21 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: sec.number === 8 ? 'candlestick-basics-faq' : `rr-section-${i}`,
           })),
           quickAnswer: candlestickBasicsDocument.quickAnswer,
+          review: {
+            sources: candlestickBasicsSources,
+            interpretation: 'All example prices and quantities are invented. The displayed books are teaching snapshots, not live market data.',
+          },
+          quizzes: inlineLessonQuizzes[1006],
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 1007: {
-        const [{ FeedDifferencesContent, FeedDifferencesRelatedLinks }, { feedDifferencesDates, feedDifferencesDocument }] =
+        const [{ FeedDifferencesContent, FeedDifferencesRelatedLinks }, { feedDifferencesDates, feedDifferencesDocument, feedDifferencesSources }, { inlineLessonQuizzes }] =
           await Promise.all([
             import('./FeedDifferencesContent'),
             import('../data/chapters/feedDifferencesLesson'),
+            import('../data/chapters/inlineLessonQuizzes'),
           ]);
         const mod: LoadedChapterModule = {
           Content: FeedDifferencesContent,
@@ -636,15 +829,21 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: sec.number === 8 ? 'feed-differences-faq' : `rr-section-${i}`,
           })),
           quickAnswer: feedDifferencesDocument.quickAnswer,
+          review: {
+            sources: feedDifferencesSources,
+            interpretation: 'All example prices and quantities are invented. The displayed books are teaching snapshots, not live market data.',
+          },
+          quizzes: inlineLessonQuizzes[1007],
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 1008: {
-        const [{ ChartSetupContent, ChartSetupRelatedLinks }, { chartSetupDates, chartSetupDocument }] =
+        const [{ ChartSetupContent, ChartSetupRelatedLinks }, { chartSetupDates, chartSetupDocument, chartSetupSources }, { inlineLessonQuizzes }] =
           await Promise.all([
             import('./ChartSetupContent'),
             import('../data/chapters/chartSetupLesson'),
+            import('../data/chapters/inlineLessonQuizzes'),
           ]);
         const mod: LoadedChapterModule = {
           Content: ChartSetupContent,
@@ -656,12 +855,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: sec.number === 8 ? 'chart-setup-faq' : `rr-section-${i}`,
           })),
           quickAnswer: chartSetupDocument.quickAnswer,
+          review: {
+            sources: chartSetupSources,
+            interpretation: 'All example prices and quantities are invented. The displayed books are teaching snapshots, not live market data.',
+          },
+          quizzes: inlineLessonQuizzes[1008],
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 57: {
-        const [{ SickSisterLessonContent, SickSisterRelatedLinks }, { sickSisterDates, sickSisterDocument }] =
+        const [{ SickSisterLessonContent, SickSisterRelatedLinks }, { sickSisterDates, sickSisterDocument, sickSisterSources, sickSisterInterpretation, sickSisterQuizzes }] =
           await Promise.all([
             import('./SickSisterLessonContent'),
             import('../data/chapters/sickSisterLesson'),
@@ -676,15 +880,21 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: sec.faqs?.length ? 'sick-sister-faq' : `rr-section-${i}`,
           })),
           quickAnswer: sickSisterDocument.quickAnswer,
+          review: {
+            sources: sickSisterSources,
+            interpretation: sickSisterInterpretation,
+          },
+          quizzes: mapQuiz(sickSisterQuizzes, 'sick-sister-57-v1'),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 1025: {
-        const [{ ImbalanceRebalancingContent, ImbalanceRebalancingRelatedLinks }, { imbalanceRebalancingDates, imbalanceRebalancingDocument }] =
+        const [{ ImbalanceRebalancingContent, ImbalanceRebalancingRelatedLinks }, { imbalanceRebalancingDates, imbalanceRebalancingDocument, imbalanceRebalancingSources }, { inlineLessonQuizzes }] =
           await Promise.all([
             import('./ImbalanceRebalancingContent'),
             import('../data/chapters/imbalanceRebalancingLesson'),
+            import('../data/chapters/inlineLessonQuizzes'),
           ]);
         const mod: LoadedChapterModule = {
           Content: ImbalanceRebalancingContent,
@@ -696,15 +906,21 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: sec.number === 9 ? 'imbalance-rebalancing-faq' : `rr-section-${i}`,
           })),
           quickAnswer: imbalanceRebalancingDocument.quickAnswer,
+          review: {
+            sources: imbalanceRebalancingSources,
+            interpretation: 'All synthetic EUR/USD and NQ imbalance intervals, 50% CE midpoints, and BPR overlaps are educational chart-geometry models, not live quotes or guaranteed fill schedules.',
+          },
+          quizzes: inlineLessonQuizzes[1025],
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 1027: {
-        const [{ VolumeImbalanceContent, VolumeImbalanceRelatedLinks }, { volumeImbalanceDates, volumeImbalanceDocument }] =
+        const [{ VolumeImbalanceContent, VolumeImbalanceRelatedLinks }, { volumeImbalanceDates, volumeImbalanceDocument, volumeImbalanceSources }, { inlineLessonQuizzes }] =
           await Promise.all([
             import('./VolumeImbalanceContent'),
             import('../data/chapters/volumeImbalanceLesson'),
+            import('../data/chapters/inlineLessonQuizzes'),
           ]);
         const mod: LoadedChapterModule = {
           Content: VolumeImbalanceContent,
@@ -716,16 +932,23 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: sec.number === 9 ? 'volume-imbalance-faq' : `rr-section-${i}`,
           })),
           quickAnswer: volumeImbalanceDocument.quickAnswer,
+          review: {
+            sources: volumeImbalanceSources,
+            interpretation: 'All synthetic NQ, ES, and Spot FX body-gap, NWOG/NDOG, and Suspension Block examples are educational OHLC studies, not exchange depth feeds or predictive guarantees.',
+          },
+          quizzes: inlineLessonQuizzes[1027],
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 14: {
-        const [{ InverseFvgContent, InverseFvgRelatedLinks }, { inverseFvgDates, inverseFvgDocument }] =
+        const [{ InverseFvgContent, InverseFvgRelatedLinks }, { inverseFvgDates, inverseFvgDocument, inverseFvgSources }, deliveryQuizzesMod] =
           await Promise.all([
             import('./InverseFvgContent'),
             import('../data/chapters/inverseFvgLesson'),
+            import('../data/chapters/deliveryQuizzes.json'),
           ]);
+        const raw = (deliveryQuizzesMod.default as Record<string, Omit<ChapterQuizQuestion, 'id'>[]>)['14'] ?? [];
         const mod: LoadedChapterModule = {
           Content: InverseFvgContent,
           RelatedLinks: InverseFvgRelatedLinks,
@@ -736,12 +959,17 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: sec.number === 9 ? 'ifvg-faq' : `rr-section-${i}`,
           })),
           quickAnswer: inverseFvgDocument.quickAnswer,
+          review: {
+            sources: [curriculumSources.gaps, curriculumSources.stops, ...inverseFvgSources],
+            interpretation: 'This lesson uses explicit closing conditions for role reversal. A wick-only test and a whole-body test are different conventions. Retest timing, expiry and trade execution remain separate from that classification.',
+          },
+          quizzes: mapQuiz(raw, 'delivery-14-edition-1', 14),
         };
         registry.set(chapterId, mod);
         return mod;
       }
       case 1036: {
-        const [{ PdArraysComparedContent, PdArraysComparedRelatedLinks }, { pdArraysComparedDates, pdArraysComparedDocument }] =
+        const [{ PdArraysComparedContent, PdArraysComparedRelatedLinks }, { pdArraysComparedDates, pdArraysComparedDocument, pdArraysComparedSources, pdArraysComparedQuizzes }] =
           await Promise.all([
             import('./PdArraysComparedContent'),
             import('../data/chapters/pdArraysComparedLesson'),
@@ -756,6 +984,11 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: sec.number === 9 ? 'pd-arrays-compared-faq' : `rr-section-${i}`,
           })),
           quickAnswer: pdArraysComparedDocument.quickAnswer,
+          review: {
+            sources: pdArraysComparedSources,
+            interpretation: 'All synthetic Dealing Range, FVG, Order Block, Breaker, IFVG, and Unicorn overlap examples are educational comparison studies, never predictive signals or proof of institutional inventory.',
+          },
+          quizzes: mapQuiz(pdArraysComparedQuizzes, 'pac-1036-v1'),
         };
         registry.set(chapterId, mod);
         return mod;

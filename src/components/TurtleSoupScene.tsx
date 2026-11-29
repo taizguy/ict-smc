@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import * as THREE from 'three';
+import type * as ThreeNS from 'three';
 import { Compass, Pause, Play, RotateCcw, Sparkles } from 'lucide-react';
+import { useInViewOnce } from '../hooks/useInViewOnce';
 import { useTranslation } from '../i18n/TranslationProvider';
 
 type SoupBranch = 'bearish-sweep' | 'bullish-sweep' | 'true-breakout';
@@ -42,6 +43,7 @@ const branchConfig: Record<
 export function TurtleSoupScene({ staticOnly = false }: { staticOnly?: boolean }) {
   const { t } = useTranslation();
   const mountRef = useRef<HTMLDivElement | null>(null);
+  const inView = useInViewOnce(mountRef, staticOnly);
   const [branch, setBranch] = useState<SoupBranch>('bearish-sweep');
   const [cameraMode, setCameraMode] = useState<CameraMode>('trap');
   const [playing, setPlaying] = useState(false);
@@ -58,142 +60,149 @@ export function TurtleSoupScene({ staticOnly = false }: { staticOnly?: boolean }
   progRef.current = progress;
 
   useEffect(() => {
-    if (staticOnly || !mountRef.current) return;
+    if (staticOnly || !inView || !mountRef.current) return;
     const container = mountRef.current;
-    let renderer: THREE.WebGLRenderer | null = null;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    } catch {
-      return;
-    }
-
-    const width = container.clientWidth || 680;
     const height = 340;
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    container.innerHTML = '';
-    container.appendChild(renderer.domElement);
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(4.8, 2.4, 6.6);
-    camera.lookAt(0, 0.1, 0);
-
-    scene.add(new THREE.AmbientLight(0xffffff, 0.88));
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.92);
-    dirLight.position.set(4, 7, 5);
-    scene.add(dirLight);
-
-    // 110.0 Reference Trap Cage Plane
-    const trapGeo = new THREE.PlaneGeometry(7.2, 2.4);
-    const trapMesh = new THREE.Mesh(
-      trapGeo,
-      new THREE.MeshBasicMaterial({ color: 0xe11d48, transparent: true, opacity: 0.14, side: THREE.DoubleSide }),
-    );
-    trapMesh.rotation.x = Math.PI / 2;
-    trapMesh.position.y = 0.55;
-    scene.add(trapMesh);
-    const trapEdges = new THREE.LineSegments(
-      new THREE.EdgesGeometry(trapGeo),
-      new THREE.LineBasicMaterial({ color: 0xe11d48, transparent: true, opacity: 0.75 }),
-    );
-    trapEdges.rotation.x = Math.PI / 2;
-    trapEdges.position.y = 0.55;
-    scene.add(trapEdges);
-
-    // Rejection Block 110-111 Body Zone
-    const bodyGeo = new THREE.BoxGeometry(1.3, 0.45, 1.3);
-    const bodyMesh = new THREE.Mesh(
-      bodyGeo,
-      new THREE.MeshStandardMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.35 }),
-    );
-    bodyMesh.position.set(-0.75, 0.8, 0);
-    scene.add(bodyMesh);
-
-    const barGroup = new THREE.Group();
-    scene.add(barGroup);
-
-    const probe = new THREE.Mesh(
-      new THREE.SphereGeometry(0.16, 18, 18),
-      new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0x9f1239, emissiveIntensity: 0.35 }),
-    );
-    scene.add(probe);
-
-    const buildBars = (b: SoupBranch) => {
-      while (barGroup.children.length) barGroup.remove(barGroup.children[0]);
-      const ys = branchConfig[b].pathY;
-      ys.forEach((yVal, i) => {
-        const prev = i > 0 ? ys[i - 1] : yVal - 0.12;
-        const h = Math.max(0.2, Math.abs(yVal - prev) + 0.12);
-        const bull = yVal >= prev;
-        const box = new THREE.Mesh(
-          new THREE.BoxGeometry(0.32, h, 0.32),
-          new THREE.MeshStandardMaterial({ color: bull ? 0x10b981 : 0xe11d48, roughness: 0.35 }),
-        );
-        box.position.set(-3.0 + i * 0.75, (yVal + prev) / 2, 0);
-        barGroup.add(box);
-      });
-      (probe.material as THREE.MeshStandardMaterial).color.setHex(branchConfig[b].lineColor);
-    };
-
-    let lastBranch: SoupBranch = branchRef.current;
-    buildBars(lastBranch);
-
+    let cancelled = false;
     let rafId = 0;
-    let lastTime = performance.now();
+    let renderer: ThreeNS.WebGLRenderer | null = null;
+    let onResize: (() => void) | undefined;
 
-    const animate = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
-
-      if (branchRef.current !== lastBranch) {
-        lastBranch = branchRef.current;
-        buildBars(lastBranch);
+    import('three').then((THREE) => {
+      if (cancelled || !mountRef.current) return;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      } catch {
+        return;
       }
 
-      if (playingRef.current) {
-        const next = progRef.current + dt * 0.25;
-        const wrapped = next >= 1 ? 0 : next;
-        progRef.current = wrapped;
-        setProgress(wrapped);
-      }
+      const width = container.clientWidth || 680;
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
 
-      const ys = branchConfig[lastBranch].pathY;
-      const exactIdx = progRef.current * (ys.length - 1);
-      const lo = Math.floor(exactIdx);
-      const hi = Math.min(ys.length - 1, lo + 1);
-      const frac = exactIdx - lo;
-      const py = ys[lo] * (1 - frac) + ys[hi] * frac;
-      probe.position.set(-3.0 + exactIdx * 0.75, py, 0.32);
-
-      const targetCam =
-        camRef.current === 'ruler'
-          ? new THREE.Vector3(0, 0.25, 7.6)
-          : new THREE.Vector3(4.8, 2.4, 6.6);
-      camera.position.lerp(targetCam, 0.08);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+      camera.position.set(4.8, 2.4, 6.6);
       camera.lookAt(0, 0.1, 0);
 
-      renderer!.render(scene, camera);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.88));
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.92);
+      dirLight.position.set(4, 7, 5);
+      scene.add(dirLight);
+
+      // 110.0 Reference Trap Cage Plane
+      const trapGeo = new THREE.PlaneGeometry(7.2, 2.4);
+      const trapMesh = new THREE.Mesh(
+        trapGeo,
+        new THREE.MeshBasicMaterial({ color: 0xe11d48, transparent: true, opacity: 0.14, side: THREE.DoubleSide }),
+      );
+      trapMesh.rotation.x = Math.PI / 2;
+      trapMesh.position.y = 0.55;
+      scene.add(trapMesh);
+      const trapEdges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(trapGeo),
+        new THREE.LineBasicMaterial({ color: 0xe11d48, transparent: true, opacity: 0.75 }),
+      );
+      trapEdges.rotation.x = Math.PI / 2;
+      trapEdges.position.y = 0.55;
+      scene.add(trapEdges);
+
+      // Rejection Block 110-111 Body Zone
+      const bodyGeo = new THREE.BoxGeometry(1.3, 0.45, 1.3);
+      const bodyMesh = new THREE.Mesh(
+        bodyGeo,
+        new THREE.MeshStandardMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.35 }),
+      );
+      bodyMesh.position.set(-0.75, 0.8, 0);
+      scene.add(bodyMesh);
+
+      const barGroup = new THREE.Group();
+      scene.add(barGroup);
+
+      const probe = new THREE.Mesh(
+        new THREE.SphereGeometry(0.16, 18, 18),
+        new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0x9f1239, emissiveIntensity: 0.35 }),
+      );
+      scene.add(probe);
+
+      const buildBars = (b: SoupBranch) => {
+        while (barGroup.children.length) barGroup.remove(barGroup.children[0]);
+        const ys = branchConfig[b].pathY;
+        ys.forEach((yVal, i) => {
+          const prev = i > 0 ? ys[i - 1] : yVal - 0.12;
+          const h = Math.max(0.2, Math.abs(yVal - prev) + 0.12);
+          const bull = yVal >= prev;
+          const box = new THREE.Mesh(
+            new THREE.BoxGeometry(0.32, h, 0.32),
+            new THREE.MeshStandardMaterial({ color: bull ? 0x10b981 : 0xe11d48, roughness: 0.35 }),
+          );
+          box.position.set(-3.0 + i * 0.75, (yVal + prev) / 2, 0);
+          barGroup.add(box);
+        });
+        (probe.material as ThreeNS.MeshStandardMaterial).color.setHex(branchConfig[b].lineColor);
+      };
+
+      let lastBranch: SoupBranch = branchRef.current;
+      buildBars(lastBranch);
+
+      let lastTime = performance.now();
+
+      const animate = (now: number) => {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (branchRef.current !== lastBranch) {
+          lastBranch = branchRef.current;
+          buildBars(lastBranch);
+        }
+
+        if (playingRef.current) {
+          const next = progRef.current + dt * 0.25;
+          const wrapped = next >= 1 ? 0 : next;
+          progRef.current = wrapped;
+          setProgress(wrapped);
+        }
+
+        const ys = branchConfig[lastBranch].pathY;
+        const exactIdx = progRef.current * (ys.length - 1);
+        const lo = Math.floor(exactIdx);
+        const hi = Math.min(ys.length - 1, lo + 1);
+        const frac = exactIdx - lo;
+        const py = ys[lo] * (1 - frac) + ys[hi] * frac;
+        probe.position.set(-3.0 + exactIdx * 0.75, py, 0.32);
+
+        const targetCam =
+          camRef.current === 'ruler'
+            ? new THREE.Vector3(0, 0.25, 7.6)
+            : new THREE.Vector3(4.8, 2.4, 6.6);
+        camera.position.lerp(targetCam, 0.08);
+        camera.lookAt(0, 0.1, 0);
+
+        renderer!.render(scene, camera);
+        rafId = requestAnimationFrame(animate);
+      };
+
       rafId = requestAnimationFrame(animate);
-    };
 
-    rafId = requestAnimationFrame(animate);
-
-    const onResize = () => {
-      if (!container || !renderer) return;
-      const w = container.clientWidth || 680;
-      camera.aspect = w / height;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, height);
-    };
-    window.addEventListener('resize', onResize);
+      onResize = () => {
+        if (!container || !renderer) return;
+        const w = container.clientWidth || 680;
+        camera.aspect = w / height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, height);
+      };
+      window.addEventListener('resize', onResize);
+    });
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', onResize);
+      if (onResize) window.removeEventListener('resize', onResize);
       renderer?.dispose();
     };
-  }, [staticOnly]);
+  }, [staticOnly, inView]);
 
   const active = branchConfig[branch];
 

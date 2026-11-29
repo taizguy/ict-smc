@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import * as THREE from 'three';
+import type * as ThreeNS from 'three';
 import { Compass, Pause, Play, RotateCcw, Target } from 'lucide-react';
+import { useInViewOnce } from '../hooks/useInViewOnce';
 import { useTranslation } from '../i18n/TranslationProvider';
 
 type DolBranch = 'erl-pull' | 'irl-rebalance' | 'conflict';
@@ -46,6 +47,7 @@ const branchConfig: Record<
 export function DolScene({ staticOnly = false }: { staticOnly?: boolean }) {
   const { t } = useTranslation();
   const mountRef = useRef<HTMLDivElement | null>(null);
+  const inView = useInViewOnce(mountRef, staticOnly);
   const [branch, setBranch] = useState<DolBranch>('erl-pull');
   const [cameraMode, setCameraMode] = useState<CameraMode>('field');
   const [playing, setPlaying] = useState(false);
@@ -62,124 +64,131 @@ export function DolScene({ staticOnly = false }: { staticOnly?: boolean }) {
   pulseRef.current = pulse;
 
   useEffect(() => {
-    if (staticOnly || !mountRef.current) return;
+    if (staticOnly || !inView || !mountRef.current) return;
     const container = mountRef.current;
-    let renderer: THREE.WebGLRenderer | null = null;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    } catch {
-      return;
-    }
-
-    const width = container.clientWidth || 680;
     const height = 340;
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    container.innerHTML = '';
-    container.appendChild(renderer.domElement);
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 4.4, 6.4);
-    camera.lookAt(0, 0, 0);
-
-    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
-    dirLight.position.set(4, 7, 5);
-    scene.add(dirLight);
-
-    // Compass ring base
-    const ringGeo = new THREE.RingGeometry(2.1, 2.24, 48);
-    const ringMat = new THREE.MeshBasicMaterial({ color: 0x64748b, side: THREE.DoubleSide, transparent: true, opacity: 0.45 });
-    const ring = new THREE.Mesh(ringGeo, ringMat);
-    ring.rotation.x = Math.PI / 2;
-    scene.add(ring);
-
-    // ERL Beacon (Green pillar) and IRL Beacon (Violet pillar)
-    const erlBeacon = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.28, 0.34, 1.8, 20),
-      new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.35 }),
-    );
-    erlBeacon.position.set(2.4, 0.9, -0.8);
-    scene.add(erlBeacon);
-
-    const irlBeacon = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.26, 0.32, 1.2, 20),
-      new THREE.MeshStandardMaterial({ color: 0x8b5cf6, emissive: 0x6d28d9, emissiveIntensity: 0.35 }),
-    );
-    irlBeacon.position.set(-2.1, 0.6, 0.7);
-    scene.add(irlBeacon);
-
-    // Central Compass Needle Group
-    const needleGroup = new THREE.Group();
-    const cone = new THREE.Mesh(
-      new THREE.ConeGeometry(0.22, 1.55, 16),
-      new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.4 }),
-    );
-    cone.rotation.z = -Math.PI / 2;
-    cone.position.x = 0.85;
-    needleGroup.add(cone);
-
-    const hub = new THREE.Mesh(
-      new THREE.SphereGeometry(0.26, 18, 18),
-      new THREE.MeshStandardMaterial({ color: 0xf59e0b }),
-    );
-    needleGroup.add(hub);
-    needleGroup.position.y = 0.35;
-    scene.add(needleGroup);
-
+    let cancelled = false;
     let rafId = 0;
-    let lastTime = performance.now();
+    let renderer: ThreeNS.WebGLRenderer | null = null;
+    let onResize: (() => void) | undefined;
 
-    const animate = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
-
-      if (playingRef.current) {
-        const next = (pulseRef.current + dt * 2.2) % (Math.PI * 2);
-        pulseRef.current = next;
-        setPulse(next);
+    import('three').then((THREE) => {
+      if (cancelled || !mountRef.current) return;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      } catch {
+        return;
       }
 
-      const cfg = branchConfig[branchRef.current];
-      const wobble = branchRef.current === 'conflict' ? Math.sin(pulseRef.current * 2) * 0.65 : Math.sin(pulseRef.current) * 0.06;
-      const targetAngle = cfg.needleAngle + wobble;
-      needleGroup.rotation.y += (targetAngle - needleGroup.rotation.y) * 0.1;
+      const width = container.clientWidth || 680;
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
 
-      const scale = 1 + 0.08 * Math.sin(pulseRef.current * 2);
-      if (branchRef.current === 'erl-pull') erlBeacon.scale.set(scale, 1, scale);
-      else erlBeacon.scale.set(1, 1, 1);
-      if (branchRef.current === 'irl-rebalance') irlBeacon.scale.set(scale, 1, scale);
-      else irlBeacon.scale.set(1, 1, 1);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+      camera.position.set(0, 4.4, 6.4);
+      camera.lookAt(0, 0, 0);
 
-      const targetCam =
-        cameraModeRef.current === 'topdown'
-          ? new THREE.Vector3(0, 7.2, 0.2)
-          : new THREE.Vector3(0, 4.4, 6.4);
-      camera.position.lerp(targetCam, 0.08);
-      camera.lookAt(0, 0.3, 0);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
+      dirLight.position.set(4, 7, 5);
+      scene.add(dirLight);
 
-      renderer!.render(scene, camera);
+      // Compass ring base
+      const ringGeo = new THREE.RingGeometry(2.1, 2.24, 48);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0x64748b, side: THREE.DoubleSide, transparent: true, opacity: 0.45 });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = Math.PI / 2;
+      scene.add(ring);
+
+      // ERL Beacon (Green pillar) and IRL Beacon (Violet pillar)
+      const erlBeacon = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.28, 0.34, 1.8, 20),
+        new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.35 }),
+      );
+      erlBeacon.position.set(2.4, 0.9, -0.8);
+      scene.add(erlBeacon);
+
+      const irlBeacon = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.26, 0.32, 1.2, 20),
+        new THREE.MeshStandardMaterial({ color: 0x8b5cf6, emissive: 0x6d28d9, emissiveIntensity: 0.35 }),
+      );
+      irlBeacon.position.set(-2.1, 0.6, 0.7);
+      scene.add(irlBeacon);
+
+      // Central Compass Needle Group
+      const needleGroup = new THREE.Group();
+      const cone = new THREE.Mesh(
+        new THREE.ConeGeometry(0.22, 1.55, 16),
+        new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.4 }),
+      );
+      cone.rotation.z = -Math.PI / 2;
+      cone.position.x = 0.85;
+      needleGroup.add(cone);
+
+      const hub = new THREE.Mesh(
+        new THREE.SphereGeometry(0.26, 18, 18),
+        new THREE.MeshStandardMaterial({ color: 0xf59e0b }),
+      );
+      needleGroup.add(hub);
+      needleGroup.position.y = 0.35;
+      scene.add(needleGroup);
+
+      let lastTime = performance.now();
+
+      const animate = (now: number) => {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (playingRef.current) {
+          const next = (pulseRef.current + dt * 2.2) % (Math.PI * 2);
+          pulseRef.current = next;
+          setPulse(next);
+        }
+
+        const cfg = branchConfig[branchRef.current];
+        const wobble = branchRef.current === 'conflict' ? Math.sin(pulseRef.current * 2) * 0.65 : Math.sin(pulseRef.current) * 0.06;
+        const targetAngle = cfg.needleAngle + wobble;
+        needleGroup.rotation.y += (targetAngle - needleGroup.rotation.y) * 0.1;
+
+        const scale = 1 + 0.08 * Math.sin(pulseRef.current * 2);
+        if (branchRef.current === 'erl-pull') erlBeacon.scale.set(scale, 1, scale);
+        else erlBeacon.scale.set(1, 1, 1);
+        if (branchRef.current === 'irl-rebalance') irlBeacon.scale.set(scale, 1, scale);
+        else irlBeacon.scale.set(1, 1, 1);
+
+        const targetCam =
+          cameraModeRef.current === 'topdown'
+            ? new THREE.Vector3(0, 7.2, 0.2)
+            : new THREE.Vector3(0, 4.4, 6.4);
+        camera.position.lerp(targetCam, 0.08);
+        camera.lookAt(0, 0.3, 0);
+
+        renderer!.render(scene, camera);
+        rafId = requestAnimationFrame(animate);
+      };
+
       rafId = requestAnimationFrame(animate);
-    };
 
-    rafId = requestAnimationFrame(animate);
-
-    const onResize = () => {
-      if (!container || !renderer) return;
-      const w = container.clientWidth || 680;
-      camera.aspect = w / height;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, height);
-    };
-    window.addEventListener('resize', onResize);
+      onResize = () => {
+        if (!container || !renderer) return;
+        const w = container.clientWidth || 680;
+        camera.aspect = w / height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, height);
+      };
+      window.addEventListener('resize', onResize);
+    });
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', onResize);
+      if (onResize) window.removeEventListener('resize', onResize);
       renderer?.dispose();
     };
-  }, [staticOnly]);
+  }, [staticOnly, inView]);
 
   const active = branchConfig[branch];
 

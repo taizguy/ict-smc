@@ -3,7 +3,7 @@ import {displayChapterNumber} from '../data/curriculumPhase1';
 import { lessonBreadcrumbs } from '../utils/lessonBreadcrumbs';
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {Search,Library,X,ChevronDown,ArrowUpRight,PanelLeftClose,PanelLeft,SlidersHorizontal} from 'lucide-react';
-import {activeCurriculumChapters as textbookChapters} from '../data/chaptersData';
+import {chapterDirectory as textbookChapters} from '../data/catalog.generated';
 import {topicClusters} from '../utils/topicClusters';
 import {useTranslation} from '../i18n/TranslationProvider';
 import {withoutLocale} from '../i18n/locale';
@@ -18,7 +18,7 @@ export function ReadingRoomLayout({children,path:providedPath}:{children:ReactNo
  const chapter=textbookChapters.find(c=>path===`/learn/${c.slug}/`);
  const [query,setQuery]=useState(''),[open,setOpen]=useState(false),[focus,setFocus]=useState(false),[settings,setSettings]=useState(false),[size,setSize]=useState(21),[wide,setWide]=useState(false);
  const drawer=useRef<HTMLElement>(null),opener=useRef<HTMLButtonElement>(null);
- const found=textbookChapters.filter(c=>matchesSearch(query,[c.title,c.part,...c.keyTerms.map(k=>k.term)],t));
+ const found=textbookChapters.filter(c=>matchesSearch(query,[c.title,c.part,...c.keyTerms],t));
  useEffect(()=>{setQuery('');setOpen(false);setFocus(false);},[path]);
  useEffect(()=>{try{const saved=JSON.parse(localStorage.getItem('learnsmc_reading_preferences')||'{}');if(Number.isFinite(saved.size))setSize(Math.max(18,Math.min(26,saved.size)));if(typeof saved.wide==='boolean')setWide(saved.wide);}catch{}},[]);
  const saveSettings=(nextSize:number,nextWide:boolean)=>{setSize(nextSize);setWide(nextWide);try{localStorage.setItem('learnsmc_reading_preferences',JSON.stringify({size:nextSize,wide:nextWide}));}catch{}};

@@ -6,6 +6,7 @@ import {curriculumRedirects,curriculumTarget,phase1Entries} from '../src/data/cu
 import {masterclassCollectionPage} from '../src/data/masterclassCategoryPages';
 import { renderAuditedReading } from './audited-reading-document';
 import {masterclassJournalForPath} from '../src/utils/masterclassJournalRoutes';
+import { REBUILT_CONTENT_CHAPTER_IDS } from '../src/components/chapterContentRegistry';
 import { auditedReadingRoute } from '../src/utils/auditedReadingRoutes';
 import { generateSocialCards } from './social-cards';
 import { retiredGraphAliases } from '../src/utils/knowledgeGraphRoutes';
@@ -90,35 +91,25 @@ interface RouteCssChunk { file: string; entry: boolean; imports: string[]; css: 
 const routeCssPath = path.resolve(projectRoot, 'outputs/practice-performance/latest/route-css.json');
 const routeCssChunks: RouteCssChunk[] = fs.existsSync(routeCssPath) ? JSON.parse(fs.readFileSync(routeCssPath, 'utf-8')) : [];
 const routeCssByFile = new Map(routeCssChunks.map(c => [c.file, c]));
-const REBUILT_CONTENT_FILE_BY_ID: Record<number, string> = {
-  1: 'PriceMovementContent.tsx',
-  3: 'OrderBookContent.tsx',
-  4: 'LiquidityDocumentContent.tsx',
-  7: 'SwingDocumentContent.tsx',
-  9: 'BreakDocumentContent.tsx',
-  10: 'BreakDocumentContent.tsx',
-  11: 'MssContent.tsx',
-  13: 'FvgDocumentContent.tsx',
-  18: 'LiquidityRunContent.tsx',
-  33: 'MarketMakerContent.tsx',
-  36: 'Model2022Content.tsx',
-  55: 'SuspensionReaperContent.tsx',
-  56: 'RdrbContent.tsx',
-  59: 'PdArrayContent.tsx',
-  60: 'TurtleSoupContent.tsx',
-  1010: 'StructureDocumentContent.tsx',
-  1011: 'TrendRangeContent.tsx',
-  1015: 'BosChochMssContent.tsx',
-  1016: 'DealingRangeContent.tsx',
-  1017: 'BslSslContent.tsx',
-  1018: 'EqhEqlContent.tsx',
-  1019: 'SweepHuntContent.tsx',
-  1023: 'DolContent.tsx',
-  1024: 'HtfLiquidityContent.tsx',
-  1031: 'MitigationDocumentContent.tsx',
-  1034: 'OteContent.tsx',
-  1064: 'SilverLessonContent.tsx',
-};
+const REBUILT_CONTENT_FILE_BY_ID: Record<number, string> = (() => {
+  const src = fs.readFileSync(path.resolve(projectRoot, 'src/components/chapterContentRegistry.ts'), 'utf-8');
+  const switchBody = src.slice(src.indexOf('switch (chapterId)'));
+  const map: Record<number, string> = {};
+  let pendingIds: number[] = [];
+  for (const token of switchBody.matchAll(/case\s+(\d+)\s*:|import\(\s*['"]\.\/([A-Za-z0-9_]+)['"]\s*\)/g)) {
+    if (token[1]) {
+      pendingIds.push(Number(token[1]));
+    } else if (token[2] && pendingIds.length) {
+      const file = `${token[2]}.tsx`;
+      for (const id of pendingIds) map[id] = file;
+      pendingIds = [];
+    }
+  }
+  for (const id of REBUILT_CONTENT_CHAPTER_IDS) {
+    if (!map[id]) throw new Error(`Missing component mapping for rebuilt chapter ${id} in chapterContentRegistry.ts`);
+  }
+  return map;
+})();
 function collectRouteCss(routePath: string, chapterId?: number): string[] {
   const markers: string[] = [];
   if (routePath === '/') markers.push('src/components/WelcomeScreen.tsx', 'src/components/LearningFirstHome.tsx');
@@ -272,6 +263,7 @@ function generatePrerenderedHtml(meta: RouteMeta): string {
   const masterclassDocument=(!!masterclassCollectionPage(readingPath)||!!masterclassJournalForPath(readingPath))?`<div id="static-content" class="mc-collection-document"><a class="skip-link" href="#main-content">Skip to main content</a>${renderToStaticMarkup(createElement(Header,{documentPath:readingPath,activeTab:'masterclass',setActiveTab:()=>{},onOpenSearch:()=>{},onOpenMentorSpotlight:()=>{},onOpenWelcomeIntro:()=>{},progressPercent:0}))}<main id="main-content" tabindex="-1">${meta.bodyHtml}</main>${renderToStaticMarkup(createElement(SiteFooter,{playground:false}))}</div>`:'';
   const auditedDocument=auditedReadingRoute(readingPath)?renderAuditedReading(readingPath,meta.heading):'';
   if(auditedDocument){html=html.replace('<html ', '<html data-reading-enhancement="true" ');if(readingPath.startsWith('/tools/glossary/')||readingPath.startsWith('/tools/chartlab/')||readingPath.startsWith('/tools/delivery-suite/')||['/tools/chartlab/','/tools/delivery-suite/','/tools/simulator/','/tools/backtest/'].includes(readingPath)||/^\/tools\/(?:simulator|backtest)\/[^/]+\/$/.test(readingPath))html=html.replace(/<div id="app-startup"[^>]*>[\s\S]*?<\/div>/,'');}
+  else if(readingPath==='/'||isReading){html=html.replace('<html ', '<html data-reading-enhancement="true" ');}
   // Generate Crawlable Structural Layout
   const renderedContent = auditedDocument || masterclassDocument || readingDocument || `
     <div id="static-content" style="font-family: var(--font-sans, system-ui); background-color: #ffffff; color: #121c32; min-height: 100vh; padding: 2rem 1.5rem; max-width: 1200px; margin: 0 auto; box-sizing: border-box;">

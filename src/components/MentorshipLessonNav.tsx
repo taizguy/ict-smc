@@ -1,5 +1,5 @@
 import { mentorshipTracks, mentorshipLessonPath, mentorshipPath, selectedMentorship } from '../data/mentorshipTracks';
-import { textbookChapters } from '../data/chaptersData';
+import { allChapterMeta as textbookChapters } from '../data/catalog.generated';
 
 /** Fragment-based course context keeps the lesson's existing canonical URL. */
 export function MentorshipLessonNav({ chapterId }: { chapterId:number }) {

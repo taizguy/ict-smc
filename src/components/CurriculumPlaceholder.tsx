@@ -4,8 +4,9 @@ import {displayChapterNumber,phase1Parts} from '../data/curriculumPhase1';
 import {ReadingRoomLayout,ReadingTitle,readingPartTitle} from './ReadingRoomLayout';
 import {useTranslation} from '../i18n/TranslationProvider';
 
+type PlaceholderChapter = Pick<TextbookChapter, 'id' | 'slug' | 'part' | 'title'>;
 /** Deliberately no lesson widgets, completion control, citations or lesson schema. */
-export function CurriculumPlaceholder({chapter,previous,next}:{chapter:TextbookChapter;previous?:TextbookChapter;next?:TextbookChapter}){
+export function CurriculumPlaceholder({chapter,previous,next}:{chapter:PlaceholderChapter;previous?:PlaceholderChapter;next?:PlaceholderChapter}){
  const {t,href}=useTranslation();
  const part=phase1Parts.find(p=>p.part===chapter.part)!;
  return <ReadingRoomLayout path={`/learn/${chapter.slug}/`}><div className="rr-chapter-layout rr-placeholder-layout"><div className="rr-chapter-body chapter-room" data-chapter-status="in-progress">

@@ -14,3 +14,10 @@ export function auditedReadingRoute(pathname: string) {
   if (/^\/masood\/lectures\/[^/]+\/$/.test(path)) return 'masood';
   return null;
 }
+
+/** Routes whose prerendered DOM may stay visible while React enhances offscreen. */
+export function progressiveReadingRoute(pathname: string): boolean {
+  if (auditedReadingRoute(pathname)) return true;
+  const path = withoutLocale(pathname).replace(/\/?$/, '/');
+  return path === '/' || path === '/curriculum/' || path.startsWith('/curriculum/') || /^\/learn\/[^/]+\/$/.test(path);
+}

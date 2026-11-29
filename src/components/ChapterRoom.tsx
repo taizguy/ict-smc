@@ -4,12 +4,13 @@ import {
   loadChapterModule,
   type LoadedChapterModule,
 } from './chapterContentRegistry';
+import { getRegisteredLegacySupport, loadLegacyChapterSupport } from './legacyChapterSupport';
 import {isDocumentLesson} from '../utils/documentLessons';
 import {LessonExtract} from './LessonExtract';
 import {getLenis} from '../hooks/useSmoothScroll';
 import {CurriculumPlaceholder} from './CurriculumPlaceholder';
 import {displayChapterNumber,phase1Entry} from '../data/curriculumPhase1';
-import {activeCurriculumChapters} from '../data/chaptersData';
+import { chapterDirectory as activeCurriculumChapters, allChapterMeta as textbookChapters } from '../data/catalog.generated';
 import {MergedCurriculumFeatures} from './MergedCurriculumFeatures';
 import {AlchemyIntent,AlchemyRisk,AlchemyTakeaways,AlchemyAuthor,AlchemyLimits,AlchemyGlossary} from './Mentorship2026AlchemyContext';
 import {alchemyDates} from '../data/chapters/marketAlchemyPilot';
@@ -23,7 +24,6 @@ import {lessonParagraphs} from '../utils/lessonText';
 import {DeliveryLessonFigure,hasDeliveryEdition} from './DeliveryLessonFigure';
 import {ReadingRoomLayout,ReadingTitle,readingPartTitle} from './ReadingRoomLayout';
 import {useTranslation} from '../i18n/TranslationProvider';
-import {chapterReviewRevision} from '../data/curriculumReview';
 import { conciseHeading } from '../utils/searchHeading';
 import { studyTopics } from '../data/searchTopics';
 import { FinancialDisclaimer } from './FinancialDisclaimer';
@@ -55,10 +55,9 @@ import {
   Save,
   AlertTriangle
 } from 'lucide-react';
-import { textbookChapters } from '../data/chaptersData';
 import { getLessonCanonicalUrl } from '../utils/url';
 import { ChapterQuiz } from './ChapterQuiz';
-import { ChapterSection } from '../types';
+import type { TextbookChapter } from '../types';
 import { BauhausNavScroller } from './BauhausNavScroller';
 import { ScrollReveal } from './ScrollReveal';
 import { ContextualInternalLinker } from './ContextualInternalLinker';
@@ -145,9 +144,14 @@ export const ChapterRoom: React.FC<ChapterRoomProps> = ({
     return textbookChapters.find(c => c.id === chapterId) || textbookChapters[0];
   }, [chapterId]);
 
+  const needsLegacyChapter = !hasRebuiltChapterContent(chapter.id) && chapter.status !== 'in-progress';
   const [loadedChapter, setLoadedChapter] = useState<LoadedChapterModule | undefined>(() =>
     getRegisteredChapterModule(chapter.id),
   );
+  const [legacyData, setLegacyData] = useState<{ full?: TextbookChapter; revision?: { iso: string; label: string } }>(() => {
+    const sync = needsLegacyChapter ? getRegisteredLegacySupport() : undefined;
+    return sync ? { full: sync.getChapter(chapter.id), revision: sync.getReviewRevision(chapter.id) } : {};
+  });
 
   useEffect(() => {
     let active = true;
@@ -158,10 +162,23 @@ export const ChapterRoom: React.FC<ChapterRoomProps> = ({
         if (active && mod) setLoadedChapter(mod);
       });
     }
+    if (needsLegacyChapter) {
+      const legacySync = getRegisteredLegacySupport();
+      if (legacySync) {
+        setLegacyData({ full: legacySync.getChapter(chapter.id), revision: legacySync.getReviewRevision(chapter.id) });
+      } else {
+        setLegacyData({});
+        loadLegacyChapterSupport().then((support) => {
+          if (active) setLegacyData({ full: support.getChapter(chapter.id), revision: support.getReviewRevision(chapter.id) });
+        });
+      }
+    } else {
+      setLegacyData({});
+    }
     return () => {
       active = false;
     };
-  }, [chapter.id]);
+  }, [chapter.id, needsLegacyChapter]);
 
   const handleCopyChapterLink = () => {
     const url = getLessonCanonicalUrl(chapter.slug);
@@ -197,18 +214,20 @@ export const ChapterRoom: React.FC<ChapterRoomProps> = ({
   const chooseScene=(scene:typeof activeScene)=>{setActiveScene(scene);requestAnimationFrame(()=>{const el=document.getElementById('rr-scenes');if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start',behavior:'instant'});});};
   const jump=(id:string)=>{setActiveScene('text');requestAnimationFrame(()=>{const el=document.getElementById(id);if(!el)return;if([3,4,7,9,10,11,13,15,16,18,33,36,45,53,55,56,57,59,60,1010,1011,1015,1016,1017,1018,1019,1023,1024,1031,1034,1064].includes(chapter.id)){const lenis=getLenis();if(lenis){lenis.resize();lenis.scrollTo(el,{immediate:true,force:true,offset:-100});}else el.scrollIntoView({block:'start',behavior:'instant'});}else el.scrollIntoView({block:'start'});});};
   if(chapter.status==='in-progress')return <CurriculumPlaceholder chapter={chapter} previous={prevChapter||undefined} next={nextChapter||undefined}/>;
-  const revision=chapter.id===49?alchemyDates.sourceReview:chapterReviewRevision(chapter.id);
+  const fullChapter = legacyData.full;
+  if (needsLegacyChapter && !fullChapter) return null;
+  const fallbackDates={published:{iso:'2026-10-15',label:'15 October 2026'},updated:{iso:'2026-10-15',label:'15 October 2026'}};
+  const activeLoaded = loadedChapter ?? getRegisteredChapterModule(chapter.id);
+  const revision=chapter.id===49?alchemyDates.sourceReview:(activeLoaded?.dates.updated ?? legacyData.revision ?? fallbackDates.updated);
   const deliveryLinkedUrls = new Set<string>();
-  const deliveryParagraphLinks = hasDeliveryEdition(chapter.id) ? chapter.sections.map(section => lessonParagraphs(section.content).map(paragraph => {
+  const deliveryParagraphLinks = needsLegacyChapter && fullChapter && hasDeliveryEdition(chapter.id) ? fullChapter.sections.map(section => lessonParagraphs(section.content).map(paragraph => {
     const fragments = contextualFragments(t(paragraph), `/learn/${chapter.slug}/`, (hasMentorship2025Edition(chapter.id)||hasMentorship2026Edition(chapter.id))?4:3, deliveryLinkedUrls);
     fragments.forEach(fragment => { if (fragment.href) deliveryLinkedUrls.add(fragment.href); });
     return fragments;
   })) : [];
   const Body=isDocumentLesson(chapter.id)?'article':'div';
-  const activeLoaded = loadedChapter ?? getRegisteredChapterModule(chapter.id);
-  const tocSections=activeLoaded?.tocSections ?? chapter.sections;
-  const quickAnswerText=activeLoaded?.quickAnswer ?? chapter.quote;
-  const fallbackDates={published:{iso:'2026-10-15',label:'15 October 2026'},updated:{iso:'2026-10-15',label:'15 October 2026'}};
+  const tocSections=activeLoaded?.tocSections ?? fullChapter?.sections ?? [];
+  const quickAnswerText=activeLoaded?.quickAnswer ?? fullChapter?.quote ?? '';
   const rebuiltDates=activeLoaded?.dates ?? fallbackDates;
   const LoadedContent = activeLoaded?.Content;
   const LoadedRelatedLinks = activeLoaded?.RelatedLinks;
@@ -220,21 +239,21 @@ export const ChapterRoom: React.FC<ChapterRoomProps> = ({
       <nav className="rr-scenes" id="rr-scenes" aria-label={t('Chapter sections')}>{scenes.map(scene=><button key={scene.id} aria-current={activeScene===scene.id?'page':undefined} onClick={()=>chooseScene(scene.id)}>{scene.id==='checkpoint'?<><bdi>2.</bdi>{' '}{t(scene.label)}</>:t(scene.label)}</button>)}</nav>
       <header className="rr-chapter-header"><p className="rr-eyebrow"><span>{t(readingPartTitle(chapter.part))}</span> / <bdi>{String(displayChapterNumber(chapter.id)).padStart(2,'0')}</bdi></p><h1><ReadingTitle text={chapter.title} display={chapter.id===1064||chapter.id===1010||chapter.id===7||chapter.id===9||chapter.id===10||chapter.id===3||chapter.id===15||chapter.id===16||chapter.id===33||chapter.id===36||chapter.id===45||chapter.id===53||chapter.id===55||chapter.id===56||chapter.id===57||chapter.id===59||chapter.id===1034||chapter.id===1024||chapter.id===1023||chapter.id===60||chapter.id===18||chapter.id===1017||chapter.id===1018||chapter.id===1019||chapter.id===11||chapter.id===1011||chapter.id===1015||chapter.id===1016?chapter.title:studyTopics[`/learn/${chapter.slug}/`]||conciseHeading(chapter.title)}/></h1>{chapter.id===49&&<AlchemyIntent/>}{isDocumentLesson(chapter.id)?<LessonExtract name={chapter.title}><h2 className="pm-quick-label">{t('Quick Answer')}</h2><p className="rr-chapter-deck" itemProp="description">{t(quickAnswerText)}</p></LessonExtract>:<p className="rr-chapter-deck">{t(quickAnswerText)}</p>}<div className="rr-byline"><span className="rr-author-mark" aria-hidden="true">UI</span><div><a href={href('/about/#author')}>Muhammad Umer Ijaz</a>{hasRebuiltChapterContent(chapter.id)?<><small><span>{t('Published')}</span>: <time dateTime={rebuiltDates.published.iso}>{t(rebuiltDates.published.label)}</time></small><small><span>{t('Last updated')}</span>: <time dateTime={rebuiltDates.updated.iso}>{t(rebuiltDates.updated.label)}</time></small></>:<small><span>{t('Editorial review')}</span>: <time dateTime={revision.iso}>{t(revision.label)}</time></small>}{chapter.id===49&&<><small><span>{t('Published')}</span>: <time dateTime={alchemyDates.published.iso}>{t(alchemyDates.published.label)}</time></small><small><span>{t('Last updated')}</span>: <time dateTime={alchemyDates.updated.iso}>{t(alchemyDates.updated.label)}</time></small></>}</div><button onClick={handleToggleBookmark} aria-pressed={isBookmarked} aria-label={t(isBookmarked?'Remove chapter from bookmarks':'Bookmark this chapter for quick study')}>{isBookmarked?<BookmarkCheck size={18}/>:<Bookmark size={18}/>}</button><button onClick={handleCopyChapterLink} aria-label={t('Copy direct permanent URL for this chapter')}>{hasCopiedLink?<Check size={18}/>:<Share2 size={18}/>}</button></div></header>{chapter.id===49&&<><AlchemyRisk/><AlchemyTakeaways/></>}
       {(staticOnly||activeScene==='text')&&<div className="rr-text-content">
-        {hasRebuiltChapterContent(chapter.id)?(LoadedContent?<LoadedContent staticOnly={staticOnly}/>:null):<>{chapter.sections.map((sec,i)=><section id={sec.stableAnchor||`rr-section-${i}`} key={sec.id} className="rr-text-section"><span className="rr-eyebrow">{String(i+1).padStart(2,'0')} / {String(chapter.sections.length).padStart(2,'0')}</span><h2><ReadingTitle text={sec.title} display={sec.title.replace(/^\d+\.\d+\s*/,'')}/></h2><div className="rr-prose"><>{staticOnly||hasDeliveryEdition(chapter.id)?lessonParagraphs(sec.content).map((paragraph,j)=><p data-lesson-content="" data-delivery-content={hasDeliveryEdition(chapter.id)?'':undefined} key={j}>{hasDeliveryEdition(chapter.id)?<span translate={locale==='ur'?'no':undefined}>{deliveryParagraphLinks[i][j].map((fragment,k)=>fragment.href?<a key={k} href={href(fragment.href)} className="font-medium text-teal underline underline-offset-4">{fragment.text}</a>:fragment.text)}</span>:staticOnly?paragraph:<ContextualInternalLinker text={paragraph} maxLinks={2}/>}</p>):<ContextualInternalLinker text={sec.content}/>}</></div>{hasDeliveryEdition(chapter.id)&&<DeliveryLessonFigure chapterId={sec.sourceChapterId||chapter.id} section={sec.sourceSectionIndex??i} staticOnly={staticOnly}/>} {sec.keyTakeaway&&<aside className="rr-takeaway"><span>{t('Key takeaway')}</span><p>{t(sec.keyTakeaway)}</p>{!hasDeliveryEdition(chapter.id)&&<details><summary>{t('Explain Simpler')}</summary><p><span>{t('Think of this simply:')}</span> <span>{t(sec.keyTakeaway)}</span></p></details>}</aside>}</section>)}
+        {hasRebuiltChapterContent(chapter.id)?(LoadedContent?<LoadedContent staticOnly={staticOnly}/>:null):<>{fullChapter!.sections.map((sec,i)=><section id={sec.stableAnchor||`rr-section-${i}`} key={sec.id} className="rr-text-section"><span className="rr-eyebrow">{String(i+1).padStart(2,'0')} / {String(fullChapter!.sections.length).padStart(2,'0')}</span><h2><ReadingTitle text={sec.title} display={sec.title.replace(/^\d+\.\d+\s*/,'')}/></h2><div className="rr-prose"><>{staticOnly||hasDeliveryEdition(chapter.id)?lessonParagraphs(sec.content).map((paragraph,j)=><p data-lesson-content="" data-delivery-content={hasDeliveryEdition(chapter.id)?'':undefined} key={j}>{hasDeliveryEdition(chapter.id)?<span translate={locale==='ur'?'no':undefined}>{deliveryParagraphLinks[i][j].map((fragment,k)=>fragment.href?<a key={k} href={href(fragment.href)} className="font-medium text-teal underline underline-offset-4">{fragment.text}</a>:fragment.text)}</span>:staticOnly?paragraph:<ContextualInternalLinker text={paragraph} maxLinks={2}/>}</p>):<ContextualInternalLinker text={sec.content}/>}</></div>{hasDeliveryEdition(chapter.id)&&<DeliveryLessonFigure chapterId={sec.sourceChapterId||chapter.id} section={sec.sourceSectionIndex??i} staticOnly={staticOnly}/>} {sec.keyTakeaway&&<aside className="rr-takeaway"><span>{t('Key takeaway')}</span><p>{t(sec.keyTakeaway)}</p>{!hasDeliveryEdition(chapter.id)&&<details><summary>{t('Explain Simpler')}</summary><p><span>{t('Think of this simply:')}</span> <span>{t(sec.keyTakeaway)}</span></p></details>}</aside>}</section>)}
         {(chapter.id===21||chapter.id===22)&&<p className="rr-chapter-related-study"><a href={href('/learn/ict-charter-model-13-2022-youtube-model/')} className="font-medium text-teal underline underline-offset-4">{t('Read the 2022 ICT model source study')}</a></p>}
         {hasDeliveryEdition(chapter.id)&&<DeliveryLessonSupport chapterId={chapter.id} section="comparison"/>}
         {chapter.id===13&&<DeliveryMarketWalkthrough/>}
-        {hasDeliveryEdition(chapter.id)?chapter.id===49?<AlchemyGlossary chapter={chapter}/>:<section className="delivery-study-checklist"><h2>{t(chapter.id===49?'Before you call the replay complete':'Worked examples and study checklist')}</h2><p>{t(chapter.id===49?'Can another learner reproduce your anchors and distinguish observation from interpretation?':'Use these checks before revealing later candles.')}</p><ol>{chapter.summary.map(point=><li key={point}>{t(point)}</li>)}</ol></section>:chapter.id===1064||chapter.id===1010||chapter.id===7||chapter.id===9||chapter.id===10?null:<>
+        {hasDeliveryEdition(chapter.id)?chapter.id===49?<AlchemyGlossary chapter={fullChapter!}/>:<section className="delivery-study-checklist"><h2>{t(chapter.id===49?'Before you call the replay complete':'Worked examples and study checklist')}</h2><p>{t(chapter.id===49?'Can another learner reproduce your anchors and distinguish observation from interpretation?':'Use these checks before revealing later candles.')}</p><ol>{fullChapter!.summary.map(point=><li key={point}>{t(point)}</li>)}</ol></section>:chapter.id===1064||chapter.id===1010||chapter.id===7||chapter.id===9||chapter.id===10?null:<>
         <TopicLearningGuide key={`topic-${chapter.id}`} chapterId={chapter.id} staticOnly={staticOnly}/>
         <div className="rr-review-grid"><section><h2>{t('Chapter Review Checklist')}</h2><p>{t('Connect the explanation to the example')}</p><ol>{chapterDiagrams[chapter.id===28?32:chapter.id].steps.map(step=><li key={step}>{step}</li>)}</ol><p>{t('Separate the visible example from any proposed trading application.')}</p></section><section><h2>{t('Risk Management & Sizing Protocols')}</h2><h3>{t('Capital Preservation Architecture')}</h3><ul><li><strong>{t('Strict Capital Cap:')}</strong> {t('Choose a risk limit suitable for your circumstances. Include correlated positions, contract increments and possible losses beyond a planned stop; no percentage is universally safe.')}</li><li><strong>{t('Mechanical Stop-Loss:')}</strong> {t('Connect the planned stop to a stated invalidation and instrument rules. A stop-market order may slip; a stop-limit order may remain unfilled.')}</li><li><strong>{t('Asymmetric Payoff:')}</strong> {t('Planned reward-to-risk alone does not establish positive expectancy. Evaluate win frequency, average realized wins and losses, and costs together.')}</li></ul><p>{t('PRINCIPLE: Trade management and survival precede profit. Invalidation must be predefined before entry.')}</p></section></div>
         </>}
         </>}
         {!staticOnly&&<section className="rr-notes"><label htmlFor="rr-personal-notes">{t('Personal Learning Notes')} · {displayChapterNumber(chapter.id)}</label><textarea id="rr-personal-notes" rows={5} value={userNote} onChange={e=>setUserNote(e.target.value)} placeholder={t('Record your personal tape observations, chart invalidation takeaways, and execution reflections for this chapter...')}/><div><small>{t('Saved locally in browser storage')}</small><button className="rr-primary" onClick={handleSaveNote}><Save size={16}/>{t(savedNoteStatus?'Notes Saved!':'Save Notes')}</button></div></section>}
       </div>}
-      {(staticOnly||activeScene==='checkpoint')&&<section className="rr-quiz"><h2>{t('Practice & Quiz')}</h2><ChapterQuiz key={chapter.id} chapter={chapter} staticOnly={staticOnly} heading={false} attempt={quizAttempt} onAttemptChange={setQuizAttempt}/></section>}
+      {(staticOnly||activeScene==='checkpoint')&&<section className="rr-quiz"><h2>{t('Practice & Quiz')}</h2><ChapterQuiz key={chapter.id} chapter={chapter} questions={activeLoaded?.quizzes} staticOnly={staticOnly} heading={false} attempt={quizAttempt} onAttemptChange={setQuizAttempt}/></section>}
       <div className="rr-chapter-navigation">{prevChapter?<a href={href(`/learn/${prevChapter.slug}/`)} onClick={e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();onSelectChapter(prevChapter.id,prevChapter.slug);}}}><ArrowLeft size={17}/><span>{t('Previous')}<strong><ReadingTitle text={prevChapter.title}/></strong></span></a>:<a href={href('/curriculum/')}>{t('All Chapters')}</a>}{nextChapter&&<a href={href(`/learn/${nextChapter.slug}/`)} onClick={e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();onSelectChapter(nextChapter.id,nextChapter.slug);}}}><span>{t('Next')}<strong><ReadingTitle text={nextChapter.title}/></strong></span><ArrowRight size={17}/></a>}</div>
       <MergedCurriculumFeatures chapterId={chapter.id} staticOnly={staticOnly}/>{onCompleteChapter&&<div className="mentorship-read-action"><button className="rr-primary" disabled={isCompleted} onClick={()=>onCompleteChapter(chapter.id)}>{t(isCompleted?'Note marked as read':'Mark this note as read')}</button><p>{t('Reading progress is a personal checklist, not a trading qualification.')}</p></div>}
-      {chapter.id===49&&<><AlchemyLimits/><AlchemyAuthor/></>}<p className="rr-library-note">{t('Independent study notes; not endorsed by or affiliated with Michael Huddleston or any course provider.')}</p><CurriculumReview chapter={chapter}/>{LoadedRelatedLinks?<LoadedRelatedLinks/>:hasDeliveryEdition(chapter.id)?<DeliveryLessonSupport chapterId={chapter.id} section="links"/>:chapter.id===1064||chapter.id===1010||chapter.id===7||chapter.id===9||chapter.id===10?null:<LessonRelatedLinks chapterId={chapter.id}/>}{![11,13,15,16,18,45,53,55,57,59,60,1011,1015,1016,1017,1018,1019,1023,1024].includes(chapter.id)&&<DeliveryLessonSupport chapterId={chapter.id} section="faq"/>}{chapter.id===7?null:chapter.id===49?<AlchemyRisk/>:<FinancialDisclaimer/>}
+      {chapter.id===49&&<><AlchemyLimits/><AlchemyAuthor/></>}<p className="rr-library-note">{t('Independent study notes; not endorsed by or affiliated with Michael Huddleston or any course provider.')}</p><CurriculumReview chapter={chapter} review={activeLoaded?.review} reviewScope={activeLoaded?.reviewScope} revision={activeLoaded?.dates.updated}/>{LoadedRelatedLinks?<LoadedRelatedLinks/>:hasDeliveryEdition(chapter.id)?<DeliveryLessonSupport chapterId={chapter.id} section="links"/>:chapter.id===1064||chapter.id===1010||chapter.id===7||chapter.id===9||chapter.id===10?null:<LessonRelatedLinks chapterId={chapter.id}/>}{![11,13,15,16,18,45,53,55,57,59,60,1011,1015,1016,1017,1018,1019,1023,1024].includes(chapter.id)&&<DeliveryLessonSupport chapterId={chapter.id} section="faq"/>}{chapter.id===7?null:chapter.id===49?<AlchemyRisk/>:<FinancialDisclaimer/>}
     </Body>{isDocumentLesson(chapter.id)&&localContents}
   </div></ReadingRoomLayout>;
 };

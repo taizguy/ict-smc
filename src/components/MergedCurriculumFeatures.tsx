@@ -1,16 +1,27 @@
-import {originalTextbookChapters} from '../data/chaptersData';
-import {mergedChapterIds} from '../data/curriculumPhase1';
-import {deliverySupport} from '../data/chapters/deliverySupport';
-import {ChapterDiagram} from './ChapterDiagram';
-import {ChapterQuiz} from './ChapterQuiz';
-import {DeliveryLessonFigure,DeliveryLessonWorkshop,hasDeliveryEdition} from './DeliveryLessonFigure';
-import {useTranslation} from '../i18n/TranslationProvider';
+import { useEffect, useState } from 'react';
+import type { TextbookChapter } from '../types';
+import { deliverySupport } from '../data/chapters/deliverySupport';
+import { ChapterDiagram } from './ChapterDiagram';
+import { ChapterQuiz } from './ChapterQuiz';
+import { DeliveryLessonFigure, hasDeliveryEdition } from './DeliveryLessonFigure';
+import { useTranslation } from '../i18n/TranslationProvider';
+import { getRegisteredLegacySupport, hasAbsorbedChapters, loadLegacyChapterSupport } from './legacyChapterSupport';
 
 /** Retain source exercises and data, not just paragraphs, during a curriculum merge. */
 export function MergedCurriculumFeatures({chapterId,staticOnly=false}:{chapterId:number;staticOnly?:boolean}){
  const {t}=useTranslation();
- const absorbed=originalTextbookChapters.filter(c=>mergedChapterIds[c.id]===chapterId);
- if(!absorbed.length&&chapterId!==41)return null;
+ const relevant=hasAbsorbedChapters(chapterId);
+ const [absorbed,setAbsorbed]=useState<TextbookChapter[]>(()=>relevant?(getRegisteredLegacySupport()?.getAbsorbedChapters(chapterId)??[]):[]);
+ useEffect(()=>{
+  if(!relevant){setAbsorbed([]);return;}
+  const sync=getRegisteredLegacySupport();
+  if(sync){setAbsorbed(sync.getAbsorbedChapters(chapterId));return;}
+  if(staticOnly)return;
+  let active=true;
+  loadLegacyChapterSupport().then(support=>{if(active)setAbsorbed(support.getAbsorbedChapters(chapterId));});
+  return ()=>{active=false;};
+ },[chapterId,relevant,staticOnly]);
+ if(!relevant||(!absorbed.length&&chapterId!==41))return null;
  return <section className="rr-related-reading" aria-label={t('Additional studies and exercises')}>
  <h2>{t('Additional studies and exercises')}</h2>{chapterId===41&&<ChapterDiagram chapterId={28} illustrationSourceId={28} staticOnly={staticOnly}/>}
  {absorbed.map(source=><section data-merged-study={source.id} key={source.id} id={`merged-${source.id}-practice`}>

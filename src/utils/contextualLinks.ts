@@ -1,5 +1,5 @@
 import {hasMentorship2026Edition} from '../data/chapters/mentorship2026';
-import { textbookChapters } from '../data/chaptersData';
+import { allChapterMeta, chapterDirectory } from '../data/catalog.generated';
 import { withoutLocale } from '../i18n/locale';
 import { KEYWORD_CROSS_LINKS } from './glossaryRoutes';
 
@@ -16,7 +16,7 @@ const chapterTerms: Array<[string[], number]> = [
 ];
 const keywords = [
   ...chapterTerms.flatMap(([terms, id]) => {
-    const chapter = textbookChapters.find(c => c.id === id);
+    const chapter = allChapterMeta.find(c => c.id === id);
     return chapter ? terms.map(term => ({ term, url: `/learn/${chapter.slug}/` })) : [];
   }),
   ...KEYWORD_CROSS_LINKS,
@@ -54,11 +54,11 @@ export function contextualFragments(text: string | string[], currentPath = '', m
 
   const ranges: Array<{ start: number; end: number; href: string }> = [];
   const linkedUrls = new Set<string>();
-  const lesson = (id: number) => `/learn/${textbookChapters.find(chapter => chapter.id === id)!.slug}/`;
+  const lesson = (id: number) => `/learn/${allChapterMeta.find(chapter => chapter.id === id)!.slug}/`;
   // Delivery lessons keep one link per destination across the whole body. Include
   // Urdu names so the published translation has the same useful connections.
-  const is2025 = textbookChapters.some(c => c.part.includes('2025 Official Mentorship') && `/learn/${c.slug}/` === currentPath);
-  const is2026 = textbookChapters.some(c=>hasMentorship2026Edition(c.id)&&`/learn/${c.slug}/`===currentPath);
+  const is2025 = allChapterMeta.some(c => c.part.includes('2025 Official Mentorship') && `/learn/${c.slug}/` === currentPath);
+  const is2026 = allChapterMeta.some(c=>hasMentorship2026Edition(c.id)&&`/learn/${c.slug}/`===currentPath);
   const edition2026Keywords = is2026 ? [
     ...(currentPath.includes("market-alchemy-trading-all-time-highs-ath")?[{term:"order-matching lesson",url:lesson(2)},{term:"candle reading",url:lesson(5)}]:[]),
     ...['first hour dealing range','first-hour range','First-hour Range'].map(term=>({term,url:lesson(65)})),
@@ -156,11 +156,12 @@ export function contextualFragments(text: string | string[], currentPath = '', m
 }
 
 export function relatedChapters(chapterId: number, limit = 4) {
-  const current = textbookChapters.find(c => c.id === chapterId);
+  const current = chapterDirectory.find(c => c.id === chapterId) || allChapterMeta.find(c => c.id === chapterId);
   if (!current) return [];
-  const terms = new Set((current.title + ' ' + current.keyTerms.map(t => t.term).join(' '))
+  const keyTerms = 'keyTerms' in current && Array.isArray(current.keyTerms) ? current.keyTerms.join(' ') : '';
+  const terms = new Set((current.title + ' ' + keyTerms)
     .toLowerCase().match(/[a-z]{4,}/g) || []);
-  return textbookChapters.filter(c => c.id !== chapterId).map(c => ({ chapter: c,
+  return chapterDirectory.filter(c => c.id !== chapterId).map(c => ({ chapter: c,
     score: (c.part === current.part ? 4 : 0) + (c.title.toLowerCase().match(/[a-z]{4,}/g) || [])
       .filter(term => terms.has(term)).length,
   })).sort((a, b) => b.score - a.score || a.chapter.id - b.chapter.id)

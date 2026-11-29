@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import * as THREE from 'three';
+import type * as ThreeNS from 'three';
 import { Compass, Pause, Play, RotateCcw, Sparkles } from 'lucide-react';
+import { useInViewOnce } from '../hooks/useInViewOnce';
 import { useTranslation } from '../i18n/TranslationProvider';
 
 type TowerBranch = 'bsl-sweep' | 'ssl-sweep' | 'two-sided';
@@ -42,6 +43,7 @@ const branchConfig: Record<
 export function BslSslScene({ staticOnly = false }: { staticOnly?: boolean }) {
   const { t } = useTranslation();
   const mountRef = useRef<HTMLDivElement | null>(null);
+  const inView = useInViewOnce(mountRef, staticOnly);
   const [branch, setBranch] = useState<TowerBranch>('bsl-sweep');
   const [cameraMode, setCameraMode] = useState<CameraMode>('orbit');
   const [playing, setPlaying] = useState(false);
@@ -58,119 +60,126 @@ export function BslSslScene({ staticOnly = false }: { staticOnly?: boolean }) {
   progRef.current = progress;
 
   useEffect(() => {
-    if (staticOnly || !mountRef.current) return;
+    if (staticOnly || !inView || !mountRef.current) return;
     const container = mountRef.current;
-    const width = container.clientWidth || 680;
     const height = 270;
-
-    let renderer: THREE.WebGLRenderer | null = null;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    } catch {
-      return;
-    }
-
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    container.innerHTML = '';
-    container.appendChild(renderer.domElement);
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(4.5, 1.9, 6.8);
-    camera.lookAt(0, 0, 0);
-
-    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-    const dir = new THREE.DirectionalLight(0xffffff, 0.9);
-    dir.position.set(5, 8, 6);
-    scene.add(dir);
-
-    const bslShelf = new THREE.Mesh(
-      new THREE.BoxGeometry(7.2, 0.14, 1.6),
-      new THREE.MeshStandardMaterial({ color: 0x0284c7, transparent: true, opacity: 0.65 }),
-    );
-    bslShelf.position.set(0, 1.45, 0);
-    scene.add(bslShelf);
-
-    const sslShelf = new THREE.Mesh(
-      new THREE.BoxGeometry(7.2, 0.14, 1.6),
-      new THREE.MeshStandardMaterial({ color: 0xe11d48, transparent: true, opacity: 0.65 }),
-    );
-    sslShelf.position.set(0, -1.45, 0);
-    scene.add(sslShelf);
-
-    const nodes: THREE.Mesh[] = [];
-    for (let i = 0; i < 9; i++) {
-      const node = new THREE.Mesh(
-        new THREE.SphereGeometry(0.14, 16, 16),
-        new THREE.MeshStandardMaterial({ color: 0x0284c7 }),
-      );
-      scene.add(node);
-      nodes.push(node);
-    }
-
-    const lineMat = new THREE.LineBasicMaterial({ color: 0x0284c7 });
-    const lineGeo = new THREE.BufferGeometry().setFromPoints(
-      new Array(9).fill(0).map((_, i) => new THREE.Vector3(-3.2 + i * 0.8, 0, 0)),
-    );
-    scene.add(new THREE.Line(lineGeo, lineMat));
-
+    let cancelled = false;
     let rafId = 0;
-    let lastTime = performance.now();
+    let renderer: ThreeNS.WebGLRenderer | null = null;
+    let onResize: (() => void) | undefined;
 
-    const animate = (now: number) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-
-      if (playingRef.current) {
-        const next = (progRef.current + dt * 0.28) % 1.05;
-        progRef.current = next;
-        setProgress(next);
+    import('three').then((THREE) => {
+      if (cancelled || !mountRef.current) return;
+      const width = container.clientWidth || 680;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      } catch {
+        return;
       }
 
-      const cfg = branchConfig[branchRef.current];
-      lineMat.color.setHex(cfg.color);
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
 
-      const activeCount = Math.max(1, Math.min(9, Math.round(progRef.current * 9)));
-      const pts: THREE.Vector3[] = [];
-      for (let i = 0; i < 9; i++) {
-        const x = -3.2 + i * 0.8;
-        const y = cfg.pathY[i];
-        (nodes[i].material as THREE.MeshStandardMaterial).color.setHex(cfg.color);
-        nodes[i].visible = i < activeCount;
-        nodes[i].position.set(x, y, 0);
-        pts.push(new THREE.Vector3(x, i < activeCount ? y : cfg.pathY[activeCount - 1], 0));
-      }
-      lineGeo.setFromPoints(pts);
-
-      const targetCam =
-        camRef.current === 'profile'
-          ? new THREE.Vector3(0, 0.1, 7.6)
-          : new THREE.Vector3(4.5, 1.9, 6.8);
-      camera.position.lerp(targetCam, 0.08);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+      camera.position.set(4.5, 1.9, 6.8);
       camera.lookAt(0, 0, 0);
 
-      renderer!.render(scene, camera);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+      const dir = new THREE.DirectionalLight(0xffffff, 0.9);
+      dir.position.set(5, 8, 6);
+      scene.add(dir);
+
+      const bslShelf = new THREE.Mesh(
+        new THREE.BoxGeometry(7.2, 0.14, 1.6),
+        new THREE.MeshStandardMaterial({ color: 0x0284c7, transparent: true, opacity: 0.65 }),
+      );
+      bslShelf.position.set(0, 1.45, 0);
+      scene.add(bslShelf);
+
+      const sslShelf = new THREE.Mesh(
+        new THREE.BoxGeometry(7.2, 0.14, 1.6),
+        new THREE.MeshStandardMaterial({ color: 0xe11d48, transparent: true, opacity: 0.65 }),
+      );
+      sslShelf.position.set(0, -1.45, 0);
+      scene.add(sslShelf);
+
+      const nodes: ThreeNS.Mesh[] = [];
+      for (let i = 0; i < 9; i++) {
+        const node = new THREE.Mesh(
+          new THREE.SphereGeometry(0.14, 16, 16),
+          new THREE.MeshStandardMaterial({ color: 0x0284c7 }),
+        );
+        scene.add(node);
+        nodes.push(node);
+      }
+
+      const lineMat = new THREE.LineBasicMaterial({ color: 0x0284c7 });
+      const lineGeo = new THREE.BufferGeometry().setFromPoints(
+        new Array(9).fill(0).map((_, i) => new THREE.Vector3(-3.2 + i * 0.8, 0, 0)),
+      );
+      scene.add(new THREE.Line(lineGeo, lineMat));
+
+      let lastTime = performance.now();
+
+      const animate = (now: number) => {
+        if (cancelled) return;
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        if (playingRef.current) {
+          const next = (progRef.current + dt * 0.28) % 1.05;
+          progRef.current = next;
+          setProgress(next);
+        }
+
+        const cfg = branchConfig[branchRef.current];
+        lineMat.color.setHex(cfg.color);
+
+        const activeCount = Math.max(1, Math.min(9, Math.round(progRef.current * 9)));
+        const pts: ThreeNS.Vector3[] = [];
+        for (let i = 0; i < 9; i++) {
+          const x = -3.2 + i * 0.8;
+          const y = cfg.pathY[i];
+          (nodes[i].material as ThreeNS.MeshStandardMaterial).color.setHex(cfg.color);
+          nodes[i].visible = i < activeCount;
+          nodes[i].position.set(x, y, 0);
+          pts.push(new THREE.Vector3(x, i < activeCount ? y : cfg.pathY[activeCount - 1], 0));
+        }
+        lineGeo.setFromPoints(pts);
+
+        const targetCam =
+          camRef.current === 'profile'
+            ? new THREE.Vector3(0, 0.1, 7.6)
+            : new THREE.Vector3(4.5, 1.9, 6.8);
+        camera.position.lerp(targetCam, 0.08);
+        camera.lookAt(0, 0, 0);
+
+        renderer!.render(scene, camera);
+        rafId = requestAnimationFrame(animate);
+      };
+
       rafId = requestAnimationFrame(animate);
-    };
 
-    rafId = requestAnimationFrame(animate);
-
-    const onResize = () => {
-      if (!container || !renderer) return;
-      const w = container.clientWidth || 680;
-      camera.aspect = w / height;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, height);
-    };
-    window.addEventListener('resize', onResize);
+      onResize = () => {
+        if (!container || !renderer) return;
+        const w = container.clientWidth || 680;
+        camera.aspect = w / height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, height);
+      };
+      window.addEventListener('resize', onResize);
+    });
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', onResize);
+      if (onResize) window.removeEventListener('resize', onResize);
       renderer?.dispose();
     };
-  }, [staticOnly]);
+  }, [staticOnly, inView]);
 
   const active = branchConfig[branch];
 

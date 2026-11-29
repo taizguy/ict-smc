@@ -18,14 +18,12 @@ export default {
     if (request.method !== 'GET' && request.method !== 'HEAD') return env.ASSETS.fetch(request);
     const original = url.pathname;
     const documentPath = !/\.[a-z0-9]{2,5}$/i.test(original);
-    if (documentPath) url.pathname = original.replace(/\/{2,}/g, '/').toLowerCase();
+    if (documentPath) {
+      url.pathname = original.replace(/\/{2,}/g, '/').toLowerCase();
+      if (!url.pathname.endsWith('/')) url.pathname += '/';
+    }
     const locale = URDU_PUBLISHED ? localeFromPath(url.pathname) : 'en';
     const routePath = locale === 'ur' ? withoutLocale(url.pathname) : url.pathname;
-    // The configured asset handler otherwise emits a temporary 307 for this path.
-    if (routePath === '/curriculum') {
-      url.pathname = localizedHref('/curriculum/', locale);
-      return Response.redirect(url.href, 301);
-    }
     const curriculum=curriculumTarget(routePath);if(curriculum){const target=new URL(localizedHref(curriculum,locale),url);target.search=url.search;const track=url.searchParams.get('mentorship');const lesson=chapterCatalog.find(c=>target.pathname.replace(/^\/ur(?=\/)/,'')===`/learn/${c.slug}/`);if(track&&lesson&&mentorshipTracks.some(t=>t.slug===track&&t.chapterIds.includes(lesson.id))){target.searchParams.delete('mentorship');target.hash=`mentorship=${encodeURIComponent(track)}`;}return Response.redirect(target.href,301);}
     const graphTarget = retiredGraphTarget(routePath);
     if (graphTarget) {

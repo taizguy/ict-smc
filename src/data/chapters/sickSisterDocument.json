@@ -1,0 +1,593 @@
+{
+  "title": "Sick Sister: Market Selection and Two-Sided Sweeps",
+  "quickAnswer": "The ICT Sick Sister strategy is a correlated-market selection method built for sideways consolidation days rather than runaway trends. When three closely linked indices (YM, ES, and NQ) trade inside a tight range and two indices clear prior highs while the third lags behind, that laggard is the Sick Sister. Instead of blindly shorting weakness, traders study the lagging index after a pullback into a deep discount Fair Value Gap or Order Block for a conditional catch-up move toward untaken nearer liquidity—keeping market selection distinct from two-sided sweep (Double Purge) research variations and execution rules.",
+  "tocLabel": "On this page",
+  "sections": [
+    {
+      "number": 1,
+      "anchor": "what-is-sick-sister-strategy",
+      "icon": "Users",
+      "title": "What Is the Sick Sister Strategy? Core Definition & The Three-Index Trio",
+      "extract": {
+        "name": "Sick Sister Strategy",
+        "kind": "DefinedTerm",
+        "formula": "Correlated Trio (YM, ES, NQ) in Consolidation -> 2 Markets Clear Reference Highs + 1 Market Lags = Sick Sister Candidate",
+        "text": "Sick Sister is a contextual relative-performance market-selection concept applied across correlated instruments—most classically U.S. equity index futures YM (Dow), ES (S&P 500), and NQ (Nasdaq-100). During consolidation sessions, the lagging market is studied for a conditional catch-up move from a deep discount or premium PD array, rather than treated as an automatic short signal."
+      },
+      "paragraphs": [
+        "Most new traders open a single chart—usually Nasdaq futures (NQ) or EUR/USD—and try to read every candle in complete isolation. That single-chart tunnel vision hides one of the most revealing relationships in modern index and currency markets: correlated sympathy. Because YM, ES, and NQ track overlapping baskets of U.S. equities, they normally advance and retreat together across the New York morning session.",
+        "The Sick Sister strategy begins the moment that sympathy temporarily cracks inside a sideways consolidation range. Suppose the session lacks major scheduled macro news and all three indices remain boxed inside a narrow dealing range. YM rallies and clears two nearby swing highs; ES rallies and clears the first high; yet NQ stalls inside the box and clears neither high. At that snapshot in time, NQ is visibly lagging its correlated siblings—making NQ the Sick Sister.",
+        "Here is where beginners and advanced learners diverge sharply. A beginner sees the weakest chart and shouts, 'Sell it immediately!' An experienced reader asks a calmer question: 'Is the broader session a bearish reversal, or is this a balanced consolidation where the late runner has room to catch up once it dips into a discount Order Block or Fair Value Gap?'"
+      ],
+      "numberedPoints": [
+        "1. Observe three correlated sibling markets side by side on identical timestamps (YM, ES, and NQ for futures; DXY, EUR/USD, and GBP/USD for Forex).",
+        "2. Confirm the day is a range-bound consolidation regime rather than a one-way macro trend day.",
+        "3. Identify which index cleared selected external highs (Leader), which matched partially (Mid-Tier), and which lagged behind (Sick Sister).",
+        "4. Separate market selection (choosing which ticker to watch) from trade execution (waiting for a discount/premium PD array, stop placement, and invalidation)."
+      ],
+      "visualId": "trio-racer-comic",
+      "callout": {
+        "tone": "indigo",
+        "label": "Core Beginner Takeaway",
+        "text": "Relative weakness is a chart observation, not a prediction. A lagging index does not automatically collapse, nor is it forced to rally—it simply offers a clearly measurable untaken target if price first respects a defined discount reference."
+      }
+    },
+    {
+      "number": 2,
+      "anchor": "sourced-8-may-2023-context",
+      "icon": "BookOpen",
+      "title": "Sourced Context: The 8 May 2023 Consolidation Review vs. Common Myths",
+      "paragraphs": [
+        "Before building any checklist, you need to know where the Sick Sister concept actually comes from—and how social-media summaries routinely distort it. ICT’s official Sick Sister consolidation review was published on 8 May 2023, well before later 2025 or 2026 study notes. In that session example, YM cleared both selected highs, ES cleared one selected high, and NQ cleared neither.",
+        "Surprisingly to traders who only memorized internet slogans, ICT did not tell students to blindly short NQ because it looked weak. Instead, the walkthrough evaluated NQ for a conditional catch-up long only after NQ retraced into a lower discount zone containing an Order Block and Fair Value Gap, aiming for nearer untaken buy-side highs rather than demanding the highest possible target.",
+        "Equally important: candle charts never prove why one index lagged. Saying 'institutions abandoned Nasdaq' or 'the order book has zero bids' goes beyond what OHLC bars can show. What you can measure objectively is whether NQ crossed a pre-marked high at 09:45 New York time while YM and ES already did."
+      ],
+      "table": {
+        "caption": "Table 1: Sourced 8 May 2023 Sick Sister Consolidation Example vs. Popular Internet Myths",
+        "headers": [
+          "Dimension",
+          "Popular Myth on Social Media",
+          "Sourced 8 May 2023 Consolidation Context",
+          "Measurable Chart Fact"
+        ],
+        "rows": [
+          [
+            "Directional Bias on Laggard",
+            "Always short the weakest index immediately.",
+            "Lagging NQ was studied for a conditional catch-up long from discount.",
+            "YM cleared 2 highs; ES cleared 1; NQ cleared 0."
+          ],
+          [
+            "Entry Location",
+            "Market-buy as soon as YM breaks a high.",
+            "Wait for pullback into a defined discount OB/FVG reference.",
+            "Entry occurs only inside the pre-marked discount zone."
+          ],
+          [
+            "Target Selection",
+            "Hold for all-time highs or massive expansion.",
+            "Seek nearer untaken buy-side references inside the consolidation.",
+            "Prior swing high above NQ provides an objective ruler target."
+          ],
+          [
+            "Double Purge Label",
+            "Treated as an official mandatory 5-minute Sick Sister rule.",
+            "Separate descriptive label for two-sided range sweeps.",
+            "Log separately as a research variation, not sourced canon."
+          ]
+        ]
+      },
+      "visualId": "may-2023-scoreboard"
+    },
+    {
+      "number": 3,
+      "anchor": "interactive-3d-motion-study",
+      "icon": "Box",
+      "title": "Motion Study 02: Interactive 3D & Straight-On Ruler View",
+      "paragraphs": [
+        "Static screenshots freeze only the moment someone wants you to remember. Use the interactive 3D and Straight-On Ruler stage below to step candle-by-candle through three distinct authored outcomes on the same 100.0–110.0 consolidation range: (A) a completed Sick Sister catch-up long from the 102.0 discount zone, (B) a two-sided Double Purge sweep clearing both 110.0 BSL and 100.0 SSL before displacing higher, and (C) a fundamental decoupling failure where the weak index breaks through the 98.5 invalidation floor.",
+        "Switch between Cinema 3D and Straight-On Ruler view to measure exact price spacing against the 110.0 Range High, 105.0 Equilibrium midpoint, 102.0 Discount OB/FVG band, and 98.5 Stop line. Remember: every bar shown here is an explicit synthetic teaching sequence—never an observed intrabar tape replay."
+      ],
+      "visualId": "motion-study-3d"
+    },
+    {
+      "number": 4,
+      "anchor": "sick-sister-vs-smt-divergence",
+      "icon": "GitCompare",
+      "title": "Sick Sister vs. Traditional SMT Divergence: Catch-Up Symmetry vs. Reversal",
+      "extract": {
+        "name": "Sick Sister vs. SMT Divergence Rule",
+        "kind": "CreativeWork",
+        "formula": "Trending High/Low Crack = Traditional Reversal SMT  |  Consolidation Range Lag = Sick Sister Catch-Up Candidate",
+        "text": "Both SMT Divergence and Sick Sister compare correlated markets that fail to print matching highs or lows. Traditional SMT focuses on directional exhaustion at major higher-timeframe swing points to anticipate a reversal, whereas Sick Sister focuses on sideways consolidation ranges where the lagging market is studied for a delayed symmetry catch-up."
+      },
+      "paragraphs": [
+        "The single biggest point of confusion among intermediate SMC students is mixing up standard SMT Divergence with the Sick Sister model. On a chart snapshot, both start with the exact same visual clue: one correlated index breaks a swing high while its sibling fails to reach it.",
+        "What changes the interpretation completely is the surrounding market profile. In a trending or expansion environment arriving at a higher-timeframe Liquidity Pool (such as a weekly high after a sustained multi-day rally), a crack between ES and NQ is classic SMT Divergence: the weaker index signals potential distribution and exhaustion, pointing traders toward a reversal setup.",
+        "In a tight, news-light consolidation session—where price oscillates back and forth around clustered opening gaps and daily equilibrium—that exact same lag behaves very differently. Rather than signaling a macro top, the laggard often represents unfinished range delivery. Once the laggard dips into a deep discount array while its leaders stay bid above equilibrium, traders look for the lagging index to bridge the symmetry gap."
+      ],
+      "table": {
+        "caption": "Table 2: Side-by-Side Comparison — Sick Sister Strategy vs. Traditional SMT Divergence",
+        "headers": [
+          "Criterion",
+          "Traditional SMT Divergence",
+          "Sick Sister Strategy"
+        ],
+        "rows": [
+          [
+            "Best Market Regime",
+            "Trending expansion arriving at HTF external liquidity.",
+            "Low-volatility consolidation / sideways dealing range."
+          ],
+          [
+            "Core Hypothesis",
+            "Exhaustion & reversal against the sweeping leader.",
+            "Delayed symmetry catch-up by the lagging instrument."
+          ],
+          [
+            "Which Ticker You Focus On",
+            "Usually the weaker index for shorts (or stronger for longs).",
+            "Strictly the lagging Sick Sister after a discount/premium pullback."
+          ],
+          [
+            "Required Confirmation",
+            "HTF key level + displacement + Market Structure Shift (MSS).",
+            "Leaders holding firm + discount OB/FVG reaction + nearer untaken high."
+          ],
+          [
+            "Primary Target",
+            "Opposing external swing or deep range liquidity.",
+            "The nearer equivalent swing high/low leaders already cleared."
+          ],
+          [
+            "Main Invalidation Risk",
+            "Trend continues and erases the divergence.",
+            "Fundamental decoupling drags the laggard through discount support."
+          ]
+        ]
+      },
+      "visualId": "sick-sister-vs-smt-atlas"
+    },
+    {
+      "number": 5,
+      "anchor": "market-selection-trio-ranking",
+      "icon": "Sliders",
+      "title": "Market Selection Rules: Ranking YM, ES, and NQ on Aligned Sessions",
+      "paragraphs": [
+        "Market selection is the discipline of deciding which single ticker deserves your attention before you ever draw an entry box. In U.S. index futures, comparing all three equity benchmarks—YM (Dow 30 industrials), ES (S&P 500 broad cap), and NQ (Nasdaq-100 growth/tech)—gives you a three-point triangulation that a two-chart setup cannot provide.",
+        "Why three indices instead of two? With only two charts (say ES and NQ), it is easy to misjudge whether ES is unusually strong or NQ is unusually weak. Adding YM breaks the tie. When both YM and ES clear a pre-marked session high while NQ alone stalls beneath it, two independent baskets confirm upward range rotation and cleanly isolate NQ as the outlier.",
+        "Use the interactive Trio Market-Selection Ranker below to inspect four contrasting session states—including a fundamental tech-decoupling no-trade scenario—and see how the Leader, Mid-Tier, and Sick Sister assignments shift."
+      ],
+      "numberedPoints": [
+        "1. Lock identical chart timeframes (e.g., 5-minute or 15-minute) and identical session feeds (front-month ETH contracts for YM, ES, and NQ).",
+        "2. Mark the exact same pre-09:30 NY swing highs and swing lows on all three charts before the opening bell.",
+        "3. Score each index by how many reference boundaries it clears between 09:30 and 10:15 NY (2/2 Leader, 1/2 Mid-Tier, 0/2 Sick Sister).",
+        "4. Check sector catalysts: if NQ lags solely because a mega-cap tech earnings shock is actively selling off while YM rallies on industrials, treat it as sector rotation rather than a consolidation catch-up."
+      ],
+      "visualId": "trio-ranker-lab"
+    },
+    {
+      "number": 6,
+      "anchor": "consolidation-regimes-and-filters",
+      "icon": "Layers",
+      "title": "Why Consolidation Regimes Matter: Tight Ranges, NWOG/NDOG & News Filters",
+      "paragraphs": [
+        "Even a textbook relative-strength score fails if you deploy it on the wrong kind of trading day. The Sick Sister model lives inside balanced, range-bound conditions—the very days that frustrate breakout traders. Common footprints of a Sick Sister consolidation day include tightly stacked New Week Opening Gaps (NWOG) and New Day Opening Gaps (NDOG), an overlapping prior day high and low, and a light economic calendar ahead of a major mid-week release such as CPI or FOMC.",
+        "When high-impact macro data prints (for example, an unexpected NFP surprise or Federal Reserve rate repricing), cross-index divergences can widen violently for hours as duration-sensitive Nasdaq stocks reprice faster than Dow industrials. Treating a macro repricing day as a harmless consolidation catch-up is one of the fastest ways to take an avoidable stop-out."
+      ],
+      "bullets": [
+        "- Ideal environment: Light morning calendar, overlapping prior-day value area, clustered NDOG/NWOG magnets pulling price back toward range midpoint.",
+        "- Caution environment: Pre-FOMC afternoon or pre-CPI morning where whipsaws sweep both range boundaries rapidly (Seek and Destroy).",
+        "- Stand-down environment: Immediate post-news trend expansion where all three indices slice cleanly through 100% of Average Daily Range in one direction."
+      ],
+      "visualId": "regime-filter-map",
+      "callout": {
+        "tone": "amber",
+        "label": "Regime First, Pattern Second",
+        "text": "Always classify the daily profile before opening a 5-minute execution chart. If the session is a directional macro news expansion, archive the Sick Sister playbook for the day."
+      }
+    },
+    {
+      "number": 7,
+      "anchor": "discount-premium-entry-anatomy",
+      "icon": "Target",
+      "title": "The Discount & Premium Catch-Up Entry Anatomy (OB + FVG + Equilibrium)",
+      "extract": {
+        "name": "Equilibrium & Discount Zone Formula",
+        "kind": "DefinedTerm",
+        "formula": "Equilibrium (50%) = (Range High + Range Low) / 2  |  Discount = Price < 50%  |  Premium = Price > 50%",
+        "text": "In a bullish Sick Sister catch-up study, entries are evaluated only after the lagging index retraces below the 50% Equilibrium midpoint of its dealing range into an explicit discount PD array (Order Block, Fair Value Gap, or their overlap), with invalidation placed beyond the array's distal boundary."
+      },
+      "paragraphs": [
+        "Spotting that NQ is the Sick Sister never authorizes pressing 'Buy' at the top of the range. Why? Because buying above the 50% midpoint leaves you with tiny remaining distance to the untaken swing high and an oversized stop-loss beneath the range low—destroying your risk-to-reward math before the trade even starts.",
+        "Instead, disciplined practitioners anchor the local dealing range from the session low (for example, 100.0) to the local high (110.0), mark Equilibrium at 105.0, and patiently wait for the lagging index to pull back into the lower half (discount). Inside that discount pocket, you look for an overlapping Order Block and Fair Value Gap—for instance, a 101.2–103.2 FVG stacked over a 100.8–102.2 bullish Order Block.",
+        "Target placement is equally pragmatic. Notice how the 8 May 2023 review emphasizes nearer untaken buy-side liquidity (such as 109.5 or 110.0 inside the consolidation) rather than holding blindly for an extreme extension. Taking primary scale-outs at the first untaken sibling reference respects the reality that consolidation ranges frequently stall near their upper wall."
+      ],
+      "visualId": "discount-entry-anatomy"
+    },
+    {
+      "number": 8,
+      "anchor": "double-purge-two-sided-sweeps",
+      "icon": "RefreshCw",
+      "title": "Two-Sided Sweeps (Double Purge): Anatomy of a Seek-and-Destroy Trap",
+      "extract": {
+        "name": "Two-Sided Sweep (Double Purge)",
+        "kind": "DefinedTerm",
+        "formula": "Box [Low L, High H] -> Excursion 1 (> H or < L) -> Reversal -> Excursion 2 (< L or > H) -> Post-Sweep Displacement",
+        "text": "A two-sided sweep (descriptively nicknamed Double Purge in study notes) occurs when price breaks beyond both the upper and lower boundaries of a pre-defined consolidation range. It records an observable price sequence common to Seek-and-Destroy sessions—not proof that every breakout trader was liquidated or that the order book is empty."
+      },
+      "paragraphs": [
+        "Now let us examine the second half of this chapter's title—and keep it strictly honest. 'Double Purge' is a descriptive study label for a two-sided range sweep, where a market pokes above the ceiling of a sideways box (buy-side sweep), reverses sharply through the entire range, and pokes beneath the floor (sell-side sweep)—or executes the mirror sequence (low first, high second).",
+        "Because no official originating ICT lecture has been verified for the exact 'Double Purge' name or a rigid 5-minute execution formula, LearnSMC keeps it cleanly separated from the sourced 8 May 2023 Sick Sister example. Treating it as an explicit research specification protects you from memorizing unverified claims while still letting you study one of the most notorious traps in intraday trading: the Seek-and-Destroy consolidation day.",
+        "Step through the 5-stage interactive Double Purge Animator below. Pay close attention to Stage 2 and Stage 4: inexperienced traders get chopped twice—buying the first breakout above 110.0, getting stopped out on the drop, then panic-shorting the breakdown below 100.0 just as price snaps back inside the box."
+      ],
+      "numberedPoints": [
+        "1. Lock the consolidation box boundaries [100.0, 110.0] before the sweep begins; never move the box lines after price breaks out.",
+        "2. Log Sweep #1: record exact timestamp, whether it was a wick-only pierce or candle close beyond 110.0, and maximum excursion (112.5).",
+        "3. Observe the cross-range reversal through Equilibrium (105.0) toward the opposite boundary.",
+        "4. Log Sweep #2: record exact excursion below 100.0 (97.5) and elapsed time between the two boundary crossings.",
+        "5. Require genuine post-purge displacement and a clear FVG/OB retest before studying an entry—because a second sweep alone can still continue downward into a breakout trend."
+      ],
+      "visualId": "double-purge-sequencer"
+    },
+    {
+      "number": 9,
+      "anchor": "combining-sick-sister-and-sweeps",
+      "icon": "Combine",
+      "title": "Combining Sick Sister Selection with Two-Sided Sweeps (Research Variation)",
+      "paragraphs": [
+        "How do advanced chart researchers combine both observations into one coherent replay study without conflating them? They separate the job into two sequential filters: (1) Cross-Market Selection via Sick Sister, and (2) Local Entry Timing via a Two-Sided Sweep or Discount Retest.",
+        "Imagine a morning consolidation from 08:30 to 09:30 NY. At 09:40, both YM and ES rally cleanly above their range highs and hold firm above Equilibrium. NQ initially pokes slightly above its minor internal high (Sweep #1), stalls, and then violently whipsaws down beneath its pre-market low (Sweep #2) right into a higher-timeframe discount Order Block.",
+        "In that selected research variation, you now have two independent chart observations aligned on the same clock: the leaders (YM/ES) never broke down below their lows, while the lagging Sick Sister (NQ) just swept local sell-side stops into deep discount. Even then, an entry waits for bullish displacement back inside the range and a retest of the newly printed FVG—with a fixed stop below the sweep low and full logging of every case that fails."
+      ],
+      "visualId": "combined-blueprint-svg",
+      "callout": {
+        "tone": "teal",
+        "label": "Research Transparency Rule",
+        "text": "When journaling a combined Sick Sister + Double Purge setup, tag it explicitly as a Selected Research Variation. Record order expiry time, transaction costs, unfilled limits, and every second-sweep continuation loss."
+      }
+    },
+    {
+      "number": 10,
+      "anchor": "forex-vs-index-futures-application",
+      "icon": "Globe",
+      "title": "Applying Sick Sister to Forex (EUR/USD, GBP/USD & DXY) vs. Index Futures",
+      "paragraphs": [
+        "Although the Sick Sister label was popularized on U.S. equity index futures (YM, ES, NQ), the exact same relative-strength comparison transfers cleanly to major Forex pairs—with one critical sign flip you must never forget. Unlike YM, ES, and NQ (which are positively correlated), the U.S. Dollar Index (DXY) moves inversely to EUR/USD and GBP/USD.",
+        "Suppose DXY drops cleanly below a London session swing low during a quiet New York morning. EUR/USD immediately mirrors that Dollar weakness by clearing its equivalent London swing high, while GBP/USD stalls beneath its high and pulls back into a 15-minute discount Fair Value Gap. Provided no UK-specific inflation or Bank of England headline is actively dragging the Pound lower, GBP/USD acts as the Forex Sick Sister.",
+        "Toggle the Asset-Class Switcher below to compare positive index correlation (YM/ES/NQ) against inverse Dollar-anchored currency correlation (DXY vs. EUR/USD & GBP/USD), along with tick and pip value sizing."
+      ],
+      "table": {
+        "caption": "Table 3: Sick Sister Application — U.S. Index Futures vs. Major Forex Pairs",
+        "headers": [
+          "Feature",
+          "U.S. Index Futures (YM / ES / NQ)",
+          "Major Forex Pairs (DXY / EURUSD / GBPUSD)"
+        ],
+        "rows": [
+          [
+            "Correlation Sign",
+            "Positive trio (all three share U.S. equity beta).",
+            "Inverse anchor (DXY inverted vs. EUR/USD & GBP/USD)."
+          ],
+          [
+            "Primary Session Window",
+            "09:30–11:00 NY Open & 13:30–15:00 PM Session.",
+            "02:00–05:00 London Open & 07:00–10:00 NY Forex Overlap."
+          ],
+          [
+            "Venue & Data Feed",
+            "Centralized CME Globex order book (front-month ETH).",
+            "Decentralized OTC dealer feeds (compare consistent broker feeds)."
+          ],
+          [
+            "Standard Micro Risk Unit",
+            "MNQ $2/pt · MES $5/pt · MYM $0.50/pt.",
+            "Micro lot (0.01) ≈ $0.10/pip · Mini lot (0.10) ≈ $1.00/pip."
+          ],
+          [
+            "Decoupling Trap Risk",
+            "Single-sector earnings (e.g., semiconductor shock in NQ).",
+            "Country-specific central bank speech (ECB vs. BoE surprise)."
+          ]
+        ]
+      },
+      "visualId": "forex-vs-futures-atlas"
+    },
+    {
+      "number": 11,
+      "anchor": "time-windows-and-contract-alignment",
+      "icon": "Clock",
+      "title": "Time Windows, Session Alignment & Futures Contract Roll Discipline",
+      "paragraphs": [
+        "Relative-strength comparisons are meaningless if your three charts do not share the exact same clock and contract specification. Always set your chart timezone to America/New_York so U.S. Daylight Saving Time transitions (EDT UTC-4 vs. EST UTC-5) adjust automatically by date rather than leaving you one hour off during spring or autumn clock shifts.",
+        "Watch out for two silent data traps that fool futures traders during backtesting and live execution: (1) mixing a Regular Trading Hours (RTH) chart on ES with an Extended Trading Hours (ETH) chart on NQ, which hides pre-market highs on one screen while showing them on another; and (2) comparing an unadjusted continuous ticker (NQ1!) against a front-month quarterly contract during March, June, September, or December roll week, where roll gaps create phantom divergences that never existed in live trading."
+      ],
+      "numberedPoints": [
+        "1. 08:30–09:29 NY (Pre-Market Framing): Mark overnight, London, and 08:30 macro swing boundaries across YM, ES, and NQ on ETH charts.",
+        "2. 09:30–10:30 NY (Equity Cash Open): Primary window where leaders clear first highs and the lagging Sick Sister reveals itself or prints a two-sided sweep.",
+        "3. 10:00–11:00 NY (Silver Bullet Overlap): High-clarity window for discount FVG/OB catch-up retests while morning liquidity remains active.",
+        "4. 12:00–13:30 NY (Lunch Chop Caution): Thinner volume and slow drift—avoid opening fresh Sick Sister catch-up longs here.",
+        "5. 13:30–15:00 NY (PM Session): Secondary catch-up window only if midday consolidation stayed intact and no Fed speaker is scheduled."
+      ],
+      "visualId": "ny-session-clock-map"
+    },
+    {
+      "number": 12,
+      "anchor": "worked-case-study-bullish-nq",
+      "icon": "TrendingUp",
+      "title": "Worked Synthetic Case Study A: Bullish NQ Catch-Up Long (Full Numbers)",
+      "paragraphs": [
+        "Let us walk through a complete synthetic numbers example modeled on a classic morning consolidation session so you can audit every price level without hand-waving. Between 08:30 and 09:29 NY, all three indices trade sideways inside pre-market boxes. On our synthetic NQ scale, the consolidation runs from 100.0 to 110.0 (Equilibrium 105.0), with two buy-side swing references at 109.0 (nearer high) and 112.5 (outer high).",
+        "At 09:40 NY, YM surges above both of its corresponding highs (2/2 cleared). By 09:45 NY, ES clears its first high (1/2 cleared) and holds firmly above its midpoint. NQ, however, stalls at 108.2 (0/2 cleared) and pulls back into its 09:55 NY discount zone where a bullish Order Block (100.8–102.2) overlaps an internal Fair Value Gap (101.6–103.0).",
+        "Step through the interactive case study below to inspect the exact entry at 102.0, invalidation stop at 98.5 (3.5 points risk), Target 1 at the nearer untaken high 109.0 (+7.0 points = 2.00R gross), and Target 2 at the outer high 112.5 (+10.5 points = 3.00R gross)."
+      ],
+      "table": {
+        "caption": "Table 4: Synthetic Bullish Sick Sister Trade Plan & Arithmetic (MNQ $2/pt)",
+        "headers": [
+          "Parameter",
+          "Synthetic Level / Value",
+          "Risk / Reward Note"
+        ],
+        "rows": [
+          [
+            "Trio Score at 09:45 NY",
+            "YM 2/2 · ES 1/2 · NQ 0/2",
+            "NQ isolated as lagging Sick Sister inside consolidation."
+          ],
+          [
+            "Discount Entry Limit",
+            "102.00 (inside OB + FVG overlap)",
+            "Below 105.00 Equilibrium midpoint (deep discount)."
+          ],
+          [
+            "Invalidation Stop",
+            "98.50 (below distal OB low)",
+            "3.50 points gross risk ($7.00 per MNQ contract before costs)."
+          ],
+          [
+            "Target 1 (Nearer High)",
+            "109.00 (untaken consolidation high)",
+            "+7.00 points = 2.00R gross ($14.00/MNQ; 33.3% break-even before costs)."
+          ],
+          [
+            "Target 2 (Outer High)",
+            "112.50 (sibling equivalent high)",
+            "+10.50 points = 3.00R gross ($21.00/MNQ; 25.0% break-even before costs)."
+          ],
+          [
+            "Friction Sensitivity",
+            "0.50 pt round-trip slippage + fees",
+            "Net risk rises to 4.00 pts; T1 net R adjusts from 2.00R to 1.63R."
+          ]
+        ]
+      },
+      "visualId": "case-study-bullish-nq"
+    },
+    {
+      "number": 13,
+      "anchor": "worked-case-study-bearish-and-failure",
+      "icon": "TrendingDown",
+      "title": "Worked Synthetic Case Study B: Bearish Double-Purge Reversal & Decoupling Failure",
+      "paragraphs": [
+        "An honest educational chapter never shows only winning long charts. Below, toggle between two essential counterparts: (1) a synthetic Bearish Double-Purge Research Variation inside a 100.0–110.0 consolidation, where price sweeps 112.0 BSL first, slices down to sweep 98.0 SSL, rebounds into a 107.5 premium FVG, and delivers down to 100.0 (+2.50R gross on a 3.0-point stop at 110.5); and (2) a Decoupling Failure Case where NQ looked like a bullish Sick Sister at 102.0, but sector-specific selling pushed price straight through the 98.5 stop (-1.00R loss) while YM stayed flat.",
+        "Studying the failure branch alongside the success branch trains the exact habit professional risk managers rely on: honoring your pre-written invalidation line without averaging down or rationalizing that 'NQ has to catch up eventually.' Markets never owe you symmetry."
+      ],
+      "visualId": "case-study-bearish-failure",
+      "callout": {
+        "tone": "coral",
+        "label": "Non-Negotiable Failure Rule",
+        "text": "If the lagging index closes decisively beneath its discount Order Block low—or if the leading indices (YM/ES) break their own bullish market structure—the catch-up thesis is invalidated immediately. Take the planned -1.00R exit."
+      }
+    },
+    {
+      "number": 14,
+      "anchor": "interactive-risk-and-position-calculator",
+      "icon": "Calculator",
+      "title": "Interactive Risk, Position Sizing & Break-Even Calculator",
+      "extract": {
+        "name": "Break-Even Hit Frequency Formula",
+        "kind": "DefinedTerm",
+        "formula": "Break-Even Hit Frequency (before costs) = 1 / (1 + R)   |   Net R = (Target Distance - Friction) / (Stop Distance + Friction)",
+        "text": "This algebraic identity computes the minimum fraction of winning trades needed to break even at a given reward-to-risk ratio R before commissions and spreads. It is pure arithmetic—not an observed strategy performance forecast. Spreads, commissions, and slippage always raise the required break-even threshold."
+      },
+      "paragraphs": [
+        "Before risking a single dollar on a futures or Forex Sick Sister setup, verify how your stop width, entry location, and slippage affect contract sizing and break-even math. Notice what happens if you chase a Sick Sister entry at 106.0 (above Equilibrium) instead of waiting for 102.0: your stop distance more than doubles while your target shrinks by more than half, sending your required break-even hit rate sharply higher.",
+        "Adjust the sliders and instrument selector (MNQ $2/pt, MES $5/pt, MYM $0.50/pt) below to calculate exact gross R, net R after slippage, maximum micro contracts within your risk budget, and break-even frequency."
+      ],
+      "visualId": "risk-math-calculator"
+    },
+    {
+      "number": 15,
+      "anchor": "common-mistakes-and-invalidation",
+      "icon": "AlertTriangle",
+      "title": "Common Mistakes, Fundamental Decoupling Traps & Stick-Figure Survival Guide",
+      "paragraphs": [
+        "Almost every avoidable loss on the Sick Sister strategy falls into one of four behavioral traps. Reviewing these mistakes visually before each session stops you from forcing low-quality consolidation trades."
+      ],
+      "numberedPoints": [
+        "1. Blindly shorting the weakest index into deep discount: confusing relative lag inside a sideways range with a confirmed bearish trend.",
+        "2. Chasing the leader after it already cleared highs: buying YM or ES at extreme premium where remaining upside is exhausted and pullback risk is highest.",
+        "3. Ignoring fundamental decoupling catalysts: trying to buy a 'lagging' NQ during a semiconductor earnings shock, or buying GBP/USD after a surprise UK inflation miss.",
+        "4. Trading inside the mid-range chop before a two-sided sweep finishes: getting stopped out on both boundaries of a Seek-and-Destroy session.",
+        "5. Comparing mismatched charts: mixing 1-minute NQ with 15-minute ES, or RTH data with ETH data, creating false visual divergences."
+      ],
+      "visualId": "mistakes-stick-comic",
+      "secondaryVisualId": "invalidation-matrix-svg"
+    },
+    {
+      "number": 16,
+      "anchor": "pre-trade-checklist-and-replay-protocol",
+      "icon": "CheckSquare",
+      "title": "Pre-Trade Checklist, Replay Protocol & Journal Specification",
+      "paragraphs": [
+        "A framework only becomes testable when every qualification condition is written down before you reveal the next bar. Use the interactive 8-point qualification checklist below during bar-by-bar replay, and follow the 4-stage journal flow underneath so your sample includes unfilled limit orders, stop-outs, and transaction costs alongside successful catch-up moves."
+      ],
+      "checklist": [
+        {
+          "id": "ss-chk-1",
+          "label": "1. Consolidation Regime Confirmed",
+          "detail": "Light scheduled news calendar, tight dealing range, and no runaway macro trend expansion."
+        },
+        {
+          "id": "ss-chk-2",
+          "label": "2. Aligned Trio Feeds & New York Clock",
+          "detail": "YM, ES, and NQ (or DXY/EUR/GBP) set to identical timeframe, front-month ETH feed, and America/New_York time."
+        },
+        {
+          "id": "ss-chk-3",
+          "label": "3. Pre-Marked Reference Boundaries",
+          "detail": "Equal/swing highs and lows marked on all three charts before the session open."
+        },
+        {
+          "id": "ss-chk-4",
+          "label": "4. Clear Leader vs. Sick Sister Split",
+          "detail": "Two sibling markets cleared reference levels while one laggard stayed behind without a sector-shock catalyst."
+        },
+        {
+          "id": "ss-chk-5",
+          "label": "5. Deep Discount or Premium Array Reached",
+          "detail": "Laggard retraced past 50% Equilibrium into a pre-defined Order Block, Fair Value Gap, or two-sided sweep zone."
+        },
+        {
+          "id": "ss-chk-6",
+          "label": "6. Leaders Still Holding Structure",
+          "detail": "Neither YM nor ES has reversed aggressively through its own protective swing structure."
+        },
+        {
+          "id": "ss-chk-7",
+          "label": "7. Fixed Stop, Nearer Target & Cost Math",
+          "detail": "Invalidation price, nearer untaken target, contract size, and slippage buffer calculated before entry."
+        },
+        {
+          "id": "ss-chk-8",
+          "label": "8. Research Tag & Expiry Recorded",
+          "detail": "Logged whether standard Sick Sister or Double Purge variation, with order expiry time and unfilled-order tracking."
+        }
+      ],
+      "visualId": "interactive-checklist",
+      "secondaryVisualId": "journal-flow-diagram"
+    },
+    {
+      "number": 17,
+      "anchor": "glossary-and-baseline-reference",
+      "icon": "Bookmark",
+      "title": "Glossary of Key Terms & Preserved Reference Study Notes",
+      "paragraphs": [
+        "Keep the core terminology precise so you never blur market selection, sweep geometry, and execution rules. Below the concept map and glossary, we preserve the concise reference summary distinguishing the 8 May 2023 sourced Sick Sister consolidation context from the descriptive two-sided sweep specification."
+      ],
+      "visualId": "glossary-concept-map",
+      "glossaryTerms": [
+        {
+          "term": "Sick Sister",
+          "definition": "A contextual relative-performance concept where one correlated market lags behind its peers inside a consolidation range. Studied for a conditional catch-up move after a discount or premium array—not an automatic short signal."
+        },
+        {
+          "term": "SMT Divergence",
+          "definition": "Smart Money Technique divergence: a correlation crack between related assets at a key higher-timeframe swing high or low, typically studied as a reversal clue rather than a consolidation catch-up."
+        },
+        {
+          "term": "Two-Sided Sweep (Double Purge)",
+          "definition": "Descriptive label for price crossing beyond both the upper and lower boundaries of a pre-marked range. Records an observable price sequence without proving an empty order book or guaranteeing reversal."
+        },
+        {
+          "term": "Seek and Destroy Profile",
+          "definition": "A choppy, range-bound session profile—often ahead of major macro data—that repeatedly raids both buy-side and sell-side boundaries before establishing directional movement."
+        },
+        {
+          "term": "Fundamental Decoupling",
+          "definition": "A genuine divergence caused by sector-specific or country-specific news (such as mega-cap tech earnings or central-bank surprises) where the lagging asset does not revert to its peers."
+        },
+        {
+          "term": "Nearer Untaken Liquidity",
+          "definition": "The closest un-swept swing high or low on the lagging index that its stronger sibling markets have already cleared—used as a pragmatic first target inside consolidation."
+        }
+      ],
+      "baselineSections": [
+        {
+          "code": "Reference Note 57.1",
+          "heading": "Sick Sister has an earlier official source",
+          "paragraphs": [
+            "ICT’s official consolidation-model review was published on 8 May 2023. The concept should not be presented as a new 2026 invention merely because these notes sit alongside later material. The source compares corresponding highs in Dow, ES and Nasdaq and distinguishes Sick Sister from treating every SMT observation as the same trade.",
+            "Use aligned sessions and actual contract references. A failure to exceed a selected high is a measurable comparison; concluding that institutions abandoned an instrument or that it has no bid support requires evidence a candle chart does not supply."
+          ]
+        },
+        {
+          "code": "Reference Note 57.2",
+          "heading": "The consolidation example: a catch-up possibility",
+          "paragraphs": [
+            "In the reviewed example, Dow takes both selected highs, ES takes one, and Nasdaq takes neither. Rather than automatically selling the weakest index, ICT studies Nasdaq after it trades into a selected discount area containing an order-block/FVG reference. The example then seeks nearer buy-side references; it does not require catching the highest possible target.",
+            "The lesson discusses market condition, time and entry location together. It explicitly does not mean buying immediately just because another index has moved higher. A later catch-up can fail, and a divergence can disappear. Keep the range, comparison points, entry condition and invalidation fixed before replay."
+          ]
+        },
+        {
+          "code": "Reference Note 57.3",
+          "heading": "Two-sided sweeps: a separate research specification",
+          "paragraphs": [
+            "Double Purge is a descriptive label used in these notes for movement beyond both sides of a selected range. A precise official originating lecture for that label and a fixed five-minute execution sequence has not been verified. Keep it separate from the sourced Sick Sister example.",
+            "Mark the range before revealing the next candles. Record which boundary is crossed first, whether a wick or close counts, the time between crossings and what happens after the second crossing. Preserve cases that continue, consolidate or reverse. Two sweeps cannot establish that all breakout traders were liquidated or that the entire order book was cleared."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "anchor": "sick-sister-faq",
+      "icon": "HelpCircle",
+      "title": "Frequently Asked Questions (FAQ)",
+      "paragraphs": [
+        "Direct, plain-language answers to the most frequently searched questions about the ICT Sick Sister strategy, SMT divergence, Forex vs. futures selection, and two-sided sweeps."
+      ],
+      "faqs": [
+        {
+          "q": "What is the ICT Sick Sister strategy in simple terms?",
+          "a": "The ICT Sick Sister strategy is a correlated-market selection method for consolidation days. When two sibling indices (such as YM and ES) clear nearby highs inside a range while the third index (NQ) lags behind, traders isolate that laggard—the Sick Sister—and wait for it to pull back into a deep discount Order Block or Fair Value Gap to study a conditional catch-up move toward nearer untaken highs."
+        },
+        {
+          "q": "Should you always short the weakest index (Sick Sister)?",
+          "a": "No. That is one of the most common myths online. In ICT’s reviewed 8 May 2023 consolidation example, Dow cleared both highs, ES cleared one, and Nasdaq cleared neither—yet Nasdaq was evaluated for a contextual catch-up long from a discount OB/FVG zone rather than an automatic short."
+        },
+        {
+          "q": "How is the Sick Sister model different from traditional SMT Divergence?",
+          "a": "Traditional SMT Divergence is used primarily at higher-timeframe turning points in trending markets to spot exhaustion and anticipate a reversal. The Sick Sister model is used in sideways consolidation ranges to spot delayed symmetry, studying whether the lagging asset catches up to its stronger peers from a discount or premium array."
+        },
+        {
+          "q": "Which three markets are classically compared in the Sick Sister strategy?",
+          "a": "In U.S. equity index futures, traders compare YM (Dow Jones), ES (S&P 500), and NQ (Nasdaq-100) on aligned front-month Extended Trading Hours charts. Watching all three provides a 2-against-1 tie-breaker that a two-chart comparison cannot give."
+        },
+        {
+          "q": "Can you use the Sick Sister strategy in Forex with EUR/USD and GBP/USD?",
+          "a": "Yes, with one sign adjustment: DXY (U.S. Dollar Index) moves inversely to EUR/USD and GBP/USD. If DXY breaks lower and EUR/USD immediately clears its swing high while GBP/USD lags into a discount FVG—without UK-specific news driving decoupling—GBP/USD can be studied as the Forex Sick Sister."
+        },
+        {
+          "q": "What is a Double Purge or Two-Sided Sweep, and is it required for Sick Sister?",
+          "a": "A two-sided sweep (descriptively called Double Purge) occurs when price breaks above one boundary of a consolidation range and then reverses through the range to break the opposite boundary. It is not a mandatory rule of the sourced 8 May 2023 Sick Sister example; keep it labeled as a separate descriptive research variation."
+        },
+        {
+          "q": "Why does a Seek-and-Destroy day often produce two-sided sweeps?",
+          "a": "Ahead of major scheduled macro events like CPI, NFP, or FOMC—or during tight overlapping ranges—directional conviction is weak. Price frequently pokes past both the range high and range low, triggering stops on both sides before any sustained move develops."
+        },
+        {
+          "q": "Which asset do you actually execute on—the leader or the Sick Sister?",
+          "a": "You focus execution study on the lagging Sick Sister after it reaches a defined discount (for longs) or premium (for shorts) PD array, because the leader has already expended much of its range clearing the nearby highs. However, you must keep the leaders open on screen so you can abort immediately if they reverse."
+        },
+        {
+          "q": "What is the best time of day to study Sick Sister consolidation setups?",
+          "a": "For U.S. index futures (YM, ES, NQ), the primary alignment windows are 09:30–11:00 America/New_York (equity cash open and Silver Bullet hour) and secondarily 13:30–15:00 NY. For Forex (DXY, EUR/USD, GBP/USD), focus on 02:00–05:00 London Open and 07:00–10:00 NY overlap."
+        },
+        {
+          "q": "What invalidates a Sick Sister catch-up setup?",
+          "a": "Four clear triggers invalidate the study: (1) the laggard closes decisively beyond its discount Order Block invalidation floor, (2) the leading sibling markets break their own bullish structure, (3) a sector-specific or country-specific news shock causes fundamental decoupling, or (4) the session window expires without a fill."
+        },
+        {
+          "q": "Does a Sick Sister catch-up move guarantee faster velocity or higher profit factor?",
+          "a": "No. Relative weakness is strictly a chart comparison, never a guarantee of faster speed, zero drawdown, or higher profitability. Catch-up setups can fail completely when the weak market keeps selling off, which is why fixed stops, slippage buffers, and full failure logging are mandatory."
+        },
+        {
+          "q": "How should I backtest and journal the Sick Sister strategy honestly?",
+          "a": "Lock all three charts to identical ETH feeds and America/New_York timestamps, mark range boundaries before revealing the opening candles, separate standard Sick Sister instances from Double Purge variations, and log unfilled limit orders, slippage, commissions, and stop-outs alongside every winning catch-up."
+        }
+      ]
+    }
+  ]
+}

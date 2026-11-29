@@ -20,7 +20,7 @@ export interface LoadedChapterModule {
 }
 
 export const REBUILT_CONTENT_CHAPTER_IDS = new Set([
-  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 15, 16, 18, 33, 36, 45, 53, 55, 56, 59, 60, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1023, 1024, 1031, 1034, 1064,
+  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 15, 16, 18, 33, 36, 45, 53, 55, 56, 57, 59, 60, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1023, 1024, 1031, 1034, 1064,
 ]);
 
 const registry = new Map<number, LoadedChapterModule>();
@@ -656,6 +656,26 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: sec.number === 8 ? 'chart-setup-faq' : `rr-section-${i}`,
           })),
           quickAnswer: chartSetupDocument.quickAnswer,
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 57: {
+        const [{ SickSisterLessonContent, SickSisterRelatedLinks }, { sickSisterDates, sickSisterDocument }] =
+          await Promise.all([
+            import('./SickSisterLessonContent'),
+            import('../data/chapters/sickSisterLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: SickSisterLessonContent,
+          RelatedLinks: SickSisterRelatedLinks,
+          dates: sickSisterDates,
+          tocSections: sickSisterDocument.sections.map((sec, i) => ({
+            id: `57.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.faqs?.length ? 'sick-sister-faq' : `rr-section-${i}`,
+          })),
+          quickAnswer: sickSisterDocument.quickAnswer,
         };
         registry.set(chapterId, mod);
         return mod;

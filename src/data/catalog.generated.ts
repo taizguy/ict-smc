@@ -669,7 +669,7 @@ export const chapterCatalog = [
   {
     "id": 57,
     "slug": "sick-sister-strategy-and-double-purge-framework",
-    "title": "Sick Sister: Market Selection and Sweeps",
+    "title": "Sick Sister: Market Selection and Two-Sided Sweeps",
     "part": "Part VII - Entry Models",
     "status": "published"
   },

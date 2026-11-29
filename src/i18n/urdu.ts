@@ -27,6 +27,7 @@ import {breakerBlockTranslations} from '../data/chapters/breakerBlockTranslation
 import {orderBlockTranslations} from '../data/chapters/orderBlockTranslations';
 import {venomModelTranslations} from '../data/chapters/venomModelTranslations';
 import {breadButterTranslations} from '../data/chapters/breadButterTranslations';
+import {sickSisterTranslations} from '../data/chapters/sickSisterTranslations';
 import {priceMovementTranslations} from '../data/chapters/priceMovementTranslations';
 import {curriculumHubUrdu} from '../data/curriculumHubContent';
 import {curriculumPhase1Urdu} from '../data/curriculumPhase1';
@@ -356,6 +357,8 @@ Object.assign(urdu,Object.fromEntries(Object.entries(orderBlockTranslations).fil
 Object.assign(urdu,Object.fromEntries(Object.entries(venomModelTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu,Object.fromEntries(Object.entries(breadButterTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(sickSisterTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu, {
   'Order Blocks: Boundaries and Mitigation': 'آرڈر بلاکس: حدود اور مٹیگیشن',

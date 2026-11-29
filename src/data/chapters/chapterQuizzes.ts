@@ -25,6 +25,7 @@ import {breakerBlockQuizzes} from './breakerBlockLesson';
 import {orderBlockQuizzes} from './orderBlockLesson';
 import {venomModelQuizzes} from './venomModelLesson';
 import {breadButterQuizzes} from './breadButterLesson';
+import {sickSisterQuizzes} from './sickSisterLesson';
 import {priceMovementQuizzes} from './priceMovementLesson';
 import type { TextbookChapter } from '../../types';
 import checkpoints from './checkpoints.json';
@@ -78,6 +79,7 @@ export function chapterQuiz(chapter: TextbookChapter): ChapterQuizQuestion[] {
   if(chapter.id===16)return breakerBlockQuizzes.map((q,i)=>rotate({...q,id:`breaker-16-v1-${i}`},i+1));
   if(chapter.id===45)return breadButterQuizzes.map((q,i)=>rotate({...q,id:`bread-butter-45-v1-${i}`},i+1));
   if(chapter.id===53)return venomModelQuizzes.map((q,i)=>rotate({...q,id:`venom-53-v1-${i}`},i+1));
+  if(chapter.id===57)return sickSisterQuizzes.map((q,i)=>rotate({...q,id:`sick-sister-57-v1-${i}`},i+1));
   if(chapter.id===1)return priceMovementQuizzes.map((q,i)=>rotate({...q,id:`price-movement-1-v1-${i}`},i+1));
   if(chapter.id===1006)return [
     { id: 'cb-1006-v1-0', question: 'What does OHLC stand for on a candlestick chart?', options: ['Open, High, Low, Close', 'Order, Hedge, Limit, Cancel', 'Offset, Hold, Leverage, Cost'], correctIndex: 0, explanation: 'Every candlestick summarizes Open, High, Low, and Close for its chosen time interval.' },

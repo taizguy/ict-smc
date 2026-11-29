@@ -43,6 +43,7 @@ const routeTitles: Record<string, string> = {
   "/learn/ict-liquidity-turtle-soup-rejection-blocks/": "ICT Turtle Soup: Sweeps & Rejection Blocks",
   "/learn/the-ict-venom-model-five-stage-delivery/": "Venom Model: Opening Range, Sweep & Two Fangs",
   "/learn/core-content-month-9-consolidations-and-bread-and-butter/": "Bread-and-Butter Setups: Ranges & Consolidations",
+  "/learn/sick-sister-strategy-and-double-purge-framework/": "Sick Sister: Market Selection & Two-Sided Sweeps",
   "/learn/ict-lunch-afternoon-session-models/": "ICT New York Lunch & Afternoon Sessions",
   "/learn/ict-news-volatility-no-trade-framework/": "ICT News Trading: CPI, NFP & FOMC Risks",
   "/learn/the-12-weekly-profiles/": "ICT Weekly Profiles: Patterns & Examples",

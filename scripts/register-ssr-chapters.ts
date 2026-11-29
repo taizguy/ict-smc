@@ -70,6 +70,8 @@ import { FeedDifferencesContent, FeedDifferencesRelatedLinks } from '../src/comp
 import { feedDifferencesDates, feedDifferencesDocument } from '../src/data/chapters/feedDifferencesLesson';
 import { ChartSetupContent, ChartSetupRelatedLinks } from '../src/components/ChartSetupContent';
 import { chartSetupDates, chartSetupDocument } from '../src/data/chapters/chartSetupLesson';
+import { SickSisterLessonContent, SickSisterRelatedLinks } from '../src/components/SickSisterLessonContent';
+import { sickSisterDates, sickSisterDocument } from '../src/data/chapters/sickSisterLesson';
 
 registerChapterModule(1064, { Content: SilverLessonContent, dates: silverLessonDates });
 registerChapterModule(9, {
@@ -372,4 +374,15 @@ registerChapterModule(1008, {
     stableAnchor: sec.number === 8 ? 'chart-setup-faq' : `rr-section-${i}`,
   })),
   quickAnswer: chartSetupDocument.quickAnswer,
+});
+registerChapterModule(57, {
+  Content: SickSisterLessonContent,
+  RelatedLinks: SickSisterRelatedLinks,
+  dates: sickSisterDates,
+  tocSections: sickSisterDocument.sections.map((sec, i) => ({
+    id: `57.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.faqs?.length ? 'sick-sister-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: sickSisterDocument.quickAnswer,
 });

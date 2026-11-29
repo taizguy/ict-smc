@@ -16,7 +16,7 @@ export function articlePages(projectRoot: string, distDir: string): RouteMeta[] 
   // SVG images cannot inherit the document font. Embed the small local face so
   // cards and related-article thumbnails use the same lettering on every device.
   const drawingFont = fs.readFileSync(path.join(projectRoot, 'public/fonts/patrick-hand-latin.woff2')).toString('base64');
-  const fontStyle = `<style>@font-face{font-family:'Article Hand';src:url(data:font/woff2;base64,${drawingFont}) format('woff2')}</style>`;
+  const fontStyle = `<style>@font-face{font-family:'Patrick Hand';src:url(data:font/woff2;base64,${drawingFont}) format('woff2')}:root{--font-hand:'Patrick Hand',sans-serif}</style>`;
   for (const a of articles) {
     if(a.historyOrder) continue;
     const svg = renderToStaticMarkup(a.visualSeries ? <StudySketchSvg series={a.visualSeries} /> : <SketchSvg kind={a.sketch} cover />);

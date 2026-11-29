@@ -1,0 +1,181 @@
+{
+  "h1": "Order Matching: How Exchanges Execute Trades",
+  "seoTitle": "Order Matching: How Exchanges Execute Trades",
+  "metaDescription": "Follow price and time priority through an exchange order book, compare FIFO vs pro-rata matching, maker-taker fees, CVD, and why an order is not a guaranteed fill.",
+  "quickAnswer": "An exchange matching engine pairs resting limit orders (liquidity suppliers) with incoming marketable orders (liquidity takers) using strict allocation rules—most commonly Price-Time Priority (FIFO) or Pro-Rata—meaning queue position, order amendments, fee models, and volume delta dictate who gets filled and at what price.",
+  "takeaways": [
+    "Price-Time Priority (FIFO) fills the best price first and earliest timestamp second; Pro-Rata splits fills proportionally by resting size.",
+    "Amending an order upward or changing its price typically resets queue priority, whereas reducing size often preserves your spot (venue-dependent).",
+    "Maker-taker venues rebate resting liquidity and charge takers, while inverted venues do the opposite—and neither guarantees a fill.",
+    "Cumulative Volume Delta (CVD) tracks buyer- vs. seller-initiated trades on a specific feed, and divergence alone never proves institutional absorption."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "The Two Fundamental Matching Engine Rules: FIFO vs. Pro-Rata",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In a simplified continuous order book, better-priced eligible orders receive priority. Under FIFO, orders at the same price are generally matched in time order. Exchanges also use pro-rata and hybrid allocation; do not apply FIFO examples to every product."
+        },
+        {
+          "type": "paragraph",
+          "text": "Changing an order can affect its queue priority. The result depends on the venue, product and amendment: increasing quantity or changing price may lose priority, while reducing quantity may be treated differently. Check the relevant exchange rules rather than assuming a universal reset."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a paper exercise, place two same-price orders in a FIFO queue and allocate a smaller incoming order. Then repeat using proportional allocation. The example explains a matching rule, not how to predict a future candle."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Feature", "Price-Time Priority (FIFO)", "Pro-Rata Allocation", "Hybrid (FIFO + LMM / Threshold)"],
+            ["Primary Priority", "Best price, then earliest arrival timestamp", "Best price, then proportional to resting size", "Top-of-book / LMM slice first, then Pro-Rata"],
+            ["Size Amendment Effect", "Increase resets to back of queue; decrease keeps spot", "Size increase immediately boosts share weight", "Depends on exchange tier & LMM status"],
+            ["Typical Venues", "Equities (NYSE/Nasdaq), Crypto, E-mini S&P/NQ", "STIR Futures (SOFR/Euribor), Options books", "CME Globex Treasury & Commodity complexes"],
+            ["Key Trader Risk", "Speed/latency race to front of queue", "Over-sizing orders to capture fill share (spoof risk)", "Complex queue-jump math during volatility"]
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Worked Queue Example (100-Lot Resting Level vs. 60-Lot Incoming Market Sell): Suppose Order A (20 lots, 09:30:00.001) and Order B (80 lots, 09:30:00.005) rest on the same bid. Under FIFO, Order A gets all 20 lots (100% filled) and Order B gets the remaining 40 lots (50% filled). Under pure Pro-Rata, Order A gets 20% of 60 = 12 lots, and Order B gets 80% of 60 = 48 lots."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "coins",
+      "title": "Maker vs. Taker Economics & Exchange Incentives",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A resting limit order can supply liquidity; a marketable order takes available liquidity. Maker–taker venues can rebate posted liquidity, while inverted venues charge for posting. Fees depend on the venue, product, participant and tier. Check the actual schedule rather than assuming every maker is paid."
+        },
+        {
+          "type": "paragraph",
+          "text": "Quotes can be added, cancelled or repriced. A fast chart move does not establish which firm withdrew quotes or prove that a three-candle FVG contains no executed trades."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Fee Model", "Maker (Resting Limit)", "Taker (Marketable Order)", "Routing & Queue Implication"],
+            ["Maker–Taker", "Receives small rebate (or lower fee)", "Pays standard liquidity removal fee", "Encourages deep resting books & tight spreads"],
+            ["Inverted (Taker–Maker)", "Pays small fee to post", "Receives rebate for taking", "Attracts aggressive flow; resting orders sit shorter"],
+            ["Flat / Tiered Exchange", "Fixed per-contract clearing/exchange fee", "Same base fee (plus slippage cost)", "Common in CME futures; queue priority dominates"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "bar-chart",
+      "title": "3D Matching Engine Queue & Allocation Visualizer",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Explore the 3D matching-engine queue below to see how an incoming marketable order sweeps across resting limit blocks under FIFO (Price-Time), Pro-Rata (Size-Weighted), and Order Amendment (Size Increase Reset) scenarios."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "activity",
+      "title": "Visualizing Order Matching & Queue Priority",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Static schematics clarify why two traders placing identical limit prices at the same level can walk away with completely different fill percentages depending on arrival time, size, and venue algorithm."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "play-circle",
+      "title": "Animated Sequence: From Order Submission to Partial Fill",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Step through the 4-stage matching cycle: Resting Book Build, Incoming Market Aggressor, Queue Allocation Sweep, and Residual Unfilled Balance."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "sliders",
+      "title": "Interactive FIFO vs. Pro-Rata & Fee Calculator",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Enter Order A size, Order B size, and incoming marketable order size to compute exact FIFO vs. Pro-Rata fills and net maker/taker fee outcomes."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "trending-up",
+      "title": "Institutional Absorption and Cumulative Volume Delta (CVD)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cumulative Volume Delta (CVD) accumulates a feed’s classification of buyer-initiated minus seller-initiated executed volume. Price and delta may diverge. Repeated selling without a lower traded price can motivate an absorption hypothesis, but does not identify an institution or guarantee a reversal."
+        },
+        {
+          "type": "paragraph",
+          "text": "Record the feed, classification method, reset time and instrument. Spot-FX broker volume is not consolidated exchange-wide volume. Compare continuation and failed-reversal cases as well as attractive examples."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Bullish Absorption Hypothesis: Aggressive market sells hit the bid (CVD makes lower lows), yet resting limit bids absorb the flow and price holds flat or prints a higher low.",
+            "Bearish Exhaustion / Absorption: Aggressive market buys lift the ask (CVD makes higher highs), yet passive limit offers cap price at a resistance level.",
+            "Critical Caveat: A passive iceberg or reloaded limit order can still be overwhelmed if fresh aggressive flow continues—absorption is an observation, never a guaranteed floor."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "check-square",
+      "title": "6-Point Order Execution & Queue Checklist",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Verify these six execution checks before placing passive limit orders or interpreting volume delta on any instrument:"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "icon": "help-circle",
+      "title": "Frequently Asked Questions (FAQ)",
+      "blocks": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why did my limit order not fill even when price touched my level?",
+      "answer": "Under Price-Time Priority (FIFO), earlier orders at that exact price fill first. If incoming volume is smaller than the queue ahead of you, price can touch your level and bounce without reaching your order."
+    },
+    {
+      "question": "What is the main difference between FIFO and Pro-Rata matching?",
+      "answer": "FIFO fills the earliest order at the best price 100% before moving to the next order, whereas Pro-Rata splits incoming fills proportionally across all resting orders at that price based on their order size."
+    },
+    {
+      "question": "Does increasing my limit order size keep my place in line?",
+      "answer": "On most FIFO exchanges, increasing order quantity or changing price resets your timestamp to the back of the queue, while reducing quantity typically preserves your original queue priority."
+    },
+    {
+      "question": "Do all makers get paid rebates on every exchange?",
+      "answer": "No. Maker-taker venues often pay rebates to makers and charge takers, but inverted venues charge makers and rebate takers, and many futures exchanges charge flat tiered clearing fees to both sides."
+    },
+    {
+      "question": "Can Cumulative Volume Delta (CVD) prove an institution is absorbing orders?",
+      "answer": "No. CVD divergence only shows classified buyer- vs. seller-initiated volume relative to price change on that feed. It cannot reveal participant identity or guarantee that passive limit orders will hold."
+    },
+    {
+      "question": "Is spot Forex volume the same as CME Futures exchange volume?",
+      "answer": "No. Spot FX is decentralized over-the-counter (OTC), so broker volume only reflects tick activity or internal flow at that broker, unlike centralized CME futures volume."
+    }
+  ]
+}

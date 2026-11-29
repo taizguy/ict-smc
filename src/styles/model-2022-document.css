@@ -31,7 +31,7 @@
   border-radius: 8px;
   border: 1px solid color-mix(in srgb, var(--rr-accent, #2453ef) 25%, var(--rr-line, #cad5da));
   background: color-mix(in srgb, var(--rr-accent, #2453ef) 6%, var(--rr-paper, #ffffff));
-  font: 600 14px/1.6 var(--font-mono, ui-monospace, monospace);
+  font: 600 14px/1.6 var(--font-mono);
 }
 
 .model-2022-document .m22-formula-box code {

@@ -375,11 +375,11 @@ export const MasoodAnimatedExplainer: React.FC<MasoodAnimatedExplainerProps> = (
               <svg className="w-full h-56 overflow-visible" viewBox="0 0 320 180">
                 {/* Upper Buy Stop Line (Retail Resistance) */}
                 <line x1="10" y1="40" x2="310" y2="40" stroke="#286e98" strokeWidth="2" strokeDasharray="4 3" />
-                <text x="15" y="32" fill="#286e98" fontSize="10" fontFamily="monospace" fontWeight="bold">BUY STOPS LIQUIDITY POOL (BSL)</text>
+                <text x="15" y="32" fill="#286e98" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="bold">BUY STOPS LIQUIDITY POOL (BSL)</text>
 
                 {/* Lower Sell Stop Line (Retail Support) */}
                 <line x1="10" y1="140" x2="310" y2="140" stroke="#b44746" strokeWidth="2" strokeDasharray="4 3" />
-                <text x="15" y="155" fill="#b44746" fontSize="10" fontFamily="monospace" fontWeight="bold">SELL STOPS LIQUIDITY POOL (SSL)</text>
+                <text x="15" y="155" fill="#b44746" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="bold">SELL STOPS LIQUIDITY POOL (SSL)</text>
 
                 {/* Animated whipsaw path */}
                 <path
@@ -412,13 +412,13 @@ export const MasoodAnimatedExplainer: React.FC<MasoodAnimatedExplainerProps> = (
                 {progress > 18 && progress < 35 && (
                   <g className="animate-bounce">
                     <rect x="70" y="5" width="130" height="22" rx="4" fill="#ffffff" stroke="#286e98" strokeWidth="1.5" />
-                    <text x="75" y="20" fill="#286e98" fontSize="9" fontWeight="bold" fontFamily="monospace">SWEEP 1: Trapping Buyers!</text>
+                    <text x="75" y="20" fill="#286e98" fontSize="9" fontWeight="bold" style={{ fontFamily: 'var(--font-mono)' }}>SWEEP 1: Trapping Buyers!</text>
                   </g>
                 )}
                 {progress > 45 && progress < 60 && (
                   <g className="animate-bounce">
                     <rect x="130" y="155" width="130" height="22" rx="4" fill="#ffffff" stroke="#b44746" strokeWidth="1.5" />
-                    <text x="135" y="170" fill="#b44746" fontSize="9" fontWeight="bold" fontFamily="monospace">SWEEP 2: Trapping Sellers!</text>
+                    <text x="135" y="170" fill="#b44746" fontSize="9" fontWeight="bold" style={{ fontFamily: 'var(--font-mono)' }}>SWEEP 2: Trapping Sellers!</text>
                   </g>
                 )}
               </svg>
@@ -541,7 +541,7 @@ export const MasoodAnimatedExplainer: React.FC<MasoodAnimatedExplainerProps> = (
               <svg className="w-full h-52 overflow-visible" viewBox="0 0 340 180">
                 {/* Original Consolidation ceiling */}
                 <line x1="10" y1="40" x2="330" y2="40" stroke="#94631f" strokeWidth="1.5" strokeDasharray="4 3" />
-                <text x="15" y="32" fill="#94631f" fontSize="10" fontFamily="monospace" fontWeight="bold">ORIGINAL CONSOLIDATION (TARGET)</text>
+                <text x="15" y="32" fill="#94631f" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="bold">ORIGINAL CONSOLIDATION (TARGET)</text>
 
                 {/* The Complete MMBM Curve Path */}
                 <path

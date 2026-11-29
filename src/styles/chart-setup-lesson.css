@@ -1,0 +1,298 @@
+/* Chapter 8 (ID 1008) — Chart Setup: New York Time, Sessions and Data Feeds */
+.cs-document {
+  --cs-ink: var(--rr-ink);
+  --cs-muted: var(--rr-muted);
+  --cs-border: var(--rr-line);
+  --cs-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --cs-gold: #ca8a04;
+  --cs-indigo: #4f46e5;
+  --cs-emerald: #059669;
+}
+
+html[data-theme='dark'] .cs-document {
+  --cs-gold: #facc15;
+  --cs-indigo: #818cf8;
+  --cs-emerald: #34d399;
+}
+
+.cs-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--cs-ink);
+}
+
+.cs-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--cs-gold) 15%, transparent);
+  color: var(--cs-gold);
+  flex-shrink: 0;
+}
+
+.cs-callout {
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border-inline-start: 4px solid var(--cs-gold);
+  border-top: 1px solid var(--cs-border);
+  border-right: 1px solid var(--cs-border);
+  border-bottom: 1px solid var(--cs-border);
+  background: var(--cs-surface);
+  margin-block: 1.25rem;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--cs-ink);
+}
+
+.cs-toc {
+  margin-block: 1.5rem 2rem;
+  border: 1px solid var(--cs-border);
+  border-radius: 10px;
+  background: var(--cs-surface);
+}
+
+.cs-toc summary {
+  cursor: pointer;
+  padding: 0.85rem 1.1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--cs-ink);
+}
+
+.cs-toc-list {
+  margin: 0;
+  padding: 0 1.25rem 1rem 2.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.45rem 1.2rem;
+  font-size: 0.92rem;
+}
+
+.cs-toc-list a {
+  color: var(--cs-muted);
+  text-decoration: none;
+}
+
+.cs-table-wrap {
+  overflow-x: auto;
+  margin-block: 1.25rem 1.5rem;
+  border: 1px solid var(--cs-border);
+  border-radius: 10px;
+}
+
+.cs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.cs-table th,
+.cs-table td {
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid var(--cs-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.cs-table th {
+  background: var(--cs-surface);
+  font-weight: 600;
+  color: var(--cs-ink);
+}
+
+.cs-card {
+  border: 1px solid var(--cs-border);
+  border-radius: 12px;
+  background: var(--cs-surface);
+  padding: 1rem;
+  margin-block: 1.35rem 1.75rem;
+}
+
+.cs-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.cs-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 650;
+  font-size: 0.98rem;
+  color: var(--cs-ink);
+}
+
+.cs-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.cs-document .cs-btn,
+.cs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--cs-border);
+  background: var(--rr-paper);
+  color: var(--cs-ink);
+  cursor: pointer;
+}
+
+.cs-document .cs-btn.is-active,
+.cs-document .cs-btn.is-primary,
+.cs-btn.is-active,
+.cs-btn.is-primary {
+  background-color: #a16207;
+  border-color: #a16207;
+  color: #ffffff;
+}
+
+.cs-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cs-canvas-host {
+  width: 100%;
+  min-height: 270px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--cs-border);
+  background: color-mix(in srgb, var(--cs-ink) 3%, var(--rr-paper));
+}
+
+.cs-caption {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--cs-muted);
+}
+
+.cs-comic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+
+.cs-comic-panel {
+  border: 1px solid var(--cs-border);
+  border-radius: 10px;
+  padding: 0.7rem;
+  background: var(--rr-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.cs-comic-panel strong {
+  font-size: 0.85rem;
+  color: var(--cs-ink);
+}
+
+.cs-comic-panel p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--cs-muted);
+}
+
+.cs-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.cs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--cs-muted);
+}
+
+.cs-field input,
+.cs-field select {
+  padding: 0.48rem 0.62rem;
+  border-radius: 8px;
+  border: 1px solid var(--cs-border);
+  background: var(--rr-paper);
+  color: var(--cs-ink);
+  font-size: 0.9rem;
+}
+
+.cs-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 0.65rem;
+}
+
+.cs-metric {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--cs-border);
+  background: var(--rr-paper);
+}
+
+.cs-metric-label {
+  font-size: 0.76rem;
+  color: var(--cs-muted);
+}
+
+.cs-metric-val {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--cs-ink);
+  margin-top: 0.15rem;
+}
+
+.cs-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cs-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--cs-border);
+  background: var(--rr-paper);
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--cs-ink);
+}
+
+.cs-meter-track {
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cs-ink) 10%, transparent);
+  overflow: hidden;
+  margin-top: 0.75rem;
+}
+
+.cs-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--cs-gold);
+  transition: width 0.25s ease;
+}

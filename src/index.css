@@ -19,12 +19,18 @@
 @import "./styles/market-workspace.css";
 @import "./styles/masterclass-journal.css";
 @import "./styles/guided-market.css";
+@import "./styles/order-matching-lesson.css";
+@import "./styles/displacement-lesson.css";
+@import "./styles/candlestick-basics-lesson.css";
+@import "./styles/feed-differences-lesson.css";
+@import "./styles/chart-setup-lesson.css";
 
 @theme {
-  --font-sans: "Source Sans 3", system-ui, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
-  --font-editorial: "Lora", Georgia, serif;
-  --font-display: var(--font-editorial);
+  --font-sans: var(--md-sys-typescale-body-large-font);
+  --font-mono: var(--md-ref-typeface-mono);
+  --font-editorial: var(--md-sys-typescale-headline-large-font);
+  --font-display: var(--md-sys-typescale-display-large-font);
+  --font-hand: var(--md-ref-typeface-hand);
   --color-predikt-bg: var(--color-canvas);
   --color-predikt-bg-secondary: var(--color-surface-muted);
   --color-predikt-surface: var(--color-surface);
@@ -140,14 +146,27 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-sans);
-    letter-spacing: -0.02em;
-    font-weight: 600;
+  h1 {
+    font-family: var(--md-sys-typescale-headline-large-font);
+    font-weight: var(--md-sys-typescale-headline-large-weight);
+    letter-spacing: var(--md-sys-typescale-headline-large-tracking);
   }
 
-  code, pre {
+  h2 {
+    font-family: var(--md-sys-typescale-headline-medium-font);
+    font-weight: var(--md-sys-typescale-headline-medium-weight);
+    letter-spacing: var(--md-sys-typescale-headline-medium-tracking);
+  }
+
+  h3, h4, h5, h6 {
+    font-family: var(--md-sys-typescale-title-large-font);
+    font-weight: var(--md-sys-typescale-title-large-weight);
+    letter-spacing: var(--md-sys-typescale-title-large-tracking);
+  }
+
+  code, pre, kbd, samp {
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
 }
 

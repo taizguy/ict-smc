@@ -20,7 +20,7 @@ function Words({ x, y, children, size = 24, color = 'ink', rotate = 0, maxWidth 
   const available = maxWidth ?? Math.min(680, x * 2 - 20, (720 - x) * 2 - 20);
   const longest = Math.max(...children.split('|').map(line => line.length));
   size = Math.min(size, Math.max(locale === 'ur' ? 14 : 18, available / (longest * .51)));
-  return <text x={x} y={y} fill={C[color]} stroke="none" fontSize={size} textAnchor="middle" direction={locale === 'ur' ? 'rtl' : 'ltr'} transform={`rotate(${rotate} ${x} ${y})`} fontFamily={locale === 'ur' ? "'Noto Naskh Arabic', Tahoma, sans-serif" : "'Article Hand', 'Comic Sans MS', 'Segoe Print', cursive"}>{children.split('|').map((line, i) => <tspan key={i} x={x} dy={i ? size * (locale === 'ur' ? 1.4 : 1.15) : 0}>{line}</tspan>)}</text>;
+  return <text x={x} y={y} fill={C[color]} stroke="none" fontSize={size} textAnchor="middle" direction={locale === 'ur' ? 'rtl' : 'ltr'} transform={`rotate(${rotate} ${x} ${y})`} style={{ fontFamily: locale === 'ur' ? 'var(--font-sans)' : 'var(--font-hand)' }}>{children.split('|').map((line, i) => <tspan key={i} x={x} dy={i ? size * (locale === 'ur' ? 1.4 : 1.15) : 0}>{line}</tspan>)}</text>;
 }
 function Person({ x, y, scale = 1, pose = 'shrug', tone = 'blue', face = 'happy', hat }: { x: number; y: number; scale?: number; pose?: Pose; tone?: Tone; face?: 'happy' | 'worried' | 'flat' | 'surprised'; hat?: 'explorer' | 'space' | 'lab' | 'crown' }) {
   const step = useContext(DrawingStep);

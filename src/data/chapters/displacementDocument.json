@@ -1,0 +1,149 @@
+{
+  "h1": "Displacement Candles: How Price Moves",
+  "seoTitle": "Displacement Candles: How Price Moves",
+  "metaDescription": "Connect candlestick formation to transactions, distinguish displacement from a lazy swing break or retail momentum candle, and measure body ratio, FVG creation, and Episode 3 close rules.",
+  "quickAnswer": "A displacement candle is a relatively strong, one-sided directional expansion—typically featuring a dominant candle body, minimal opposing wicks, and an aggressive range expansion compared to recent candles—that often leaves behind a Fair Value Gap (FVG) and confirms commitment behind a Market Structure Shift (MSS).",
+  "takeaways": [
+    "A candle records Open, High, Low, and Close for a stated interval and feed—it never proves participant identity or shows the exact intrabar path.",
+    "A wick crossing a level and a body close beyond it are separate observations; ICT 2022 Episode 3 does not require a universal body-close rule for every initial crossing.",
+    "Displacement describes how price moves (energetic one-sided expansion), whereas a swing break describes what price crossed.",
+    "True displacement is contextual: it matters most after sweeping liquidity or leaving a key PD array, often leaving an FVG and an MSS."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "flame",
+      "title": "Candlesticks as Time Containers: Wicks vs. Bodies",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A candle records the open, high, low and close over a specified interval and feed. Its body spans open to close; its wicks show the remaining extremes. These four values do not show where most volume traded, the exact intrabar path or participant identity."
+        },
+        {
+          "type": "paragraph",
+          "text": "Check whether the chart uses trades, bids, asks or another price series. Two feeds or session boundaries can produce different candles without either candle proving manipulation."
+        },
+        {
+          "type": "paragraph",
+          "text": "A wick crossing a level and a body close beyond it are different observations. Choose the rule required by the particular lesson. The reviewed 2022 Episode 3 discussion does not require a universal body-close rule for every initial structure crossing."
+        },
+        {
+          "type": "paragraph",
+          "text": "A wick is not automatically a false move, and a body close is not proof of genuine institutional intent. Record the initial crossing and later candle completion separately rather than deciding which one counted after seeing the outcome."
+        },
+        {
+          "type": "callout",
+          "text": "Body Ratio Rule of Thumb: A candle with a $10.00 total High–Low range and an $8.00 Open–Close body has an 80% body ratio (high conviction, minimal rejection). A candle with a $10.00 range and a $2.50 body has a 25% body ratio (heavy two-sided rejection wicks, low displacement)."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "zap",
+      "title": "The Anatomy of Displacement vs. Retail Momentum & Lazy Drift",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Displacement describes a relatively strong move under a stated measurement convention. For example, compare body size or range with a prior sample on the same instrument and timeframe. No universal candle count, wick size or volume threshold is supplied here."
+        },
+        {
+          "type": "paragraph",
+          "text": "A completed three-candle FVG is a separate geometric observation. Strong movement can occur without that pattern, and its presence does not identify a bank or guarantee a later retracement. Define the measure before replay."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Dimension", "ICT Displacement Candle", "Retail Momentum Candle", "Lazy / Drifting Swing Break"],
+            ["Body vs. Wick Ratio", "Typically 60%–85%+ body; tiny wicks", "Variable; often big wicks or mid-range spike", "Small overlapping bodies (20%–45%)"],
+            ["Context / Location", "Right after liquidity sweep or PD array tap", "Can occur mid-range or chasing trendline", "Bleeds slowly through a prior swing"],
+            ["Structural Result", "Breaks swing (MSS) + often leaves FVG", "Often stalls into nearby resistance", "Breaks swing weakly; high fakeout risk"],
+            ["Trading Implication", "Wait for retrace into FVG / OB", "Chasers frequently get trapped", "Avoid treating as high-conviction shift"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "box",
+      "title": "3D Displacement Expansion Prism",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Rotate and compare three 3D candlestick states: High-Conviction Bullish Displacement (82% body, FVG gap), High-Conviction Bearish Displacement, and Weak Wicky Drift (overlapping small bodies)."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "layers",
+      "title": "The 4-Step Chronology: Sweep → Displacement → MSS → FVG",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In ICT/SMC price-delivery study, displacement acts as the bridge between a liquidity sweep and a structural entry zone."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "play-circle",
+      "title": "Animated Sequence: How Displacement Creates an FVG",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Step through Candle 1 (anchor), Candle 2 (displacement surge), and Candle 3 (follow-through) to see exactly how rapid one-sided expansion leaves an unfilled Fair Value Gap."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "sliders",
+      "title": "Interactive Displacement Body-Ratio & ATR Analyzer",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Enter Open, High, Low, Close, and prior average candle range to quantify body percentage, wick percentage, and expansion multiple objectively."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "check-square",
+      "title": "6-Point Displacement Verification Checklist",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Define your displacement measurement convention before replaying the chart:"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "help-circle",
+      "title": "Frequently Asked Questions (FAQ)",
+      "blocks": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is a displacement candle in ICT and SMC trading?",
+      "answer": "It is a strong, one-sided directional candle (or consecutive run) with a large body relative to its total range and recent prior candles, often breaking structure and leaving a Fair Value Gap."
+    },
+    {
+      "question": "How is displacement different from a Break of Structure (BOS) or MSS?",
+      "answer": "BOS/MSS describes what level price crossed, whereas displacement describes how price moved—with speed, wide bodies, and minimal opposing wicks."
+    },
+    {
+      "question": "Does every displacement candle create a Fair Value Gap (FVG)?",
+      "answer": "Not always. While displacement frequently leaves a three-candle FVG, strong directional movement can also occur with overlapping wicks; both observations should be logged separately."
+    },
+    {
+      "question": "What body percentage makes a candle look like displacement?",
+      "answer": "Many traders look for a body spanning 60%–80%+ of the high-to-low range alongside a range expansion multiple (such as 1.5x+ the prior 10-candle average), though no single universal threshold exists."
+    },
+    {
+      "question": "Does a body close beyond a swing always prove institutional intent?",
+      "answer": "No. A candle body close only records where the feed finished that interval; it never identifies participant identity or guarantees follow-through."
+    }
+  ]
+}

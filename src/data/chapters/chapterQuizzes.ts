@@ -79,6 +79,21 @@ export function chapterQuiz(chapter: TextbookChapter): ChapterQuizQuestion[] {
   if(chapter.id===45)return breadButterQuizzes.map((q,i)=>rotate({...q,id:`bread-butter-45-v1-${i}`},i+1));
   if(chapter.id===53)return venomModelQuizzes.map((q,i)=>rotate({...q,id:`venom-53-v1-${i}`},i+1));
   if(chapter.id===1)return priceMovementQuizzes.map((q,i)=>rotate({...q,id:`price-movement-1-v1-${i}`},i+1));
+  if(chapter.id===1006)return [
+    { id: 'cb-1006-v1-0', question: 'What does OHLC stand for on a candlestick chart?', options: ['Open, High, Low, Close', 'Order, Hedge, Limit, Cancel', 'Offset, Hold, Leverage, Cost'], correctIndex: 0, explanation: 'Every candlestick summarizes Open, High, Low, and Close for its chosen time interval.' },
+    { id: 'cb-1006-v1-1', question: 'How many 15-minute candles make up one 4-Hour candle?', options: ['16 candles', '4 candles', '24 candles'], correctIndex: 0, explanation: '240 minutes divided by 15 minutes equals 16 lower-timeframe candles.' },
+    { id: 'cb-1006-v1-2', question: 'In SMC, what does a long wick sweeping a prior high or low typically represent?', options: ['A liquidity sweep or rejection probe', 'Guaranteed trend continuation', 'Zero executed trades at that price'], correctIndex: 0, explanation: 'Wicks show price probed an extreme and rejected back before the candle closed.' },
+  ].map((q,i)=>rotate(q,i+1));
+  if(chapter.id===1007)return [
+    { id: 'fd-1007-v1-0', question: 'Why does NQ1! futures price differ from cash NAS100 CFD price?', options: ['Futures price in cost-of-carry basis until expiry', 'CFDs trade on the CME exchange', 'Futures have zero tick size'], correctIndex: 0, explanation: 'Futures include interest/dividend basis to expiration, whereas spot CFDs track cash index plus swaps.' },
+    { id: 'fd-1007-v1-1', question: 'What does TradingView volume represent on Spot FX and OTC CFD charts?', options: ['Broker tick count, not global exchange volume', 'Consolidated CME contract volume', 'Exact institutional dark-pool size'], correctIndex: 0, explanation: 'Spot FX and CFDs are decentralized OTC markets, so volume reflects broker tick updates.' },
+    { id: 'fd-1007-v1-2', question: 'What does the 1! suffix signify on TradingView futures tickers like ES1!?', options: ['Continuous front-month stitched chart', 'A 1-minute scalping contract', 'A spot Forex pair'], correctIndex: 0, explanation: '1! automatically rolls from the expiring front-month contract to the next quarterly contract.' },
+  ].map((q,i)=>rotate(q,i+1));
+  if(chapter.id===1008)return [
+    { id: 'cs-1008-v1-0', question: 'Which TradingView timezone setting handles EST (UTC-5) and EDT (UTC-4) transitions automatically?', options: ['America/New_York (New York)', 'Fixed UTC-5', 'Fixed UTC-4'], correctIndex: 0, explanation: 'America/New_York updates Daylight Saving Time automatically twice a year.' },
+    { id: 'cs-1008-v1-1', question: 'What is the canonical ICT London Killzone window in New York Time?', options: ['02:00 – 05:00 NY Time', '20:00 – 00:00 NY Time', '13:30 – 16:00 NY Time'], correctIndex: 0, explanation: 'London Killzone runs from 02:00 to 05:00 New York Time.' },
+    { id: 'cs-1008-v1-2', question: 'On index futures (ES1!, NQ1!), which session mode shows overnight Asian and London sweeps?', options: ['Extended Trading Hours (ETH)', 'Regular Trading Hours (RTH)', 'Weekly Settlement Only'], correctIndex: 0, explanation: 'ETH displays 24-hour Globex candles, whereas RTH isolates 09:30–16:00 NY cash hours.' },
+  ].map((q,i)=>rotate(q,i+1));
   const reviewed2026 = (quizzes2026 as Record<string,Omit<ChapterQuizQuestion,'id'>[]>)[chapter.id];
   if(reviewed2026) return reviewed2026.map((q,i)=>rotate({...q,id:`mentorship2026-${chapter.id}-v1-${i}`},chapter.id+i));
   const reviewed2025 = (mentorshipQuizzes as Record<string, Omit<ChapterQuizQuestion,'id'>[]>)[chapter.id];

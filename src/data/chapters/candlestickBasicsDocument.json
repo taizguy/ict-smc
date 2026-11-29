@@ -1,0 +1,137 @@
+{
+  "h1": "Candlestick Basics for SMC: OHLC, Wicks, Timeframes",
+  "seoTitle": "Candlestick Basics for SMC: OHLC and Wicks",
+  "metaDescription": "Master candlestick basics for Smart Money Concepts (SMC): OHLC anatomy, upper and lower wicks, OLHC Power of 3, fractal HTF-to-LTF candle unpacking, and common pitfalls.",
+  "quickAnswer": "A candlestick condenses all transactions inside a chosen time interval into four prices—Open, High, Low, and Close (OHLC). In SMC and ICT analysis, wicks represent liquidity sweeps or rejections, bodies reflect directional commitment, and every Higher-Timeframe (HTF) candle unfolds as a full Lower-Timeframe (LTF) trend/AMD sequence.",
+  "takeaways": [
+    "OHLC encodes Open, High, Low, and Close for a fixed interval—never the exact intrabar order of trades.",
+    "In SMC, long wicks often mark liquidity sweeps (stop runs) rather than simple 'hammer' or 'shooting star' retail patterns.",
+    "ICT Power of Three (AMD) views a bullish daily candle as Open → Low (Manipulation) → High (Distribution) → Close (OLHC).",
+    "Timeframes are fractal: one 4H candle contains sixteen 15-minute candles, allowing HTF bias to align with LTF execution."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "candlestick",
+      "title": "OHLC Anatomy: What Open, High, Low, and Close Tell You",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Every Japanese candlestick summarizes market activity over one selected time block (1 minute, 15 minutes, 4 hours, or 1 day) using four coordinates: Open (starting price), High (highest traded/quoted price), Low (lowest price), and Close (ending price)."
+        },
+        {
+          "type": "paragraph",
+          "text": "When Close finishes above Open, the body is bullish (typically green or white). When Close finishes below Open, the body is bearish (typically red or black). The thin vertical lines extending beyond the body are wicks (or shadows), marking price extremes that were reached and rejected before the interval ended."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Component", "Bullish Candle", "Bearish Candle", "SMC / ICT Analytical Meaning"],
+            ["Open", "Bottom of candle body", "Top of candle body", "Session/interval anchor (e.g., 00:00 NY Midnight Open)"],
+            ["Close", "Top of candle body", "Bottom of candle body", "Confirms structural acceptance vs. wick-only rejection"],
+            ["Upper Wick", "High minus Close", "High minus Open", "Buy-side liquidity probe or supply rejection"],
+            ["Lower Wick", "Open minus Low", "Close minus Low", "Sell-side liquidity sweep or demand rejection"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "layers",
+      "title": "Wicks & Power of Three (OLHC / OHLC) in SMC",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Retail courses teach isolated candlestick names like hammers, dojis, and shooting stars. In Smart Money Concepts (SMC), a candle is never read in isolation—context determines whether a long wick is an institutional liquidity sweep into a key PD array or ordinary mid-range noise."
+        },
+        {
+          "type": "callout",
+          "text": "Bullish OLHC vs. Bearish OHLC: An ideal bullish expansion candle often traces Open → Low (judas dip/sweep below open) → High (expansion) → Close (near high). A bearish expansion candle traces Open → High (sweep above open) → Low (expansion) → Close (near low)."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "box",
+      "title": "3D Fractal Candle Unpacker (1D → 4H → 15m)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Explore the 3D fractal model below to see how one single Daily candle unpacks into six 4-Hour candles and a full Lower-Timeframe Accumulation–Manipulation–Distribution sequence."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "activity",
+      "title": "Timeframes & Multi-Timeframe Fractal Alignment",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Higher Timeframes (Weekly, Daily, 4H) establish the directional narrative and major liquidity pools, while Lower Timeframes (15m, 5m, 1m) refine entry timing inside a Higher-Timeframe wick or PD array."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "play-circle",
+      "title": "Animated Sequence: How a Daily Wick Becomes an Intraday Sweep",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Step through Open, Manipulation Wick, Expansion Body, and Close to watch how a single Daily candle forms in real time."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "sliders",
+      "title": "Interactive OHLC Body, Wick & Timeframe Ratio Lab",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Adjust Open, High, Low, Close, and HTF/LTF pair to measure upper wick %, lower wick %, body %, and exact sub-candle count."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "check-square",
+      "title": "6-Point SMC Candlestick Checklist",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confirm these six checks before interpreting any candlestick wick or body:"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "help-circle",
+      "title": "Frequently Asked Questions (FAQ)",
+      "blocks": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What does OHLC stand for in candlestick charts?",
+      "answer": "OHLC stands for Open, High, Low, and Close—the four price points recorded for a candlestick over a chosen time interval."
+    },
+    {
+      "question": "Why are candle wicks so important in SMC and ICT trading?",
+      "answer": "Wicks mark where price probed an extreme and rejected back. When a wick sweeps an old swing high or low, it often signals a liquidity sweep rather than sustained acceptance."
+    },
+    {
+      "question": "What is the difference between OHLC and OLHC?",
+      "answer": "OLHC (Open, Low, High, Close) describes the typical path of a bullish Power of 3 candle that dips below the open first before rallying, whereas OHLC describes a bearish candle that spikes above the open before dropping."
+    },
+    {
+      "question": "How many 15-minute candles fit inside one 4-Hour candle?",
+      "answer": "Exactly sixteen 15-minute candles fit inside one 4-Hour candle (240 minutes divided by 15 minutes)."
+    },
+    {
+      "question": "Can a single candlestick tell you which side of the candle traded first?",
+      "answer": "Not by itself. A finished OHLC bar does not encode whether the High or the Low happened first; you must drop to a lower timeframe to verify the exact intrabar sequence."
+    }
+  ]
+}

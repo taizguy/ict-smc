@@ -1,0 +1,299 @@
+/* Chapter 5 (ID 5) — Displacement Candles: How Price Moves */
+.dc-document {
+  --dc-ink: var(--rr-ink);
+  --dc-muted: var(--rr-muted);
+  --dc-border: var(--rr-line);
+  --dc-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --dc-emerald: #059669;
+  --dc-amber: #d97706;
+  --dc-crimson: #e11d48;
+  --dc-accent: #059669;
+}
+
+html[data-theme='dark'] .dc-document {
+  --dc-emerald: #34d399;
+  --dc-amber: #fbbf24;
+  --dc-crimson: #fb7185;
+  --dc-accent: #34d399;
+}
+
+.dc-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--dc-ink);
+}
+
+.dc-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--dc-emerald) 13%, transparent);
+  color: var(--dc-emerald);
+  flex-shrink: 0;
+}
+
+.dc-callout {
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border-inline-start: 4px solid var(--dc-emerald);
+  border-top: 1px solid var(--dc-border);
+  border-right: 1px solid var(--dc-border);
+  border-bottom: 1px solid var(--dc-border);
+  background: var(--dc-surface);
+  margin-block: 1.25rem;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--dc-ink);
+}
+
+.dc-toc {
+  margin-block: 1.5rem 2rem;
+  border: 1px solid var(--dc-border);
+  border-radius: 10px;
+  background: var(--dc-surface);
+}
+
+.dc-toc summary {
+  cursor: pointer;
+  padding: 0.85rem 1.1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--dc-ink);
+}
+
+.dc-toc-list {
+  margin: 0;
+  padding: 0 1.25rem 1rem 2.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.45rem 1.2rem;
+  font-size: 0.92rem;
+}
+
+.dc-toc-list a {
+  color: var(--dc-muted);
+  text-decoration: none;
+}
+
+.dc-table-wrap {
+  overflow-x: auto;
+  margin-block: 1.25rem 1.5rem;
+  border: 1px solid var(--dc-border);
+  border-radius: 10px;
+}
+
+.dc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.dc-table th,
+.dc-table td {
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid var(--dc-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.dc-table th {
+  background: var(--dc-surface);
+  font-weight: 600;
+  color: var(--dc-ink);
+}
+
+.dc-card {
+  border: 1px solid var(--dc-border);
+  border-radius: 12px;
+  background: var(--dc-surface);
+  padding: 1rem;
+  margin-block: 1.35rem 1.75rem;
+}
+
+.dc-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.dc-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 650;
+  font-size: 0.98rem;
+  color: var(--dc-ink);
+}
+
+.dc-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.dc-document .dc-btn,
+.dc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--dc-border);
+  background: var(--rr-paper);
+  color: var(--dc-ink);
+  cursor: pointer;
+}
+
+.dc-document .dc-btn.is-active,
+.dc-document .dc-btn.is-primary,
+.dc-btn.is-active,
+.dc-btn.is-primary {
+  background-color: #059669;
+  border-color: #059669;
+  color: #ffffff;
+}
+
+.dc-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dc-canvas-host {
+  width: 100%;
+  min-height: 270px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--dc-border);
+  background: color-mix(in srgb, var(--dc-ink) 3%, var(--rr-paper));
+}
+
+.dc-caption {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--dc-muted);
+}
+
+.dc-comic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+
+.dc-comic-panel {
+  border: 1px solid var(--dc-border);
+  border-radius: 10px;
+  padding: 0.7rem;
+  background: var(--rr-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dc-comic-panel strong {
+  font-size: 0.85rem;
+  color: var(--dc-ink);
+}
+
+.dc-comic-panel p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--dc-muted);
+}
+
+.dc-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.dc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--dc-muted);
+}
+
+.dc-field input {
+  padding: 0.48rem 0.62rem;
+  border-radius: 8px;
+  border: 1px solid var(--dc-border);
+  background: var(--rr-paper);
+  color: var(--dc-ink);
+  font-size: 0.9rem;
+}
+
+.dc-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 0.65rem;
+}
+
+.dc-metric {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--dc-border);
+  background: var(--rr-paper);
+}
+
+.dc-metric-label {
+  font-size: 0.76rem;
+  color: var(--dc-muted);
+}
+
+.dc-metric-val {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--dc-ink);
+  margin-top: 0.15rem;
+}
+
+.dc-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dc-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--dc-border);
+  background: var(--rr-paper);
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--dc-ink);
+}
+
+.dc-meter-track {
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dc-ink) 10%, transparent);
+  overflow: hidden;
+  margin-top: 0.75rem;
+}
+
+.dc-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--dc-emerald);
+  transition: width 0.25s ease;
+}

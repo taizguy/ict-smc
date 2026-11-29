@@ -310,7 +310,7 @@ html[data-theme='dark'] .ob-figure {
   border: 1px solid var(--ob-grid);
   border-radius: 6px;
   overflow: hidden;
-  font: 500 13px/1.5 monospace;
+  font: 500 13px/1.5 var(--font-mono);
   direction: ltr;
 }
 
@@ -406,7 +406,7 @@ html[data-theme='dark'] .ob-figure {
 
 .ob-kpi-grid dd {
   margin: 0.25rem 0 0;
-  font: 700 15px/1.4 monospace;
+  font: 700 15px/1.4 var(--font-mono);
 }
 
 .ob-step-caption {

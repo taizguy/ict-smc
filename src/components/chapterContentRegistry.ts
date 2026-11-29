@@ -20,7 +20,7 @@ export interface LoadedChapterModule {
 }
 
 export const REBUILT_CONTENT_CHAPTER_IDS = new Set([
-  1, 3, 4, 7, 9, 10, 11, 13, 15, 16, 18, 33, 36, 45, 53, 55, 56, 59, 60, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1023, 1024, 1031, 1034, 1064,
+  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 15, 16, 18, 33, 36, 45, 53, 55, 56, 59, 60, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1023, 1024, 1031, 1034, 1064,
 ]);
 
 const registry = new Map<number, LoadedChapterModule>();
@@ -556,6 +556,106 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: sec.faqs?.length ? 'venom-model-faq' : `rr-section-${i}`,
           })),
           quickAnswer: venomModelDocument.quickAnswer,
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 2: {
+        const [{ OrderMatchingContent, OrderMatchingRelatedLinks }, { orderMatchingDates, orderMatchingDocument }] =
+          await Promise.all([
+            import('./OrderMatchingContent'),
+            import('../data/chapters/orderMatchingLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: OrderMatchingContent,
+          RelatedLinks: OrderMatchingRelatedLinks,
+          dates: orderMatchingDates,
+          tocSections: orderMatchingDocument.sections.map((sec, i) => ({
+            id: `2.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.number === 9 ? 'order-matching-faq' : `rr-section-${i}`,
+          })),
+          quickAnswer: orderMatchingDocument.quickAnswer,
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 5: {
+        const [{ DisplacementContent, DisplacementRelatedLinks }, { displacementDates, displacementDocument }] =
+          await Promise.all([
+            import('./DisplacementContent'),
+            import('../data/chapters/displacementLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: DisplacementContent,
+          RelatedLinks: DisplacementRelatedLinks,
+          dates: displacementDates,
+          tocSections: displacementDocument.sections.map((sec, i) => ({
+            id: `5.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.number === 8 ? 'displacement-faq' : `rr-section-${i}`,
+          })),
+          quickAnswer: displacementDocument.quickAnswer,
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1006: {
+        const [{ CandlestickBasicsContent, CandlestickBasicsRelatedLinks }, { candlestickBasicsDates, candlestickBasicsDocument }] =
+          await Promise.all([
+            import('./CandlestickBasicsContent'),
+            import('../data/chapters/candlestickBasicsLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: CandlestickBasicsContent,
+          RelatedLinks: CandlestickBasicsRelatedLinks,
+          dates: candlestickBasicsDates,
+          tocSections: candlestickBasicsDocument.sections.map((sec, i) => ({
+            id: `1006.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.number === 8 ? 'candlestick-basics-faq' : `rr-section-${i}`,
+          })),
+          quickAnswer: candlestickBasicsDocument.quickAnswer,
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1007: {
+        const [{ FeedDifferencesContent, FeedDifferencesRelatedLinks }, { feedDifferencesDates, feedDifferencesDocument }] =
+          await Promise.all([
+            import('./FeedDifferencesContent'),
+            import('../data/chapters/feedDifferencesLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: FeedDifferencesContent,
+          RelatedLinks: FeedDifferencesRelatedLinks,
+          dates: feedDifferencesDates,
+          tocSections: feedDifferencesDocument.sections.map((sec, i) => ({
+            id: `1007.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.number === 8 ? 'feed-differences-faq' : `rr-section-${i}`,
+          })),
+          quickAnswer: feedDifferencesDocument.quickAnswer,
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1008: {
+        const [{ ChartSetupContent, ChartSetupRelatedLinks }, { chartSetupDates, chartSetupDocument }] =
+          await Promise.all([
+            import('./ChartSetupContent'),
+            import('../data/chapters/chartSetupLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: ChartSetupContent,
+          RelatedLinks: ChartSetupRelatedLinks,
+          dates: chartSetupDates,
+          tocSections: chartSetupDocument.sections.map((sec, i) => ({
+            id: `1008.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.number === 8 ? 'chart-setup-faq' : `rr-section-${i}`,
+          })),
+          quickAnswer: chartSetupDocument.quickAnswer,
         };
         registry.set(chapterId, mod);
         return mod;

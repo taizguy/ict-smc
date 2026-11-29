@@ -160,9 +160,8 @@ html .article-body .article-takeaway::after { display: none; }
 @media (prefers-reduced-motion: reduce) { .sketch-controls button:last-child { display: none; } }
 
 /* Local OFL font is scoped to original editorial drawings, never body copy. */
-@font-face { font-family: 'Article Hand'; src: url('/fonts/patrick-hand-latin.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 .editorial-drawing { overflow: visible; }
-.editorial-drawing text { font-family: 'Article Hand', 'Comic Sans MS', 'Segoe Print', cursive; }
+.editorial-drawing text { font-family: var(--font-hand); }
 @keyframes editorial-ink-in { from { opacity: .25; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 .drawing-step { animation: editorial-ink-in .35s ease-out; }
 @media (prefers-reduced-motion: reduce) { .drawing-step { animation: none; } }

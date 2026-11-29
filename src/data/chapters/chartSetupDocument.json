@@ -1,0 +1,138 @@
+{
+  "h1": "Chart Setup: New York Time, Sessions and Data Feeds",
+  "seoTitle": "Chart Setup: New York Time and Sessions",
+  "metaDescription": "Set up TradingView for ICT and SMC trading: America/New_York (EST UTC-5 vs EDT UTC-4 DST), canonical Killzones, Midnight Open, ETH vs RTH, and data-feed selection.",
+  "quickAnswer": "To align your charts with ICT and institutional session cycles, set TradingView's timezone explicitly to America/New_York (so EST UTC-5 and EDT UTC-4 adjust automatically across Daylight Saving Time), anchor your day to 00:00 NY Midnight Open, and map the canonical Asian, London, NY AM, London Close, and NY PM Killzones.",
+  "takeaways": [
+    "Always select America/New_York (not a fixed UTC-4 or UTC-5 offset) so US Daylight Saving Time shifts automatically without breaking your Killzone boxes.",
+    "Canonical ICT Killzones in NY Time: Asian (20:00–00:00), London (02:00–05:00), NY AM (07:00–10:00/11:00), London Close (10:00–12:00), and NY PM (13:30–16:00).",
+    "00:00 NY Midnight Open, 08:30 NY News/Macro Open, and 09:30 NY Equities Open serve as key intraday reference prices.",
+    "Know whether your index futures chart displays Extended Trading Hours (ETH) or Regular Trading Hours (RTH) before marking gaps and opening ranges."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "clock",
+      "title": "Why America/New_York (EST vs. EDT) Is the Global Anchor",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In ICT and Smart Money Concepts (SMC) trading, time comes before price. Major equity opens, Treasury auctions, CPI/NFP/FOMC economic releases, and interbank liquidity sweeps are scheduled on the New York clock (America/New_York)."
+        },
+        {
+          "type": "paragraph",
+          "text": "A common beginner mistake is locking a chart to a fixed UTC-5 or UTC-4 offset. Because the United States observes Daylight Saving Time—switching from EST (UTC-5) to EDT (UTC-4) in March and back in November—a fixed UTC offset drifts by one full hour twice a year. Selecting 'New York' (America/New_York) in TradingView's bottom-right clock handles EST/EDT transitions automatically."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Session / Killzone", "New York Time (EST/EDT)", "UTC (Winter EST)", "UTC (Summer EDT)", "Primary Analytical Role"],
+            ["Asian Killzone", "20:00 – 00:00", "01:00 – 05:00", "00:00 – 04:00", "Builds initial consolidation range & Asian High/Low pools"],
+            ["London Killzone", "02:00 – 05:00", "07:00 – 10:00", "06:00 – 09:00", "Frequently sweeps Asian extremes & sets London Open swing"],
+            ["NY AM Killzone", "07:00 – 10:00 (11:00)", "12:00 – 15:00", "11:00 – 14:00", "08:30 macro releases + 09:30 NYSE equity open volatility"],
+            ["London Close", "10:00 – 12:00", "15:00 – 17:00", "14:00 – 16:00", "Late-morning profit taking or afternoon reversal pivot"],
+            ["NY PM Session", "13:30 – 16:00", "18:30 – 21:00", "17:30 – 20:00", "Index futures afternoon trend / 15:00–16:00 close drive"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "compass",
+      "title": "TradingView Settings: ETH vs. RTH, Daily Anchors & Clean Workspace",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Beyond timezone selection, two TradingView settings govern what your candles actually show: Session Mode (Extended Trading Hours ETH vs. Regular Trading Hours RTH on futures) and Indicator Timezone Alignment."
+        },
+        {
+          "type": "callout",
+          "text": "3-Step TradingView Checklist: (1) Click the bottom-right clock and set Timezone to New York (America/New_York). (2) On Futures (ES1!, NQ1!), choose ETH for 24-hour overnight liquidity sweeps or RTH for 09:30–16:00 cash gaps. (3) Inside any Killzone/Session indicator, verify its timezone input is also set to America/New_York, not Exchange or Local."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "box",
+      "title": "3D Global Session Chronometer (24-Hour NY Ring)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Inspect the 3D session ring below to visualize how Asian, London, NY AM, and NY PM Killzones rotate around the 00:00 NY Midnight Open anchor."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "layers",
+      "title": "The DST Trap: Fixed UTC Offset vs. America/New_York",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In March and November, the UK/Europe and the US sometimes switch Daylight Saving clocks on different weeks, creating temporary 1-hour shifts in London-to-NY overlap if your indicator uses a hard-coded UTC offset."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "play-circle",
+      "title": "Animated Sequence: 24-Hour New York Institutional Day",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Step through Midnight Open (00:00), London Killzone (02:00), NY 08:30/09:30 Open, and NY PM Close (16:00) to see how key intraday anchors align."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "sliders",
+      "title": "Interactive NY Killzone & Local Clock Converter",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Select your local UTC offset and US Daylight Saving mode (EST UTC-5 vs. EDT UTC-4) to convert every canonical ICT Killzone into your exact local time."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "check-square",
+      "title": "6-Point Chart Setup Verification Checklist",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confirm these six configuration checks once on every TradingView layout:"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "help-circle",
+      "title": "Frequently Asked Questions (FAQ)",
+      "blocks": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What timezone should I set on TradingView for ICT and SMC trading?",
+      "answer": "Set TradingView's timezone to New York (America/New_York) rather than a fixed UTC-4 or UTC-5 offset so Daylight Saving Time changes update automatically."
+    },
+    {
+      "question": "Why did my Killzone indicator shift by 1 hour?",
+      "answer": "This happens when the US enters or exits Daylight Saving Time (EST UTC-5 vs. EDT UTC-4) while your chart or indicator is locked to a fixed UTC offset instead of America/New_York."
+    },
+    {
+      "question": "What is the 00:00 Midnight Open in ICT?",
+      "answer": "It is the opening price of the New York day at 00:00 America/New_York, widely used as a daily fair-value reference for Power of Three (buying below Midnight Open in bullish days, selling above it in bearish days)."
+    },
+    {
+      "question": "Should I use ETH or RTH on NQ1! and ES1! futures charts?",
+      "answer": "Extended Trading Hours (ETH) shows overnight Asian and London liquidity sweeps, while Regular Trading Hours (RTH) isolates the 09:30–16:00 NY equity session and cash opening gaps."
+    },
+    {
+      "question": "What are the main ICT Killzone hours in New York Time?",
+      "answer": "Asian (20:00–00:00), London (02:00–05:00), New York AM (07:00–10:00 or 11:00), London Close (10:00–12:00), and New York PM (13:30–16:00) New York Time."
+    }
+  ]
+}

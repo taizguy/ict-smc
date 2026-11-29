@@ -1,25 +1,166 @@
-/* Local Latin variable fonts, licensed under the SIL Open Font License. */
+/* Local variable fonts, metric-matched fallbacks, and Material Design 3 typography tokens. */
 @font-face {
-  font-family: 'Source Sans 3';
-  src: url('/fonts/source-sans-3.woff2') format('woff2');
+  font-family: "Source Sans 3";
+  src: url("/fonts/source-sans-3.woff2") format("woff2");
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
 }
+
 @font-face {
-  font-family: Lora;
-  src: url('/fonts/lora.woff2') format('woff2');
+  font-family: "Source Sans 3 Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 94%;
+  ascent-override: 108.94%;
+  descent-override: 42.55%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("/fonts/lora.woff2") format("woff2");
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
 }
+
 @font-face {
-  font-family: Lora;
-  src: url('/fonts/lora-italic.woff2') format('woff2');
+  font-family: "Lora";
+  src: url("/fonts/lora-italic.woff2") format("woff2");
   font-style: italic;
   font-weight: 400 700;
   font-display: swap;
 }
+
+@font-face {
+  font-family: "Lora Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 102.7%;
+  ascent-override: 97.96%;
+  descent-override: 26.68%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("/fonts/patrick-hand-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  /* Material Design 3 Reference Typeface Tokens */
+  --md-ref-typeface-brand: "Lora", "Lora Fallback", Georgia, "Times New Roman", serif;
+  --md-ref-typeface-plain: "Source Sans 3", "Source Sans 3 Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --md-ref-typeface-hand: "Patrick Hand", "Source Sans 3", "Source Sans 3 Fallback", sans-serif;
+  --md-ref-typeface-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  /* Material Design 3 System Typescale: Display (Lora) */
+  --md-sys-typescale-display-large-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-display-large-size: clamp(2.5rem, 1.8rem + 2.5vw, 3.5625rem);
+  --md-sys-typescale-display-large-line-height: 1.12;
+  --md-sys-typescale-display-large-weight: 400;
+  --md-sys-typescale-display-large-tracking: -0.015625em;
+
+  --md-sys-typescale-display-medium-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-display-medium-size: clamp(2.125rem, 1.6rem + 1.8vw, 2.8125rem);
+  --md-sys-typescale-display-medium-line-height: 1.16;
+  --md-sys-typescale-display-medium-weight: 400;
+  --md-sys-typescale-display-medium-tracking: 0em;
+
+  --md-sys-typescale-display-small-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-display-small-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --md-sys-typescale-display-small-line-height: 1.22;
+  --md-sys-typescale-display-small-weight: 400;
+  --md-sys-typescale-display-small-tracking: 0em;
+
+  /* Material Design 3 System Typescale: Editorial Headline (Lora) */
+  --md-sys-typescale-headline-large-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-large-size: clamp(1.75rem, 1.55rem + 0.6vw, 2rem);
+  --md-sys-typescale-headline-large-line-height: 1.25;
+  --md-sys-typescale-headline-large-weight: 400;
+  --md-sys-typescale-headline-large-tracking: -0.015em;
+
+  --md-sys-typescale-headline-medium-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-medium-size: clamp(1.625rem, 1.5rem + 0.4vw, 1.875rem);
+  --md-sys-typescale-headline-medium-line-height: 1.29;
+  --md-sys-typescale-headline-medium-weight: 400;
+  --md-sys-typescale-headline-medium-tracking: -0.015em;
+
+  --md-sys-typescale-headline-small-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-small-size: clamp(1.375rem, 1.25rem + 0.35vw, 1.5rem);
+  --md-sys-typescale-headline-small-line-height: 1.33;
+  --md-sys-typescale-headline-small-weight: 400;
+  --md-sys-typescale-headline-small-tracking: 0em;
+
+  /* Material Design 3 System Typescale: Title (Source Sans 3) */
+  --md-sys-typescale-title-large-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-large-size: clamp(1.25rem, 1.15rem + 0.3vw, 1.375rem);
+  --md-sys-typescale-title-large-line-height: 1.27;
+  --md-sys-typescale-title-large-weight: 600;
+  --md-sys-typescale-title-large-tracking: 0em;
+
+  --md-sys-typescale-title-medium-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-medium-size: 1rem;
+  --md-sys-typescale-title-medium-line-height: 1.5;
+  --md-sys-typescale-title-medium-weight: 600;
+  --md-sys-typescale-title-medium-tracking: 0.009375em;
+
+  --md-sys-typescale-title-small-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-small-size: 0.875rem;
+  --md-sys-typescale-title-small-line-height: 1.43;
+  --md-sys-typescale-title-small-weight: 600;
+  --md-sys-typescale-title-small-tracking: 0.00625em;
+
+  /* Material Design 3 System Typescale: Body (Source Sans 3) */
+  --md-sys-typescale-body-large-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-large-size: 1rem;
+  --md-sys-typescale-body-large-line-height: 1.65;
+  --md-sys-typescale-body-large-weight: 400;
+  --md-sys-typescale-body-large-tracking: 0.015em;
+
+  --md-sys-typescale-body-medium-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-medium-size: 0.875rem;
+  --md-sys-typescale-body-medium-line-height: 1.5;
+  --md-sys-typescale-body-medium-weight: 400;
+  --md-sys-typescale-body-medium-tracking: 0.015em;
+
+  --md-sys-typescale-body-small-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-small-size: 0.75rem;
+  --md-sys-typescale-body-small-line-height: 1.4;
+  --md-sys-typescale-body-small-weight: 400;
+  --md-sys-typescale-body-small-tracking: 0.025em;
+
+  /* Material Design 3 System Typescale: UI Label (Source Sans 3) */
+  --md-sys-typescale-label-large-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-large-size: 0.875rem;
+  --md-sys-typescale-label-large-line-height: 1.43;
+  --md-sys-typescale-label-large-weight: 600;
+  --md-sys-typescale-label-large-tracking: 0.00625em;
+
+  --md-sys-typescale-label-medium-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-medium-size: 0.75rem;
+  --md-sys-typescale-label-medium-line-height: 1.33;
+  --md-sys-typescale-label-medium-weight: 600;
+  --md-sys-typescale-label-medium-tracking: 0.03125em;
+
+  --md-sys-typescale-label-small-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-small-size: 0.6875rem;
+  --md-sys-typescale-label-small-line-height: 1.45;
+  --md-sys-typescale-label-small-weight: 600;
+  --md-sys-typescale-label-small-tracking: 0.03125em;
+
+  /* Compatibility Aliases mapped to M3 Tokens */
+  --font-sans: var(--md-sys-typescale-body-large-font);
+  --font-editorial: var(--md-sys-typescale-headline-large-font);
+  --font-display: var(--md-sys-typescale-display-large-font);
+  --font-hand: var(--md-ref-typeface-hand);
+  --font-mono: var(--md-ref-typeface-mono);
+  --wb-font: var(--font-sans);
+  --pg-hand: var(--font-hand);
+}
+
 @theme {
   --text-xs: .8125rem;
   --text-xs--line-height: 1.5;
@@ -30,23 +171,28 @@
   --text-lg: 1.125rem;
   --text-lg--line-height: 1.65;
 }
+
 @layer base {
   html { font-size: 100%; -webkit-text-size-adjust: 100%; }
-  body { line-height: 1.65; }
+  body { line-height: var(--md-sys-typescale-body-large-line-height); }
   h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; }
   p, li { overflow-wrap: break-word; }
   input, select, textarea { font: inherit; font-size: max(1rem, 16px); }
   pre { overflow-x: auto; }
 }
+
 .predikt-workbench-body :is(p, li) { line-height: 1.75; }
 .predikt-workbench-body :is(h1, h2, h3) { line-height: 1.25; }
-.font-mono { font-variant-numeric: tabular-nums; }
+code, pre, kbd, samp { font-family: var(--font-mono); }
+.font-mono, code, pre, kbd, samp, time, [data-numeric] { font-variant-numeric: tabular-nums; }
+
 /* Keep editable fields readable and avoid automatic input zoom on iOS. */
 html :is(input:not([type=checkbox], [type=radio], [type=range], [type=hidden]), select, textarea) {
   font-family: var(--font-sans);
   font-size: max(1rem, 16px);
   line-height: 1.5;
 }
+
 @media (max-width: 40rem) {
   .predikt-workbench-body h1 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.25rem); }
   .predikt-workbench-body h2 { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem); }

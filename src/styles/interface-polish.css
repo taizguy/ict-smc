@@ -103,7 +103,7 @@ html .modal-scrollable::-webkit-scrollbar-thumb { background: color-mix(in srgb,
 
 /* Navigation: 40px desktop / 44px touch targets without overlapping hit boxes. */
 .site-nav-utilities { gap: 10px; }
-.site-brand { font-family: 'Source Sans 3',system-ui,sans-serif; }
+.site-brand { font-family: var(--font-sans); }
 .site-header .nav-icon-button { width: 40px; min-width: 40px; border-radius: 10px; }
 .site-header .nav-icon-button svg { stroke-width: 1.5; }
 .site-header .language-toggle { width: 108px; height: 44px; min-height: 44px; border-radius: 14px; padding: 3px; }

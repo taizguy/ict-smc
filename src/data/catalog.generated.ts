@@ -216,21 +216,21 @@ export const chapterCatalog = [
     "slug": "candlestick-basics-for-smc",
     "title": "Candlestick Basics for SMC: OHLC, Wicks, Timeframes",
     "part": "Part I - Market Foundations",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 1007,
     "slug": "forex-futures-cfd-chart-differences",
     "title": "Forex, Futures and CFDs: Why the Same Chart Differs",
     "part": "Part I - Market Foundations",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 1008,
     "slug": "chart-setup-new-york-time",
     "title": "Chart Setup: New York Time, Sessions and Data Feeds",
     "part": "Part I - Market Foundations",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 7,

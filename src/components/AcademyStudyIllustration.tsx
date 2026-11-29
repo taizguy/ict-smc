@@ -33,6 +33,6 @@ export function AcademyStudyIllustration() {
       <path d="M543 314l-11 43h-32l-10-43Z" fill="#c58c65" />
       <path d="M516 315v-73m0 32q-35-5-28-35 32 3 28 35Zm0-12q31-6 31-34-31-3-31 34Zm0-12q-26-19-12-44 24 17 12 44Z" fill="#8eac83" stroke="#557950" strokeWidth="2" />
     </g>
-    <text x="343" y="97" fill="#52645b" fontFamily="sans-serif" fontSize="13" letterSpacing="2">{t("OBSERVE · QUESTION · PRACTICE")}</text>
+    <text x="343" y="97" fill="#52645b" style={{ fontFamily: 'var(--font-sans)' }} fontSize="13" letterSpacing="2">{t("OBSERVE · QUESTION · PRACTICE")}</text>
   </svg>;
 }

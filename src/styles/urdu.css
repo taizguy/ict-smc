@@ -7,24 +7,82 @@
   font-display: swap;
 }
 html:lang(ur) {
-  --font-sans: "Noto Naskh Arabic", "Urdu Typesetting", "Noto Nastaliq Urdu", Tahoma, sans-serif;
-  --font-editorial: var(--font-sans);
-  --font-display: var(--font-sans);
+  --font-urdu: "Noto Naskh Arabic", "Urdu Typesetting", "Noto Nastaliq Urdu", Tahoma, sans-serif;
+  --md-ref-typeface-brand: var(--font-urdu);
+  --md-ref-typeface-plain: var(--font-urdu);
+  --md-ref-typeface-hand: var(--font-urdu);
+
+  --md-sys-typescale-display-large-font: var(--font-urdu);
+  --md-sys-typescale-display-large-line-height: 1.4;
+  --md-sys-typescale-display-large-tracking: 0;
+  --md-sys-typescale-display-medium-font: var(--font-urdu);
+  --md-sys-typescale-display-medium-line-height: 1.4;
+  --md-sys-typescale-display-medium-tracking: 0;
+  --md-sys-typescale-display-small-font: var(--font-urdu);
+  --md-sys-typescale-display-small-line-height: 1.4;
+  --md-sys-typescale-display-small-tracking: 0;
+
+  --md-sys-typescale-headline-large-font: var(--font-urdu);
+  --md-sys-typescale-headline-large-line-height: 1.4;
+  --md-sys-typescale-headline-large-tracking: 0;
+  --md-sys-typescale-headline-medium-font: var(--font-urdu);
+  --md-sys-typescale-headline-medium-line-height: 1.4;
+  --md-sys-typescale-headline-medium-tracking: 0;
+  --md-sys-typescale-headline-small-font: var(--font-urdu);
+  --md-sys-typescale-headline-small-line-height: 1.4;
+  --md-sys-typescale-headline-small-tracking: 0;
+
+  --md-sys-typescale-title-large-font: var(--font-urdu);
+  --md-sys-typescale-title-large-line-height: 1.4;
+  --md-sys-typescale-title-large-tracking: 0;
+  --md-sys-typescale-title-medium-font: var(--font-urdu);
+  --md-sys-typescale-title-medium-line-height: 1.4;
+  --md-sys-typescale-title-medium-tracking: 0;
+  --md-sys-typescale-title-small-font: var(--font-urdu);
+  --md-sys-typescale-title-small-line-height: 1.4;
+  --md-sys-typescale-title-small-tracking: 0;
+
+  --md-sys-typescale-body-large-font: var(--font-urdu);
+  --md-sys-typescale-body-large-line-height: 1.85;
+  --md-sys-typescale-body-large-tracking: 0;
+  --md-sys-typescale-body-medium-font: var(--font-urdu);
+  --md-sys-typescale-body-medium-line-height: 1.8;
+  --md-sys-typescale-body-medium-tracking: 0;
+  --md-sys-typescale-body-small-font: var(--font-urdu);
+  --md-sys-typescale-body-small-line-height: 1.75;
+  --md-sys-typescale-body-small-tracking: 0;
+
+  --md-sys-typescale-label-large-font: var(--font-urdu);
+  --md-sys-typescale-label-large-line-height: 1.5;
+  --md-sys-typescale-label-large-tracking: 0;
+  --md-sys-typescale-label-medium-font: var(--font-urdu);
+  --md-sys-typescale-label-medium-line-height: 1.5;
+  --md-sys-typescale-label-medium-tracking: 0;
+  --md-sys-typescale-label-small-font: var(--font-urdu);
+  --md-sys-typescale-label-small-line-height: 1.5;
+  --md-sys-typescale-label-small-tracking: 0;
+
+  --font-sans: var(--font-urdu);
+  --font-editorial: var(--font-urdu);
+  --font-display: var(--font-urdu);
+  --font-hand: var(--font-urdu);
+  --wb-font: var(--font-urdu);
+  --pg-hand: var(--font-urdu);
 }
-html:lang(ur) body { text-align: start; }
+html:lang(ur) body { text-align: start; line-height: 1.85; letter-spacing: 0; }
 html:lang(ur) svg { direction: ltr; }
-html:lang(ur) :is(p, li, label, button, a, blockquote) { letter-spacing: normal; }
-html:lang(ur) :is(p, li, blockquote) { line-height: 2; }
-html:lang(ur) :is(h1, h2, h3, h4) { letter-spacing: normal; line-height: 1.65; }
+html:lang(ur) :is(p, li, label, button, a, blockquote, span, dt, dd, figcaption) { letter-spacing: 0; }
+html:lang(ur) :is(p, li, blockquote) { line-height: 1.85; }
+html:lang(ur) :is(h1, h2, h3, h4, h5, h6) { letter-spacing: 0; line-height: 1.4; }
 html:lang(ur) :is(input[type=email], input[type=number], input[type=tel], input[type=url], code, pre, kbd) { direction: ltr; unicode-bidi: isolate; }
 html:lang(ur) :is(input, textarea) { text-align: start; }
 html:lang(ur) a:is([href^="tel:"], [href^="mailto:"]) { direction: ltr; unicode-bidi: isolate; display: inline-block; }
-html:lang(ur) .predikt-hero-title { line-height: 1.5; font-size: clamp(2.5rem, 6vw, 5.5rem); }
+html:lang(ur) .predikt-hero-title { line-height: 1.4; font-size: clamp(2.5rem, 6vw, 5.5rem); letter-spacing: 0; }
 html:lang(ur) .fieldnotes { font-family: var(--font-sans); }
-html:lang(ur) .study-illustration text { font-family: var(--font-sans); letter-spacing: normal; }
-html:lang(ur) svg text { font-family: var(--font-sans); letter-spacing: normal; }
+html:lang(ur) .study-illustration text { font-family: var(--font-sans); letter-spacing: 0; }
+html:lang(ur) svg text { font-family: var(--font-sans); letter-spacing: 0; }
 html:lang(ur) :is(.text-left, [data-text-start]) { text-align: start; }
-html:lang(ur) .fieldnotes :is(p, li) { font-size: clamp(1.125rem, 1.05rem + .3vw, 1.3rem); line-height: 2.1; }
+html:lang(ur) .fieldnotes :is(p, li) { font-size: clamp(1.125rem, 1.05rem + .3vw, 1.3rem); line-height: 1.85; }
 .language-switcher { display: inline-flex; flex-wrap: nowrap; flex-shrink: 0; gap: .25rem; border: 1px solid #d8dfdb; border-radius: .75rem; padding: .25rem; background: white; }
 .language-switcher a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .25rem .5rem; font-size: .875rem; white-space: nowrap; color: #121c32; text-decoration: none; }
 .language-switcher a[aria-current=page] { background: #e9f1ed; border-radius: .5rem; font-weight: 600; }

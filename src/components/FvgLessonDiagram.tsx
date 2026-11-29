@@ -12,7 +12,7 @@ export function FvgIllustration({ scene, phase = 2 }: { scene: FvgScene; phase?:
   const y = (price: number) => 30 + (110-price)*14;
   const visible = phase === 0 ? 2 : phase === 1 ? 3 : scene.bars.length;
   const ink = 'var(--fvg-ink,#162033)', up = 'var(--fvg-up,#127651)', down = 'var(--fvg-down,#c14239)', accent = 'var(--fvg-accent,#2453df)';
-  return <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label={t(scene.title.en)} className="chapter-diagram-canvas fvg-chart" style={{fontFamily:'system-ui,sans-serif'}}>
+  return <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label={t(scene.title.en)} className="chapter-diagram-canvas fvg-chart" style={{fontFamily:'var(--font-sans)'}}>
     <title>{t(scene.title.en)}</title><desc>{t(copy.caption.en)}</desc>
     <rect width="560" height="300" fill="var(--fvg-paper,#fff)"/>
     {[98,102,106,110].map(price=><g key={price} stroke="none"><line x1="45" x2="425" y1={y(price)} y2={y(price)} stroke={ink} opacity="0.1"/><text x="38" y={y(price)+5} fill={ink} fontSize="15" textAnchor="end">{price}</text></g>)}

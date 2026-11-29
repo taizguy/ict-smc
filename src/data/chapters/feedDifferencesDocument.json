@@ -1,0 +1,134 @@
+{
+  "h1": "Forex, Futures and CFDs: Why the Same Chart Differs",
+  "seoTitle": "Forex, Futures and CFDs: Chart Differences",
+  "metaDescription": "Understand why futures vs CFD prices, spot FX spreads, rollovers, continuous 1! charts, broker volume, and daily candle close times differ across TradingView feeds.",
+  "quickAnswer": "Futures trade on centralized exchanges (like CME) with unified order-book volume, fixed quarterly expiries, and basis offsets, whereas Spot Forex and CFDs are decentralized Over-The-Counter (OTC) broker quotes with variable spreads, overnight swaps, and broker-specific server clocks—explaining why two charts of the 'same' market never match tick-for-tick.",
+  "takeaways": [
+    "Futures (e.g., ES, NQ, 6E) come from a centralized exchange tape with uniform volume; CFDs/Spot FX come from individual OTC broker liquidity pools.",
+    "Futures vs. CFD price differs by the 'basis' (cost-of-carry interest differential) plus quarterly rollover adjustments on continuous 1! charts.",
+    "CFD charts use bid/mid quotes and broker tick volume, while futures charts display actual traded contracts and last-trade prints.",
+    "A broker's server time (e.g., GMT+2/3 vs. America/New_York) shifts Daily and 4-Hour candle open/close boundaries."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "globe",
+      "title": "Centralized Exchange Futures vs. OTC Forex & CFDs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When traders compare a Nasdaq Futures (NQ1!) chart with a broker CFD (NAS100 / US100) or compare EUR/USD Spot against 6E1! Euro FX Futures, they often wonder why highs, lows, wicks, and Fair Value Gaps sit at slightly different prices. The answer is market structure at the infrastructure level: centralized exchange matching versus decentralized Over-The-Counter (OTC) dealer feeds."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Dimension", "Exchange Futures (CME / ICE)", "Spot Forex (OTC)", "Index / Asset CFDs (OTC)"],
+            ["Price Source", "Single centralized exchange CLOB", "Decentralized dealer/LP quotes", "Broker-derived spot or futures mirror"],
+            ["Volume Data", "Real traded contracts (exchange-wide)", "Broker tick count only", "Broker tick / internal flow only"],
+            ["Cost Structure", "Exchange + clearing + flat commission", "Spread (plus ECN commission) + Swap", "Markup spread + overnight financing"],
+            ["Expiry / Rollover", "Quarterly expiry (H, M, U, Z); 1! continuous", "No expiry (rolling spot)", "Cash CFDs: no expiry; Futures CFDs: auto-roll"],
+            ["Daily Candle Close", "Strict CME/Globex session clock", "Often 17:00 NY (or broker GMT+2/+3)", "Varies by broker server timezone"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "layers",
+      "title": "Basis, Spreads, Rollover Gaps, and Continuous 1! Charts",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Futures contracts price in the time value of money (interest rates minus dividends) until expiration—known as the futures basis. That is why NQ1! can trade 100+ points above cash NAS100 even at the exact same second."
+        },
+        {
+          "type": "callout",
+          "text": "Continuous Chart Warning (1! vs. Unadjusted): On TradingView, continuous tickers like ES1! or NQ1! stitch quarterly contracts together. Without back-adjustment, quarterly rollovers create artificial price gaps; with back-adjustment, historical prices shift by the rollover spread. Always verify which mode your chart uses before backtesting multi-month levels."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "box",
+      "title": "3D Three-Feed Comparison Tower (Futures vs. Spot vs. CFD)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Inspect the 3D feed tower below to compare how Exchange Futures, Spot FX, and OTC CFDs diverge on spread width, basis offset, and rollover jumps."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "activity",
+      "title": "Why Wicks & Candle Closes Differ Between Brokers",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A broker displaying Bid-only candles versus Last-Trade candles can miss or trigger a stop-loss by the width of the spread—especially around 17:00 NY rollover or high-impact CPI/FOMC news."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "play-circle",
+      "title": "Animated Sequence: How Futures Basis & Spread Shift a Sweep",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Step through Normal Session, News Spread Widening, and Quarterly Rollover to see how the exact same market event prints differently across feeds."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "sliders",
+      "title": "Interactive Futures vs. CFD Basis & Cost Calculator",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Calculate the exact futures-to-CFD price basis, spread-adjusted stop distance, and round-trip cost difference."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "check-square",
+      "title": "6-Point Data Feed Verification Checklist",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Lock in your feed settings before marking higher-timeframe liquidity or executing:"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "help-circle",
+      "title": "Frequently Asked Questions (FAQ)",
+      "blocks": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why is NQ1! futures price different from NAS100 CFD price?",
+      "answer": "NQ1! includes the futures basis (interest rate cost-of-carry minus dividends until quarterly expiration), whereas spot NAS100 CFDs track cash index value plus overnight swap financing."
+    },
+    {
+      "question": "Which chart is better for ICT and SMC analysis: Futures or CFDs?",
+      "answer": "Many ICT/SMC traders chart CME Futures (ES1!, NQ1!, 6E1!) for centralized exchange data and uniform daily closes, even if they execute on CFDs—just remember to translate levels by the current basis."
+    },
+    {
+      "question": "Why do two Forex brokers show slightly different candle wicks?",
+      "answer": "Spot FX is OTC, so each broker aggregates different liquidity providers, applies its own spread markup, and may chart Bid prices instead of Mid or Ask prices."
+    },
+    {
+      "question": "Is TradingView volume on Forex or CFD charts real global volume?",
+      "answer": "No. On OTC Forex and CFD charts, volume is tick volume (number of price updates at that broker), whereas futures volume reflects actual contracts traded on the exchange."
+    },
+    {
+      "question": "What does '1!' mean on TradingView futures tickers like ES1!?",
+      "answer": "The '1!' suffix indicates a continuous front-month futures chart that automatically rolls from one expiring quarterly contract to the next."
+    }
+  ]
+}

@@ -190,7 +190,7 @@
 }
 
 .bb70-extract-formula {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
   background: var(--bb70-surface);

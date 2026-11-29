@@ -4,8 +4,8 @@
 .chapter-diagram-heading>strong{font-size:1rem;line-height:1.4;font-weight:600}
 .chapter-diagram-canvas{display:block;width:100%;height:auto;max-height:340px;direction:ltr;overflow:hidden}
 .chapter-diagram-canvas g{stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.chapter-diagram-canvas text{font-family:var(--font-sans,system-ui);font-size:17px;font-weight:600}
-.chapter-diagram-canvas:lang(ur) text{font-family:'Noto Naskh Arabic',serif;font-size:18px}
+.chapter-diagram-canvas text{font-family:var(--font-sans);font-size:17px;font-weight:600}
+.chapter-diagram-canvas:lang(ur) text{font-family:var(--font-sans);font-size:18px}
 .diagram-grid{color:#eaf0ed;stroke-width:1!important}
 .diagram-tone-ink{color:var(--diagram-ink)}.diagram-tone-teal{color:var(--diagram-teal)}.diagram-tone-coral{color:var(--diagram-coral)}.diagram-tone-violet{color:var(--diagram-violet)}
 .diagram-zone{fill:currentColor;fill-opacity:.1;stroke:currentColor;stroke-opacity:.6}

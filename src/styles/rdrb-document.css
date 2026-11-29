@@ -134,14 +134,14 @@ html[data-theme='dark'] .rdrb-document {
 }
 
 .reading-room .rdrb-document .rdrb-formula-box {
-  font: 600 14px/1.65 var(--font-mono, ui-monospace, monospace);
+  font: 600 14px/1.65 var(--font-mono);
   color: var(--rdrb-ink);
 }
 
 .reading-room .rdrb-document .rdrb-formula-box code {
   display: block;
   margin-top: 0.35rem;
-  font: 500 13.5px/1.7 var(--font-mono, ui-monospace, monospace);
+  font: 500 13.5px/1.7 var(--font-mono);
   color: var(--rdrb-ink);
   word-break: break-word;
 }
@@ -422,7 +422,7 @@ html[data-theme='dark'] .rdrb-document {
 }
 
 .rdrb-figure-head > span:last-child {
-  font: 500 11.5px/1.4 var(--font-mono, ui-monospace, monospace);
+  font: 500 11.5px/1.4 var(--font-mono);
   color: var(--rdrb-secondary);
 }
 
@@ -593,7 +593,7 @@ html[data-theme='dark'] .rdrb-document {
 .rdrb-cinema-mark {
   position: absolute;
   inset: 12px auto auto 14px;
-  font: 600 10.5px/1.4 var(--font-mono, ui-monospace, monospace);
+  font: 600 10.5px/1.4 var(--font-mono);
   letter-spacing: 0.08em;
   color: var(--rdrb-cinema-muted);
   pointer-events: none;

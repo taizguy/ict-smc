@@ -33,7 +33,7 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
         <svg viewBox="0 0 620 300" className="w-full h-full max-h-72 select-none">
           {/* Background Grid */}
           <line x1="40" y1="90" x2="580" y2="90" stroke="rgba(34,59,53,0.25)" strokeWidth="1.5" strokeDasharray="3 3" />
-          <text x="45" y="82" fill="#223b35" fontSize="10" fontFamily="monospace" fontWeight="900">PREVIOUS DAILY HIGH (PDH / BSL POOL)</text>
+          <text x="45" y="82" fill="#223b35" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">PREVIOUS DAILY HIGH (PDH / BSL POOL)</text>
 
           {/* Swing Low before Stop Raid */}
           <line x1="120" y1="160" x2="170" y2="210" stroke="#52645b" strokeWidth="2.5" />
@@ -41,12 +41,12 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
           
           {/* Swing Low Label (Origin of Breaker) */}
           <circle cx="170" cy="210" r="4.5" fill="#345f9e" />
-          <text x="110" y="232" fill="#345f9e" fontSize="10" fontFamily="monospace" fontWeight="900">1. Swing Low (Future Breaker)</text>
+          <text x="110" y="232" fill="#345f9e" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">1. Swing Low (Future Breaker)</text>
 
           {/* Stop Raid at High */}
           <circle cx="260" cy="60" r="5" fill="#b13c3e" />
           <rect x="235" y="32" width="105" height="22" fill="rgba(255, 107, 122, 0.25)" stroke="#b13c3e" strokeWidth="1.5" />
-          <text x="240" y="47" fill="#b13c3e" fontSize="10" fontFamily="monospace" fontWeight="900">2. STOP RAID (PDH)</text>
+          <text x="240" y="47" fill="#b13c3e" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">2. STOP RAID (PDH)</text>
 
           {/* Step 1: Displacement through Swing Low creating Breaker + FVG */}
           <g className={step >= 1 ? 'opacity-100 transition-opacity duration-300' : 'opacity-30'}>
@@ -54,30 +54,30 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
             
             {/* Breaker Zone Horizontal */}
             <rect x="170" y="195" width="310" height="28" fill="rgba(37,101,82, 0.25)" stroke="#705692" strokeWidth="2" strokeDasharray="3 3" />
-            <text x="400" y="213" fill="#705692" fontSize="10" fontFamily="monospace" fontWeight="900">-BREAKER BLOCK</text>
+            <text x="400" y="213" fill="#705692" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">-BREAKER BLOCK</text>
 
             {/* FVG Corridor overlapping Breaker */}
             <rect x="290" y="180" width="190" height="40" fill="rgba(240, 179, 91, 0.25)" stroke="#CA8A04" strokeWidth="2" opacity="0.8" />
-            <text x="300" y="195" fill="#A16207" fontSize="10" fontFamily="monospace" fontWeight="900">DISPLACEMENT FVG</text>
+            <text x="300" y="195" fill="#A16207" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">DISPLACEMENT FVG</text>
 
             {/* Unicorn Convergence Label */}
             <rect x="330" y="150" width="160" height="24" fill="#F0C020" stroke="#52645b" strokeWidth="1.5" />
-            <text x="338" y="166" fill="#223b35" fontSize="10" fontFamily="monospace" fontWeight="900">🦄 UNICORN ZONE (OVERLAP)</text>
+            <text x="338" y="166" fill="#223b35" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">🦄 UNICORN ZONE (OVERLAP)</text>
           </g>
 
           {/* Step 2: Retracement tap into Unicorn Zone */}
           <g className={step >= 2 ? 'opacity-100 transition-opacity duration-300' : 'opacity-20'}>
             <path d="M 350 250 Q 385 240 410 195" fill="none" stroke="#52645b" strokeWidth="2" strokeDasharray="3 3" />
             <circle cx="410" cy="195" r="6" fill="#b13c3e" stroke="#52645b" strokeWidth="2" />
-            <text x="420" y="190" fill="#b13c3e" fontSize="11" fontFamily="monospace" fontWeight="900">3. EXECUTE SHORT ENTRY</text>
-            <text x="420" y="176" fill="#223b35" fontSize="9" fontFamily="monospace">Stop above Breaker &amp; FVG High</text>
+            <text x="420" y="190" fill="#b13c3e" fontSize="11" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">3. EXECUTE SHORT ENTRY</text>
+            <text x="420" y="176" fill="#223b35" fontSize="9" style={{ fontFamily: 'var(--font-mono)' }}>Stop above Breaker &amp; FVG High</text>
           </g>
 
           {/* Step 3: Explosive sell-side expansion into DOL */}
           <g className={step >= 3 ? 'opacity-100 transition-opacity duration-300' : 'opacity-10'}>
             <line x1="410" y1="195" x2="520" y2="280" stroke="#b13c3e" strokeWidth="4" />
             <line x1="100" y1="280" x2="560" y2="280" stroke="#345f9e" strokeWidth="2" strokeDasharray="4 4" />
-            <text x="110" y="272" fill="#345f9e" fontSize="11" fontFamily="monospace" fontWeight="900">4. DRAW ON LIQUIDITY (ENGINEERED SSL / STDV -2.0)</text>
+            <text x="110" y="272" fill="#345f9e" fontSize="11" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">4. DRAW ON LIQUIDITY (ENGINEERED SSL / STDV -2.0)</text>
           </g>
         </svg>
       );
@@ -87,7 +87,7 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
         <svg viewBox="0 0 620 300" className="w-full h-full max-h-72 select-none">
           {/* HTF Key Level Line */}
           <line x1="40" y1="70" x2="580" y2="70" stroke="#345f9e" strokeWidth="2" strokeDasharray="4 4" />
-          <text x="45" y="60" fill="#345f9e" fontSize="11" fontFamily="monospace" fontWeight="900">
+          <text x="45" y="60" fill="#345f9e" fontSize="11" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
             HIGHER TIMEFRAME KEY LEVEL (HTF FVG / OLD HIGH)
           </text>
 
@@ -105,7 +105,7 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
             {/* Open Price Anchor Line of Bullish Candle */}
             <line x1="160" y1="160" x2="550" y2="160" stroke="#b13c3e" strokeWidth="2" strokeDasharray="3 3" />
             <rect x="360" y="142" width="190" height="18" fill="rgba(255, 107, 122, 0.25)" stroke="#b13c3e" strokeWidth="1" />
-            <text x="368" y="155" fill="#b13c3e" fontSize="10" fontFamily="monospace" fontWeight="900">
+            <text x="368" y="155" fill="#b13c3e" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
               C.I.S.D OPEN PRICE REF LEVEL
             </text>
           </g>
@@ -118,7 +118,7 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
             {/* Close confirms CISD */}
             <circle cx="220" cy="185" r="5" fill="#b13c3e" />
             <rect x="235" y="180" width="130" height="26" fill="#ffffff" stroke="#b13c3e" strokeWidth="1.5" />
-            <text x="242" y="197" fill="#223b35" fontSize="10" fontFamily="monospace" fontWeight="900">
+            <text x="242" y="197" fill="#223b35" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
               BODY CLOSE = CISD!
             </text>
           </g>
@@ -129,7 +129,7 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
             <rect x="300" y="160" width="20" height="40" fill="#166534" stroke="#52645b" strokeWidth="1" />
 
             <circle cx="310" cy="160" r="5" fill="#b13c3e" stroke="#52645b" strokeWidth="2" />
-            <text x="280" y="132" fill="#b13c3e" fontSize="10" fontFamily="monospace" fontWeight="900">
+            <text x="280" y="132" fill="#b13c3e" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
               Tap +OB CISD Sensitive Level
             </text>
           </g>
@@ -138,7 +138,7 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
           <g className={step >= 3 ? 'opacity-100 transition-opacity duration-300' : 'opacity-10'}>
             <line x1="380" y1="165" x2="380" y2="275" stroke="#b13c3e" strokeWidth="3.5" />
             <rect x="370" y="170" width="20" height="95" fill="#b13c3e" stroke="#52645b" strokeWidth="1.5" />
-            <text x="405" y="270" fill="#345f9e" fontSize="11" fontFamily="monospace" fontWeight="900">
+            <text x="405" y="270" fill="#345f9e" fontSize="11" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
               Delivery to Relative Equal Lows (REQLs) ↓
             </text>
           </g>
@@ -150,13 +150,13 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
         <svg viewBox="0 0 620 300" className="w-full h-full max-h-72 select-none">
           {/* Key Reference High Swept */}
           <line x1="40" y1="70" x2="580" y2="70" stroke="#52645b" strokeWidth="1.5" strokeDasharray="3 3" opacity="0.5" />
-          <text x="45" y="62" fill="#223b35" fontSize="10" fontFamily="monospace" fontWeight="900">
+          <text x="45" y="62" fill="#223b35" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
             LIQUIDITY RAID (PDH / BSL SWEPT)
           </text>
 
           {/* Initial Bullish FVG (BISI) that was formed on way up */}
           <rect x="150" y="130" width="380" height="45" fill="rgba(37,101,82, 0.25)" stroke="#345f9e" strokeWidth="2" strokeDasharray="3 3" />
-          <text x="160" y="122" fill="#345f9e" fontSize="10" fontFamily="monospace" fontWeight="900">
+          <text x="160" y="122" fill="#345f9e" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
             ORIGINAL BULLISH FVG (BISI)
           </text>
 
@@ -166,7 +166,7 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
 
           {/* Sweep at the peak */}
           <circle cx="220" cy="55" r="5" fill="#b13c3e" />
-          <text x="230" y="55" fill="#b13c3e" fontSize="10" fontFamily="monospace" fontWeight="900">
+          <text x="230" y="55" fill="#b13c3e" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
             Stop Hunt (Turtle Soup)
           </text>
 
@@ -178,7 +178,7 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
             {/* Violation tag */}
             <circle cx="280" cy="200" r="5" fill="#b13c3e" />
             <rect x="300" y="178" width="165" height="26" fill="rgba(255, 107, 122, 0.25)" stroke="#b13c3e" strokeWidth="1.5" />
-            <text x="306" y="195" fill="#b13c3e" fontSize="10" fontFamily="monospace" fontWeight="900">
+            <text x="306" y="195" fill="#b13c3e" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
               BODY CLOSED BELOW → IFVG!
             </text>
           </g>
@@ -190,7 +190,7 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
             <rect x="380" y="135" width="20" height="60" fill="#166534" stroke="#52645b" strokeWidth="1" />
 
             <circle cx="390" cy="135" r="6" fill="#b13c3e" stroke="#52645b" strokeWidth="2" />
-            <text x="405" y="130" fill="#b13c3e" fontSize="11" fontFamily="monospace" fontWeight="900">
+            <text x="405" y="130" fill="#b13c3e" fontSize="11" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
               Short on Retest of IFVG
             </text>
           </g>
@@ -199,7 +199,7 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
           <g className={step >= 3 ? 'opacity-100 transition-opacity duration-300' : 'opacity-10'}>
             <path d="M 400 145 L 480 270" fill="none" stroke="#b13c3e" strokeWidth="4" />
             <line x1="100" y1="270" x2="560" y2="270" stroke="#345f9e" strokeWidth="2" strokeDasharray="4 4" />
-            <text x="110" y="262" fill="#345f9e" fontSize="11" fontFamily="monospace" fontWeight="900">
+            <text x="110" y="262" fill="#345f9e" fontSize="11" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
               SELLSIDE LIQUIDITY DRAW (REQLs / PRE-MARKET LOWS)
             </text>
           </g>
@@ -279,20 +279,20 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
           {/* Phase 1: Original Consolidation Box */}
           <rect x="50" y="70" width="100" height="50" fill="#F3F4F6" stroke="#52645b" strokeWidth="1.5" />
           <path d="M 55 95 Q 75 80 95 105 T 145 90" fill="none" stroke="#52645b" strokeWidth="2" />
-          <text x="55" y="62" fill="#223b35" fontSize="9" fontFamily="monospace" fontWeight="900">
+          <text x="55" y="62" fill="#223b35" fontSize="9" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
             1. ORIGINAL CONSOLIDATION
           </text>
 
           {/* Phase 2: Sell-Side Curve (Accumulation in Stages) */}
           <path d="M 145 90 L 190 160 L 170 140 L 220 220 L 200 200 L 270 270" fill="none" stroke="#b13c3e" strokeWidth="2.5" />
-          <text x="140" y="190" fill="#b13c3e" fontSize="10" fontFamily="monospace" fontWeight="900">
+          <text x="140" y="190" fill="#b13c3e" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
             Sell-Side Curve (Stages)
           </text>
 
           {/* Phase 3: Smart Money Reversal (SMR) at HTF Key Level */}
           <line x1="180" y1="280" x2="360" y2="280" stroke="#345f9e" strokeWidth="2" strokeDasharray="3 3" />
           <circle cx="270" cy="270" r="6" fill="#345f9e" stroke="#52645b" strokeWidth="2" />
-          <text x="240" y="295" fill="#345f9e" fontSize="10" fontFamily="monospace" fontWeight="900">
+          <text x="240" y="295" fill="#345f9e" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
             SMR (SMART MONEY REVERSAL)
           </text>
 
@@ -300,15 +300,15 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
           <g className={step >= 1 ? 'opacity-100' : 'opacity-25'}>
             {/* Stage 1 Re-accumulation */}
             <path d="M 270 270 L 330 180" fill="none" stroke="#166534" strokeWidth="2.5" />
-            <text x="340" y="195" fill="#166534" fontSize="9" fontFamily="monospace">Stage 1 Leg</text>
+            <text x="340" y="195" fill="#166534" fontSize="9" style={{ fontFamily: 'var(--font-mono)' }}>Stage 1 Leg</text>
 
             {/* Stage 2 Re-accumulation (THE HOLY GRAIL SETUP) */}
             <g className={step >= 2 ? 'opacity-100' : 'opacity-20'}>
               <rect x="340" y="130" width="160" height="35" fill="rgba(240, 179, 91, 0.25)" stroke="#52645b" strokeWidth="2" />
-              <text x="348" y="152" fill="#223b35" fontSize="10" fontFamily="monospace" fontWeight="900">
+              <text x="348" y="152" fill="#223b35" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
                 ★ STAGE-2 RE-ACCUMULATION
               </text>
-              <text x="348" y="162" fill="#b13c3e" fontSize="8" fontFamily="monospace">
+              <text x="348" y="162" fill="#b13c3e" fontSize="8" style={{ fontFamily: 'var(--font-mono)' }}>
                 Requires 50% distance from SMR
               </text>
             </g>
@@ -317,7 +317,7 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
             <g className={step >= 3 ? 'opacity-100' : 'opacity-10'}>
               <path d="M 370 160 L 480 80" fill="none" stroke="#166534" strokeWidth="4" />
               <circle cx="480" cy="80" r="6" fill="#166534" />
-              <text x="440" y="65" fill="#166534" fontSize="11" fontFamily="monospace" fontWeight="900">
+              <text x="440" y="65" fill="#166534" fontSize="11" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
                 VIOLENT DELIVERY TO BSL ↑
               </text>
             </g>
@@ -401,11 +401,11 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
           {/* Order Block Base */}
           <g>
             <rect x="80" y="160" width="80" height="60" fill="rgba(37,101,82, 0.25)" stroke="#345f9e" strokeWidth="2" strokeDasharray="3 3" />
-            <text x="85" y="152" fill="#345f9e" fontSize="10" fontFamily="monospace" fontWeight="900">ORIGINAL ORDER BLOCK</text>
+            <text x="85" y="152" fill="#345f9e" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">ORIGINAL ORDER BLOCK</text>
             
             {/* 50% Mean Threshold */}
             <line x1="80" y1="190" x2="350" y2="190" stroke="#b13c3e" strokeWidth="1.5" strokeDasharray="3 3" />
-            <text x="210" y="184" fill="#b13c3e" fontSize="9" fontFamily="monospace" fontWeight="900">50% MEAN THRESHOLD (MT)</text>
+            <text x="210" y="184" fill="#b13c3e" fontSize="9" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">50% MEAN THRESHOLD (MT)</text>
           </g>
 
           {/* Displacement Away */}
@@ -417,7 +417,7 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
             <line x1="240" y1="130" x2="240" y2="185" stroke="#b13c3e" strokeWidth="2.5" />
             <rect x="230" y="140" width="20" height="35" fill="#b13c3e" stroke="#52645b" strokeWidth="1" />
             <circle cx="240" cy="185" r="4.5" fill="#166534" />
-            <text x="255" y="160" fill="#223b35" fontSize="10" fontFamily="monospace" fontWeight="900">
+            <text x="255" y="160" fill="#223b35" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
               Touches MT (Body Respects)
             </text>
           </g>
@@ -425,11 +425,11 @@ export const MasterclassDiagrams: React.FC<MasterclassDiagramProps> = ({ type, s
           {/* Propulsion Candle Activation */}
           <g className={step >= 2 ? 'opacity-100' : 'opacity-20'}>
             <rect x="225" y="125" width="160" height="28" fill="rgba(240, 179, 91, 0.25)" stroke="#52645b" strokeWidth="2" />
-            <text x="232" y="143" fill="#223b35" fontSize="10" fontFamily="monospace" fontWeight="900">
+            <text x="232" y="143" fill="#223b35" fontSize="10" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
               ⚡ PROPULSION BLOCK (PB)
             </text>
             <path d="M 270 170 L 400 60" fill="none" stroke="#166534" strokeWidth="4" />
-            <text x="410" y="65" fill="#166534" fontSize="11" fontFamily="monospace" fontWeight="900">
+            <text x="410" y="65" fill="#166534" fontSize="11" style={{ fontFamily: 'var(--font-mono)' }} fontWeight="900">
               VIOLENT PROPULSION EXPANSION ↑
             </text>
           </g>

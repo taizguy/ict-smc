@@ -1,0 +1,297 @@
+/* Chapter 7 (ID 1007) — Forex, Futures and CFDs: Why the Same Chart Differs */
+.fd-document {
+  --fd-ink: var(--rr-ink);
+  --fd-muted: var(--rr-muted);
+  --fd-border: var(--rr-line);
+  --fd-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --fd-blue: #2563eb;
+  --fd-orange: #ea580c;
+  --fd-emerald: #059669;
+}
+
+html[data-theme='dark'] .fd-document {
+  --fd-blue: #60a5fa;
+  --fd-orange: #fb923c;
+  --fd-emerald: #34d399;
+}
+
+.fd-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--fd-ink);
+}
+
+.fd-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--fd-blue) 13%, transparent);
+  color: var(--fd-blue);
+  flex-shrink: 0;
+}
+
+.fd-callout {
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border-inline-start: 4px solid var(--fd-blue);
+  border-top: 1px solid var(--fd-border);
+  border-right: 1px solid var(--fd-border);
+  border-bottom: 1px solid var(--fd-border);
+  background: var(--fd-surface);
+  margin-block: 1.25rem;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--fd-ink);
+}
+
+.fd-toc {
+  margin-block: 1.5rem 2rem;
+  border: 1px solid var(--fd-border);
+  border-radius: 10px;
+  background: var(--fd-surface);
+}
+
+.fd-toc summary {
+  cursor: pointer;
+  padding: 0.85rem 1.1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--fd-ink);
+}
+
+.fd-toc-list {
+  margin: 0;
+  padding: 0 1.25rem 1rem 2.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.45rem 1.2rem;
+  font-size: 0.92rem;
+}
+
+.fd-toc-list a {
+  color: var(--fd-muted);
+  text-decoration: none;
+}
+
+.fd-table-wrap {
+  overflow-x: auto;
+  margin-block: 1.25rem 1.5rem;
+  border: 1px solid var(--fd-border);
+  border-radius: 10px;
+}
+
+.fd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.fd-table th,
+.fd-table td {
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid var(--fd-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.fd-table th {
+  background: var(--fd-surface);
+  font-weight: 600;
+  color: var(--fd-ink);
+}
+
+.fd-card {
+  border: 1px solid var(--fd-border);
+  border-radius: 12px;
+  background: var(--fd-surface);
+  padding: 1rem;
+  margin-block: 1.35rem 1.75rem;
+}
+
+.fd-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.fd-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 650;
+  font-size: 0.98rem;
+  color: var(--fd-ink);
+}
+
+.fd-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.fd-document .fd-btn,
+.fd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--fd-border);
+  background: var(--rr-paper);
+  color: var(--fd-ink);
+  cursor: pointer;
+}
+
+.fd-document .fd-btn.is-active,
+.fd-document .fd-btn.is-primary,
+.fd-btn.is-active,
+.fd-btn.is-primary {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.fd-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.fd-canvas-host {
+  width: 100%;
+  min-height: 270px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--fd-border);
+  background: color-mix(in srgb, var(--fd-ink) 3%, var(--rr-paper));
+}
+
+.fd-caption {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--fd-muted);
+}
+
+.fd-comic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+
+.fd-comic-panel {
+  border: 1px solid var(--fd-border);
+  border-radius: 10px;
+  padding: 0.7rem;
+  background: var(--rr-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.fd-comic-panel strong {
+  font-size: 0.85rem;
+  color: var(--fd-ink);
+}
+
+.fd-comic-panel p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--fd-muted);
+}
+
+.fd-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.fd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--fd-muted);
+}
+
+.fd-field input {
+  padding: 0.48rem 0.62rem;
+  border-radius: 8px;
+  border: 1px solid var(--fd-border);
+  background: var(--rr-paper);
+  color: var(--fd-ink);
+  font-size: 0.9rem;
+}
+
+.fd-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 0.65rem;
+}
+
+.fd-metric {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--fd-border);
+  background: var(--rr-paper);
+}
+
+.fd-metric-label {
+  font-size: 0.76rem;
+  color: var(--fd-muted);
+}
+
+.fd-metric-val {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--fd-ink);
+  margin-top: 0.15rem;
+}
+
+.fd-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fd-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--fd-border);
+  background: var(--rr-paper);
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--fd-ink);
+}
+
+.fd-meter-track {
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fd-ink) 10%, transparent);
+  overflow: hidden;
+  margin-top: 0.75rem;
+}
+
+.fd-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--fd-blue);
+  transition: width 0.25s ease;
+}

@@ -132,14 +132,14 @@ html[data-theme='dark'] .ote-document {
 }
 
 .reading-room .ote-document .ote-formula-box {
-  font: 600 14px/1.65 var(--font-mono, ui-monospace, monospace);
+  font: 600 14px/1.65 var(--font-mono);
   color: var(--ote-ink);
 }
 
 .reading-room .ote-document .ote-formula-box code {
   display: block;
   margin-top: 0.35rem;
-  font: 500 13.5px/1.7 var(--font-mono, ui-monospace, monospace);
+  font: 500 13.5px/1.7 var(--font-mono);
   color: var(--ote-ink);
   word-break: break-word;
 }
@@ -420,7 +420,7 @@ html[data-theme='dark'] .ote-document {
 }
 
 .ote-figure-head > span:last-child {
-  font: 500 11.5px/1.4 var(--font-mono, ui-monospace, monospace);
+  font: 500 11.5px/1.4 var(--font-mono);
   color: var(--ote-secondary);
 }
 
@@ -591,7 +591,7 @@ html[data-theme='dark'] .ote-document {
 .ote-cinema-mark {
   position: absolute;
   inset: 12px auto auto 14px;
-  font: 600 10.5px/1.4 var(--font-mono, ui-monospace, monospace);
+  font: 600 10.5px/1.4 var(--font-mono);
   letter-spacing: 0.08em;
   color: var(--ote-cinema-muted);
   pointer-events: none;

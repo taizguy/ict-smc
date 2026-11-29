@@ -60,6 +60,16 @@ import { VenomLessonContent, VenomRelatedLinks } from '../src/components/VenomLe
 import { venomModelDates, venomModelDocument } from '../src/data/chapters/venomModelLesson';
 import { BreadButterLessonContent, BreadButterRelatedLinks } from '../src/components/BreadButterLessonContent';
 import { breadButterDates, breadButterDocument } from '../src/data/chapters/breadButterLesson';
+import { OrderMatchingContent, OrderMatchingRelatedLinks } from '../src/components/OrderMatchingContent';
+import { orderMatchingDates, orderMatchingDocument } from '../src/data/chapters/orderMatchingLesson';
+import { DisplacementContent, DisplacementRelatedLinks } from '../src/components/DisplacementContent';
+import { displacementDates, displacementDocument } from '../src/data/chapters/displacementLesson';
+import { CandlestickBasicsContent, CandlestickBasicsRelatedLinks } from '../src/components/CandlestickBasicsContent';
+import { candlestickBasicsDates, candlestickBasicsDocument } from '../src/data/chapters/candlestickBasicsLesson';
+import { FeedDifferencesContent, FeedDifferencesRelatedLinks } from '../src/components/FeedDifferencesContent';
+import { feedDifferencesDates, feedDifferencesDocument } from '../src/data/chapters/feedDifferencesLesson';
+import { ChartSetupContent, ChartSetupRelatedLinks } from '../src/components/ChartSetupContent';
+import { chartSetupDates, chartSetupDocument } from '../src/data/chapters/chartSetupLesson';
 
 registerChapterModule(1064, { Content: SilverLessonContent, dates: silverLessonDates });
 registerChapterModule(9, {
@@ -307,4 +317,59 @@ registerChapterModule(45, {
     stableAnchor: sec.faqs?.length ? 'bread-butter-faq' : `rr-section-${i}`,
   })),
   quickAnswer: breadButterDocument.quickAnswer,
+});
+registerChapterModule(2, {
+  Content: OrderMatchingContent,
+  RelatedLinks: OrderMatchingRelatedLinks,
+  dates: orderMatchingDates,
+  tocSections: orderMatchingDocument.sections.map((sec, i) => ({
+    id: `2.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.number === 9 ? 'order-matching-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: orderMatchingDocument.quickAnswer,
+});
+registerChapterModule(5, {
+  Content: DisplacementContent,
+  RelatedLinks: DisplacementRelatedLinks,
+  dates: displacementDates,
+  tocSections: displacementDocument.sections.map((sec, i) => ({
+    id: `5.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.number === 8 ? 'displacement-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: displacementDocument.quickAnswer,
+});
+registerChapterModule(1006, {
+  Content: CandlestickBasicsContent,
+  RelatedLinks: CandlestickBasicsRelatedLinks,
+  dates: candlestickBasicsDates,
+  tocSections: candlestickBasicsDocument.sections.map((sec, i) => ({
+    id: `1006.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.number === 8 ? 'candlestick-basics-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: candlestickBasicsDocument.quickAnswer,
+});
+registerChapterModule(1007, {
+  Content: FeedDifferencesContent,
+  RelatedLinks: FeedDifferencesRelatedLinks,
+  dates: feedDifferencesDates,
+  tocSections: feedDifferencesDocument.sections.map((sec, i) => ({
+    id: `1007.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.number === 8 ? 'feed-differences-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: feedDifferencesDocument.quickAnswer,
+});
+registerChapterModule(1008, {
+  Content: ChartSetupContent,
+  RelatedLinks: ChartSetupRelatedLinks,
+  dates: chartSetupDates,
+  tocSections: chartSetupDocument.sections.map((sec, i) => ({
+    id: `1008.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.number === 8 ? 'chart-setup-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: chartSetupDocument.quickAnswer,
 });

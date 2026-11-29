@@ -1,0 +1,403 @@
+/* Chapter 25 (ID 1025) — Imbalance and Rebalancing: Why Price Revisits */
+.ir-document {
+  --ir-ink: var(--rr-ink);
+  --ir-muted: var(--rr-muted);
+  --ir-border: var(--rr-line);
+  --ir-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --ir-accent: #4f46e5;
+  --ir-cyan: #0891b2;
+  --ir-emerald: #059669;
+  --ir-crimson: #e11d48;
+  --ir-amber: #d97706;
+}
+
+html[data-theme='dark'] .ir-document {
+  --ir-accent: #818cf8;
+  --ir-cyan: #22d3ee;
+  --ir-emerald: #34d399;
+  --ir-crimson: #fb7185;
+  --ir-amber: #fbbf24;
+}
+
+.ir-document h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .ir-document h2 {
+    font-size: 28px;
+  }
+}
+
+.ir-document h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+html:lang(ur) .ir-document h2,
+html:lang(ur) .ir-document h3 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.ir-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--ir-ink);
+}
+
+.ir-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ir-accent) 13%, transparent);
+  color: var(--ir-accent);
+  flex-shrink: 0;
+}
+
+.ir-callout {
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid var(--ir-border);
+  border-inline-start: 4px solid var(--ir-accent);
+  background: var(--ir-surface);
+  margin-block: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--ir-ink);
+}
+
+.ir-toc {
+  margin-block: 1.5rem 2rem;
+  border: 1px solid var(--ir-border);
+  border-radius: 10px;
+  background: var(--ir-surface);
+}
+
+.ir-toc summary {
+  cursor: pointer;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ir-ink);
+}
+
+.ir-toc-list {
+  margin: 0;
+  padding: 0 1.25rem 1rem;
+  padding-inline-start: 2.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.45rem 1.2rem;
+  font-size: 0.92rem;
+}
+
+.ir-toc-list a {
+  color: var(--ir-muted);
+  text-decoration: none;
+}
+
+.ir-toc-list a:hover {
+  color: var(--ir-accent);
+  text-decoration: underline;
+}
+
+.ir-list {
+  padding-inline-start: 1.35rem;
+  margin-block: 0.9rem 1.25rem;
+}
+
+.ir-list li {
+  margin-block: 0.45rem;
+  line-height: 1.85;
+}
+
+.ir-table-wrap {
+  overflow-x: auto;
+  margin-block: 1.25rem 1.5rem;
+  border: 1px solid var(--ir-border);
+  border-radius: 10px;
+}
+
+.ir-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.ir-table th,
+.ir-table td {
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid var(--ir-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.ir-table th {
+  background: var(--ir-surface);
+  font-weight: 600;
+  color: var(--ir-ink);
+}
+
+.ir-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.ir-table .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ir-card {
+  border: 1px solid var(--ir-border);
+  border-radius: 12px;
+  background: var(--ir-surface);
+  padding: 1rem;
+  margin-block: 1.35rem 1.75rem;
+}
+
+.ir-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.ir-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 650;
+  font-size: 0.98rem;
+  color: var(--ir-ink);
+}
+
+.ir-badge {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  border: 1px solid var(--ir-border);
+  background: var(--rr-paper);
+  color: var(--ir-muted);
+}
+
+.ir-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ir-document .ir-btn,
+.ir-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--ir-border);
+  background: var(--rr-paper);
+  color: var(--ir-ink);
+  cursor: pointer;
+}
+
+.ir-document .ir-btn:focus-visible,
+.ir-btn:focus-visible {
+  outline: 2px solid var(--ir-accent);
+  outline-offset: 2px;
+}
+
+.ir-document .ir-btn.is-active,
+.ir-document .ir-btn.is-primary,
+.ir-btn.is-active,
+.ir-btn.is-primary {
+  background-color: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
+}
+
+.ir-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+html:lang(ur) .ir-svg {
+  direction: ltr;
+}
+
+.ir-svg text {
+  font-family: var(--font-sans);
+}
+
+.ir-svg .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ir-canvas-host {
+  width: 100%;
+  min-height: 276px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--ir-border);
+  background: color-mix(in srgb, var(--ir-ink) 3%, var(--rr-paper));
+}
+
+.ir-caption {
+  margin-top: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ir-muted);
+}
+
+.ir-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.ir-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--ir-muted);
+}
+
+.ir-field input,
+.ir-field select {
+  padding: 0.48rem 0.62rem;
+  border-radius: 8px;
+  border: 1px solid var(--ir-border);
+  background: var(--rr-paper);
+  color: var(--ir-ink);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+}
+
+.ir-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 0.65rem;
+}
+
+.ir-metric {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--ir-border);
+  background: var(--rr-paper);
+}
+
+.ir-metric-label {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  color: var(--ir-muted);
+}
+
+.ir-metric-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ir-ink);
+  margin-top: 0.18rem;
+}
+
+.ir-depth-bar-wrap {
+  margin-top: 0.85rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--ir-border);
+  background: var(--rr-paper);
+}
+
+.ir-depth-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  color: var(--ir-muted);
+  margin-bottom: 0.38rem;
+}
+
+.ir-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ir-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--ir-border);
+  background: var(--rr-paper);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--ir-ink);
+}
+
+.ir-meter-track {
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ir-ink) 10%, transparent);
+  overflow: hidden;
+  margin-top: 0.75rem;
+}
+
+.ir-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ir-emerald);
+  transition: width 0.25s ease;
+}
+
+.ir-stage-desc {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--ir-border);
+  background: var(--rr-paper);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ir-ink);
+}
+
+.ir-stage-desc strong {
+  display: block;
+  margin-bottom: 0.22rem;
+  font-size: 0.94rem;
+}

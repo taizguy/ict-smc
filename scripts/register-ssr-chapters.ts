@@ -72,6 +72,14 @@ import { ChartSetupContent, ChartSetupRelatedLinks } from '../src/components/Cha
 import { chartSetupDates, chartSetupDocument } from '../src/data/chapters/chartSetupLesson';
 import { SickSisterLessonContent, SickSisterRelatedLinks } from '../src/components/SickSisterLessonContent';
 import { sickSisterDates, sickSisterDocument } from '../src/data/chapters/sickSisterLesson';
+import { ImbalanceRebalancingContent, ImbalanceRebalancingRelatedLinks } from '../src/components/ImbalanceRebalancingContent';
+import { imbalanceRebalancingDates, imbalanceRebalancingDocument } from '../src/data/chapters/imbalanceRebalancingLesson';
+import { VolumeImbalanceContent, VolumeImbalanceRelatedLinks } from '../src/components/VolumeImbalanceContent';
+import { volumeImbalanceDates, volumeImbalanceDocument } from '../src/data/chapters/volumeImbalanceLesson';
+import { InverseFvgContent, InverseFvgRelatedLinks } from '../src/components/InverseFvgContent';
+import { inverseFvgDates, inverseFvgDocument } from '../src/data/chapters/inverseFvgLesson';
+import { PdArraysComparedContent, PdArraysComparedRelatedLinks } from '../src/components/PdArraysComparedContent';
+import { pdArraysComparedDates, pdArraysComparedDocument } from '../src/data/chapters/pdArraysComparedLesson';
 
 registerChapterModule(1064, { Content: SilverLessonContent, dates: silverLessonDates });
 registerChapterModule(9, {
@@ -385,4 +393,48 @@ registerChapterModule(57, {
     stableAnchor: sec.faqs?.length ? 'sick-sister-faq' : `rr-section-${i}`,
   })),
   quickAnswer: sickSisterDocument.quickAnswer,
+});
+registerChapterModule(1025, {
+  Content: ImbalanceRebalancingContent,
+  RelatedLinks: ImbalanceRebalancingRelatedLinks,
+  dates: imbalanceRebalancingDates,
+  tocSections: imbalanceRebalancingDocument.sections.map((sec, i) => ({
+    id: `1025.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.number === 9 ? 'imbalance-rebalancing-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: imbalanceRebalancingDocument.quickAnswer,
+});
+registerChapterModule(1027, {
+  Content: VolumeImbalanceContent,
+  RelatedLinks: VolumeImbalanceRelatedLinks,
+  dates: volumeImbalanceDates,
+  tocSections: volumeImbalanceDocument.sections.map((sec, i) => ({
+    id: `1027.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.number === 9 ? 'volume-imbalance-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: volumeImbalanceDocument.quickAnswer,
+});
+registerChapterModule(14, {
+  Content: InverseFvgContent,
+  RelatedLinks: InverseFvgRelatedLinks,
+  dates: inverseFvgDates,
+  tocSections: inverseFvgDocument.sections.map((sec, i) => ({
+    id: `14.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.number === 9 ? 'ifvg-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: inverseFvgDocument.quickAnswer,
+});
+registerChapterModule(1036, {
+  Content: PdArraysComparedContent,
+  RelatedLinks: PdArraysComparedRelatedLinks,
+  dates: pdArraysComparedDates,
+  tocSections: pdArraysComparedDocument.sections.map((sec, i) => ({
+    id: `1036.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.number === 9 ? 'pd-arrays-compared-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: pdArraysComparedDocument.quickAnswer,
 });

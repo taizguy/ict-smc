@@ -1,0 +1,412 @@
+/* Chapter 28 (ID 14) — Inverse Fair Value Gaps: Role Reversal */
+.ifvg-document {
+  --ifvg-ink: var(--rr-ink);
+  --ifvg-muted: var(--rr-muted);
+  --ifvg-border: var(--rr-line);
+  --ifvg-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --ifvg-accent: #4f46e5;
+  --ifvg-teal: #059669;
+  --ifvg-crimson: #e11d48;
+  --ifvg-amber: #d97706;
+  --ifvg-teal-soft: color-mix(in srgb, #059669 9%, transparent);
+  --ifvg-crimson-soft: color-mix(in srgb, #e11d48 9%, transparent);
+  --ifvg-indigo-soft: color-mix(in srgb, #4f46e5 9%, transparent);
+  --ifvg-amber-soft: color-mix(in srgb, #d97706 14%, transparent);
+}
+
+html[data-theme='dark'] .ifvg-document {
+  --ifvg-accent: #818cf8;
+  --ifvg-teal: #34d399;
+  --ifvg-crimson: #fb7185;
+  --ifvg-amber: #fbbf24;
+  --ifvg-teal-soft: color-mix(in srgb, #34d399 12%, transparent);
+  --ifvg-crimson-soft: color-mix(in srgb, #fb7185 12%, transparent);
+  --ifvg-indigo-soft: color-mix(in srgb, #818cf8 12%, transparent);
+  --ifvg-amber-soft: color-mix(in srgb, #fbbf24 16%, transparent);
+}
+
+.ifvg-document h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .ifvg-document h2 {
+    font-size: 28px;
+  }
+}
+
+html:lang(ur) .ifvg-document h2 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.ifvg-document h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.ifvg-document .lesson-faq > summary h3 {
+  font-size: 17px;
+}
+
+.ifvg-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--ifvg-ink);
+}
+
+.ifvg-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ifvg-accent) 13%, transparent);
+  color: var(--ifvg-accent);
+  flex-shrink: 0;
+}
+
+.ifvg-toc {
+  margin-block: 1.5rem 2rem;
+  border: 1px solid var(--ifvg-border);
+  border-radius: 10px;
+  background: var(--ifvg-surface);
+}
+
+.ifvg-toc summary {
+  cursor: pointer;
+  padding: 0.85rem 1.1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ifvg-ink);
+}
+
+.ifvg-toc-list {
+  margin: 0;
+  padding: 0 1.25rem 1rem 2.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.45rem 1.2rem;
+  font-size: 0.92rem;
+}
+
+.ifvg-toc-list a {
+  color: var(--ifvg-muted);
+  text-decoration: none;
+}
+
+.ifvg-callout {
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border-inline-start: 4px solid var(--ifvg-accent);
+  border-top: 1px solid var(--ifvg-border);
+  border-inline-end: 1px solid var(--ifvg-border);
+  border-bottom: 1px solid var(--ifvg-border);
+  background: var(--ifvg-surface);
+  margin-block: 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--ifvg-ink);
+}
+
+.ifvg-list {
+  padding-inline-start: 1.35rem;
+  margin-block: 0.9rem 1.25rem;
+}
+
+.ifvg-list li {
+  margin-block: 0.45rem;
+  line-height: 1.85;
+}
+
+.ifvg-table-wrap {
+  overflow-x: auto;
+  margin-block: 1.25rem 1.5rem;
+  border: 1px solid var(--ifvg-border);
+  border-radius: 10px;
+}
+
+.ifvg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.ifvg-table th,
+.ifvg-table td {
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid var(--ifvg-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.ifvg-table th {
+  background: var(--ifvg-surface);
+  font-weight: 600;
+  color: var(--ifvg-ink);
+}
+
+.ifvg-card {
+  border: 1px solid var(--ifvg-border);
+  border-radius: 12px;
+  background: var(--ifvg-surface);
+  padding: 1rem;
+  margin-block: 1.35rem 1.75rem;
+}
+
+.ifvg-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.ifvg-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--ifvg-ink);
+}
+
+.ifvg-badge,
+.ifvg-mono-badge {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--ifvg-border);
+  background: var(--rr-paper);
+  color: var(--ifvg-muted);
+}
+
+.ifvg-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ifvg-document .ifvg-btn,
+.ifvg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  border-radius: 8px;
+  border: 1px solid var(--ifvg-border);
+  background: var(--rr-paper);
+  color: var(--ifvg-ink);
+  cursor: pointer;
+}
+
+.ifvg-document .ifvg-btn.is-active,
+.ifvg-btn.is-active {
+  background-color: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
+}
+
+.ifvg-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  font-family: var(--font-sans);
+}
+
+.ifvg-metric-val,
+.ifvg-mono-badge,
+.ifvg-svg .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ifvg-canvas-host {
+  width: 100%;
+  min-height: 280px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--ifvg-border);
+  background: color-mix(in srgb, var(--ifvg-ink) 3%, var(--rr-paper));
+}
+
+.ifvg-caption {
+  margin-top: 0.75rem;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--ifvg-muted);
+}
+
+.ifvg-inline-note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--ifvg-border);
+  background: var(--ifvg-surface);
+  color: var(--ifvg-muted);
+  font-size: 0.88rem;
+  margin-block: 1rem 1.5rem;
+}
+
+.ifvg-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.ifvg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--ifvg-muted);
+}
+
+.ifvg-field input,
+.ifvg-field select {
+  padding: 0.48rem 0.62rem;
+  border-radius: 8px;
+  border: 1px solid var(--ifvg-border);
+  background: var(--rr-paper);
+  color: var(--ifvg-ink);
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+
+.ifvg-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.ifvg-metric {
+  padding: 0.68rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--ifvg-border);
+  background: var(--rr-paper);
+}
+
+.ifvg-metric-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ifvg-muted);
+}
+
+.ifvg-metric-val {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ifvg-ink);
+  margin-top: 0.2rem;
+}
+
+.ifvg-metric-note {
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  color: var(--ifvg-muted);
+}
+
+.ifvg-metric-sub {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ifvg-ink);
+  margin-top: 0.25rem;
+}
+
+.ifvg-case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.ifvg-case-panel {
+  border: 1px solid var(--ifvg-border);
+  border-radius: 10px;
+  padding: 0.75rem 0.85rem;
+  background: var(--rr-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ifvg-case-panel strong {
+  font-size: 0.86rem;
+  color: var(--ifvg-ink);
+}
+
+.ifvg-case-panel p {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.52;
+  color: var(--ifvg-muted);
+}
+
+.ifvg-checklist-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ifvg-ink);
+  margin-bottom: 0.6rem;
+}
+
+.ifvg-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ifvg-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--ifvg-border);
+  background: var(--rr-paper);
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--ifvg-ink);
+}
+
+.ifvg-meter-track {
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ifvg-ink) 10%, transparent);
+  overflow: hidden;
+  margin-top: 0.75rem;
+}
+
+.ifvg-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ifvg-teal);
+  transition: width 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ifvg-meter-fill {
+    transition: none;
+  }
+}

@@ -349,7 +349,7 @@ export const chapterCatalog = [
     "slug": "imbalance-and-rebalancing",
     "title": "Imbalance and Rebalancing: Why Price Revisits",
     "part": "Part IV - Price Delivery",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 13,
@@ -363,7 +363,7 @@ export const chapterCatalog = [
     "slug": "volume-imbalance-liquidity-void",
     "title": "Volume Imbalances, Gaps and Liquidity Voids",
     "part": "Part IV - Price Delivery",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 14,
@@ -426,7 +426,7 @@ export const chapterCatalog = [
     "slug": "pd-arrays-compared",
     "title": "FVG vs Order Block vs Breaker vs IFVG: Which to Use",
     "part": "Part IV - Price Delivery",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 19,

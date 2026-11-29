@@ -58,6 +58,14 @@ import {breadButterDocument,breadButterSources,breadButterQuizzes,breadButterDat
 import {breadButterTranslations} from '../src/data/chapters/breadButterTranslations';
 import {sickSisterDocument,sickSisterSources,sickSisterQuizzes,sickSisterDates,sickSisterInterpretation} from '../src/data/chapters/sickSisterLesson';
 import {sickSisterTranslations} from '../src/data/chapters/sickSisterTranslations';
+import {imbalanceRebalancingDocument,imbalanceRebalancingSources,imbalanceRebalancingDates} from '../src/data/chapters/imbalanceRebalancingLesson';
+import {imbalanceRebalancingTranslations} from '../src/data/chapters/imbalanceRebalancingTranslations';
+import {volumeImbalanceDocument,volumeImbalanceSources,volumeImbalanceDates} from '../src/data/chapters/volumeImbalanceLesson';
+import {volumeImbalanceTranslations} from '../src/data/chapters/volumeImbalanceTranslations';
+import {inverseFvgDocument,inverseFvgSources,inverseFvgDates} from '../src/data/chapters/inverseFvgLesson';
+import {inverseFvgTranslations} from '../src/data/chapters/inverseFvgTranslations';
+import {pdArraysComparedDocument,pdArraysComparedSources,pdArraysComparedQuizzes,pdArraysComparedDates} from '../src/data/chapters/pdArraysComparedLesson';
+import {pdArraysComparedTranslations} from '../src/data/chapters/pdArraysComparedTranslations';
 import {priceMovementLesson,priceMovementSources,priceMovementQuizzes,priceMovementDates} from '../src/data/chapters/priceMovementLesson';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -118,6 +126,10 @@ const CHAPTER_COMPONENT_FILES: Record<number, string[]> = {
   1024: ['src/components/HtfLiquidityContent.tsx', 'src/components/HtfLiquidityVisual.tsx', 'src/components/HtfLiquidityScene.tsx'],
   1031: ['src/components/MitigationDocumentContent.tsx', 'src/components/MitigationVisual.tsx'],
   1034: ['src/components/OteContent.tsx', 'src/components/OteVisual.tsx', 'src/components/OteScene.tsx', 'src/components/oteSceneRenderer.ts'],
+  1025: ['src/components/ImbalanceRebalancingContent.tsx', 'src/components/ImbalanceRebalancingVisual.tsx', 'src/components/ImbalanceRebalancingScene.tsx', 'src/utils/imbalanceRebalancingMath.ts'],
+  1027: ['src/components/VolumeImbalanceContent.tsx', 'src/components/VolumeImbalanceVisual.tsx', 'src/components/VolumeImbalanceScene.tsx', 'src/utils/volumeImbalanceMath.ts'],
+  14: ['src/components/InverseFvgContent.tsx', 'src/components/InverseFvgVisual.tsx', 'src/components/InverseFvgScene.tsx', 'src/utils/inverseFvgMath.ts'],
+  1036: ['src/components/PdArraysComparedContent.tsx', 'src/components/PdArraysComparedVisual.tsx', 'src/components/PdArraysComparedScene.tsx', 'src/utils/pdArraysComparedMath.ts'],
   1064: ['src/components/SilverLessonContent.tsx', 'src/components/SilverLessonVisual.tsx', 'src/components/SilverLessonScene.tsx', 'src/components/SilverLessonAtlas.tsx', 'src/components/silverSceneRenderer.ts'],
 };
 
@@ -181,6 +193,10 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
   if(chapter.id===56){visit(rdrbDocument);visit(rdrbSources);visit(rdrbQuizzes);visit(rdrbDates);}
   if(chapter.id===57){visit(sickSisterDocument);visit(sickSisterSources);visit(sickSisterQuizzes);visit(sickSisterDates);visit(sickSisterInterpretation);}
   if(chapter.id===59){visit(pdArrayDocument);visit(pdArraySources);visit(pdArrayQuizzes);visit(pdArrayDates);}
+  if(chapter.id===1025){visit(imbalanceRebalancingDocument);visit(imbalanceRebalancingSources);visit(imbalanceRebalancingDates);}
+  if(chapter.id===1027){visit(volumeImbalanceDocument);visit(volumeImbalanceSources);visit(volumeImbalanceDates);}
+  if(chapter.id===14){visit(inverseFvgDocument);visit(inverseFvgSources);visit(inverseFvgDates);}
+  if(chapter.id===1036){visit(pdArraysComparedDocument);visit(pdArraysComparedSources);visit(pdArraysComparedQuizzes);visit(pdArraysComparedDates);}
   if(chapter.id===7){visit(swingDocument);visit(swingSources);visit(swingQuizzes);visit(swingDates);}
   if(chapter.id===1010){visit(structureDocument);visit(structureSources);visit(structureQuizzes);visit(structureDates);visit(structureReviewScope);visit(structureInterpretation);}
   const ownedIds=[chapter.id,...Object.entries(mergedChapterIds).filter(([,host])=>host===chapter.id).map(([id])=>Number(id))];
@@ -252,6 +268,10 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
  writeDedupedOverrides('the-ict-venom-model-five-stage-delivery', 'venom-model-overrides.json', venomModelTranslations);
  writeDedupedOverrides('core-content-month-9-consolidations-and-bread-and-butter', 'bread-butter-overrides.json', breadButterTranslations);
  writeDedupedOverrides('sick-sister-strategy-and-double-purge-framework', 'sick-sister-overrides.json', sickSisterTranslations);
+ writeDedupedOverrides('imbalance-and-rebalancing', 'imbalance-rebalancing-overrides.json', imbalanceRebalancingTranslations);
+ writeDedupedOverrides('volume-imbalance-liquidity-void', 'volume-imbalance-overrides.json', volumeImbalanceTranslations);
+ writeDedupedOverrides('inverse-fair-value-gaps-ifvg-role-reversal-imbalances', 'inverse-fvg-overrides.json', inverseFvgTranslations);
+ writeDedupedOverrides('pd-arrays-compared', 'pd-arrays-compared-overrides.json', pdArraysComparedTranslations);
  writeDedupedOverrides('what-is-a-swing-the-atom-of-structure', 'swing-overrides.json', swingTranslations);
  const silverBase=Object.assign({},JSON.parse(fs.readFileSync(path.join(output,'shared.json'),'utf8')),common,lessonParts.find(p=>p.slug==='silver-bullet-model')!.catalog);
  fs.writeFileSync(path.join(output,'silver-lesson-overrides.json'),JSON.stringify(Object.fromEntries(Object.entries(silverLessonTranslations).filter(([key,value])=>silverBase[key]!==value)))+'\n');

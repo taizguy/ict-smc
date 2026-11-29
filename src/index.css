@@ -24,6 +24,10 @@
 @import "./styles/candlestick-basics-lesson.css";
 @import "./styles/feed-differences-lesson.css";
 @import "./styles/chart-setup-lesson.css";
+@import "./styles/imbalance-rebalancing-lesson.css";
+@import "./styles/volume-imbalance-lesson.css";
+@import "./styles/inverse-fvg-lesson.css";
+@import "./styles/pd-arrays-compared-lesson.css";
 
 @theme {
   --font-sans: var(--md-sys-typescale-body-large-font);

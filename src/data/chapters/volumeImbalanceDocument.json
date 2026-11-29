@@ -1,0 +1,296 @@
+{
+  "h1": "Volume Imbalances, Gaps and Liquidity Voids",
+  "seoTitle": "Volume Imbalances, Gaps and Liquidity Voids Explained",
+  "metaDescription": "Learn volume imbalance geometry vs Fair Value Gaps, liquidity voids, NWOG/NDOG session gaps, suspension blocks, 50% CE, and CME vs Spot FX feed differences.",
+  "quickAnswer": "A volume imbalance (VI) is a two-candle chart geometry where consecutive candle bodies fail to overlap even though their wicks touch or cross. Unlike a three-candle Fair Value Gap (zero wick overlap across C1 and C3), a multi-candle liquidity void (broad fast expansion leg), or a true opening gap (zero overlap across session closes), a volume imbalance isolates fast body-level repricing inside continuous or micro-gapped price action.",
+  "takeaways": [
+    "A Volume Imbalance is purely an OHLC body-gap pattern across two consecutive candles (close-to-open separation with overlapping wicks), not a volume-delta or order-book depth readout.",
+    "Fair Value Gaps span three candles with non-overlapping C1/C3 wicks, whereas Liquidity Voids describe broader multi-candle expansion air pockets with minimal overlap.",
+    "True Opening Gaps such as NWOG (Friday close to Sunday open) and NDOG (daily settlement to next open) depend on exchange session rules and RTH vs. ETH chart settings.",
+    "A Suspension Block forms when one central candle body hangs isolated between two consecutive Volume Imbalances while adjacent wicks still overlap.",
+    "Gaps and imbalances are reference zones for rebalancing or continuation studies—they never guarantee fills, reversals, or institutional sponsorship."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "Why Gaps Between Candle Bodies Matter When Price Prints Fast",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When beginners first study price imbalances, they scan candlesticks for open white space between wicks. Whenever two adjacent shadows touch, they assume trading progressed smoothly and move on. Yet on intraday index futures, currencies, and crypto charts, price often jumps sharply from one candle's closing print to the next candle's opening print while leaving thin wicks behind to mask the jump."
+        },
+        {
+          "type": "paragraph",
+          "text": "In Smart Money Concepts (SMC) and ICT terminology, that separation between consecutive open-to-close bodies—even when wicks overlap—is called a volume imbalance (VI). Think of two adjacent stair steps whose wooden treads do not touch vertically, connected only by a thin handrail running alongside them. The handrail (the wicks) shows that price briefly touched the corridor, but the main body of traded value stepped cleanly away from the prior range."
+        },
+        {
+          "type": "callout",
+          "text": "Terminology Caution: Despite its name, a candlestick Volume Imbalance does not measure executed contract volume or resting limit-order size. It is strictly an OHLC price-bar geometry showing that Candle 2 opened away from Candle 1's close while leaving a body gap."
+        },
+        {
+          "type": "paragraph",
+          "text": "Understanding why these body separations form prepares you for rebalancing analysis without mistaking a chart pattern for guaranteed order flow. When price revisits a fast body gap, it may pause, fill to the 50% midpoint, or slice straight through depending on broader liquidity and session context."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "git-compare",
+      "title": "Exact Geometry of a Volume Imbalance vs. a Fair Value Gap",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Every Volume Imbalance requires exactly two consecutive completed candles—Candle 1 (C1) and Candle 2 (C2)—measured on the same timeframe and price feed. For each candle, define its real body boundaries as bodyLow = min(Open, Close) and bodyHigh = max(Open, Close)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Bullish Volume Imbalance: bodyLow(C2) > bodyHigh(C1), while wicks still overlap (C2 Low <= C1 High). The VI zone spans [bodyHigh(C1), bodyLow(C2)].",
+            "Bearish Volume Imbalance: bodyHigh(C2) < bodyLow(C1), while wicks still overlap (C2 High >= C1 Low). The VI zone spans [bodyHigh(C2), bodyLow(C1)].",
+            "3-Candle Fair Value Gap (FVG): Requires three candles where C1 and C3 wicks never overlap (C1 High < C3 Low for bullish, or C1 Low > C3 High for bearish).",
+            "50% Consequent Encroachment (CE): The exact midpoint of any Volume Imbalance or gap range, computed as (Gap Low + Gap High) / 2, used as a neutral calibration line rather than a guaranteed bounce level."
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Synthetic Worked Example (Bullish VI): Suppose C1 closes at 5000.00 (bodyHigh = 5000.00, high wick = 5003.00) and C2 opens at 5002.00 and closes at 5008.00 (low wick = 4999.50). Because wicks overlap between 4999.50 and 5003.00, there is no True Gap. Because C2 bodyLow (5002.00) exceeds C1 bodyHigh (5000.00), the Bullish Volume Imbalance sits from 5000.00 to 5002.00 (width = 2.00 points, 50% CE = 5001.00)."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "table",
+      "title": "Liquidity Voids, Volume Imbalances, and True Opening Gaps Compared",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Beginners frequently merge four distinct chart structures under the single word 'gap.' Separating a Volume Imbalance, a Fair Value Gap, a Liquidity Void, and a True Opening Gap keeps your chart markup consistent across sessions and prevents mixing micro candle boundaries with multi-candle expansion legs."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Dimension",
+              "Volume Imbalance (VI)",
+              "Fair Value Gap (FVG)",
+              "Liquidity Void (LV)",
+              "True Opening Gap (NWOG / NDOG)"
+            ],
+            [
+              "Candle Span",
+              "2 consecutive candles",
+              "3 consecutive candles",
+              "Multi-candle leg (3+ bars)",
+              "2 candles across session close/open"
+            ],
+            [
+              "Body Overlap",
+              "No (C1 body vs. C2 body separated)",
+              "No across displacement core",
+              "No across stacked impulse candles",
+              "No (entire C2 body separated)"
+            ],
+            [
+              "Wick Overlap",
+              "Yes (shadows touch or cross)",
+              "No between C1 and C3 wicks",
+              "Minimal or zero overlap across leg",
+              "No (complete empty space)"
+            ],
+            [
+              "Primary Driver",
+              "Fast close-to-open step mid-session",
+              "Single-candle rapid displacement",
+              "Macro news shock or thin opposing book",
+              "Market closure, weekend risk, or RTH open"
+            ],
+            [
+              "Chart Reference Role",
+              "Tight body-gap shelf and PD array edge",
+              "Core 3-candle rebalancing zone & CE",
+              "Broad expansion corridor / full range retrace",
+              "Session anchor (Friday close / RTH settlement)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Notice how scale separates a Fair Value Gap from a Liquidity Void. An FVG is strictly a three-candle measurement bounded by Candle 1 and Candle 3 wicks. A Liquidity Void is a wider multi-candle air pocket formed when price sprints across several bars with almost no two-way overlap—often containing one or more stacked FVGs inside the larger leg."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "clock",
+      "title": "Opening Gaps in Time: NWOG and NDOG Session Settlement Rules",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "While intraday Volume Imbalances appear during active trading, New Week Opening Gaps (NWOG) and New Day Opening Gaps (NDOG) originate from exchange schedules and clearing closes. Treating every chart break identically without checking New York time and venue session clocks leads to misaligned levels."
+        },
+        {
+          "type": "list",
+          "items": [
+            "New Week Opening Gap (NWOG): Measured between Friday's final weekly close (around 17:00 ET on CME Globex equity index futures and most NY-close FX feeds) and Sunday's opening print (18:00 ET Globex / ~17:00 ET OTC FX).",
+            "New Day Opening Gap (NDOG): On CME Globex 23-hour Extended Trading Hours (ETH), the routine daily break runs 17:00 ET to 18:00 ET (16:00–17:00 CT). On Regular Trading Hours (RTH) equity-index charts, the NDOG reflects the 16:00 ET cash settlement close vs. the 09:30 ET next-day equity open.",
+            "Consequent Encroachment & Quadrants: Practitioners often subdivide wide NWOG or NDOG zones into 25%, 50% (CE), and 75% thresholds alongside the opening price and prior settlement close.",
+            "Feed Caution: An RTH-only chart displays large morning opening gaps that actually traded continuously during overnight ETH hours—meaning overnight volume already existed inside that visual space."
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Synthetic NWOG Example: If an index futures feed settles Friday at 17:00 ET at 20100.00 and reopens Sunday at 18:00 ET at 20140.00, the synthetic NWOG spans 20100.00 to 20140.00 (40.00 points), with 50% CE at 20120.00. Whether price fills back to 20100.00 or rallies directly away depends on Sunday/Monday order flow—never assume an automatic fill."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "box",
+      "title": "Interactive 3D Gap & Liquidity Void Formation Study",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Compare how candle bodies and wicks separate in 3D across three synthetic scenarios: a two-candle Volume Imbalance (bodies split while wicks overlap), a multi-candle Liquidity Void (rapid expansion corridor with minimal overlap), and a True Opening Gap (complete separation between session closes)."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "shield",
+      "title": "Suspension Blocks: Single-Candle Equilibrium Bounded by Dual VIs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An advanced application of Volume Imbalances is the Suspension Block—a three-candle sequence (C1, C2, C3) in which the middle candle's open-to-close body hangs completely isolated between two adjacent body gaps: one Volume Imbalance immediately before C2 opens, and a second Volume Imbalance immediately after C2 closes."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Bullish Suspension Block: bodyLow(C2) > bodyHigh(C1) creates Lower VI-1, and bodyLow(C3) > bodyHigh(C2) creates Upper VI-2, while wicks still overlap C2.",
+            "Bearish Suspension Block: bodyHigh(C2) < bodyLow(C1) creates Upper VI-1, and bodyHigh(C3) < bodyLow(C2) creates Lower VI-2.",
+            "Explicit Invalidation Rule: In structured chart studies, a full candle-body close completely through the initiating outer VI boundary (below VI-1 low for bullish, or above VI-1 high for bearish) invalidates the suspended continuation premise."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Because outer wicks overlap across C1, C2, and C3, standard Fair Value Gap scanners miss Suspension Blocks completely. Separating body coordinates from wick extremes lets you distinguish a true dual-VI Suspension Block from an ordinary consolidation candle."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "sliders",
+      "title": "Interactive Gap Classifier & Consequent Encroachment Calculator",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Enter synthetic OHLC values for Candle 1, Candle 2, and optional Candle 3 high/low bounds to classify the transition automatically into a True Opening Gap, Volume Imbalance, Fair Value Gap, or Overlapping Bodies, and compute its exact width and 50% Consequent Encroachment (CE)."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "alert-triangle",
+      "title": "Feed-Dependent Illusion Traps & Failure Modes (Spot FX vs. CME Futures)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "One of the most expensive mistakes in gap and imbalance analysis is treating a broker's visual candle artifact as a centralized market truth. Spot FX, CFDs, crypto perpetuals, and regulated futures generate different opening gaps and body prints at the exact same moment in time."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Trap / Failure Mode",
+              "What the Chart Shows",
+              "Underlying Market Reality",
+              "Risk-Control Adjustment"
+            ],
+            [
+              "Spot FX Sunday Spread Gap",
+              "Wide body or wick gap at 17:00 ET Sunday open",
+              "OTC liquidity providers widen bid-ask quotes; bid vs. mid-price charts show different gaps",
+              "Verify whether chart plots Bid, Ask, or Mid and avoid thin open market orders"
+            ],
+            [
+              "RTH-Only vs. ETH Futures Gap",
+              "40-point morning gap at 09:30 ET on RTH chart",
+              "Overnight ETH Globex already traded through that range for 15.5 hours",
+              "Cross-check ETH 23-hour feed before assuming untraded price vacuum"
+            ],
+            [
+              "Back-Adjusted Continuous Contract",
+              "Altered historical body gaps across quarterly rolls",
+              "Back-adjustment shifts prior prices by roll basis points",
+              "Calibrate recent NWOG/NDOG on the active front-month contract"
+            ],
+            [
+              "\"Gaps Always Fill\" Fade Myth",
+              "Trader shorts every bullish gap or buys every bearish gap blindly",
+              "Breakaway macro gaps reprice fair value and can trend away indefinitely",
+              "Never fade a gap solely on its existence; wait for structural shift & defined stop"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Claims & Execution Reality: When price sweeps fast across a thin Liquidity Void or Opening Gap, triggered stop-market orders convert into market orders and can suffer slippage, while resting limit orders at a 50% CE midpoint are never guaranteed to fill if price turns shy or blows straight past the level."
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "icon": "help-circle",
+      "title": "Pre-Session Gap & Void Audit Checklist and Frequently Asked Questions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before marking any Volume Imbalance, NWOG, NDOG, or Liquidity Void as an active reference level on your chart, run through the six verification gates below so you separate genuine structural separations from feed noise."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is a volume imbalance in trading?",
+      "answer": "In price-action and ICT terminology, a volume imbalance (VI) is a two-candle chart pattern where the real bodies (open-to-close ranges) of two consecutive candles do not overlap, even though their wicks touch or overlap. It marks a rapid step between Candle 1's close and Candle 2's open rather than a direct volume-profile order count."
+    },
+    {
+      "question": "How is a Volume Imbalance different from a Fair Value Gap (FVG)?",
+      "answer": "A Volume Imbalance spans two candles and has overlapping wicks with separated bodies. A Fair Value Gap spans three candles and requires zero wick overlap between Candle 1 and Candle 3 (C1 High < C3 Low for bullish, or C1 Low > C3 High for bearish)."
+    },
+    {
+      "question": "What is the difference between a Liquidity Void and a Fair Value Gap?",
+      "answer": "A Fair Value Gap is a strict three-candle measurement bounded by Candle 1 and Candle 3 wicks. A Liquidity Void is a broader multi-candle expansion leg where price moves steeply with little or no pullback overlap, often containing one or more stacked FVGs and Volume Imbalances inside it."
+    },
+    {
+      "question": "Does a Volume Imbalance actually measure executed trading volume?",
+      "answer": "No. On standard OHLC candlestick charts, the term 'volume imbalance' is a descriptive chart label for a body-to-body gap. Actual executed volume requires exchange Time & Sales, Volume Profile, or order-book depth feeds (such as CME Market by Order), not candlestick geometry alone."
+    },
+    {
+      "question": "What are NWOG and NDOG in ICT concepts?",
+      "answer": "NWOG stands for New Week Opening Gap (the price gap between Friday's close and Sunday's reopen). NDOG stands for New Day Opening Gap (the gap between one daily session's settlement/close and the next session's open, which depends on whether you view 23-hour ETH futures, RTH-only equities/futures, or OTC FX feeds)."
+    },
+    {
+      "question": "Do all opening gaps and volume imbalances always fill?",
+      "answer": "No. While many routine session or weekend gaps partially or fully retrace as liquidity normalizes, treating 'gaps always fill' as a rule is false and risky. Macro-driven breakaway gaps can reprice an asset permanently and continue trending away without ever revisiting the gap."
+    },
+    {
+      "question": "What is Consequent Encroachment (CE) on a gap or volume imbalance?",
+      "answer": "Consequent Encroachment (CE) is the exact 50% midpoint of an imbalance or gap zone, calculated as (Zone Low + Zone High) / 2. Traders use it as a structured reference level to measure partial vs. full rebalancing, not as a guaranteed reversal price."
+    },
+    {
+      "question": "What is a Suspension Block and how does it use Volume Imbalances?",
+      "answer": "A Suspension Block is a single candle whose open-to-close body sits isolated between two consecutive Volume Imbalances—one body gap before it opens and a second body gap after it closes—while outer wicks overlap across the three candles."
+    },
+    {
+      "question": "Why do CME futures charts show different gaps than Spot FX or CFD charts?",
+      "answer": "CME equity-index and currency futures operate on centralized exchange schedules with official daily settlements, a 1-hour maintenance halt (17:00–18:00 ET), and separate RTH vs. ETH chart modes. Spot FX is decentralized OTC, where individual brokers set weekend rollovers and widen bid-ask spreads."
+    },
+    {
+      "question": "What invalidates a Volume Imbalance or Liquidity Void setup?",
+      "answer": "Invalidation must be defined by explicit rule before entry—typically a completed candle body closing cleanly through the opposite edge of the Volume Imbalance (or past the initiating swing/structural anchor) rather than reacting emotionally to a single intrabar wick."
+    }
+  ]
+}

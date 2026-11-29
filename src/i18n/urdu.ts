@@ -28,6 +28,10 @@ import {orderBlockTranslations} from '../data/chapters/orderBlockTranslations';
 import {venomModelTranslations} from '../data/chapters/venomModelTranslations';
 import {breadButterTranslations} from '../data/chapters/breadButterTranslations';
 import {sickSisterTranslations} from '../data/chapters/sickSisterTranslations';
+import {imbalanceRebalancingTranslations} from '../data/chapters/imbalanceRebalancingTranslations';
+import {volumeImbalanceTranslations} from '../data/chapters/volumeImbalanceTranslations';
+import {inverseFvgTranslations} from '../data/chapters/inverseFvgTranslations';
+import {pdArraysComparedTranslations} from '../data/chapters/pdArraysComparedTranslations';
 import {priceMovementTranslations} from '../data/chapters/priceMovementTranslations';
 import {curriculumHubUrdu} from '../data/curriculumHubContent';
 import {curriculumPhase1Urdu} from '../data/curriculumPhase1';
@@ -359,6 +363,14 @@ Object.assign(urdu,Object.fromEntries(Object.entries(venomModelTranslations).fil
 Object.assign(urdu,Object.fromEntries(Object.entries(breadButterTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu,Object.fromEntries(Object.entries(sickSisterTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(imbalanceRebalancingTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(volumeImbalanceTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(inverseFvgTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(pdArraysComparedTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu, {
   'Order Blocks: Boundaries and Mitigation': 'آرڈر بلاکس: حدود اور مٹیگیشن',

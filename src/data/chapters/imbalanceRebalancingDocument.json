@@ -1,0 +1,253 @@
+{
+  "h1": "Imbalance and Rebalancing: Why Price Revisits",
+  "seoTitle": "Imbalance and Rebalancing: Why Price Revisits Price Gaps",
+  "metaDescription": "Understand price imbalance, BISI vs. SIBI, Consequent Encroachment (50% CE), Balanced Price Range (BPR), breakaway bypasses, and why markets often—but never always—rebalance gaps.",
+  "quickAnswer": "A price imbalance appears when rapid one-sided order flow moves price so quickly that consecutive candles fail to overlap on that timeframe, leaving a BISI (bullish) or SIBI (bearish) gap. Rebalancing occurs when price later revisits that zone to test resting liquidity—either via a shallow proximal touch, a 50% Consequent Encroachment (CE) reaction, or a full fill—though strong trends frequently bypass or invalidate imbalances altogether.",
+  "takeaways": [
+    "In auction market terms, balanced markets rotate two-sidedly around fair value, while a price imbalance reflects rapid one-sided discovery (displacement) that leaves thin participation.",
+    "A BISI (Buy-Side Imbalance, Sell-Side Inefficiency) is measured from Candle 1 High to Candle 3 Low; a SIBI (Sell-Side Imbalance, Buy-Side Inefficiency) is measured from Candle 3 High to Candle 1 Low.",
+    "Rebalancing is a probabilistic tendency, not a law: markets can react at the proximal edge, at 50% Consequent Encroachment (CE), at 100% fill, or bypass the gap completely as a breakaway gap.",
+    "A Balanced Price Range (BPR) isolates the exact overlap where a bullish BISI and an opposing bearish SIBI intersect, and a clean candle close beyond an imbalance invalidates it into an Inverse FVG (IFVG)."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "Two-Sided Auction vs. One-Sided Displacement Intuition",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Imagine a busy fruit market where buyers and sellers agree on roughly $2.00 per kilogram. Bids and offers meet smoothly, prices wiggle up and down a few cents, and almost every price level sees active two-way trading. On a candlestick chart, that calm negotiation looks like overlapping candles with moderate bodies and shared wicks—a balanced, two-sided auction."
+        },
+        {
+          "type": "paragraph",
+          "text": "Now imagine sudden news creates a rush of urgent buyers while few sellers are willing to step in at $2.00. Market orders sweep the order book across $2.05, $2.15, and $2.30 in seconds. That rapid, one-sided repricing creates a price imbalance: price traveled so quickly through an interval that passive resting liquidity could not fully absorb the move on that timeframe."
+        },
+        {
+          "type": "paragraph",
+          "text": "In classical Auction Market Theory taught around centralized venues like the CME, these fast directional legs leave thin-volume corridors or single prints on a profile chart. In ICT and Smart Money Concepts terminology, the same phenomenon is studied on candlestick charts as displacement creating an FVG, volume imbalance, or liquidity void."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Market State", "Auction Behaviour", "Candlestick Footprint", "Typical Follow-Up"],
+            ["Two-Sided Balance", "Buyers and sellers actively rotate around accepted fair value", "Overlapping highs, lows, and bodies; short directional legs", "Range-bound mean reversion until a catalyst breaks value"],
+            ["One-Sided Imbalance", "Initiative aggression sweeps thin resting liquidity in one direction", "Wide-bodied displacement bar leaving a 3-candle non-overlapping interval", "Either a partial/full pullback to test resting orders or a sustained trend bypass"]
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Core Foundation: An imbalance is a structural observation on an OHLC chart—not proof that zero trades occurred inside that interval on lower timeframes, and never a guarantee that price must return."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "bar-chart",
+      "title": "Anatomy of BISI and SIBI: Exact 3-Candle Measurement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To measure a price imbalance objectively without guesswork, traders use a strict three-candle window: Candle 1 (before displacement), Candle 2 (the wide expansion candle), and Candle 3 (the candle immediately after). Comparing the wicks of Candle 1 and Candle 3 tells you whether any price band was left un-overlapped on that timeframe."
+        },
+        {
+          "type": "list",
+          "items": [
+            "BISI (Buy-Side Imbalance, Sell-Side Inefficiency): A bullish three-candle gap formed during an upward surge. Measure from Candle 1 High (Gap Low / distal support boundary) to Candle 3 Low (Gap High / proximal entry boundary) whenever Candle 3 Low > Candle 1 High.",
+            "SIBI (Sell-Side Imbalance, Buy-Side Inefficiency): A bearish three-candle gap formed during a downward drop. Measure from Candle 3 High (Gap Low / proximal entry boundary) to Candle 1 Low (Gap High / distal resistance boundary) whenever Candle 3 High < Candle 1 Low.",
+            "If Candle 3's wick touches or crosses Candle 1's opposite wick, no three-candle FVG exists on that timeframe—even if Candle 2 looks large."
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Synthetic Numerical Example (BISI): Suppose Candle 1 High = 100.00, Candle 2 surges from 99.80 to 105.00, and Candle 3 Low = 102.40. Because 102.40 > 100.00, the BISI interval is 100.00 to 102.40 (width = 2.40 points). Its 50% Consequent Encroachment midpoint sits at 101.20."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Term", "Directional Bias", "Proximal Edge (First Touch)", "Distal Edge (Invalidation Line)", "50% CE Formula"],
+            ["BISI (Bullish FVG)", "Upward displacement", "Candle 3 Low (Gap High)", "Candle 1 High (Gap Low)", "(C1 High + C3 Low) / 2"],
+            ["SIBI (Bearish FVG)", "Downward displacement", "Candle 3 High (Gap Low)", "Candle 1 Low (Gap High)", "(C3 High + C1 Low) / 2"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "compass",
+      "title": "Why Price Revisits an Imbalance (and When It Does Not)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Beginners often hear that imbalances act like magnets because 'the market hates inefficiencies.' In reality, price revisits an imbalance only when changing order flow brings buyers and sellers back through that corridor—never because an invisible force compels a 100% fill."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Profit-Taking & Exhaustion of Initiative Flow: After an aggressive burst, early buyers take partial profits or pause. As aggressive buying cools, even modest selling pushes price back into the thin corridor left behind by Candle 2.",
+            "Resting Limit Orders & Fair Value Testing: Passive traders who refused to chase the spike leave limit bids inside the newly displaced range. When price pulls back, those resting orders absorb selling pressure—creating visible reactions near the proximal edge or 50% midpoint.",
+            "Inventory & Hedging Mitigation (Context-Dependent): Market makers or large participants who took short-term inventory during fast delivery may unwind or scale remaining orders if price returns to a balanced zone, though candlestick bars alone never identify who placed which order."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Equally important is knowing when price does NOT revisit. If fresh macro news, strong trend sponsorship, or higher-timeframe liquidity draws keep aggressive flow flowing in one direction, resting limit orders may chase price upward instead of waiting. In those cases, the imbalance becomes a breakaway gap and remains untested for days, weeks, or indefinitely."
+        },
+        {
+          "type": "callout",
+          "text": "Claims-Gate Warning: Never treat a price imbalance as a guaranteed fill or assume price must bounce at 50%. Every imbalance has four valid market paths: shallow touch, 50% CE test, full fill, or complete bypass/invalidation."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "sliders",
+      "title": "Rebalance Depths: Shallow Touch, Consequent Encroachment (50% CE), and Full Fill",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When price does return into a BISI or SIBI, how deep it penetrates offers useful structural feedback about trend urgency versus counter-trend pressure. Rather than expecting a single fixed outcome, practitioners track four standardized depth thresholds."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Rebalance Depth", "Penetration Range", "Synthetic BISI (100.00–102.40) Level", "Typical Structural Interpretation"],
+            ["Shallow / Proximal Touch", "1% – 35% of gap", "102.38 down to 101.56", "Strong trend urgency; passive bids front-run the midpoint"],
+            ["Consequent Encroachment (CE)", "45% – 55% (50% exact)", "101.20 midpoint", "Equilibrium test of the imbalance; common decision pivot when trend holds"],
+            ["Deep / Full Rebalance", "75% – 100% of gap", "100.60 down to 100.00", "Complete wick-to-wick fill; tests distal edge and leaves thin margin before break"],
+            ["Breach / Invalidation", "Close beyond 100%", "Candle closes < 100.00", "Imbalance fails to hold; zone may flip role into an Inverse FVG (IFVG)"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Notice the asymmetry in risk and reward: waiting for a 100% fill yields tighter stop distance against the distal edge, but risks missing entries when urgent order flow turns at the proximal edge or 50% Consequent Encroachment. Conversely, entering at the proximal edge increases fill frequency while requiring a wider stop past the distal boundary."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "play-circle",
+      "title": "Interactive 3D & 4-Stage Rebalancing Study",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the 3D Motion Study below to compare three real-world outcome branches side by side—a 50% CE Rebalance, a Balanced Price Range (BPR) Overlap test, and a Breakaway Bypass—followed by the 4-stage sequential simulator showing how a three-candle imbalance forms and resolves."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "layers",
+      "title": "Balanced Price Range (BPR): Opposing BISI and SIBI Overlap Mechanics",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A Balanced Price Range (BPR) forms when price displaces rapidly in one direction (creating, say, a bearish SIBI) and then reverses aggressively back through the exact same price slice in the opposite direction (creating a bullish BISI), or vice versa. Where those two opposing Fair Value Gaps overlap, the chart records two-way rapid delivery."
+        },
+        {
+          "type": "paragraph",
+          "text": "Because both aggressive selling and aggressive buying moved sharply through that overlapping band, traders pay close attention to the BPR intersection rather than treating the entire wider gap uniformly. Mathematically, a BPR exists if and only if max(Gap1 Low, Gap2 Low) < min(Gap1 High, Gap2 High)."
+        },
+        {
+          "type": "callout",
+          "text": "Synthetic BPR Example: Suppose a downward drop leaves a SIBI from 101.00 to 103.50, and a sharp reversal rally leaves an upward BISI from 101.80 to 104.20. The BPR overlap is [max(101.00, 101.80), min(103.50, 104.20)] = 101.80 to 103.50 (width = 1.70 points, BPR midpoint = 102.65)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Why BPR Narrows the Zone: Instead of guessing across a 3.20-point composite swing, the BPR isolates the 1.70-point overlap where both directional displacements intersected.",
+            "Failure Condition: Just like any single FVG, a BPR is not immune to failure. A decisive candle body close beyond the BPR's outer boundary invalidates the setup and signals continuation against the BPR."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "sliders",
+      "title": "Interactive Rebalance Depth & BPR Overlap Calculator",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Enter any synthetic or chart gap boundaries (Gap Low, Gap High), a test pullback price, and an optional opposing gap to compute exact quartiles (25%, 50% CE, 75%), penetration percentage, rebalance classification, and the resulting Balanced Price Range (BPR) overlap."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "trending-up",
+      "title": "Breakaway, Measuring, and Exhaustion Gaps: Bypass & Invalidation Rules",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Not all price imbalances play the same role inside a larger market leg. Borrowing from classical gap classification—and adapting it to intraday Fair Value Gaps—helps explain why one gap gets bypassed while another collapses."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Gap Classification", "Where It Forms", "Rebalance Tendency", "Primary Risk if Misread"],
+            ["Breakaway Gap", "Origin of a fresh structural break (MSS / BOS) leaving consolidation", "Often bypassed or only shallowly wicked; remains partially open", "Missing the trend while waiting for a deep 50%–100% pullback"],
+            ["Measuring (Runaway) Gap", "Mid-point of an established directional expansion", "Frequently rebalanced at proximal edge or 50% CE before continuation", "Confusing a healthy pullback with trend reversal"],
+            ["Exhaustion Gap", "Late in an extended move into higher-timeframe liquidity", "Often fully filled and breached cleanly via candle close", "Buying/selling a late FVG right as the move reverses into an IFVG"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "When an imbalance suffers a clean candle close beyond its distal boundary, it transitions from active support or resistance into an invalidated zone—often tracked as an Inverse Fair Value Gap (IFVG). Recognizing invalidation promptly prevents traders from defending broken levels out of bias."
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "icon": "check-square",
+      "title": "Pre-Session Rebalancing Verification Checklist & FAQ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before acting on any price imbalance, run through these six objective verification gates to separate high-context structural setups from random intraday noise, then review the ten direct-answer FAQs below."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is a price imbalance in trading?",
+      "answer": "A price imbalance is an interval where aggressive one-sided buying or selling moves price rapidly enough that consecutive candles fail to overlap on that chart timeframe (forming a BISI or SIBI), leaving relatively thin two-way trading across that zone."
+    },
+    {
+      "question": "What is the difference between BISI and SIBI?",
+      "answer": "BISI (Buy-Side Imbalance, Sell-Side Inefficiency) is a bullish three-candle gap measured from Candle 1 High to Candle 3 Low. SIBI (Sell-Side Imbalance, Buy-Side Inefficiency) is a bearish three-candle gap measured from Candle 3 High to Candle 1 Low."
+    },
+    {
+      "question": "Why does price often revisit an imbalance?",
+      "answer": "After a fast directional spike, initiative aggression frequently pauses for profit-taking, allowing price to rotate back through thin liquidity to test resting limit orders and evaluate whether the new price level is accepted as fair value."
+    },
+    {
+      "question": "Must price always return to fill every price imbalance?",
+      "answer": "No. Mandatory fills are a myth. In strong directional trends—especially right after a structural breakaway—price can bypass an imbalance completely and never return to fill it within your trading horizon."
+    },
+    {
+      "question": "What is Consequent Encroachment (CE) in rebalancing?",
+      "answer": "Consequent Encroachment (CE) is the exact 50% midpoint of an imbalance, inefficiency, or wick: (Gap High + Gap Low) / 2. Traders monitor CE as an equilibrium benchmark within the gap, though price can turn earlier at the proximal edge or penetrate all the way to 100%."
+    },
+    {
+      "question": "What is a Balanced Price Range (BPR)?",
+      "answer": "A Balanced Price Range (BPR) is the overlapping price band created when an upward BISI and a downward SIBI intersect across the same price levels. Mathematically, it spans from max(Low 1, Low 2) to min(High 1, High 2) whenever that lower bound is less than the upper bound."
+    },
+    {
+      "question": "How is a price imbalance invalidated?",
+      "answer": "An imbalance is typically treated as invalidated when a candle body closes cleanly beyond its distal boundary (below Candle 1 High for a bullish BISI, or above Candle 1 Low for a bearish SIBI). Once breached, it may flip role into an Inverse FVG (IFVG)."
+    },
+    {
+      "question": "What is the difference between a Breakaway Gap and an Exhaustion Gap?",
+      "answer": "A Breakaway Gap forms at the start of a fresh structural move out of consolidation and often stays open or only shallowly tested. An Exhaustion Gap forms late in a stretched trend near major liquidity and is frequently filled and broken completely as momentum reverses."
+    },
+    {
+      "question": "Does a three-candle FVG prove zero trades happened inside the gap?",
+      "answer": "No. On an OHLC chart, a Fair Value Gap only shows that Candle 1 and Candle 3 wicks did not overlap on that timeframe. Lower-timeframe prints or bid/ask executions still occur inside Candle 2's range; the candle geometry simply reflects speed and one-sided net pressure."
+    },
+    {
+      "question": "Do price imbalances behave differently in futures versus spot forex?",
+      "answer": "Yes. Centralized futures exchanges (such as CME E-mini contracts) report unified book depth and volume where thin-print corridors match order-book reality closely, whereas decentralized spot FX feeds vary slightly by broker liquidity provider, meaning wick boundaries can differ by a few pipettes across feeds."
+    }
+  ]
+}

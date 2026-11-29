@@ -1,0 +1,340 @@
+{
+  "h1": "FVG vs Order Block vs Breaker vs IFVG: Which to Use",
+  "seoTitle": "FVG vs Order Block vs Breaker vs IFVG: Which to Use",
+  "metaDescription": "Compare FVG, Order Block, Breaker Block, and IFVG side by side: candle anatomy, 50% dealing range location, structural flips, Unicorn overlaps, and market regime rules.",
+  "quickAnswer": "FVG, Order Block (OB), Breaker Block, and Inverse FVG (IFVG) are not competing trading systems—they are four geometric labels on the same OHLC price map. Fresh FVGs (3-candle imbalances) and OBs (last opposing candle before displacement) suit intact trend continuations inside the right half of a dealing range, while Breakers (failed OBs) and IFVGs (failed FVGs) suit liquidity-sweep reversals after a clean candle-body break. Location in the Premium/Discount dealing range and higher-timeframe (HTF) structure always filter which array matters first.",
+  "takeaways": [
+    "Fresh vs. Flipped Roles: FVGs and Order Blocks mark unmitigated continuation origins; Breakers and IFVGs mark invalidated origins whose support/resistance role has flipped.",
+    "Location Before Shape: A bullish array below the 50% dealing-range equilibrium (Discount) or a bearish array above 50% (Premium) takes priority over any isolated candle pattern.",
+    "Body Close Governs Inversion: A wick touch does not create a Breaker or IFVG—a candle body must close cleanly beyond the far boundary of the prior OB or FVG.",
+    "No Double-Counting Confluence: When a Breaker and an FVG overlap (Unicorn), both labels often derive from the exact same impulse leg—they narrow the price zone rather than doubling independent evidence."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "Why PD Arrays Are Tools on a Price Map—Not Competing Religions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "New learners often treat Fair Value Gaps (FVGs), Order Blocks (OBs), Breaker Blocks, and Inverse Fair Value Gaps (IFVGs) as rival camps—asking which single tool is the best. In practice, all four belong to the same Premium and Discount (PD) Array framework. Each label describes a distinct geometric footprint along a price leg: where one-sided expansion left an unfilled gap, where the opposing push originated before a structural break, or where a previously respected zone failed and flipped direction."
+        },
+        {
+          "type": "paragraph",
+          "text": "Think of a price chart like a topographic map rather than a checklist of magic boxes. A Fair Value Gap highlights speed and one-sided repricing across three candles. An Order Block marks the final opposing candle before that displacement leg broke a swing high or low. A Breaker Block and an IFVG appear only when an earlier OB or FVG fails to hold—turning a broken continuation zone into a reversal reference."
+        },
+        {
+          "type": "callout",
+          "text": "Illustrative Framework Note: PD Array labels are descriptive chart conventions drawn on historical OHLC bars, not direct proof of institutional resting orders or an assured future bounce. Every numerical price level in this lesson is a synthetic LearnSMC teaching example."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Fresh Continuation Arrays: FVG (unfilled 3-candle price gap) and Order Block (opposing origin candle before displacement).",
+            "Failed-Role Reversal Arrays: Breaker Block (violated OB after a sweep and structure shift) and IFVG (violated FVG after a clean body-close breach).",
+            "Unifying Filter: Higher-timeframe (HTF) bias and the 50% equilibrium of the active dealing range decide whether you look for Discount support or Premium resistance."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "bar-chart",
+      "title": "4-Way Mechanical Matrix: Candle Span, Anchor Boundary, Origin Signal & Failure Rule",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Comparing PD arrays accurately requires pinning down four objective OHLC properties: how many candles define the zone, which price boundary anchors entry or midpoints, what structural event validates its origin, and what exact event invalidates or flips it. Without strict boundaries, two traders looking at the same chart will draw conflicting boxes."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Mechanical Property",
+              "Fair Value Gap (FVG)",
+              "Order Block (OB)",
+              "Breaker Block",
+              "Inverse FVG (IFVG)"
+            ],
+            [
+              "Candle Span",
+              "3-candle sequence: gap between Candle 1 high and Candle 3 low (bullish), or Candle 1 low and Candle 3 high (bearish)",
+              "Last opposing candle (or tight consecutive opposing cluster) immediately before displacement",
+              "Prior swing-forming opposing candle(s) swept past an external high/low and then broken through",
+              "An existing 3-candle FVG that price subsequently closes cleanly through in the opposite direction"
+            ],
+            [
+              "Anchor Boundary & 50% Level",
+              "Proximal edge, distal edge, and 50% Consequent Encroachment (CE) midpoint",
+              "Candle open (or wick extreme) to far extreme, plus 50% Mean Threshold of the body",
+              "Violated OB body/open boundary and 50% Mean Threshold acting as flipped S/R",
+              "Flipped proximal/distal borders and 50% Consequent Encroachment acting from the backside"
+            ],
+            [
+              "Origin Signal",
+              "Rapid expansion leaves no overlapping wicks between Candles 1 and 3",
+              "Displacement move breaks market structure (BOS/MSS) away from the opposing candle",
+              "External liquidity sweep followed by displacement breaking the opposing swing/OB",
+              "Strong candle-body close completely past the far boundary of the original FVG"
+            ],
+            [
+              "Invalidation / Failure Rule",
+              "Candle body closes cleanly past the distal boundary—converting it into an IFVG candidate",
+              "Candle body closes cleanly past the OB extreme—converting it into a Breaker (if swept) or Mitigation Block",
+              "Candle body closes back beyond the swept swing extreme or invalidates the displacement low/high",
+              "Candle body closes back across the inverted gap, restoring prior direction"
+            ],
+            [
+              "Best Regime Fit",
+              "Strong trend continuation pullbacks and rapid intraday expansion legs",
+              "Deep pullbacks to structural origins and HTF swing-range reactions",
+              "Post-sweep reversals, New York/London session traps, and Unicorn overlaps",
+              "Sharp momentum shifts (CISD/MSS) where price slices straight through a prior imbalance"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Notice how each array measures a different part of the move. An FVG often forms higher up (or lower down) inside the fast middle of a displacement leg, so price can tag an FVG on a shallow pullback without ever reaching the deeper Order Block. Conversely, when momentum cools, price frequently trades past a shallow FVG to test the deeper OB or a previously broken Breaker."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "compass",
+      "title": "Location First: Dealing Range Equilibrium (50%) & HTF > LTF Hierarchy",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Beginners ask which array shape works best; experienced analysts ask where the array sits. Before choosing between an FVG, Order Block, Breaker, or IFVG, map the active dealing range from its structural swing low to swing high and divide it at the 50% equilibrium: Equilibrium = (RangeLow + RangeHigh) / 2. Every candidate below 50% sits in Discount; every candidate above 50% sits in Premium."
+        },
+        {
+          "type": "paragraph",
+          "text": "Worked Synthetic Range Example: Suppose an index futures swing runs from RangeLow = 100.00 to RangeHigh = 104.00. Its 50% equilibrium is 102.00. A clean bullish FVG sitting between 102.80 and 103.20 lies at 75% of the range (deep Premium)—making it an awkward place to initiate a fresh long despite looking tidy on a 1-minute chart. Meanwhile, a bullish Order Block at 100.60–101.00 sits at 20% of the range (Discount), aligned with buying lower inside the swing."
+        },
+        {
+          "type": "callout",
+          "text": "HTF > LTF Priority Rule: A pristine lower-timeframe (LTF) FVG or Order Block sitting directly inside an opposing unmitigated higher-timeframe (HTF) Breaker or Premium/Discount OB is subordinate to the HTF level. Always check Daily/4H/1H dealing ranges before grading 5-minute or 1-minute arrays."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Filter 1 (HTF Narrative): Identify the active HTF draw on liquidity and whether current price is reacting off an HTF Premium or Discount array.",
+            "Filter 2 (50% Equilibrium): Restrict fresh bullish continuation entries to Discount (< 50%) and bearish continuation entries to Premium (> 50%).",
+            "Filter 3 (Array Selection): Only after location passes do you grade whether price is offering a fresh FVG, an origin OB, a Breaker, or an IFVG."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "repeat",
+      "title": "Fresh Arrays vs. Failed-Role Reversal Arrays (OB -> Breaker & FVG -> IFVG Evolution)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Market regimes transition continuously between continuation and reversal, and PD arrays evolve along with them. Rather than viewing Breakers and IFVGs as exotic separate indicators, recognize them as the exact same price zones after a structural violation forces a polarity flip. When an active support array fails by candle-body close, it becomes a candidate resistance boundary on the retest—and vice versa."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Transition Path",
+              "Starting Array",
+              "Triggering Violation Event",
+              "Resulting Flipped Array",
+              "Critical Distinction"
+            ],
+            [
+              "Bullish OB -> Bearish Breaker",
+              "Last down-candle supporting an upswing",
+              "Price sweeps above an external high, then displaces down and closes below the OB low",
+              "Bearish Breaker Block acting as overhead resistance",
+              "Requires an external sweep before the break; without a sweep, it is a Mitigation Block"
+            ],
+            [
+              "Bearish OB -> Bullish Breaker",
+              "Last up-candle capping a downswing",
+              "Price sweeps below an external low, then displaces up and closes above the OB high",
+              "Bullish Breaker Block acting as underlying support",
+              "Wick spikes alone do not validate the flip—wait for a body close beyond the OB"
+            ],
+            [
+              "Bullish FVG -> Bearish IFVG",
+              "3-candle upward imbalance expected to hold",
+              "Sellers drive a candle body cleanly below the FVG low instead of bouncing",
+              "Bearish IFVG capping retests from underneath",
+              "Often signals an immediate Change in State of Delivery (CISD) after a sweep"
+            ],
+            [
+              "Bearish FVG -> Bullish IFVG",
+              "3-candle downward imbalance expected to cap price",
+              "Buyers close a candle body cleanly above the FVG high",
+              "Bullish IFVG supporting shallow pullbacks",
+              "Useful when fast reversals leave no clean lower OB retest before moving away"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Explore the interactive 3D Motion Study stage and the dual-path evolution diagram below to compare an intact OB + FVG nest against a swept Breaker flip and an IFVG polarity reversal across time."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "git-merge",
+      "title": "Nested Confluence & Overlap Interval Math (Unicorn & OB+FVG Without Double-Counting)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On real charts, PD arrays frequently overlap. Two combinations draw special attention: an Order Block containing a nested FVG on the origin impulse leg, and the Unicorn configuration where a Breaker Block overlaps an FVG created during the reversal displacement leg. Mathematically, the intersecting execution zone between Zone A [lowA, highA] and Zone B [lowB, highB] is the overlap interval [max(lowA, lowB), min(highA, highB)], valid whenever min(highA, highB) exceeds max(lowA, lowB)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Worked Overlap Calculation (Synthetic Prices): Suppose a Bullish Breaker spans 100.20 to 100.80 (width 0.60), and the displacement FVG formed on the reversal leg spans 100.35 to 100.95 (width 0.60). The exact intersection is [max(100.20, 100.35), min(100.80, 100.95)] = [100.35, 100.80], with width 0.45 and midpoint 100.575. That intersection covers 75.0% of the Breaker height and 75.0% of the FVG height—narrowing the area of interest without altering stop placement beyond the structural sweep low."
+        },
+        {
+          "type": "callout",
+          "text": "Statistical Hygiene Warning — Never Double-Count Correlated Labels: Because a Unicorn Breaker and its displacement FVG often emerge from the exact same burst of buying or selling candles, they are not two independent statistical trials. Treating 'Breaker + FVG + LTF MSS' from a single price leg as three unrelated confirmations creates false confidence and encourages oversized position risk."
+        },
+        {
+          "type": "list",
+          "items": [
+            "What Overlap Actually Accomplishes: It tightens a wide structural block into a narrower price band (such as the shared 0.45-point band above) for cleaner limit-order or stop-distance sizing.",
+            "What Overlap Does Not Do: It never guarantees a hold, and it does not multiply independent evidence when both zones come from one impulse.",
+            "Invalidation Discipline: Even inside a Unicorn overlap, structural invalidation still sits beyond the swept swing extreme—not inside the 1-tick edge of the narrower gap."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "play-circle",
+      "title": "Sequential Array Selection & Market-Regime Matching",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Choosing which PD array to prioritize depends heavily on the active market regime. In a clean trend expansion, shallow Fair Value Gaps often absorb pullbacks rapidly while deep Order Blocks remain untouched until a deeper corrective leg develops. After an external liquidity sweep at a session high or low, Breakers and IFVGs provide faster structural feedback because an opposing reference has already been broken."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Market Regime",
+              "Primary Array Choice",
+              "Secondary / Refining Tool",
+              "Arrays to Skip or De-Prioritize"
+            ],
+            [
+              "Strong Trend Continuation",
+              "Fresh FVG (watch 50% CE) in Discount/Premium",
+              "Origin Order Block when retracement deepens past the FVG",
+              "Counter-trend Breakers or speculative IFVGs fighting the intact HTF swing"
+            ],
+            [
+              "Post-Sweep Liquidity Reversal",
+              "Breaker Block (or Unicorn overlap with FVG)",
+              "IFVG when price slices cleanly through the prior trend FVG",
+              "Stale continuation OBs on the trapped side of the sweep"
+            ],
+            [
+              "Tight Consolidation / Range-Chop",
+              "None inside the interior range—stand aside",
+              "Mark external range highs/lows as liquidity triggers only",
+              "Mid-range FVGs and OBs between 40% and 60% equilibrium"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Walk through the 4-stage interactive selector below to see how an analyst moves sequentially from HTF dealing range -> liquidity/impulse event -> candidate array selection -> invalidation boundary."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "sliders",
+      "title": "Interactive PD Array Selector & Dealing-Range Overlap Calculator",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the interactive calculator below to test any synthetic or historical swing range. Enter the Dealing Range Low and High, select your directional bias and market regime, toggle whether higher-timeframe (HTF) structure agrees, and adjust Zone A and Zone B prices. The calculator computes the exact 50% Equilibrium, Discount vs. Premium classification, intersection interval [max(lowA, lowB), min(highA, highB)], shared height percentage, and regime-matched selection guidance."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "shield-alert",
+      "title": "Mitigation Decay, Multi-Array Clutter & Common Beginner Traps",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A fresh, unmitigated PD array behaves differently from one that price has already visited two or three times. Each retest consumes resting liquidity or rebalances the prior price void; by the third touch, the zone is often weakened and vulnerable to a sweep or structural breakdown. Prioritize the first clean return into an unmitigated array over recycled boxes."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Trap 1 — Mistaking Wicks for Breakers/IFVGs: A brief wick poke beyond an OB or FVG boundary is a liquidity probe, not a structural flip. Require a clear candle-body close past the far edge before flipping bias.",
+            "Trap 2 — Multi-Array Box Clutter: Drawing twelve overlapping OBs, FVGs, and Breakers across five timeframes obscures price action and creates paralysis. Limit active chart annotations to the HTF dealing range plus one execution-timeframe POI.",
+            "Trap 3 — Ignoring Equilibrium: Buying a textbook 5-minute bullish FVG sitting at 82% of the 4-hour range puts you in deep Premium directly below potential sellers.",
+            "Trap 4 — Trading Mid-Range Consolidation: Inside tight sideways ranges, minor FVGs and OBs get sliced in both directions until an external swing high or low is swept."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "icon": "help-circle",
+      "title": "Pre-Execution Array Selection Checklist & Frequently Asked Questions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before acting on any FVG, Order Block, Breaker, or IFVG, run through the six mechanical gates below and review the most commonly searched questions comparing PD arrays."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Which PD array is best overall: FVG, Order Block, Breaker, or IFVG?",
+      "answer": "No single PD array is universally best across all conditions. Fresh FVGs and Order Blocks suit intact trend continuations in Discount or Premium, while Breakers and IFVGs suit reversal legs following a liquidity sweep and candle-body break. Context—HTF bias and dealing-range location—matters more than the label alone."
+    },
+    {
+      "question": "What is the main difference between an Order Block and a Fair Value Gap?",
+      "answer": "An Order Block is the last opposing candle (or tight cluster) right before a displacement move that breaks structure, whereas a Fair Value Gap is a 3-candle price imbalance void created during that fast expansion. An OB marks the origin of the push; an FVG marks the inefficient gap left behind."
+    },
+    {
+      "question": "How is a Breaker Block different from an Order Block?",
+      "answer": "A Breaker Block is a failed Order Block that price swept past an external swing and then broke through with a candle-body close. Instead of defending its original direction, the broken OB flips polarity—former support acts as resistance, or former resistance acts as support."
+    },
+    {
+      "question": "What is the difference between a Breaker Block and an Inverse FVG (IFVG)?",
+      "answer": "A Breaker Block comes from a violated Order Block (opposing candle origin), usually following an external liquidity sweep and Market Structure Shift. An IFVG comes from a violated 3-candle Fair Value Gap after a candle body closes cleanly through it, flipping the gap from magnet/support into resistance (or vice versa)."
+    },
+    {
+      "question": "Do I need a candle-body close to confirm a Breaker or IFVG?",
+      "answer": "Yes, under strict OHLC validation rules. A wick spike through an Order Block or FVG without a candle body closing beyond the far boundary is commonly just a liquidity sweep or retest rather than a confirmed role reversal."
+    },
+    {
+      "question": "What is the ICT Unicorn setup?",
+      "answer": "The Unicorn setup refers to the price overlap between a Breaker Block and a Fair Value Gap formed on the same reversal displacement leg. The overlapping interval narrows the execution zone, though both labels derive from the same impulse move and do not guarantee a hold."
+    },
+    {
+      "question": "Why does Premium and Discount matter more than the PD array type?",
+      "answer": "Because location governs risk-to-reward and directional alignment within the swing. Buying a bullish FVG or OB above the 50% equilibrium (Premium) means buying expensive price near resistance, whereas waiting for Discount (< 50%) aligns the array with buying low inside the dealing range."
+    },
+    {
+      "question": "Should I enter at an FVG or wait for the deeper Order Block below it?",
+      "answer": "In strong momentum trends, shallow pullbacks often turn at the FVG (or its 50% Consequent Encroachment) without reaching the origin OB. In slower or deeper retracements—especially when the FVG sits near equilibrium—price frequently trades through the FVG to test a deeper Discount Order Block."
+    },
+    {
+      "question": "Does a PD array still work after price tests it multiple times?",
+      "answer": "Repeated touches degrade an array. An unmitigated first return into a fresh FVG, OB, Breaker, or IFVG is generally treated as cleaner than a second or third retest, because prior visits rebalance gaps or absorb resting orders."
+    },
+    {
+      "question": "Are overlapping PD arrays independent statistical confirmations?",
+      "answer": "No. When an Order Block, FVG, and Breaker overlap on the same price leg, they describe correlated features of the exact same bars rather than independent signals. Use overlaps to refine zone boundaries and size risk conservatively, not to double leverage."
+    }
+  ]
+}

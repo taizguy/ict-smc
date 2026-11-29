@@ -399,11 +399,11 @@
       "امبیلنس اور ری بیلنسنگ: قیمت کی واپسی"
     ],
     "description": [
-      "Price imbalance, rebalancing terminology and revisited price areas.",
-      "پرائس امبیلنس، ری بیلنسنگ کی اصطلاح اور دوبارہ آنے والے قیمت کے علاقے۔"
+      "Learn price imbalance and rebalancing: BISI vs. SIBI, Consequent Encroachment (50% CE), BPR overlaps, and why breakaway gaps can bypass.",
+      "پرائس امبیلنس اور ری بیلنسنگ سیکھیں: BISI بمقابلہ SIBI، کونسیکوئنٹ انکروچمنٹ (50% CE)، BPR اوورلیپس اور بریک اوے بائی پاس اصول۔"
     ],
     "primaryKeyword": "price imbalance",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 13,
@@ -431,11 +431,11 @@
       "والیوم امبیلنس، گیپس اور لیکویڈیٹی ووئڈز"
     ],
     "description": [
-      "Volume imbalance, price gaps and liquidity-void terminology.",
-      "والیوم امبیلنس، قیمت کے گیپس اور لیکویڈیٹی ووئڈ کی اصطلاحات۔"
+      "Compare volume imbalances, liquidity voids, opening gaps (NWOG/NDOG), and suspension blocks with CME vs. spot FX feed caveats.",
+      "والیوم امبیلنس، لیکویڈیٹی ووئڈز، اوپننگ گیپس (NWOG/NDOG) اور سسپنشن بلاکس کا CME بمقابلہ اسپاٹ FX فرق کے ساتھ موازنہ۔"
     ],
     "primaryKeyword": "volume imbalance",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 14,
@@ -581,11 +581,11 @@
       "FVG، آرڈر بلاک، بریکر اور IFVG: کس کا استعمال ہو"
     ],
     "description": [
-      "A comparison of FVG, order block, breaker and IFVG reference types.",
-      "FVG، آرڈر بلاک، بریکر اور IFVG کے حوالوں کی اقسام کا موازنہ۔"
+      "Compare FVG, Order Block, Breaker, and IFVG rules, Premium/Discount dealing range location, Unicorn overlap math, and market-regime selection.",
+      "FVG، آرڈر بلاک، بریکر اور IFVG کے اصول، پریمیم/ڈسکاؤنٹ ڈیلنگ رینج، یونیکورن اوورلیپ اور مارکیٹ حالت کے انتخاب کا موازنہ۔"
     ],
     "primaryKeyword": "pd arrays compared",
-    "status": "in-progress",
+    "status": "published",
     "seoTitle": "FVG vs Order Block vs Breaker vs IFVG"
   },
   {

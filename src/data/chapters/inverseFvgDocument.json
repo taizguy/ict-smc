@@ -1,0 +1,337 @@
+{
+  "h1": "Inverse Fair Value Gaps: Role Reversal",
+  "seoTitle": "Inverse Fair Value Gap (IFVG): Role Reversal Guide",
+  "metaDescription": "Learn how an inverse fair value gap (IFVG) flips a failed FVG into support or resistance, compare wick vs. close rules, entry timing, invalidation, and worked examples.",
+  "quickAnswer": "An inverse fair value gap (IFVG) is a completed three-candle Fair Value Gap (FVG) whose original support or resistance expectation fails under a defined breach rule—typically a completed candle close beyond its far boundary—causing traders to study the same fixed price interval from the opposite side as potential resistance (bearish IFVG) or support (bullish IFVG).",
+  "takeaways": [
+    "An IFVG preserves the exact outer-wick boundaries of the original FVG; only the breach event and direction of retest change.",
+    "Naming follows the new proposed direction: a breached bullish FVG becomes a bearish inversion (resistance), and a breached bearish FVG becomes a bullish inversion (support).",
+    "Separate wick probes, close-through breaches, and full-body-outside bars—and separate protective stop triggers from closing-rule pattern invalidation.",
+    "High-context IFVGs align with a liquidity sweep, directional shift, and higher-timeframe narrative rather than mid-range consolidation chop."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "What Is an Inverse Fair Value Gap (IFVG)?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An inverse fair value gap, or IFVG, starts with a normal FVG that has already formed. Instead of reacting in the original direction, price passes through the zone under a stated breach rule. Traders then study whether a later approach from the other side treats the same interval as an opposite-role reference."
+        },
+        {
+          "type": "paragraph",
+          "text": "A bullish FVG at 100–104 is initially watched from above. If a completed candle later closes below 100, the example used in this chapter treats the original bullish use as broken. On a rally back toward 100–104, the question becomes whether that old interval now offers resistance. The coordinates have not changed; the direction of approach has."
+        },
+        {
+          "type": "paragraph",
+          "text": "This is a specific version of the broader support/resistance role-change idea. The starting zone is defined by three-candle geometry rather than an arbitrary horizontal line. Learn the original FVG first: if the starting box was measured incorrectly, a later crossing cannot turn it into a correctly identified IFVG."
+        },
+        {
+          "type": "callout",
+          "text": "Beginner Intuition (Floor-to-Ceiling Flip): Imagine a wooden floor at 100–104 holding buyers above it. When strong selling smashes through and closes below 100, that broken floor sits overhead as a potential ceiling when price climbs back up—still anchored at 100–104, with its 50% Consequent Encroachment (CE) fixed at 102."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Property", "Standard Fair Value Gap (FVG)", "Inverse Fair Value Gap (IFVG)"],
+            ["Starting Geometry", "Three-candle imbalance between outer wicks of Candle 1 and Candle 3", "Identical three-candle coordinates kept on the chart after breach"],
+            ["Directional Premise", "Continuation / rebalance in the original impulse direction", "Role reversal: failed support studied as resistance (or vice versa)"],
+            ["Prerequisite Event", "Completed 3-candle formation only", "Completed FVG + qualifying breach beyond the far edge"],
+            ["Primary Beginner Error", "Drawing wicks inconsistently across overlapping bars", "Treating any mid-candle wick touch as a confirmed inversion"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "repeat",
+      "title": "Bullish IFVG vs. Bearish IFVG Side by Side",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A bearish inversion begins with a bullish FVG. The sequence is: original bullish gap, qualifying break below its lower boundary, then a possible rally into the saved zone from below. In the 100–104 example, a close at 99 is below the lower edge. A later visit to 101 is inside the old box, but now approaches it from underneath."
+        },
+        {
+          "type": "paragraph",
+          "text": "A bullish inversion is the mirror image. Start with a bearish FVG at 106–110. A completed close at 111 is above its upper edge. If price later falls to 108, it is revisiting the saved interval from above. The study asks whether the former bearish reference now behaves as support."
+        },
+        {
+          "type": "paragraph",
+          "text": "The label follows the proposed new direction, not the colour of the original gap. A bullish FVG can produce a bearish inversion; a bearish FVG can produce a bullish inversion. Use the directional switch in the illustration to watch the sequence reverse while the logic stays the same."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Comparison Dimension", "Bearish IFVG (Short-Side Study)", "Bullish IFVG (Long-Side Study)"],
+            ["Original 3-Candle Gap", "Bullish FVG (example: 100–104, CE 102)", "Bearish FVG (example: 106–110, CE 108)"],
+            ["Qualifying Breach Rule", "Completed candle close below lower edge (< 100, e.g., 99)", "Completed candle close above upper edge (> 110, e.g., 111)"],
+            ["Retest Approach", "Price rallies from underneath back into 100–104", "Price pulls back from above into 106–110"],
+            ["Proposed New Role", "Resistance / supply candidate (e.g., reject at 101)", "Support / demand candidate (e.g., bounce at 108)"],
+            ["Closing-Rule Failure", "Completed close back above upper edge (> 104)", "Completed close back below lower edge (< 106)"]
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Naming Rule Memory Aid: Always name an IFVG after where price wants to go next, not where the original gap came from. Broken Bullish FVG = Bearish IFVG. Broken Bearish FVG = Bullish IFVG."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "shield-check",
+      "title": "Confirming an IFVG: Wick Probe vs. Close-Through vs. Full Body",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For the worked examples here, a qualifying breach is a completed candle close beyond the far boundary of the original gap, on the same timeframe that defines it. For a bullish gap at 100–104, that means a close below 100. A candle with low 99 and close 102 does not satisfy this rule; it traded beyond the edge but finished back inside."
+        },
+        {
+          "type": "paragraph",
+          "text": "Also distinguish a close beyond the edge from the entire candle body being outside. A candle opening at 102 and closing at 99 has its close below 100 even though part of its body crosses the zone. Requiring both open and close below 100 is a stricter, different condition. Do not use these phrases interchangeably."
+        },
+        {
+          "type": "paragraph",
+          "text": "Some study methods additionally demand comparatively strong displacement or a structure change. Those are extra filters, not numbers implied by the word inverse. If you require displacement, specify a measurement rather than calling every successful example strong afterward. Wick-based and close-based variants should be labelled separately; this lesson uses the close-based convention consistently."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Breach Variant (100–104 Bullish FVG)", "Sample Bar OHLC", "Status Under Close-Through Rule", "Practical Tradeoff"],
+            ["Wick-Only Probe", "Open 103, Low 99, Close 102", "Rejected (still unconfirmed)", "Often a stop-run or deep fill of the original FVG rather than a failure"],
+            ["Close-Through (Lesson Standard)", "Open 102, Low 98.5, Close 99", "Confirmed (close < 100)", "Balances timely identification with completed-bar discipline"],
+            ["Full-Body-Outside (Strict)", "Open 99.5, Low 97.5, Close 98", "Confirmed (open & close < 100)", "Reduces false flips in chop, but may miss shallow retests"],
+            ["Close-Through + Measured Displacement", "Body >= 1.5x 14-bar ATR and close < 100", "Confirmed + extra filter", "Must pre-specify ATR or tick threshold before scanning charts"]
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Timeframe Consistency Rule: If you mark a 15-minute FVG, a 1-minute close below its edge does not constitute a 15-minute close-through breach. Either evaluate the breach on the same 15-minute close or explicitly log a multi-timeframe refinement rule before entering."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "play-circle",
+      "title": "The 4-Stage IFVG Lifecycle: Formation, Breach, Retest, Response",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Treat the sequence as four records. First save a completed FVG. Second record the first qualifying breach. Third observe whether price returns to the interval from the other side. Fourth describe what happens after that return. Each becomes knowable at a different moment."
+        },
+        {
+          "type": "paragraph",
+          "text": "A close below a bullish gap can qualify the bearish inversion reference without producing an immediate entry. If the chosen variant waits for a retest, a straight decline with no return is a no-entry case. Conversely, an anticipated retest does not count as one that occurred. The animation keeps later candles hidden until the relevant stage."
+        },
+        {
+          "type": "paragraph",
+          "text": "At the retest, decide what reaction your study requires: a touch of the near edge, a visit to CE, or an actual rejection close are distinct observations. A blind limit at the edge and a confirmed entry after a rejection use different timing and prices. Record the one you intended rather than switching between them to rescue the finished chart."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Stage", "Observable Chart Event", "What Is Known at Bar Close", "Common Mistake to Avoid"],
+            ["1. Formation", "3-candle FVG completes (e.g., 100–104)", "Exact lower, CE (102), and upper bounds", "Predicting an inversion before any breach happens"],
+            ["2. Breach", "First qualifying close beyond far edge (99 < 100)", "Original gap failed; IFVG thesis is now active", "Chasing an immediate market order on a retest model"],
+            ["3. Retest", "Price returns from opposite side into 100–104", "Retest depth: near edge (100), CE (102), or deep", "Counting a near-miss at 99.6 as a touch of 100"],
+            ["4. Response", "Rejection close (< 100) or failure close (> 104)", "Trade outcome or pattern invalidation", "Switching from edge-limit to close-entry retroactively"]
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Aggressive Limit vs. Conservative Rejection Entry: A blind limit order at the near edge (100) or midpoint (102) maximizes fill rate and R multiple, but exposes you to straight-through failures. Waiting for a rejection close back outside the gap improves confirmation at the cost of a worse entry price—and sometimes misses fast reversals entirely."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "compass",
+      "title": "Context & Multi-Timeframe Confluence: Liquidity Sweep, MSS, Killzones",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A zone crossed repeatedly in a narrow consolidation presents a different question from a gap breached during a clear directional response at an earlier reference. Begin with the wider range and nearby swings. Then place the original FVG, breach and retest inside that picture."
+        },
+        {
+          "type": "paragraph",
+          "text": "For example, a run above a prior high followed by a decline through a bullish FVG creates a bearish study sequence: excursion, opposite movement, gap breach. A local structure break may add another condition if it belongs to the chosen model. It does not retroactively prove that stops were located at a particular price or that an institution changed its inventory."
+        },
+        {
+          "type": "paragraph",
+          "text": "Different models combine these observations differently. An intermarket-divergence filter, a session window or a specific displacement threshold can narrow a study, but none is a universal requirement for naming every inversion. State what defines the reference and what qualifies the particular application. This keeps a general concept from becoming confused with one trader’s complete setup."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Confluence Filter", "How Practitioners Apply It", "Analytical Value & Claims-Gate Boundary"],
+            ["Higher-Timeframe (HTF) Bias", "Align 1m/5m IFVG with 1H/4H/Daily draw on liquidity", "Prevents fading strong macro order flow on tiny lower-timeframe flips"],
+            ["Liquidity Sweep (BSL / SSL)", "Require prior swing high/low sweep immediately before gap breach", "Distinguishes stop-run reversal sequences from mid-range chop"],
+            ["Market Structure Shift (MSS)", "Pair IFVG breach with a swing break in the new direction", "Confirms broader swing displacement, though it can lag the first retest"],
+            ["Session Killzone Window", "Filter setups to London Open or NY Open active volume windows", "Avoids thin spreads and aimless dead-zone crossings"],
+            ["SMT Divergence (Optional)", "Compare correlated pairs (e.g., ES vs. NQ) for non-confirmation", "Acts as a contextual filter only; never guarantees reversal on its own"]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "High-context bearish setup: Price sweeps prior buy-side liquidity (BSL) during NY Open, displaces downward with an MSS, closes below a recent bullish FVG, and retests the saved box toward sell-side liquidity.",
+            "Low-context trap: An isolated 1-minute FVG inside a tight Asian-session consolidation crosses back and forth four times with no HTF point of interest nearby."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "sliders",
+      "title": "Worked Bearish Example: Entry Variants, Stop Loss vs. Invalidation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Save a bullish FVG at 100–104 on a fictional five-minute chart. Price later closes at 99. That completes the chosen close-through condition. A later rally reaches 101 and produces a rejection close back below 100. The box is still 100–104; its midpoint remains 102. Neither boundary is moved to fit the retest."
+        },
+        {
+          "type": "paragraph",
+          "text": "A simplified retest-limit variant uses a hypothetical short at 101, stop at 105 and target at 93. Initial price risk is 105 − 101 = 4 points; planned reward is 101 − 93 = 8, or 2R before costs. A rejection-confirmation variant might enter at a different price after the close. Its distances must be recalculated; it cannot borrow the limit entry’s 2R label."
+        },
+        {
+          "type": "paragraph",
+          "text": "Separate the pattern rule from the order protecting the trade. In this illustration, a completed close above 104 ends the bearish role-change study. A protective stop at 105 is an intrabar execution condition. A candle can trade to 105, trigger that stop, then close below 104. The trade can lose even when the closing-rule reference has not failed."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Execution Metric (Fictional 100–104 Box)", "Retest-Limit Variant", "Rejection-Close Variant", "Accounting & Risk Note"],
+            ["Assumed Short Entry", "101.00 (inside saved box)", "99.50 (after close < 100)", "Confirmation costs 1.50 points of entry price"],
+            ["Protective Stop Order", "105.00 (above far edge 104)", "105.00 (same structural buffer)", "Intrabar touch at 105 exits position immediately"],
+            ["Initial Risk Distance", "105 − 101 = 4.00 points", "105 − 99.5 = 5.50 points", "Wider risk requires smaller position size for fixed dollar risk"],
+            ["Planned Target (Opposing Pool)", "93.00 (8.00 points reward)", "93.00 (6.50 points reward)", "Target remains the external liquidity pool"],
+            ["R Multiple (Before Costs)", "2.00R (8 / 4)", "1.18R (6.5 / 5.5)", "Never copy the limit entry's 2R onto a late confirmation fill"]
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Stop Order vs. Pattern Invalidation: Placing a protective stop strictly inside the gap (e.g., 102.5 on a 100–104 box) frequently gets wicked out during normal CE retests before price rejects. Conversely, placing the stop outside 104 (e.g., 105 or above the breach swing high) leaves room for full-gap probes while capping dollar exposure."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "alert-triangle",
+      "title": "Failure Branches, No-Retest Cases & Fair Strategy Evaluation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After a bearish inversion, a retest can reject, pass through the interval or remain unresolved. With a saved 100–104 box, a later close at 105 breaks the bearish closing-rule use adopted here. That losing observation belongs in the record even if price eventually falls again."
+        },
+        {
+          "type": "paragraph",
+          "text": "Price can also decline without ever revisiting the zone. Under a retest-entry study that is no trade, not a missed winner that can be inserted at the best available price. If the interval is crossed back and forth, do not invent a new named model for every flip. Repeated crosses may simply make the reference unhelpful under the selected rules."
+        },
+        {
+          "type": "paragraph",
+          "text": "A fair evaluation includes every qualifying breach in a predefined window. Record the direction, breach time, retest depth, assumed entry, failure condition and expiry. Keep ambiguous same-bar stop/target outcomes separate. The aim is to understand a repeatable observation and its application, not to collect screenshots where an opposite-role rectangle happened to hold."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Outcome Branch", "Chart Behaviour", "How to Log It Honestly", "Common Survivorship Bias Error"],
+            ["Branch A: Clean Rejection", "Retests 101, rejects below 100, reaches 93", "Valid setup + recorded R outcome net of costs", "Cherry-picking only 3R+ winners while hiding scratch trades"],
+            ["Branch B: No Retest", "Closes at 99 and drops straight to 93", "Logged as 'Qualifying Breach / Unfilled (No Trade)'", "Pretending you would have market-sold 99 without a rule"],
+            ["Branch C: Failed Retest", "Rallies and closes at 105 (> 104)", "Logged as a full loss / invalidation even if price later drops", "Deleting the box because price eventually reversed at 106"],
+            ["Branch D: Repeated Flipping", "Closes < 100, then > 104, then < 100 in chop", "Logged as range-bound whipsaw / expiry limit", "Renaming the whip-saw as a 'double IFVG' after the fact"]
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Advanced Warning — Predatory / Reaper Inversion Traps: When an isolated FVG inverts right into a major higher-timeframe PD array or against an unmitigated draw on liquidity, that initial inversion itself can trap counter-trend breakout traders before reversing sharply back through the box (explored in the Reaper IFVG study)."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "git-compare",
+      "title": "Connecting IFVGs to FVGs, Order Blocks & Breaker Blocks",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An ordinary FVG is defined by the three-candle formation. An IFVG adds a later breach and a possible opposite-role use. An order block is selected from a candle or run of candles using its own reference convention. A breaker is studied through a larger swing-and-breach sequence. They can occur near one another without being interchangeable names for the same box."
+        },
+        {
+          "type": "paragraph",
+          "text": "If an IFVG overlaps a separately selected block, calculate the actual shared price interval. Preserve which condition formed first and which existed at the moment of the proposed decision. Adding two labels does not create two independent pieces of evidence when both come from the same price movement."
+        },
+        {
+          "type": "paragraph",
+          "text": "Before moving on, explain one bullish and one bearish inversion in your own words without saying “price must return”. Then identify an unfinished breach, an unfilled retest idea and a failed reaction. The next chapter changes the starting reference: instead of the interval between three outer wicks, it examines a selected candle or candle run."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["PD Array Concept", "Exact Chart Geometry", "Activation Trigger", "Relationship to Role Reversal"],
+            ["Fair Value Gap (FVG)", "Gap between Candle 1 and Candle 3 outer wicks", "3-candle displacement completes", "Original imbalance expecting continuation in impulse direction"],
+            ["Inverse FVG (IFVG)", "Same 3-candle outer-wick coordinates", "Completed close beyond far edge of FVG", "Failed FVG studied from the opposite side as support/resistance"],
+            ["Order Block (OB)", "Selected opposing candle/run prior to impulse", "Break of structure / displacement away", "Continuation reference expecting defense on pullback"],
+            ["Breaker Block (BB)", "Failed OB in a sweep-and-MSS swing sequence", "Swing sweep + displacement close through OB", "Analogue to IFVG, anchored to a candle run & swing structure rather than 3-candle wicks"]
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Avoid Double-Counting Confluence: Suppose a single sharp selloff both breaks a bullish FVG (creating a Bearish IFVG at 100–104) and breaks a bullish Order Block (creating a Bearish Breaker at 99–103). That shared 100–103 overlap refines the zone coordinates, but both labels describe the exact same bearish impulse—not two separate institutional orders."
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "icon": "check-square",
+      "title": "Pre-Trade 6-Gate IFVG Audit & Frequently Asked Questions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Run every candidate inverse fair value gap through the 6-gate audit below before risking capital, then review the direct Q&A reference covering common beginner and advanced edge cases."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is an inverse fair value gap (IFVG) in trading?",
+      "answer": "An inverse fair value gap (IFVG) is a completed three-candle Fair Value Gap (FVG) whose original support or resistance role fails under a stated breach rule—typically a completed candle close beyond its far boundary—turning the same saved price coordinates into an opposite-role reference on a later retest."
+    },
+    {
+      "question": "What is the difference between a bullish IFVG and a bearish IFVG?",
+      "answer": "A bullish IFVG starts as a bearish FVG that is breached upward by a close above its upper edge and is then studied as potential support from above. A bearish IFVG starts as a bullish FVG that is breached downward by a close below its lower edge and is then studied as potential resistance from below."
+    },
+    {
+      "question": "Does a wick through an FVG confirm an inverse fair value gap?",
+      "answer": "Not under the close-through convention taught in this chapter. A candle that wicks beyond the gap edge but closes back inside or on the original side (e.g., low 99, close 102 on a 100–104 bullish FVG) is only a probe. Specify separately whether your model uses wick, close-through, or full-body-outside rules."
+    },
+    {
+      "question": "What is the difference between a close-through and a full-body-outside IFVG?",
+      "answer": "A close-through requires only the closing price to finish beyond the far boundary (e.g., opening at 102 inside a 100–104 gap and closing at 99). A full-body-outside bar is stricter, requiring both the open and the close to sit beyond the boundary (e.g., opening at 99.5 and closing at 98)."
+    },
+    {
+      "question": "Where should I enter an IFVG trade: near edge, CE midpoint, or rejection close?",
+      "answer": "Each entry method carries a distinct tradeoff. A blind limit at the near edge or 50% Consequent Encroachment (CE) improves reward-to-risk and catches fast tags, while waiting for a lower-timeframe or same-timeframe rejection close confirms reaction at the cost of a slightly worse fill price and occasional missed entries."
+    },
+    {
+      "question": "Where do you place a stop loss on an IFVG setup, and how does it differ from invalidation?",
+      "answer": "A protective stop is an intrabar execution order placed beyond the far edge of the IFVG or beyond the swing that created the breach (e.g., 105 on a 100–104 bearish IFVG). Pattern invalidation under a closing-rule model occurs on a completed close back across the far edge (above 104). A wick to 105 can stop you out even if the candle closes at 103."
+    },
+    {
+      "question": "Why do random IFVGs in sideways consolidation fail so often?",
+      "answer": "During narrow consolidation, candles repeatedly cross small three-candle gaps in both directions without a higher-timeframe draw on liquidity or meaningful directional displacement. High-context IFVGs occur after a clear liquidity sweep (BSL or SSL run) and directional shift during active session windows."
+    },
+    {
+      "question": "Should you trade an IFVG if price never comes back to retest the zone?",
+      "answer": "If your trading plan defines the IFVG as a retest setup, a straight continuation move without revisiting the saved interval is strictly a no-trade case. Never retroactively invent a breakout fill at the breach close to turn a missed move into a logged winner."
+    },
+    {
+      "question": "How is an IFVG different from a Breaker Block or Order Block?",
+      "answer": "An FVG and IFVG are measured strictly from the outer wicks of a three-candle imbalance, whereas an Order Block and Breaker Block are anchored to a selected opposing candle or run of candles within a swing-and-break structure. They can overlap, but overlapping labels derived from the same price impulse do not count as two independent confirmations."
+    },
+    {
+      "question": "Can an IFVG be combined with liquidity sweeps, MSS, and Killzones?",
+      "answer": "Yes. Many practitioners require a prior liquidity sweep (such as taking out equal highs/lows), a local Market Structure Shift (MSS), alignment with higher-timeframe bias, and timing inside London or New York Killzones to filter out noisy mid-range inversions—while recognizing these filters narrow selection rather than guaranteeing outcomes."
+    }
+  ]
+}

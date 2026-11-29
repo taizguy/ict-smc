@@ -20,7 +20,7 @@ export interface LoadedChapterModule {
 }
 
 export const REBUILT_CONTENT_CHAPTER_IDS = new Set([
-  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 15, 16, 18, 33, 36, 45, 53, 55, 56, 57, 59, 60, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1023, 1024, 1031, 1034, 1064,
+  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 33, 36, 45, 53, 55, 56, 57, 59, 60, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1064,
 ]);
 
 const registry = new Map<number, LoadedChapterModule>();
@@ -676,6 +676,86 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             stableAnchor: sec.faqs?.length ? 'sick-sister-faq' : `rr-section-${i}`,
           })),
           quickAnswer: sickSisterDocument.quickAnswer,
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1025: {
+        const [{ ImbalanceRebalancingContent, ImbalanceRebalancingRelatedLinks }, { imbalanceRebalancingDates, imbalanceRebalancingDocument }] =
+          await Promise.all([
+            import('./ImbalanceRebalancingContent'),
+            import('../data/chapters/imbalanceRebalancingLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: ImbalanceRebalancingContent,
+          RelatedLinks: ImbalanceRebalancingRelatedLinks,
+          dates: imbalanceRebalancingDates,
+          tocSections: imbalanceRebalancingDocument.sections.map((sec, i) => ({
+            id: `1025.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.number === 9 ? 'imbalance-rebalancing-faq' : `rr-section-${i}`,
+          })),
+          quickAnswer: imbalanceRebalancingDocument.quickAnswer,
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1027: {
+        const [{ VolumeImbalanceContent, VolumeImbalanceRelatedLinks }, { volumeImbalanceDates, volumeImbalanceDocument }] =
+          await Promise.all([
+            import('./VolumeImbalanceContent'),
+            import('../data/chapters/volumeImbalanceLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: VolumeImbalanceContent,
+          RelatedLinks: VolumeImbalanceRelatedLinks,
+          dates: volumeImbalanceDates,
+          tocSections: volumeImbalanceDocument.sections.map((sec, i) => ({
+            id: `1027.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.number === 9 ? 'volume-imbalance-faq' : `rr-section-${i}`,
+          })),
+          quickAnswer: volumeImbalanceDocument.quickAnswer,
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 14: {
+        const [{ InverseFvgContent, InverseFvgRelatedLinks }, { inverseFvgDates, inverseFvgDocument }] =
+          await Promise.all([
+            import('./InverseFvgContent'),
+            import('../data/chapters/inverseFvgLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: InverseFvgContent,
+          RelatedLinks: InverseFvgRelatedLinks,
+          dates: inverseFvgDates,
+          tocSections: inverseFvgDocument.sections.map((sec, i) => ({
+            id: `14.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.number === 9 ? 'ifvg-faq' : `rr-section-${i}`,
+          })),
+          quickAnswer: inverseFvgDocument.quickAnswer,
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1036: {
+        const [{ PdArraysComparedContent, PdArraysComparedRelatedLinks }, { pdArraysComparedDates, pdArraysComparedDocument }] =
+          await Promise.all([
+            import('./PdArraysComparedContent'),
+            import('../data/chapters/pdArraysComparedLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: PdArraysComparedContent,
+          RelatedLinks: PdArraysComparedRelatedLinks,
+          dates: pdArraysComparedDates,
+          tocSections: pdArraysComparedDocument.sections.map((sec, i) => ({
+            id: `1036.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.number === 9 ? 'pd-arrays-compared-faq' : `rr-section-${i}`,
+          })),
+          quickAnswer: pdArraysComparedDocument.quickAnswer,
         };
         registry.set(chapterId, mod);
         return mod;

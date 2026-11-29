@@ -25,6 +25,7 @@ import {breakerBlockQuizzes} from './breakerBlockLesson';
 import {orderBlockQuizzes} from './orderBlockLesson';
 import {venomModelQuizzes} from './venomModelLesson';
 import {breadButterQuizzes} from './breadButterLesson';
+import {sickSisterQuizzes} from './sickSisterLesson';
 import {priceMovementQuizzes} from './priceMovementLesson';
 import type { TextbookChapter } from '../../types';
 import checkpoints from './checkpoints.json';
@@ -78,6 +79,7 @@ export function chapterQuiz(chapter: TextbookChapter): ChapterQuizQuestion[] {
   if(chapter.id===16)return breakerBlockQuizzes.map((q,i)=>rotate({...q,id:`breaker-16-v1-${i}`},i+1));
   if(chapter.id===45)return breadButterQuizzes.map((q,i)=>rotate({...q,id:`bread-butter-45-v1-${i}`},i+1));
   if(chapter.id===53)return venomModelQuizzes.map((q,i)=>rotate({...q,id:`venom-53-v1-${i}`},i+1));
+  if(chapter.id===57)return sickSisterQuizzes.map((q,i)=>rotate({...q,id:`sick-sister-57-v1-${i}`},i+1));
   if(chapter.id===1)return priceMovementQuizzes.map((q,i)=>rotate({...q,id:`price-movement-1-v1-${i}`},i+1));
   const reviewed2026 = (quizzes2026 as Record<string,Omit<ChapterQuizQuestion,'id'>[]>)[chapter.id];
   if(reviewed2026) return reviewed2026.map((q,i)=>rotate({...q,id:`mentorship2026-${chapter.id}-v1-${i}`},chapter.id+i));

@@ -56,6 +56,8 @@ import {venomModelDocument,venomModelSources,venomModelQuizzes,venomModelDates} 
 import {venomModelTranslations} from '../src/data/chapters/venomModelTranslations';
 import {breadButterDocument,breadButterSources,breadButterQuizzes,breadButterDates} from '../src/data/chapters/breadButterLesson';
 import {breadButterTranslations} from '../src/data/chapters/breadButterTranslations';
+import {sickSisterDocument,sickSisterSources,sickSisterQuizzes,sickSisterDates,sickSisterInterpretation} from '../src/data/chapters/sickSisterLesson';
+import {sickSisterTranslations} from '../src/data/chapters/sickSisterTranslations';
 import {priceMovementLesson,priceMovementSources,priceMovementQuizzes,priceMovementDates} from '../src/data/chapters/priceMovementLesson';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -108,6 +110,7 @@ const CHAPTER_COMPONENT_FILES: Record<number, string[]> = {
   53: ['src/components/VenomLessonContent.tsx', 'src/components/VenomVisual.tsx', 'src/components/VenomExtendedVisuals.tsx', 'src/components/VenomScene.tsx', 'src/utils/venomSceneRenderer.ts', 'src/utils/venomModelMath.ts'],
   55: ['src/components/SuspensionReaperContent.tsx', 'src/components/SuspensionReaperVisual.tsx', 'src/components/SuspensionReaperScene.tsx', 'src/utils/suspensionReaperSceneRenderer.ts'],
   56: ['src/components/RdrbContent.tsx', 'src/components/RdrbVisual.tsx', 'src/components/RdrbScene.tsx', 'src/components/rdrbSceneRenderer.ts'],
+  57: ['src/components/SickSisterLessonContent.tsx', 'src/components/SickSisterVisuals.tsx', 'src/components/SickSisterScene.tsx', 'src/utils/sickSisterSceneRenderer.ts', 'src/utils/sickSisterMath.ts'],
   59: ['src/components/PdArrayContent.tsx', 'src/components/PdArrayVisual.tsx', 'src/components/PdArrayScene.tsx', 'src/utils/pdArraySceneRenderer.ts'],
   1010: ['src/components/StructureDocumentContent.tsx', 'src/components/StructureVisual.tsx'],
   60: ['src/components/TurtleSoupContent.tsx', 'src/components/TurtleSoupVisual.tsx', 'src/components/TurtleSoupScene.tsx'],
@@ -176,6 +179,7 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
   if(chapter.id===53){visit(venomModelDocument);visit(venomModelSources);visit(venomModelQuizzes);visit(venomModelDates);}
   if(chapter.id===55){visit(suspensionReaperDocument);visit(suspensionReaperSources);visit(suspensionReaperQuizzes);visit(suspensionReaperDates);}
   if(chapter.id===56){visit(rdrbDocument);visit(rdrbSources);visit(rdrbQuizzes);visit(rdrbDates);}
+  if(chapter.id===57){visit(sickSisterDocument);visit(sickSisterSources);visit(sickSisterQuizzes);visit(sickSisterDates);visit(sickSisterInterpretation);}
   if(chapter.id===59){visit(pdArrayDocument);visit(pdArraySources);visit(pdArrayQuizzes);visit(pdArrayDates);}
   if(chapter.id===7){visit(swingDocument);visit(swingSources);visit(swingQuizzes);visit(swingDates);}
   if(chapter.id===1010){visit(structureDocument);visit(structureSources);visit(structureQuizzes);visit(structureDates);visit(structureReviewScope);visit(structureInterpretation);}
@@ -247,6 +251,7 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
  writeDedupedOverrides('order-blocks-ob-and-mitigation', 'order-block-overrides.json', orderBlockTranslations);
  writeDedupedOverrides('the-ict-venom-model-five-stage-delivery', 'venom-model-overrides.json', venomModelTranslations);
  writeDedupedOverrides('core-content-month-9-consolidations-and-bread-and-butter', 'bread-butter-overrides.json', breadButterTranslations);
+ writeDedupedOverrides('sick-sister-strategy-and-double-purge-framework', 'sick-sister-overrides.json', sickSisterTranslations);
  writeDedupedOverrides('what-is-a-swing-the-atom-of-structure', 'swing-overrides.json', swingTranslations);
  const silverBase=Object.assign({},JSON.parse(fs.readFileSync(path.join(output,'shared.json'),'utf8')),common,lessonParts.find(p=>p.slug==='silver-bullet-model')!.catalog);
  fs.writeFileSync(path.join(output,'silver-lesson-overrides.json'),JSON.stringify(Object.fromEntries(Object.entries(silverLessonTranslations).filter(([key,value])=>silverBase[key]!==value)))+'\n');

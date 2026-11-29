@@ -60,6 +60,8 @@ import { VenomLessonContent, VenomRelatedLinks } from '../src/components/VenomLe
 import { venomModelDates, venomModelDocument } from '../src/data/chapters/venomModelLesson';
 import { BreadButterLessonContent, BreadButterRelatedLinks } from '../src/components/BreadButterLessonContent';
 import { breadButterDates, breadButterDocument } from '../src/data/chapters/breadButterLesson';
+import { SickSisterLessonContent, SickSisterRelatedLinks } from '../src/components/SickSisterLessonContent';
+import { sickSisterDates, sickSisterDocument } from '../src/data/chapters/sickSisterLesson';
 
 registerChapterModule(1064, { Content: SilverLessonContent, dates: silverLessonDates });
 registerChapterModule(9, {
@@ -307,4 +309,15 @@ registerChapterModule(45, {
     stableAnchor: sec.faqs?.length ? 'bread-butter-faq' : `rr-section-${i}`,
   })),
   quickAnswer: breadButterDocument.quickAnswer,
+});
+registerChapterModule(57, {
+  Content: SickSisterLessonContent,
+  RelatedLinks: SickSisterRelatedLinks,
+  dates: sickSisterDates,
+  tocSections: sickSisterDocument.sections.map((sec, i) => ({
+    id: `57.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.faqs?.length ? 'sick-sister-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: sickSisterDocument.quickAnswer,
 });

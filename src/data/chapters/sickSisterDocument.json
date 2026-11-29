@@ -517,15 +517,16 @@
           "heading": "The consolidation example: a catch-up possibility",
           "paragraphs": [
             "In the reviewed example, Dow takes both selected highs, ES takes one, and Nasdaq takes neither. Rather than automatically selling the weakest index, ICT studies Nasdaq after it trades into a selected discount area containing an order-block/FVG reference. The example then seeks nearer buy-side references; it does not require catching the highest possible target.",
-            "The lesson discusses market condition, time and entry location together. It explicitly does not mean buying immediately just because another index has moved higher. A later catch-up can fail, and a divergence can disappear. Keep the range, comparison points, entry condition and invalidation fixed before replay."
+            "The lesson discusses market condition, time and entry location together. It explicitly does not mean buying immediately just because another index has moved higher. A later catch-up can fail, and a divergence can disappear. Keep the range, comparison points, entry condition and invalidation fixed before replay. Do not claim twice the velocity, zero adverse movement or a guaranteed improvement in profit factor."
           ]
         },
         {
           "code": "Reference Note 57.3",
           "heading": "Two-sided sweeps: a separate research specification",
           "paragraphs": [
-            "Double Purge is a descriptive label used in these notes for movement beyond both sides of a selected range. A precise official originating lecture for that label and a fixed five-minute execution sequence has not been verified. Keep it separate from the sourced Sick Sister example.",
-            "Mark the range before revealing the next candles. Record which boundary is crossed first, whether a wick or close counts, the time between crossings and what happens after the second crossing. Preserve cases that continue, consolidate or reverse. Two sweeps cannot establish that all breakout traders were liquidated or that the entire order book was cleared."
+            "Double Purge is a descriptive label used in these notes for movement beyond both sides of a selected range. A precise official originating lecture for that label and the previous five-minute execution sequence has not been verified. Keep it separate from the sourced Sick Sister example.",
+            "Mark the range before revealing the next candles. Record which boundary is crossed first, whether a wick or close counts, the time between crossings and what happens after the second crossing. Preserve cases that continue, consolidate or reverse. Two sweeps cannot establish that all breakout traders were liquidated or that the entire order book was cleared.",
+            "If you test a displacement/FVG entry afterward, identify it as your selected research variation. Specify order expiry, invalidation, transaction costs and unfilled orders before evaluating the result. The second sweep alone is not confirmation of a profitable reversal."
           ]
         }
       ]

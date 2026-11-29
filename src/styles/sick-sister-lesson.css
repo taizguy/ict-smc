@@ -151,11 +151,11 @@ html[data-theme='dark'] .ss71-document {
 }
 
 .ss71-document h2 {
-  font-family: var(--font-sans);
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.025em;
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
   color: var(--ss71-ink);
   margin: 0;
   text-wrap: balance;
@@ -221,7 +221,7 @@ html[data-theme='dark'] .ss71-document {
 
 .ss71-extract-formula {
   display: block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.9rem;
   padding: 0.55rem 0.8rem;
   border-radius: 8px;
@@ -727,7 +727,7 @@ html[data-theme='dark'] .ss71-check-btn[aria-pressed='true'] .ss71-check-box {
 .ss71-bar-fill.is-laggard { background: var(--ss71-coral); }
 
 @media (max-width: 640px) {
-  .ss71-document h2 { font-size: 24px; }
+  .ss71-document h2 { font-size: 28px; }
   .ss71-3d-wrap { height: 290px; }
   .ss71-trio-row { grid-template-columns: 82px 1fr 94px; gap: 0.45rem; font-size: 0.8rem; }
 }

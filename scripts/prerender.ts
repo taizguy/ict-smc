@@ -70,6 +70,9 @@ const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '..');
 const distDir = path.resolve(projectRoot, process.env.PRERENDER_OUT_DIR || 'dist');
 const templatePath = path.resolve(distDir, 'index.html');
+const publishedChapterCount = activeCurriculumChapters.filter(c => c.status === 'published').length;
+const masoodLectureCount = masoodPlaylistsData.reduce((sum, p) => sum + p.lectures.length, 0);
+const masoodPlaylistCount = masoodPlaylistsData.length;
 
 // These files share the exact geometry used in the lesson's interactive scenes.
 const fvgImageDir = path.join(distDir, 'images/lessons');
@@ -175,9 +178,7 @@ function escapeHtml(val: unknown): string {
 }
 
 function generatePrerenderedHtml(meta: RouteMeta): string {
-  const chapterCount = activeCurriculumChapters.filter(c=>c.status==='published').length;
-  const lectureCount = masoodPlaylistsData.reduce((sum, p) => sum + p.lectures.length, 0);
-  let html = templateHtml.replace(/\b57(?=[- ](?:chapter|Chapter|CHAPTER))/g, String(chapterCount)).replace(/\b52(?=[- ](?:Abdullah|lecture|Lecture|LECTURE|Masterclass|masterclass))/g, String(lectureCount));
+  let html = templateHtml;
 
   html = html.replace('</head>', '<meta name="learnsmc-prerendered" content="true" /></head>');
   const verification = process.env.GOOGLE_SITE_VERIFICATION;
@@ -324,7 +325,7 @@ function generatePrerenderedHtml(meta: RouteMeta): string {
     }
   }
 
-  return html.replace(/\b57(?=[- ](?:chapter|Chapter|CHAPTER))/g, String(chapterCount)).replace(/\b52(?=[- ](?:Abdullah|lecture|Lecture|LECTURE|Masterclass|masterclass))/g, String(lectureCount));
+  return html;
 }
 
 // -------------------------------------------------------------
@@ -342,7 +343,7 @@ const homePage: RouteMeta = {
   description: 'Study ICT and Smart Money Concepts with free trading lessons, Abdullah Masood video notes, chart exercises and risk education.',
   canonical: 'https://learnsmc.xyz/',
   heading: 'ICT & SMC Institutional Trading Academy',
-  subheading: 'Master algorithmic price delivery, fair value gaps, order blocks, and market liquidity through 57 codified chapters and 52 Abdullah Masood masterclasses.',
+  subheading: `Master algorithmic price delivery, fair value gaps, order blocks, and market liquidity through ${publishedChapterCount} codified chapters and ${masoodLectureCount} Abdullah Masood masterclasses.`,
   badge: 'Institutional Curriculum · Open Access Codex',
   bodyHtml: `
     <section style="margin-bottom: 2.5rem;">
@@ -354,12 +355,12 @@ const homePage: RouteMeta = {
       </p>
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem;">
         <div style="background: rgba(34,59,53,0.03); border: 1px solid rgba(34,59,53,0.08); border-radius: 8px; padding: 1.25rem;">
-          <h3 style="font-size: 1.1rem; color: #23796d; margin-top: 0; margin-bottom: 0.5rem;">57 Digital Textbook Chapters</h3>
+          <h3 style="font-size: 1.1rem; color: #23796d; margin-top: 0; margin-bottom: 0.5rem;">${publishedChapterCount} Digital Textbook Chapters</h3>
           <p style="color: #4f5d75; font-size: 0.85rem; line-height: 1.5; margin-bottom: 1rem;">From auction theory and limit order books to complex algorithmic delivery models.</p>
-          <a href="/curriculum/" style="color: #705692; text-decoration: none; font-weight: 600; font-size: 0.85rem;">Browse 57 Chapters &rarr;</a>
+          <a href="/curriculum/" style="color: #705692; text-decoration: none; font-weight: 600; font-size: 0.85rem;">Browse ${publishedChapterCount} Chapters &rarr;</a>
         </div>
         <div style="background: rgba(34,59,53,0.03); border: 1px solid rgba(34,59,53,0.08); border-radius: 8px; padding: 1.25rem;">
-          <h3 style="font-size: 1.1rem; color: #23796d; margin-top: 0; margin-bottom: 0.5rem;">52 Abdullah Masood Masterclasses</h3>
+          <h3 style="font-size: 1.1rem; color: #23796d; margin-top: 0; margin-bottom: 0.5rem;">${masoodLectureCount} Abdullah Masood Masterclasses</h3>
           <p style="color: #4f5d75; font-size: 0.85rem; line-height: 1.5; margin-bottom: 1rem;">Curated video lectures, timestamped breakdown notes, and mechanical checklists.</p>
           <a href="/masood/" style="color: #705692; text-decoration: none; font-weight: 600; font-size: 0.85rem;">Explore Masood Academy &rarr;</a>
         </div>
@@ -411,8 +412,8 @@ const legalPages: RouteMeta[] = [
         <p style="margin-bottom: 1rem; line-height: 1.7; color: #435b50;">
           LearnSMC was founded to bridge the divide between predatory retail trading lore and genuine institutional auction delivery.
           Historically, Inner Circle Trader (ICT) concepts and Smart Money Concepts (SMC) have been obscured behind expensive paywalls,
-          unverified signal services, and misleading affiliate schemes. LearnSMC publishes a peer-reviewed, free-for-life 57-chapter curriculum
-          alongside 52 comprehensive Abdullah Masood masterclass breakdowns.
+          unverified signal services, and misleading affiliate schemes. LearnSMC publishes a peer-reviewed, free-for-life ${publishedChapterCount}-chapter curriculum
+          alongside ${masoodLectureCount} comprehensive Abdullah Masood masterclass breakdowns.
         </p>
       </section>
       <section style="margin-bottom: 2rem;">
@@ -569,10 +570,10 @@ const legalPages: RouteMeta[] = [
 const curriculumHubPage: RouteMeta = {
   url: 'https://learnsmc.xyz/curriculum/',
   outputPath: 'curriculum/index.html',
-  title: 'ICT & SMC Academy — 57-Chapter Institutional Trading Curriculum | LearnSMC',
-  description: 'Explore the complete 57-chapter institutional trading curriculum covering Market Structure, Liquidity Sweeps, Fair Value Gaps, PO3, and Algorithmic Execution.',
+  title: `ICT & SMC Academy — ${publishedChapterCount}-Chapter Institutional Trading Curriculum | LearnSMC`,
+  description: `Explore the complete ${publishedChapterCount}-chapter institutional trading curriculum covering Market Structure, Liquidity Sweeps, Fair Value Gaps, PO3, and Algorithmic Execution.`,
   canonical: 'https://learnsmc.xyz/curriculum/',
-  heading: 'The 57-Chapter Institutional Curriculum',
+  heading: `The ${publishedChapterCount}-Chapter Institutional Curriculum`,
   subheading: 'Study ICT and Smart Money Concepts with free lessons, original diagrams and chart exercises. Start with market foundations, then learn structure, liquidity and price patterns at your own pace.',
   badge: 'Complete Syllabus Overview',
   bodyHtml: `
@@ -600,18 +601,18 @@ const curriculumHubPage: RouteMeta = {
 const masoodHubPage: RouteMeta = {
   url: 'https://learnsmc.xyz/masood/',
   outputPath: 'masood/index.html',
-  title: 'Trader Abdullah Masood Academy — 52 Masterclasses | LearnSMC',
-  description: 'Study Trader Abdullah Masood complete 52-lecture institutional curriculum on ICT and Smart Money Concepts with video timestamps and notes.',
+  title: `Trader Abdullah Masood Academy — ${masoodLectureCount} Masterclasses | LearnSMC`,
+  description: `Study Trader Abdullah Masood complete ${masoodLectureCount}-lecture institutional curriculum on ICT and Smart Money Concepts with video timestamps and notes.`,
   canonical: 'https://learnsmc.xyz/masood/',
   heading: 'Trader Abdullah Masood Mentorship Academy',
-  subheading: '52 Masterclasses, Golden Rules, Algorithmic Bias Calculator, and Animated Explainers.',
+  subheading: `${masoodLectureCount} Masterclasses, Golden Rules, Algorithmic Bias Calculator, and Animated Explainers.`,
   badge: 'Masterclass Archive',
   bodyHtml: `
     <section style="margin-bottom: 2rem;">
       <h2 style="font-size: 1.4rem; color: #121c32; margin-bottom: 0.75rem;">Mentorship Curriculum</h2>
       <p style="line-height: 1.7; color: #435b50; margin-bottom: 1.5rem;">
         Trader Abdullah Masood has distilled complex institutional algorithmic mechanics into crystal-clear, actionable rules.
-        Browse all 6 playlist series covering Beginner Foundations, Gold Legacy, Core ICT Mentorship, Advanced Market Geometry, and Live Trade Breakdowns.
+        Browse all ${masoodPlaylistCount} playlist series covering Beginner Foundations, Gold Legacy, Core ICT Mentorship, Advanced Market Geometry, and Live Trade Breakdowns.
       </p>
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
         <a href="/masood/animations/" style="background: rgba(34,59,53,0.04); border: 1px solid rgba(34,59,53,0.08); border-radius: 8px; padding: 1rem; text-decoration: none; color: inherit;">
@@ -667,7 +668,7 @@ const masoodSubPages: RouteMeta[] = [
     url: 'https://learnsmc.xyz/masood/golden-rules/',
     outputPath: 'masood/golden-rules/index.html',
     title: 'Golden Trading Rules — Trader Abdullah Masood | LearnSMC',
-    description: 'Non-negotiable institutional execution and risk management rules distilled from 52 Abdullah Masood masterclasses.',
+    description: `Non-negotiable institutional execution and risk management rules distilled from ${masoodLectureCount} Abdullah Masood masterclasses.`,
     canonical: 'https://learnsmc.xyz/masood/golden-rules/',
     heading: 'The Golden Rules of Institutional Execution',
     subheading: 'Essential risk parameters, psychological frameworks, and trade management rules.',
@@ -851,7 +852,7 @@ const workbenchTools: RouteMeta[] = [
     heading: 'Mastery Profile & Operator Diagnostics',
     subheading: 'Track curriculum completion, test scores, and institutional skill readiness.',
     badge: 'Diagnostics',
-    bodyHtml: '<p style="line-height: 1.7; color: #435b50;">Verify your mastery across 57 curriculum chapters and track your progression from Novice to Certified Institutional Operator.</p>'
+    bodyHtml: `<p style="line-height: 1.7; color: #435b50;">Verify your mastery across ${publishedChapterCount} curriculum chapters and track your progression from Novice to Certified Institutional Operator.</p>`
   },
   {
     url: 'https://learnsmc.xyz/tools/delivery-suite/',
@@ -1253,7 +1254,7 @@ const profileRoadmapRoute: RouteMeta = {
         <li><strong>Level 2:</strong> Energetic Displacement, Fair Value Gaps & Dealing Range (Chapters 9 - 14)</li>
         <li><strong>Level 3:</strong> Institutional PD Arrays, Breakers & Mitigation Blocks (Chapters 15 - 18)</li>
         <li><strong>Level 4:</strong> Time, Killzones & Daily/Weekly Profiles (Chapters 19 - 21)</li>
-        <li><strong>Level 5:</strong> 2026 Smart Money Concepts, ATH Alchemy & Trinity Rules (Chapters 22 - 57)</li>
+        <li><strong>Level 5:</strong> 2026 Smart Money Concepts, ATH Alchemy & Trinity Rules (Chapters 22 - ${publishedChapterCount})</li>
       </ul>
       <p style="font-size: 0.85rem; color: #4f5d75;">
         Test your readiness across these levels in the <a href="/tools/profile/exams/" style="color: #25734f;">Mastery Diagnostic Exams</a>.
@@ -1498,7 +1499,7 @@ allRoutes.push(...glossaryCategoryRoutes);
 allRoutes.push(...glossaryConceptRoutes);
 allRoutes.push(...deepSubConceptRoutes);
 
-// 6. Process All 53 Chapters at Canonical /learn/:slug/
+// 6. Process All Published Chapters at Canonical /learn/:slug/
 for (const ch of textbookChapters) {
   const chapterRoute: RouteMeta = {
     url: getLessonCanonicalUrl(ch.slug),
@@ -1620,7 +1621,7 @@ const notFoundPage: RouteMeta = {
   url: 'https://learnsmc.xyz/404',
   outputPath: '404.html',
   title: '404 - Module Not Found | LearnSMC',
-  description: 'The requested trading module, chapter, or workbench tool does not exist. Explore the 57-chapter institutional curriculum on LearnSMC.',
+  description: `The requested trading module, chapter, or workbench tool does not exist. Explore the ${publishedChapterCount}-chapter institutional curriculum on LearnSMC.`,
   canonical: 'https://learnsmc.xyz/404',
   heading: 'HTTP 404 // Module Not Found',
   subheading: 'The requested path does not match any published ICT textbook chapter or workbench tool.',
@@ -1633,7 +1634,7 @@ const notFoundPage: RouteMeta = {
       </p>
       <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
         <a href="/curriculum/" style="display: inline-block; padding: 0.75rem 1.5rem; background: #2453ef; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 0.9rem;">
-          View 57 Curriculum Chapters &rarr;
+          View ${publishedChapterCount} Curriculum Chapters &rarr;
         </a>
         <a href="/" style="display: inline-block; padding: 0.75rem 1.5rem; background: rgba(34,59,53,0.06); color: #4f5d75; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 0.9rem; border: 1px solid rgba(34,59,53,0.12);">
           Return to Homepage
@@ -1730,7 +1731,7 @@ const chapterRootHtml = `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Curriculum — 57 Chapters | LearnSMC</title>
+    <title>Curriculum — ${publishedChapterCount} Chapters | LearnSMC</title>
     <link rel="canonical" href="https://learnsmc.xyz/curriculum/" />
     <meta http-equiv="refresh" content="0; url=/curriculum/" />
     <script>window.location.replace('/curriculum/');</script>

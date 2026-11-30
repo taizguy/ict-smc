@@ -94,7 +94,7 @@ export const studyTopics: Record<string, string> = {
   "/masood/lectures/masood-db-12/": "Algorithmic Price Delivery Continuum",
   "/masood/lectures/masood-db-13/": "Liquidity & Inefficiency: Bias Study",
   "/masood/lectures/masood-db-14/": "Lower-Timeframe Entry Conditions",
-  "/masood/lectures/masood-db-15/": "SMT Divergence: Smart Money Technique",
+  "/masood/lectures/masood-db-15/": "Cross-Market Liquidity & SMT Divergence",
   "/masood/lectures/masood-db-16/": "Market Traps & Inducement",
   "/masood/lectures/masood-db-17/": "Tape Reading: Observations & Limits",
   "/masood/lectures/masood-db-18/": "Market Prediction Claims: Study Notes",

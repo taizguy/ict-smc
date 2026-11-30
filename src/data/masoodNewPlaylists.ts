@@ -40,6 +40,7 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         ],
         practicalExercise: 'Write down your personal Operator Manifesto: list your 3 absolute trading rules and sign it in your physical trading journal.',
         bilingualNotes: 'Trader ki zehniyat (mindset) aur operator philosophy ka mukammal sabaq.',
+        practitionerNote: "Adopting an operator mindset across NAS100, XAUUSDT, and BTCUSDT forced me to treat trading sessions like scheduled aviation pre-flight checks rather than entertainment. Before 08:30 New York time, I open my chart, mark the prior session highs and lows, set my hard daily drawdown limit on the prop-firm dashboard, and refuse to touch the keyboard until the 09:30 cash open settles. Once I enter a clean Fair Value Gap retest inside an active killzone, my structural invalidation point—the candle body close through the opposing swing—is already wired into a bracket order. If price breaks that boundary, I accept the 0.5 percent stop calmly and record the screenshot in my journal without venting in group chats or doubling up to get even. On slow mid-morning consolidation sessions when NAS100 drifts sideways inside a 25-point box, staying completely flat is part of the job rather than wasted screen time. An operator routine becomes invalid the moment I start checking charts outside my killzone hours out of boredom or altering risk parameters mid-trade. The execution trap traders fall into is treating live markets as a source of daily adrenaline, firing impulsive market clicks between clean setups until small preventable scratches erode an entire week of disciplined gains.",
         animationType: 'godfather_laws'
       },
       {
@@ -69,7 +70,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
           'Moving stop loss further away to "give the trade room to breathe".'
         ],
         practicalExercise: 'Execute 5 consecutive trading days in complete digital isolation without checking any social media or chat channels until 5:00 PM.',
-        bilingualNotes: 'Khamoshi ki taaqat aur capital ko bachane ka institutional tareeqa.'
+        bilingualNotes: 'Khamoshi ki taaqat aur capital ko bachane ka institutional tareeqa.',
+        practitionerNote: "Closing every Discord server, Telegram channel, and X feed from 08:15 until 11:30 New York time transformed how cleanly I honor structural invalidation on NAS100 and XAUUSDT. Whenever I used to announce a long position on MNQ or BTCUSDT in a chat room while price drifted back toward my entry Fair Value Gap, my ego got entangled with the position. Instead of accepting a clean 15-point invalidation when a 5-minute candle body closed cleanly below the protected swing low, I caught myself hoping for a bounce or sliding the stop wider just to avoid admitting a loss publicly. In silence, a trade is purely an objective chart test: either the liquidity sweep holds and price expands toward the opposing session high, or the structural level fails and my automated bracket exits at my predefined 0.5 percent risk cap. After exiting, I log both the entry and exit screenshots in my private journal before checking any outside commentary. An execution process breaks down—and becomes invalid for live capital—the moment external opinions override my pre-session chart levels. The trap traders fall into is polling peer chats during drawdown, turning a small mechanical stop-out into a stubborn, oversized losing hold.",
       },
       {
         id: 'masood-gf-3',
@@ -98,6 +100,7 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
           'Trading with money you cannot afford to lose.'
         ],
         practicalExercise: 'Calculate your maximum allowable consecutive losing streak under 0.5% risk vs 2% risk, and note how peace of mind scales with conservative sizing.',
+        practitionerNote: "Structuring prop-firm evaluations and funded accounts on NAS100 and XAUUSDT taught me that account survival matters far more than passing Phase 1 in forty-eight hours. Most funded programs enforce a strict 4 to 5 percent daily loss cap and an 8 to 10 percent trailing or static max drawdown. When I used to risk 2 percent per setup on NQ, just two bad morning sessions left me fighting from deep drawdown with shrinking psychological room. Dropping risk down to 0.5 percent per trade on MNQ micro contracts immediately gave me a wide cushion: even four consecutive structural stop-outs leave me down only 2 percent, well inside prop boundaries. My session risk plan is invalidated—and my platform circuit breaker triggers automatically—after two consecutive losses or a 1 percent daily dip, forcing a full shutdown until the next New York killzone. On XAUUSDT and BTCUSDT, where overnight gaps and spread spikes happen fast, I also flatten positions before rollover and maintain personal living reserves outside my trading balance. The execution trap traders fall into is treating challenge fees as lottery tickets, risking 3 percent per click on rushed setups and breaching trailing drawdown before their actual edge can play out.",
         animationType: 'prop_drawdown'
       },
       {
@@ -126,7 +129,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
           'Sitting in front of 1-minute candlestick charts for 10 hours straight.',
           'Trading while sleep-deprived or caffeinated to the point of anxiety.'
         ],
-        practicalExercise: 'Incorporate a 30-minute outdoor walk before the 08:30 AM NY pre-market prep for 7 consecutive days. Note improvements in decision clarity.'
+        practicalExercise: 'Incorporate a 30-minute outdoor walk before the 08:30 AM NY pre-market prep for 7 consecutive days. Note improvements in decision clarity.',
+        practitionerNote: "Comparing my journal notes on days when I slept five hours and stared straight at BTCUSDT all night against days when I slept seven hours and walked outdoors before the 08:30 New York open showed a stark contrast in chart clarity. Sleep deprivation and screen fatigue create phantom patterns on 1-minute NAS100 and XAUUSDT candles: tiny overlapping wicks inside mid-range chop start looking like clean Fair Value Gaps, and patience evaporates during the first twenty minutes after the 09:30 cash open. On days when I finish a thirty-minute walk before pre-market prep, hydrate, respect my prop-firm drawdown rules, and step completely away from monitors during the 12:00 to 13:15 New York lunch lull, I notice immediately when price has not swept a pre-market high or low yet and comfortably wait for real 15-minute body-close displacement. My own trading readiness becomes invalid the moment I feel physical restlessness, rush pre-market calendar checks, or sit at the desk exhausted after late-night crypto watching; on those mornings, I limit myself to paper-logging only and skip live execution completely. The execution trap traders fall into is treating ten hours of continuous screen time as productivity, burning mental discipline on low-volume noise before the highest-quality killzone setup even forms."
       },
       {
         id: 'masood-gf-5',
@@ -156,7 +160,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
           'Opening TradingView at 09:29 AM and rushing into a position without HTF context.',
           'Ignoring scheduled news announcements that cause 100-point slippage.'
         ],
-        practicalExercise: 'Follow the 4-step morning prep checklist for every session this week, writing down key levels in your pre-market journal template.'
+        practicalExercise: 'Follow the 4-step morning prep checklist for every session this week, writing down key levels in your pre-market journal template.',
+        practitionerNote: "Following a repeatable pre-market routine between 07:30 and 09:30 New York time eliminates ninety percent of rushed opening-bell mistakes on NAS100, XAUUSDT, and EURUSD. At 07:30, I check ForexFactory for Red Folder releases at 08:30, 10:00, or 14:00 so I never get blindsided by spread spikes. At 08:00, I mark four clean reference lines—the 00:00 Midnight Open, Asian High and Low, and Previous Day High and Low—and check DXY alignment on the 1-hour chart. Rather than staring continuously at 1-minute ticks, I place TradingView alerts just beyond those Asian and London boundaries and wait patiently through the 08:30 release and the first five minutes of the 09:30 NYSE open. Once an alert triggers a sweep and the 5-minute or 15-minute chart prints clean body displacement with a Fair Value Gap, I rest a limit order with structural invalidation anchored behind the sweep swing. My morning plan is invalidated if 09:30 opens straight into dual-sided whipsaws across both pre-market boundaries without body-close follow-through. The execution trap traders fall into is launching TradingView at 09:29 without higher-timeframe levels, guessing direction off the first fast 1-minute bar."
       },
       {
         id: 'masood-gf-6',
@@ -184,7 +189,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
           'Taking boredom trades on 1-minute charts when higher timeframe is consolidating.',
           'Doubling lot size after a loss to make it back before lunch.'
         ],
-        practicalExercise: 'Intentionally spend 1 full market session doing paper-logging only without taking a single trade, observing your emotional urges to click.'
+        practicalExercise: 'Intentionally spend 1 full market session doing paper-logging only without taking a single trade, observing your emotional urges to click.',
+        practitionerNote: "Learning to sit comfortably in silence without placing a trade for two or three straight sessions is the hardest discipline to build on NAS100, XAUUSDT, and BTCUSDT. Early in my journaling, I noticed that whenever two calm days passed without an A-grade liquidity sweep inside the 09:30 to 11:30 New York killzone, I felt a subtle itch to prove I was still active—forcing marginal 1-minute setups in the middle of yesterday's range. Shifting my scorecard so that a zero-trade day inside sloppy consolidation earns full marks in my journal changed everything. When NAS100 stays trapped inside the Asian range or sweeps both highs and lows without 15-minute body displacement, cash is my strongest position because prop-firm trailing drawdown rewards capital defense over constant activity. Any potential setup is invalidated immediately if I notice emotional urgency, boredom, or frustration over a prior 0.5 percent stop-out driving my desire to click buy or sell, or if structural invalidation on the 5-minute chart breaks cleanly. The execution trap traders fall into is confusing screen hours with obligation—forcing low-conviction trades during quiet regimes simply because they sat down at the desk expecting action every morning."
       },
       {
         id: 'masood-gf-7',
@@ -213,7 +219,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
           'Assuming price moves because of "buyers and sellers" rather than algorithmic pricing.'
         ],
         practicalExercise: 'Mark all obvious double tops and double bottoms on US100. Watch how often price pierces them by 5-15 handles and violently reverses.',
-        animationType: 'seek_and_destroy'
+        animationType: 'seek_and_destroy',
+        practitionerNote: "Mapping who is trapped before touching an order ticket keeps me on the right side of liquidity sweeps on NAS100, XAUUSDT, and BTCUSDT. Whenever I spot textbook horizontal resistance, clean equal highs, or a heavily watched retail trendline on a 15-minute chart, I assume resting buy stops and breakout orders sit stacked just above that line. Rather than clicking buy on the first tick above resistance, I set an alert past the equal highs and wait to see how 5-minute candle bodies react after clearing those stops. If price spikes 10 to 20 points above the double top on NAS100, absorbs the stop cluster, and immediately closes a strong bearish body back below the level leaving a Fair Value Gap, the trapped-buyer context aligns cleanly with a short entry. That sweep-and-reversal thesis is invalidated if consecutive 15-minute candle bodies close decisively above the swept highs and hold above on a retest, confirming genuine continuation rather than a raid. The execution trap traders fall into is buying obvious breakouts directly into resting Buy-Side Liquidity or tucking stop losses right behind clean equal lows where sweeps routinely hunt."
       },
       {
         id: 'masood-gf-8',
@@ -241,7 +248,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
           'Risking variable amounts (e.g. 1% on one trade, 5% on the next).',
           'Closing winning trades prematurely while letting losing trades run.'
         ],
-        practicalExercise: 'Use a spreadsheet to compare hypothetical fixed +2.5R wins and −1R losses at an assumed 45% win rate: expectancy is +0.575R before costs. Then compare that assumption with a recorded sample; a small simulation does not establish future compounding or profitability.'
+        practicalExercise: 'Use a spreadsheet to compare hypothetical fixed +2.5R wins and −1R losses at an assumed 45% win rate: expectancy is +0.575R before costs. Then compare that assumption with a recorded sample; a small simulation does not establish future compounding or profitability.',
+        practitionerNote: "Switching my mindset from chasing big single-day payouts to tracking 50-trade blocks of realized R-multiples cured my inconsistent sizing on NAS100, XAUUSDT, and BTCUSDT. A gambler looks at a 15-minute setup and asks how much money can be made before lunch, risking 3 percent on one click and 0.5 percent on the next depending on mood. As a disciplined operator, I keep risk fixed at exactly 0.5 percent per trade on prop accounts using MNQ micro contracts, anchor every target to the nearest opposing 1-hour liquidity pool at 1:2 or 1:3 minimum reward-to-risk, and log every entry and exit in my weekend spreadsheet. Even during a completely normal four-trade drawdown, keeping risk uniform ensures my account survives comfortably without threatening prop drawdown limits. My operating edge becomes invalid—and requires halting live execution immediately—if my weekend review shows inconsistent lot sizing, early exits on winners below 1R, or moving structural stops wider after entry. The execution trap traders fall into is cutting valid winners at +0.6R out of fear while letting broken trades hit full stop, destroying long-term expectancy."
       },
       {
         id: 'masood-gf-9',
@@ -278,6 +286,7 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         ],
         practicalExercise: 'Print or screenshot the 10 Sanctum Rules and place them beside your trading monitor.',
         bilingualNotes: 'Sanctum Charter ke 10 zaroori usool jo har kamyab trader ke liye lazmi hain.',
+        practitionerNote: "Keeping these ten lifetime rules printed beside my NAS100 and XAUUSDT desk turns abstract discipline into daily guardrails that protect funded capital over years rather than weeks. In live execution, Rules 2 through 5 work together as a unified filter: I check the Daily Draw on Liquidity first, anchor intraday Premium and Discount to the 00:00 New York Midnight Open, restrict entries to the 08:30 to 11:30 New York killzone, and enforce a hard two-trade daily cap. Whenever two trades hit structural invalidation—defined clearly by a candle body closing beyond the entry Fair Value Gap and swing extreme—I lock my broker platform immediately rather than averaging down or switching to BTCUSDT at night to chase losses. Each Friday, logging every mistake honestly and withdrawing a portion of realized funded profits keeps my trading account grounded as a business rather than a scoreboard. This charter becomes invalid only when I treat any single rule as optional during an emotional spike. The execution trap traders fall into is mastering technical entries on NAS100, building steady profits for three weeks, and then violating Rules 5 and 6 during ten reckless minutes of over-leveraged tilt.",
         animationType: 'godfather_laws'
       }
     ]
@@ -311,7 +320,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         ],
         tradingChecklist: ['Is price currently at a Discount/Premium FVG?', 'Are you feeling FOMO or calm patient discipline?'],
         commonMistakes: ['Entering at the top of a candle out of fear that price will never return.'],
-        practicalExercise: 'Whenever you feel the urge to click FOMO, force yourself to wait 3 full minutes. Notice how the impulse fades.'
+        practicalExercise: 'Whenever you feel the urge to click FOMO, force yourself to wait 3 full minutes. Notice how the impulse fades.',
+        practitionerNote: "Watching how differently I feel before a scheduled limit fill versus a frantic market chase on NAS100, XAUUSDT, and BTCUSDT taught me to treat urgency itself as a warning signal. Whenever price prints three wide green 1-minute candles straight off the 09:30 open and I feel a sudden spike of urgency to buy before the move runs away, my rule forces me to pause for three full minutes and mark the nearest Discount Fair Value Gap below current price. More often than not, NAS100 snaps back 25 to 40 points to rebalance that exact gap before resuming higher—rewarding patience with a tight 15-point structural stop inside the New York killzone rather than wide drawdown exposure. If price runs directly to the opposing 1-hour liquidity pool without ever tagging my resting limit order, the missed setup is invalidated immediately and I cancel the pending ticket without chasing. After the morning session, logging missed FOMO impulses in my journal helps separate good chart analysis from emotional clicking. The execution trap traders fall into is buying the top of an already-expanded impulse candle out of fear of missing out, providing exit liquidity just before routine rebalancing hits."
       },
       {
         id: 'masood-psy-2',
@@ -333,6 +343,7 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         tradingChecklist: ['Contract sizing verified with lot calculator?', 'Daily drawdown buffer calculated?'],
         commonMistakes: ['Treating demo challenge money as fake and over-leveraging.'],
         practicalExercise: 'Use the interactive Prop Drawdown Calculator to compute exact Micro contracts for a 25-point stop on a $100K evaluation.',
+        practitionerNote: "Designing risk around prop-firm trailing and daily drawdown caps completely changed how I trade NAS100, XAUUSDT, and EURUSD challenges. On a standard $100,000 evaluation with a $4,000 daily loss limit and $8,000 maximum drawdown, risking 2 percent per trade leaves zero room for ordinary variance—two rough mornings can put an account on the ropes. By dropping my risk strictly to 0.5 percent ($500) per setup and expressing position size through MNQ micro contracts, a 25-point stop loss takes 10 MNQ ($2 per point per micro), allowing me to absorb multiple normal structural stop-outs while remaining calm inside the New York killzone. Before clicking confirm, I verify the exact tick value on XAUUSDT or BTCUSDT too, since contract multipliers differ across brokers, and I lock a hard 1.5 percent daily platform loss limit so tilt cannot touch the firm's daily breach line. After each session, I record exact contract count, risk percentage, and drawdown cushion in my trading journal. A prop trade thesis is invalidated immediately when a 5-minute candle body closes beyond the entry Fair Value Gap and swing extreme—I never widen a stop to protect ego. The execution trap traders fall into is treating demo challenge capital carelessly, sizing with Mini NQ contracts on tight stops and blowing trailing drawdown inside a single volatile morning.",
         animationType: 'prop_drawdown'
       },
       {
@@ -354,7 +365,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         ],
         tradingChecklist: ['Has 2-loss daily limit been respected?', 'Heart rate normal and mindset detached?'],
         commonMistakes: ['Instantly re-entering the opposite direction after getting stopped out.'],
-        practicalExercise: 'Create a physical "Trading Kill Switch": when you hit 2 losses, unplug your secondary monitor and step outside.'
+        practicalExercise: 'Create a physical "Trading Kill Switch": when you hit 2 losses, unplug your secondary monitor and step outside.',
+        practitionerNote: "Every major drawdown in my early trading logs on NAS100, XAUUSDT, and BTCUSDT started the same way: not from the first 0.5 percent stop-out, but from the emotional revenge click placed ninety seconds later. Even when a setup is clean inside the 09:30 to 11:30 New York killzone, three consecutive losses can happen purely through normal market variance or a sudden Seek and Destroy chop regime. Once my stop triggers, I force a mandatory thirty-minute timer away from the desk before re-evaluating the 15-minute chart, and I enforce a strict two-loss daily circuit breaker on every prop account to stay well clear of daily drawdown breaches. If a second trade hits structural invalidation—where a candle body closes cleanly through my entry Fair Value Gap—I shut down my execution terminal immediately, log both chart screenshots in my journal with honest emotional notes, and step outdoors until tomorrow's pre-market prep. Continuing to trade while frustrated invalidates my judgment completely because every minor 1-minute wiggle starts looking like an immediate recovery setup. The execution trap traders fall into is flipping direction angrily right after a stop-out or doubling MNQ contract size on trade two, turning a routine 1 percent red morning into a blown evaluation."
       },
       {
         id: 'masood-psy-4',
@@ -375,7 +387,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         ],
         tradingChecklist: ['Target liquidity provides at least 1:2.5 risk to reward?', 'Invalidation level clear and logical?'],
         commonMistakes: ['Cutting winners at 0.5R while letting losers hit full 1R stop.'],
-        practicalExercise: 'Review your last 10 trades: recalculate what your PnL would be if you strictly enforced 1:2.5 R:R on every setup.'
+        practicalExercise: 'Review your last 10 trades: recalculate what your PnL would be if you strictly enforced 1:2.5 R:R on every setup.',
+        practitionerNote: "Thinking strictly in R-multiples rather than hit rates changed how I manage entries and exits on NAS100, XAUUSDT, and BTCUSDT. When I first started journaling, I felt pressured to win almost every trade, which pushed me to close solid setups at +0.6R the moment a single red 1-minute pullback candle printed. Checking my 50-trade journal blocks proved how damaging that habit was: cutting winners early while letting invalidations hit full -1R meant even a strong hit rate barely covered commissions and prop slippage. Now, before placing a limit order at a Discount Fair Value Gap inside the New York killzone, I verify that the nearest unmitigated opposing liquidity pool offers at least 1:2.5 or 1:3 reward-to-risk. I leave my stop anchored behind the sweep swing and avoid sliding it to breakeven until price breaks structure in my favor and passes 50 percent of the target range. A trade thesis is invalidated only if candle bodies close cleanly beyond the structural anchor, and every early manual exit is flagged in my post-session journal. The execution trap traders fall into is grabbing tiny nervous profits on strong runners while stubbornly holding losers hoping for recovery."
       },
       {
         id: 'masood-psy-5',
@@ -396,7 +409,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         ],
         tradingChecklist: ['Prop firm trading rules checked (news restriction, weekend hold)?', 'Daily drawdown buffer confirmed?'],
         commonMistakes: ['Treating the funded account with higher risk than the evaluation.'],
-        practicalExercise: 'Design your prop firm game plan: write down max risk, target trades per week, and payout milestone goals.'
+        practicalExercise: 'Design your prop firm game plan: write down max risk, target trades per week, and payout milestone goals.',
+        practitionerNote: "Navigating Phase 1, Phase 2, and the funded stage across prop firms taught me that each stage requires lower ego and tighter risk rather than aggressive acceleration. During Phase 1 on NAS100 or XAUUSDT, keeping risk fixed at 0.5 percent per A-grade killzone setup means three clean 1:3 trades bring me to +4.5 percent without ever flirting with a 4 percent daily loss breach. Once Phase 1 passes, I drop size slightly to 0.35 or 0.4 percent in Phase 2 so there is zero pressure to gamble on B-minus setups just to finish faster. After reaching funded status, I verify every firm-specific restriction—especially news blackout rules around CPI, NFP, and FOMC, plus weekend-holding limits on BTCUSDT or forex pairs—and aim for a steady 2 to 3 percent buffer to secure my first payout and evaluation fee refund. I strictly wait for London or New York killzone sweeps rather than forcing early Asian entries, and any trade idea that breaches firm news windows, exceeds trailing drawdown tolerances, or lacks clear 15-minute body-close invalidation is immediately invalid. In my weekend journal, I track payout progress alongside rule compliance. The execution trap traders fall into is rushing Phase 1 in two days with oversized NQ contracts, then blowing their newly funded account on day three from the exact same reckless habit."
       },
       {
         id: 'masood-psy-6',
@@ -417,7 +431,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         ],
         tradingChecklist: ['Comfortable losing the exact dollar amount of the stop loss?', 'Bracket order confirmed?'],
         commonMistakes: ['Trading 5 NQ contracts when capital only supports 2 MNQ contracts.'],
-        practicalExercise: 'Trade 1 Micro contract for 10 sessions regardless of account size, observing how calm and objective your analysis becomes.'
+        practicalExercise: 'Trade 1 Micro contract for 10 sessions regardless of account size, observing how calm and objective your analysis becomes.',
+        practitionerNote: "Whenever I notice my heart rate rising or find myself staring anxiously at every tick on NAS100, XAUUSDT, or BTCUSDT, I treat that physical tension as proof that my position size is too big for my current mindset. On funded accounts, trading full Mini NQ contracts when my comfort zone fits two or three MNQ micro contracts turns normal 10-point retracements into emotional panics. Even a textbook liquidity sweep and Fair Value Gap inside the New York killzone fails psychologically if losing the stop feels painful enough to tempt me into cancelling my stop loss or closing early at +0.4R. Stepping down to 1 or 2 MNQ contracts—and limiting daily risk strictly to 0.5 percent well inside prop drawdown rules—immediately restores objective chart reading: I place the bracket order with both structural body-close stop and liquidity target pre-attached, let the 5-minute candle bodies play out, and review the outcome calmly in my evening journal. A session's execution readiness is invalidated the moment physical anxiety, sweating palms, or rushed breathing appears—if cutting size in half does not calm the nervous system, I flatten and switch to replay mode. The execution trap traders fall into is scaling up size to force bigger dollar days before their emotional tolerance matches the contract value."
       },
       {
         id: 'masood-psy-7',
@@ -438,7 +453,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         ],
         tradingChecklist: ['Trade screenshot captured at entry?', 'Trade entered into Trading Journal?'],
         commonMistakes: ['Only logging winning trades and hiding losing trades in shame.'],
-        practicalExercise: 'Use the built-in Trading Journal in this platform to log 5 detailed trade analyses with entry screenshots.'
+        practicalExercise: 'Use the built-in Trading Journal in this platform to log 5 detailed trade analyses with entry screenshots.',
+        practitionerNote: "Maintaining a disciplined post-session journal turned out to be the highest-leverage habit in my development across NAS100, XAUUSDT, and BTCUSDT. Before I logged screenshots systematically, every stop-out felt like random bad luck, and I kept repeating the exact same timing errors around the 09:30 cash open and the 12:00 lunch lull. Now, before 17:00 New York time each day, I save two annotated screenshots for every trade—one captured at the exact moment of limit placement showing the higher-timeframe Draw on Liquidity, killzone window, MNQ contract risk, and Fair Value Gap invalidation line, and a second screenshot after exit showing how price reacted around the structural stop or liquidity target. Alongside the chart images, I record my pre-trade emotional rating from 1 to 10, note whether DXY aligned cleanly, confirm no prop daily drawdown limits were pressured, and grade execution strictly on rule compliance rather than dollar outcome, verifying that my prop drawdown buffer remained intact. On Sunday evening, sorting my losing trades by category immediately exposes leaks like chasing expansions or trading before sweeps complete, helping sharpen Monday's focus. A journaling system becomes invalid the moment I cherry-pick winners, hide impulsive clicks, or skip logging embarrassing mistakes during red weeks. The execution trap traders fall into is taking hundreds of live trades without a post-mortem archive, repeating avoidable errors month after month."
       },
       {
         id: 'masood-psy-8',
@@ -459,7 +475,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         ],
         tradingChecklist: ['Did price reach your predetermined HTF key level?', 'Are you forcing a trade or stalking a setup?'],
         commonMistakes: ['Entering midway through an expansion because you haven’t taken a trade in 2 days.'],
-        practicalExercise: 'Set TradingView price alerts at key PD arrays and close your chart until the alert triggers.'
+        practicalExercise: 'Set TradingView price alerts at key PD arrays and close your chart until the alert triggers.',
+        practitionerNote: "Replacing constant 1-minute chart staring with TradingView price alerts at higher-timeframe liquidity pools transformed my patience on NAS100, XAUUSDT, and BTCUSDT. During most hours of the trading week, price simply consolidates inside prior dealing ranges or grinds sideways between session extremes; watching every single 15-second tick during those quiet stretches wears down willpower until you invent setups that are not really there. Every morning after marking the Asian High, Asian Low, Previous Day High, Previous Day Low, and key 1-hour Fair Value Gaps, I place alerts right at those boundaries and minimize the chart window until an alert chimes inside the London or New York killzone. Even after an alert triggers, I wait patiently for a clean liquidity sweep and a 5-minute Market Structure Shift with body displacement leaving an imbalance, keeping risk fixed at 0.5 percent on MNQ micro contracts; if price slices through without displacement, breaks the structural anchor, or drifts past 11:30 New York time, the setup is invalid and I stay in cash. Logging alert-driven passes in my journal each evening proves how much prop trailing drawdown gets saved by waiting. The execution trap traders fall into is clicking buttons mid-range simply because two days passed without a setup."
       },
       {
         id: 'masood-psy-9',
@@ -481,7 +498,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         tradingChecklist: ['Zehni sakoon aur checklist mukammal hai?', 'Risk 1% se kam hai?'],
         commonMistakes: ['Chhoti umar mein ameer hone ka khwab dekh kar bara lot size lagana.'],
         practicalExercise: 'Suno aur apnay daily routine mein 3 ahem psychological usool laagu karo.',
-        bilingualNotes: 'Trader Abdullah Masood ka mukammal Trading Psychology Course (Urdu/Hindi).'
+        bilingualNotes: 'Trader Abdullah Masood ka mukammal Trading Psychology Course (Urdu/Hindi).',
+        practitionerNote: "Applying the core discipline principles from this full-length Urdu and Hindi masterclass across my live NAS100, XAUUSDT, and BTCUSDT sessions reinforced one truth: technical chart skills collapse completely the moment fear or greed overrides my daily checklist. Even when I clearly recognize a liquidity sweep and a clean 5-minute Fair Value Gap inside the New York killzone, hesitation born from a prior stop-out or greed born from a recent big win can distort execution. To keep emotions out of live prop-firm accounts, I enforce three simple guardrails every morning: first, I calculate fixed 0.5 percent risk using MNQ micro contracts before entering so no single loss threatens daily drawdown limits; second, I anchor invalidation strictly to a candle body close past the structural swing rather than moving stops wider; and third, I cap every session at two trades maximum and shut down the platform immediately afterward to log entry and exit screenshots in my journal. Whenever I feel urgency, anger, or euphoria at the desk—or spot choppy dual sweeps with no clear 15-minute direction—my trading readiness is invalid and I step away calmly to preserve mental clarity. The execution trap traders fall into is spending ninety percent of their study hunting secret indicators while neglecting the emotional discipline that governs every click."
       },
       {
         id: 'masood-psy-10',
@@ -502,7 +520,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         ],
         tradingChecklist: ['Realistic expectations set for monthly returns (3%–8%)?', 'Independent charting verified?'],
         commonMistakes: ['Buying trading signals and expecting to become a millionaire without learning.'],
-        practicalExercise: 'Calculate what a 5% monthly return compounds to over 3 years on a $100K prop firm account ($5K/mo payout).'
+        practicalExercise: 'Calculate what a 5% monthly return compounds to over 3 years on a $100K prop firm account ($5K/mo payout).',
+        practitionerNote: "Stripping away unrealistic get-rich-quick expectations changed how I approach every morning session on NAS100, XAUUSDT, and BTCUSDT. Social media feeds constantly showcase rented supercars and cherry-picked screenshots that tempt beginners into risking 10 percent per trade trying to flip a small deposit overnight. In reality, steady prop-firm operators focus on protecting a 4 percent daily drawdown limit, taking 0.5 percent risk per clean killzone setup using MNQ micro contracts, and aiming for modest, repeatable 3 to 6 percent monthly gains that compound safely over multi-year horizons. On live charts, that realistic pacing removes the desperation to force trades during sloppy lunch hours or pre-FOMC chop: if Tuesday offers zero clean liquidity sweeps and zero 5-minute Market Structure Shifts with displacement, staying flat feels effortless because I do not need today's session to pay rent. Any trade plan driven by an urgent daily dollar quota, copied from an unverified signal channel, or lacking clear candle-body invalidation past the reference Fair Value Gap is immediately invalid. Instead, I log only independent chart observations, exact killzone entries, structural stop levels, exact execution grades, and post-session reviews in my own journal every single evening right after market close. The execution trap traders fall into is over-leveraging small accounts to match social media fantasies, blowing prop challenge fees repeatedly instead of patiently building a durable multi-year craft inside regulated daily risk rules."
       },
       {
         id: 'masood-psy-11',
@@ -523,7 +542,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         ],
         tradingChecklist: ['Scale threshold achieved over 20+ trade sample?', 'Floating PnL set to Points/Ticks?'],
         commonMistakes: ['Jumping directly from 1 Micro contract ($2/pt) to 1 Mini contract ($20/pt).'],
-        practicalExercise: 'Switch your TradingView/Broker chart settings to show PnL in points instead of currency.'
+        practicalExercise: 'Switch your TradingView/Broker chart settings to show PnL in points instead of currency.',
+        practitionerNote: "Scaling position size gradually across NAS100, XAUUSDT, and BTCUSDT taught me that the brain reacts to raw dollar swings far faster than chart structure changes. On MNQ micro contracts, losing $50 on a clean 25-point invalidation inside the New York killzone barely registers emotionally, allowing me to honor the structural stop and wait patiently for the next 15-minute setup. Jumping straight from 1 MNQ to 1 Mini NQ ($20 per point) multiplies that identical 25-point stop into $500—ten times the financial hit—which routinely triggers premature exits at +8 points or panic widening of stops when a pullback touches the entry Fair Value Gap. To scale safely on funded prop accounts without breaching daily drawdown buffers, I add just one micro contract at a time only after completing a full twenty-trade journal block with positive expectancy, clean liquidity-sweep entries, and strict rule compliance, and I display floating PnL strictly in points or R-multiples rather than currency. Every scale-up tier still relies on exact body-close invalidation past the swept swing extreme and disciplined post-session review. Any scale-up tier is invalidated immediately—forcing an automatic step back down by one micro unit—if a three-trade drawdown occurs, if prop rules feel close, or if emotional tension creeps into execution. The execution trap traders fall into is scaling lot size tenfold overnight after one lucky week."
       },
       {
         id: 'masood-psy-12',
@@ -544,7 +564,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         ],
         tradingChecklist: ['Have you identified the invalidation point?', 'Is bias grounded in today’s Midnight Open and PDH/PDL?'],
         commonMistakes: ['Refusing to flip bias when the market prints a clear Market Structure Shift.'],
-        practicalExercise: 'Before entering a long setup, write down: "What would prove me wrong right now?"'
+        practicalExercise: 'Before entering a long setup, write down: "What would prove me wrong right now?"',
+        practitionerNote: "Combating anchoring, recency bias, and confirmation delusion on NAS100, XAUUSDT, and BTCUSDT starts with clearing yesterday's drawings and asking what would prove my bias wrong before placing any order inside the New York killzone. On Tuesday mornings, after Monday prints a strong 150-point rally, anchoring bias easily tricks traders into buying blindly above the 00:00 New York Midnight Open even when the 1-hour chart has already swept Buy-Side Liquidity and shifted bearish. Likewise, recency bias after three consecutive green killzone sessions breeds overconfidence and oversized MNQ positions that threaten prop drawdown limits, while three consecutive 0.5 percent stop-outs can make an A-grade setup look terrifying right when discipline demands calm execution. Before clicking buy or sell, I write a single falsification line in my pre-market journal—for instance, a 15-minute candle body closing cleanly below the pre-market sweep low and entry Fair Value Gap invalidates longs—and I actively scan DXY and ES for contradicting evidence instead of hunting social media posts that agree with me. Any bias thesis becomes invalid the moment that predefined structural level breaks on a body-close basis, forcing me flat until fresh 15-minute structure prints and evening journal review completes. The execution trap traders fall into is ignoring clear invalidation candles on NAS100 or Gold because they already anchored their ego tightly to yesterday's trend direction."
       },
       {
         id: 'masood-psy-13',
@@ -565,7 +586,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         ],
         tradingChecklist: ['Execution window active?', 'Platform shutdown alarm set for 11:30 AM?'],
         commonMistakes: ['Sitting at the charts all day and giving morning profits back to the market during lunch.'],
-        practicalExercise: 'Set an automatic screen timer that locks your trading software at 11:45 AM NY time.'
+        practicalExercise: 'Set an automatic screen timer that locks your trading software at 11:45 AM NY time.',
+        practitionerNote: "Enforcing a rigid daily schedule between 08:00 and 11:30 New York time eliminated my worst afternoon drawdown leaks on NAS100, XAUUSDT, and EURUSD. From 08:00 to 08:30, I check ForexFactory for Red Folder releases, mark the 00:00 Midnight Open, Asian High and Low, and Previous Day High and Low, and write my higher-timeframe Draw on Liquidity and exact structural invalidation level in my journal. During the 09:30 to 11:30 active killzone window, I restrict myself strictly to a maximum of two setups sized at 0.5 percent risk on MNQ micro contracts, anchored to clean liquidity sweeps and 5-minute Fair Value Gap body-close confirmations well within prop drawdown buffers. The moment the clock hits 11:30—or earlier if I hit a 2R morning target or my two-loss prop circuit breaker—I close my execution platform completely, log both entry and exit chart screenshots in my post-session archive, step away from the lunch-hour graveyard, and avoid checking BTCUSDT or index charts at night. Any trade idea outside my predefined killzone hours, or any impulse to reopen the broker terminal after hitting my morning shutdown alarm, is automatically invalid and flagged clearly as a daily schedule breach. The execution trap traders fall into is hanging around screens all afternoon after a strong morning, gifting hard-earned profits back during slow midday chop."
       },
       {
         id: 'masood-psy-14',
@@ -586,7 +608,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         ],
         tradingChecklist: ['Target achieved? Platform closed? Zero additional trades entered?'],
         commonMistakes: ['Thinking "I have $500 profit today, I will risk $200 on this random move".'],
-        practicalExercise: 'When you secure a winning trade today, instantly take a screenshot, log it, close your laptop, and go for a walk.'
+        practicalExercise: 'When you secure a winning trade today, instantly take a screenshot, log it, close your laptop, and go for a walk.',
+        practitionerNote: "Protecting green days turned out to be just as critical for my funded prop accounts on NAS100, XAUUSDT, and BTCUSDT as surviving red streaks. Whenever I catch a clean +3R run during the 09:30 to 11:00 New York killzone on 0.5 percent MNQ risk, the immediate rush of confidence tempts me to treat morning gains as 'house money' and take a sloppy second or third setup around lunch. In reality, once NAS100 has already swept London liquidity and expanded toward its daily draw, afternoon price action frequently transitions into tight consolidation or choppy rebalancing that clips half of those morning profits back. My rule is simple: one clean 2R or 3R winner that satisfies my daily checklist ends my execution day on the spot. Before shutting the terminal, I take the exit screenshot, record exact R-multiple, structural stop placement, and rule compliance in my journal, lock my prop-firm account for the day, and step away from charts completely until tomorrow. Any trade entered solely because I already built a green buffer—without full higher-timeframe alignment, killzone timing, and clear 5-minute body-close invalidation—is invalid. The execution trap traders fall into is gifting an entire week of disciplined gains back in thirty overconfident Friday afternoon minutes."
       },
       {
         id: 'masood-psy-15',
@@ -607,7 +630,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         ],
         tradingChecklist: ['Is this setup an A+ with all confluences?', 'Weekly trade quota remaining?'],
         commonMistakes: ['Feeling like you "have to trade" every morning to justify your trading identity.'],
-        practicalExercise: 'Commit to taking only 3 trades total for the entire upcoming week. Watch your average R:R skyrocket.'
+        practicalExercise: 'Commit to taking only 3 trades total for the entire upcoming week. Watch your average R:R skyrocket.',
+        practitionerNote: "Capping my trading frequency to between three and five setups per week on NAS100, XAUUSDT, and BTCUSDT dramatically improved both my realized R-multiples and my peace of mind on prop accounts. When I used to take four or five trades every single morning, commissions, spreads, and low-quality mid-range stop-outs chewed straight into daily drawdown limits before the cleanest weekly moves even arrived. By setting a strict weekly quota of one trade per killzone session and no more than five trades Monday through Friday, every click suddenly carries weight: I naturally skip messy Asian consolidations, ignore questionable 1-minute gaps without higher-timeframe sweeps, and save my 0.5 percent MNQ bullets for pristine New York morning alignments where DXY confirms direction. Each evening before 17:00, logging passed setups alongside taken trades, emotional notes, and structural stops in my journal trains patience because I can see clearly how many marginal trades failed right after I passed on them, preserving weekly equity cleanly. Any trade missing a single item from my pre-entry checklist—such as a clear Draw on Liquidity, killzone timing, MNQ micro sizing, or defined candle-body invalidation past the Fair Value Gap—is invalid and skipped without any regret or hesitation. The execution trap traders fall into is treating daily button-clicking inside slow sessions as a job requirement rather than waiting selectively across days for A-grade higher-timeframe alignment inside clean killzones."
       },
       {
         id: 'masood-psy-16',
@@ -638,7 +662,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
           'Entering before the liquidity sweep occurs.',
           'Trading Model 2022 during lunch hour consolidation.'
         ],
-        practicalExercise: 'Backtest 10 historical instances of Model 2022 on US100 (NASDAQ) 5-minute chart, recording entry precision and follow-through.'
+        practicalExercise: 'Backtest 10 historical instances of Model 2022 on US100 (NASDAQ) 5-minute chart, recording entry precision and follow-through.',
+        practitionerNote: "Executing the Model 2022 sequence mechanically on NAS100, XAUUSDT, and BTCUSDT gave my trading a single repeatable template inside the London and New York killzones. Instead of guessing reversals mid-swing, I wait for three consecutive steps in strict order: first, price must clearly sweep an older session high or low such as the Asian or London extreme; second, an opposing displacement leg must close a candle body beyond a key swing point to confirm a Market Structure Shift while leaving an open Fair Value Gap; and third, I rest a limit order at that Fair Value Gap inside Discount or Premium with my stop loss anchored behind the sweep swing at 0.5 percent prop risk. On NAS100 during the 09:50 to 10:10 macro window, waiting for step two's body close prevents almost every premature counter-trend catch. A Model 2022 setup is invalidated immediately if candle bodies close completely beyond the entry imbalance without rejecting or if no displacement Fair Value Gap formed during the shift. The execution trap traders fall into is entering before the liquidity sweep completes or trading the pattern during midday lunch chop."
       },
       {
         id: 'masood-psy-17',
@@ -659,7 +684,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         ],
         tradingChecklist: ['Session choice matched to asset?', 'London High/Low marked if trading NY AM?'],
         commonMistakes: ['Waking up exhausted after trading London and trying to trade NY open.'],
-        practicalExercise: 'Analyze the last 5 days on US100: note how frequently the London session High or Low served as the draw on liquidity for NY AM.'
+        practicalExercise: 'Analyze the last 5 days on US100: note how frequently the London session High or Low served as the draw on liquidity for NY AM.',
+        practitionerNote: "Choosing one single trading session—either London Open for EURUSD and XAUUSDT or the New York AM Killzone for NAS100—and sticking to it consistently stabilized both my sleep and my prop-firm drawdown curve. Early on, I tried waking up at 02:30 New York time to trade London sweeps on Gold and then staying glued to the screen through 11:30 for NASDAQ cash opens. By 09:30, mental fatigue caused me to misread 5-minute candle closes, overlook DXY divergence, and force impulsive clicks inside opening-bell volatility. Specializing exclusively in the 08:30 to 11:30 New York AM Killzone lets me sleep properly, inspect ForexFactory at 07:45, mark the London High and Low as clear liquidity references, size MNQ micro positions cleanly at 0.5 percent risk, and sit patiently for the 09:30 sweep and 5-minute Fair Value Gap entry with clear body-close invalidation. After 11:30, I log my session screenshots in my trading journal and shut down the terminal. Any trade triggered outside my chosen killzone—or entered while sleep-deprived after watching late-night BTCUSDT charts—is invalid by rule and logged as a discipline error if taken. The execution trap traders fall into is trying to catch every global session around the clock, arriving exhausted to their highest-volume window."
       },
       {
         id: 'masood-psy-18',
@@ -680,7 +706,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         ],
         tradingChecklist: ['Geopolitical alert level assessed?', 'Position size adjusted for wider volatility?'],
         commonMistakes: ['Gambling on war or election headlines with full position size.'],
-        practicalExercise: 'Review the chart of NASDAQ or Gold during the last major geopolitical shock, measuring wick lengths and slippage zones.'
+        practicalExercise: 'Review the chart of NASDAQ or Gold during the last major geopolitical shock, measuring wick lengths and slippage zones.',
+        practitionerNote: "Studying how NAS100, XAUUSDT, and BTCUSDT behave during sudden geopolitical headlines, emergency central-bank commentary, or weekend escalation shocks taught me that standard stop-loss placement stops behaving normally when liquidity thins out. During acute headline spikes on Gold or index futures, bid-ask spreads can widen three to five times above normal, and market-if-touched stops routinely suffer severe negative slippage past the charted Fair Value Gap boundary—blowing through a prop firm's daily drawdown cap even when MNQ contract count looked safe on paper. Whenever unexpected geopolitical turmoil hits the tape, I cut standard 0.5 percent risk down to 0.25 percent on micro contracts or move completely to cash during the London and New York killzones until 15-minute candle bodies stabilize inside normal Average Daily Range behavior, and I flatten every position before Friday close to eliminate weekend gap exposure and overnight gaps. Any intraday setup is invalidated immediately if wide two-sided news wicks slice back and forth across session highs without respecting 15-minute imbalances or body-close structure, and I never widen stops hoping for recovery. Logging volatility observations and spread widths in my journal after each headline event reinforces that staying flat preserves funded prop capital across volatile weeks. The execution trap traders fall into is gambling on breaking headlines with full leverage, mistaking chaotic liquidity vacuums and wide broker spreads for clean directional trends."
       },
       {
         id: 'masood-psy-19',
@@ -712,7 +739,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         ],
         practicalExercise: 'Observe 5 consecutive London sessions on Gold (XAUUSD). Measure how many pips price sweeps beyond the Asian High/Low before reversing.',
         bilingualNotes: 'Gold (XAUUSD) ko ICT aur Smart Money Concepts ke zariye trade karne ka tareeqa.',
-        animationType: 'gold_smc'
+        animationType: 'gold_smc',
+        practitionerNote: "Trading Gold (XAUUSD and XAUUSDT) requires much wider breathing room for sweeps and stricter lot calculation than EURUSD or even slow index sessions. In my live logs, Gold routinely pierces the Asian High or Asian Low by 25 to 50 pips during the 02:30 London open or 08:30 New York overlap before reversing cleanly into a 5-minute Market Structure Shift and Fair Value Gap. Before entering any Gold setup, I verify DXY on the 1-hour chart to ensure dollar movement aligns inversely, and I size positions carefully using exact dollar-per-point risk so a wider structural stop behind the sweep wick stays strictly at 0.5 percent of my prop account. Around the 10:30 New York / 15:00 London Fix, rapid spikes frequently retest unmitigated 15-minute imbalances before continuing toward the Daily Draw on Liquidity. A Gold setup is invalidated immediately if a 15-minute candle body closes decisively through the opposite side of the swept Asian extreme or if DXY diverges sharply against the setup. The execution trap traders fall into is buying the initial Asian range breakout without waiting for the sweep, or applying Forex lot sizing to Gold and blowing daily drawdown on a normal $10 swing."
       }
     ]
   },

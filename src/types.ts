@@ -314,6 +314,7 @@ export interface MasoodLecture {
   commonMistakes: string[];
   practicalExercise: string;
   bilingualNotes?: string;
+  practitionerNote?: string;
   animationType?: 'po3_expansion' | 'seek_and_destroy' | 'smt_divergence' | 'mmxm_curve' | 'volume_imbalance' | 'session_clock' | 'timeframe_fractal' | 'prop_drawdown' | 'gold_smc' | 'tape_reading' | 'godfather_laws';
 }
 

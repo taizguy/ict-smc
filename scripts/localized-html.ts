@@ -115,7 +115,7 @@ export function localizeHtml(source: string, pathname: string, catalog: Translat
         if (['description', 'og:title', 'og:description', 'og:image:alt', 'twitter:image:alt', 'twitter:title', 'twitter:description', 'learnsmc-heading'].includes(key)) set(node, 'content', translate(content));
         if (key === 'og:url') set(node, 'content', SITE_ORIGIN + localizedPath);
         if (key === 'og:locale') set(node, 'content', 'ur_PK');
-        if (key === 'robots' && options.preview) set(node, 'content', 'noindex, follow');
+        if (key === 'robots' && (options.preview || options.indexable === false)) set(node, 'content', 'noindex, follow');
       }
       if (node.tagName === 'script') {
         if (attribute(node, 'type') === 'application/ld+json') {

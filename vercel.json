@@ -2,6 +2,66 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/workbench",
+      "destination": "/tools/",
+      "permanent": true
+    },
+    {
+      "source": "/workbench/",
+      "destination": "/tools/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/knowledge-graph/pipeline/step-1",
+      "destination": "/ur/tools/knowledge-graph/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/knowledge-graph/pipeline/step-2",
+      "destination": "/ur/tools/knowledge-graph/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/knowledge-graph/pipeline/step-3",
+      "destination": "/ur/tools/knowledge-graph/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/knowledge-graph/pipeline/step-4",
+      "destination": "/ur/tools/knowledge-graph/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/knowledge-graph/pipeline/step-5",
+      "destination": "/ur/tools/knowledge-graph/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/knowledge-graph/pipeline/step-6",
+      "destination": "/ur/tools/knowledge-graph/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/knowledge-graph/pipeline/step-7",
+      "destination": "/ur/tools/knowledge-graph/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/knowledge-graph/pipeline/step-8",
+      "destination": "/ur/tools/knowledge-graph/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/knowledge-graph/pipeline/step-9",
+      "destination": "/ur/tools/knowledge-graph/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/knowledge-graph/pipeline/step-10",
+      "destination": "/ur/tools/knowledge-graph/",
+      "permanent": true
+    },
+    {
       "source": "/tools/knowledge-graph/pipeline/step-1",
       "destination": "/tools/knowledge-graph/",
       "permanent": true

@@ -6,12 +6,13 @@ import { matchesSearch as matchesLocalizedSearch } from '../../i18n/search';
 import { MasoodLecturePage } from '../MasoodLecturePage';
 import { studyTopics } from '../../data/searchTopics';
 import { conciseHeading } from '../../utils/searchHeading';
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, lazy, Suspense } from 'react';
 import { 
   masoodPlaylistsData 
 } from '../../data/masoodData';
 import { MasoodLecture, MasoodPlaylistId } from '../../types';
-import { MasoodAnimatedExplainer, AnimationKind } from './MasoodAnimatedExplainer';
+import type { AnimationKind } from './MasoodAnimatedExplainer';
+const MasoodAnimatedExplainer = lazy(() => import('./MasoodAnimatedExplainer').then(m => ({ default: m.MasoodAnimatedExplainer })));
 import { 
   Youtube, BookOpen, Sparkles, CheckCircle2, AlertTriangle, 
   ExternalLink, Search, Play, Zap, Shield, ArrowRight, X, Heart
@@ -169,29 +170,29 @@ export const MasoodAcademyView: React.FC<MasoodAcademyViewProps> = ({
                 <ExternalLink className="w-3.5 h-3.5 opacity-80" />
               </a>
 
-              <button
-                onClick={() => handleSelectTab('animations')}
+              <a
+                href={href('/masood/animations/')}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink/[0.04] hover:bg-ink/[0.08] text-ink text-xs font-sans tabular-nums uppercase tracking-wider border border-ink/[0.08] transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
               >
                 <Sparkles className="w-4 h-4 text-teal" />
                 <span>Animated Explainers</span>
-              </button>
+              </a>
 
-              <button
-                onClick={() => handleSelectTab('bias_calc')}
+              <a
+                href={href('/masood/bias-calculator/')}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink/[0.04] hover:bg-ink/[0.08] text-ink text-xs font-sans tabular-nums uppercase tracking-wider border border-ink/[0.08] transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
               >
                 <Zap className="w-4 h-4 text-amber" />
                 <span>Daily Bias Engine</span>
-              </button>
+              </a>
 
-              <button
-                onClick={() => handleSelectTab('rules')}
+              <a
+                href={href('/masood/golden-rules/')}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink/[0.04] hover:bg-ink/[0.08] text-ink text-xs font-sans tabular-nums uppercase tracking-wider border border-ink/[0.08] transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
               >
                 <Shield className="w-4 h-4 text-brand" />
                 <span>10 Golden Rules</span>
-              </button>
+              </a>
             </div>
           </div>
         </section>
@@ -204,17 +205,18 @@ export const MasoodAcademyView: React.FC<MasoodAcademyViewProps> = ({
           <div className="flex-1 min-w-0">
             <BauhausNavScroller innerClassName="gap-2" showArrowsAlways={true}>
               {[
-                { id: 'lectures', label: `Lecture Library (${allLectures.length})`, icon: BookOpen },
-                { id: 'animations', label: 'Animated Explainers', icon: Sparkles },
-                { id: 'bias_calc', label: 'Bias Calculator', icon: Zap },
-                { id: 'rules', label: 'Golden Rules', icon: Shield },
+                { id: 'lectures', path: '/masood/', label: `Lecture Library (${allLectures.length})`, icon: BookOpen },
+                { id: 'animations', path: '/masood/animations/', label: 'Animated Explainers', icon: Sparkles },
+                { id: 'bias_calc', path: '/masood/bias-calculator/', label: 'Bias Calculator', icon: Zap },
+                { id: 'rules', path: '/masood/golden-rules/', label: 'Golden Rules', icon: Shield },
               ].map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
                 return (
-                  <button
+                  <a
                     key={tab.id}
-                    onClick={() => handleSelectTab(tab.id as any)}
+                    href={href(tab.path)}
+                    aria-current={isActive ? 'page' : undefined}
                     className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-sans tabular-nums uppercase tracking-wider whitespace-nowrap transition-[color,background-color,border-color,box-shadow,opacity,transform] border cursor-pointer shrink-0 ${
                       isActive
                         ? 'bg-ink/[0.12] text-ink border-ink/20 shadow-sm'
@@ -223,7 +225,7 @@ export const MasoodAcademyView: React.FC<MasoodAcademyViewProps> = ({
                   >
                     <Icon className="w-3.5 h-3.5" />
                     <span>{tab.label}</span>
-                  </button>
+                  </a>
                 );
               })}
             </BauhausNavScroller>
@@ -440,7 +442,9 @@ export const MasoodAcademyView: React.FC<MasoodAcademyViewProps> = ({
               </div>
             </div>
 
-            <MasoodAnimatedExplainer initialType={activeAnimation} />
+            <Suspense fallback={null}>
+              <MasoodAnimatedExplainer initialType={activeAnimation} />
+            </Suspense>
           </div>
         </ScrollReveal>
       )}

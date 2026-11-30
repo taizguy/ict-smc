@@ -93,79 +93,54 @@ function stripClientUrduJsonPlugin() {
 }
 
 function legacyRedirectsPlugin() {
+  const middleware = async (req: any, res: any, next: any) => {
+    if (!req.url) return next();
+    const urlObj = new URL(req.url, 'http://localhost:3000');
+    const pathname = urlObj.pathname;
+    const chapterParam = urlObj.searchParams.get('chapter');
+
+    if (pathname === '/workbench' || pathname === '/workbench/') {
+      res.writeHead(301, { Location: '/tools/' });
+      res.end();
+      return;
+    }
+
+    if (chapterParam) {
+      const { textbookChapters } = await import('./src/data/chaptersData.ts');
+      const matched = textbookChapters.find((c: any) => String(c.id) === chapterParam || c.slug === chapterParam);
+      const target = matched ? `/learn/${matched.slug}/` : '/curriculum/';
+      res.writeHead(301, { Location: target });
+      res.end();
+      return;
+    }
+
+    const chapterMatch = pathname.match(/^\/chapter[-/](\d+)/i);
+    if (chapterMatch) {
+      const cid = parseInt(chapterMatch[1], 10);
+      const { textbookChapters } = await import('./src/data/chaptersData.ts');
+      const matched = textbookChapters.find((c: any) => c.id === cid);
+      const target = matched ? `/learn/${matched.slug}/` : '/curriculum/';
+      res.writeHead(301, { Location: target });
+      res.end();
+      return;
+    }
+
+    if (pathname === '/chapter' || pathname === '/chapter/') {
+      res.writeHead(301, { Location: '/curriculum/' });
+      res.end();
+      return;
+    }
+
+    next();
+  };
+
   return {
     name: 'learnsmc-legacy-redirects',
     configureServer(server: any) {
-      server.middlewares.use(async (req: any, res: any, next: any) => {
-        if (!req.url) return next();
-        const urlObj = new URL(req.url, 'http://localhost:3000');
-        const pathname = urlObj.pathname;
-        const chapterParam = urlObj.searchParams.get('chapter');
-
-        if (chapterParam) {
-          const { textbookChapters } = await import('./src/data/chaptersData.ts');
-          const matched = textbookChapters.find((c: any) => String(c.id) === chapterParam || c.slug === chapterParam);
-          const target = matched ? `/learn/${matched.slug}/` : '/curriculum/';
-          res.writeHead(301, { Location: target });
-          res.end();
-          return;
-        }
-
-        const chapterMatch = pathname.match(/^\/chapter[-/](\d+)/i);
-        if (chapterMatch) {
-          const cid = parseInt(chapterMatch[1], 10);
-          const { textbookChapters } = await import('./src/data/chaptersData.ts');
-          const matched = textbookChapters.find((c: any) => c.id === cid);
-          const target = matched ? `/learn/${matched.slug}/` : '/curriculum/';
-          res.writeHead(301, { Location: target });
-          res.end();
-          return;
-        }
-
-        if (pathname === '/chapter' || pathname === '/chapter/') {
-          res.writeHead(301, { Location: '/curriculum/' });
-          res.end();
-          return;
-        }
-
-        next();
-      });
+      server.middlewares.use(middleware);
     },
     configurePreviewServer(server: any) {
-      server.middlewares.use(async (req: any, res: any, next: any) => {
-        if (!req.url) return next();
-        const urlObj = new URL(req.url, 'http://localhost:3000');
-        const pathname = urlObj.pathname;
-        const chapterParam = urlObj.searchParams.get('chapter');
-
-        if (chapterParam) {
-          const { textbookChapters } = await import('./src/data/chaptersData.ts');
-          const matched = textbookChapters.find((c: any) => String(c.id) === chapterParam || c.slug === chapterParam);
-          const target = matched ? `/learn/${matched.slug}/` : '/curriculum/';
-          res.writeHead(301, { Location: target });
-          res.end();
-          return;
-        }
-
-        const chapterMatch = pathname.match(/^\/chapter[-/](\d+)/i);
-        if (chapterMatch) {
-          const cid = parseInt(chapterMatch[1], 10);
-          const { textbookChapters } = await import('./src/data/chaptersData.ts');
-          const matched = textbookChapters.find((c: any) => c.id === cid);
-          const target = matched ? `/learn/${matched.slug}/` : '/curriculum/';
-          res.writeHead(301, { Location: target });
-          res.end();
-          return;
-        }
-
-        if (pathname === '/chapter' || pathname === '/chapter/') {
-          res.writeHead(301, { Location: '/curriculum/' });
-          res.end();
-          return;
-        }
-
-        next();
-      });
+      server.middlewares.use(middleware);
     }
   };
 }
@@ -194,7 +169,7 @@ export default defineConfig(() => {
             if (id.includes('src/data/masood')) {
               return 'data-masood';
             }
-            if (id.includes('src/data/conceptsData')) {
+            if (id.replace(/\\/g, '/').endsWith('/src/data/conceptsData.ts')) {
               return 'data-concepts';
             }
           },

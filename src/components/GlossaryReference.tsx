@@ -1,6 +1,6 @@
 import {getLenis} from '../hooks/useSmoothScroll';
 import {GlossaryCatalogue} from './GlossaryCatalogue';
-import React,{useState,useEffect,useRef} from 'react';
+import React,{useState,useEffect,useRef,lazy,Suspense} from 'react';
 import {Search,X,BookOpen,ChevronDown} from 'lucide-react';
 import {ictConcepts} from '../data/conceptsData';
 import {GLOSSARY_CATEGORIES,DEEP_SUB_CONCEPTS,getGlossarySubConceptPath,resolveGlossaryUrl,getGlossaryCategoryPath} from '../utils/glossaryRoutes';
@@ -8,7 +8,7 @@ import {glossaryReviewFor,glossaryReviewDate} from '../data/glossaryReview';
 import {conceptPath,glossaryChapter,glossaryLab,relatedGlossary,glossaryMetadata,glossarySchema,glossarySocialImage,GLOSSARY_PATH} from '../utils/glossaryReference';
 import {useTranslation} from '../i18n/TranslationProvider';
 import {withoutLocale} from '../i18n/locale';
-import {InteractiveDiagram} from './InteractiveDiagram';
+const InteractiveDiagram = lazy(() => import('./InteractiveDiagram').then(m => ({ default: m.InteractiveDiagram })));
 import {reviewedModelSources} from '../data/reviewedModelSources';
 import {masterclassCollection} from '../data/masterclassData';
 import {getMasterclassUrl} from '../utils/workbenchToolRoutes';
@@ -50,7 +50,7 @@ export function GlossaryReference({pathname}:{pathname:string}){
  <noscript><style>{'@layer base{.glossary-reference .glossary-module[hidden]{display:block!important}.glossary-reference .gr-module-tabs{display:none!important}.glossary-reference .reference-index .reference-term-list{display:block!important;max-height:none!important;overflow:visible!important}}'}</style></noscript>
  {modules.map((label,i)=><section className="glossary-module" id={'glossary-panel-'+i} key={label} role="tabpanel" aria-labelledby={'glossary-tab-'+i} hidden={active!==i} tabIndex={0}><h2 className="gr-module-heading">{t(label)}</h2>
  {i===0&&<><h3>{t('Definition and scope')}</h3><p>{contextual(text(review.definition))}</p><h3>{t('How it forms')}</h3><ol>{sequences.map((s,j)=><li key={j}>{contextual(s)}</li>)}</ol></>}
- {i===1&&<><h3>{t('What to mark')}</h3><p>{contextual(text(review.formation))}</p><figure><InteractiveDiagram type={current.diagramType} title={text(review.display)} isInteractive={active===1}/><figcaption>{t('The diagram is schematic; the numerical example is a separate invented case.')} {contextual(text(review.example))}</figcaption></figure><p>{t('Instrument: synthetic teaching series. Timeframe: one illustrative bar per observation. Timezone/date: not a historical session.')}</p></>}
+ {i===1&&<><h3>{t('What to mark')}</h3><p>{contextual(text(review.formation))}</p><figure><Suspense fallback={null}><InteractiveDiagram type={current.diagramType} title={text(review.display)} isInteractive={active===1}/></Suspense><figcaption>{t('The diagram is schematic; the numerical example is a separate invented case.')} {contextual(text(review.example))}</figcaption></figure><p>{t('Instrument: synthetic teaching series. Timeframe: one illustrative bar per observation. Timezone/date: not a historical session.')}</p></>}
  {i===2&&<><h3>{t('How to read this reference')}</h3><ol><li><strong>{t('Beginner')}</strong><p>{contextual(text(review.definition))}</p></li><li><strong>{t('Measurement')}</strong><p>{contextual(text(review.formation))}</p></li><li><strong>{t('Application')}</strong><p>{contextual(text(review.example))}</p></li><li><strong>{t('Limitations')}</strong><p>{contextual(text(review.limit))}</p></li><li><strong>{t('Further study')}</strong>{chapter&&<p><a href={href('/learn/'+chapter.slug+'/')}>{t(chapter.title)}</a></p>}</li></ol></>}
  {i===3&&<><h3>{t('Common interpretation trap')}</h3><p>{contextual(text(review.limit))}</p><h3>{t('Observation versus inference')}</h3><p>{contextual(text(review.example))}</p><p>{t('Compare the stated measurement with the linked curriculum; record exceptions before drawing a trading conclusion.')}</p></>}
  {i===4&&<><h3>{t('Observation checklist')}</h3><div className="gr-table-wrap"><table><thead><tr><th scope="col">{t('Question')}</th><th scope="col">{t('Study rule')}</th></tr></thead><tbody>{[['Formation',review.formation],['Example',review.example],['Failure and limits',review.limit]].map(([k,v])=><tr key={String(k)}><th scope="row">{t(k as string)}</th><td>{text(v as readonly[string,string])}</td></tr>)}</tbody></table></div></>}

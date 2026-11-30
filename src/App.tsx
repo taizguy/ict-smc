@@ -4,9 +4,7 @@ import { SiteFooter } from './components/SiteFooter';
 import { currentDocumentHref } from './i18n/navigation';
 import { useTranslation } from './i18n/TranslationProvider';
 import { withoutLocale } from './i18n/locale';
-import { mentorshipTracks } from './data/mentorshipTracks';
 import { articleCatalog } from './data/catalog.generated';
-import { hasRebuiltChapterContent, loadChapterModule } from './components/chapterContentRegistry';
 import { loadLegacyChapterSupport } from './components/legacyChapterSupport';
 import { PageReady } from './components/PageReady';
 import React, { useState, useEffect, lazy, Suspense } from 'react';
@@ -37,12 +35,6 @@ import {
   getLessonPath,
   resolveLegacyChapter
 } from './utils/url';
-import {
-  resolveGlossaryUrl,
-  getConceptBySlugOrId,
-  getGlossaryConceptPath,
-  getGlossaryRootPath
-} from './utils/glossaryRoutes';
 import {
   type WorkbenchToolId
 } from './utils/workbenchToolRoutes';
@@ -175,6 +167,7 @@ export const App: React.FC = () => {
       if (rawLegacyChapter) {
         const resolved = resolveLegacyChapter(rawLegacyChapter, textbookChapters);
         if (resolved) {
+          const { hasRebuiltChapterContent, loadChapterModule } = await import('./components/chapterContentRegistry');
           await (hasRebuiltChapterContent(resolved.id) ? loadChapterModule(resolved.id) : loadLegacyChapterSupport());
           setSelectedChapterId(resolved.id);
           setActiveTab('chapter_room');
@@ -193,6 +186,7 @@ export const App: React.FC = () => {
         const match = textbookChapters.find(c => c.slug === slugOrId || String(c.id) === slugOrId);
         if (match) {
           const cid = canonicalChapterId(match.id);
+          const { hasRebuiltChapterContent, loadChapterModule } = await import('./components/chapterContentRegistry');
           await (hasRebuiltChapterContent(cid) ? loadChapterModule(cid) : loadLegacyChapterSupport());
           setSelectedChapterId(cid);
           setActiveTab('chapter_room');
@@ -211,8 +205,11 @@ export const App: React.FC = () => {
 
       // 3. Curriculum hub: /curriculum
       if (path === '/curriculum' || path.startsWith('/curriculum/') || tabParam === 'curriculum') {
-        if (path.startsWith('/curriculum/mentorships/') && !mentorshipTracks.some(t => path === `/curriculum/mentorships/${t.slug}`)) {
-          setActiveTab('not_found'); setAttemptedInvalidPath(window.location.pathname); return;
+        if (path.startsWith('/curriculum/mentorships/')) {
+          const { mentorshipTracks } = await import('./data/mentorshipTracks');
+          if (!mentorshipTracks.some(t => path === `/curriculum/mentorships/${t.slug}`)) {
+            setActiveTab('not_found'); setAttemptedInvalidPath(window.location.pathname); return;
+          }
         }
         setActiveTab('curriculum');
         return;
@@ -291,6 +288,7 @@ export const App: React.FC = () => {
             glossaryPath: currentPathname,
           }));
           setInitialTool('concepts');
+          const { resolveGlossaryUrl } = await import('./utils/glossaryRoutes');
           const resolved = resolveGlossaryUrl(path);
           setGlossaryCategory(resolved.categorySlug);
           setGlossaryConceptId(resolved.conceptId);
@@ -422,7 +420,8 @@ export const App: React.FC = () => {
     setActiveTab('chapter_room');
   };
 
-  const handleSelectConcept = (conceptId: string, slug?: string) => {
+  const handleSelectConcept = async (conceptId: string, slug?: string) => {
+    const { getConceptBySlugOrId, getGlossaryConceptPath } = await import('./utils/glossaryRoutes');
     const mapping = getConceptBySlugOrId(conceptId);
     const catSlug = mapping?.categorySlug || 'foundations';
     const cSlug = slug || mapping?.slug || conceptId.replace(/_/g, '-');

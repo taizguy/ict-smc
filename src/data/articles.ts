@@ -35,7 +35,7 @@ export const articles: Article[] = [
   ...studyArticles,
   ...historyArticles,
   {
-    slug: 'a-good-trade-can-lose', seoTitle: 'Trading Psychology: Good Decisions Can Still Lose | LearnSMC',
+    slug: 'a-good-trade-can-lose', seoTitle: 'Trading Psychology: Why Good Trades Lose | LearnSMC',
     title: 'A good trade can lose. Your brain would like a word.',
     description: 'Separate trading decisions from their outcomes with an illustrated story, a two-column journal and a practical review routine.',
     topic: 'Psychology', sketch: 'decision', date: '2026-10-16', updated: '2026-10-17',

@@ -95,7 +95,7 @@ export const editorialUrdu: Record<string, string> = {
   'ICT PD Arrays: FVGs, Order Blocks, BPR & Inversions | LearnSMC': 'ICT کے PD Arrays: FVG، آرڈر بلاکس اور BPR | LearnSMC',
   'Opening Range vs Opening Gap: New York Session Guide | LearnSMC': 'اوپننگ رینج اور اوپننگ گیپ: نیویارک سیشن | LearnSMC',
   'Compare ICT Entry Models: 2022, Unicorn, IFVG & OTE | LearnSMC': 'ICT انٹری ماڈل: 2022، Unicorn، IFVG اور OTE | LearnSMC',
-  'Trading Psychology: Good Decisions Can Still Lose | LearnSMC': 'ٹریڈنگ کی نفسیات: اچھے فیصلے میں بھی نقصان | LearnSMC',
+  'Trading Psychology: Why Good Trades Lose | LearnSMC': 'ٹریڈنگ کی نفسیات: اچھے فیصلے میں بھی نقصان | LearnSMC',
   'Drawdown Math: Why a 20% Loss Needs a 25% Gain | LearnSMC': 'ڈرا ڈاؤن: 20% نقصان کی تلافی کو 25% منافع کیوں؟ | LearnSMC',
   'Liquidity Sweeps, Stop Orders & Market Mechanics | LearnSMC': 'لیکویڈیٹی سویپس، اسٹاپ آرڈرز اور مارکیٹ | LearnSMC',
   'Bitcoin MVRV, Realized Price & NUPL Explained | LearnSMC': 'بٹ کوائن کا MVRV، Realized Price اور NUPL | LearnSMC',

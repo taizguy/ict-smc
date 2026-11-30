@@ -23,6 +23,26 @@ export function localizedHref(href: string, locale: Locale): string {
   return `${locale === 'ur' && !isEnglishOnlyHistory(path) ? '/ur' : ''}${path}${url.search}${url.hash}`;
 }
 
+const UNTRANSLATED_TOOLS_PATHS = new Set([
+  '/tools/concepts/',
+  '/tools/dashboard/',
+  '/tools/graph/',
+  '/tools/ict-suite/',
+  '/tools/ict_suite/',
+]);
+
+/** Resolve English-only routes to their nearest Urdu-translated hub when switching to /ur/. */
+export function urduFallbackPath(pathname: string): string | null {
+  const clean = withoutLocale(pathname).replace(/\/?$/, '/') || '/';
+  if (isEnglishOnlyHistory(clean)) return '/articles/';
+  if (clean === '/workbench/') return '/tools/';
+  if (clean.startsWith('/tools/knowledge-graph/') && clean !== '/tools/knowledge-graph/') {
+    return '/tools/knowledge-graph/';
+  }
+  if (UNTRANSLATED_TOOLS_PATHS.has(clean)) return '/tools/';
+  return null;
+}
+
 export function languageAlternates(pathname: string) {
   const cleanPath = withoutLocale(new URL(pathname, SITE_ORIGIN).pathname);
   const en = SITE_ORIGIN + localizedHref(cleanPath, 'en');

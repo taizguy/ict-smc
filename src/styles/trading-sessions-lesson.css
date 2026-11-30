@@ -1,0 +1,385 @@
+/* Chapter 37 (ID 19) — Trading Sessions: Time and Liquidity */
+.sess-document {
+  --sess-ink: var(--rr-ink);
+  --sess-muted: var(--rr-muted);
+  --sess-border: var(--rr-line);
+  --sess-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --sess-accent: #4f46e5;
+  --sess-cyan: #0891b2;
+  --sess-emerald: #059669;
+  --sess-crimson: #e11d48;
+  --sess-amber: #d97706;
+}
+
+html[data-theme='dark'] .sess-document {
+  --sess-accent: #818cf8;
+  --sess-cyan: #22d3ee;
+  --sess-emerald: #34d399;
+  --sess-crimson: #fb7185;
+  --sess-amber: #fbbf24;
+}
+
+.sess-document h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .sess-document h2 {
+    font-size: 28px;
+  }
+}
+
+.sess-document h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+html:lang(ur) .sess-document h2,
+html:lang(ur) .sess-document h3 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.sess-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--sess-ink);
+}
+
+.sess-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--sess-accent) 13%, transparent);
+  color: var(--sess-accent);
+  flex-shrink: 0;
+}
+
+.sess-callout {
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid var(--sess-border);
+  border-inline-start: 4px solid var(--sess-accent);
+  background: var(--sess-surface);
+  margin-block: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--sess-ink);
+}
+
+.sess-toc {
+  margin-block: 1.5rem 2rem;
+  border: 1px solid var(--sess-border);
+  border-radius: 10px;
+  background: var(--sess-surface);
+}
+
+.sess-toc summary {
+  cursor: pointer;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--sess-ink);
+}
+
+.sess-toc-list {
+  margin: 0;
+  padding: 0 1.25rem 1rem;
+  padding-inline-start: 2.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.45rem 1.2rem;
+  font-size: 0.92rem;
+}
+
+.sess-toc-list a {
+  color: var(--sess-muted);
+  text-decoration: none;
+}
+
+.sess-toc-list a:hover {
+  color: var(--sess-accent);
+  text-decoration: underline;
+}
+
+.sess-list {
+  padding-inline-start: 1.35rem;
+  margin-block: 0.9rem 1.25rem;
+}
+
+.sess-list li {
+  margin-block: 0.45rem;
+  line-height: 1.85;
+}
+
+.sess-table-wrap {
+  overflow-x: auto;
+  margin-block: 1.25rem 1.5rem;
+  border: 1px solid var(--sess-border);
+  border-radius: 10px;
+}
+
+.sess-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.sess-table th,
+.sess-table td {
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid var(--sess-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.sess-table th {
+  background: var(--sess-surface);
+  font-weight: 600;
+  color: var(--sess-ink);
+}
+
+.sess-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.sess-table .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sess-card {
+  border: 1px solid var(--sess-border);
+  border-radius: 12px;
+  background: var(--sess-surface);
+  padding: 1rem;
+  margin-block: 1.35rem 1.75rem;
+}
+
+.sess-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.sess-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 650;
+  font-size: 0.98rem;
+  color: var(--sess-ink);
+}
+
+.sess-badge {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  border: 1px solid var(--sess-border);
+  background: var(--rr-paper);
+  color: var(--sess-muted);
+}
+
+.sess-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sess-document .sess-btn,
+.sess-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--sess-border);
+  background: var(--rr-paper);
+  color: var(--sess-ink);
+  cursor: pointer;
+}
+
+.sess-document .sess-btn:focus-visible,
+.sess-btn:focus-visible {
+  outline: 2px solid var(--sess-accent);
+  outline-offset: 2px;
+}
+
+.sess-document .sess-btn.is-active,
+.sess-document .sess-btn.is-primary,
+.sess-btn.is-active,
+.sess-btn.is-primary {
+  background-color: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
+}
+
+.sess-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+html:lang(ur) .sess-svg {
+  direction: ltr;
+}
+
+.sess-svg text {
+  font-family: var(--font-sans);
+}
+
+.sess-svg .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sess-canvas-host {
+  width: 100%;
+  min-height: 276px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--sess-border);
+  background: color-mix(in srgb, var(--sess-ink) 3%, var(--rr-paper));
+}
+
+.sess-caption {
+  margin-top: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--sess-muted);
+}
+
+.sess-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.sess-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--sess-muted);
+}
+
+.sess-field input,
+.sess-field select {
+  padding: 0.48rem 0.62rem;
+  border-radius: 8px;
+  border: 1px solid var(--sess-border);
+  background: var(--rr-paper);
+  color: var(--sess-ink);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+}
+
+.sess-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 0.65rem;
+}
+
+.sess-metric {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--sess-border);
+  background: var(--rr-paper);
+}
+
+.sess-metric-label {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  color: var(--sess-muted);
+}
+
+.sess-metric-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--sess-ink);
+  margin-top: 0.18rem;
+}
+
+.sess-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sess-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--sess-border);
+  background: var(--rr-paper);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--sess-ink);
+}
+
+.sess-meter-track {
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sess-ink) 10%, transparent);
+  overflow: hidden;
+  margin-top: 0.75rem;
+}
+
+.sess-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--sess-emerald);
+  transition: width 0.25s ease;
+}
+
+.sess-stage-desc {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--sess-border);
+  background: var(--rr-paper);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--sess-ink);
+}
+
+.sess-stage-desc strong {
+  display: block;
+  margin-bottom: 0.22rem;
+  font-size: 0.94rem;
+}

@@ -37,6 +37,10 @@ import {imbalanceRebalancingDates,imbalanceRebalancingSources} from './chapters/
 import {volumeImbalanceDates,volumeImbalanceSources} from './chapters/volumeImbalanceLesson';
 import {inverseFvgDates,inverseFvgSources} from './chapters/inverseFvgLesson';
 import {pdArraysComparedDates,pdArraysComparedSources} from './chapters/pdArraysComparedLesson';
+import {tradingSessionsDates,tradingSessionsSources} from './chapters/tradingSessionsLesson';
+import {killZonesDates,killZonesSources} from './chapters/killZonesLesson';
+import {asianLondonDates,asianLondonSources} from './chapters/asianLondonLesson';
+import {nyLunchAfternoonDates,nyLunchAfternoonSources} from './chapters/nyLunchAfternoonLesson';
 import {priceMovementSources,priceMovementDates} from './chapters/priceMovementLesson';
 import {mergedChapterIds,phase1Entry} from './curriculumPhase1';
 import {alchemyDates} from './chapters/marketAlchemyPilot';
@@ -107,6 +111,10 @@ function baseCurriculumReview(chapter: TextbookChapter): { sources: CurriculumSo
   if(chapter.id===11)return {sources:mssSources,interpretation:'All synthetic MSS displacement engines and FVG retest diagrams are educational chart-reference studies, not live quotes or trade recommendations.'};
   if(chapter.id===1015)return {sources:bosChochMssSources,interpretation:'All synthetic BOS/CHoCH/MSS comparators and NQ/NY blueprints are educational chart-reference studies, not live quotes or trade recommendations.'};
   if(chapter.id===1016)return {sources:dealingRangeSources,interpretation:'All synthetic dealing-range cubes, quadrant calculators, and NQ/EURUSD blueprints are educational chart-reference studies, not live quotes or trade recommendations.'};
+  if(chapter.id===19)return {sources:[r[17],r[20],curriculumSources.hours,curriculumSources.clock,...tradingSessionsSources].filter((s,i,a)=>a.findIndex(x=>x.url===s.url)===i),interpretation:'Session windows and opens are reference conventions. Use America/New_York for New York clock times so daylight saving is handled by date. All worked clocks, DST conversions, and 3D depth examples in this chapter are educational illustrations rather than trading signals.'};
+  if(chapter.id===1038)return {sources:killZonesSources,interpretation:'All synthetic EUR/USD, GBP/USD, NQ, ES, and Silver Bullet session timing models in this chapter are educational time-window references, never live quotes or assured directional setups.'};
+  if(chapter.id===1039)return {sources:asianLondonSources,interpretation:'All synthetic Asian Range, CBDR, Flout, linear box-multiple projections, and Judas Swing sequences in this chapter are educational OHLC studies rather than live exchange quotes or statistical variance proofs.'};
+  if(chapter.id===61)return {sources:[...((mentorship2025Sources as Record<string,CurriculumSource[]>)['61']??[]),...((sources2026 as Record<string,CurriculumSource[]>)['51']??[]),...nyLunchAfternoonSources].filter((s,i,a)=>a.findIndex(x=>x.url===s.url)===i),interpretation:'These lessons distinguish measured post-10:00 swings, 12:00–13:30 lunch windows, 15:50 ET MOC rules, and synthetic 100–124 continuation scenarios from live execution or assured reversals. Always predefine intraday expiry rules.'};
   if(chapter.id===1031)return {sources:mitigationSources,interpretation:mitigationDocument.sections[4].blocks[0].text!};
   if(chapter.id===1)return {sources:priceMovementSources,interpretation:'A chart records price behaviour, not every participant’s orders or motives. The three lenses and five-question analyser are teaching aids, not causal tests or performance models. Separate observed evidence, plausible explanations and unknowns.'};
   const reviewed2026 = (sources2026 as Record<string,CurriculumSource[]>)[chapter.id];

@@ -32,6 +32,10 @@ import {imbalanceRebalancingTranslations} from '../data/chapters/imbalanceRebala
 import {volumeImbalanceTranslations} from '../data/chapters/volumeImbalanceTranslations';
 import {inverseFvgTranslations} from '../data/chapters/inverseFvgTranslations';
 import {pdArraysComparedTranslations} from '../data/chapters/pdArraysComparedTranslations';
+import {tradingSessionsTranslations} from '../data/chapters/tradingSessionsTranslations';
+import {killZonesTranslations} from '../data/chapters/killZonesTranslations';
+import {asianLondonTranslations} from '../data/chapters/asianLondonTranslations';
+import {nyLunchAfternoonTranslations} from '../data/chapters/nyLunchAfternoonTranslations';
 import {priceMovementTranslations} from '../data/chapters/priceMovementTranslations';
 import {curriculumHubUrdu} from '../data/curriculumHubContent';
 import {curriculumPhase1Urdu} from '../data/curriculumPhase1';
@@ -371,6 +375,14 @@ Object.assign(urdu,Object.fromEntries(Object.entries(volumeImbalanceTranslations
 Object.assign(urdu,Object.fromEntries(Object.entries(inverseFvgTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu,Object.fromEntries(Object.entries(pdArraysComparedTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(tradingSessionsTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(killZonesTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(asianLondonTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(nyLunchAfternoonTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu, {
   'Order Blocks: Boundaries and Mitigation': 'آرڈر بلاکس: حدود اور مٹیگیشن',

@@ -66,6 +66,14 @@ import {inverseFvgDocument,inverseFvgSources,inverseFvgDates} from '../src/data/
 import {inverseFvgTranslations} from '../src/data/chapters/inverseFvgTranslations';
 import {pdArraysComparedDocument,pdArraysComparedSources,pdArraysComparedQuizzes,pdArraysComparedDates} from '../src/data/chapters/pdArraysComparedLesson';
 import {pdArraysComparedTranslations} from '../src/data/chapters/pdArraysComparedTranslations';
+import {tradingSessionsDocument,tradingSessionsSources,tradingSessionsDates} from '../src/data/chapters/tradingSessionsLesson';
+import {tradingSessionsTranslations} from '../src/data/chapters/tradingSessionsTranslations';
+import {killZonesDocument,killZonesSources,killZonesQuizzes,killZonesDates} from '../src/data/chapters/killZonesLesson';
+import {killZonesTranslations} from '../src/data/chapters/killZonesTranslations';
+import {asianLondonDocument,asianLondonSources,asianLondonQuizzes,asianLondonDates} from '../src/data/chapters/asianLondonLesson';
+import {asianLondonTranslations} from '../src/data/chapters/asianLondonTranslations';
+import {nyLunchAfternoonDocument,nyLunchAfternoonSources,nyLunchAfternoonDates} from '../src/data/chapters/nyLunchAfternoonLesson';
+import {nyLunchAfternoonTranslations} from '../src/data/chapters/nyLunchAfternoonTranslations';
 import {priceMovementLesson,priceMovementSources,priceMovementQuizzes,priceMovementDates} from '../src/data/chapters/priceMovementLesson';
 import {orderMatchingDocument,orderMatchingSources,orderMatchingDates} from '../src/data/chapters/orderMatchingLesson';
 import {displacementDocument,displacementSources,displacementDates} from '../src/data/chapters/displacementLesson';
@@ -135,6 +143,10 @@ const CHAPTER_COMPONENT_FILES: Record<number, string[]> = {
   1027: ['src/components/VolumeImbalanceContent.tsx', 'src/components/VolumeImbalanceVisual.tsx', 'src/components/VolumeImbalanceScene.tsx', 'src/utils/volumeImbalanceMath.ts'],
   14: ['src/components/InverseFvgContent.tsx', 'src/components/InverseFvgVisual.tsx', 'src/components/InverseFvgScene.tsx', 'src/utils/inverseFvgMath.ts'],
   1036: ['src/components/PdArraysComparedContent.tsx', 'src/components/PdArraysComparedVisual.tsx', 'src/components/PdArraysComparedScene.tsx', 'src/utils/pdArraysComparedMath.ts'],
+  19: ['src/components/TradingSessionsContent.tsx', 'src/components/TradingSessionsVisual.tsx', 'src/components/TradingSessionsScene.tsx', 'src/utils/tradingSessionsMath.ts'],
+  1038: ['src/components/KillZonesContent.tsx', 'src/components/KillZonesVisual.tsx', 'src/components/KillZonesScene.tsx', 'src/utils/killZonesMath.ts'],
+  1039: ['src/components/AsianLondonContent.tsx', 'src/components/AsianLondonVisual.tsx', 'src/components/AsianLondonScene.tsx', 'src/utils/asianLondonMath.ts'],
+  61: ['src/components/NyLunchAfternoonContent.tsx', 'src/components/NyLunchAfternoonVisual.tsx', 'src/components/NyLunchAfternoonScene.tsx', 'src/utils/nyLunchAfternoonMath.ts'],
   1064: ['src/components/SilverLessonContent.tsx', 'src/components/SilverLessonVisual.tsx', 'src/components/SilverLessonScene.tsx', 'src/components/SilverLessonAtlas.tsx', 'src/components/silverSceneRenderer.ts'],
   2: ['src/components/OrderMatchingContent.tsx', 'src/components/OrderMatchingVisual.tsx', 'src/components/OrderMatchingScene.tsx'],
   5: ['src/components/DisplacementContent.tsx', 'src/components/DisplacementVisual.tsx', 'src/components/DisplacementScene.tsx', 'src/utils/displacementMath.ts'],
@@ -207,6 +219,10 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
   if(chapter.id===1027){visit(volumeImbalanceDocument);visit(volumeImbalanceSources);visit(volumeImbalanceDates);}
   if(chapter.id===14){visit(inverseFvgDocument);visit(inverseFvgSources);visit(inverseFvgDates);}
   if(chapter.id===1036){visit(pdArraysComparedDocument);visit(pdArraysComparedSources);visit(pdArraysComparedQuizzes);visit(pdArraysComparedDates);}
+  if(chapter.id===19){visit(tradingSessionsDocument);visit(tradingSessionsSources);visit(tradingSessionsDates);}
+  if(chapter.id===1038){visit(killZonesDocument);visit(killZonesSources);visit(killZonesQuizzes);visit(killZonesDates);}
+  if(chapter.id===1039){visit(asianLondonDocument);visit(asianLondonSources);visit(asianLondonQuizzes);visit(asianLondonDates);}
+  if(chapter.id===61){visit(nyLunchAfternoonDocument);visit(nyLunchAfternoonSources);visit(nyLunchAfternoonDates);}
   if(chapter.id===7){visit(swingDocument);visit(swingSources);visit(swingQuizzes);visit(swingDates);}
   if(chapter.id===1010){visit(structureDocument);visit(structureSources);visit(structureQuizzes);visit(structureDates);visit(structureReviewScope);visit(structureInterpretation);}
   if(chapter.id===2){visit(orderMatchingDocument);visit(orderMatchingSources);visit(orderMatchingDates);}
@@ -287,6 +303,10 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
  writeDedupedOverrides('volume-imbalance-liquidity-void', 'volume-imbalance-overrides.json', volumeImbalanceTranslations);
  writeDedupedOverrides('inverse-fair-value-gaps-ifvg-role-reversal-imbalances', 'inverse-fvg-overrides.json', inverseFvgTranslations);
  writeDedupedOverrides('pd-arrays-compared', 'pd-arrays-compared-overrides.json', pdArraysComparedTranslations);
+ writeDedupedOverrides('time-and-session-liquidity-the-global-clock', 'trading-sessions-overrides.json', tradingSessionsTranslations);
+ writeDedupedOverrides('kill-zones-explained', 'kill-zones-overrides.json', killZonesTranslations);
+ writeDedupedOverrides('asian-range-london-open', 'asian-london-overrides.json', asianLondonTranslations);
+ writeDedupedOverrides('ict-lunch-afternoon-session-models', 'ny-lunch-afternoon-overrides.json', nyLunchAfternoonTranslations);
  writeDedupedOverrides('what-is-a-swing-the-atom-of-structure', 'swing-overrides.json', swingTranslations);
  const silverBase=Object.assign({},JSON.parse(fs.readFileSync(path.join(output,'shared.json'),'utf8')),common,lessonParts.find(p=>p.slug==='silver-bullet-model')!.catalog);
  fs.writeFileSync(path.join(output,'silver-lesson-overrides.json'),JSON.stringify(Object.fromEntries(Object.entries(silverLessonTranslations).filter(([key,value])=>silverBase[key]!==value)))+'\n');

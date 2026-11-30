@@ -26,7 +26,7 @@ export interface LoadedChapterModule {
 }
 
 export const REBUILT_CONTENT_CHAPTER_IDS = new Set([
-  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 33, 36, 45, 53, 55, 56, 57, 59, 60, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1064,
+  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 19, 33, 36, 45, 53, 55, 56, 57, 59, 60, 61, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1038, 1039, 1064,
 ]);
 
 const registry = new Map<number, LoadedChapterModule>();
@@ -989,6 +989,112 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             interpretation: 'All synthetic Dealing Range, FVG, Order Block, Breaker, IFVG, and Unicorn overlap examples are educational comparison studies, never predictive signals or proof of institutional inventory.',
           },
           quizzes: mapQuiz(pdArraysComparedQuizzes, 'pac-1036-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 19: {
+        const [{ TradingSessionsContent, TradingSessionsRelatedLinks }, { tradingSessionsDates, tradingSessionsDocument, tradingSessionsSources }] =
+          await Promise.all([
+            import('./TradingSessionsContent'),
+            import('../data/chapters/tradingSessionsLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: TradingSessionsContent,
+          RelatedLinks: TradingSessionsRelatedLinks,
+          dates: tradingSessionsDates,
+          tocSections: tradingSessionsDocument.sections.map((sec, i) => ({
+            id: `19.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.number === 9 ? 'trading-sessions-faq' : `rr-section-${i}`,
+          })),
+          quickAnswer: tradingSessionsDocument.quickAnswer,
+          review: {
+            sources: [r[17], r[20], curriculumSources.hours, curriculumSources.clock, ...tradingSessionsSources].filter(
+              (s, i, a) => a.findIndex((x) => x.url === s.url) === i,
+            ),
+            interpretation: 'Session windows and opens are reference conventions. Use America/New_York for New York clock times so daylight saving is handled by date. All worked clocks, DST conversions, and 3D depth examples in this chapter are educational illustrations rather than trading signals.',
+          },
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1038: {
+        const [{ KillZonesContent, KillZonesRelatedLinks }, { killZonesDates, killZonesDocument, killZonesSources, killZonesQuizzes }] =
+          await Promise.all([
+            import('./KillZonesContent'),
+            import('../data/chapters/killZonesLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: KillZonesContent,
+          RelatedLinks: KillZonesRelatedLinks,
+          dates: killZonesDates,
+          tocSections: killZonesDocument.sections.map((sec, i) => ({
+            id: `1038.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.number === 9 ? 'kill-zones-faq' : `rr-section-${i}`,
+          })),
+          quickAnswer: killZonesDocument.quickAnswer,
+          review: {
+            sources: killZonesSources,
+            interpretation: 'All synthetic EUR/USD, GBP/USD, NQ, ES, and Silver Bullet session timing models in this chapter are educational time-window references, never live quotes or assured directional setups.',
+          },
+          quizzes: mapQuiz(killZonesQuizzes, 'kz-1038-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1039: {
+        const [{ AsianLondonContent, AsianLondonRelatedLinks }, { asianLondonDates, asianLondonDocument, asianLondonSources, asianLondonQuizzes }] =
+          await Promise.all([
+            import('./AsianLondonContent'),
+            import('../data/chapters/asianLondonLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: AsianLondonContent,
+          RelatedLinks: AsianLondonRelatedLinks,
+          dates: asianLondonDates,
+          tocSections: asianLondonDocument.sections.map((sec, i) => ({
+            id: `1039.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.number === 9 ? 'asian-london-faq' : `rr-section-${i}`,
+          })),
+          quickAnswer: asianLondonDocument.quickAnswer,
+          review: {
+            sources: asianLondonSources,
+            interpretation: 'All synthetic Asian Range, CBDR, Flout, linear box-multiple projections, and Judas Swing sequences in this chapter are educational OHLC studies rather than live exchange quotes or statistical variance proofs.',
+          },
+          quizzes: mapQuiz(asianLondonQuizzes, 'al-1039-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 61: {
+        const [{ NyLunchAfternoonContent, NyLunchAfternoonRelatedLinks }, { nyLunchAfternoonDates, nyLunchAfternoonDocument, nyLunchAfternoonSources }, m25SourcesMod, m26SourcesMod] =
+          await Promise.all([
+            import('./NyLunchAfternoonContent'),
+            import('../data/chapters/nyLunchAfternoonLesson'),
+            import('../data/chapters/mentorship2025Sources.json'),
+            import('../data/chapters/mentorship2026Sources.json'),
+          ]);
+        const s25 = (m25SourcesMod.default as Record<string, CurriculumSource[]>)['61'] ?? [];
+        const s26 = (m26SourcesMod.default as Record<string, CurriculumSource[]>)['51'] ?? [];
+        const mod: LoadedChapterModule = {
+          Content: NyLunchAfternoonContent,
+          RelatedLinks: NyLunchAfternoonRelatedLinks,
+          dates: nyLunchAfternoonDates,
+          tocSections: nyLunchAfternoonDocument.sections.map((sec, i) => ({
+            id: `61.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.anchorId ?? (sec.number === 14 ? 'ny-lunch-afternoon-faq' : `rr-section-${i}`),
+          })),
+          quickAnswer: nyLunchAfternoonDocument.quickAnswer,
+          review: {
+            sources: [...s25, ...s26, ...nyLunchAfternoonSources].filter(
+              (s, i, a) => a.findIndex((x) => x.url === s.url) === i,
+            ),
+            interpretation: 'These lessons distinguish measured post-10:00 swings, 12:00–13:30 lunch windows, 15:50 ET MOC rules, and synthetic 100–124 continuation scenarios from live execution or assured reversals. Always predefine intraday expiry rules.',
+          },
         };
         registry.set(chapterId, mod);
         return mod;

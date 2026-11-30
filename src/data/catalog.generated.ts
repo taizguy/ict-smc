@@ -440,14 +440,14 @@ export const chapterCatalog = [
     "slug": "kill-zones-explained",
     "title": "Kill Zones: London, New York and Asia Windows",
     "part": "Part V - Time and Sessions",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 1039,
     "slug": "asian-range-london-open",
     "title": "The Asian Range and the London Open",
     "part": "Part V - Time and Sessions",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 61,
@@ -1556,7 +1556,7 @@ export const chapterDirectory = [
     "slug": "kill-zones-explained",
     "title": "Kill Zones: London, New York and Asia Windows",
     "part": "Part V - Time and Sessions",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -1565,7 +1565,7 @@ export const chapterDirectory = [
     "slug": "asian-range-london-open",
     "title": "The Asian Range and the London Open",
     "part": "Part V - Time and Sessions",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -3353,7 +3353,7 @@ export const allChapterMeta = [
     "slug": "kill-zones-explained",
     "title": "Kill Zones: London, New York and Asia Windows",
     "part": "Part V - Time and Sessions",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {
@@ -3361,7 +3361,7 @@ export const allChapterMeta = [
     "slug": "asian-range-london-open",
     "title": "The Asian Range and the London Open",
     "part": "Part V - Time and Sessions",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {

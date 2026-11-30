@@ -27,6 +27,8 @@ import {venomModelQuizzes} from './venomModelLesson';
 import {breadButterQuizzes} from './breadButterLesson';
 import {sickSisterQuizzes} from './sickSisterLesson';
 import {pdArraysComparedQuizzes} from './pdArraysComparedLesson';
+import {killZonesQuizzes} from './killZonesLesson';
+import {asianLondonQuizzes} from './asianLondonLesson';
 import {priceMovementQuizzes} from './priceMovementLesson';
 import type { TextbookChapter } from '../../types';
 import { rotateQuizQuestion as rotate, type ChapterQuizQuestion } from '../../utils/quizRotate';
@@ -72,6 +74,8 @@ export function chapterQuiz(chapter: TextbookChapter): ChapterQuizQuestion[] {
   if(chapter.id===57)return sickSisterQuizzes.map((q,i)=>rotate({...q,id:`sick-sister-57-v1-${i}`},i+1));
   if(inlineLessonQuizzes[chapter.id])return inlineLessonQuizzes[chapter.id];
   if(chapter.id===1036)return pdArraysComparedQuizzes.map((q,i)=>rotate({...q,id:`pac-1036-v1-${i}`},i+1));
+  if(chapter.id===1038)return killZonesQuizzes.map((q,i)=>rotate({...q,id:`kz-1038-v1-${i}`},i+1));
+  if(chapter.id===1039)return asianLondonQuizzes.map((q,i)=>rotate({...q,id:`al-1039-v1-${i}`},i+1));
   if(chapter.id===1)return priceMovementQuizzes.map((q,i)=>rotate({...q,id:`price-movement-1-v1-${i}`},i+1));
   const reviewed2026 = (quizzes2026 as Record<string,Omit<ChapterQuizQuestion,'id'>[]>)[chapter.id];
   if(reviewed2026) return reviewed2026.map((q,i)=>rotate({...q,id:`mentorship2026-${chapter.id}-v1-${i}`},chapter.id+i));

@@ -1,0 +1,273 @@
+{
+  "h1": "New York Open, Lunch and Afternoon Models",
+  "seoTitle": "New York Open, Lunch and Afternoon Models (ICT Session Guide)",
+  "metaDescription": "Compare New York opening, lunch and afternoon references, preserve tape-reading examples and test whether later moves meet the stated session conditions.",
+  "quickAnswer": "New York opening, lunch (12:00–13:30 ET), and afternoon session models connect what the morning session already completed to conditional midday retracements, 13:30–14:00 afternoon opening ranges, late-day macros (14:50–15:10 ET), and 15:45–16:00 market-on-close context. Neither lunch nor a macro creates a directional signal by itself; each window requires frozen morning levels, explicit swing confirmation, and a predefined intraday expiry.",
+  "takeaways": [
+    "Lunch and afternoon delivery inherit what the 09:30–12:00 morning session already accomplished—carry forward frozen morning highs, lows, and whether the daily objective was already reached.",
+    "A post-10:00 prominent swing requires right-side confirmation before it becomes an actionable objective; an extreme printed at 10:12 ET cannot be treated as confirmed at 10:12 ET.",
+    "Neither the 12:00–13:00 lunch interval nor named macros (11:50–12:10, 13:10–13:30, 14:50–15:10 ET) supply directional bias; continuation, reversal, and persistent balance all remain possible.",
+    "Distinguish the ICT 15:45–16:00 MOC study window from official NYSE/Nasdaq 15:50 ET MOC/LOC cutoffs and CME equity-index futures continuing past 16:00 ET until the 17:00 ET Globex break."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "clock",
+      "title": "New York Open, Lunch & Afternoon Clock Architecture",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Every New York intraday study begins with an explicit clock map in America/New_York time. Instead of treating the six-and-a-half-hour U.S. equity cash session as one undifferentiated stretch, ICT session models divide the day into handoff windows: the 09:30–10:30 opening expansion, post-10:00 swing development, midday lunch compression (12:00–13:30 ET), the 13:30–14:00 afternoon opening range, late-afternoon macros, and the final cash-equity hour approaching 16:00 ET."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Window (America/New_York)", "Primary Study Role", "Key Structural Reference", "Exchange & Calendar Nuance"],
+            ["09:30–10:30 ET", "NY Cash Open & First-Hour Range", "Opening range (09:30–10:00) vs. First-Hour Range (09:30–10:30)", "NYSE/Nasdaq cash equities open at 09:30 ET; check DST transitions by date"],
+            ["Post-10:00 ET", "Lunch-Retracement Anchor Formation", "First confirmed prominent swing high (after drop) or low (after rally)", "Requires right-side confirmation candles; cannot be selected at the exact print minute"],
+            ["11:50–12:10 ET", "Lunch Opening Macro", "Transition window into midday balance or shallow pullback", "Time filter for observation only—not a directional trigger"],
+            ["12:00–13:30 ET", "New York Lunch Hour", "Midday balance boundaries (e.g., 116–119) or retracement study", "Can produce continuation, reversal, or prolonged sideways balance"],
+            ["13:30–14:00 ET", "Afternoon Opening Range", "PM range high/low & First Presented Afternoon FVG candidate", "Carry forward morning arrays; role reversal remains conditional"],
+            ["14:50–15:10 ET", "Late-Afternoon Macro Window", "Final-hour expansion or objective completion study", "Short remaining horizon requires explicit predeclared expiry"],
+            ["15:45–16:00 ET", "ICT Market-on-Close Study", "Late-session volatility & near-close imbalance assessment", "Official NYSE/Nasdaq MOC/LOC cutoff is 15:50 ET; futures trade to 17:00 ET"]
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Clock Discipline: Always verify the exchange holiday and early-close calendar. On scheduled early-close sessions (such as 13:00 ET U.S. equity closes), afternoon and MOC study windows shift or disappear altogether."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "crosshair",
+      "title": "Choose the first prominent swing after 10:00",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In the lunch-retracement study, the morning direction determines which post-10:00 reference is relevant. After a directional morning decline, study the first prominent swing high formed after 10:00 as a possible retracement objective. After a strong morning advance, the corresponding swing low can serve that role. The first swing after the time boundary is not the absolute highest or lowest point selected at lunchtime. Define prominence with a swing rule and wait for its confirmation; do not move the anchor because another swing later looks better."
+        },
+        {
+          "type": "callout",
+          "text": "Anchor Integrity Rule: Write your swing-prominence definition (for example, a three-candle or five-candle fractal swing) before lunch begins. Switching to a cleaner-looking swing at 12:45 ET after seeing the afternoon bounce turns an objective study into hindsight."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "git-branch",
+      "title": "Worked contrast: a retracement thesis versus continued decline",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Suppose the market declines from 110 to 100, forms a confirmed post-10:00 swing high at 104, and later fails to make a new low. A developing recovery toward 104 can be studied after a separately defined response. If price instead breaks 100 and continues lower, the same lunch-retracement story has not developed. A market structure shift needs an explicit swing and breach convention; not every educator requires the identical closing test. The clock alone does not override a fresh low or create an entry."
+        },
+        {
+          "type": "paragraph",
+          "text": "Notice how both outcomes use the exact same initial map (110 morning high, 104 post-10:00 swing high, 100 morning low). What separates a valid lunch-retracement study from trend continuation is observable price evidence: whether 100 holds and whether your predefined Market Structure Shift convention completes."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "compass",
+      "title": "The 13:30–14:00 afternoon opening range",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Treat 13:30–14:00 as a new observation window in this framework. Carry forward the morning’s completed references, then assess the afternoon location and objective. A morning bearish array can be reconsidered in an opposing afternoon scenario only after the relevant change is observed. It does not automatically flip roles at 13:30. The first presented afternoon FVG is a selection study with its own window; it is not permission to trade every imbalance left anywhere during the morning."
+        },
+        {
+          "type": "callout",
+          "text": "Afternoon Handoff Check: A morning bearish FVG or breaker becomes an opposing bullish reference only after price closes beyond it according to your stated invalidation rule—never merely because the clock crossed 13:30 ET."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "shield-alert",
+      "title": "Final-hour and market-on-close context",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Keep a named macro window such as 14:50–15:10 separate from the final cash-session context. The reviewed market-on-close discussion includes 15:45–16:00; that is an ICT study window, not a universal exchange auction timetable. Check the actual product’s closing procedure, calendar and early-close schedule. A futures contract can continue trading after the stock-market close. Late-session volatility, thin execution or a nearly completed objective can make observation more useful than inventing a final trade to finish the day."
+        },
+        {
+          "type": "paragraph",
+          "text": "In actual U.S. equity market structure, both NYSE and Nasdaq enforce an official 15:50 ET cutoff for entering, modifying, or cancelling standard Market-on-Close (MOC) and Limit-on-Close (LOC) orders before the 16:00 ET closing cross, disseminating imbalance updates during the final ten minutes. Meanwhile, CME equity-index futures (ES, NQ, MES, MNQ) continue trading past the 16:00 ET cash equity bell until the daily 17:00–18:00 ET Globex maintenance break."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "check-square",
+      "title": "Keep swing confirmation and target availability separate",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A high printed at 10:12 becomes a confirmed swing only after the required right-side evidence arrives. If your rule needs a later lower high, the target is not available for a decision made at 10:12 itself. Then distinguish reaching the reference from executing a trade toward it. A market may revisit 104 before your selected entry pattern completes, or leave no affordable return at all. Journal both the moment the objective became usable and the moment the entry became usable; a completed screenshot can hide this important ordering."
+        },
+        {
+          "type": "paragraph",
+          "text": "Compare the opening range lesson with the weekly profiles lesson to separate clock references from broader directional context. Keep any attempted execution as a distinct exercise in Trade Simulator."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "omitNumber": true,
+      "anchorId": "merged-51",
+      "icon": "book-open",
+      "title": "How does ICT study lunch and afternoon delivery?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A later session inherits what the morning has already done. Lunch is not automatically a reversal, and an afternoon macro is not a direction signal. In this framework, New York lunch is studied around 12:00–13:00, alongside the preceding morning range and the broader daily objective. Distinguish the quiet interval itself from a possible later expansion. The final cash-equity hour is a separate 15:00–16:00 New York observation, not the closing time of every futures session."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "omitNumber": true,
+      "icon": "layers",
+      "title": "How to study ICT lunch and afternoon delivery step by step",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "First freeze the morning high, low and the objective stated before the open. Ask whether that objective has been reached, whether price is balanced or extended, and which opening gaps remain relevant. Then define the later interval being tested. Keep the 09:30–10:30 first-hour range separate from a 09:30–12:00 morning range. For a lunch retracement, state which earlier swing you select and why; choosing the lowest convenient point afterward creates hindsight."
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "omitNumber": true,
+      "icon": "activity",
+      "title": "ICT lunch and afternoon delivery: a worked example",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Suppose the morning climbs from 100 to a previously marked objective at 120. Lunch balances between 116 and 119. A later close above 119, followed by a hold above that reference, is a continuation observation under this example. A move below 116 and failed reclaim is a different observation. Neither can be inferred from the lunch label alone. If a planned entry is 118 and price goes straight to 124, record a missed entry rather than an imaginary winner."
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "omitNumber": true,
+      "icon": "alert-triangle",
+      "title": "When the ICT lunch and afternoon delivery interpretation fails",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Contrast a trending afternoon with continued balance into the close. Use the same boundaries for both, including failed breakouts. The choice of morning swing, macro interval and acceptable retracement is discretionary. A late session also leaves less time for an intraday idea to develop. Define its expiry before replay and do not replace a time-based exit with an overnight hold after seeing an unfavourable close."
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "omitNumber": true,
+      "icon": "target",
+      "title": "Check whether the morning objective has already been reached",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The afternoon question changes when the morning has already reached the daily reference selected before the open. A 100→120 move into that reference gives a different context from a morning that remains at 108 with 120 still distant. Write that difference before looking for an afternoon FVG. The same small gap at 117–118 may be a continuation candidate in one written scenario and irrelevant in another. Its geometry has not changed; the question and the available destination have."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Morning Scenario (Pre-Open Target = 120)", "Remaining Target Distance", "Identical 117–118 Afternoon FVG Geometry", "Written Context Assessment"],
+            ["Scenario A: Morning rallied 100 → 120", "0 points (objective reached)", "3-candle bullish gap spanning 117–118", "Objective already tagged; requires checking for balance, reversal, or secondary extension rather than assuming routine continuation"],
+            ["Scenario B: Morning stalled 100 → 108 (120 open)", "12 points remaining toward 120", "Same 3-candle bullish gap geometry (or intermediate stepping stone)", "Destination remains unreached; FVG sits within an open directional path if morning invalidation holds"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "omitNumber": true,
+      "icon": "git-compare",
+      "title": "Compare an afternoon break with its failed version",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Keep the lunch high at 119 and low at 116. In one path, a completed close at 120 is followed by a return that stays above 119. In another, price wicks to 120, closes at 118 and later breaks 116. A third stays between the same edges until the study expires. Write the close and retest conditions before choosing a path. If the entry requires a return to 119, a move from 120 straight to 124 produces no fill at 119 despite a correct continuation idea."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Afternoon Path (Lunch = 116–119)", "Close & Hold Behaviour", "Structural Interpretation", "Required Journal Entry"],
+            ["Path A: Clean Break & Hold", "Candle closes at 120; retest stays above 119", "Continuation observation above declared upper edge", "Fill recorded only if price actually returns to 119; direct 120→124 run is a missed entry"],
+            ["Path B: Wick Sweep & Failed Break", "Wicks to 120, closes back at 118, later breaks 116", "Failed upper breakout / sweep into lower-edge breakdown", "Continuation thesis invalidated; record failed breakout and evaluate 116 breach"],
+            ["Path C: Persistent Balance", "Remains trapped inside 116–119 until expiry", "No expansion occurred within session horizon", "Time-based expiry triggered; record flat/no-trade outcome without overnight hold"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "omitNumber": true,
+      "icon": "sliders",
+      "title": "A later-session idea needs an expiry",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A session-specific plan should say when its observation ends and how an unresolved paper position is treated. A condition appearing at 15:55 has a different remaining cash-session horizon from one appearing at 13:35. Keep the exit convention consistent instead of extending the horizon until a target eventually trades. The chart can still be reviewed afterward for learning, but that later information belongs in the review field. It should not silently change the original intraday experiment into an overnight position."
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "anchorId": "ny-lunch-afternoon-faq",
+      "icon": "help-circle",
+      "title": "Frequently Asked Questions: NY Lunch, Afternoon & MOC Rules",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Review these concise answers covering midday range continuity, afternoon macro windows, post-10:00 confirmation lag, NYSE/Nasdaq 15:50 ET MOC cutoffs, and post-16:00 futures hours."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the ICT lunch study?",
+      "answer": "It relates the midday interval to the completed morning move and remaining daily references."
+    },
+    {
+      "question": "Is a macro an entry signal?",
+      "answer": "No. It specifies an observation interval, not a complete entry model."
+    },
+    {
+      "question": "Must lunch reverse the morning move?",
+      "answer": "No. Continuation and persistent balance must remain possible."
+    },
+    {
+      "question": "Which range should I carry into the afternoon?",
+      "answer": "Carry the explicitly selected morning or first-hour range with its original timestamps."
+    },
+    {
+      "question": "What if the later session never reaches my entry?",
+      "answer": "Record no fill rather than changing the entry after the move."
+    },
+    {
+      "question": "What is the difference between the ICT 15:45–16:00 MOC window and the 15:50 ET exchange cutoff?",
+      "answer": "The 15:45–16:00 ET window is an ICT observation study period for late-day delivery, whereas 15:50 ET is the official NYSE and Nasdaq cutoff for entering, modifying, or cancelling standard Market-on-Close (MOC) and Limit-on-Close (LOC) orders before the 16:00 ET closing cross."
+    },
+    {
+      "question": "How does the 13:30–14:00 ET afternoon opening range differ from the 09:30 AM opening range?",
+      "answer": "The 09:30–10:00 ET range frames initial cash-session liquidity and morning expansion, while the 13:30–14:00 ET window inherits the completed morning range and tests whether afternoon delivery continues, consolidates, or conditionally reverses morning references."
+    },
+    {
+      "question": "Why can a 10:12 ET swing high not be used as a confirmed lunch target at 10:12 ET?",
+      "answer": "A swing high requires right-side candles (for instance, a subsequent lower high) to confirm under your declared swing rule. Until that right-side evidence prints, the 10:12 price is only a developing extreme, not a confirmed target."
+    },
+    {
+      "question": "Do index futures stop trading at the 16:00 ET cash equity close?",
+      "answer": "No. U.S. cash equities close at 16:00 ET (or 13:00 ET on scheduled early-close days), whereas CME equity-index futures such as ES and NQ continue trading past 16:00 ET until the daily 17:00–18:00 ET Globex maintenance break."
+    },
+    {
+      "question": "Why should I check if the morning already reached the daily objective before trading an afternoon FVG?",
+      "answer": "An identical afternoon FVG geometry carries different risk when the morning already traveled from 100 to a pre-marked 120 objective versus when price stalled at 108 with 120 still open; reaching the daily objective reduces the remaining destination."
+    }
+  ]
+}

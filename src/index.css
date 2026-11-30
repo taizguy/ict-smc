@@ -28,6 +28,10 @@
 @import "./styles/volume-imbalance-lesson.css";
 @import "./styles/inverse-fvg-lesson.css";
 @import "./styles/pd-arrays-compared-lesson.css";
+@import "./styles/trading-sessions-lesson.css";
+@import "./styles/kill-zones-lesson.css";
+@import "./styles/asian-london-lesson.css";
+@import "./styles/ny-lunch-afternoon-lesson.css";
 
 @theme {
   --font-sans: var(--md-sys-typescale-body-large-font);

@@ -97,6 +97,14 @@ import { InverseFvgContent, InverseFvgRelatedLinks } from '../src/components/Inv
 import { inverseFvgDates, inverseFvgDocument } from '../src/data/chapters/inverseFvgLesson';
 import { PdArraysComparedContent, PdArraysComparedRelatedLinks } from '../src/components/PdArraysComparedContent';
 import { pdArraysComparedDates, pdArraysComparedDocument } from '../src/data/chapters/pdArraysComparedLesson';
+import { TradingSessionsContent, TradingSessionsRelatedLinks } from '../src/components/TradingSessionsContent';
+import { tradingSessionsDates, tradingSessionsDocument } from '../src/data/chapters/tradingSessionsLesson';
+import { KillZonesContent, KillZonesRelatedLinks } from '../src/components/KillZonesContent';
+import { killZonesDates, killZonesDocument } from '../src/data/chapters/killZonesLesson';
+import { AsianLondonContent, AsianLondonRelatedLinks } from '../src/components/AsianLondonContent';
+import { asianLondonDates, asianLondonDocument } from '../src/data/chapters/asianLondonLesson';
+import { NyLunchAfternoonContent, NyLunchAfternoonRelatedLinks } from '../src/components/NyLunchAfternoonContent';
+import { nyLunchAfternoonDates, nyLunchAfternoonDocument } from '../src/data/chapters/nyLunchAfternoonLesson';
 
 registerLegacyChapterSupport({
   getChapter: (id) => textbookChapters.find((c) => c.id === id),
@@ -485,4 +493,48 @@ registerChapterModule(1036, {
     stableAnchor: sec.number === 9 ? 'pd-arrays-compared-faq' : `rr-section-${i}`,
   })),
   quickAnswer: pdArraysComparedDocument.quickAnswer,
+});
+registerChapterModule(19, {
+  Content: TradingSessionsContent,
+  RelatedLinks: TradingSessionsRelatedLinks,
+  dates: tradingSessionsDates,
+  tocSections: tradingSessionsDocument.sections.map((sec, i) => ({
+    id: `19.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.number === 9 ? 'trading-sessions-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: tradingSessionsDocument.quickAnswer,
+});
+registerChapterModule(1038, {
+  Content: KillZonesContent,
+  RelatedLinks: KillZonesRelatedLinks,
+  dates: killZonesDates,
+  tocSections: killZonesDocument.sections.map((sec, i) => ({
+    id: `1038.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.number === 9 ? 'kill-zones-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: killZonesDocument.quickAnswer,
+});
+registerChapterModule(1039, {
+  Content: AsianLondonContent,
+  RelatedLinks: AsianLondonRelatedLinks,
+  dates: asianLondonDates,
+  tocSections: asianLondonDocument.sections.map((sec, i) => ({
+    id: `1039.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.number === 9 ? 'asian-london-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: asianLondonDocument.quickAnswer,
+});
+registerChapterModule(61, {
+  Content: NyLunchAfternoonContent,
+  RelatedLinks: NyLunchAfternoonRelatedLinks,
+  dates: nyLunchAfternoonDates,
+  tocSections: nyLunchAfternoonDocument.sections.map((sec, i) => ({
+    id: `61.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.anchorId ?? (sec.number === 14 ? 'ny-lunch-afternoon-faq' : `rr-section-${i}`),
+  })),
+  quickAnswer: nyLunchAfternoonDocument.quickAnswer,
 });

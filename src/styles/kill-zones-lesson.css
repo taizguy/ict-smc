@@ -1,0 +1,471 @@
+/* Chapter 38 (ID 1038) — Kill Zones: London, New York and Asia Windows */
+.kz-document {
+  --kz-ink: var(--rr-ink);
+  --kz-muted: var(--rr-muted);
+  --kz-border: var(--rr-line);
+  --kz-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --kz-indigo: #4f46e5;
+  --kz-indigo-bg: #4f46e512;
+  --kz-emerald: #059669;
+  --kz-emerald-bg: #05966912;
+  --kz-amber: #d97706;
+  --kz-amber-bg: #d9770612;
+  --kz-cyan: #0891b2;
+  --kz-cyan-bg: #0891b212;
+  --kz-crimson: #e11d48;
+  --kz-crimson-bg: #e11d4812;
+  --kz-slate: #475569;
+  --kz-slate-bg: #47556912;
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+
+html[data-theme='dark'] .kz-document {
+  --kz-indigo: #818cf8;
+  --kz-indigo-bg: #818cf818;
+  --kz-emerald: #34d399;
+  --kz-emerald-bg: #34d39918;
+  --kz-amber: #fbbf24;
+  --kz-amber-bg: #fbbf2418;
+  --kz-cyan: #22d3ee;
+  --kz-cyan-bg: #22d3ee18;
+  --kz-crimson: #fb7185;
+  --kz-crimson-bg: #fb718518;
+  --kz-slate: #94a3b8;
+  --kz-slate-bg: #94a3b818;
+}
+
+.kz-document h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .kz-document h2 {
+    font-size: 28px;
+  }
+}
+
+.kz-document h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.kz-document .lesson-faq > summary h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .kz-document .lesson-faq > summary h3 {
+    font-size: 16px;
+  }
+}
+
+.kz-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--kz-ink);
+}
+
+.kz-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--kz-indigo) 13%, transparent);
+  color: var(--kz-indigo);
+  flex-shrink: 0;
+}
+
+.kz-callout {
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border-inline-start: 4px solid var(--kz-indigo);
+  border-top: 1px solid var(--kz-border);
+  border-right: 1px solid var(--kz-border);
+  border-bottom: 1px solid var(--kz-border);
+  background: var(--kz-surface);
+  margin-block: 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--kz-ink);
+}
+
+.kz-toc {
+  margin-block: 1.5rem 2rem;
+  border: 1px solid var(--kz-border);
+  border-radius: 10px;
+  background: var(--kz-surface);
+}
+
+.kz-toc summary {
+  cursor: pointer;
+  padding: 0.85rem 1.1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--kz-ink);
+}
+
+.kz-toc-list {
+  margin: 0;
+  padding: 0 1.25rem 1rem 2.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.45rem 1.2rem;
+  font-size: 0.92rem;
+}
+
+.kz-toc-list a {
+  color: var(--kz-muted);
+  text-decoration: none;
+}
+
+.kz-list {
+  padding-inline-start: 1.35rem;
+  margin-block: 0.9rem 1.25rem;
+}
+
+.kz-list li {
+  margin-block: 0.45rem;
+  line-height: 1.9;
+}
+
+.kz-table-wrap {
+  overflow-x: auto;
+  margin-block: 1.25rem 1.5rem;
+  border: 1px solid var(--kz-border);
+  border-radius: 10px;
+}
+
+.kz-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.kz-table th,
+.kz-table td {
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid var(--kz-border);
+  text-align: start;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.kz-table th {
+  background: var(--kz-surface);
+  font-weight: 600;
+  color: var(--kz-ink);
+}
+
+.kz-card {
+  border: 1px solid var(--kz-border);
+  border-radius: 12px;
+  background: var(--kz-surface);
+  padding: 1rem;
+  margin-block: 1.35rem 1.75rem;
+}
+
+.kz-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.kz-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--kz-ink);
+}
+
+.kz-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.kz-document .kz-btn,
+.kz-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--kz-border);
+  background: var(--rr-paper);
+  color: var(--kz-ink);
+  cursor: pointer;
+}
+
+.kz-document .kz-btn.is-active,
+.kz-btn.is-active {
+  background-color: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
+}
+
+.kz-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.kz-svg text {
+  font-family: var(--font-sans);
+}
+
+.kz-metric-val,
+.kz-mono,
+.kz-svg .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.kz-canvas-host {
+  width: 100%;
+  min-height: 285px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--kz-border);
+  background: color-mix(in srgb, var(--kz-ink) 3%, var(--rr-paper));
+}
+
+.kz-caption {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--kz-muted);
+}
+
+.kz-stage-box {
+  padding: 0.95rem 1.05rem;
+  border-radius: 10px;
+  border: 1px solid var(--kz-border);
+  background: var(--rr-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.kz-stage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.kz-stage-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--kz-indigo);
+}
+
+.kz-stage-tag {
+  font-size: 0.76rem;
+  color: var(--kz-muted);
+}
+
+.kz-stage-title {
+  font-size: 1rem;
+  color: var(--kz-ink);
+}
+
+.kz-stage-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--kz-muted);
+}
+
+.kz-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.kz-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.95rem;
+}
+
+.kz-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--kz-muted);
+}
+
+.kz-field input,
+.kz-field select {
+  padding: 0.48rem 0.62rem;
+  border-radius: 8px;
+  border: 1px solid var(--kz-border);
+  background: var(--rr-paper);
+  color: var(--kz-ink);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.kz-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 0.65rem;
+}
+
+.kz-metric {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--kz-border);
+  background: var(--rr-paper);
+}
+
+.kz-metric-label {
+  font-size: 0.76rem;
+  color: var(--kz-muted);
+}
+
+.kz-metric-val {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--kz-ink);
+  margin-top: 0.2rem;
+}
+
+.kz-calc-verdict {
+  margin-top: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--kz-border);
+  background: var(--rr-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--kz-ink);
+}
+
+.kz-badge {
+  display: inline-block;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-inline-start: 0.45rem;
+}
+
+.kz-badge.is-prime {
+  background: var(--kz-emerald-bg);
+  color: var(--kz-emerald);
+}
+
+.kz-badge.is-caution {
+  background: var(--kz-amber-bg);
+  color: var(--kz-amber);
+}
+
+.kz-badge.is-quiet {
+  background: var(--kz-crimson-bg);
+  color: var(--kz-crimson);
+}
+
+.kz-branches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.kz-branch-card {
+  padding: 0.75rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--kz-border);
+  border-inline-start: 3px solid var(--kz-crimson);
+  background: var(--rr-paper);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--kz-ink);
+}
+
+.kz-branch-card strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--kz-crimson);
+}
+
+.kz-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.kz-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--kz-border);
+  background: var(--rr-paper);
+  cursor: pointer;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--kz-ink);
+}
+
+.kz-meter-track {
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--kz-ink) 10%, transparent);
+  overflow: hidden;
+  margin-top: 0.75rem;
+}
+
+.kz-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--kz-emerald);
+  transition: width 0.25s ease;
+}
+
+html:lang(ur) .kz-document h2 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+html:lang(ur) .kz-document p,
+html:lang(ur) .kz-document li {
+  letter-spacing: 0;
+  line-height: 1.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kz-meter-fill {
+    transition: none;
+  }
+}

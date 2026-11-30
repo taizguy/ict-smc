@@ -1,0 +1,407 @@
+/* Chapter 40 (ID 61, merged ID 51) — New York Open, Lunch and Afternoon Models */
+.ny-document {
+  --ny-ink: var(--rr-ink);
+  --ny-muted: var(--rr-muted);
+  --ny-border: var(--rr-line);
+  --ny-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --ny-accent: #2563eb;
+  --ny-indigo: #4f46e5;
+  --ny-emerald: #059669;
+  --ny-crimson: #e11d48;
+  --ny-amber: #d97706;
+}
+
+html[data-theme='dark'] .ny-document {
+  --ny-accent: #60a5fa;
+  --ny-indigo: #818cf8;
+  --ny-emerald: #34d399;
+  --ny-crimson: #fb7185;
+  --ny-amber: #fbbf24;
+}
+
+.ny-document h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .ny-document h2 {
+    font-size: 28px;
+  }
+}
+
+.ny-document h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+html:lang(ur) .ny-document h2,
+html:lang(ur) .ny-document h3 {
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+.ny-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--ny-ink);
+}
+
+.ny-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ny-accent) 13%, transparent);
+  color: var(--ny-accent);
+  flex-shrink: 0;
+}
+
+.ny-callout {
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid var(--ny-border);
+  border-inline-start: 4px solid var(--ny-accent);
+  background: var(--ny-surface);
+  margin-block: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--ny-ink);
+}
+
+.ny-toc {
+  margin-block: 1.5rem 2rem;
+  border: 1px solid var(--ny-border);
+  border-radius: 10px;
+  background: var(--ny-surface);
+}
+
+.ny-toc summary {
+  cursor: pointer;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ny-ink);
+}
+
+.ny-toc-list {
+  margin: 0;
+  padding: 0 1.25rem 1rem;
+  padding-inline-start: 2.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 0.45rem 1.2rem;
+  font-size: 0.92rem;
+}
+
+.ny-toc-list a {
+  color: var(--ny-muted);
+  text-decoration: none;
+}
+
+.ny-toc-list a:hover {
+  color: var(--ny-accent);
+  text-decoration: underline;
+}
+
+.ny-list {
+  padding-inline-start: 1.35rem;
+  margin-block: 0.85rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  line-height: 1.65;
+}
+
+.ny-table-wrap {
+  overflow-x: auto;
+  margin-block: 1.25rem 1.5rem;
+  border: 1px solid var(--ny-border);
+  border-radius: 10px;
+}
+
+.ny-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.ny-table th,
+.ny-table td {
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid var(--ny-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.ny-table th {
+  background: var(--ny-surface);
+  font-weight: 600;
+  color: var(--ny-ink);
+}
+
+.ny-card {
+  border: 1px solid var(--ny-border);
+  border-radius: 12px;
+  background: var(--ny-surface);
+  padding: 1rem;
+  margin-block: 1.35rem 1.75rem;
+}
+
+.ny-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.ny-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 650;
+  font-size: 0.98rem;
+  color: var(--ny-ink);
+}
+
+.ny-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 650;
+  border: 1px solid var(--ny-border);
+  background: var(--rr-paper);
+  color: var(--ny-muted);
+}
+
+.ny-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ny-document .ny-btn,
+.ny-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--ny-border);
+  background: var(--rr-paper);
+  color: var(--ny-ink);
+  cursor: pointer;
+}
+
+.ny-document .ny-btn.is-active,
+.ny-btn.is-active {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.ny-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ny-canvas-host {
+  width: 100%;
+  min-height: 270px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--ny-border);
+  background: color-mix(in srgb, var(--ny-ink) 3%, var(--rr-paper));
+}
+
+.ny-caption {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ny-muted);
+}
+
+.ny-seq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+}
+
+.ny-seq-step {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--ny-border);
+  background: var(--rr-paper);
+}
+
+.ny-seq-step.is-current {
+  border-color: var(--ny-accent);
+  background: color-mix(in srgb, var(--ny-accent) 9%, var(--rr-paper));
+}
+
+.ny-seq-time {
+  font-size: 0.75rem;
+  color: var(--ny-accent);
+  font-weight: 700;
+}
+
+.ny-seq-title {
+  font-size: 0.84rem;
+  font-weight: 650;
+  color: var(--ny-ink);
+  margin-top: 0.2rem;
+}
+
+.ny-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.ny-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--ny-muted);
+}
+
+.ny-field input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.48rem 0.62rem;
+  border-radius: 8px;
+  border: 1px solid var(--ny-border);
+  background: var(--rr-paper);
+  color: var(--ny-ink);
+  font-size: 0.9rem;
+}
+
+.ny-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.65rem;
+}
+
+.ny-metric {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--ny-border);
+  background: var(--rr-paper);
+}
+
+.ny-metric-label {
+  font-size: 0.76rem;
+  color: var(--ny-muted);
+}
+
+.ny-metric-val {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ny-ink);
+  margin-top: 0.15rem;
+}
+
+.ny-calc-summary {
+  margin-top: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--ny-border);
+  background: var(--rr-paper);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ny-ink);
+}
+
+.ny-failure-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.7rem;
+}
+
+.ny-failure-box {
+  border: 1px solid var(--ny-border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  background: var(--rr-paper);
+}
+
+.ny-failure-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ny-crimson);
+  font-size: 0.86rem;
+  margin-bottom: 0.35rem;
+}
+
+.ny-failure-box p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--ny-muted);
+}
+
+.ny-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ny-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--ny-border);
+  background: var(--rr-paper);
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--ny-ink);
+}
+
+.ny-meter-track {
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ny-ink) 10%, transparent);
+  overflow: hidden;
+  margin-top: 0.75rem;
+}
+
+.ny-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ny-emerald);
+  transition: width 0.25s ease;
+}
+
+.ny-document .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+html[dir='rtl'] .ny-document .mono {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

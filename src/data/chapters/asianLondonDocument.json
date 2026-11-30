@@ -1,0 +1,324 @@
+{
+  "h1": "The Asian Range and the London Open",
+  "seoTitle": "The Asian Range and the London Open",
+  "metaDescription": "Learn the asian range london open framework: 20:00–00:00 ET vs 20:00–02:00 ET boxes, CBDR, Flout, 20–40 pip thresholds, Judas Swings vs true breakouts, and linear box-multiple projections.",
+  "quickAnswer": "In the asian range london open model, price typically consolidates during the quieter Tokyo/Sydney window (20:00–00:00 ET, or 20:00–02:00 ET under an alternate convention) to build resting Buy-Side Liquidity above the Asian High and Sell-Side Liquidity below the Asian Low. During the London Open Killzone (02:00–05:00 ET), a Judas Swing probes outside one boundary to sweep those stops before reversing via a lower-timeframe Market Structure Shift (MSS) and Fair Value Gap toward the opposite range boundary. However, London Open sweeps fail frequently when the prior box is oversized (>40 pips) or when strong higher-timeframe momentum produces a true trend breakout without an MSS rejection.",
+  "takeaways": [
+    "Two Session Conventions, One Rule: Define your Asian box as either 20:00–00:00 ET (ICT classic) or 20:00–02:00 ET (extended pre-London) in America/New_York local time before testing—never switch mid-session.",
+    "Compare Three Pre-London Ranges: Pair the Asian Range (20:00–00:00 ET) with the Central Bank Dealers Range (CBDR, 14:00–20:00 ET) and The Flout (14:00–00:00 ET composite) while keeping body vs. wick rules fixed.",
+    "Volatility Ceiling at 40 Pips: Major FX pairs with compact 20–30 pip Asian boxes preserve daily ATR for London/NY expansion, whereas >40 pip ranges often exhaust daily range early and cause sweeps to fail.",
+    "Linear Box Multiples Are Not Statistical SD: ICT 'Standard Deviation' targets (±1.0, ±2.0, ±2.5, ±4.0) multiply the fixed box height (H - L) linearly from Range High/Low—they are not Gaussian standard deviation (σ)."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "clock",
+      "title": "Accumulation Context: Why Asia Builds Liquidity Before London",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Asian Range sits at the opening phase of the intraday Power of 3 (Accumulation, Manipulation, Distribution) cycle. Between 20:00 and 00:00 New York time (America/New_York), Tokyo and Sydney bank desks are active while London and New York equity-and-currency desks are closed. Lower cross-border volume compresses major FX pairs like EUR/USD and GBP/USD into relatively tight horizontal bands."
+        },
+        {
+          "type": "paragraph",
+          "text": "As price oscillates inside that narrow band, breakout traders place resting buy-stop orders just above the Asian High (Buy-Side Liquidity, or BSL) and sell-stop orders just below the Asian Low (Sell-Side Liquidity, or SSL). To ICT analysts, those visible boundaries act as reference pools for liquidity hunts once European institutional turnover begins."
+        },
+        {
+          "type": "callout",
+          "text": "Convention Disclosure (20:00–00:00 ET vs. 20:00–02:00 ET): The classic ICT Asian Range runs from 20:00 to 00:00 ET (Midnight New York Open). Many intraday practitioners also track an alternate extended window from 20:00 to 02:00 ET right up to the London Open Killzone. Both conventions are valid study filters, provided you declare one rule before chart replay and measure every win and failure under that single definition. Always adjust for America/New_York Daylight Saving Time rather than using a fixed UTC offset."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Accumulation (20:00–00:00 ET): Horizontal balance builds symmetric highs and lows where breakout entries and protective stops cluster.",
+            "Midnight Open Reference (00:00 ET): Marks the New York midnight opening price used as an intraday Premium/Discount filter alongside the Asian midpoint.",
+            "Manipulation Window (02:00–05:00 ET): London Open volume expands volatility outside the Asian box, testing whether the first break rejects (Judas Swing) or accepts (true trend breakout)."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "layers",
+      "title": "CBDR (14:00–20:00 ET), Asian Range (20:00–00:00 ET) & The Flout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Analysts studying pre-London consolidation do not rely on a single clock box. Depending on whether the late New York afternoon settled cleanly or stayed volatile, they choose among three structured windows: the Central Bank Dealers Range (CBDR), the Asian Range, and The Flout. Knowing how these three windows relate—and how candle bodies vs. outer wicks alter box height—prevents inconsistent projections."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Range Window",
+              "New York Clock (ET)",
+              "Market Context & Origin",
+              "When Analysts Prioritize It",
+              "Body vs. Wick Boundary Impact"
+            ],
+            [
+              "CBDR (Central Bank Dealers Range)",
+              "14:00–20:00 ET",
+              "Late NY afternoon settlement into early Pacific rollover",
+              "Clean, compact 20–30 pip box (under 40 pips) used as the primary projection ruler",
+              "Candle bodies trim outlier rollover wicks that would inflate projected multiples"
+            ],
+            [
+              "Asian Range",
+              "20:00–00:00 ET (or 20:00–02:00 ET alt.)",
+              "Tokyo/Sydney session balance leading into Midnight Open / London",
+              "Default liquidity reference when seeking London Open Buy-Side or Sell-Side sweeps",
+              "Outer wicks mark exact stop-run triggers; bodies measure true consolidation depth"
+            ],
+            [
+              "The Flout (Composite Range)",
+              "14:00–00:00 ET (composite span)",
+              "Merges CBDR and Asian Range across NY afternoon through Midnight Open",
+              "Fallback baseline when standalone CBDR is skewed or lacks clear upper/lower structure",
+              "Wider composite height naturally requires smaller multipliers (e.g., ±1.0x vs. ±2.0x)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Notice the critical distinction between candle bodies and outer wicks. Measuring from extreme wicks captures the exact price level where resting stop orders sit during the London Open sweep. Measuring from highest candle-body close/open to lowest candle-body close/open strips out thin spread-widening spikes at the 17:00 ET rollover—keeping the box height realistic for linear projections. Record both readings explicitly or lock one convention per instrument."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "sliders",
+      "title": "The 20–30 Pip Sweet Spot & 40-Pip Ceiling",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Not every Asian box supports a clean London Open reversal. In major FX pairs such as EUR/USD and GBP/USD, a compact 20–30 pip Asian Range (or CBDR) signals genuine compression: overnight liquidity stays bottled up, leaving most of the pair's Average Daily Range (ADR) unspent before 02:00 ET. When London arrives, that unspent ADR fuels both the initial stop sweep and a directional expansion leg."
+        },
+        {
+          "type": "paragraph",
+          "text": "Conversely, once the Asian Range or CBDR stretches beyond 40 pips, the pair has already burned a large share of its daily volatility budget overnight—often due to Reserve Bank of Australia, Bank of Japan, or late-afternoon macro headlines. On >40 pip days, London Open sweeps fail frequently: price either chops sideways inside the bloated box or continues grinding in the overnight direction without snapping back cleanly."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Box Width (Major FX)",
+              "Regime Label",
+              "Daily ATR Budget Impact",
+              "Expected London Open Behavior & Filter Action"
+            ],
+            [
+              "< 20 pips",
+              "Tight Compression",
+              "Very little daily range spent overnight",
+              "Strong expansion potential, but watch broker spread-to-box ratio and double-sided whipsaws before committing."
+            ],
+            [
+              "20–30 pips",
+              "Optimal Sweet Spot",
+              "Balanced consolidation; ample ADR left for London/NY",
+              "Ideal geometric proportion for clean liquidity sweeps, 5m MSS confirmation, and ±1.0x to ±2.0x targets."
+            ],
+            [
+              "30–40 pips",
+              "Wide Caution Zone",
+              "Moderate ADR consumed before 02:00 ET",
+              "Require decisive sweep displacement and crisp MSS + FVG; skip marginal or slow boundary pokes."
+            ],
+            [
+              "> 40 pips",
+              "Oversized Ceiling Exceeded",
+              "Large share of daily ADR already spent",
+              "Judas sweeps fail frequently; favor standing aside until New York Open or trading continuation only on clear acceptance."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Reality Check on Volatility Filters: No pip threshold creates mechanical certainty or ensures that a 25-pip box will reverse at 02:30 ET. High-impact European CPI, UK employment releases, or strong higher-timeframe trend days regularly slice right through compact Asian boxes without looking back."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "compass",
+      "title": "London Open (02:00–05:00 ET) & The Judas Swing vs. True Breakout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The London Open Killzone (02:00–05:00 ET) marks the arrival of European interbank and institutional liquidity. Within this three-hour window, price frequently executes what ICT calls a Judas Swing: a deceptive initial thrust outside one side of the Asian Range (or CBDR) that triggers breakout orders and resting stops before reversing sharply in the opposite direction."
+        },
+        {
+          "type": "paragraph",
+          "text": "The single most important skill in this chapter is separating a Judas Reversal from a True London Trend Breakout. Fading the Asian High or Low blindly the moment price touches it—without waiting for rejection—exposes a trader to runaway trend days. Confirmation requires observing price poke past the boundary, snap back inside, and print a lower-timeframe (1m or 5m) Market Structure Shift (MSS) backed by displacement and a clean Fair Value Gap."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Diagnostic Signal",
+              "Valid Judas Reversal (Fade Setup)",
+              "True London Breakout (Do Not Fade)"
+            ],
+            [
+              "Initial Boundary Cross",
+              "Quick wick spike or brief probe past Asian High/Low that stalls near an HTF level",
+              "Full-bodied displacement candles closing cleanly outside the Asian boundary"
+            ],
+            [
+              "5m / 1m Market Structure Shift",
+              "Clear MSS breaks the opposing swing inside/near the box with energetic displacement",
+              "No opposing MSS forms; pullbacks hold at the broken Asian edge as new support/resistance"
+            ],
+            [
+              "Fair Value Gap Orientation",
+              "Displacement FVG forms pointing back across the Asian Range toward the opposite side",
+              "Continuation FVGs stack outward away from the Asian Range in breakout direction"
+            ],
+            [
+              "Higher-Timeframe & Box Context",
+              "Compact 20–30 pip box; sweep enters an opposing Daily/4H PD array or liquidity pool",
+              "Oversized >40 pip range or strong HTF macro trend already aligned with breakout direction"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "ruler",
+      "title": "Linear Box-Multiple (\"Standard Deviation\") Projections",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Once a compact CBDR or Asian Range is locked, ICT analysts project symmetrical profit and reversal targets by stacking multiples of the box height (H - L) above Range High and below Range Low. Common projection levels include ±1.0, ±1.5, ±2.0, ±2.5, and ±4.0 box heights."
+        },
+        {
+          "type": "callout",
+          "text": "Crucial Mathematical Distinction: ICT calls these levels 'Standard Deviations,' but they are NOT statistical Gaussian standard deviations (σ = √(Σ(x - μ)² / N)). Instead, the projection tool scales the fixed box height linearly: Upper Level = Range High + k × (Range High - Range Low), and Lower Level = Range Low - k × (Range High - Range Low). Recognizing this keeps your math honest—you are projecting geometric multiples of a fixed session range, not measuring a normal distribution."
+        },
+        {
+          "type": "list",
+          "items": [
+            "±1.0x Multiple (First Expansion Target): Often aligns with the initial London Open sweep termination or immediate post-reversal swing objective.",
+            "±2.0x to ±2.5x Multiples (Primary London/NY Target Band): Frequently overlaps higher-timeframe Daily/4H liquidity pools when the Asian box is compact (20–30 pips).",
+            "±4.0x Multiple (Extended Trend Cap): Reached mainly on high-impact news or full-trend expansion days; rarely hit when the base box already exceeded 40 pips."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "play-circle",
+      "title": "Worked Numerical Walkthrough: EUR/USD Asia-to-London Sequence",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Walk through a complete synthetic EUR/USD example to see every rule click together in sequence. Suppose the Daily and 4H charts show an unmitigated higher-timeframe Buy-Side Liquidity pool sitting above 1.0900, framing a bullish directional bias prior to London Open."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Step 1 — Measure the Asian Range (20:00–00:00 ET): EUR/USD consolidates between Asian Low = 1.0840 and Asian High = 1.0865. Box height = 1.0865 - 1.0840 = 0.0025 (25 pips), squarely inside the 20–30 pip sweet spot. 50% Equilibrium = 1.08525.",
+            "Step 2 — Pre-Compute Linear Box Multiples: -1.0x below Asian Low = 1.0840 - 0.0025 = 1.0815. +1.0x above Asian High = 1.0865 + 0.0025 = 1.0890. +2.0x above Asian High = 1.0865 + 0.0050 = 1.0915.",
+            "Step 3 — London Open Judas Sweep (02:25 ET): Price spikes below 1.0840 down to 1.0832 (an 8-pip Sell-Side Liquidity sweep into a 1H Discount Order Block) without closing consecutive 5m bodies below 1.0830.",
+            "Step 4 — Confirmation via 5m MSS + FVG (02:45 ET): Strong bullish displacement closes a 5m candle body above the prior 5m lower high at 1.0844, leaving a bullish Fair Value Gap between 1.0841 and 1.0845.",
+            "Step 5 — Distribution & Target Management: Entry on the retest of 1.0843 (50% Consequent Encroachment of the FVG) with structural invalidation below the 1.0832 sweep low targets the opposite Asian High at 1.0865 first, then +1.0x at 1.0890 and the HTF 1.0900+ draw."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the interactive 4-stage simulator below to step through each stage of this Asia-to-London workflow and observe when a setup validates versus when it should be skipped."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "activity",
+      "title": "Interactive Asian Range, CBDR & Linear Projection Calculator",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Input your own Range High, Range Low, Pip Scale (0.0001 for standard FX like EUR/USD, 0.01 for JPY crosses, or 1.0 for index points/Gold), and Boundary Basis (Wick vs. Body) below. The calculator evaluates the 20–40 pip volatility regime and generates exact ±1.0x, ±1.5x, ±2.0x, and ±2.5x linear multiples."
+        },
+        {
+          "type": "paragraph",
+          "text": "Notice what happens when you switch between a compact 25-pip EUR/USD box and an oversized 55-pip box: the oversized box immediately flags high failure risk for Judas sweeps because the +1.0x and +2.0x projections stretch far beyond typical single-session ATR."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "globe",
+      "title": "Cross-Asset Context: FX Pairs vs. Gold & Equity Index Futures",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pip thresholds such as 20–30 pips and the 40-pip ceiling were calibrated for major spot FX pairs (EUR/USD, GBP/USD) during standard volatility regimes. Applying raw '40 pips' blindly to Gold (XAU/USD), Nasdaq-100 futures (NQ), or S&P 500 futures (ES) breaks down immediately because tick values, point scales, and overnight participation differ."
+        },
+        {
+          "type": "list",
+          "items": [
+            "EUR/USD & GBP/USD: Classic 20–30 pip sweet spot and 40-pip ceiling work directly on 0.0001 pip scales; watch widened broker spreads around 17:00 ET rollover when marking wicks.",
+            "USD/JPY & JPY Crosses: Express the same filter on a 0.01 pip scale (e.g., 0.25 JPY = 25 pips), while noting that Tokyo session (20:00–00:00 ET) carries higher local Yen volume than European crosses.",
+            "Gold (XAU/USD): Normalize Asian Range width as a percentage of 14-day Daily ATR (e.g., compact < 25% of Daily ATR vs. expanded > 45% of Daily ATR) rather than rigid FX pip counts.",
+            "NQ & ES Futures (Overnight Globex): Futures re-open at 18:00 ET and trade electronically through Asia into the 02:00–05:00 ET London session; analysts mark the London-session high/low and Globex overnight range mainly as liquidity targets for the 09:30 ET New York equity open rather than trading 02:30 ET FX-style reversals."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "icon": "shield-alert",
+      "title": "London Open Failure Modes, 6-Gate Checklist & Frequently Asked Questions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Every session framework loses reliability when applied mechanically without regime filters. Before acting on any London Open move around the Asian Range, audit the three primary failure modes and confirm every gate in the pre-execution checklist."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What exact hours define the Asian Range in ICT methodology?",
+      "answer": "The classic ICT Asian Range runs from 20:00 to 00:00 New York time (America/New_York). An alternate broader convention extends the box from 20:00 to 02:00 ET right up to the London Open Killzone. Pick one rule beforehand and convert dates carefully for Daylight Saving Time."
+    },
+    {
+      "question": "How is CBDR different from the Asian Range and The Flout?",
+      "answer": "CBDR (Central Bank Dealers Range) measures 14:00–20:00 ET late New York afternoon consolidation, the Asian Range measures 20:00–00:00 ET (or 20:00–02:00 ET) Tokyo/Sydney balance, and The Flout combines them into a composite 14:00–00:00 ET baseline when standalone CBDR is messy or oversized."
+    },
+    {
+      "question": "Why is 20–30 pips ideal and why do ranges over 40 pips fail more often?",
+      "answer": "On major FX pairs like EUR/USD and GBP/USD, a 20–30 pip range leaves most of the Average Daily Range unspent for London and New York expansion. When the overnight box exceeds 40 pips, daily volatility is often partially exhausted, causing London Open sweeps to fail frequently in favor of chop or continuation."
+    },
+    {
+      "question": "Should I draw the Asian Range or CBDR using candle bodies or outer wicks?",
+      "answer": "Both are used for different jobs: outer wicks mark exact resting stop-loss extremes for sweep detection, whereas candle bodies strip out thin 17:00 ET rollover spread spikes to keep linear box-multiple projections balanced. Whichever you choose, keep that boundary rule fixed."
+    },
+    {
+      "question": "Does London Open reliably sweep one side of the Asian Range and reverse?",
+      "answer": "No. While Judas Swings are common on balanced days, London Open sweeps fail frequently during strong higher-timeframe trends (true breakout days), after >40 pip oversized Asian ranges, or around major European economic news releases."
+    },
+    {
+      "question": "How do I tell a Judas Swing reversal apart from a true London trend breakout?",
+      "answer": "Wait for a lower-timeframe (1m or 5m) Market Structure Shift (MSS) with displacement back inside the range and a supporting Fair Value Gap. If price prints consecutive strong body closes outside the Asian boundary and holds pullbacks above/below it without an opposing MSS, treat it as breakout acceptance and do not fade."
+    },
+    {
+      "question": "Are ICT 'Standard Deviation' projections real statistical standard deviations?",
+      "answer": "No. Despite the name, ICT SD projections multiply the fixed height (Range High - Range Low) linearly by ±1.0, ±1.5, ±2.0, ±2.5, or ±4.0 from the box borders. They do not compute variance or Gaussian standard deviation (σ) from a price distribution."
+    },
+    {
+      "question": "What is the 00:00 ET Midnight Open line used for alongside the Asian Range?",
+      "answer": "The New York Midnight Open (00:00 ET) anchors the intraday Power of 3 open price. Analysts prefer buying below Midnight Open after a sell-side sweep (Discount) and selling above Midnight Open after a buy-side sweep (Premium)."
+    },
+    {
+      "question": "Can I apply the 20–40 pip rule to Gold (XAU/USD) or NQ/ES futures?",
+      "answer": "Not directly in raw FX pips. Gold and equity index futures (NQ/ES) have different tick scales and volatility profiles. Measure their overnight Globex or Asian boxes relative to 14-day Daily ATR rather than hardcoding 20–40 FX pips."
+    },
+    {
+      "question": "What is the safest place for invalidation on a London Open Judas Swing trade?",
+      "answer": "Place structural invalidation cleanly beyond the extreme of the London Open sweep candle (or the opposing swing formed by the MSS), not tightly inside the noise of the Asian boundary where normal retests occur."
+    }
+  ]
+}

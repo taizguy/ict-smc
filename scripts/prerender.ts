@@ -349,6 +349,7 @@ function generatePrerenderedHtml(meta: RouteMeta): string {
     if (p === '/') return 'welcome';
     if (p.startsWith('/articles/')) return 'articles';
     if (p.startsWith('/masood/')) return 'masood';
+    if (p.startsWith('/tools/glossary/') || p.startsWith('/tools/concepts/')) return 'concepts';
     if (p.startsWith('/tools/') || p.startsWith('/workbench/')) return 'tools';
     if (p.startsWith('/curriculum/')) return 'curriculum';
     if (p.startsWith('/learn/')) return 'chapter_room';
@@ -469,9 +470,9 @@ const homePage: RouteMeta = {
           <a href="/masood/" style="color: #705692; text-decoration: none; font-weight: 600; font-size: 0.85rem;">Explore Masood Academy &rarr;</a>
         </div>
         <div style="background: rgba(34,59,53,0.03); border: 1px solid rgba(34,59,53,0.08); border-radius: 8px; padding: 1.25rem;">
-          <h3 style="font-size: 1.1rem; color: #23796d; margin-top: 0; margin-bottom: 0.5rem;">Interactive Trading Workbench</h3>
+          <h3 style="font-size: 1.1rem; color: #23796d; margin-top: 0; margin-bottom: 0.5rem;">Interactive Practice Lab</h3>
           <p style="color: #4f5d75; font-size: 0.85rem; line-height: 1.5; margin-bottom: 1rem;">Chart Lab, algorithmic trade simulator, backtest expectancy engine, and journal.</p>
-          <a href="/tools/" style="color: #705692; text-decoration: none; font-weight: 600; font-size: 0.85rem;">Launch Workbench &rarr;</a>
+          <a href="/tools/" style="color: #705692; text-decoration: none; font-weight: 600; font-size: 0.85rem;">Open Practice Lab &rarr;</a>
         </div>
       </div>
     </section>
@@ -793,10 +794,10 @@ const workbenchTools: RouteMeta[] = [
   {
     url: 'https://learnsmc.xyz/tools/',
     outputPath: 'tools/index.html',
-    title: 'ICT Trading Workbench & Analytical Laboratories | LearnSMC',
+    title: 'ICT Practice Lab & Analytical Tools | LearnSMC',
     description: 'Interactive Chart Lab, SMC strategy simulator, backtester, trading journal, masterclass hub, and institutional concepts reference.',
     canonical: 'https://learnsmc.xyz/tools/',
-    heading: 'ICT Trading Workbench & Laboratory Suite',
+    heading: 'ICT Practice Lab Suite',
     subheading: 'Empirical software tools engineered for deliberate practice without financial risk.',
     badge: 'Laboratory Suite',
     bodyHtml: `
@@ -1725,10 +1726,10 @@ const notFoundPage: RouteMeta = {
   url: 'https://learnsmc.xyz/404',
   outputPath: '404.html',
   title: '404 - Module Not Found | LearnSMC',
-  description: `The requested trading module, chapter, or workbench tool does not exist. Explore the ${publishedChapterCount}-chapter institutional curriculum on LearnSMC.`,
+  description: `The requested trading module, chapter, or practice lab tool does not exist. Explore the ${publishedChapterCount}-chapter institutional curriculum on LearnSMC.`,
   canonical: 'https://learnsmc.xyz/404',
   heading: 'HTTP 404 // Module Not Found',
-  subheading: 'The requested path does not match any published ICT textbook chapter or workbench tool.',
+  subheading: 'The requested path does not match any published ICT textbook chapter or practice lab tool.',
   badge: 'Status: 404 Not Found',
   isNoindex: true,
   bodyHtml: `
@@ -1881,13 +1882,13 @@ const legacyWorkbenchHtml = `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Trading Tools & Workbench | LearnSMC</title>
+    <title>Practice Lab | LearnSMC</title>
     <link rel="canonical" href="https://learnsmc.xyz/tools/" />
     <meta http-equiv="refresh" content="0; url=/tools/" />
     <script>window.location.replace('/tools/');</script>
   </head>
   <body style="background: #ffffff; color: #121c32; font-family: sans-serif; padding: 2rem; text-align: center;">
-    <p>Navigating to Workbench: <a href="/tools/" style="color: #23796d;">Workbench</a>...</p>
+    <p>Navigating to Practice Lab: <a href="/tools/" style="color: #23796d;">Practice Lab</a>...</p>
   </body>
 </html>`;
 fs.writeFileSync(path.resolve(legacyWorkbenchDir, 'index.html'), legacyWorkbenchHtml, 'utf-8');

@@ -36,7 +36,7 @@ export function LearningHero({staticOnly=false}:{staticOnly?:boolean}) {
       <Heading>{t('Understand the chart.')}<br/><span>{t('Practice the decision.')}</span></Heading>
       <p className="hero-description">{t('Learn ICT and Smart Money Concepts through clear lessons, original diagrams and practical chart exercises. Build understanding one observation at a time.')}</p>
       <div className="lab-actions"><a className="lab-primary" href={href('/learn/what-actually-moves-price/')}>{t('Start with lesson 1')} <span className="studio-arrow" aria-hidden="true">↗</span></a><a className="studio-secondary" href={href('/tools/chartlab/')}>{t('Try a visual exercise')} <span aria-hidden="true">→</span></a></div>
-      <div className="hero-proof"><span><b>{chapterCount}</b> {t('lessons')}</span><span><b>3</b> {t('visual practice labs')}</span><span>{t('Free. No signup.')}</span></div>
+      <div className="hero-proof"><span><b>{chapterCount}</b> {t('chapters')}</span><span><b>3</b> {t('visual practice labs')}</span><span>{t('Free. No signup.')}</span></div>
       <a className="hero-download" href={href('/resources/ict-smc-cheat-sheet/')}>{t('Get the free ICT/SMC cheat sheet')} <span aria-hidden="true">↓</span></a>
     </div>
     <div className="studio-chart-stage">

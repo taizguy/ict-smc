@@ -55,7 +55,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
         </h1>
 
         <p className="text-sm sm:text-base text-ink-secondary leading-relaxed max-w-2xl">
-          The path <code className="px-2 py-0.5 rounded bg-ink/[0.06] font-sans tabular-nums text-teal text-xs">{attemptedPath}</code> does not match any published ICT textbook chapter, masterclass lecture, or workbench laboratory tool on <strong className="text-ink">LearnSMC</strong>.
+          The path <code className="px-2 py-0.5 rounded bg-ink/[0.06] font-sans tabular-nums text-teal text-xs">{attemptedPath}</code> does not match any published ICT textbook chapter, masterclass lecture, or practice lab tool on <strong className="text-ink">LearnSMC</strong>.
         </p>
 
         {/* Search Input */}
@@ -150,7 +150,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
             <Wrench className="w-4 h-4" />
           </div>
           <div className="font-semibold text-sm text-ink group-hover:text-teal transition-colors">
-            Trading Workbench
+            Practice Lab
           </div>
           <p className="text-xs text-ink-secondary leading-relaxed">
             Chart Lab, Trade Simulator, Monte Carlo Backtesting, and Concept Explorer.

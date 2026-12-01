@@ -58,9 +58,16 @@
 .glossary-reference .gr-pagination strong{font-size:16px;line-height:1.5;font-weight:550}
 .glossary-reference .gr-pagination .gr-pagination-hub{grid-column:1/-1;display:inline-flex;border:0;padding:8px 0;color:var(--gr-accent);text-decoration:underline}
 /* Collection cards use the page canvas, not coloured panels. */
-.glossary-reference .gr-concept-catalogue li:nth-child(n){background:transparent;border:1px solid var(--gr-line);transition:transform 180ms ease,border-color 180ms ease}
+.glossary-reference .gr-concept-catalogue li:nth-child(n){display:flex;flex-direction:column;background:transparent;border:1px solid var(--gr-line);transition:transform 180ms ease,border-color 180ms ease}
 .glossary-reference .gr-concept-catalogue li:hover{transform:translateY(-3px);border-color:var(--gr-accent)}
 .glossary-reference .gr-concept-catalogue a{padding:12px;box-shadow:none}
+.glossary-reference .gr-concept-catalogue li>a:first-child{height:auto;flex:1}
+.glossary-reference .gr-concept-catalogue a.gr-card-lesson{height:auto;flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:10px 14px;border-top:1px solid var(--gr-line);border-radius:0 0 8px 8px;font-size:13px;line-height:1.4;color:var(--gr-link-lesson);text-decoration:none;background:color-mix(in srgb,var(--gr-link-lesson) 4%,transparent)}
+.glossary-reference .gr-concept-catalogue a.gr-card-lesson:hover{background:color-mix(in srgb,var(--gr-link-lesson) 9%,transparent);text-decoration:underline;box-shadow:none}
+.glossary-reference .gr-concept-catalogue a.gr-card-lesson>span:first-child{font-weight:600;white-space:nowrap;flex-shrink:0}
+.glossary-reference .gr-concept-catalogue a.gr-card-lesson>span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.glossary-reference .gr-lesson-cta{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 8px;padding:8px 14px;min-height:44px;border:1px solid var(--gr-line);border-radius:8px;background:var(--gr-tint);font-size:15px;line-height:1.5;color:var(--gr-ink)}
+.glossary-reference .gr-lesson-cta a{font-weight:600;color:var(--gr-accent)}
 .glossary-reference .gr-concept-image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:5px;outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px}
 [data-theme=dark] .glossary-reference .gr-concept-image{outline-color:oklch(1 0 0 / .1)}
 .glossary-reference .gr-concept-catalogue h3{margin:20px 8px 8px;font-size:20px}
@@ -68,6 +75,7 @@
 .glossary-reference .gr-view-list li:nth-child(n){border-width:0 0 1px;border-radius:0}
 .glossary-reference .gr-view-list li:hover{transform:none}
 .glossary-reference .gr-view-list a{grid-template-columns:104px minmax(160px,1fr) minmax(220px,1.6fr);padding:16px 0;gap:24px}
+.glossary-reference .gr-view-list a.gr-card-lesson{display:flex;grid-template-columns:none;padding:10px 0 14px;border-top:0;border-radius:0;background:transparent}
 .glossary-reference .gr-view-list :is(h3,p){margin:0}
 .glossary-reference .gr-hero-detail{font-size:15px;color:var(--gr-muted)}
 .glossary-reference .gr-collection-notice{font-size:14px;margin:40px 0 0;padding:20px 0;border-top:1px solid var(--gr-line)}

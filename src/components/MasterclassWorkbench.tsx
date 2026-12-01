@@ -113,7 +113,7 @@ export const MasterclassWorkbench: React.FC<MasterclassWorkbenchProps> = ({
         path={canonicalPath}
         breadcrumbs={[
           { name: 'Home', path: '/' },
-          { name: 'Workbench', path: '/tools/' },
+          { name: 'Practice Lab', path: '/tools/' },
           { name: 'Masterclass Hub', path: '/tools/masterclass/' },
           { name: activeItem.title, path: canonicalPath }
         ]}

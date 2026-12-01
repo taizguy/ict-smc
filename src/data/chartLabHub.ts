@@ -29,5 +29,5 @@ export const chartLabHubTranslations=Object.fromEntries([chartLabHubMeta.title,c
 export function chartLabHubSchema(locale:'en'|'ur'='en'){const n=locale==='ur'?1:0,root='https://learnsmc.xyz'+(n?'/ur':''),url=root+CHARTLAB_HUB_PATH;return {'@context':'https://schema.org','@graph':[
  {'@type':'CollectionPage','@id':url+'#webpage',url,name:chartLabHubMeta.h1[n],description:chartLabHubMeta.description[n],inLanguage:locale,author:lessonAuthor,publisher,dateModified:'2026-11-04',image:`https://learnsmc.xyz/images/social/chartlab-hub-${locale}.png`,breadcrumb:{'@id':url+'#breadcrumb'},mainEntity:{'@id':url+'#studies'}},
  {'@type':'ItemList','@id':url+'#studies',numberOfItems:chartLabStudies.length,itemListElement:chartLabStudies.map((s,i)=>({'@type':'ListItem',position:i+1,name:s.name[n],url:root+CHARTLAB_HUB_PATH+s.slug+'/'}))},
- {'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:['/','/tools/',CHARTLAB_HUB_PATH].map((path,i)=>({'@type':'ListItem',position:i+1,name:(n?['ابتدا','ورک بینچ اور لیب','چارٹ لیب']:['Home','Workbench & Lab','Chart Lab'])[i],item:root+path}))}
+ {'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:['/','/tools/',CHARTLAB_HUB_PATH].map((path,i)=>({'@type':'ListItem',position:i+1,name:(n?['ابتدا','پریکٹس لیب','چارٹ لیب']:['Home','Practice Lab','Chart Lab'])[i],item:root+path}))}
  ]};}

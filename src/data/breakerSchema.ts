@@ -2,7 +2,7 @@ import {breakerMeta,breakerReview,breakerSources,BREAKER_PATH} from './breakerSt
 import {lessonAuthor,publisher} from '../utils/publisher';
 export function breakerSchema(locale:'en'|'ur'='en'){
  const n=locale==='ur'?1:0,url='https://learnsmc.xyz'+(n?'/ur':'')+BREAKER_PATH;
- const labels=n?['ابتدا','ورک بینچ اور لیب','چارٹ لیب','بیئرش بریکر']:['Home','Workbench & Lab','Chart Lab','Bearish breaker'];
+ const labels=n?['ابتدا','پریکٹس لیب','چارٹ لیب','بیئرش بریکر']:['Home','Practice Lab','Chart Lab','Bearish breaker'];
  const paths=['/','/tools/','/tools/chartlab/',BREAKER_PATH];
  const image='https://learnsmc.xyz/images/social/eurusd-bearish-breaker-'+locale+'.png';
  return {'@context':'https://schema.org','@graph':[

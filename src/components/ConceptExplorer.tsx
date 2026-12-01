@@ -245,7 +245,7 @@ export const ConceptExplorer: React.FC<ConceptExplorerProps> = ({
           href="/tools/" 
           className="hover:text-ink transition-colors"
         >
-          Workbench
+          Practice Lab
         </a>
         <ChevronRight className="w-3.5 h-3.5 text-ink-muted" />
         <a 

@@ -526,7 +526,7 @@ export function resolveWorkbenchRoute(pathname: string): ResolvedWorkbenchRoute 
       tool: 'overview',
       canonicalUrl: '/tools/',
       cleanPath: '/tools/',
-      metaTitle: 'ICT Trading Workbench & Analytical Laboratories | LearnSMC',
+      metaTitle: 'ICT Practice Lab & Analytical Tools | LearnSMC',
       metaDescription: 'Empirical institutional trading lab: interactive Chart Lab, execution simulator, backtest statistics, trading journal, masterclasses, and comparison matrix.',
       badge: 'Analytical Suite',
       isCanonical: true
@@ -965,7 +965,7 @@ export function resolveWorkbenchRoute(pathname: string): ResolvedWorkbenchRoute 
     tool: 'overview',
     canonicalUrl: '/tools/',
     cleanPath: `/${segments.join('/')}/`,
-    metaTitle: 'ICT Trading Workbench & Analytical Laboratories | LearnSMC',
+    metaTitle: 'ICT Practice Lab & Analytical Tools | LearnSMC',
     metaDescription: 'Empirical institutional trading lab with interactive tools.',
     badge: 'Analytical Suite',
     isCanonical: false

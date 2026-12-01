@@ -7,6 +7,6 @@ export function silverSchema(locale:'en'|'ur'='en'){
  {'@type':'WebPage','@id':url+'#webpage',url,name:silverMeta.h1[n],description,inLanguage:locale,dateModified:silverReview,author:lessonAuthor,publisher,image,breadcrumb:{'@id':url+'#breadcrumb'},mainEntity:{'@id':url+'#exercise'}},
  {'@type':'LearningResource','@id':url+'#exercise',url,name:silverMeta.h1[n],description,inLanguage:locale,learningResourceType:n?'انٹرایکٹو چارٹ مشق':'Interactive chart exercise',educationalUse:n?'مشق':'Practice',isAccessibleForFree:true,author:lessonAuthor,publisher,dateModified:silverReview,image,citation:silverSources.map(s=>s.url),isPartOf:{'@type':'CollectionPage',url:root+'/tools/chartlab/',name:n?'چارٹ لیب':'Chart Lab'}},
  {'@type':'WebApplication','@id':url+'#application',url,name:silverMeta.h1[n],description,inLanguage:locale,applicationCategory:'EducationalApplication',operatingSystem:'Web browser',author:lessonAuthor,isAccessibleForFree:true},
- {'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:['/','/tools/','/tools/chartlab/',SILVER_PATH].map((p,i)=>({'@type':'ListItem',position:i+1,name:(n?['ابتدا','ورک بینچ اور لیب','چارٹ لیب','سلور بُلٹ']:['Home','Workbench & Lab','Chart Lab','Silver Bullet'])[i],item:root+p}))}
+ {'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:['/','/tools/','/tools/chartlab/',SILVER_PATH].map((p,i)=>({'@type':'ListItem',position:i+1,name:(n?['ابتدا','پریکٹس لیب','چارٹ لیب','سلور بُلٹ']:['Home','Practice Lab','Chart Lab','Silver Bullet'])[i],item:root+p}))}
  ]};
 }

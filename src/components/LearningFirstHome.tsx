@@ -9,10 +9,10 @@ import { PlaygroundChart } from './PlaygroundChart';
 
 const concepts:[MotionConcept,string,string,string][]=[
  ['fvg','Fair value gaps','Three-candle imbalances, their boundaries and uncertain revisits.','/learn/fair-value-gaps-fvg-and-consequent-encroachment/'],
- ['ob','Order blocks','Study an opposing candle as a reference, then question whether it holds.','/tools/glossary/order-blocks/'],
+ ['ob','Order blocks','Study an opposing candle as a reference, then question whether it holds.','/learn/order-blocks-ob-and-mitigation/'],
  ['sweep','Liquidity sweeps','What a move beyond a reference looks like, and why it is not a guarantee.','/learn/liquidity-engineering-and-liquidity-runs/'],
- ['sessions','Killzones','Explore New York session timing and the limits of time-based setups.','/tools/delivery-suite/'],
- ['po3','Power of 3','Accumulation, manipulation and distribution as an illustrative path.','/tools/glossary/time-and-sessions/power-of-three-amd/'],
+ ['sessions','Killzones','Explore New York session timing and the limits of time-based setups.','/learn/kill-zones-explained/'],
+ ['po3','Power of 3','Accumulation, manipulation and distribution as an illustrative path.','/learn/daily-profiles-and-intraday-power-of-three-po3/'],
  ['simulator','Trade simulator','Practise on synthetic candles and record the reasoning behind your decisions.','/tools/simulator/'],
 ];
 const faq=[

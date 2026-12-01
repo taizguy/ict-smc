@@ -28,7 +28,7 @@ export const InstitutionalToolsSuite:React.FC<InstitutionalToolsSuiteProps>=({in
  const next=windows.find(w=>minute(w[0])>minutes)||windows[0],until=(minute(next[0])-minutes+1440)%1440;
  const numberField=(label:string,value:number,set:React.Dispatch<React.SetStateAction<number>>,min?:number,max?:number)=><Field label={label}><input className={input} type="number" step="any" min={min} max={max} value={Number.isFinite(value)?value:''} onChange={e=>set(e.target.value===''?NaN:Number(e.target.value))}/></Field>;
  return <div className="practice-page delivery-module" data-delivery-module={initialModuleSlug}>
- <header><nav className="breaker-breadcrumbs" aria-label={T('Breadcrumbs','رہنمائی کا راستہ')}><a href={href('/tools/')}>{T('Workbench & Lab','ورک بینچ اور لیب')}</a> / <a href={href('/tools/delivery-suite/')}>{T('ICT Delivery Suite','ICT ڈیلیوری سوئٹ')}</a></nav><h1>{heading||module.label[n]}</h1><RoleLine tool="delivery"/><LoopStrip tool="delivery"/></header>
+ <header><nav className="breaker-breadcrumbs" aria-label={T('Breadcrumbs','رہنمائی کا راستہ')}><a href={href('/tools/')}>{T('Practice Lab','پریکٹس لیب')}</a> / <a href={href('/tools/delivery-suite/')}>{T('ICT Delivery Suite','ICT ڈیلیوری سوئٹ')}</a></nav><h1>{heading||module.label[n]}</h1><RoleLine tool="delivery"/><LoopStrip tool="delivery"/></header>
  <nav className="delivery-module-nav" aria-label={T('Delivery calculators','ڈیلیوری کیلکولیٹرز')}>{references.delivery.map(m=><a key={m.slug} aria-current={m.slug===initialModuleSlug?'page':undefined} href={href('/tools/delivery-suite/'+m.slug+'/')}>{m.label[n]}</a>)}</nav>
  <ToolRouteStudy family="delivery-suite" slug={initialModuleSlug}/>
  {initialModuleSlug==='ote-calculator'&&<DeliveryReferenceNotes/>}

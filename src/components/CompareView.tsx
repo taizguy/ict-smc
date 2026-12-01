@@ -46,7 +46,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
         path={canonicalPath}
         breadcrumbs={[
           { name: 'Home', path: '/' },
-          { name: 'Workbench', path: '/tools/' },
+          { name: 'Practice Lab', path: '/tools/' },
           { name: 'Compare Matrix', path: '/tools/compare/' },
           { name: comparison.title, path: canonicalPath }
         ]}

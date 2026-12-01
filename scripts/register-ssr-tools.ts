@@ -19,6 +19,9 @@ import { ConceptExplorer } from '../src/components/ConceptExplorer';
 import { CompareView } from '../src/components/CompareView';
 import { MasteryDashboard } from '../src/components/MasteryDashboard';
 import { InstitutionalToolsSuite } from '../src/components/InstitutionalToolsSuite';
+import { registerMasoodPanels } from '../src/components/masood/masoodPanelRegistry';
+import { MasoodLecturesPanel } from '../src/components/masood/MasoodLecturesPanel';
+import { MasoodAnimatedExplainer } from '../src/components/masood/MasoodAnimatedExplainer';
 
 registerWorkbenchTool('overview', TradingToolsOverview);
 registerWorkbenchTool('masterclass-hub', MasterclassHub);
@@ -49,3 +52,4 @@ registerWorkbenchTool('concepts', ConceptExplorer);
 registerWorkbenchTool('compare', CompareView);
 registerWorkbenchTool('dashboard', MasteryDashboard);
 registerWorkbenchTool('ict_suite', InstitutionalToolsSuite);
+registerMasoodPanels({ MasoodLecturesPanel, MasoodAnimatedExplainer });

@@ -472,7 +472,7 @@ export const App: React.FC = () => {
   };
 
   const handleMasoodSubTabChange = (subTab: 'lectures' | 'animations' | 'bias_calc' | 'rules') => {
-    const paths = { lectures: '/masood/', animations: '/masood/animations/', bias_calc: '/masood/bias-calculator/', rules: '/masood/golden-rules/' };
+    const paths = { lectures: '/masood/#ms-studies', animations: '/masood/animations/#ms-studies', bias_calc: '/masood/bias-calculator/#ms-studies', rules: '/masood/golden-rules/#ms-studies' };
     if (openDocument(paths[subTab])) return;
     setMasoodSubTab(subTab);
     setMasoodLectureId(null);

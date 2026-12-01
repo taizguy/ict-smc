@@ -315,7 +315,7 @@ export function enrichRoute(r: RouteMeta, routes: RouteMeta[]) {
   }
   const children = routes.filter(c => c !== r && new URL(c.canonical).pathname.startsWith(path) &&
     !routes.some(mid => mid !== r && mid !== c && new URL(mid.canonical).pathname.startsWith(path) && new URL(c.canonical).pathname.startsWith(new URL(mid.canonical).pathname)));
-  if (children.length && path !== '/') r.bodyHtml += section('Explore this topic', list(children.map(c => link(new URL(c.canonical).pathname, c.heading))));
+  if (children.length && path !== '/' && !path.startsWith('/articles/')) r.bodyHtml += section('Explore this topic', list(children.map(c => link(new URL(c.canonical).pathname, c.heading))));
   const guide = toolStudyGuide(path);
   if (guide && !r.bodyHtml.includes(`<h2>${escape(guide.title)}</h2>`)) r.bodyHtml += section(guide.title, guide.paragraphs.map(p => `<p>${escape(p)}</p>`).join(''));
   if (path.startsWith('/tools/')) {
@@ -335,7 +335,7 @@ export function enrichRoute(r: RouteMeta, routes: RouteMeta[]) {
   const crumbs = chapter ? lessonBreadcrumbs(chapter).map(crumb => ({ name: crumb.name, url: `https://learnsmc.xyz${crumb.path}` })) : [{ name: 'Home', url: 'https://learnsmc.xyz/' },
     ...parentRoutes.map(p => ({ name: new URL(p.canonical).pathname===masterclassHubPath?`Masterclass hub: ${masterclassHubLessons.length} lessons`:p.heading, url: p.canonical })),
     ...(path === '/' ? [] : [{ name: r.heading, url: r.canonical }])];
-  if (path !== '/') r.bodyHtml = `<nav aria-label="Breadcrumb">${crumbs.map(c => link(new URL(c.url).pathname, c.name)).join(' / ')}</nav>` + r.bodyHtml;
+  if (path !== '/' && !path.startsWith('/articles/')) r.bodyHtml = `<nav aria-label="Breadcrumb">${crumbs.map(c => link(new URL(c.url).pathname, c.name)).join(' / ')}</nav>` + r.bodyHtml;
   if (['/', '/curriculum/', '/about/', '/contact/'].includes(path) || path.startsWith('/tools/compare/')) {
     const revision = path === '/about/' ? authorProfileRevision : focusKind ? { iso: searchFocusRevision.iso, label: searchFocusRevision.iso } : path === '/curriculum/' || path === '/' ? chapterIllustrationRevision : publisherPageRevision;
     r.bodyHtml += `<p>Page updated: <time datetime="${revision.iso}">${revision.label}</time>. ` + link('/about/#editorial-policy', 'Editorial policy') + '</p>';

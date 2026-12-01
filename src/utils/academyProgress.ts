@@ -14,6 +14,13 @@ export interface AcademyProgressState {
 }
 
 export const getStoredProgress = (): AcademyProgressState => {
+  if (typeof localStorage === 'undefined') {
+    return {
+      completedChapterIds: [],
+      freeRoamMode: false,
+      chapterAnswers: {}
+    };
+  }
   try {
     const completedRaw = localStorage.getItem(STORAGE_KEY_COMPLETED);
     const freeRoamRaw = localStorage.getItem(STORAGE_KEY_FREE_ROAM);

@@ -18,6 +18,7 @@ import {
 import { getLenis } from '../../hooks/useSmoothScroll';
 import { FinancialDisclaimer } from '../FinancialDisclaimer';
 import { MasoodStage } from './MasoodStage';
+import { getRegisteredMasoodPanels } from './masoodPanelRegistry';
 
 const VALID_ANIMATION_KINDS: readonly AnimationKind[] = [
   'po3_expansion', 'seek_and_destroy', 'smt_divergence', 'mmxm_curve',
@@ -53,6 +54,7 @@ const PLAYLIST_META: Record<string, { count: number; summary: string }> = {
 };
 
 export interface MasoodAcademyViewProps {
+  documentPath?: string;
   initialSubTab?: 'lectures' | 'animations' | 'bias_calc' | 'rules';
   initialLectureId?: string;
   onSubTabChange?: (subTab: 'lectures' | 'animations' | 'bias_calc' | 'rules') => void;
@@ -61,6 +63,7 @@ export interface MasoodAcademyViewProps {
 }
 
 export const MasoodAcademyView: React.FC<MasoodAcademyViewProps> = ({
+  documentPath,
   initialSubTab = 'lectures',
   initialLectureId,
   onSubTabChange,
@@ -68,7 +71,8 @@ export const MasoodAcademyView: React.FC<MasoodAcademyViewProps> = ({
   onOpenTribute
 }) => {
   const { t: translateSearch, href, message } = useTranslation();
-  const currentPath = typeof window !== 'undefined' ? withoutLocale(window.location.pathname) : '';
+  const currentPath = withoutLocale(documentPath || (typeof window !== 'undefined' ? window.location.pathname : ''));
+  const syncPanels = getRegisteredMasoodPanels();
   const activePlaylistId: 'all' | MasoodPlaylistId =
     (masoodPlaylistsData.find(p => currentPath === `/masood/playlists/${p.id}/`)?.id as MasoodPlaylistId | undefined) || 'all';
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -135,7 +139,9 @@ export const MasoodAcademyView: React.FC<MasoodAcademyViewProps> = ({
   }, [calcStep1, calcStep2, calcStep3, calcStep4]);
 
   if (initialLectureId) {
-    return (
+    return syncPanels ? (
+      <syncPanels.MasoodLecturesPanel activePlaylistId={activePlaylistId} initialLectureId={initialLectureId} searchQuery={searchQuery} />
+    ) : (
       <Suspense fallback={null}>
         <MasoodLecturesPanel activePlaylistId={activePlaylistId} initialLectureId={initialLectureId} searchQuery={searchQuery} />
       </Suspense>
@@ -352,10 +358,16 @@ export const MasoodAcademyView: React.FC<MasoodAcademyViewProps> = ({
             return (
               <a
                 key={tab.id}
-                href={href(tab.path)}
+                href={href(`${tab.path}#ms-studies`)}
                 aria-current={isActive ? 'page' : undefined}
-                onClick={() => {
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  if (isActive && currentPath.replace(/\/?$/, '/') === tab.path) {
+                    scrollToStudies(e);
+                    return;
+                  }
                   if (onSubTabChange && tab.id !== activeTab) {
+                    e.preventDefault();
                     onSubTabChange(tab.id as 'lectures' | 'animations' | 'bias_calc' | 'rules');
                   }
                 }}
@@ -371,14 +383,14 @@ export const MasoodAcademyView: React.FC<MasoodAcademyViewProps> = ({
         {activeTab === 'lectures' && (
           <div className="ms-browse-controls">
             <nav className="ms-filters" aria-label={translateSearch('Lecture series')}>
-              <a href={href('/masood/')} aria-current={activePlaylistId === 'all' ? 'page' : undefined}>
+              <a href={href('/masood/#ms-studies')} aria-current={activePlaylistId === 'all' ? 'page' : undefined}>
                 {translateSearch('All')}
                 <span>{masoodLectureCount}</span>
               </a>
               {masoodPlaylistsData.map((pl) => (
                 <a
                   key={pl.id}
-                  href={href(`/masood/playlists/${pl.id}/`)}
+                  href={href(`/masood/playlists/${pl.id}/#ms-studies`)}
                   aria-current={activePlaylistId === pl.id ? 'page' : undefined}
                 >
                   {translateSearch(pl.title.split(' - ')[0])}
@@ -412,14 +424,23 @@ export const MasoodAcademyView: React.FC<MasoodAcademyViewProps> = ({
         {/* VIEW 1: LECTURE LIBRARY */}
         {activeTab === 'lectures' && (
           <div id="ms-catalogue" aria-labelledby="ms-studies-heading">
-            <Suspense fallback={null}>
-              <MasoodLecturesPanel
+            {syncPanels ? (
+              <syncPanels.MasoodLecturesPanel
                 activePlaylistId={activePlaylistId}
                 initialLectureId={initialLectureId}
                 searchQuery={searchQuery}
                 view={view}
               />
-            </Suspense>
+            ) : (
+              <Suspense fallback={null}>
+                <MasoodLecturesPanel
+                  activePlaylistId={activePlaylistId}
+                  initialLectureId={initialLectureId}
+                  searchQuery={searchQuery}
+                  view={view}
+                />
+              </Suspense>
+            )}
           </div>
         )}
 
@@ -438,9 +459,13 @@ export const MasoodAcademyView: React.FC<MasoodAcademyViewProps> = ({
               </div>
             </div>
 
-            <Suspense fallback={null}>
-              <MasoodAnimatedExplainer initialType={activeAnimation} />
-            </Suspense>
+            {syncPanels ? (
+              <syncPanels.MasoodAnimatedExplainer initialType={activeAnimation} />
+            ) : (
+              <Suspense fallback={null}>
+                <MasoodAnimatedExplainer initialType={activeAnimation} />
+              </Suspense>
+            )}
           </div>
         )}
 

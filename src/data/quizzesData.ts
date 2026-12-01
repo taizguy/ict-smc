@@ -25,7 +25,7 @@ export const quizQuestions: QuizQuestion[] = [
       'Because it consists of limit buy orders from dip buyers.',
       'Because short sellers place buy stop-loss orders above the high, and breakout traders place buy stop-entry orders there.',
       'Because buyers have already bought that level.',
-      'Because price is guaranteed to buy that area.'
+      'Because price automatically reverses to buy that area.'
     ],
     correctIndex: 1,
     explanation: 'In this framework, stops above a high are a hypothesis about potential buying interest. Stop-market orders become market orders on triggering; stop-limit orders become limit orders and may not fill. Actual order concentration cannot be established from candles alone.',

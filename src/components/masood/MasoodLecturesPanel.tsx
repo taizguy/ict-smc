@@ -150,7 +150,7 @@ export const MasoodLecturesPanel: React.FC<MasoodLecturesPanelProps> = ({
                 </tr>
               </thead>
               <tbody>
-                {displayedLectures.map((lecture) => {
+                {filteredLectures.map((lecture) => {
                   const lectureHref = href(`/masood/lectures/${lecture.id}/`);
                   const lectureTopic = getLectureTopic(lecture);
                   const seriesLabel = PLAYLIST_SHORT_NAMES[lecture.playlistType] || lecture.playlistType;

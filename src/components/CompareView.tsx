@@ -7,6 +7,7 @@ import { BauhausNavScroller } from './BauhausNavScroller';
 import { SEO } from './SEO';
 import { ContextualInternalLinker } from './ContextualInternalLinker';
 import { getComparisonSlug, getComparisonUrl } from '../utils/comparisonRoutes';
+import { useTranslation } from '../i18n/TranslationProvider';
 
 export interface CompareViewProps {
   initialComparisonSlug?: string;
@@ -17,6 +18,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
   initialComparisonSlug,
   onNavigateUrl: _onNavigateUrl
 }) => {
+  const { href } = useTranslation();
   const resolvedComparison = initialComparisonSlug
     ? conceptComparisons.find(c => getComparisonSlug(c.id) === initialComparisonSlug || c.id === initialComparisonSlug)
     : conceptComparisons[0];
@@ -81,7 +83,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
                 <a
                   key={c.id} aria-current={isSelected ? 'page' : undefined}
 
-                  href={getComparisonUrl(c.id)}
+                  href={href(getComparisonUrl(c.id))}
                   className={`px-3.5 py-1.5 text-xs font-sans tabular-nums uppercase whitespace-nowrap transition-[color,background-color,border-color,box-shadow,opacity,transform] rounded-lg border cursor-pointer shrink-0 ${
                     isSelected
                       ? 'bg-ink/[0.12] text-ink border-ink/20'
@@ -130,9 +132,9 @@ export const CompareView: React.FC<CompareViewProps> = ({
             </p>
 
             <div className="space-y-2">
-              <h5 className="text-[0.8125rem] font-sans tabular-nums text-brand uppercase tracking-wider">
+              <p className="text-[0.8125rem] font-sans tabular-nums text-brand uppercase tracking-wider font-semibold">
                 Key Attributes:
-              </h5>
+              </p>
               <ul className="space-y-1.5 text-xs font-sans tabular-nums text-ink/90">
                 {comparison.conceptA.keyPoints.map((pt, idx) => (
                   <li key={idx} className="flex items-start gap-2">
@@ -164,9 +166,9 @@ export const CompareView: React.FC<CompareViewProps> = ({
             </p>
 
             <div className="space-y-2">
-              <h5 className="text-[0.8125rem] font-sans tabular-nums text-teal uppercase tracking-wider">
+              <p className="text-[0.8125rem] font-sans tabular-nums text-teal uppercase tracking-wider font-semibold">
                 Key Attributes:
-              </h5>
+              </p>
               <ul className="space-y-1.5 text-xs font-sans tabular-nums text-ink/90">
                 {comparison.conceptB.keyPoints.map((pt, idx) => (
                   <li key={idx} className="flex items-start gap-2">

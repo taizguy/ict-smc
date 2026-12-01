@@ -153,7 +153,7 @@ for (const p of ['about', 'contact']) {
   assert.ok(html.includes('Gullistan Villas near Pasrur bypass'));
   assert.ok(html.includes('mailto:itsmuhammadumerijaz@gmail.com'));
 }
-assert.ok(fs.readFileSync(path.join(dist, 'tools/compare/index.html'), 'utf8').includes('<table>'));
+assert.ok(/<table\b/.test(fs.readFileSync(path.join(dist, 'tools/compare/index.html'), 'utf8')));
 for (const name of ['llms.txt', 'llms-full.txt']) {
   const text = fs.readFileSync(path.join(dist, name), 'utf8');
   assert.ok(text.startsWith('# LearnSMC'));

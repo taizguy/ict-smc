@@ -26,6 +26,20 @@ export function auditedReadingRoute(pathname: string) {
   if (path === '/tools/delivery-suite/ote-calculator/') return 'ote';
   if (/^\/tools\/delivery-suite\/(macro-clock|judas-planner|learning-path)\/$/.test(path)) return 'delivery-module';
   if (/^\/masood\/lectures\/[^/]+\/$/.test(path)) return 'masood';
+  if (
+    path === '/masood/' ||
+    path === '/masood/animations/' ||
+    path === '/masood/bias-calculator/' ||
+    path === '/masood/golden-rules/' ||
+    /^\/masood\/playlists\/[^/]+\/$/.test(path)
+  ) return 'masood-hub';
+  if (path === '/tools/') return 'tools-overview';
+  if (/^\/tools\/compare\/(?:[^/]+\/)?$/.test(path)) return 'compare';
+  if (/^\/(?:about|disclaimer|privacy|terms|contact|adsense)\/$/.test(path)) return 'legal';
+  if (path === '/resources/ict-smc-cheat-sheet/') return 'resources';
+  if (/^\/tools\/journal\/(?:[^/]+\/)?$/.test(path)) return 'journal';
+  if (path === '/tools/knowledge-graph/') return 'graph';
+  if (/^\/tools\/profile\/(?:roadmap\/|exams\/(?:[^/]+\/)?)?$/.test(path)) return 'profile';
   return null;
 }
 

@@ -5,6 +5,10 @@ export interface CurriculumSource {
   passages?: { label: string; url: string; note: string }[];
 }
 
+// This date records our editorial clarification, not a full video/transcript review.
+export const curriculumReviewDate = '2026-10-19';
+export const curriculumReviewLabel = '19 October 2026';
+
 export const ictOfficialAccounts = {
   youtube: 'https://www.youtube.com/innercircletrader',
   x: 'https://x.com/I_Am_The_ICT',

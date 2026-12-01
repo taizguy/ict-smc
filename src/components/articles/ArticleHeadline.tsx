@@ -1,5 +1,4 @@
 import { AccentText, type AccentTone } from '../AccentText';
-import type { Article } from '../../data/articles';
 
 const emphasis: Record<string, { focus: string; urduFocus: string; tone: AccentTone }> = {
   'how-to-study-ict-without-collecting-setups': { focus: '37 labels', urduFocus: '37 لیبل', tone: 'coral' },
@@ -13,7 +12,7 @@ const emphasis: Record<string, { focus: string; urduFocus: string; tone: AccentT
   'bitcoin-dashboard-is-not-a-crystal-ball': { focus: 'crystal ball', urduFocus: 'غیب کا حال', tone: 'violet' },
 };
 
-export function ArticleHeadline({ article }: { article: Article }) {
+export function ArticleHeadline({ article }: { article: { slug: string; title: string } }) {
   const accent = emphasis[article.slug];
   return accent ? <AccentText text={article.title} {...accent}/> : <>{article.title}</>;
 }

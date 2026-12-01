@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react';
 import { withoutLocale } from '../i18n/locale';
-import { resolveGlossaryUrl } from '../utils/glossaryRoutes';
+import { glossaryPrimaryPaths } from '../utils/glossaryPrimaryPaths';
 
 export type TradingToolId =
   | 'chartlab'
@@ -110,8 +110,7 @@ export function isMasterclassCollectionPath(path: string): boolean {
 
 export function isPrimaryGlossaryRoute(path: string): boolean {
   const p = withoutLocale(path).replace(/\/?$/, '/');
-  const s = resolveGlossaryUrl(p);
-  return p.startsWith('/tools/glossary/') && s.viewMode !== 'sub_concept' && ['root', 'category', 'concept'].includes(s.viewMode);
+  return glossaryPrimaryPaths.has(p);
 }
 
 export function resolveWorkbenchRegistryKey(opts: {

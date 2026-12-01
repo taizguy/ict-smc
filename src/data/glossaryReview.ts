@@ -1,4 +1,4 @@
-import {ictConcepts} from './conceptsData';
+import {conceptIndex as ictConcepts} from './conceptIndex.generated';
 export type GlossaryPair=readonly [string,string];
 export type GlossaryReview={id:string;display:GlossaryPair;definition:GlossaryPair;formation:GlossaryPair;example:GlossaryPair;limit:GlossaryPair;abbreviation:string};
 const r=(id:string,display:GlossaryPair,definition:GlossaryPair,formation:GlossaryPair,example:GlossaryPair,limit:GlossaryPair,abbreviation=''):GlossaryReview=>({id,display,definition,formation,example,limit,abbreviation});

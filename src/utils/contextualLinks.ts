@@ -1,4 +1,4 @@
-import {hasMentorship2026Edition} from '../data/chapters/mentorship2026';
+import { hasMentorship2026Edition } from './deliveryEdition';
 import { allChapterMeta, chapterDirectory } from '../data/catalog.generated';
 import { withoutLocale } from '../i18n/locale';
 import { KEYWORD_CROSS_LINKS } from './glossaryRoutes';

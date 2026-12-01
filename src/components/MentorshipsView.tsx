@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '../i18n/TranslationProvider';
 import {displayChapterNumber} from '../data/curriculumPhase1';
-import { ChapterDiagram } from './ChapterDiagram';
+import { ViewportLazyDiagram } from './chapterWidgetsRegistry';
 import { mentorshipTracks, mentorshipPath, mentorshipLessonPath } from '../data/mentorshipTracks';
 import { mentorshipRecordings } from '../data/mentorshipRecordings.generated';
 import { allChapterMeta as textbookChapters } from '../data/catalog.generated';
@@ -12,14 +12,8 @@ const checklistKey = 'learnsmc_recording_review_v1';
 const chaptersFor = (ids: number[]) => ids.map(id => textbookChapters.find(c => c.id === id)).filter(Boolean);
 const searchText = (text: string) => text.toLocaleLowerCase().trim().replace(/[۰-۹٠-٩]/g, digit => String(digit.charCodeAt(0) - (digit >= '۰' ? 0x6f0 : 0x660)));
 
-export function MentorshipsTeaser() {
-  return <section className="mentorship-teaser" aria-labelledby="mentorship-teaser-title">
-    <div><p className="mentorship-eyebrow">One library. Different ways to learn.</p>
-      <h2 id="mentorship-teaser-title">Follow a mentorship, or explore a concept.</h2>
-      <p>Choose a series with its own context and study order. Your existing lesson progress stays with you.</p></div>
-    <a className="mentorship-action" href="/curriculum/mentorships/">Compare mentorships →</a>
-  </section>;
-}
+import { MentorshipsTeaser } from './MentorshipsTeaser';
+export { MentorshipsTeaser };
 
 export function MentorshipsView({ slug, embedded = false }: { slug?: string; embedded?: boolean }) {
   const {message}=useTranslation();
@@ -96,7 +90,7 @@ export function MentorshipsView({ slug, embedded = false }: { slug?: string; emb
       <section><h2>Suggested reading order</h2><p>These are related LearnSMC study notes. Follow their source links when checking the precise rule in the original series.</p>
         <ol className="mentorship-note-list">{notes.map((chapter, index) => <li key={chapter.id}>
           <span className="mentorship-step" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-          <ChapterDiagram chapterId={chapter.id} thumbnail />
+          <ViewportLazyDiagram chapterId={chapter.id} thumbnail />
           <div><a href={mentorshipLessonPath(chapter.slug, track.slug)}><bdi>{String(displayChapterNumber(chapter.id)).padStart(2,'0')}</bdi><span aria-hidden="true"> · </span><span>{chapter.title}</span></a><p>{chapter.summary[0]}</p></div>
           {completed.includes(chapter.id) && <span className="mentorship-status">Completed</span>}
         </li>)}</ol>

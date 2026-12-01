@@ -1,4 +1,4 @@
-import { curriculumSources, type CurriculumSource } from './curriculumReview';
+import { curriculumSources, type CurriculumSource } from './curriculumSources';
 const aliases: Record<string, string> = {
   ict_reaper_ifvg: 'reaper', mc_22_reaper_ifvg: 'reaper', standard_ifvg_vs_reaper_ifvg: 'reaper',
   'ict-reaper-ifvg': 'reaper', 'reaper-ifvg': 'reaper', 'standard-ifvg-vs-reaper-ifvg': 'reaper',

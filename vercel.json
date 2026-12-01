@@ -2,6 +2,17 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.learnsmc.xyz"
+        }
+      ],
+      "destination": "https://learnsmc.xyz/:path*",
+      "permanent": true
+    },
+    {
       "source": "/workbench",
       "destination": "/tools/",
       "permanent": true
@@ -174,56 +185,6 @@
     {
       "source": "/tools/knowledge-graph/network/fair_value_gap",
       "destination": "/tools/knowledge-graph/",
-      "permanent": true
-    },
-    {
-      "source": "/ur/tools/knowledge-graph/pipeline/step-1",
-      "destination": "/ur/tools/knowledge-graph/",
-      "permanent": true
-    },
-    {
-      "source": "/ur/tools/knowledge-graph/pipeline/step-2",
-      "destination": "/ur/tools/knowledge-graph/",
-      "permanent": true
-    },
-    {
-      "source": "/ur/tools/knowledge-graph/pipeline/step-3",
-      "destination": "/ur/tools/knowledge-graph/",
-      "permanent": true
-    },
-    {
-      "source": "/ur/tools/knowledge-graph/pipeline/step-4",
-      "destination": "/ur/tools/knowledge-graph/",
-      "permanent": true
-    },
-    {
-      "source": "/ur/tools/knowledge-graph/pipeline/step-5",
-      "destination": "/ur/tools/knowledge-graph/",
-      "permanent": true
-    },
-    {
-      "source": "/ur/tools/knowledge-graph/pipeline/step-6",
-      "destination": "/ur/tools/knowledge-graph/",
-      "permanent": true
-    },
-    {
-      "source": "/ur/tools/knowledge-graph/pipeline/step-7",
-      "destination": "/ur/tools/knowledge-graph/",
-      "permanent": true
-    },
-    {
-      "source": "/ur/tools/knowledge-graph/pipeline/step-8",
-      "destination": "/ur/tools/knowledge-graph/",
-      "permanent": true
-    },
-    {
-      "source": "/ur/tools/knowledge-graph/pipeline/step-9",
-      "destination": "/ur/tools/knowledge-graph/",
-      "permanent": true
-    },
-    {
-      "source": "/ur/tools/knowledge-graph/pipeline/step-10",
-      "destination": "/ur/tools/knowledge-graph/",
       "permanent": true
     },
     {
@@ -612,7 +573,7 @@
           "value": "31"
         }
       ],
-      "destination": "/learn/ict-charter-model-4-position-trading/",
+      "destination": "/learn/ict-charter-model-3-swing-trading-cot/#merged-31",
       "permanent": true
     },
     {
@@ -624,7 +585,7 @@
           "value": "32"
         }
       ],
-      "destination": "/learn/ict-charter-model-5-session-day-trading/",
+      "destination": "/learn/ict-charter-model-1-intraday-scalping/#merged-32",
       "permanent": true
     },
     {
@@ -660,7 +621,7 @@
           "value": "35"
         }
       ],
-      "destination": "/learn/ict-charter-models-10-11-and-12/",
+      "destination": "/learn/ict-charter-model-3-swing-trading-cot/#merged-35",
       "permanent": true
     },
     {
@@ -756,7 +717,7 @@
           "value": "43"
         }
       ],
-      "destination": "/learn/core-content-month-7-short-term-trading-and-market-maker-templates/",
+      "destination": "/learn/ict-charter-models-6-and-7-universal-models/#merged-43",
       "permanent": true
     },
     {
@@ -768,7 +729,7 @@
           "value": "44"
         }
       ],
-      "destination": "/learn/core-content-month-8-daily-range-and-intraday-profiles/",
+      "destination": "/learn/daily-profiles-and-intraday-power-of-three-po3/#merged-44",
       "permanent": true
     },
     {
@@ -852,7 +813,7 @@
           "value": "51"
         }
       ],
-      "destination": "/learn/midday-afternoon-tape-reading-macros-final-hour/",
+      "destination": "/learn/ict-lunch-afternoon-session-models/#merged-51",
       "permanent": true
     },
     {
@@ -864,7 +825,7 @@
           "value": "52"
         }
       ],
-      "destination": "/learn/event-volatility-hrlr-futures-vs-cfds/",
+      "destination": "/learn/ict-news-volatility-no-trade-framework/#merged-52",
       "permanent": true
     },
     {
@@ -1070,12 +1031,12 @@
     },
     {
       "source": "/chapter/31",
-      "destination": "/learn/ict-charter-model-4-position-trading/",
+      "destination": "/learn/ict-charter-model-3-swing-trading-cot/#merged-31",
       "permanent": true
     },
     {
       "source": "/chapter/32",
-      "destination": "/learn/ict-charter-model-5-session-day-trading/",
+      "destination": "/learn/ict-charter-model-1-intraday-scalping/#merged-32",
       "permanent": true
     },
     {
@@ -1090,7 +1051,7 @@
     },
     {
       "source": "/chapter/35",
-      "destination": "/learn/ict-charter-models-10-11-and-12/",
+      "destination": "/learn/ict-charter-model-3-swing-trading-cot/#merged-35",
       "permanent": true
     },
     {
@@ -1130,12 +1091,12 @@
     },
     {
       "source": "/chapter/43",
-      "destination": "/learn/core-content-month-7-short-term-trading-and-market-maker-templates/",
+      "destination": "/learn/ict-charter-models-6-and-7-universal-models/#merged-43",
       "permanent": true
     },
     {
       "source": "/chapter/44",
-      "destination": "/learn/core-content-month-8-daily-range-and-intraday-profiles/",
+      "destination": "/learn/daily-profiles-and-intraday-power-of-three-po3/#merged-44",
       "permanent": true
     },
     {
@@ -1170,12 +1131,12 @@
     },
     {
       "source": "/chapter/51",
-      "destination": "/learn/midday-afternoon-tape-reading-macros-final-hour/",
+      "destination": "/learn/ict-lunch-afternoon-session-models/#merged-51",
       "permanent": true
     },
     {
       "source": "/chapter/52",
-      "destination": "/learn/event-volatility-hrlr-futures-vs-cfds/",
+      "destination": "/learn/ict-news-volatility-no-trade-framework/#merged-52",
       "permanent": true
     },
     {
@@ -1206,11 +1167,6 @@
     {
       "source": "/chapter/:path*",
       "destination": "/curriculum/",
-      "permanent": true
-    },
-    {
-      "source": "/workbench",
-      "destination": "/tools/",
       "permanent": true
     },
     {
@@ -1286,6 +1242,511 @@
     {
       "source": "/masood/rules/",
       "destination": "/masood/golden-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/learn",
+      "destination": "/curriculum/",
+      "permanent": true
+    },
+    {
+      "source": "/learn/",
+      "destination": "/curriculum/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn",
+      "destination": "/ur/curriculum/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/",
+      "destination": "/ur/curriculum/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/chapter",
+      "destination": "/ur/curriculum/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/chapter/",
+      "destination": "/ur/curriculum/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/chapter/:path*",
+      "destination": "/ur/curriculum/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/workbench",
+      "destination": "/ur/tools/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/workbench/",
+      "destination": "/ur/tools/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/workbench/:path*",
+      "destination": "/ur/tools/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/concepts",
+      "destination": "/ur/tools/glossary/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/concepts/",
+      "destination": "/ur/tools/glossary/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/concepts/:path*",
+      "destination": "/ur/tools/glossary/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/graph",
+      "destination": "/ur/tools/knowledge-graph/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/graph/:path*",
+      "destination": "/ur/tools/knowledge-graph/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/dashboard",
+      "destination": "/ur/tools/profile/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/dashboard/:path*",
+      "destination": "/ur/tools/profile/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/mastery-profile",
+      "destination": "/ur/tools/profile/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/mastery-profile/:path*",
+      "destination": "/ur/tools/profile/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/ict_suite",
+      "destination": "/ur/tools/delivery-suite/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/ict_suite/:path*",
+      "destination": "/ur/tools/delivery-suite/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ict-suite",
+      "destination": "/tools/delivery-suite/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/ict-suite",
+      "destination": "/ur/tools/delivery-suite/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/ict-suite/",
+      "destination": "/ur/tools/delivery-suite/",
+      "permanent": true
+    },
+    {
+      "source": "/masood/lectures",
+      "destination": "/masood/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/masood/lectures",
+      "destination": "/ur/masood/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/masood/lectures/",
+      "destination": "/ur/masood/",
+      "permanent": true
+    },
+    {
+      "source": "/masood/bias_calc",
+      "destination": "/masood/bias-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/masood/bias_calc",
+      "destination": "/ur/masood/bias-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/masood/bias_calc/",
+      "destination": "/ur/masood/bias-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/masood/rules",
+      "destination": "/masood/golden-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/masood/rules",
+      "destination": "/ur/masood/golden-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/masood/rules/",
+      "destination": "/ur/masood/golden-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/learn/midday-afternoon-tape-reading-macros-final-hour",
+      "destination": "/learn/ict-lunch-afternoon-session-models/#merged-51",
+      "permanent": true
+    },
+    {
+      "source": "/learn/midday-afternoon-tape-reading-macros-final-hour/",
+      "destination": "/learn/ict-lunch-afternoon-session-models/#merged-51",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/midday-afternoon-tape-reading-macros-final-hour",
+      "destination": "/ur/learn/ict-lunch-afternoon-session-models/#merged-51",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/midday-afternoon-tape-reading-macros-final-hour/",
+      "destination": "/ur/learn/ict-lunch-afternoon-session-models/#merged-51",
+      "permanent": true
+    },
+    {
+      "source": "/learn/ict-2026-first-hour-dealing-range",
+      "destination": "/learn/the-1st-presented-fvg-the-0931-rule/#merged-65",
+      "permanent": true
+    },
+    {
+      "source": "/learn/ict-2026-first-hour-dealing-range/",
+      "destination": "/learn/the-1st-presented-fvg-the-0931-rule/#merged-65",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/ict-2026-first-hour-dealing-range",
+      "destination": "/ur/learn/the-1st-presented-fvg-the-0931-rule/#merged-65",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/ict-2026-first-hour-dealing-range/",
+      "destination": "/ur/learn/the-1st-presented-fvg-the-0931-rule/#merged-65",
+      "permanent": true
+    },
+    {
+      "source": "/learn/ict-midnight-opening-range-rth-gaps-nwog",
+      "destination": "/learn/opening-gap-matrices-ndog-nwog-csod/#merged-58",
+      "permanent": true
+    },
+    {
+      "source": "/learn/ict-midnight-opening-range-rth-gaps-nwog/",
+      "destination": "/learn/opening-gap-matrices-ndog-nwog-csod/#merged-58",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/ict-midnight-opening-range-rth-gaps-nwog",
+      "destination": "/ur/learn/opening-gap-matrices-ndog-nwog-csod/#merged-58",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/ict-midnight-opening-range-rth-gaps-nwog/",
+      "destination": "/ur/learn/opening-gap-matrices-ndog-nwog-csod/#merged-58",
+      "permanent": true
+    },
+    {
+      "source": "/learn/core-content-month-8-daily-range-and-intraday-profiles",
+      "destination": "/learn/daily-profiles-and-intraday-power-of-three-po3/#merged-44",
+      "permanent": true
+    },
+    {
+      "source": "/learn/core-content-month-8-daily-range-and-intraday-profiles/",
+      "destination": "/learn/daily-profiles-and-intraday-power-of-three-po3/#merged-44",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/core-content-month-8-daily-range-and-intraday-profiles",
+      "destination": "/ur/learn/daily-profiles-and-intraday-power-of-three-po3/#merged-44",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/core-content-month-8-daily-range-and-intraday-profiles/",
+      "destination": "/ur/learn/daily-profiles-and-intraday-power-of-three-po3/#merged-44",
+      "permanent": true
+    },
+    {
+      "source": "/learn/core-content-month-7-short-term-trading-and-market-maker-templates",
+      "destination": "/learn/ict-charter-models-6-and-7-universal-models/#merged-43",
+      "permanent": true
+    },
+    {
+      "source": "/learn/core-content-month-7-short-term-trading-and-market-maker-templates/",
+      "destination": "/learn/ict-charter-models-6-and-7-universal-models/#merged-43",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/core-content-month-7-short-term-trading-and-market-maker-templates",
+      "destination": "/ur/learn/ict-charter-models-6-and-7-universal-models/#merged-43",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/core-content-month-7-short-term-trading-and-market-maker-templates/",
+      "destination": "/ur/learn/ict-charter-models-6-and-7-universal-models/#merged-43",
+      "permanent": true
+    },
+    {
+      "source": "/learn/ict-charter-model-5-session-day-trading",
+      "destination": "/learn/ict-charter-model-1-intraday-scalping/#merged-32",
+      "permanent": true
+    },
+    {
+      "source": "/learn/ict-charter-model-5-session-day-trading/",
+      "destination": "/learn/ict-charter-model-1-intraday-scalping/#merged-32",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/ict-charter-model-5-session-day-trading",
+      "destination": "/ur/learn/ict-charter-model-1-intraday-scalping/#merged-32",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/ict-charter-model-5-session-day-trading/",
+      "destination": "/ur/learn/ict-charter-model-1-intraday-scalping/#merged-32",
+      "permanent": true
+    },
+    {
+      "source": "/learn/ict-charter-model-4-position-trading",
+      "destination": "/learn/ict-charter-model-3-swing-trading-cot/#merged-31",
+      "permanent": true
+    },
+    {
+      "source": "/learn/ict-charter-model-4-position-trading/",
+      "destination": "/learn/ict-charter-model-3-swing-trading-cot/#merged-31",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/ict-charter-model-4-position-trading",
+      "destination": "/ur/learn/ict-charter-model-3-swing-trading-cot/#merged-31",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/ict-charter-model-4-position-trading/",
+      "destination": "/ur/learn/ict-charter-model-3-swing-trading-cot/#merged-31",
+      "permanent": true
+    },
+    {
+      "source": "/learn/ict-charter-models-10-11-and-12",
+      "destination": "/learn/ict-charter-model-3-swing-trading-cot/#merged-35",
+      "permanent": true
+    },
+    {
+      "source": "/learn/ict-charter-models-10-11-and-12/",
+      "destination": "/learn/ict-charter-model-3-swing-trading-cot/#merged-35",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/ict-charter-models-10-11-and-12",
+      "destination": "/ur/learn/ict-charter-model-3-swing-trading-cot/#merged-35",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/ict-charter-models-10-11-and-12/",
+      "destination": "/ur/learn/ict-charter-model-3-swing-trading-cot/#merged-35",
+      "permanent": true
+    },
+    {
+      "source": "/learn/event-volatility-hrlr-futures-vs-cfds",
+      "destination": "/learn/ict-news-volatility-no-trade-framework/#merged-52",
+      "permanent": true
+    },
+    {
+      "source": "/learn/event-volatility-hrlr-futures-vs-cfds/",
+      "destination": "/learn/ict-news-volatility-no-trade-framework/#merged-52",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/event-volatility-hrlr-futures-vs-cfds",
+      "destination": "/ur/learn/ict-news-volatility-no-trade-framework/#merged-52",
+      "permanent": true
+    },
+    {
+      "source": "/ur/learn/event-volatility-hrlr-futures-vs-cfds/",
+      "destination": "/ur/learn/ict-news-volatility-no-trade-framework/#merged-52",
+      "permanent": true
+    },
+    {
+      "source": "/curriculum/liquidity-and-time",
+      "destination": "/curriculum/liquidity/",
+      "permanent": true
+    },
+    {
+      "source": "/curriculum/liquidity-and-time/",
+      "destination": "/curriculum/liquidity/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/curriculum/liquidity-and-time",
+      "destination": "/ur/curriculum/liquidity/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/curriculum/liquidity-and-time/",
+      "destination": "/ur/curriculum/liquidity/",
+      "permanent": true
+    },
+    {
+      "source": "/curriculum/time-based-delivery",
+      "destination": "/curriculum/time-and-sessions/",
+      "permanent": true
+    },
+    {
+      "source": "/curriculum/time-based-delivery/",
+      "destination": "/curriculum/time-and-sessions/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/curriculum/time-based-delivery",
+      "destination": "/ur/curriculum/time-and-sessions/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/curriculum/time-based-delivery/",
+      "destination": "/ur/curriculum/time-and-sessions/",
+      "permanent": true
+    },
+    {
+      "source": "/curriculum/special-mentorship-track-practical-field-guide",
+      "destination": "/curriculum/markets-and-instruments/",
+      "permanent": true
+    },
+    {
+      "source": "/curriculum/special-mentorship-track-practical-field-guide/",
+      "destination": "/curriculum/markets-and-instruments/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/curriculum/special-mentorship-track-practical-field-guide",
+      "destination": "/ur/curriculum/markets-and-instruments/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/curriculum/special-mentorship-track-practical-field-guide/",
+      "destination": "/ur/curriculum/markets-and-instruments/",
+      "permanent": true
+    },
+    {
+      "source": "/curriculum/ict-2025-official-mentorship-curriculum",
+      "destination": "/curriculum/mentorships/",
+      "permanent": true
+    },
+    {
+      "source": "/curriculum/ict-2025-official-mentorship-curriculum/",
+      "destination": "/curriculum/mentorships/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/curriculum/ict-2025-official-mentorship-curriculum",
+      "destination": "/ur/curriculum/mentorships/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/curriculum/ict-2025-official-mentorship-curriculum/",
+      "destination": "/ur/curriculum/mentorships/",
+      "permanent": true
+    },
+    {
+      "source": "/curriculum/ict-charter-price-action-models-curriculum",
+      "destination": "/curriculum/entry-models/",
+      "permanent": true
+    },
+    {
+      "source": "/curriculum/ict-charter-price-action-models-curriculum/",
+      "destination": "/curriculum/entry-models/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/curriculum/ict-charter-price-action-models-curriculum",
+      "destination": "/ur/curriculum/entry-models/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/curriculum/ict-charter-price-action-models-curriculum/",
+      "destination": "/ur/curriculum/entry-models/",
+      "permanent": true
+    },
+    {
+      "source": "/curriculum/ict-mentorship-core-content-master-curriculum",
+      "destination": "/curriculum/mentorships/",
+      "permanent": true
+    },
+    {
+      "source": "/curriculum/ict-mentorship-core-content-master-curriculum/",
+      "destination": "/curriculum/mentorships/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/curriculum/ict-mentorship-core-content-master-curriculum",
+      "destination": "/ur/curriculum/mentorships/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/curriculum/ict-mentorship-core-content-master-curriculum/",
+      "destination": "/ur/curriculum/mentorships/",
+      "permanent": true
+    },
+    {
+      "source": "/curriculum/the-2026-ict-smart-money-concepts-master-lectures-tape-reading-series",
+      "destination": "/curriculum/mentorships/",
+      "permanent": true
+    },
+    {
+      "source": "/curriculum/the-2026-ict-smart-money-concepts-master-lectures-tape-reading-series/",
+      "destination": "/curriculum/mentorships/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/curriculum/the-2026-ict-smart-money-concepts-master-lectures-tape-reading-series",
+      "destination": "/ur/curriculum/mentorships/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/curriculum/the-2026-ict-smart-money-concepts-master-lectures-tape-reading-series/",
+      "destination": "/ur/curriculum/mentorships/",
+      "permanent": true
+    },
+    {
+      "source": "/curriculum/advanced-2025-2026-institutional-delivery-systems-tape-reading",
+      "destination": "/curriculum/entry-models/",
+      "permanent": true
+    },
+    {
+      "source": "/curriculum/advanced-2025-2026-institutional-delivery-systems-tape-reading/",
+      "destination": "/curriculum/entry-models/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/curriculum/advanced-2025-2026-institutional-delivery-systems-tape-reading",
+      "destination": "/ur/curriculum/entry-models/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/curriculum/advanced-2025-2026-institutional-delivery-systems-tape-reading/",
+      "destination": "/ur/curriculum/entry-models/",
       "permanent": true
     }
   ],

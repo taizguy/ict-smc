@@ -2,7 +2,7 @@ import {getLenis} from '../hooks/useSmoothScroll';
 import {GlossaryCatalogue} from './GlossaryCatalogue';
 import React,{useState,useEffect,useRef,lazy,Suspense} from 'react';
 import {Search,X,BookOpen,ChevronDown} from 'lucide-react';
-import {ictConcepts} from '../data/conceptsData';
+import {conceptIndex as ictConcepts} from '../data/conceptIndex.generated';
 import {GLOSSARY_CATEGORIES,DEEP_SUB_CONCEPTS,getGlossarySubConceptPath,resolveGlossaryUrl,getGlossaryCategoryPath} from '../utils/glossaryRoutes';
 import {glossaryReviewFor,glossaryReviewDate} from '../data/glossaryReview';
 import {conceptPath,glossaryChapter,glossaryLab,relatedGlossary,glossaryMetadata,glossarySchema,glossarySocialImage,GLOSSARY_PATH} from '../utils/glossaryReference';
@@ -10,8 +10,7 @@ import {useTranslation} from '../i18n/TranslationProvider';
 import {withoutLocale} from '../i18n/locale';
 const InteractiveDiagram = lazy(() => import('./InteractiveDiagram').then(m => ({ default: m.InteractiveDiagram })));
 import {reviewedModelSources} from '../data/reviewedModelSources';
-import {masterclassCollection} from '../data/masterclassData';
-import {getMasterclassUrl} from '../utils/workbenchToolRoutes';
+import {masterclassIndex} from '../data/masterclassIndex.generated';
 const modules=['Mechanism & Logic','Anatomy & Diagram','5-Level Ladder','Traps & Counters','Rules & Matrix','Trade Scenarios','Masterclass Blueprint'];
 const labels:Record<string,string>={foundations:'Foundations',liquidity:'Liquidity',structure:'Structure',imbalances:'Imbalances',order_blocks:'Order blocks',time_sessions:'Time & sessions',models:'Trade models'};
 const masterclasses:Record<string,string>={ict_2022_model:'mc_03_2022_model',silver_bullet_model:'mc_06_silver_bullet',inverse_fair_value_gap:'mc_05_ifvg_masterclass',smt_divergence:'mc_20_smt_masterclass',propulsion_and_reclaimed_blocks:'mc_11_propulsion_block',ict_venom_model:'mc_21_venom_model',ict_reaper_ifvg:'mc_22_reaper_ifvg',ict_suspension_block:'mc_23_suspension_block',ict_rdrb:'mc_24_rdrb_balanced_price_range',ict_crt_candle_range_theory:'mc_25_crt_candle_range_theory',ict_sick_sister_strategy:'mc_26_sick_sister_strategy',ict_double_purge:'mc_27_double_purge',ict_hangman_pd_array:'mc_28_hangman_pd_array',cisd_vs_mss_breakdown:'mc_04_cisd_masterclass',changing_state_of_delivery:'mc_04_cisd_masterclass'};
@@ -31,7 +30,7 @@ export function GlossaryReference({pathname}:{pathname:string}){
  useEffect(()=>{const canonical='https://learnsmc.xyz'+href(path);document.title=t(meta.title);for(const [attr,key,value] of [['name','description',t(meta.description)],['name','learnsmc-heading',t(meta.h1)],['property','og:title',t(meta.title)],['property','og:description',t(meta.description)],['name','twitter:title',t(meta.title)],['name','twitter:description',t(meta.description)],['property','og:url',canonical],['property','og:image:alt',t(meta.h1)],['name','twitter:image:alt',t(meta.h1)]]){let el=document.head.querySelector(`meta[${attr}="${key}"]`);if(!el){el=document.createElement('meta');el.setAttribute(attr,key);document.head.append(el)}el.setAttribute('content',value)}document.querySelector('link[rel="canonical"]')?.setAttribute('href',canonical);for(const lang of ['en','ur','x-default'])document.querySelector(`link[hreflang="${lang}"]`)?.setAttribute('href','https://learnsmc.xyz'+(lang==='ur'?'/ur':'')+path);let script=document.querySelector('script[type="application/ld+json"]');if(!script){script=document.createElement('script');script.setAttribute('type','application/ld+json');document.head.append(script)}script.textContent=JSON.stringify(glossarySchema(path,locale,t));for(const key of ['og:image','twitter:image']){let tag=document.querySelector(`meta[${key.startsWith('og:')?'property':'name'}="${key}"]`);if(!tag){tag=document.createElement('meta');tag.setAttribute(key.startsWith('og:')?'property':'name',key);document.head.append(tag)}tag.setAttribute('content',glossarySocialImage(path,locale));}},[path,locale]);
  function navigate(e:React.MouseEvent<HTMLAnchorElement>){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;const u=new URL(e.currentTarget.href);if(u.origin!==location.origin)return;e.preventDefault();history.pushState({},'',u.pathname);window.dispatchEvent(new PopStateEvent('popstate'));}
  const visible=ictConcepts.filter(c=>(category==='all'||c.category===category)&&(`${t(c.name)} ${glossaryReviewFor(c.id).display.join(' ')} ${glossaryReviewFor(c.id).definition.join(' ')}`).toLowerCase().includes(debounced.toLowerCase()));
- const sources=reviewedModelSources(selected)?.sources||[],chapter=glossaryChapter(selected),lab=glossaryLab(selected),mc=masterclassCollection.find(c=>c.id===masterclasses[selected]);
+ const sources=reviewedModelSources(selected)?.sources||[],chapter=glossaryChapter(selected),lab=glossaryLab(selected),mc=masterclassIndex.find(c=>c.id===masterclasses[selected]);
  const pageHeading=isTerm?t(current.name):t(meta.h1),TermHeading=isTerm?'h2':'h2';
  const sequences=text(review.formation).split(/(?<=[.!؟۔])\s+/).filter(Boolean);
  const position=ictConcepts.findIndex(c=>c.id===selected),previous=ictConcepts[position-1],next=ictConcepts[position+1];
@@ -55,7 +54,7 @@ export function GlossaryReference({pathname}:{pathname:string}){
  {i===3&&<><h3>{t('Common interpretation trap')}</h3><p>{contextual(text(review.limit))}</p><h3>{t('Observation versus inference')}</h3><p>{contextual(text(review.example))}</p><p>{t('Compare the stated measurement with the linked curriculum; record exceptions before drawing a trading conclusion.')}</p></>}
  {i===4&&<><h3>{t('Observation checklist')}</h3><div className="gr-table-wrap"><table><thead><tr><th scope="col">{t('Question')}</th><th scope="col">{t('Study rule')}</th></tr></thead><tbody>{[['Formation',review.formation],['Example',review.example],['Failure and limits',review.limit]].map(([k,v])=><tr key={String(k)}><th scope="row">{t(k as string)}</th><td>{text(v as readonly[string,string])}</td></tr>)}</tbody></table></div></>}
  {i===5&&<><h3>{t('Scenario and contrasting outcome')}</h3><p>{contextual(text(review.example))}</p><p>{contextual(text(review.limit))}</p><p>{t('Use the example to compare outcomes, not as a historical trade or an instruction to place an order.')}</p>{lab&&<p><a href={href(lab)}>{t('Chart Lab practice')}</a></p>}</>}
- {i===6&&<><h3>{t(mc?'Related masterclass':'Curriculum chapter')}</h3>{mc&&<p><a href={href(getMasterclassUrl(mc))}>{t(mc.title)}</a></p>}{chapter&&<p><a href={href('/learn/'+chapter.slug+'/')}>{t(chapter.title)}</a></p>}</>}
+ {i===6&&<><h3>{t(mc?'Related masterclass':'Curriculum chapter')}</h3>{mc&&<p><a href={href(mc.url)}>{t(mc.title)}</a></p>}{chapter&&<p><a href={href('/learn/'+chapter.slug+'/')}>{t(chapter.title)}</a></p>}</>}
  </section>)}
 
  <aside className="gr-evidence ymyl-disclaimer"><h2>{t('Financial education and risk notice')}</h2><p>{contextual(text(review.limit))}</p><p>{t('For education only. Trading involves risk; a named pattern is not a recommendation.')} <a href={href('/disclaimer/')}>{t('Read the risk disclosure')}</a></p></aside>

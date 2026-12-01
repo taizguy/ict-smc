@@ -5,25 +5,59 @@ import {defineConfig} from 'vite';
 import {performanceBundlePlugin} from './scripts/performance-bundle-plugin';
 
 const ROUTE_CSS_MAP: Record<string, string[]> = {
-  'src/components/articles/ArticlesView.tsx': ['/src/styles/articles.css'],
+  'src/components/articles/ArticlesView.tsx': ['/src/styles/articles.css', '/src/styles/topic-learning.css'],
   'src/components/LearningFirstHome.tsx': ['/src/styles/home-playground.css'],
   'src/components/ReadingRoomLayout.tsx': ['/src/styles/reading-room.css'],
-  'src/components/market/ChartLabHubPage.tsx': ['/src/styles/workbench-hallmark/page.css', '/src/styles/chartlab-analysis.css'],
-  'src/components/ChartLab.tsx': ['/src/styles/chartlab-analysis.css', '/src/styles/practice-loop.css'],
-  'src/components/TradeSimulator.tsx': ['/src/styles/practice-loop.css'],
-  'src/components/BacktestLab.tsx': ['/src/styles/practice-loop.css'],
-  'src/components/InstitutionalToolsSuite.tsx': ['/src/styles/practice-loop.css'],
-  'src/components/MasterclassHub.tsx': ['/src/styles/masterclass-hub.css'],
+  'src/components/CurriculumView.tsx': ['/src/styles/chapter-diagrams.css', '/src/styles/mentorships.css', '/src/styles/topic-learning.css'],
+  'src/components/MentorshipsView.tsx': ['/src/styles/mentorships.css', '/src/styles/chapter-diagrams.css'],
+  'src/components/CheatSheetPage.tsx': ['/src/styles/cheat-sheet.css', '/src/styles/visual-lab.css', '/src/styles/chapter-diagrams.css', '/src/styles/topic-learning.css', '/src/styles/lesson-semantics.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css'],
+  'src/components/masood/MasoodAcademyView.tsx': ['/src/styles/masood.css'],
+  'src/components/TopicLinks.tsx': ['/src/styles/topic-learning.css'],
+  'src/components/TopicLearningGuide.tsx': ['/src/styles/topic-learning.css'],
+  'src/components/ChapterDiagram.tsx': ['/src/styles/chapter-diagrams.css'],
+  'src/components/ChapterStory.tsx': ['/src/styles/chapter-stories.css', '/src/styles/fvg-story.css', '/src/styles/fvg-lesson.css'],
+  'src/components/FvgStory.tsx': ['/src/styles/fvg-story.css', '/src/styles/fvg-lesson.css'],
+  'src/components/market/ChartLabHubPage.tsx': ['/src/styles/workbench-hallmark/page.css', '/src/styles/chartlab-analysis.css', '/src/styles/visual-lab.css', '/src/styles/guided-market.css', '/src/styles/market-workspace.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css'],
+  'src/components/ChartLab.tsx': ['/src/styles/chartlab-analysis.css', '/src/styles/practice-loop.css', '/src/styles/visual-lab.css', '/src/styles/guided-market.css', '/src/styles/market-workspace.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css'],
+  'src/components/TradeSimulator.tsx': ['/src/styles/practice-loop.css', '/src/styles/visual-lab.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css'],
+  'src/components/BacktestLab.tsx': ['/src/styles/practice-loop.css', '/src/styles/visual-lab.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css'],
+  'src/components/InstitutionalToolsSuite.tsx': ['/src/styles/practice-loop.css', '/src/styles/visual-lab.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css'],
+  'src/components/MasterclassHub.tsx': ['/src/styles/masterclass-hub.css', '/src/styles/masterclass-journal.css'],
+  'src/components/MasterclassWorkbench.tsx': ['/src/styles/masterclass-journal.css'],
+  'src/components/MasterclassJournal.tsx': ['/src/styles/masterclass-journal.css'],
   'src/components/GlossaryReference.tsx': ['/src/styles/glossary-reference.css'],
-  'src/components/practice/PracticeLoopPage.tsx': ['/src/styles/workbench-hallmark/page.css', '/src/styles/practice-loop.css'],
-  'src/components/TradingToolsWorkbench.tsx': ['/src/styles/workbench-hallmark/page.css'],
+  'src/components/practice/PracticeLoopPage.tsx': ['/src/styles/workbench-hallmark/page.css', '/src/styles/practice-loop.css', '/src/styles/visual-lab.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css'],
+  'src/components/TradingToolsOverview.tsx': ['/src/styles/study-workbench.css', '/src/styles/workbench-hallmark/page.css'],
+  'src/components/TradingToolsWorkbench.tsx': ['/src/styles/study-workbench.css', '/src/styles/workbench-hallmark/page.css', '/src/styles/visual-lab.css', '/src/styles/chapter-diagrams.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css', '/src/styles/guided-market.css', '/src/styles/market-workspace.css'],
   'src/components/ChapterRoom.tsx': [
+    '/src/styles/chapter-learning.css',
+    '/src/styles/curriculum-review.css',
+    '/src/styles/chapter-diagrams.css',
+    '/src/styles/chapter-stories.css',
+    '/src/styles/fvg-lesson.css',
+    '/src/styles/fvg-story.css',
+    '/src/styles/lesson-semantics.css',
+    '/src/styles/topic-learning.css',
+    '/src/styles/mentorships.css',
     '/src/styles/fvg-document.css',
     '/src/styles/delivery-lesson.css',
     '/src/styles/mentorship2025.css',
     '/src/styles/mentorship2026.css',
     '/src/styles/mentorship2026-alchemy.css',
   ],
+  'src/components/OrderMatchingContent.tsx': ['/src/styles/order-matching-lesson.css'],
+  'src/components/DisplacementContent.tsx': ['/src/styles/displacement-lesson.css'],
+  'src/components/CandlestickBasicsContent.tsx': ['/src/styles/candlestick-basics-lesson.css'],
+  'src/components/FeedDifferencesContent.tsx': ['/src/styles/feed-differences-lesson.css'],
+  'src/components/ChartSetupContent.tsx': ['/src/styles/chart-setup-lesson.css'],
+  'src/components/ImbalanceRebalancingContent.tsx': ['/src/styles/imbalance-rebalancing-lesson.css'],
+  'src/components/VolumeImbalanceContent.tsx': ['/src/styles/volume-imbalance-lesson.css'],
+  'src/components/InverseFvgContent.tsx': ['/src/styles/inverse-fvg-lesson.css'],
+  'src/components/PdArraysComparedContent.tsx': ['/src/styles/pd-arrays-compared-lesson.css'],
+  'src/components/TradingSessionsContent.tsx': ['/src/styles/trading-sessions-lesson.css'],
+  'src/components/KillZonesContent.tsx': ['/src/styles/kill-zones-lesson.css'],
+  'src/components/AsianLondonContent.tsx': ['/src/styles/asian-london-lesson.css'],
+  'src/components/NyLunchAfternoonContent.tsx': ['/src/styles/ny-lunch-afternoon-lesson.css'],
   'src/components/SilverLessonContent.tsx': ['/src/styles/silver-lesson.css', '/src/styles/liquidity-document.css'],
   'src/components/BreakDocumentContent.tsx': ['/src/styles/break-document.css', '/src/styles/liquidity-document.css'],
   'src/components/StructureDocumentContent.tsx': ['/src/styles/structure-document.css', '/src/styles/liquidity-document.css'],
@@ -86,7 +120,18 @@ function stripClientUrduJsonPlugin() {
     enforce: 'pre' as const,
     transform(code: string, id: string) {
       const cleanId = id.split('?')[0].replace(/\\/g, '/');
-      if (!cleanId.endsWith('/src/data/chapters/priceMovementLesson.json')) return null;
+      if (cleanId.endsWith('/src/data/curriculumPhase1.ts') || cleanId.endsWith('/src/data/topicJourneys.ts')) {
+        return {
+          code: code.replace(/'[^']*[\u0600-\u06FF][^']*'/g, "''"),
+          map: null,
+        };
+      }
+      if (
+        !cleanId.endsWith('/src/data/chapters/priceMovementLesson.json') &&
+        !cleanId.endsWith('/src/data/curriculumPhase1.json')
+      ) {
+        return null;
+      }
       return { code: JSON.stringify(stripPairs(JSON.parse(code))), map: null };
     },
   };
@@ -101,6 +146,40 @@ function legacyRedirectsPlugin() {
 
     if (pathname === '/workbench' || pathname === '/workbench/') {
       res.writeHead(301, { Location: '/tools/' });
+      res.end();
+      return;
+    }
+
+    if (pathname === '/ur/workbench' || pathname === '/ur/workbench/') {
+      res.writeHead(301, { Location: '/ur/tools/' });
+      res.end();
+      return;
+    }
+
+    if (pathname === '/learn' || pathname === '/learn/') {
+      res.writeHead(301, { Location: '/curriculum/' });
+      res.end();
+      return;
+    }
+
+    if (pathname === '/ur/learn' || pathname === '/ur/learn/') {
+      res.writeHead(301, { Location: '/ur/curriculum/' });
+      res.end();
+      return;
+    }
+
+    const previewAliases: Record<string, string> = {
+      '/tools/concepts': '/tools/glossary/',
+      '/tools/concepts/': '/tools/glossary/',
+      '/masood/lectures': '/masood/',
+      '/masood/lectures/': '/masood/',
+      '/masood/bias_calc': '/masood/bias-calculator/',
+      '/masood/bias_calc/': '/masood/bias-calculator/',
+      '/masood/rules': '/masood/golden-rules/',
+      '/masood/rules/': '/masood/golden-rules/',
+    };
+    if (previewAliases[pathname]) {
+      res.writeHead(301, { Location: previewAliases[pathname] });
       res.end();
       return;
     }
@@ -162,15 +241,22 @@ export default defineConfig(() => {
       rollupOptions: {
         output: {
           manualChunks(id) {
+            const cleanId = id.replace(/\\/g, '/');
             if (/node_modules[\\/](?:lightweight-charts|fancy-canvas)[\\/]/.test(id)) return 'chart-vendor';
             if (/node_modules[\\/]three[\\/]/.test(id)) return 'three-vendor';
             if (/node_modules[\\/](?:motion|motion-dom|motion-utils|framer-motion)[\\/]/.test(id)) return 'motion-vendor';
             if (/node_modules[\\/]react|react-dom|scheduler/.test(id) && /node_modules[\\/](?:react|react-dom|scheduler)[\\/]/.test(id)) return 'react-vendor';
-            if (id.includes('src/data/masood')) {
+            if (cleanId.includes('src/data/masood')) {
               return 'data-masood';
             }
-            if (id.replace(/\\/g, '/').endsWith('/src/data/conceptsData.ts')) {
+            if (cleanId.endsWith('/src/data/conceptsData.ts')) {
               return 'data-concepts';
+            }
+            if (cleanId.endsWith('/src/data/curriculumPhase1.ts') || cleanId.endsWith('/src/data/curriculumPhase1.json')) {
+              return 'curriculum-phase1';
+            }
+            if (cleanId.endsWith('/src/data/catalog.generated.ts')) {
+              return 'catalog-generated';
             }
           },
         },

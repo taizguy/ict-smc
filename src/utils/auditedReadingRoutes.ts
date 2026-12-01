@@ -19,5 +19,20 @@ export function auditedReadingRoute(pathname: string) {
 export function progressiveReadingRoute(pathname: string): boolean {
   if (auditedReadingRoute(pathname)) return true;
   const path = withoutLocale(pathname).replace(/\/?$/, '/');
-  return path === '/' || path === '/curriculum/' || path.startsWith('/curriculum/') || /^\/learn\/[^/]+\/$/.test(path);
+  return (
+    path === '/' ||
+    path === '/curriculum/' ||
+    path.startsWith('/curriculum/') ||
+    /^\/learn\/[^/]+\/$/.test(path) ||
+    path === '/articles/' ||
+    path.startsWith('/articles/') ||
+    path === '/masood/' ||
+    path.startsWith('/masood/') ||
+    path === '/tools/' ||
+    path.startsWith('/tools/') ||
+    path === '/workbench/' ||
+    path.startsWith('/workbench/') ||
+    path === '/resources/ict-smc-cheat-sheet/' ||
+    /^\/(?:about|contact|disclaimer|privacy|terms|adsense)\/$/.test(path)
+  );
 }

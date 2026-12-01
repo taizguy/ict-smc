@@ -1,5 +1,5 @@
 import { reviewedModelSources } from '../data/reviewedModelSources';
-import { curriculumReviewLabel } from '../data/curriculumReview';
+import { curriculumReviewLabel } from '../data/curriculumSources';
 export function ReviewedModelSource({ modelId }: { modelId: string }) {
   const review = reviewedModelSources(modelId);
   if (!review) return null;

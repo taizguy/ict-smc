@@ -5,6 +5,8 @@ import chartScenarios from '../data/chartScenarioCatalog.generated.json';
 import { ChartScenario } from '../types';
 import { conceptComparisons } from '../data/comparisonsData';
 import { quizzes, QuizModule } from '../data/quizzesData';
+import { getComparisonSlug, getComparisonUrl } from './comparisonRoutes';
+export { getComparisonSlug, getComparisonUrl };
 
 // --- 1. MASTERCLASS HUB ROUTING TAXONOMY ---
 export interface MasterclassCategoryMeta {
@@ -362,15 +364,7 @@ export const KNOWLEDGE_GRAPH_STEPS: KnowledgeGraphStepMeta[] = [
   { step: 10, slug: 'step-10-draw-on-liquidity', title: '10. Terminal Draw on Liquidity (DOL)', shortDesc: 'Final rapid expansion leg delivering directly into opposing HTF liquidity targets.' }
 ];
 
-// --- 7. COMPARE MATRIX TAXONOMY ---
-export function getComparisonSlug(comparisonId: string): string {
-  return comparisonId.replace(/_/g, '-');
-}
-
-export function getComparisonUrl(comparisonId: string): string {
-  const slug = getComparisonSlug(comparisonId);
-  return `/tools/compare/${slug}/`;
-}
+// --- 7. COMPARE MATRIX TAXONOMY (re-exported from ./comparisonRoutes) ---
 
 // --- 8. MASTERY PROFILE & EXAMS TAXONOMY ---
 export interface MasteryExamMeta {

@@ -4,10 +4,17 @@ import path from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { articles, articleImageKey, articlePath, articleWordCount, readingMinutes } from '../src/data/articles';
 import { ArticlesView } from '../src/components/articles/ArticlesView';
-import { StudySketchSvg } from '../src/components/articles/StudySketch';
-import { SketchSvg } from '../src/components/articles/ArticleSketch';
+import { StudySketch, StudySketchSvg } from '../src/components/articles/StudySketch';
+import { SketchStory, SketchSvg } from '../src/components/articles/ArticleSketch';
+import { ArticleContent } from '../src/components/articles/ArticleContent';
+import { HistoryFigure } from '../src/components/articles/HistoryFigure';
+import { ArticleMoment } from '../src/components/articles/ArticleMoments';
+import { registerArticleWidgets } from '../src/components/articles/articleWidgetsRegistry';
+import { registerArticleSync } from '../src/data/articleLoader';
 import { lessonAuthor, publisher } from '../src/utils/publisher';
 import type { RouteMeta } from './prerender';
+
+registerArticleWidgets({ ArticleContent, HistoryFigure, ArticleMoment, StudySketch, SketchStory });
 
 export function articlePages(projectRoot: string, distDir: string): RouteMeta[] {
   const base = 'https://learnsmc.xyz';
@@ -31,10 +38,12 @@ export function articlePages(projectRoot: string, distDir: string): RouteMeta[] 
     schemaJson: { '@type': 'CollectionPage', name: 'LearnSMC Articles', url: `${base}/articles/`, publisher, mainEntity: { '@type': 'ItemList', itemListElement: articles.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: base + articlePath(a), name: a.title })) } }
   }, {
     url:`${base}/articles/history/`,canonical:`${base}/articles/history/`,outputPath:'articles/history/index.html',title:'History of Money & Trading: 20-Part Series | LearnSMC',description:'Read the history of money and trading: early exchange, coins, credit, paper money and electronic markets in an original illustrated 20-part series.',heading:'The history of money and trading',subheading:'A connected illustrated history',badge:'History',bodyHtml:renderToStaticMarkup(<ArticlesView slug="history" staticMode/>),schemaJson:{'@type':'CollectionPage',name:'History of money and trading',url:`${base}/articles/history/`,publisher,mainEntity:{'@type':'ItemList',itemListElement:articles.filter(a=>a.historyOrder).map(a=>({'@type':'ListItem',position:a.historyOrder,url:base+articlePath(a),name:a.title}))}}
-  }, ...articles.map(a => ({
+  }, ...articles.map(a => {
+    registerArticleSync(a);
+    return ({
     url: base + articlePath(a), canonical: base + articlePath(a), outputPath: `articles/${a.slug}/index.html`,
     title: a.seoTitle, description: a.description, heading: a.title, subheading: a.description, badge: a.topic,
-    bodyHtml: renderToStaticMarkup(<ArticlesView slug={a.slug} staticMode />),
+    bodyHtml: renderToStaticMarkup(<ArticlesView slug={a.slug} staticMode initialArticle={a} />),
     schemaJson: { '@type': 'BlogPosting', '@id': base + articlePath(a) + '#article', headline: a.title, description: a.description,
       url: base + articlePath(a), mainEntityOfPage: base + articlePath(a), author: lessonAuthor, publisher,
       datePublished: `${a.date}T12:00:00+05:00`, dateModified: `${a.updated || a.date}T12:00:00+05:00`,
@@ -42,7 +51,7 @@ export function articlePages(projectRoot: string, distDir: string): RouteMeta[] 
       articleSection: a.topic, wordCount: articleWordCount(a), timeRequired: `PT${readingMinutes(a)}M`,
       citation: a.sources.map(s => s.url), isPartOf: { '@type': 'Blog', name: 'LearnSMC Articles', url: `${base}/articles/` }
     }
-  }))];
+  }); })];
   const xml = (s: string) => s.replace(/[<>&"']/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[c]!));
   const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>LearnSMC Articles</title><link>${base}/articles/</link><description>Original illustrated essays on trading, risk and market data.</description><language>en</language><atom:link href="${base}/articles/feed.xml" rel="self" type="application/rss+xml"/>${articles.map(a => `<item><title>${xml(a.title)}</title><link>${base + articlePath(a)}</link><guid isPermaLink="true">${base + articlePath(a)}</guid><description>${xml(a.description)}</description><category>${xml(a.topic)}</category><pubDate>${new Date(`${a.date}T12:00:00+05:00`).toUTCString()}</pubDate></item>`).join('')}</channel></rss>`;

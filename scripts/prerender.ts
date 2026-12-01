@@ -12,7 +12,7 @@ import { generateSocialCards } from './social-cards';
 import { retiredGraphAliases } from '../src/utils/knowledgeGraphRoutes';
 import {CurriculumView} from '../src/components/CurriculumView';
 import {ChapterRoom} from '../src/components/ChapterRoom';
-import {Header} from '../src/components/Header';
+import {Header, type MainTabType} from '../src/components/Header';
 import { SiteFooter } from '../src/components/SiteFooter';
 import {isDocumentLesson} from '../src/utils/documentLessons';
 import { FvgIllustration } from '../src/components/FvgLessonDiagram';
@@ -91,9 +91,13 @@ const templateHtml = fs.readFileSync(templatePath, 'utf-8')
   .replace(/<meta name="(?:learnsmc-prerendered|learnsmc-heading|learnsmc-status|google-site-verification)"[^>]*>/g, '');
 
 interface RouteCssChunk { file: string; entry: boolean; imports: string[]; css: string[]; modules: string[]; }
+interface BundleChunkInfo { file: string; entry: boolean; imports: string[]; modules: { id: string }[]; }
 const routeCssPath = path.resolve(projectRoot, 'outputs/practice-performance/latest/route-css.json');
 const routeCssChunks: RouteCssChunk[] = fs.existsSync(routeCssPath) ? JSON.parse(fs.readFileSync(routeCssPath, 'utf-8')) : [];
 const routeCssByFile = new Map(routeCssChunks.map(c => [c.file, c]));
+const bundleJsonPath = path.resolve(projectRoot, 'outputs/practice-performance/latest/bundle.json');
+const bundleChunks: BundleChunkInfo[] = fs.existsSync(bundleJsonPath) ? JSON.parse(fs.readFileSync(bundleJsonPath, 'utf-8')) : [];
+const bundleByFile = new Map(bundleChunks.map(c => [c.file, c]));
 const REBUILT_CONTENT_FILE_BY_ID: Record<number, string> = (() => {
   const src = fs.readFileSync(path.resolve(projectRoot, 'src/components/chapterContentRegistry.ts'), 'utf-8');
   const switchBody = src.slice(src.indexOf('switch (chapterId)'));
@@ -117,8 +121,12 @@ function collectRouteCss(routePath: string, chapterId?: number): string[] {
   const markers: string[] = [];
   if (routePath === '/') markers.push('src/components/WelcomeScreen.tsx', 'src/components/LearningFirstHome.tsx');
   else if (routePath.startsWith('/articles/')) markers.push('src/components/articles/ArticlesView.tsx');
-  else if (routePath.startsWith('/curriculum/')) markers.push('src/components/CurriculumView.tsx', 'src/components/ReadingRoomLayout.tsx');
-  else if (chapterId) {
+  else if (routePath.startsWith('/masood/')) markers.push('src/components/masood/MasoodAcademyView.tsx');
+  else if (routePath.startsWith('/resources/ict-smc-cheat-sheet')) markers.push('src/components/CheatSheetPage.tsx');
+  else if (routePath.startsWith('/curriculum/')) {
+    markers.push('src/components/CurriculumView.tsx', 'src/components/ReadingRoomLayout.tsx');
+    if (routePath.startsWith('/curriculum/mentorships')) markers.push('src/components/MentorshipsView.tsx');
+  } else if (chapterId) {
     markers.push('src/components/ChapterRoom.tsx', 'src/components/ReadingRoomLayout.tsx');
     const contentFile = REBUILT_CONTENT_FILE_BY_ID[chapterId];
     if (contentFile) markers.push(`src/components/${contentFile}`);
@@ -147,6 +155,69 @@ function collectRouteCss(routePath: string, chapterId?: number): string[] {
     }
   }
   return [...cssFiles];
+}
+
+function collectRoutePreloads(routePath: string, chapterId?: number): string[] {
+  const deferredKind = auditedReadingRoute(routePath);
+  if (deferredKind && ['practice', 'chartlab', 'legacy-practice'].includes(deferredKind)) {
+    return [];
+  }
+  const markers = ['src/startApp.tsx'];
+  if (routePath === '/') {
+    markers.push('src/components/WelcomeScreen.tsx', 'src/components/LearningFirstHome.tsx');
+  } else if (routePath.startsWith('/articles/')) {
+    markers.push('src/components/articles/ArticlesView.tsx');
+    if (routePath !== '/articles/') {
+      const slug = routePath.replace(/^\/articles\/|\/$/g, '');
+      markers.push('src/components/articles/ArticleContent.tsx', `src/data/articles-by-slug/${slug}.json`);
+    }
+  } else if (routePath.startsWith('/masood/')) {
+    markers.push('src/components/masood/MasoodAcademyView.tsx');
+    if (routePath.startsWith('/masood/animations/')) {
+      markers.push('src/components/masood/MasoodAnimatedExplainer.tsx');
+    } else if (!routePath.startsWith('/masood/bias-calculator/') && !routePath.startsWith('/masood/golden-rules/') && !routePath.startsWith('/masood/rules/')) {
+      markers.push('src/components/masood/MasoodLecturesPanel.tsx');
+    }
+  } else if (routePath.startsWith('/resources/ict-smc-cheat-sheet')) {
+    markers.push('src/components/CheatSheetPage.tsx');
+  } else if (routePath.startsWith('/curriculum/')) {
+    markers.push('src/components/CurriculumView.tsx');
+    if (routePath.startsWith('/curriculum/mentorships')) markers.push('src/components/MentorshipsView.tsx');
+  } else if (chapterId) {
+    markers.push('src/components/ChapterRoom.tsx');
+    const contentFile = REBUILT_CONTENT_FILE_BY_ID[chapterId];
+    if (contentFile) markers.push(`src/components/${contentFile}`);
+  } else if (routePath.startsWith('/tools/compare/')) {
+    markers.push('src/components/TradingToolsWorkbench.tsx', 'src/components/CompareView.tsx');
+  } else if (routePath.startsWith('/tools/glossary/')) {
+    markers.push('src/components/TradingToolsWorkbench.tsx', 'src/components/GlossaryReference.tsx', 'src/components/GlossaryCatalogue.tsx');
+  } else if (routePath.startsWith('/tools/concepts/')) {
+    markers.push('src/components/TradingToolsWorkbench.tsx', 'src/components/ConceptExplorer.tsx');
+  } else if (routePath.startsWith('/tools/masterclass/')) {
+    markers.push('src/components/TradingToolsWorkbench.tsx', 'src/components/MasterclassHub.tsx', 'src/components/MasterclassWorkbench.tsx', 'src/components/MasterclassJournal.tsx');
+  } else if (routePath.startsWith('/tools/') || routePath.startsWith('/workbench/')) {
+    markers.push('src/components/TradingToolsWorkbench.tsx', 'src/components/TradingToolsOverview.tsx');
+  }
+
+  const preloadFiles = new Set<string>();
+  const visited = new Set<string>();
+  const visitChunk = (chunk: BundleChunkInfo | undefined) => {
+    if (!chunk || visited.has(chunk.file)) return;
+    visited.add(chunk.file);
+    if (!chunk.entry && fs.existsSync(path.join(distDir, chunk.file))) {
+      preloadFiles.add(chunk.file);
+    }
+    chunk.imports.forEach(imp => visitChunk(bundleByFile.get(imp)));
+  };
+  for (const chunk of bundleChunks) {
+    if (chunk.modules.some(mod => {
+      const normalized = mod.id.replace(/\\/g, '/');
+      return markers.some(marker => normalized.endsWith(marker) || normalized.includes(marker));
+    })) {
+      visitChunk(chunk);
+    }
+  }
+  return [...preloadFiles];
 }
 
 export interface RouteMeta {
@@ -250,9 +321,28 @@ function generatePrerenderedHtml(meta: RouteMeta): string {
     .filter(cssFile => !html.includes(`/${cssFile}`))
     .map(cssFile => `<link rel="stylesheet" crossorigin href="/${cssFile}">`)
     .join('\n    ');
-  if (extraCssLinks) {
-    html = html.replace('</head>', `  ${extraCssLinks}\n  </head>`);
+  const routePreloadLinks = meta.outputPath === '404.html'
+    ? ''
+    : collectRoutePreloads(readingPath, readingChapter?.id)
+        .filter(jsFile => !html.includes(`/${jsFile}`))
+        .map(jsFile => `<link rel="modulepreload" crossorigin href="/${jsFile}">`)
+        .join('\n    ');
+  const headInjections = [extraCssLinks, routePreloadLinks].filter(Boolean).join('\n    ');
+  if (headInjections) {
+    html = html.replace('</head>', `  ${headInjections}\n  </head>`);
   }
+  const activeTabForPath = (p: string): MainTabType => {
+    if (p === '/') return 'welcome';
+    if (p.startsWith('/articles/')) return 'articles';
+    if (p.startsWith('/masood/')) return 'masood';
+    if (p.startsWith('/tools/') || p.startsWith('/workbench/')) return 'tools';
+    if (p.startsWith('/curriculum/')) return 'curriculum';
+    if (p.startsWith('/learn/')) return 'chapter_room';
+    if (p.startsWith('/resources/')) return 'resources';
+    const legal = p.replace(/^\/|\/$/g, '') as MainTabType;
+    if (['disclaimer', 'privacy', 'terms', 'about', 'contact', 'adsense'].includes(legal)) return legal;
+    return 'not_found';
+  };
   const isReading=!!readingChapter||readingPath.startsWith('/curriculum/');
   const readingBody=isReading?renderToStaticMarkup(readingChapter
     ?createElement(ChapterRoom,{chapterId:readingChapter.id,onSelectChapter:()=>{},onReturnToMap:()=>{},staticOnly:true})
@@ -263,52 +353,50 @@ function generatePrerenderedHtml(meta: RouteMeta): string {
   const readingDocument=isReading?`<div id="static-content" class="reading-site"><a class="skip-link" href="#main-content">Skip to main content</a>${readingHeader}<${readingTag}${readingId} class="reading-main" tabindex="-1">${readingBody}</${readingTag}>${renderToStaticMarkup(createElement(SiteFooter,{playground:false,showRisk:!readingChapter||![1,3,4,7,9,10,11,13,18,33,36,55,56,59,60,1010,1011,1015,1016,1017,1018,1019,1023,1024,1031,1034,1064].includes(readingChapter.id)}))}</div>`:'';
   const masterclassDocument=(!!masterclassCollectionPage(readingPath)||!!masterclassJournalForPath(readingPath))?`<div id="static-content" class="mc-collection-document"><a class="skip-link" href="#main-content">Skip to main content</a>${renderToStaticMarkup(createElement(Header,{documentPath:readingPath,activeTab:'masterclass',setActiveTab:()=>{},onOpenSearch:()=>{},onOpenMentorSpotlight:()=>{},onOpenWelcomeIntro:()=>{},progressPercent:0}))}<main id="main-content" tabindex="-1">${meta.bodyHtml}</main>${renderToStaticMarkup(createElement(SiteFooter,{playground:false}))}</div>`:'';
   const auditedDocument=auditedReadingRoute(readingPath)?renderAuditedReading(readingPath,meta.heading):'';
-  if(auditedDocument){html=html.replace('<html ', '<html data-reading-enhancement="true" ');if(readingPath.startsWith('/tools/glossary/')||readingPath.startsWith('/tools/chartlab/')||readingPath.startsWith('/tools/delivery-suite/')||['/tools/chartlab/','/tools/delivery-suite/','/tools/simulator/','/tools/backtest/'].includes(readingPath)||/^\/tools\/(?:simulator|backtest)\/[^/]+\/$/.test(readingPath))html=html.replace(/<div id="app-startup"[^>]*>[\s\S]*?<\/div>/,'');}
-  else if(readingPath==='/'||isReading){html=html.replace('<html ', '<html data-reading-enhancement="true" ');}
-  // Generate Crawlable Structural Layout
+  const isNotFound = meta.outputPath === '404.html';
+  if (!isNotFound) {
+    html = html.replace('<html ', '<html data-reading-enhancement="true" ');
+    html = html.replace(/<div id="app-startup"[^>]*>[\s\S]*?<\/div>/, '');
+  }
+  const siteHeaderHtml = (!auditedDocument && !masterclassDocument && !readingDocument)
+    ? renderToStaticMarkup(createElement(Header, {
+        documentPath: readingPath,
+        activeTab: activeTabForPath(readingPath),
+        setActiveTab: () => {},
+        onOpenSearch: () => {},
+        onOpenMentorSpotlight: () => {},
+        onOpenWelcomeIntro: () => {},
+        progressPercent: 0,
+      }))
+    : '';
+  const isArticleRoute = readingPath.startsWith('/articles/');
+  const isHomeRoute = readingPath === '/';
+  // Generate Crawlable Structural Layout with real site Header & Footer
   const renderedContent = auditedDocument || masterclassDocument || readingDocument || `
-    <div id="static-content" style="font-family: var(--font-sans, system-ui); background-color: #ffffff; color: #121c32; min-height: 100vh; padding: 2rem 1.5rem; max-width: 1200px; margin: 0 auto; box-sizing: border-box;">
-      <style>#static-content a{color:#23796d;text-underline-offset:3px}#static-content p,#static-content li{line-height:1.75;font-size:1rem!important;max-inline-size:68ch}#static-content h1{font-size:clamp(2rem,1.5rem + 2vw,3.5rem)!important;line-height:1.15}#static-content nav{flex-wrap:wrap}#static-content section{margin-block:1.5rem}#static-content li{margin-block:.5rem}#static-content ul{padding-left:1.25rem}</style>
-      <a href="#main-content" style="color:#23796d">Skip to main content</a>
-      <!-- Crawlable Header -->
-      <header style="border-bottom: 1px solid rgba(34,59,53,0.08); padding-bottom: 1.5rem; margin-bottom: 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-        <div>
-          <a href="/" style="font-weight: 800; font-size: 1.25rem; color: #121c32; text-decoration: none; letter-spacing: -0.02em;">
-            LearnSMC <span style="font-size: 0.85rem; color: #23796d; font-weight: normal; font-family: monospace;">// ICT &amp; SMC ACADEMY</span>
-          </a>
-          <p style="margin: 0.25rem 0 0 0; font-size: 0.8rem; color: #4f5d75;">Free Institutional Smart Money Concepts Curriculum &amp; Research Matrix</p>
-        </div>
-        <nav style="display: flex; gap: 1.25rem; font-size: 0.85rem; font-family: monospace;" aria-label="Main Navigation">
-          <a href="/curriculum/" style="color: #4f5d75; text-decoration: none;">Curriculum</a>
-          <a href="/articles/" style="color: #4f5d75; text-decoration: none;">Articles</a>
-          <a href="/masood/" style="color: #4f5d75; text-decoration: none;">Masood Academy</a>
-          <a href="/tools/" style="color: #4f5d75; text-decoration: none;">Workbench &amp; Lab</a>
-        </nav>
-      </header>
-
-      <!-- Main Article / Route Body -->
-      <main id="main-content" ${new URL(meta.canonical).pathname === "/" ? 'data-home="true"' : ''} tabindex="-1">
-        ${new URL(meta.canonical).pathname === '/' ? meta.bodyHtml : `<article>
-          ${(new URL(meta.canonical).pathname === '/' || new URL(meta.canonical).pathname.startsWith('/articles/')) ? '' : `<header style="margin-bottom: 2rem;">
-            <div style="display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; background: rgba(37,101,82, 0.15); border: 1px solid rgba(37,101,82, 0.3); color: #705692; font-size: 0.75rem; font-family: monospace; margin-bottom: 0.75rem;">
+    <div id="static-content" class="min-h-screen bg-canvas text-ink flex flex-col font-sans selection:bg-brand selection:text-on-brand relative overflow-x-clip">
+      <a href="#main-content" class="skip-link">Skip to main content</a>
+      <div class="site-wash fixed inset-0 pointer-events-none z-0" aria-hidden="true"></div>
+      ${siteHeaderHtml}
+      <main id="main-content" ${isHomeRoute ? 'data-home="true"' : ''} tabindex="-1" class="flex-1 max-w-[1560px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10 space-y-10 sm:space-y-14">
+        ${(isHomeRoute || isArticleRoute) ? meta.bodyHtml : `<article>
+          <header class="mb-8">
+            <div class="inline-block px-3 py-1 rounded-full bg-teal/10 border border-teal/25 text-violet text-xs font-mono mb-3">
               ${escapeHtml(meta.badge)}
             </div>
-            <h1 style="font-size: 2.25rem; font-weight: 800; color: #121c32; margin: 0 0 0.75rem 0; letter-spacing: -0.03em; line-height: 1.2;">
+            <h1 class="text-3xl sm:text-4xl font-bold text-ink tracking-tight leading-tight mb-3">
               ${escapeHtml(meta.heading)}
             </h1>
-            <p style="font-size: 1.1rem; color: #4f5d75; line-height: 1.6; margin: 0;">
+            <p class="text-base sm:text-lg text-ink-secondary leading-relaxed m-0">
               ${escapeHtml(meta.subheading)}
             </p>
-          </header>`}
+          </header>
 
-          <div style="background: #ffffff; border: 1px solid rgba(34,59,53,0.08); border-radius: 14px; padding: 2rem; margin-bottom: 3rem;">
+          <div class="bg-surface border border-ink/[0.08] rounded-2xl p-6 sm:p-8 mb-10 space-y-6">
             ${meta.bodyHtml}
           </div>
         </article>`}
       </main>
-
-      <!-- Shared crawlable footer -->
-      ${renderToStaticMarkup(createElement(SiteFooter, {playground: new URL(meta.canonical).pathname === "/"}))}
+      ${renderToStaticMarkup(createElement(SiteFooter, {playground: isHomeRoute}))}
     </div>
   `;
 
@@ -1722,25 +1810,30 @@ for (const ch of textbookChapters) {
   fs.writeFileSync(path.resolve(legacyDir, 'index.html'), legacyHtml, 'utf-8');
 }
 
-// Fallback /chapter/index.html pointing to /curriculum/
-const chapterRootDir = path.resolve(distDir, 'chapter');
-if (!fs.existsSync(chapterRootDir)) {
-  fs.mkdirSync(chapterRootDir, { recursive: true });
-}
-const chapterRootHtml = `<!doctype html>
-<html lang="en">
+// Fallback /chapter/index.html and /learn/index.html pointing to /curriculum/
+for (const rootDir of ['chapter', 'learn', 'ur/learn']) {
+  const isUrdu = rootDir.startsWith('ur/');
+  const target = isUrdu ? '/ur/curriculum/' : '/curriculum/';
+  const dir = path.resolve(distDir, rootDir);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+  const htmlRedirect = `<!doctype html>
+<html lang="${isUrdu ? 'ur' : 'en'}"${isUrdu ? ' dir="rtl"' : ''}>
   <head>
     <meta charset="UTF-8" />
     <title>Curriculum — ${publishedChapterCount} Chapters | LearnSMC</title>
-    <link rel="canonical" href="https://learnsmc.xyz/curriculum/" />
-    <meta http-equiv="refresh" content="0; url=/curriculum/" />
-    <script>window.location.replace('/curriculum/');</script>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://learnsmc.xyz${target}" />
+    <meta http-equiv="refresh" content="0; url=${target}" />
+    <script>window.location.replace('${target}');</script>
   </head>
   <body style="background: #ffffff; color: #121c32; font-family: sans-serif; padding: 2rem; text-align: center;">
-    <p>Navigating to Curriculum: <a href="/curriculum/" style="color: #23796d;">Curriculum</a>...</p>
+    <p>Navigating to Curriculum: <a href="${target}" style="color: #23796d;">Curriculum</a>...</p>
   </body>
 </html>`;
-fs.writeFileSync(path.resolve(chapterRootDir, 'index.html'), chapterRootHtml, 'utf-8');
+  fs.writeFileSync(path.resolve(dir, 'index.html'), htmlRedirect, 'utf-8');
+}
 
 // 9b. Legacy Redirect for /tools/concepts/ -> /tools/glossary/
 const legacyConceptsDir = path.resolve(distDir, 'tools/concepts');
@@ -1861,7 +1954,9 @@ for (const ch of textbookChapters) {
 }
 
 redirectsLines.push('');
-redirectsLines.push('# Legacy /chapter root and invalid identifier fallbacks');
+redirectsLines.push('# Legacy /chapter and /learn roots and invalid identifier fallbacks');
+redirectsLines.push('/learn            /curriculum/          301');
+redirectsLines.push('/learn/           /curriculum/          301');
 redirectsLines.push('/chapter          /curriculum/          301');
 redirectsLines.push('/chapter/         /curriculum/          301');
 redirectsLines.push('/chapter/*        /curriculum/          301');

@@ -53,16 +53,13 @@ import { reviewed2022Sources as r } from './ict2022Sources';
 import { charterReviewSources } from './mentorshipReviewSources';
 import { cornerstoneGuides, cornerstoneRevision } from './cornerstoneGuides';
 
-// This date records our editorial clarification, not a full video/transcript review.
-export const curriculumReviewDate = '2026-10-19';
-export const curriculumReviewLabel = '19 October 2026';
+import { curriculumSources, curriculumReviewCopy, curriculumReviewDate, curriculumReviewLabel, ictOfficialAccounts, type CurriculumSource } from './curriculumSources';
+export { curriculumSources, curriculumReviewCopy, curriculumReviewDate, curriculumReviewLabel, ictOfficialAccounts, type CurriculumSource };
 // Chapter-wide editorial/diagram/quiz consistency review; not a new full-recording review.
 export const chapterReviewRevision = (id: number) => id===1064?silverLessonDates.updated:breakTopic(id)?breakDates.updated:id===1010?structureDates.updated:id===7?swingDates.updated:id===4?liquidityDates.updated:id===3?orderBookDates.updated:id===15?orderBlockDates.updated:id===16?breakerBlockDates.updated:id===33?marketMakerDates.updated:id===36?model2022Dates.updated:id===45?breadButterDates.updated:id===53?venomModelDates.updated:id===55?suspensionReaperDates.updated:id===56?rdrbDates.updated:id===57?sickSisterDates.updated:id===59?pdArrayDates.updated:id===1034?oteDates.updated:id===1024?htfLiquidityDates.updated:id===1023?drawOnLiquidityDates.updated:id===60?turtleSoupDates.updated:id===18?liquidityRunDates.updated:id===1017?bslSslDates.updated:id===1018?eqhEqlDates.updated:id===1019?sweepHuntDates.updated:id===1011?trendRangeDates.updated:id===11?mssDates.updated:id===1015?bosChochMssDates.updated:id===1016?dealingRangeDates.updated:id===1031?mitigationDates.updated:id===13?fvgDocumentDates.updated:id===1?priceMovementDates.updated:id===2?orderMatchingDates.updated:id===5?displacementDates.updated:id===1006?candlestickBasicsDates.updated:id===1007?feedDifferencesDates.updated:id===1008?chartSetupDates.updated:id===1025?imbalanceRebalancingDates.updated:id===1027?volumeImbalanceDates.updated:id===14?inverseFvgDates.updated:id===1036?pdArraysComparedDates.updated:phase1Entry(id)?.id===id ? {iso:'2026-11-10',label:'10 November 2026'} : id===49?alchemyDates.updated:hasMentorship2026Edition(id) ? {iso:'2026-10-27',label:'27 October 2026'} : hasMentorship2025Edition(id) ? {iso:'2026-10-26',label:'26 October 2026'} : [13,14,15,16].includes(id)
   ? { iso: '2026-10-25', label: '25 October 2026' } : [13, 15].includes(id) || cornerstoneGuides.some(guide => guide.chapterId === id)
   ? { iso: cornerstoneRevision, label: '24 October 2026' }
   : { iso: '2026-10-21', label: '21 October 2026' };
-import { curriculumSources, curriculumReviewCopy, ictOfficialAccounts, type CurriculumSource } from './curriculumSources';
-export { curriculumSources, curriculumReviewCopy, ictOfficialAccounts, type CurriculumSource };
 
 const interpretation = {
   foundations: 'Distinguish transactions from quotes: a trade has equal bought and sold quantity, while quotes can change when orders are added, amended or cancelled. A marketable limit order can also take liquidity. A candle cannot identify a participant or prove manipulation; spot FX has no single consolidated exchange order book.',

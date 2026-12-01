@@ -1,12 +1,17 @@
-import {PriceMovementVisual} from './PriceMovementVisual';
-import {Mentorship2026Diagram} from './Mentorship2026Diagram';
-import {hasMentorship2026Edition} from '../data/chapters/mentorship2026';
-import { useEffect, useState } from 'react';
+import { hasMentorship2026Edition } from '../utils/deliveryEdition';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { chapterDiagrams, type DiagramMark } from '../data/chapters/diagrams';
 import { useTranslation } from '../i18n/TranslationProvider';
-import {FvgBlueprint} from './FvgBlueprint';
-import { ChapterStory } from './ChapterStory';
-import { chapterStoryHeadings } from '../data/chapterStories';
+import {
+  getRegisteredChapterWidgets,
+  LazyFvgBlueprint,
+  LazyMentorship2026Diagram,
+  LazyPriceMovementVisual,
+} from './chapterWidgetsRegistry';
+
+const LazyChapterStory = lazy(() =>
+  import('./ChapterStory').then((m) => ({ default: m.ChapterStory })),
+);
 
 function Mark({ mark, translate }: { mark: DiagramMark; translate: (text: string) => string }) {
   const m = mark;
@@ -53,11 +58,13 @@ export function ChapterDiagram({ chapterId, thumbnail = false, staticOnly = fals
     document.addEventListener('visibilitychange', stopWhenHidden);
     return () => document.removeEventListener('visibilitychange', stopWhenHidden);
   }, [playing]);
-  if(chapterId===1&&!thumbnail)return <PriceMovementVisual kind="book" staticOnly={staticOnly}/>;
-  if(hasMentorship2026Edition(chapterId)) return <Mentorship2026Diagram chapterId={chapterId} thumbnail={thumbnail} staticOnly={staticOnly}/>;
+  const syncWidgets = getRegisteredChapterWidgets();
+  const storyHeadings = syncWidgets?.storyHeadings;
+  if(chapterId===1&&!thumbnail)return syncWidgets?<syncWidgets.PriceMovementVisual kind="book" staticOnly={staticOnly}/>:<Suspense fallback={null}><LazyPriceMovementVisual kind="book" staticOnly={staticOnly}/></Suspense>;
+  if(hasMentorship2026Edition(chapterId)) return syncWidgets?<syncWidgets.Mentorship2026Diagram chapterId={chapterId} thumbnail={thumbnail} staticOnly={staticOnly}/>:<Suspense fallback={null}><LazyMentorship2026Diagram chapterId={chapterId} thumbnail={thumbnail} staticOnly={staticOnly}/></Suspense>;
   if (!spec) return null;
-  if (chapterId === 13 && !thumbnail) return <FvgBlueprint kind="builder" staticOnly={staticOnly}/>;
-  if (!thumbnail && !staticOnly) return <ChapterStory chapterId={visualId} onPractice={onPractice}/>;
+  if (chapterId === 13 && !thumbnail) return syncWidgets?<syncWidgets.FvgBlueprint kind="builder" staticOnly={staticOnly}/>:<Suspense fallback={null}><LazyFvgBlueprint kind="builder" staticOnly={staticOnly}/></Suspense>;
+  if (!thumbnail && !staticOnly) return <Suspense fallback={null}><LazyChapterStory chapterId={visualId} onPractice={onPractice}/></Suspense>;
   const choose = (value: number) => { setPlaying(false); setStep(value); };
   return <figure className={`chapter-diagram ${thumbnail ? 'chapter-diagram--thumbnail' : 'chapter-diagram--lesson'} ${playing ? 'chapter-diagram--playing' : ''}`} data-chapter-diagram={chapterId} data-illustration-source={visualId}>
     <div className="chapter-diagram-heading"><span>{t('Chapter illustration')}</span><strong>{t(spec.title)}</strong></div>
@@ -77,7 +84,7 @@ export function ChapterDiagram({ chapterId, thumbnail = false, staticOnly = fals
       </div>}
       <ol className="diagram-steps" aria-label={t('Illustrated steps')}>
         {spec.steps.map((copy, index) => <li key={index} className={step === index ? 'diagram-step--active' : ''}>
-          {staticOnly ? <span><b dir="ltr">{index + 1}</b><span>{chapterStoryHeadings[visualId]&&<strong className="static-story-heading">{t(chapterStoryHeadings[visualId][index].en)}</strong>}{t(copy)}</span></span> : <button type="button" aria-pressed={step === index} onClick={() => choose(index)}><b dir="ltr">{index + 1}</b><span>{t(copy)}</span></button>}
+          {staticOnly ? <span><b dir="ltr">{index + 1}</b><span>{storyHeadings?.[visualId]&&<strong className="static-story-heading">{t(storyHeadings[visualId][index].en)}</strong>}{t(copy)}</span></span> : <button type="button" aria-pressed={step === index} onClick={() => choose(index)}><b dir="ltr">{index + 1}</b><span>{t(copy)}</span></button>}
         </li>)}
       </ol>
       <p className="diagram-note">{t('Schematic example, not a trading signal.')}</p>

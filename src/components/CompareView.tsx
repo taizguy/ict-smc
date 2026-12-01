@@ -7,7 +7,7 @@ import { AlertTriangle, Scale, GitCompare, Layers, ShieldCheck, CheckCircle2 } f
 import { BauhausNavScroller } from './BauhausNavScroller';
 import { SEO } from './SEO';
 import { ContextualInternalLinker } from './ContextualInternalLinker';
-import { getComparisonSlug, getComparisonUrl } from '../utils/workbenchToolRoutes';
+import { getComparisonSlug, getComparisonUrl } from '../utils/comparisonRoutes';
 
 export interface CompareViewProps {
   initialComparisonSlug?: string;

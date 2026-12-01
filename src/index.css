@@ -3,35 +3,9 @@
 @source not "../design";
 @import "./styles/light-theme.css";
 @import "./styles/typography.css";
-@import "./styles/curriculum-review.css";
-@import "./styles/mentorships.css";
-@import "./styles/chapter-diagrams.css";
-@import "./styles/fvg-lesson.css";
-@import "./styles/fvg-story.css";
-@import "./styles/chapter-stories.css";
 @import "./styles/visual-learning.css";
 @import "./styles/studio.css";
-@import "./styles/topic-learning.css";
 @import "./styles/navigation.css";
-@import "./styles/guided-lab.css";
-@import "./styles/chapter-learning.css";
-@import "./styles/lab-desk.css";
-@import "./styles/market-workspace.css";
-@import "./styles/masterclass-journal.css";
-@import "./styles/guided-market.css";
-@import "./styles/order-matching-lesson.css";
-@import "./styles/displacement-lesson.css";
-@import "./styles/candlestick-basics-lesson.css";
-@import "./styles/feed-differences-lesson.css";
-@import "./styles/chart-setup-lesson.css";
-@import "./styles/imbalance-rebalancing-lesson.css";
-@import "./styles/volume-imbalance-lesson.css";
-@import "./styles/inverse-fvg-lesson.css";
-@import "./styles/pd-arrays-compared-lesson.css";
-@import "./styles/trading-sessions-lesson.css";
-@import "./styles/kill-zones-lesson.css";
-@import "./styles/asian-london-lesson.css";
-@import "./styles/ny-lunch-afternoon-lesson.css";
 
 @theme {
   --font-sans: var(--md-sys-typescale-body-large-font);

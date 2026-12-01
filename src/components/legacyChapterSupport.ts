@@ -1,7 +1,7 @@
 import type { TextbookChapter } from '../types';
 import type { ChapterQuizQuestion } from '../utils/quizRotate';
 import type { CurriculumSource } from '../data/curriculumSources';
-import { mergedChapterIds } from '../data/curriculumPhase1';
+import { mergedChapterIds } from '../utils/curriculumMigration';
 
 export interface LegacyChapterSupport {
   getChapter: (id: number) => TextbookChapter | undefined;
@@ -9,6 +9,7 @@ export interface LegacyChapterSupport {
   getQuiz: (chapterId: number) => ChapterQuizQuestion[];
   getReview: (chapter: { id: number; slug: string }) => { sources: CurriculumSource[]; interpretation: string };
   getReviewRevision: (id: number) => { iso: string; label: string };
+  getDiagramSteps: (id: number) => string[];
 }
 
 let registered: LegacyChapterSupport | undefined;
@@ -33,7 +34,8 @@ export async function loadLegacyChapterSupport(): Promise<LegacyChapterSupport> 
       import('../data/chaptersData'),
       import('../data/curriculumQuizzes'),
       import('../data/curriculumReview'),
-    ]).then(([chaptersMod, quizzesMod, reviewMod]) => {
+      import('../data/chapters/diagrams'),
+    ]).then(([chaptersMod, quizzesMod, reviewMod, diagramsMod]) => {
       const support: LegacyChapterSupport = {
         getChapter: (id) => chaptersMod.textbookChapters.find(c => c.id === id),
         getAbsorbedChapters: (chapterId) =>
@@ -47,6 +49,7 @@ export async function loadLegacyChapterSupport(): Promise<LegacyChapterSupport> 
           return reviewMod.curriculumReview(full);
         },
         getReviewRevision: (id) => reviewMod.chapterReviewRevision(id),
+        getDiagramSteps: (id) => diagramsMod.chapterDiagrams[id === 28 ? 32 : id]?.steps ?? [],
       };
       registered = support;
       return support;

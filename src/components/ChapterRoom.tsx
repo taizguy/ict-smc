@@ -39,8 +39,7 @@ import { conciseHeading } from '../utils/searchHeading';
 import { studyTopics } from '../data/searchTopics';
 import { FinancialDisclaimer } from './FinancialDisclaimer';
 import { CurriculumReview } from './CurriculumReview';
-import { chapterDiagrams } from '../data/chapters/diagrams';
-import { TopicLearningGuide } from './TopicLearningGuide';
+import { LazyTopicLearningGuide } from './chapterWidgetsRegistry';
 import { MentorshipLessonNav } from './MentorshipLessonNav';
 import { mentorshipTracks, mentorshipLessonPath, selectedMentorship } from '../data/mentorshipTracks';
 import { currentDocumentHref } from '../i18n/navigation';
@@ -156,9 +155,9 @@ export const ChapterRoom: React.FC<ChapterRoomProps> = ({
   const [loadedChapter, setLoadedChapter] = useState<LoadedChapterModule | undefined>(() =>
     getRegisteredChapterModule(chapter.id),
   );
-  const [legacyData, setLegacyData] = useState<{ full?: TextbookChapter; revision?: { iso: string; label: string } }>(() => {
+  const [legacyData, setLegacyData] = useState<{ full?: TextbookChapter; revision?: { iso: string; label: string }; diagramSteps?: string[] }>(() => {
     const sync = needsLegacyChapter ? getRegisteredLegacySupport() : undefined;
-    return sync ? { full: sync.getChapter(chapter.id), revision: sync.getReviewRevision(chapter.id) } : {};
+    return sync ? { full: sync.getChapter(chapter.id), revision: sync.getReviewRevision(chapter.id), diagramSteps: sync.getDiagramSteps(chapter.id) } : {};
   });
 
   useEffect(() => {
@@ -173,11 +172,11 @@ export const ChapterRoom: React.FC<ChapterRoomProps> = ({
     if (needsLegacyChapter) {
       const legacySync = getRegisteredLegacySupport();
       if (legacySync) {
-        setLegacyData({ full: legacySync.getChapter(chapter.id), revision: legacySync.getReviewRevision(chapter.id) });
+        setLegacyData({ full: legacySync.getChapter(chapter.id), revision: legacySync.getReviewRevision(chapter.id), diagramSteps: legacySync.getDiagramSteps(chapter.id) });
       } else {
         setLegacyData({});
         loadLegacyChapterSupport().then((support) => {
-          if (active) setLegacyData({ full: support.getChapter(chapter.id), revision: support.getReviewRevision(chapter.id) });
+          if (active) setLegacyData({ full: support.getChapter(chapter.id), revision: support.getReviewRevision(chapter.id), diagramSteps: support.getDiagramSteps(chapter.id) });
         });
       }
     } else {
@@ -269,8 +268,8 @@ export const ChapterRoom: React.FC<ChapterRoomProps> = ({
         {(chapter.id===21||chapter.id===22)&&<p className="rr-chapter-related-study"><a href={href('/learn/ict-charter-model-13-2022-youtube-model/')} className="font-medium text-teal underline underline-offset-4">{t('Read the 2022 ICT model source study')}</a></p>}
         {hasDeliveryEdition(chapter.id)&&<DeliveryLessonSupport chapterId={chapter.id} section="comparison"/>}
         {hasDeliveryEdition(chapter.id)?chapter.id===49?renderAlchemyGlossary(fullChapter!):<section className="delivery-study-checklist"><h2>{t(chapter.id===49?'Before you call the replay complete':'Worked examples and study checklist')}</h2><p>{t(chapter.id===49?'Can another learner reproduce your anchors and distinguish observation from interpretation?':'Use these checks before revealing later candles.')}</p><ol>{fullChapter!.summary.map(point=><li key={point}>{t(point)}</li>)}</ol></section>:chapter.id===1064||chapter.id===1010||chapter.id===7||chapter.id===9||chapter.id===10?null:<>
-        <TopicLearningGuide key={`topic-${chapter.id}`} chapterId={chapter.id} staticOnly={staticOnly}/>
-        <div className="rr-review-grid"><section><h2>{t('Chapter Review Checklist')}</h2><p>{t('Connect the explanation to the example')}</p><ol>{chapterDiagrams[chapter.id===28?32:chapter.id].steps.map(step=><li key={step}>{step}</li>)}</ol><p>{t('Separate the visible example from any proposed trading application.')}</p></section><section><h2>{t('Risk Management & Sizing Protocols')}</h2><h3>{t('Capital Preservation Architecture')}</h3><ul><li><strong>{t('Strict Capital Cap:')}</strong> {t('Choose a risk limit suitable for your circumstances. Include correlated positions, contract increments and possible losses beyond a planned stop; no percentage is universally safe.')}</li><li><strong>{t('Mechanical Stop-Loss:')}</strong> {t('Connect the planned stop to a stated invalidation and instrument rules. A stop-market order may slip; a stop-limit order may remain unfilled.')}</li><li><strong>{t('Asymmetric Payoff:')}</strong> {t('Planned reward-to-risk alone does not establish positive expectancy. Evaluate win frequency, average realized wins and losses, and costs together.')}</li></ul><p>{t('PRINCIPLE: Trade management and survival precede profit. Invalidation must be predefined before entry.')}</p></section></div>
+        {syncWidgets ? <syncWidgets.TopicLearningGuide key={`topic-${chapter.id}`} chapterId={chapter.id} staticOnly={staticOnly}/> : [13,15,18].includes(chapter.id) ? <Suspense fallback={null}><LazyTopicLearningGuide key={`topic-${chapter.id}`} chapterId={chapter.id} staticOnly={staticOnly}/></Suspense> : null}
+        <div className="rr-review-grid"><section><h2>{t('Chapter Review Checklist')}</h2><p>{t('Connect the explanation to the example')}</p><ol>{(legacyData.diagramSteps ?? []).map(step=><li key={step}>{step}</li>)}</ol><p>{t('Separate the visible example from any proposed trading application.')}</p></section><section><h2>{t('Risk Management & Sizing Protocols')}</h2><h3>{t('Capital Preservation Architecture')}</h3><ul><li><strong>{t('Strict Capital Cap:')}</strong> {t('Choose a risk limit suitable for your circumstances. Include correlated positions, contract increments and possible losses beyond a planned stop; no percentage is universally safe.')}</li><li><strong>{t('Mechanical Stop-Loss:')}</strong> {t('Connect the planned stop to a stated invalidation and instrument rules. A stop-market order may slip; a stop-limit order may remain unfilled.')}</li><li><strong>{t('Asymmetric Payoff:')}</strong> {t('Planned reward-to-risk alone does not establish positive expectancy. Evaluate win frequency, average realized wins and losses, and costs together.')}</li></ul><p>{t('PRINCIPLE: Trade management and survival precede profit. Invalidation must be predefined before entry.')}</p></section></div>
         </>}
         </>}
         {!staticOnly&&<section className="rr-notes"><label htmlFor="rr-personal-notes">{t('Personal Learning Notes')} · {displayChapterNumber(chapter.id)}</label><textarea id="rr-personal-notes" rows={5} value={userNote} onChange={e=>setUserNote(e.target.value)} placeholder={t('Record your personal tape observations, chart invalidation takeaways, and execution reflections for this chapter...')}/><div><small>{t('Saved locally in browser storage')}</small><button className="rr-primary" onClick={handleSaveNote}><Save size={16}/>{t(savedNoteStatus?'Notes Saved!':'Save Notes')}</button></div></section>}

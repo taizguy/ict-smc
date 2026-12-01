@@ -47,7 +47,8 @@ import { mentorshipTracks } from '../src/data/mentorshipTracks';
 import { curriculumHubContent } from '../src/data/curriculumHubContent';
 import { topicJourneys, journeyCopy } from '../src/data/topicJourneys';
 import { audit4Headings } from '../src/data/audit4Headings';
-import {phase1Entries,phase1Parts,curriculumPhase1Urdu} from '../src/data/curriculumPhase1';
+import {phase1Entries,phase1Parts} from '../src/data/curriculumPhase1';
+import {curriculumPhase1Urdu} from '../src/data/curriculumPhase1Urdu';
 import {legacyPracticeUrdu} from '../src/data/legacyPracticeMetadata';
 import practiceLoopUrdu from '../src/i18n/practice-loop-urdu.json';
 import retiredPracticeStrings from '../src/i18n/retired-practice-strings.json';
@@ -72,6 +73,7 @@ import { toolsUrdu } from '../src/i18n/tools-urdu';
 import { terminology } from '../src/i18n/terminology';
 import learningUpdate from '../src/i18n/learning-update-urdu.json';
 import { activeCurriculumChapters, originalTextbookChapters, textbookChapters } from '../src/data/chaptersData';
+import { studyTopics } from '../src/data/searchTopics';
 import { splitUrduLessons } from './split-urdu-lessons';
 
 // Keep the complete editorial catalog for HTML generation, but send visitors only
@@ -83,7 +85,7 @@ const keys = Object.fromEntries(groups.map(group => [group, new Set<string>()]))
 const searchKeys = new Set<string>();
 const chapterUiKeys = new Set<string>();
 const normalize = (text: string) => text.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&rarr;/g, '→').replace(/&larr;/g, '←').replace(/\s+/g, ' ').trim();
-const SINGLE_CHAPTER_COMPONENT_RE = /src\/(?:components|utils)\/(?:SilverLesson(?:Content|Visual|Scene|Atlas)|silverSceneRenderer|Break(?:DocumentContent|Visual)|Structure(?:DocumentContent|Visual)|Swing(?:DocumentContent|Visual)|Liquidity(?:DocumentContent|Visual)|LiquidityRun(?:Content|Visual|Scene)|BslSsl(?:Content|Visual|Scene)|EqhEql(?:Content|Visual|Scene)|SweepHunt(?:Content|Visual|Scene)|TrendRange(?:Content|Visual|Scene)|Mss(?:Content|Visual|Scene)|BosChochMss(?:Content|Visual|Scene)|DealingRange(?:Content|Visual|Scene)|OrderBook(?:Content|Visual)|MarketMaker(?:Content|Visual)|Model2022(?:Content|Visual)|Ote(?:Content|Visual|Scene)|oteSceneRenderer|Rdrb(?:Content|Visual|Scene)|rdrbSceneRenderer|PdArray(?:Content|Visual|Scene)|pdArraySceneRenderer|SuspensionReaper(?:Content|Visual|Scene)|suspensionReaperSceneRenderer|BreakerBlock(?:Content|Visual|ExtendedVisuals|Scene)|breakerBlockSceneRenderer|breakerBlockMath|OrderBlock(?:LessonContent|Visual|ExtendedVisuals|Scene)|orderBlockSceneRenderer|orderBlockMath|Venom(?:LessonContent|Visual|ExtendedVisuals|Scene)|venomSceneRenderer|venomModelMath|BreadButter(?:LessonContent|Visual|ExtendedVisuals|Scene)|breadButterSceneRenderer|breadButterMath|SickSister(?:LessonContent|Visuals|Scene)|sickSisterSceneRenderer|sickSisterMath|ImbalanceRebalancing(?:Content|Visual|Scene)|imbalanceRebalancingMath|VolumeImbalance(?:Content|Visual|Scene)|volumeImbalanceMath|InverseFvg(?:Content|Visual|Scene)|inverseFvgMath|PdArraysCompared(?:Content|Visual|Scene)|pdArraysComparedMath|TradingSessions(?:Content|Visual|Scene)|tradingSessionsMath|KillZones(?:Content|Visual|Scene)|killZonesMath|AsianLondon(?:Content|Visual|Scene)|asianLondonMath|NyLunchAfternoon(?:Content|Visual|Scene)|nyLunchAfternoonMath|Mitigation(?:DocumentContent|Visual)|PriceMovement(?:Content|Visual)|Fvg(?:DocumentContent|Blueprint|LessonDiagram|StoryDiagram|Story))\.[jt]sx?$/;
+const SINGLE_CHAPTER_COMPONENT_RE = /src\/(?:components|utils)\/(?:SilverLesson(?:Content|Visual|Scene|Atlas)|silverSceneRenderer|Break(?:DocumentContent|Visual)|breakMath|Structure(?:DocumentContent|Visual)|structureMath|Swing(?:DocumentContent|Visual)|swingMath|Liquidity(?:DocumentContent|Visual)|liquidityMath|LiquidityRun(?:Content|Visual|Scene)|liquidityRunMath|BslSsl(?:Content|Visual|Scene)|bslSslMath|EqhEql(?:Content|Visual|Scene)|eqhEqlMath|SweepHunt(?:Content|Visual|Scene)|sweepHuntMath|TrendRange(?:Content|Visual|Scene)|trendRangeMath|Mss(?:Content|Visual|Scene)|mssMath|BosChochMss(?:Content|Visual|Scene)|bosChochMssMath|DealingRange(?:Content|Visual|Scene)|dealingRangeMath|OrderBook(?:Content|Visual)|orderBookMath|MarketMaker(?:Content|Visual)|marketMakerMath|Model2022(?:Content|Visual)|model2022Math|Ote(?:Content|Visual|Scene)|oteSceneRenderer|oteMath|Rdrb(?:Content|Visual|Scene)|rdrbSceneRenderer|rdrbMath|PdArray(?:Content|Visual|Scene)|pdArraySceneRenderer|pdArrayMath|SuspensionReaper(?:Content|Visual|Scene)|suspensionReaperSceneRenderer|suspensionReaperMath|BreakerBlock(?:Content|Visual|ExtendedVisuals|Scene)|breakerBlockSceneRenderer|breakerBlockMath|OrderBlock(?:LessonContent|Visual|ExtendedVisuals|Scene)|orderBlockSceneRenderer|orderBlockMath|Venom(?:LessonContent|Visual|ExtendedVisuals|Scene)|venomSceneRenderer|venomModelMath|BreadButter(?:LessonContent|Visual|ExtendedVisuals|Scene)|breadButterSceneRenderer|breadButterMath|SickSister(?:LessonContent|Visuals|Scene)|sickSisterSceneRenderer|sickSisterMath|ImbalanceRebalancing(?:Content|Visual|Scene)|imbalanceRebalancingMath|VolumeImbalance(?:Content|Visual|Scene)|volumeImbalanceMath|InverseFvg(?:Content|Visual|Scene)|inverseFvgMath|PdArraysCompared(?:Content|Visual|Scene)|pdArraysComparedMath|TradingSessions(?:Content|Visual|Scene)|tradingSessionsMath|KillZones(?:Content|Visual|Scene)|killZonesMath|AsianLondon(?:Content|Visual|Scene)|asianLondonMath|NyLunchAfternoon(?:Content|Visual|Scene)|nyLunchAfternoonMath|Mitigation(?:DocumentContent|Visual)|PriceMovement(?:Content|Visual)|Fvg(?:DocumentContent|Blueprint|LessonDiagram|StoryDiagram|Story)|OrderMatching(?:Content|Visual|Scene)|orderMatchingMath|Displacement(?:Content|Visual|Scene)|displacementMath|CandlestickBasics(?:Content|Visual|Scene)|candlestickBasicsMath|FeedDifferences(?:Content|Visual|Scene)|feedDifferencesMath|ChartSetup(?:Content|Visual|Scene)|chartSetupMath|Dol(?:Content|Visual|Scene)|drawOnLiquidityMath|HtfLiquidity(?:Content|Visual|Scene)|htfLiquidityMath|TurtleSoup(?:Content|Visual|Scene)|turtleSoupMath)\.[jt]sx?$/;
 function toolsGroupForPath(pathname: string): Group {
   if (pathname.startsWith('/tools/masterclass/')) return 'tools-masterclass';
   if (pathname.startsWith('/tools/glossary/') || pathname.startsWith('/tools/concepts/') || pathname.startsWith('/tools/compare/')) return 'tools-glossary';
@@ -92,15 +94,15 @@ function toolsGroupForPath(pathname: string): Group {
 }
 function groupFor(file: string): Group {
   if (/RouteStud(?:y|ies)/.test(file)) return 'tools-chartlab';
-  if (/articles/i.test(file)) return 'articles';
+  if (/history-(?:art|paths|sources)|articles/i.test(file)) return 'articles';
   if (SINGLE_CHAPTER_COMPONENT_RE.test(file)) return 'chapters';
-  if (/data\/chapters|DeliveryLesson|Mentorship2025|Mentorship2026|Chapters|ChapterRoom|ChapterQuiz|Curriculum|TopicLearningGuide|MergedCurriculumFeatures|MentorshipLessonNav|ReadingRoomLayout|LessonExtract|LessonFaq|LessonRelatedLinks|curriculumReview|curriculumPhase1|curriculumHubContent|curriculumHubPractice|curriculumQuizzes|cornerstoneGuides|CornerstoneGuide|fvgLesson|fvgStory|chapterStories|ChapterStory|topicClusters|topicJourneys|topicGlossary|SearchFocusGuide|mentorshipRecordings|mentorshipReviewSources|mentorshipTracks|MentorshipsView|ChapterDiagram|InteractiveDiagram|OctantJournalFigure|Model2022JournalFigure|ict2022Sources|lessonBreadcrumbs/.test(file)) return 'chapters';
+  if (/InteractiveDiagram|data\/(?:glossaryReview|concepts|comparisons)|(?:GlossaryCatalogue|GlossaryReference|ConceptExplorer|CompareView)|utils\/(?:glossary|comparisonRoutes)/.test(file)) return 'tools-glossary';
+  if (/data\/(?:chapters|curriculumSources)|DeliveryLesson|Mentorship2025|Mentorship2026|Chapters|ChapterRoom|ChapterQuiz|Curriculum|TopicLearningGuide|TopicLinks|MergedCurriculumFeatures|MentorshipLessonNav|ReadingRoomLayout|LessonExtract|LessonFaq|LessonRelatedLinks|curriculumReview|curriculumPhase1|curriculumHubContent|curriculumHubPractice|curriculumQuizzes|cornerstoneGuides|CornerstoneGuide|fvgLesson|fvgStory|chapterStories|ChapterStory|topicClusters|topicJourneys|topicGlossary|SearchFocusGuide|mentorshipRecordings|mentorshipReviewSources|mentorshipTracks|MentorshipsView|ChapterDiagram|OctantJournalFigure|Model2022JournalFigure|ict2022Sources|lessonBreadcrumbs/.test(file)) return 'chapters';
   if (/masood/i.test(file)) return 'masood';
   if (/Legal|publisherPageCopy/.test(file)) return 'publisher';
-  if (/data\/masterclass|Masterclass/.test(file)) return 'tools-masterclass';
-  if (/data\/(?:glossaryReview|concepts|comparisons)|(?:GlossaryCatalogue|GlossaryReference|ConceptExplorer|CompareView)|utils\/glossary/.test(file)) return 'tools-glossary';
+  if (/data\/masterclass|Masterclass|utils\/masterclass/.test(file)) return 'tools-masterclass';
   if (/data\/(?:chartScenarios|chartLab|silverBulletStudy|silverBulletSchema|breakerStudy|breakerSchema|breakerCaseSource|routeStudyLabels)|(?:StudyReadingNotes|GuidedMarketDesk|MarketWorkspace|MarketChart|ChartLab|SilverBulletStudy|BreakerStudy|RouteChartStudy|ChartStudyLinks|StudyEvidenceChart|chartHubArtwork)/.test(file)) return 'tools-chartlab';
-  if (/data\/(?:deliverySuiteReading|workbenchCatalog|learningCases|labGuides|quizzes|theinnercircletraders|practiceLoopContent|practiceCases|practiceCaseCatalog|learningCaseSource)|(?:DeliveryReferenceNotes|MasteryDashboard|InstitutionalTools|KnowledgeGraph|BacktestLab|TradeSimulator|TradingJournal|TradingTools|PracticeLoop|PracticeReading|CaseStudyResource|ReadingChart|loadPracticeCase)/.test(file)) return 'tools';
+  if (/data\/(?:deliverySuiteReading|workbench|learningCases|labGuides|quizzes|theinnercircletraders|practiceLoopContent|practiceCases|practiceCaseCatalog|learningCaseSource)|(?:DeliveryReferenceNotes|DeliveryMarketWalkthrough|MasteryDashboard|InstitutionalTools|KnowledgeGraph|SpatialConceptGraph|ConceptTree|BacktestLab|TradeSimulator|TradingJournal|TradingTools|WorkbenchHeader|ToolContentNotice|ToolUI|PracticeLoop|PracticeReading|CaseStudyResource|ReadingChart|CandleBoard|FvgRulePreview|LabDesk|loadPracticeCase)|utils\/(?:workbench|toolMath|toolStudyGuides|practiceSchema|practiceSessionTime|backtestEngine|marketEngine|marketExecution|chartTraining|guidedChartDrills)/.test(file)) return 'tools';
   return 'shared';
 }
 function add(text: string, group: Group) {
@@ -123,13 +125,13 @@ function walk(folder: string) {
       continue;
     }
     if (!/\.tsx?$/.test(file) || /(?:AcademyWorldMap|TextbookReader|SheryiansHome|OpeningScreen)\.tsx$/.test(file)) continue;
-    if (/src\/data\/(?:chapters\/.*Chapters|theinnercircletradersChapters|glossaryReview)\.ts$/.test(file)) continue;
+    if (/src\/data\/(?:chapters\/.*Chapters|theinnercircletradersChapters|glossaryReview|searchTopics|(?:catalog|conceptIndex|masterclassIndex|chapterTitleIndex|routeCatalog|articleIndex)\.generated)\.ts$/.test(file)) continue;
     const source = ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
     const group = groupFor(file);
     function visit(node: ts.Node) {
       if (ts.isJsxText(node) || ts.isStringLiteralLike(node)) {
         add(node.text, group);
-        if((file.startsWith('src/components/') && !SINGLE_CHAPTER_COMPONENT_RE.test(file) && (group === 'chapters' || group === 'shared')) || file === 'src/data/curriculumReview.ts' || file === 'src/data/chapters/diagrams.ts') {
+        if(file.startsWith('src/components/') && !SINGLE_CHAPTER_COMPONENT_RE.test(file) && (group === 'chapters' || group === 'shared')) {
           for(const candidate of [node.text,...lessonParagraphs(node.text)]) chapterUiKeys.add(normalize(candidate));
         }
         const parent = ts.isArrayLiteralExpression(node.parent) ? node.parent.parent : node.parent;
@@ -142,7 +144,7 @@ function walk(folder: string) {
       else if (ts.isTemplateExpression(node)) {
         const tmpl = node.head.text + node.templateSpans.map((span, index) => `{${index}}${span.literal.text}`).join('');
         add(tmpl, group);
-        if ((file.startsWith('src/components/') && !SINGLE_CHAPTER_COMPONENT_RE.test(file) && (group === 'chapters' || group === 'shared')) || file === 'src/data/curriculumReview.ts' || file === 'src/data/chapters/diagrams.ts') {
+        if (file.startsWith('src/components/') && !SINGLE_CHAPTER_COMPONENT_RE.test(file) && (group === 'chapters' || group === 'shared')) {
           chapterUiKeys.add(normalize(tmpl));
         }
       }
@@ -160,7 +162,8 @@ const collectReviewedChapter = (value: unknown) => {
 collectReviewedChapter(originalTextbookChapters);
 collectReviewedChapter(textbookChapters);
 for (const ch of activeCurriculumChapters) {
-  for (const field of [ch.title, ...ch.summary, ...ch.keyTerms.map(kt => kt.term)]) {
+  for (const field of [ch.title, ch.summary[0], ...ch.keyTerms.map(kt => kt.term)]) {
+    if (!field) continue;
     const key = normalize(field);
     if (urdu[key]) searchKeys.add(key);
   }
@@ -168,6 +171,9 @@ for (const ch of activeCurriculumChapters) {
 for (const ch of [...originalTextbookChapters, ...textbookChapters]) {
   const key = normalize(ch.title);
   if (urdu[key]) searchKeys.add(key);
+}
+for (const [pathname, label] of Object.entries(studyTopics)) {
+  add(label, pathname.startsWith('/masood/') ? 'masood' : pathname.startsWith('/tools/') ? toolsGroupForPath(pathname) : 'chapters');
 }
 for (const [pathname,pair] of Object.entries({...audit4Priority,...audit4Numbered,...audit4Lectures})) {
   add(pair.en,pathname.startsWith('/masood/')?'masood':pathname.startsWith('/tools/')?toolsGroupForPath(pathname):'chapters');
@@ -193,17 +199,28 @@ for(const key of Object.keys(curriculumPhase1Urdu))if(/^(Free ICT &|Learn ICT an
 for(const key of [...Object.keys(silverLessonTranslations),...Object.keys(priceMovementTranslations),...Object.keys(fvgDocumentTranslations),...Object.keys(breakerBlockTranslations),...Object.keys(orderBlockTranslations),...Object.keys(venomModelTranslations),...Object.keys(breadButterTranslations),...Object.keys(sickSisterTranslations),...Object.keys(imbalanceRebalancingTranslations),...Object.keys(volumeImbalanceTranslations),...Object.keys(inverseFvgTranslations),...Object.keys(pdArraysComparedTranslations),...Object.keys(tradingSessionsTranslations),...Object.keys(killZonesTranslations),...Object.keys(asianLondonTranslations),...Object.keys(nyLunchAfternoonTranslations),...Object.keys(mitigationTranslations),...Object.keys(liquidityTranslations),...Object.keys(orderBookTranslations),...Object.keys(marketMakerTranslations),...Object.keys(model2022Translations),...Object.keys(oteTranslations),...Object.keys(htfLiquidityTranslations),...Object.keys(drawOnLiquidityTranslations),...Object.keys(turtleSoupTranslations),...Object.keys(liquidityRunTranslations),...Object.keys(bslSslTranslations),...Object.keys(eqhEqlTranslations),...Object.keys(sweepHuntTranslations),...Object.keys(trendRangeTranslations),...Object.keys(mssTranslations),...Object.keys(bosChochMssTranslations),...Object.keys(dealingRangeTranslations),...Object.keys(rdrbTranslations),...Object.keys(pdArrayTranslations),...Object.keys(suspensionReaperTranslations),...Object.keys(swingTranslations),...Object.keys(structureTranslations),...Object.keys(breakTranslations)])add(key,'chapters');
 // Handwritten overrides also include derived labels assembled at runtime.
 const sourceKeysBeforeOverrides = new Set(groups.flatMap(group => [...keys[group]]));
-for (const key of Object.keys({ ...editorialUrdu, ...toolsUrdu, ...terminology, ...learningUpdate })) if (!sourceKeysBeforeOverrides.has(key)&&!retiredPracticeStrings.includes(key)) keys.shared.add(key);
+const retiredSet = new Set(retiredPracticeStrings);
+for (const key of Object.keys(toolsUrdu)) {
+  if (!sourceKeysBeforeOverrides.has(key) && !retiredSet.has(key)) {
+    keys[/^#\d+:/.test(key) ? 'tools-masterclass' : 'tools'].add(key);
+  }
+}
+for (const key of Object.keys({ ...editorialUrdu, ...terminology, ...learningUpdate })) {
+  if (!sourceKeysBeforeOverrides.has(key) && !retiredSet.has(key)) {
+    if (key.length <= 80) keys.shared.add(key);
+    else keys.chapters.add(key);
+  }
+}
 for (const key of Object.keys(mentorship2026Urdu)) if (!sourceKeysBeforeOverrides.has(key) && (/^Chapter \d+:|\| LearnSMC$/.test(key) || key.includes('66-'))) keys.shared.add(key);
-// Promote keys used across multiple major sections (or global search) into shared,
-// and keys shared across 2+ tool sub-sections into the shared tools catalog.
+// Promote short keys used across multiple major sections into shared,
+// and keep search-only strings in a dedicated lazy search.json pack.
 const allSourceKeys = new Set(groups.flatMap(group => [...keys[group]]));
 const allToolsUnion = new Set([...keys.tools, ...toolSubGroups.flatMap(g => [...keys[g]])]);
 const majorSections: ReadonlySet<string>[] = [keys.shared, keys.chapters, keys.masood, keys.articles, allToolsUnion, keys.publisher];
 for (const key of allSourceKeys) {
   let sectionHits = 0;
   for (const sec of majorSections) if (sec.has(key)) sectionHits++;
-  if ((key.length <= 35 && sectionHits >= 2) || searchKeys.has(key)) keys.shared.add(key);
+  if (key.length <= 35 && sectionHits >= 2) keys.shared.add(key);
 }
 for (const key of allToolsUnion) {
   if (keys.shared.has(key)) continue;
@@ -224,6 +241,14 @@ for (const group of groups) {
   fs.writeFileSync(path.join(output, `${group}.json`), JSON.stringify(catalog) + '\n');
   console.log(`Urdu ${group}: ${Object.keys(catalog).length} entries / ${Math.round(Buffer.byteLength(JSON.stringify(catalog)) / 1024)} KB`);
 }
+const searchCatalog = Object.fromEntries(
+  [...searchKeys]
+    .filter(key => urdu[key] && !keys.shared.has(key))
+    .sort()
+    .map(key => [key, urdu[key]]),
+);
+fs.writeFileSync(path.join(output, 'search.json'), JSON.stringify(searchCatalog) + '\n');
+console.log(`Urdu search: ${Object.keys(searchCatalog).length} entries / ${Math.round(Buffer.byteLength(JSON.stringify(searchCatalog)) / 1024)} KB`);
 splitUrduLessons(output,chapterUiKeys);
 
 // Lightweight directory-only Urdu pack for /ur/curriculum/ and /ur/curriculum/*/

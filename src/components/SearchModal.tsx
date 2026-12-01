@@ -3,7 +3,7 @@ import { matchesSearch } from '../i18n/search';
 import { articleCatalog as articles } from '../data/catalog.generated';
 import {displayChapterNumber} from '../data/curriculumPhase1';
 import React, { useState, useEffect, useRef } from 'react';
-import { ictConcepts } from '../data/conceptsData';
+import { conceptIndex as ictConcepts } from '../data/conceptIndex.generated';
 import {chapterDirectory as textbookChapters} from '../data/catalog.generated';
 import { Search, BookOpen, Layers, X, ArrowRight } from 'lucide-react';
 import { useModalScrollLock } from '../hooks/useSmoothScroll';
@@ -21,9 +21,24 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   onSelectConcept,
   onSelectChapter
 }) => {
-  const { t, href, message } = useTranslation();
+  const { t: baseT, href, message, locale } = useTranslation();
+  const [searchDict, setSearchDict] = useState<Record<string, string> | null>(null);
   const [query, setQuery] = useState<string>('');
   const dialogRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen || locale !== 'ur' || searchDict) return;
+    let active = true;
+    import('../i18n/runtime/search.json').then(mod => {
+      if (active) setSearchDict(mod.default);
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [isOpen, locale, searchDict]);
+
+  const t = (key: string) => {
+    const translated = baseT(key);
+    return translated === key && searchDict?.[key] ? searchDict[key] : translated;
+  };
 
   useEffect(() => {
     if (!isOpen) return;

@@ -89,8 +89,13 @@ import {fvgDocument,fvgNextReads} from '../src/data/chapters/fvgDocument';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
 import {swingTranslations} from '../src/data/chapters/swingTranslations';
-import {deliverySupport} from '../src/data/chapters/deliverySupport';
+import {deliverySupport, deliverySupportLabels, deliveryLinkReasons} from '../src/data/chapters/deliverySupport';
 import { lessonParagraphs } from '../src/utils/lessonText';
+import { chapterDiagrams } from '../src/data/chapters/diagrams';
+import { chapterStoryHeadings } from '../src/data/chapterStories';
+import { curriculumReview } from '../src/data/curriculumReview';
+import { curriculumReviewCopy } from '../src/data/curriculumSources';
+import { relatedChapters } from '../src/utils/contextualLinks';
 
 const readJson = (p: string) => JSON.parse(fs.readFileSync(path.join('src/data/chapters', p), 'utf8'));
 const deliveryEdition = readJson('deliveryEdition.json') as { id: number }[];
@@ -109,36 +114,37 @@ const m26Visuals = readJson('mentorship2026Visuals.json') as Record<string, unkn
 
 const CHAPTER_COMPONENT_FILES: Record<number, string[]> = {
   1: ['src/components/PriceMovementContent.tsx', 'src/components/PriceMovementVisual.tsx'],
-  3: ['src/components/OrderBookContent.tsx', 'src/components/OrderBookVisual.tsx'],
-  4: ['src/components/LiquidityDocumentContent.tsx', 'src/components/LiquidityVisual.tsx'],
-  7: ['src/components/SwingDocumentContent.tsx', 'src/components/SwingVisual.tsx'],
-  9: ['src/components/BreakDocumentContent.tsx', 'src/components/BreakVisual.tsx'],
-  10: ['src/components/BreakDocumentContent.tsx', 'src/components/BreakVisual.tsx'],
+  3: ['src/components/OrderBookContent.tsx', 'src/components/OrderBookVisual.tsx', 'src/utils/orderBookMath.ts'],
+  4: ['src/components/LiquidityDocumentContent.tsx', 'src/components/LiquidityVisual.tsx', 'src/utils/liquidityMath.ts'],
+  7: ['src/components/SwingDocumentContent.tsx', 'src/components/SwingVisual.tsx', 'src/utils/swingMath.ts'],
+  9: ['src/components/BreakDocumentContent.tsx', 'src/components/BreakVisual.tsx', 'src/utils/breakMath.ts'],
+  10: ['src/components/BreakDocumentContent.tsx', 'src/components/BreakVisual.tsx', 'src/utils/breakMath.ts'],
   13: ['src/components/FvgDocumentContent.tsx', 'src/components/FvgBlueprint.tsx', 'src/components/FvgLessonDiagram.tsx', 'src/components/FvgStoryDiagram.tsx', 'src/components/FvgStory.tsx'],
   15: ['src/components/OrderBlockLessonContent.tsx', 'src/components/OrderBlockVisual.tsx', 'src/components/OrderBlockExtendedVisuals.tsx', 'src/components/OrderBlockScene.tsx', 'src/utils/orderBlockSceneRenderer.ts', 'src/utils/orderBlockMath.ts'],
   16: ['src/components/BreakerBlockContent.tsx', 'src/components/BreakerBlockVisual.tsx', 'src/components/BreakerBlockExtendedVisuals.tsx', 'src/components/BreakerBlockScene.tsx', 'src/utils/breakerBlockSceneRenderer.ts', 'src/utils/breakerBlockMath.ts'],
-  18: ['src/components/LiquidityRunContent.tsx', 'src/components/LiquidityRunVisual.tsx', 'src/components/LiquidityRunScene.tsx'],
-  1017: ['src/components/BslSslContent.tsx', 'src/components/BslSslVisual.tsx', 'src/components/BslSslScene.tsx'],
-  1018: ['src/components/EqhEqlContent.tsx', 'src/components/EqhEqlVisual.tsx', 'src/components/EqhEqlScene.tsx'],
-  1019: ['src/components/SweepHuntContent.tsx', 'src/components/SweepHuntVisual.tsx', 'src/components/SweepHuntScene.tsx'],
-  1011: ['src/components/TrendRangeContent.tsx', 'src/components/TrendRangeVisual.tsx', 'src/components/TrendRangeScene.tsx'],
-  11: ['src/components/MssContent.tsx', 'src/components/MssVisual.tsx', 'src/components/MssScene.tsx'],
-  1015: ['src/components/BosChochMssContent.tsx', 'src/components/BosChochMssVisual.tsx', 'src/components/BosChochMssScene.tsx'],
-  1016: ['src/components/DealingRangeContent.tsx', 'src/components/DealingRangeVisual.tsx', 'src/components/DealingRangeScene.tsx'],
-  33: ['src/components/MarketMakerContent.tsx', 'src/components/MarketMakerVisual.tsx'],
-  36: ['src/components/Model2022Content.tsx', 'src/components/Model2022Visual.tsx'],
+  18: ['src/components/LiquidityRunContent.tsx', 'src/components/LiquidityRunVisual.tsx', 'src/components/LiquidityRunScene.tsx', 'src/utils/liquidityRunMath.ts'],
+  1017: ['src/components/BslSslContent.tsx', 'src/components/BslSslVisual.tsx', 'src/components/BslSslScene.tsx', 'src/utils/bslSslMath.ts'],
+  1018: ['src/components/EqhEqlContent.tsx', 'src/components/EqhEqlVisual.tsx', 'src/components/EqhEqlScene.tsx', 'src/utils/eqhEqlMath.ts'],
+  1019: ['src/components/SweepHuntContent.tsx', 'src/components/SweepHuntVisual.tsx', 'src/components/SweepHuntScene.tsx', 'src/utils/sweepHuntMath.ts'],
+  1011: ['src/components/TrendRangeContent.tsx', 'src/components/TrendRangeVisual.tsx', 'src/components/TrendRangeScene.tsx', 'src/utils/trendRangeMath.ts'],
+  11: ['src/components/MssContent.tsx', 'src/components/MssVisual.tsx', 'src/components/MssScene.tsx', 'src/utils/mssMath.ts'],
+  1015: ['src/components/BosChochMssContent.tsx', 'src/components/BosChochMssVisual.tsx', 'src/components/BosChochMssScene.tsx', 'src/utils/bosChochMssMath.ts'],
+  1016: ['src/components/DealingRangeContent.tsx', 'src/components/DealingRangeVisual.tsx', 'src/components/DealingRangeScene.tsx', 'src/utils/dealingRangeMath.ts'],
+  33: ['src/components/MarketMakerContent.tsx', 'src/components/MarketMakerVisual.tsx', 'src/utils/marketMakerMath.ts'],
+  36: ['src/components/Model2022Content.tsx', 'src/components/Model2022Visual.tsx', 'src/utils/model2022Math.ts'],
   45: ['src/components/BreadButterLessonContent.tsx', 'src/components/BreadButterVisual.tsx', 'src/components/BreadButterExtendedVisuals.tsx', 'src/components/BreadButterScene.tsx', 'src/utils/breadButterSceneRenderer.ts', 'src/utils/breadButterMath.ts'],
+  49: ['src/data/chapters/marketAlchemyPilot.ts', 'src/components/Mentorship2026AlchemyContext.tsx', 'src/components/Mentorship2026AlchemyFigure.tsx', 'src/components/Mentorship2026AlchemyScreenshots.tsx'],
   53: ['src/components/VenomLessonContent.tsx', 'src/components/VenomVisual.tsx', 'src/components/VenomExtendedVisuals.tsx', 'src/components/VenomScene.tsx', 'src/utils/venomSceneRenderer.ts', 'src/utils/venomModelMath.ts'],
-  55: ['src/components/SuspensionReaperContent.tsx', 'src/components/SuspensionReaperVisual.tsx', 'src/components/SuspensionReaperScene.tsx', 'src/utils/suspensionReaperSceneRenderer.ts'],
-  56: ['src/components/RdrbContent.tsx', 'src/components/RdrbVisual.tsx', 'src/components/RdrbScene.tsx', 'src/components/rdrbSceneRenderer.ts'],
+  55: ['src/components/SuspensionReaperContent.tsx', 'src/components/SuspensionReaperVisual.tsx', 'src/components/SuspensionReaperScene.tsx', 'src/utils/suspensionReaperSceneRenderer.ts', 'src/utils/suspensionReaperMath.ts'],
+  56: ['src/components/RdrbContent.tsx', 'src/components/RdrbVisual.tsx', 'src/components/RdrbScene.tsx', 'src/components/rdrbSceneRenderer.ts', 'src/utils/rdrbMath.ts'],
   57: ['src/components/SickSisterLessonContent.tsx', 'src/components/SickSisterVisuals.tsx', 'src/components/SickSisterScene.tsx', 'src/utils/sickSisterSceneRenderer.ts', 'src/utils/sickSisterMath.ts'],
-  59: ['src/components/PdArrayContent.tsx', 'src/components/PdArrayVisual.tsx', 'src/components/PdArrayScene.tsx', 'src/utils/pdArraySceneRenderer.ts'],
-  1010: ['src/components/StructureDocumentContent.tsx', 'src/components/StructureVisual.tsx'],
-  60: ['src/components/TurtleSoupContent.tsx', 'src/components/TurtleSoupVisual.tsx', 'src/components/TurtleSoupScene.tsx'],
-  1023: ['src/components/DolContent.tsx', 'src/components/DolVisual.tsx', 'src/components/DolScene.tsx'],
-  1024: ['src/components/HtfLiquidityContent.tsx', 'src/components/HtfLiquidityVisual.tsx', 'src/components/HtfLiquidityScene.tsx'],
+  59: ['src/components/PdArrayContent.tsx', 'src/components/PdArrayVisual.tsx', 'src/components/PdArrayScene.tsx', 'src/utils/pdArraySceneRenderer.ts', 'src/utils/pdArrayMath.ts'],
+  1010: ['src/components/StructureDocumentContent.tsx', 'src/components/StructureVisual.tsx', 'src/utils/structureMath.ts'],
+  60: ['src/components/TurtleSoupContent.tsx', 'src/components/TurtleSoupVisual.tsx', 'src/components/TurtleSoupScene.tsx', 'src/utils/turtleSoupMath.ts'],
+  1023: ['src/components/DolContent.tsx', 'src/components/DolVisual.tsx', 'src/components/DolScene.tsx', 'src/utils/drawOnLiquidityMath.ts'],
+  1024: ['src/components/HtfLiquidityContent.tsx', 'src/components/HtfLiquidityVisual.tsx', 'src/components/HtfLiquidityScene.tsx', 'src/utils/htfLiquidityMath.ts'],
   1031: ['src/components/MitigationDocumentContent.tsx', 'src/components/MitigationVisual.tsx'],
-  1034: ['src/components/OteContent.tsx', 'src/components/OteVisual.tsx', 'src/components/OteScene.tsx', 'src/components/oteSceneRenderer.ts'],
+  1034: ['src/components/OteContent.tsx', 'src/components/OteVisual.tsx', 'src/components/OteScene.tsx', 'src/components/oteSceneRenderer.ts', 'src/utils/oteMath.ts'],
   1025: ['src/components/ImbalanceRebalancingContent.tsx', 'src/components/ImbalanceRebalancingVisual.tsx', 'src/components/ImbalanceRebalancingScene.tsx', 'src/utils/imbalanceRebalancingMath.ts'],
   1027: ['src/components/VolumeImbalanceContent.tsx', 'src/components/VolumeImbalanceVisual.tsx', 'src/components/VolumeImbalanceScene.tsx', 'src/utils/volumeImbalanceMath.ts'],
   14: ['src/components/InverseFvgContent.tsx', 'src/components/InverseFvgVisual.tsx', 'src/components/InverseFvgScene.tsx', 'src/utils/inverseFvgMath.ts'],
@@ -148,11 +154,11 @@ const CHAPTER_COMPONENT_FILES: Record<number, string[]> = {
   1039: ['src/components/AsianLondonContent.tsx', 'src/components/AsianLondonVisual.tsx', 'src/components/AsianLondonScene.tsx', 'src/utils/asianLondonMath.ts'],
   61: ['src/components/NyLunchAfternoonContent.tsx', 'src/components/NyLunchAfternoonVisual.tsx', 'src/components/NyLunchAfternoonScene.tsx', 'src/utils/nyLunchAfternoonMath.ts'],
   1064: ['src/components/SilverLessonContent.tsx', 'src/components/SilverLessonVisual.tsx', 'src/components/SilverLessonScene.tsx', 'src/components/SilverLessonAtlas.tsx', 'src/components/silverSceneRenderer.ts'],
-  2: ['src/components/OrderMatchingContent.tsx', 'src/components/OrderMatchingVisual.tsx', 'src/components/OrderMatchingScene.tsx'],
+  2: ['src/components/OrderMatchingContent.tsx', 'src/components/OrderMatchingVisual.tsx', 'src/components/OrderMatchingScene.tsx', 'src/utils/orderMatchingMath.ts'],
   5: ['src/components/DisplacementContent.tsx', 'src/components/DisplacementVisual.tsx', 'src/components/DisplacementScene.tsx', 'src/utils/displacementMath.ts'],
-  1006: ['src/components/CandlestickBasicsContent.tsx', 'src/components/CandlestickBasicsVisual.tsx', 'src/components/CandlestickBasicsScene.tsx'],
-  1007: ['src/components/FeedDifferencesContent.tsx', 'src/components/FeedDifferencesVisual.tsx', 'src/components/FeedDifferencesScene.tsx'],
-  1008: ['src/components/ChartSetupContent.tsx', 'src/components/ChartSetupVisual.tsx', 'src/components/ChartSetupScene.tsx'],
+  1006: ['src/components/CandlestickBasicsContent.tsx', 'src/components/CandlestickBasicsVisual.tsx', 'src/components/CandlestickBasicsScene.tsx', 'src/utils/candlestickBasicsMath.ts'],
+  1007: ['src/components/FeedDifferencesContent.tsx', 'src/components/FeedDifferencesVisual.tsx', 'src/components/FeedDifferencesScene.tsx', 'src/utils/feedDifferencesMath.ts'],
+  1008: ['src/components/ChartSetupContent.tsx', 'src/components/ChartSetupVisual.tsx', 'src/components/ChartSetupScene.tsx', 'src/utils/chartSetupMath.ts'],
 };
 
 function collectComponentStrings(filePath: string): string[] {
@@ -167,6 +173,20 @@ function collectComponentStrings(filePath: string): string[] {
   walk(source);
   return strings;
 }
+
+const TRANSLATIONS_BY_CHAPTER: Record<number, Record<string, string>> = {
+  1064: silverLessonTranslations, 9: breakTranslations, 10: breakTranslations, 1010: structureTranslations,
+  7: swingTranslations, 4: liquidityTranslations, 3: orderBookTranslations, 33: marketMakerTranslations,
+  36: model2022Translations, 1034: oteTranslations, 1024: htfLiquidityTranslations, 1023: drawOnLiquidityTranslations,
+  60: turtleSoupTranslations, 18: liquidityRunTranslations, 1017: bslSslTranslations, 1018: eqhEqlTranslations,
+  1019: sweepHuntTranslations, 1011: trendRangeTranslations, 11: mssTranslations, 1015: bosChochMssTranslations,
+  1016: dealingRangeTranslations, 56: rdrbTranslations, 59: pdArrayTranslations, 55: suspensionReaperTranslations,
+  1031: mitigationTranslations, 16: breakerBlockTranslations, 15: orderBlockTranslations, 53: venomModelTranslations,
+  45: breadButterTranslations, 57: sickSisterTranslations, 1025: imbalanceRebalancingTranslations,
+  1027: volumeImbalanceTranslations, 14: inverseFvgTranslations, 1036: pdArraysComparedTranslations,
+  19: tradingSessionsTranslations, 1038: killZonesTranslations, 1039: asianLondonTranslations,
+  61: nyLunchAfternoonTranslations,
+};
 
 /** Remove only proven lesson-owned copy; unknown/dynamic UI keys remain common. */
 export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
@@ -232,7 +252,7 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
   if(chapter.id===1008){visit(chartSetupDocument);visit(chartSetupSources);visit(chartSetupDates);}
   const ownedIds=[chapter.id,...Object.entries(mergedChapterIds).filter(([,host])=>host===chapter.id).map(([id])=>Number(id))];
   for(const oid of ownedIds){
-   if(oid!==chapter.id){const merged=originalTextbookChapters.find(c=>c.id===oid);if(merged){visit(merged);visit(chapterQuiz(merged));}}
+   if(oid!==chapter.id){const merged=originalTextbookChapters.find(c=>c.id===oid);if(merged){visit(merged);visit(chapterQuiz(merged));visit(curriculumReview(merged));}}
    const cid=String(oid);
    visit(deliveryEdition.find(e=>e.id===oid));
    visit(deliverySupport[oid]);
@@ -243,12 +263,23 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
    visit(m25Replays.filter(r=>r.chapter===oid));
    visit(m26Edition.find(e=>e.id===oid));
    visit(m26Support[cid]);visit(m26Quizzes[cid]);visit(m26Sources[cid]);visit(m26Visuals[cid]);
+   const visualId=oid===28?32:oid;
+   visit(chapterDiagrams[visualId]);
+   visit(chapterStoryHeadings[visualId]);
+   visit(topicJourneys.find(j=>j.chapterId===oid));
+   visit(cornerstoneGuides.find(g=>g.chapterId===oid));
   }
+  visit(curriculumReview(chapter));
+  if(TRANSLATIONS_BY_CHAPTER[chapter.id]) visit(Object.keys(TRANSLATIONS_BY_CHAPTER[chapter.id]));
+  if([13,14,15,16,33].includes(chapter.id)) visit(deliveryLinkReasons);
+  for(const rel of relatedChapters(chapter.id)){visit(rel.title);visit(rel.summary[0]);}
+  if(chapter.id===28||chapter.id===41){const orig28=originalTextbookChapters.find(c=>c.id===28);if(orig28){visit(orig28);visit(chapterQuiz(orig28));}if(chapter.id===41){visit(chapterDiagrams[28]);visit(chapterStoryHeadings[28]);}}
   const bt=breakTopic(chapter.id);if(bt){visit(breakDocuments[bt]);visit(breakSources);visit(breakQuizzes[bt]);visit(breakDates);visit(breakReviewScope);visit(breakInterpretation);}
   const compFiles=CHAPTER_COMPONENT_FILES[chapter.id];
   if(compFiles) compFiles.forEach(f=>visit(collectComponentStrings(f)));
  }
- const common=Object.fromEntries(Object.entries(catalog).filter(([key])=>!owners.has(key)||(owners.get(key)?.size||0)>=2||uiKeys.has(key)||/\{\w+\}/.test(key)));
+ const labelKeys=new Set([...Object.values(deliverySupportLabels),...Object.values(curriculumReviewCopy)]);
+ const common=Object.fromEntries(Object.entries(catalog).filter(([key])=>uiKeys.has(key)||labelKeys.has(key)||/\{\w+\}/.test(key)||(owners.get(key)?.size||0)>=5||((owners.get(key)?.size||0)>=2&&key.length<=80)));
  fs.writeFileSync(path.join(output,'chapter-common.json'),JSON.stringify(common)+'\n');
  const folder=path.join(output,'lessons');fs.mkdirSync(folder,{recursive:true});
  const lessonParts:{slug:string;catalog:Record<string,string>;bytes:number}[]=[];

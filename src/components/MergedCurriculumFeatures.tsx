@@ -1,9 +1,8 @@
 import { Suspense, useEffect, useState } from 'react';
 import type { TextbookChapter } from '../types';
 import { deliverySupport } from '../data/chapters/deliverySupport';
-import { ChapterDiagram } from './ChapterDiagram';
 import { hasDeliveryEdition } from '../utils/deliveryEdition';
-import { getRegisteredChapterWidgets, LazyChapterQuiz, LazyDeliveryLessonFigure } from './chapterWidgetsRegistry';
+import { getRegisteredChapterWidgets, LazyChapterQuiz, LazyDeliveryLessonFigure, ViewportLazyDiagram } from './chapterWidgetsRegistry';
 import { useTranslation } from '../i18n/TranslationProvider';
 import { getRegisteredLegacySupport, hasAbsorbedChapters, loadLegacyChapterSupport } from './legacyChapterSupport';
 
@@ -26,14 +25,14 @@ export function MergedCurriculumFeatures({chapterId,staticOnly=false}:{chapterId
  const renderFigure=(sourceId:number,idx:number,key:string)=>syncWidgets?<syncWidgets.DeliveryLessonFigure key={key} chapterId={sourceId} section={idx} staticOnly={staticOnly}/>:<Suspense key={key} fallback={null}><LazyDeliveryLessonFigure chapterId={sourceId} section={idx} staticOnly={staticOnly}/></Suspense>;
  const renderQuiz=(source:TextbookChapter)=>syncWidgets?<syncWidgets.ChapterQuiz chapter={source} staticOnly={staticOnly} heading={false}/>:<Suspense fallback={null}><LazyChapterQuiz chapter={source} staticOnly={staticOnly} heading={false}/></Suspense>;
  return <section className="rr-related-reading" aria-label={t('Additional studies and exercises')}>
- <h2>{t('Additional studies and exercises')}</h2>{chapterId===41&&<ChapterDiagram chapterId={28} illustrationSourceId={28} staticOnly={staticOnly}/>}
+ <h2>{t('Additional studies and exercises')}</h2>{chapterId===41&&<ViewportLazyDiagram chapterId={28} illustrationSourceId={28} staticOnly={staticOnly}/>}
  {absorbed.map(source=><section data-merged-study={source.id} key={source.id} id={`merged-${source.id}-practice`}>
  <h3>{t(source.title)}</h3>
  <p>{t(source.quote)}</p>
  {hasDeliveryEdition(source.id)?<>
  {!hasDeliveryEdition(chapterId)&&source.sections.map((s,i)=>renderFigure(source.id,i,s.id))}
 
- </>:!(chapterId===28&&source.id===32)&&<ChapterDiagram chapterId={source.id} staticOnly={staticOnly}/>}
+ </>:!(chapterId===28&&source.id===32)&&<ViewportLazyDiagram chapterId={source.id} staticOnly={staticOnly}/>}
  {renderQuiz(source)}
  {deliverySupport[source.id]&&<>
  <h3>{t(deliverySupport[source.id].heading)}</h3>

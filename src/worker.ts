@@ -24,6 +24,35 @@ export default {
     }
     const locale = URDU_PUBLISHED ? localeFromPath(url.pathname) : 'en';
     const routePath = locale === 'ur' ? withoutLocale(url.pathname) : url.pathname;
+    const exactAliases: Record<string, string> = {
+      '/learn/': '/curriculum/',
+      '/chapter/': '/curriculum/',
+      '/workbench/': '/tools/',
+      '/tools/concepts/': '/tools/glossary/',
+      '/tools/graph/': '/tools/knowledge-graph/',
+      '/tools/dashboard/': '/tools/profile/',
+      '/tools/mastery-profile/': '/tools/profile/',
+      '/tools/ict_suite/': '/tools/delivery-suite/',
+      '/tools/ict-suite/': '/tools/delivery-suite/',
+      '/masood/lectures/': '/masood/',
+      '/masood/bias_calc/': '/masood/bias-calculator/',
+      '/masood/rules/': '/masood/golden-rules/',
+    };
+    const prefixAliases: Array<[string, string]> = [
+      ['/workbench/', '/tools/'],
+      ['/tools/concepts/', '/tools/glossary/'],
+      ['/tools/graph/', '/tools/knowledge-graph/'],
+      ['/tools/dashboard/', '/tools/profile/'],
+      ['/tools/mastery-profile/', '/tools/profile/'],
+      ['/tools/ict_suite/', '/tools/delivery-suite/'],
+      ['/tools/ict-suite/', '/tools/delivery-suite/'],
+    ];
+    const aliasTarget = exactAliases[routePath] || prefixAliases.find(([prefix]) => routePath.startsWith(prefix))?.[1];
+    if (aliasTarget) {
+      url.pathname = localizedHref(aliasTarget, locale);
+      url.search = '';
+      return Response.redirect(url.href, 301);
+    }
     const curriculum=curriculumTarget(routePath);if(curriculum){const target=new URL(localizedHref(curriculum,locale),url);target.search=url.search;const track=url.searchParams.get('mentorship');const lesson=chapterCatalog.find(c=>target.pathname.replace(/^\/ur(?=\/)/,'')===`/learn/${c.slug}/`);if(track&&lesson&&mentorshipTracks.some(t=>t.slug===track&&t.chapterIds.includes(lesson.id))){target.searchParams.delete('mentorship');target.hash=`mentorship=${encodeURIComponent(track)}`;}return Response.redirect(target.href,301);}
     const graphTarget = retiredGraphTarget(routePath);
     if (graphTarget) {

@@ -5,6 +5,14 @@ import { registerChapterWidgets } from '../src/components/chapterWidgetsRegistry
 import { ChapterQuiz } from '../src/components/ChapterQuiz';
 import { DeliveryLessonFigure } from '../src/components/DeliveryLessonFigure';
 import { Mentorship2025Replay } from '../src/components/Mentorship2025Replay';
+import { ChapterDiagram } from '../src/components/ChapterDiagram';
+import { TopicLearningGuide } from '../src/components/TopicLearningGuide';
+import { PriceMovementVisual } from '../src/components/PriceMovementVisual';
+import { Mentorship2026Diagram } from '../src/components/Mentorship2026Diagram';
+import { FvgBlueprint } from '../src/components/FvgBlueprint';
+import { MentorshipsView } from '../src/components/MentorshipsView';
+import { chapterDiagrams } from '../src/data/chapters/diagrams';
+import { chapterStoryHeadings } from '../src/data/chapterStories';
 import {
   AlchemyIntent,
   AlchemyRisk,
@@ -12,6 +20,7 @@ import {
   AlchemyAuthor,
   AlchemyLimits,
   AlchemyGlossary,
+  AlchemyVerification,
 } from '../src/components/Mentorship2026AlchemyContext';
 import { textbookChapters, originalTextbookChapters } from '../src/data/chaptersData';
 import { mergedChapterIds } from '../src/data/curriculumPhase1';
@@ -119,6 +128,7 @@ registerLegacyChapterSupport({
     return curriculumReview(full);
   },
   getReviewRevision: (id) => chapterReviewRevision(id),
+  getDiagramSteps: (id) => chapterDiagrams[id === 28 ? 32 : id]?.steps ?? [],
 });
 
 registerChapterWidgets({
@@ -131,6 +141,14 @@ registerChapterWidgets({
   AlchemyAuthor,
   AlchemyLimits,
   AlchemyGlossary,
+  AlchemyVerification,
+  ChapterDiagram,
+  TopicLearningGuide,
+  PriceMovementVisual,
+  Mentorship2026Diagram,
+  FvgBlueprint,
+  MentorshipsView,
+  storyHeadings: chapterStoryHeadings,
 });
 
 registerChapterModule(1064, { Content: SilverLessonContent, dates: silverLessonDates, quickAnswer: silverLessonDocument.quickAnswer, reviewScope: silverLessonScope });

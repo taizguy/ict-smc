@@ -811,7 +811,8 @@ export function resolveGlossaryUrl(pathname: string): ResolvedGlossaryState {
   };
 
   // Not a glossary route
-  if (!clean.includes('/tools/glossary') && !clean.includes('/tools/concepts')) {
+  const normalizedClean = clean.replace(/\/?$/, '/');
+  if (!normalizedClean.includes('/tools/glossary/') && !normalizedClean.includes('/tools/concepts/')) {
     return defaultState;
   }
 

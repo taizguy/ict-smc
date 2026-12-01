@@ -1,13 +1,13 @@
-import {canonicalChapterId} from './data/curriculumPhase1';
+import {canonicalChapterId} from './utils/curriculumMigration';
 import {isDocumentLesson} from './utils/documentLessons';
 import { SiteFooter } from './components/SiteFooter';
 import { currentDocumentHref } from './i18n/navigation';
 import { useTranslation } from './i18n/TranslationProvider';
 import { withoutLocale } from './i18n/locale';
-import { articleCatalog } from './data/catalog.generated';
+import { loadArticleBySlug } from './data/articleLoader';
 import { loadLegacyChapterSupport } from './components/legacyChapterSupport';
 import { PageReady } from './components/PageReady';
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { AdsenseLoader } from './components/AdsenseLoader';
 import { Header, MainTabType } from './components/Header';
 
@@ -16,7 +16,12 @@ import {
   loadWorkbenchTool,
   resolveWorkbenchRegistryKey,
 } from './components/workbenchToolRegistry';
-import { chapterCatalog as textbookChapters, lectureCatalog as allMasoodLectures, playlistCatalog as masoodPlaylistsData } from './data/catalog.generated';
+import {
+  chapterRoutes as textbookChapters,
+  articleSlugs,
+  lectureRoutes as allMasoodLectures,
+  playlistCatalog as masoodPlaylistsData,
+} from './data/routeCatalog.generated';
 const activeCurriculumChapters = textbookChapters.filter(c => c.status === 'published');
 
 import {
@@ -105,6 +110,7 @@ export const App: React.FC = () => {
 
   // Resolve the requested route before mounting any page module.
   const [routeResolved, setRouteResolved] = useState(false);
+  const lastRouteKeyRef = useRef<string>('');
   // Route state
   const [activeTab, setActiveTab] = useState<MainTabType>('welcome');
   const [selectedChapterId, setSelectedChapterId] = useState<number>(1);
@@ -147,14 +153,15 @@ export const App: React.FC = () => {
   // Centralized URL Parser for Deep Linking, Direct Access & Browser History
   const parseCurrentUrl = async () => {
     if (typeof window === 'undefined') return;
+    lastRouteKeyRef.current = `${window.location.pathname}${window.location.search}`;
     setRouteResolved(false);
 
     try {
       if (document.querySelector('meta[name="learnsmc-status"]')?.getAttribute('content') === '404') {
         setActiveTab('not_found'); setAttemptedInvalidPath(window.location.pathname); return;
       }
-      const path = withoutLocale(window.location.pathname).toLowerCase().replace(/\/$/, '') || '/';
-      if (path === '/resources/ict-smc-cheat-sheet') { setActiveTab('resources'); return; }
+      const path = withoutLocale(window.location.pathname).toLowerCase().replace(/\/?$/, '/');
+      if (path === '/resources/ict-smc-cheat-sheet/') { setActiveTab('resources'); return; }
       const params = new URLSearchParams(window.location.search);
       const chapterParam = params.get('chapter');
       const tabParam = params.get('tab') as MainTabType | null;
@@ -162,7 +169,7 @@ export const App: React.FC = () => {
       const conceptParam = params.get('concept');
 
       // 1. Backward compatibility: /chapter/:id or /chapter-:id or ?chapter=:id
-      const legacyChapterMatch = path.match(/^\/chapter[-/](\d+)/i);
+      const legacyChapterMatch = path.match(/^\/chapter[-/](\d+)\/?$/i);
       const rawLegacyChapter = legacyChapterMatch ? legacyChapterMatch[1] : chapterParam;
       if (rawLegacyChapter) {
         const resolved = resolveLegacyChapter(rawLegacyChapter, textbookChapters);
@@ -179,8 +186,14 @@ export const App: React.FC = () => {
         }
       }
 
+      if (path === '/learn/') {
+        window.location.replace(href('/curriculum/'));
+        setActiveTab('curriculum');
+        return;
+      }
+
       // 2. Modern Canonical Lesson URLs: /learn/:slug/ (or numeric ID fallback)
-      const learnMatch = path.match(/^\/learn\/([^/]+)$/i);
+      const learnMatch = path.match(/^\/learn\/([^/]+)\/$/i);
       if (learnMatch) {
         const slugOrId = learnMatch[1];
         const match = textbookChapters.find(c => c.slug === slugOrId || String(c.id) === slugOrId);
@@ -198,16 +211,20 @@ export const App: React.FC = () => {
         }
       }
 
-      if (path === '/articles' || path === '/articles/history' || articleCatalog.some(a => path === `/articles/${a.slug}`)) {
+      if (path === '/articles/' || path === '/articles/history/' || articleSlugs.some(slug => path === `/articles/${slug}/`)) {
+        const articleSlug = path.startsWith('/articles/') ? path.split('/').filter(Boolean)[1] : undefined;
+        if (articleSlug && articleSlug !== 'history') {
+          await loadArticleBySlug(articleSlug);
+        }
         setActiveTab('articles');
         return;
       }
 
-      // 3. Curriculum hub: /curriculum
-      if (path === '/curriculum' || path.startsWith('/curriculum/') || tabParam === 'curriculum') {
+      // 3. Curriculum hub: /curriculum/
+      if (path.startsWith('/curriculum/') || tabParam === 'curriculum') {
         if (path.startsWith('/curriculum/mentorships/')) {
           const { mentorshipTracks } = await import('./data/mentorshipTracks');
-          if (!mentorshipTracks.some(t => path === `/curriculum/mentorships/${t.slug}`)) {
+          if (!mentorshipTracks.some(t => path === `/curriculum/mentorships/${t.slug}/`)) {
             setActiveTab('not_found'); setAttemptedInvalidPath(window.location.pathname); return;
           }
         }
@@ -215,19 +232,19 @@ export const App: React.FC = () => {
         return;
       }
 
-      // 4. Masood Academy deep routing: /masood, /masood/lectures/:id, /masood/animations, etc.
-      if (path === '/masood' || path.startsWith('/masood/')) {
+      // 4. Masood Academy deep routing: /masood/, /masood/lectures/:id/, /masood/animations/, etc.
+      if (path.startsWith('/masood/')) {
         setActiveTab('masood');
-        if (path === '/masood' || path === '/masood/lectures') {
+        if (path === '/masood/' || path === '/masood/lectures/') {
           setMasoodSubTab('lectures');
           setMasoodLectureId(null);
           return;
         }
-        const playlistMatch = path.match(/^\/masood\/playlists\/([^/]+)$/);
+        const playlistMatch = path.match(/^\/masood\/playlists\/([^/]+)\/$/);
         if (playlistMatch && masoodPlaylistsData.some(p => p.id === playlistMatch[1])) {
           setMasoodSubTab('lectures'); setMasoodLectureId(null); return;
         }
-        const lectureMatch = path.match(/^\/masood\/lectures\/([^/]+)$/i);
+        const lectureMatch = path.match(/^\/masood\/lectures\/([^/]+)\/$/i);
         if (lectureMatch) {
           const lecParam = lectureMatch[1];
           const matchedLec = allMasoodLectures.find(l =>
@@ -244,17 +261,17 @@ export const App: React.FC = () => {
             return;
           }
         }
-        if (path === '/masood/animations' || path.startsWith('/masood/animations/')) {
+        if (path.startsWith('/masood/animations/')) {
           setMasoodSubTab('animations');
           setMasoodLectureId(null);
           return;
         }
-        if (path === '/masood/bias-calculator' || path === '/masood/bias_calc') {
+        if (path === '/masood/bias-calculator/' || path === '/masood/bias_calc/') {
           setMasoodSubTab('bias_calc');
           setMasoodLectureId(null);
           return;
         }
-        if (path === '/masood/golden-rules' || path === '/masood/rules') {
+        if (path === '/masood/golden-rules/' || path === '/masood/rules/') {
           setMasoodSubTab('rules');
           setMasoodLectureId(null);
           return;
@@ -265,11 +282,11 @@ export const App: React.FC = () => {
         return;
       }
 
-      // 5. Workbench Tools deep routing: /workbench, /tools, /tools/glossary/..., /tools/:toolId/...
-      if (path === '/workbench' || path.startsWith('/workbench/') || path === '/tools' || path.startsWith('/tools/')) {
+      // 5. Workbench Tools deep routing: /workbench/, /tools/, /tools/glossary/..., /tools/:toolId/...
+      if (path.startsWith('/workbench/') || path.startsWith('/tools/')) {
         setActiveTab('tools');
         const currentPathname = window.location.pathname;
-        if (path === '/tools' || path === '/workbench') {
+        if (path === '/tools/' || path === '/workbench/') {
           const nextTool = toolParam && toolSlugMap[toolParam] ? toolSlugMap[toolParam] : 'overview';
           await loadWorkbenchTool(resolveWorkbenchRegistryKey({
             activeTool: nextTool,
@@ -281,7 +298,7 @@ export const App: React.FC = () => {
         }
 
         // Check glossary routes (/tools/glossary/ or legacy /tools/concepts/)
-        if (path === '/tools/glossary' || path.startsWith('/tools/glossary/') || path === '/tools/concepts' || path.startsWith('/tools/concepts/')) {
+        if (path.startsWith('/tools/glossary/') || path.startsWith('/tools/concepts/')) {
           await loadWorkbenchTool(resolveWorkbenchRegistryKey({
             activeTool: 'concepts',
             collectionPath: currentPathname,
@@ -354,14 +371,14 @@ export const App: React.FC = () => {
       // 6. Standalone Legal & Policy Pages
       const legalPaths: LegalTabType[] = ['disclaimer', 'privacy', 'terms', 'about', 'contact', 'adsense'];
       for (const lp of legalPaths) {
-        if (path === `/${lp}` || tabParam === lp) {
+        if (path === `/${lp}/` || tabParam === lp) {
           setActiveTab(lp);
           return;
         }
       }
 
       // 7. Home screen: /
-      if (path === '/' || path === '' || tabParam === 'welcome') {
+      if (path === '/' || tabParam === 'welcome') {
         setActiveTab('welcome');
         return;
       }
@@ -377,11 +394,16 @@ export const App: React.FC = () => {
     }
   };
 
-  // Run on mount and attach popstate listener
+  // Run on mount and attach popstate listener (ignore hash-only changes)
   useEffect(() => {
-    parseCurrentUrl();
-    window.addEventListener('popstate', parseCurrentUrl);
-    return () => window.removeEventListener('popstate', parseCurrentUrl);
+    const handlePopState = () => {
+      const nextKey = `${window.location.pathname}${window.location.search}`;
+      if (nextKey === lastRouteKeyRef.current) return;
+      void parseCurrentUrl();
+    };
+    void parseCurrentUrl();
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
   // Metadata comes from the generated document. Cross-page navigation loads a fresh document,

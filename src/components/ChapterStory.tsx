@@ -1,5 +1,4 @@
 import {useEffect,useRef,useState} from 'react';
-import {AnimatePresence,motion} from 'motion/react';
 import {Play,Pause,RotateCcw,ArrowLeft,ArrowRight,Maximize2} from 'lucide-react';
 import {useTranslation} from '../i18n/TranslationProvider';
 import {chapterDiagrams,type DiagramMark} from '../data/chapters/diagrams';
@@ -73,7 +72,7 @@ export function ChapterStory({chapterId,onPractice}:{chapterId:number;onPractice
           })}
         </svg>
         <div className="chapter-story-observation"><span className="chapter-story-observation-dot"/><span>{t(copy.focus.en)}</span></div>
-      </div><div className="fvg-film-narrative"><span className="fvg-story-eyebrow">{t(controls.stage.en)} {stage+1}</span><AnimatePresence initial={false} mode="wait"><motion.div key={`${chapterId}-${stage}`} initial={reduced?false:{opacity:0,y:9}} animate={{opacity:1,y:0}} exit={reduced?{opacity:1}:{opacity:0,y:-4}} transition={{duration:reduced?0:.22,ease:'easeOut'}}><h3>{t(headings[stage].en)}</h3><p>{t(spec.steps[stage])}</p><div className="fvg-film-cue"><span>{t(controls.observe.en)}</span><strong>{t(copy.past.en)}</strong></div></motion.div></AnimatePresence></div></div>
+      </div><div className="fvg-film-narrative"><span className="fvg-story-eyebrow">{t(controls.stage.en)} {stage+1}</span><div key={`${chapterId}-${stage}`} className={reduced?undefined:'story-beat-enter'}><h3>{t(headings[stage].en)}</h3><p>{t(spec.steps[stage])}</p><div className="fvg-film-cue"><span>{t(controls.observe.en)}</span><strong>{t(copy.past.en)}</strong></div></div></div></div>
       <div className="fvg-film-controls"><div className="fvg-film-timeline" dir="ltr"><input type="range" min="0" max={total} step="0.1" value={time} aria-label={t(copy.scrub.en)} aria-valuetext={`${Math.round(time)} / ${total}`} onChange={e=>seek(Number(e.target.value))} style={{'--fvg-progress':`${time/total*100}%`} as React.CSSProperties}/><span>{String(Math.floor(time)).padStart(2,'0')}s / 30s</span></div>
         <div className="fvg-film-transport">{!reduced&&<button className="fvg-story-play" type="button" onClick={play}>{playing?<Pause size={17}/>:<Play size={17}/>}<span>{t(playing?controls.pause.en:controls.play.en)}</span></button>}<button type="button" onClick={replay} aria-label={t(controls.restart.en)}><RotateCcw size={17}/></button><button type="button" disabled={stage===0} onClick={()=>choose(stage-1)} aria-label={t(controls.previous.en)}><ArrowLeft size={17}/></button><button type="button" disabled={time===total} onClick={()=>choose(Math.min(2,stage+1))} aria-label={t(controls.next.en)}><ArrowRight size={17}/></button><label className="fvg-film-speed"><span>{t(controls.speed.en)}</span><select value={speed} onChange={e=>setSpeed(Number(e.target.value))}><option value={1}>1×</option><option value={1.5}>1.5×</option><option value={.75}>0.75×</option></select></label></div>
       </div>

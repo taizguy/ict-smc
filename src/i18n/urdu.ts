@@ -38,7 +38,7 @@ import {asianLondonTranslations} from '../data/chapters/asianLondonTranslations'
 import {nyLunchAfternoonTranslations} from '../data/chapters/nyLunchAfternoonTranslations';
 import {priceMovementTranslations} from '../data/chapters/priceMovementTranslations';
 import {curriculumHubUrdu} from '../data/curriculumHubContent';
-import {curriculumPhase1Urdu} from '../data/curriculumPhase1';
+import {curriculumPhase1Urdu} from '../data/curriculumPhase1Urdu';
 import claimsReviewUrdu from './claims-review-urdu.json';
 import {legacyPracticeUrdu,legacyPracticeTopicsUrdu} from '../data/legacyPracticeMetadata';
 import practiceLoopUrdu from './practice-loop-urdu.json';

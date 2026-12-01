@@ -1,6 +1,6 @@
 import {useState, type RefObject, type MouseEvent} from 'react';
 import {Search,X,ArrowRight,Grid2X2,List} from 'lucide-react';
-import {ictConcepts} from '../data/conceptsData';
+import {conceptIndex as ictConcepts} from '../data/conceptIndex.generated';
 import {GLOSSARY_CATEGORIES,getGlossaryCategoryPath} from '../utils/glossaryRoutes';
 import {glossaryReviewFor} from '../data/glossaryReview';
 import {conceptPath,GLOSSARY_PATH} from '../utils/glossaryReference';

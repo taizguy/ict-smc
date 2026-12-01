@@ -2,6 +2,7 @@ import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
+import { showChunkRetryBanner } from './utils/chunkRetryBanner';
 import { TranslationProvider } from './i18n/TranslationProvider';
 import { localeFromPath } from './i18n/locale';
 import { URDU_PUBLISHED } from './i18n/release';
@@ -36,12 +37,14 @@ if (document.documentElement.dataset.appStartup !== 'fallback' || progressive ||
     container.after(mount);
   }
   const appRoot = createRoot(mount);
+  let hasReadyCommitted = false;
   const restoreReadingView = () => {
     appRoot.unmount();
     if (progressive) mount.remove(); else container.innerHTML = readingHtml;
     window.removeEventListener('learnsmc:page-ready', finishStartup);
   };
   const finishStartup = () => {
+    hasReadyCommitted = true;
     window.removeEventListener('learnsmc:startup-timeout', restoreReadingView);
     if (progressive) {
       // Promote the mounted container itself so React's event delegation stays intact.
@@ -52,13 +55,21 @@ if (document.documentElement.dataset.appStartup !== 'fallback' || progressive ||
       if (href) Array.from(mount.querySelectorAll<HTMLAnchorElement>('a[href]')).find(link => link.getAttribute('href') === href)?.focus({preventScroll:true});
     }
   };
+  const handlePreservePrerender = () => {
+    if (!hasReadyCommitted && hasReadingFallback) {
+      window.removeEventListener('learnsmc:startup-timeout', restoreReadingView);
+      document.documentElement.dataset.appStartup = 'fallback';
+      queueMicrotask(restoreReadingView);
+    }
+    showChunkRetryBanner();
+  };
   // Clean up timed-out enhancement roots on progressive routes too, keeping the static reading view intact.
   if (hasReadingFallback) window.addEventListener('learnsmc:startup-timeout', restoreReadingView, { once: true });
   window.addEventListener('learnsmc:page-ready', finishStartup, { once: true });
   appRoot.render(
     <StrictMode>
       <TranslationProvider locale={locale} catalog={catalog} preview={languagePreview}>
-        <ErrorBoundary><App /></ErrorBoundary>
+        <ErrorBoundary fallbackHtml={hasReadingFallback ? readingHtml : undefined} onPreservePrerender={handlePreservePrerender}><App /></ErrorBoundary>
       </TranslationProvider>
     </StrictMode>,
   );

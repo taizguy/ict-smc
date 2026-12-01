@@ -11,9 +11,11 @@ import {
   Search,
   Compass
 } from 'lucide-react';
-import { chapterCatalog } from '../data/catalog.generated';
+import { chapterTitleIndex } from '../data/chapterTitleIndex.generated';
+import { chapterRoutes } from '../data/routeCatalog.generated';
 import { MainTabType } from './Header';
-const textbookChapters = chapterCatalog.filter(c => c.status === 'published');
+const publishedIds = new Set(chapterRoutes.filter(c => c.status === 'published').map(c => c.id));
+const textbookChapters = chapterTitleIndex.filter(c => publishedIds.has(c.id));
 
 interface NotFoundViewProps {
   attemptedPath?: string;
@@ -32,7 +34,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
 
   const matchingChapters = query.trim()
     ? textbookChapters.filter(ch =>
-        matchesLocalizedSearch(query, [ch.title, ch.slug, ch.part], translateSearch)
+        matchesLocalizedSearch(query, [ch.title, ch.slug], translateSearch)
       ).slice(0, 4)
     : [];
 

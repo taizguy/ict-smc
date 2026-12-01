@@ -1,8 +1,26 @@
 import React, { ErrorInfo, ReactNode } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { showChunkRetryBanner } from '../utils/chunkRetryBanner';
+
+export function isChunkLoadError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false;
+  const err = error as { name?: string; message?: string };
+  if (err.name === 'ChunkLoadError') return true;
+  const msg = err.message || '';
+  return (
+    msg.includes('Failed to fetch dynamically imported module') ||
+    msg.includes('Importing a module script failed') ||
+    msg.includes('error loading dynamically imported module') ||
+    msg.includes('Loading chunk') ||
+    msg.includes('ChunkLoadError') ||
+    msg.includes('Unable to preload CSS')
+  );
+}
 
 interface Props {
   children: ReactNode;
+  fallbackHtml?: string;
+  onPreservePrerender?: (error: Error) => void;
 }
 
 interface State {
@@ -26,6 +44,13 @@ export class ErrorBoundary extends React.Component<Props, State> {
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error('Uncaught component error:', error, errorInfo);
     if (typeof document !== 'undefined') {
+      const startupState = document.documentElement.dataset.appStartup;
+      if (isChunkLoadError(error) || (this.props.fallbackHtml && startupState !== 'ready')) {
+        // Keep the prerendered DOM visible instead of swapping or wiping it.
+        this.props.onPreservePrerender?.(error);
+        showChunkRetryBanner();
+        return;
+      }
       document.documentElement.dataset.appStartup = 'ready';
       window.dispatchEvent(new Event('learnsmc:page-ready'));
     }
@@ -38,6 +63,10 @@ export class ErrorBoundary extends React.Component<Props, State> {
 
   public render() {
     if (this.state.hasError) {
+      const startupState = typeof document !== 'undefined' ? document.documentElement.dataset.appStartup : 'ready';
+      if (this.props.fallbackHtml && (isChunkLoadError(this.state.error) || startupState !== 'ready')) {
+        return <div dangerouslySetInnerHTML={{ __html: this.props.fallbackHtml }} />;
+      }
       return (
         <div className="min-h-screen bg-surface-muted text-ink-secondary flex items-center justify-center p-4">
           <div className="max-w-md w-full bg-surface-muted border border-line rounded-xl p-6 shadow-2xl space-y-4 text-center">

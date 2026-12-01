@@ -1,4 +1,4 @@
-import {chapterCatalog} from '../data/catalog.generated';
+import { chapterRoutes as chapterCatalog } from '../data/routeCatalog.generated';
 const publishedIds=new Set(chapterCatalog.filter(c=>c.status==='published').map(c=>c.id));
 // Academy Progression & Persistence Engine
 // Tracks completed rooms, current unlocked path, and operator modes

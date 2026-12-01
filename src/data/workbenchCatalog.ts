@@ -1,5 +1,5 @@
-import { chapterCatalog } from './catalog.generated';
-import { masterclassCollection } from './masterclassData';
+import { chapterRoutes } from './routeCatalog.generated';
+import { masterclassIndex as masterclassCollection } from './masterclassIndex.generated';
 import type { WorkbenchToolId } from '../utils/workbenchToolRoutes';
 
 /** Shared facts for the interactive directory and its prerendered reading HTML. */
@@ -155,7 +155,7 @@ export const workbenchToolCatalog: WorkbenchToolData[] = [
     badge: 'Practice',
     number: '09',
     desc: 'View your saved lesson completion and take fixed practice quizzes with explanations. No professional credentials are awarded.',
-    features: [`${chapterCatalog.length}-lesson completion overview`, 'Knowledge quizzes & score diagnostics', 'Device-local practice results'],
+    features: [`${chapterRoutes.length}-lesson completion overview`, 'Knowledge quizzes & score diagnostics', 'Device-local practice results'],
     icon: 'Award',
     accentColor: 'var(--wb-ink)'
   },

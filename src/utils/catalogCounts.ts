@@ -1,3 +1,3 @@
-import { chapterCatalog, lectureCatalog } from '../data/catalog.generated';
-export const chapterCount = chapterCatalog.filter(c=>c.status==='published').length;
-export const lectureCount = lectureCatalog.length;
+import { chapterRoutes, masoodLectureCount } from '../data/routeCatalog.generated';
+export const chapterCount = chapterRoutes.filter(c=>c.status==='published').length;
+export const lectureCount = masoodLectureCount;

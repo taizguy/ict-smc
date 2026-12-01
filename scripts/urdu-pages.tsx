@@ -162,7 +162,57 @@ export function generateUrduPages(dist: string, routes: RouteMeta[]) {
   const urduCss = fs.readdirSync(path.join(dist, 'assets')).find(f => /^urdu-.*\.css$/.test(f));
   if (!urduCss) throw new Error('Missing emitted urdu-*.css asset');
   const urduCssLink = `<link rel="stylesheet" crossorigin href="/assets/${urduCss}">`;
-  const withUrduCss = (doc: string) => doc.includes(`/assets/${urduCss}`) ? doc : doc.replace('</head>', `  ${urduCssLink}\n  </head>`);
+  const bundlePath = path.resolve('outputs/practice-performance/latest/bundle.json');
+  const bundleChunks: { file: string; entry: boolean; imports: string[]; modules: { id: string }[] }[] =
+    fs.existsSync(bundlePath) ? JSON.parse(fs.readFileSync(bundlePath, 'utf8')) : [];
+  const bundleByFile = new Map(bundleChunks.map(c => [c.file, c]));
+  const urduPreloadsFor = (englishPath: string): string[] => {
+    const deferredKind = auditedReadingRoute(englishPath);
+    if (deferredKind && ['practice', 'chartlab', 'legacy-practice'].includes(deferredKind)) return [];
+    const markers = ['src/i18n/runtime/shared.json'];
+    const p = englishPath.replace(/\/?$/, '/');
+    const lessonMatch = p.match(/^\/learn\/([^/]+)\/$/);
+    if (p.startsWith('/curriculum/')) {
+      markers.push('src/i18n/runtime/curriculum-directory.json');
+    } else if (lessonMatch) {
+      markers.push('src/i18n/runtime/chapter-common.json', `src/i18n/runtime/lessons/${lessonMatch[1]}.json`);
+    } else if (p.startsWith('/tools/') || p.startsWith('/workbench/')) {
+      markers.push('src/i18n/runtime/tools.json');
+      if (p.startsWith('/tools/masterclass/')) markers.push('src/i18n/runtime/tools-masterclass.json');
+      else if (p.startsWith('/tools/glossary/') || p.startsWith('/tools/concepts/') || p.startsWith('/tools/compare/')) markers.push('src/i18n/runtime/tools-glossary.json');
+    } else if (p.startsWith('/articles/')) {
+      markers.push('src/i18n/runtime/articles.json');
+    } else if (p.startsWith('/masood/')) {
+      markers.push('src/i18n/runtime/masood.json');
+    } else if (/^\/(?:about|privacy|terms|contact|disclaimer|adsense)\//.test(p)) {
+      markers.push('src/i18n/runtime/publisher.json');
+    }
+    const files = new Set<string>();
+    const seen = new Set<string>();
+    const visit = (c: typeof bundleChunks[number] | undefined) => {
+      if (!c || seen.has(c.file)) return;
+      seen.add(c.file);
+      if (!c.entry && fs.existsSync(path.join(dist, c.file))) files.add(c.file);
+      c.imports.forEach(imp => visit(bundleByFile.get(imp)));
+    };
+    for (const c of bundleChunks) {
+      if (c.modules.some(m => {
+        const id = m.id.replace(/\\/g, '/');
+        return markers.some(marker => id.endsWith(marker));
+      })) visit(c);
+    }
+    return [...files];
+  };
+  const withUrduHeadAssets = (doc: string, englishPath?: string) => {
+    const tags: string[] = [];
+    if (!doc.includes(`/assets/${urduCss}`)) tags.push(urduCssLink);
+    if (englishPath) {
+      for (const file of urduPreloadsFor(englishPath)) {
+        if (!doc.includes(`/${file}`)) tags.push(`<link rel="modulepreload" crossorigin href="/${file}">`);
+      }
+    }
+    return tags.length ? doc.replace('</head>', `  ${tags.join('\n    ')}\n  </head>`) : doc;
+  };
   const available = new Set(routes.map(route => new URL(route.canonical).pathname));
   const missing = new Map<string, Set<string>>();
   const manifest = JSON.parse(fs.readFileSync(path.join(dist, 'seo-manifest.json'), 'utf8'));
@@ -191,11 +241,11 @@ export function generateUrduPages(dist: string, routes: RouteMeta[]) {
     const outputPath = path.posix.join('ur', route.outputPath);
     if(englishPath===SILVER_PATH) html=html.replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/i,`<script type="application/ld+json">${JSON.stringify(silverSchema('ur')).replace(/</g,'\\u003c')}</script>`);
     fs.mkdirSync(path.dirname(path.join(dist, outputPath)), { recursive: true });
-    fs.writeFileSync(path.join(dist, outputPath), withUrduCss(html));
+    fs.writeFileSync(path.join(dist, outputPath), withUrduHeadAssets(html, englishPath));
     if (!preview) fs.writeFileSync(sourcePath, addEnglishAlternates(source, englishPath, !route.isNoindex));
     manifest.push({ path: localizedHref(englishPath, 'ur'), outputPath, title: primaryGlossaryRoute(englishPath)?t(glossaryMetadata(englishPath,'ur').title,'ur',urdu):t(route.title, 'ur', urdu), description: primaryGlossaryRoute(englishPath)?t(glossaryMetadata(englishPath,'ur').description,'ur',urdu):t(route.description, 'ur', urdu), indexable: !preview && !route.isNoindex, locale: 'ur' });
   }
-  if (fs.existsSync(path.join(dist, '404.html'))) fs.writeFileSync(path.join(dist, 'ur/404.html'), withUrduCss(localizeHtml(fs.readFileSync(path.join(dist, '404.html'), 'utf8'), '/404.html', urdu, { preview: true, availablePaths: available })));
+  if (fs.existsSync(path.join(dist, '404.html'))) fs.writeFileSync(path.join(dist, 'ur/404.html'), withUrduHeadAssets(localizeHtml(fs.readFileSync(path.join(dist, '404.html'), 'utf8'), '/404.html', urdu, { preview: true, availablePaths: available })));
 
   // Standalone cover SVGs cannot inherit the document font. Embed the local Urdu face.
   const font = fs.readFileSync('public/fonts/noto-naskh-arabic.woff2').toString('base64');

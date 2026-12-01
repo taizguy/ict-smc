@@ -1,4 +1,3 @@
-import { currentDocumentHref } from '../i18n/navigation';
 import { ToolContentNotice } from './ToolContentNotice';
 import { ReviewedModelSource } from './ReviewedModelSource';
 import { GlossaryTopicLink } from './TopicLearningGuide';
@@ -145,36 +144,6 @@ export const ConceptExplorer: React.FC<ConceptExplorerProps> = ({
     }
     return sc.parentConceptId === selectedConceptId;
   });
-
-  // Client-side dynamic routing handlers
-  const handleSelectCategory = (catId: string) => {
-    if (typeof window !== 'undefined') {
-      const catObj = getCategoryBySlugOrId(catId);
-      const targetPath = catId === 'all' ? getGlossaryRootPath() : getGlossaryCategoryPath(catObj?.slug || catId);
-      window.location.assign(currentDocumentHref(targetPath));
-    }
-  };
-
-  const handleSelectConcept = (conceptId: string) => {
-    const mapping = getConceptBySlugOrId(conceptId);
-    const catObj = getCategoryBySlugOrId(mapping?.category || selectedCategory);
-    const catSlug = catObj?.slug || 'foundations';
-    const conceptSlug = mapping?.slug || conceptId.replace(/_/g, '-');
-    const targetPath = getGlossaryConceptPath(conceptSlug, catSlug);
-
-    if (typeof window !== 'undefined') {
-      window.location.assign(currentDocumentHref(targetPath));
-    }
-
-  };
-
-  const handleSelectSubConcept = (subConcept: DeepSubConceptInfo) => {
-    const targetPath = getGlossarySubConceptPath(subConcept.categorySlug, subConcept.slug);
-
-    if (typeof window !== 'undefined') {
-      window.location.assign(currentDocumentHref(targetPath));
-    }
-  };
 
   // Determine current active SEO metadata
   let dynamicTitle = 'ICT & SMC Institutional Concepts Glossary & Reference | LearnSMC';

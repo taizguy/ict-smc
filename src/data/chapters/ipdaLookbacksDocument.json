@@ -1,0 +1,186 @@
+{
+  "h1": "IPDA Lookbacks: 20, 40 and 60 Days",
+  "seoTitle": "IPDA Data Ranges (20, 40 & 60 Days): Lookbacks, Quarterly Shifts & Open Float",
+  "metaDescription": "Master ICT IPDA 20-, 40-, and 60-day lookback ranges: rolling windows vs. calendar quarters, casting forward Open Float, Month 5 allocation math, and verified risk boundaries.",
+  "quickAnswer": "IPDA lookbacks (20, 40, and 60 completed trading days) define nested short-term (~1 month), intermediate (~2 months), and quarterly (~3 months) dealing ranges on the Daily chart. Traders anchor to a stated date—such as the first trading day of a newly closed month—mark the highest high, lowest low, and 50% equilibrium inside each window, and cast those reference boundaries forward while keeping observed prices separate from inferred order pools.",
+  "takeaways": [
+    "20, 40, and 60 trading-day windows correspond roughly to 1, 2, and 3 trading months—always count completed trading sessions, exclude the incomplete live bar, and state your broker/exchange calendar.",
+    "Quarterly shifts do not always fall cleanly on March, June, September, or December calendar boundaries; record candidate shifts before revealing later bars and log delayed or failed examples too.",
+    "Open Float describes potential resting liquidity around 20/40/60-day highs and lows—remember that OHLC charts record traded prices, not visible pending order books.",
+    "In Month 5 position sizing, a percentage applied to an allocated sleeve is NOT the same as that percentage of total account equity—always compute cash risk against the true whole-account denominator."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "What 20, 40, and 60 Trading Days Measure (Beginner Overview)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When you stare at a Daily chart with five years of candles, how far back should you look to find meaningful swing highs, swing lows, and Fair Value Gaps? In Core Content Month 5, ICT organizes that lookback into three nested trading-day windows: 20 days (roughly one trading month), 40 days (roughly two months), and 60 days (roughly one full quarter)."
+        },
+        {
+          "type": "definition",
+          "name": "IPDA Data Ranges (20 / 40 / 60 Days)",
+          "kind": "definition",
+          "text": "Three nested Daily-chart lookback intervals—20, 40, and 60 completed trading sessions prior to a chosen anchor date—used to locate historical highs, lows, unmitigated imbalances, and 50% Equilibrium partitions."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Lookback Window", "Approximate Calendar Span", "Primary Analytical Focus", "Typical Pairing"],
+            ["20 Trading Days", "~1 Trading Month (4 weeks)", "Immediate dealing range, nearest PD arrays, short-term BSL/SSL", "Intraday & short-term swings"],
+            ["40 Trading Days", "~2 Trading Months (8 weeks)", "Intermediate structural extremes & mid-quarter retracements", "Multi-day swing framing"],
+            ["60 Trading Days", "~1 Quarter (3 trading months)", "Macro high/low extremes, quarterly shift context & open float", "Position & quarterly macro bias"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "clock",
+      "title": "The 20-Day IPDA Data Range Framework",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A 20-day lookback is a selected research window. State its anchor, trading calendar and whether the current incomplete day is excluded. Mark the high, low and candidate prior references using only data available at that point."
+        },
+        {
+          "type": "paragraph",
+          "text": "The midpoint partitions that chosen range into premium and discount. It is not an inventory measurement or a reason price must reverse. Rolling the window or selecting a different anchor changes the references and must be recorded."
+        },
+        {
+          "type": "callout",
+          "text": "Feed & Calendar Note: A 5-day-per-week Futures/Equity feed counts ~20 sessions per month, whereas a Spot FX feed that prints tiny Sunday opening candles adds ~4 extra bars per month unless Sunday bars are excluded or merged."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "compass",
+      "title": "Quarterly Shifts Are Not a Fixed Calendar",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ICT’s quarterly-shift discussion is a framework for studying changes in delivery over time. The reviewed IPDA lesson explicitly notes that shifts do not always coincide with March, June, September or December. Calendar quarters and a selected rolling observation window are different references."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mark a candidate shift using information available on that date. Record the chosen swing, displacement and invalidation before revealing later prices. Include continuation, delayed and failed examples. Neither the name nor a selected historical chart establishes a reversal every 90–120 days or a 500–1,000 pip outcome."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "activity",
+      "title": "Define the Rolling Lookback Precisely & Cast Forward",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 20-, 40- and 60-trading-day lookbacks are nested research windows used in this teaching framework. They are not six calendar months. State the anchor date, trading calendar and treatment of the current incomplete session."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a selected window, record the highest high, lowest low and midpoint. Premium and discount describe price relative to that selected range; a different anchor can produce a different classification. Being below a midpoint alone does not prove accumulation or supply a long entry. Compare the same rule across unseen data rather than choosing the best-looking window afterward."
+        },
+        {
+          "type": "formula",
+          "name": "Nested Lookback Range & Midpoint",
+          "kind": "formula",
+          "text": "Equilibrium (k-day) = Low(k) + 0.50 × [High(k) − Low(k)], for k ∈ {20, 40, 60} completed trading days left of the anchor; cast forward 20/40/60 sessions to track how future price interacts with those boundaries."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "bar-chart",
+      "title": "Observed Prices vs. Inferred Orders (Open Float)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Open float is used in these lessons to discuss potential resting interest around selected highs and lows. The chart shows traded prices; it does not reveal every pending order, trader identity or a measurable threshold at which institutions must launch a move."
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep the observation separate from the interpretation: a range boundary and its breach can be measured. Calling that sequence institutional accumulation or a deliberate stop hunt is a model interpretation. Identify what additional order-book or execution data would be needed to test a stronger claim."
+        },
+        {
+          "type": "paragraph",
+          "text": "Consider a synthetic EUR/USD numerical study (invented levels): anchored on the first trading day of the month, the 20-day range spans 1.0800–1.1000 (EQ 1.0900), the 40-day range spans 1.0760–1.1040 (EQ 1.0900), and the 60-day range spans 1.0720–1.1120 (EQ 1.0920). At 1.0870, price sits in Discount across all three nested horizons—supplying clear spatial context without claiming a guaranteed bounce."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "sliders",
+      "title": "3D Nested Lookbacks & Interactive IPDA + Sleeve-Risk Calculator",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Inspect the 3D nested 20/40/60-day horizon stage, test the 4-step Anchor-to-Cast-Forward workflow, and calculate nested Equilibrium zones alongside Month 5 sleeve-vs.-whole-account risk math below."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "trending-up",
+      "title": "Allocation, Position Sizing and Exit Uncertainty",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Match the invalidation and holding period to the chosen research model. A one-tick buffer outside a monthly swing is not a universal stop rule. Wider stops, correlated positions, contract increments, gaps and financing costs change exposure."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Month 5 money-management example discusses an allocation within capital. A percentage applied to an allocated portion is not the same as that percentage of the whole account. State the denominator, combine simultaneous risk and calculate the potential cash loss before sizing. A stop order does not guarantee the planned exit price."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Account Equity", "Allocated Sleeve", "Risk % of Sleeve", "Cash Risk ($)", "True % of Whole Account"],
+            ["$100,000", "25% ($25,000)", "2.0%", "$500", "0.50%"],
+            ["$100,000", "50% ($50,000)", "2.0%", "$1,000", "1.00%"],
+            ["$100,000", "100% ($100,000)", "2.0%", "$2,000", "2.00%"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "check-square",
+      "title": "IPDA Lookback Checklist & FAQs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confirm every anchor, calendar, and risk-denominator gate below before logging a multi-week study."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What are the 20, 40, and 60-day IPDA data ranges?",
+      "answer": "They are nested Daily-chart lookback windows covering 20, 40, and 60 completed trading sessions (roughly 1, 2, and 3 trading months) used to locate recent swing highs, swing lows, Fair Value Gaps, and 50% Equilibrium."
+    },
+    {
+      "question": "How do you anchor the 20/40/60-day lookback?",
+      "answer": "Select a consistent anchor—commonly the first trading day of a newly closed month—exclude the incomplete current session, count back 20, 40, and 60 completed trading days to mark range extremes, and cast those levels forward over the upcoming sessions."
+    },
+    {
+      "question": "Do ICT Quarterly Shifts always happen in March, June, September, and December?",
+      "answer": "No. While calendar quarters fall in those months, ICT explicitly notes that delivery shifts do not always align neatly with fixed calendar dates; rolling observation windows and calendar quarters are distinct references."
+    },
+    {
+      "question": "What is Open Float in ICT?",
+      "answer": "Open Float refers to potential resting buy-stop and sell-stop liquidity clustered above major highs and below major lows within the active 20/40/60-day horizon. Remember that OHLC candles show traded prices, not visible pending order books."
+    },
+    {
+      "question": "Why does Sunday-candle data affect a 20/40/60-bar lookback on Forex charts?",
+      "answer": "If a Spot FX broker prints a separate 1–2 hour Sunday candle, counting 20 chart bars actually spans fewer than 20 full trading days. Use consistent trading-session counting across a fixed feed."
+    },
+    {
+      "question": "What is the Month 5 allocation-denominator mistake in position sizing?",
+      "answer": "Risking 2% of an allocated 25% sleeve ($500 on a $100,000 account) is only 0.50% of total account equity—not 2% of the whole account. Always state your denominator, include correlated open risk, and allow for overnight gap slippage."
+    }
+  ]
+}

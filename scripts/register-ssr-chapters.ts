@@ -4,6 +4,9 @@ import { registerLegacyChapterSupport } from '../src/components/legacyChapterSup
 import { registerChapterWidgets } from '../src/components/chapterWidgetsRegistry';
 import { ChapterQuiz } from '../src/components/ChapterQuiz';
 import { DeliveryLessonFigure } from '../src/components/DeliveryLessonFigure';
+import { DeliveryLessonSupport } from '../src/components/DeliveryLessonSupport';
+import { deliverySupport } from '../src/data/chapters/deliverySupport';
+import { registerDeliverySupport } from '../src/data/chapters/deliverySupportLoader';
 import { Mentorship2025Replay } from '../src/components/Mentorship2025Replay';
 import { ChapterDiagram } from '../src/components/ChapterDiagram';
 import { TopicLearningGuide } from '../src/components/TopicLearningGuide';
@@ -114,6 +117,16 @@ import { AsianLondonContent, AsianLondonRelatedLinks } from '../src/components/A
 import { asianLondonDates, asianLondonDocument } from '../src/data/chapters/asianLondonLesson';
 import { NyLunchAfternoonContent, NyLunchAfternoonRelatedLinks } from '../src/components/NyLunchAfternoonContent';
 import { nyLunchAfternoonDates, nyLunchAfternoonDocument } from '../src/data/chapters/nyLunchAfternoonLesson';
+import { TopDownAnalysisContent, TopDownAnalysisRelatedLinks } from '../src/components/TopDownAnalysisContent';
+import { topDownAnalysisDates, topDownAnalysisDocument } from '../src/data/chapters/topDownAnalysisLesson';
+import { DailyBiasContent, DailyBiasRelatedLinks } from '../src/components/DailyBiasContent';
+import { dailyBiasDates, dailyBiasDocument } from '../src/data/chapters/dailyBiasLesson';
+import { TimeframeSelectionContent, TimeframeSelectionRelatedLinks } from '../src/components/TimeframeSelectionContent';
+import { timeframeSelectionDates, timeframeSelectionDocument } from '../src/data/chapters/timeframeSelectionLesson';
+import { IpdaLookbacksContent, IpdaLookbacksRelatedLinks } from '../src/components/IpdaLookbacksContent';
+import { ipdaLookbacksDates, ipdaLookbacksDocument } from '../src/data/chapters/ipdaLookbacksLesson';
+import { ChainOfCustodyContent, ChainOfCustodyRelatedLinks } from '../src/components/ChainOfCustodyContent';
+import { chainOfCustodyDates, chainOfCustodyDocument } from '../src/data/chapters/chainOfCustodyLesson';
 
 registerLegacyChapterSupport({
   getChapter: (id) => textbookChapters.find((c) => c.id === id),
@@ -131,9 +144,12 @@ registerLegacyChapterSupport({
   getDiagramSteps: (id) => chapterDiagrams[id === 28 ? 32 : id]?.steps ?? [],
 });
 
+registerDeliverySupport(deliverySupport);
+
 registerChapterWidgets({
   ChapterQuiz,
   DeliveryLessonFigure,
+  DeliveryLessonSupport,
   Mentorship2025Replay,
   AlchemyIntent,
   AlchemyRisk,
@@ -555,4 +571,59 @@ registerChapterModule(61, {
     stableAnchor: sec.anchorId ?? (sec.number === 14 ? 'ny-lunch-afternoon-faq' : `rr-section-${i}`),
   })),
   quickAnswer: nyLunchAfternoonDocument.quickAnswer,
+});
+registerChapterModule(22, {
+  Content: TopDownAnalysisContent,
+  RelatedLinks: TopDownAnalysisRelatedLinks,
+  dates: topDownAnalysisDates,
+  tocSections: topDownAnalysisDocument.sections.map((sec, i) => ({
+    id: `22.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.number === 8 ? 'top-down-analysis-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: topDownAnalysisDocument.quickAnswer,
+});
+registerChapterModule(1052, {
+  Content: DailyBiasContent,
+  RelatedLinks: DailyBiasRelatedLinks,
+  dates: dailyBiasDates,
+  tocSections: dailyBiasDocument.sections.map((sec, i) => ({
+    id: `1052.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.number === 7 ? 'daily-bias-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: dailyBiasDocument.quickAnswer,
+});
+registerChapterModule(39, {
+  Content: TimeframeSelectionContent,
+  RelatedLinks: TimeframeSelectionRelatedLinks,
+  dates: timeframeSelectionDates,
+  tocSections: timeframeSelectionDocument.sections.map((sec, i) => ({
+    id: `39.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.number === 7 ? 'timeframe-selection-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: timeframeSelectionDocument.quickAnswer,
+});
+registerChapterModule(41, {
+  Content: IpdaLookbacksContent,
+  RelatedLinks: IpdaLookbacksRelatedLinks,
+  dates: ipdaLookbacksDates,
+  tocSections: ipdaLookbacksDocument.sections.map((sec, i) => ({
+    id: `41.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.number === 8 ? 'ipda-lookbacks-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: ipdaLookbacksDocument.quickAnswer,
+});
+registerChapterModule(66, {
+  Content: ChainOfCustodyContent,
+  RelatedLinks: ChainOfCustodyRelatedLinks,
+  dates: chainOfCustodyDates,
+  tocSections: chainOfCustodyDocument.sections.map((sec, i) => ({
+    id: `66.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: sec.number === 9 ? 'chain-of-custody-faq' : `rr-section-${i}`,
+  })),
+  quickAnswer: chainOfCustodyDocument.quickAnswer,
 });

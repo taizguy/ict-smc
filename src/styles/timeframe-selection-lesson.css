@@ -1,0 +1,375 @@
+/* Chapter 53 (ID 39) — Timeframe Selection: Higher-Timeframe Context */
+.tfs-document {
+  --tfs-ink: var(--rr-ink);
+  --tfs-muted: var(--rr-muted);
+  --tfs-border: var(--rr-line);
+  --tfs-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --tfs-accent: #0284c7;
+  --tfs-cyan: #0891b2;
+  --tfs-emerald: #059669;
+  --tfs-crimson: #e11d48;
+  --tfs-amber: #d97706;
+}
+
+html[data-theme='dark'] .tfs-document {
+  --tfs-accent: #38bdf8;
+  --tfs-cyan: #22d3ee;
+  --tfs-emerald: #34d399;
+  --tfs-crimson: #fb7185;
+  --tfs-amber: #fbbf24;
+}
+
+.tfs-document h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .tfs-document h2 {
+    font-size: 28px;
+  }
+}
+
+.tfs-document h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+html:lang(ur) .tfs-document h2,
+html:lang(ur) .tfs-document h3 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.tfs-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--tfs-ink);
+}
+
+.tfs-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tfs-accent) 13%, transparent);
+  color: var(--tfs-accent);
+  flex-shrink: 0;
+}
+
+.tfs-callout {
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid var(--tfs-border);
+  border-inline-start: 4px solid var(--tfs-accent);
+  background: var(--tfs-surface);
+  margin-block: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--tfs-ink);
+}
+
+.tfs-toc {
+  margin-block: 1.5rem 2rem;
+  border: 1px solid var(--tfs-border);
+  border-radius: 10px;
+  background: var(--tfs-surface);
+}
+
+.tfs-toc summary {
+  cursor: pointer;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--tfs-ink);
+}
+
+.tfs-toc-list {
+  margin: 0;
+  padding: 0 1.25rem 1rem;
+  padding-inline-start: 2.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.45rem 1.2rem;
+  font-size: 0.92rem;
+}
+
+.tfs-toc-list a {
+  color: var(--tfs-muted);
+  text-decoration: none;
+}
+
+.tfs-toc-list a:hover {
+  color: var(--tfs-accent);
+  text-decoration: underline;
+}
+
+.tfs-table-wrap {
+  overflow-x: auto;
+  margin-block: 1.25rem 1.5rem;
+  border: 1px solid var(--tfs-border);
+  border-radius: 10px;
+}
+
+.tfs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.tfs-table th,
+.tfs-table td {
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid var(--tfs-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.tfs-table th {
+  background: var(--tfs-surface);
+  font-weight: 600;
+  color: var(--tfs-ink);
+}
+
+.tfs-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.tfs-table .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tfs-card {
+  border: 1px solid var(--tfs-border);
+  border-radius: 12px;
+  background: var(--tfs-surface);
+  padding: 1rem;
+  margin-block: 1.35rem 1.75rem;
+}
+
+.tfs-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.tfs-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 650;
+  font-size: 0.98rem;
+  color: var(--tfs-ink);
+}
+
+.tfs-badge {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  border: 1px solid var(--tfs-border);
+  background: var(--rr-paper);
+  color: var(--tfs-muted);
+}
+
+.tfs-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tfs-document .tfs-btn,
+.tfs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--tfs-border);
+  background: var(--rr-paper);
+  color: var(--tfs-ink);
+  cursor: pointer;
+}
+
+.tfs-document .tfs-btn:focus-visible,
+.tfs-btn:focus-visible {
+  outline: 2px solid var(--tfs-accent);
+  outline-offset: 2px;
+}
+
+.tfs-document .tfs-btn.is-active,
+.tfs-document .tfs-btn.is-primary,
+.tfs-btn.is-active,
+.tfs-btn.is-primary {
+  background-color: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+
+.tfs-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+html:lang(ur) .tfs-svg {
+  direction: ltr;
+}
+
+.tfs-svg text {
+  font-family: var(--font-sans);
+}
+
+.tfs-svg .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tfs-canvas-host {
+  width: 100%;
+  min-height: 276px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--tfs-border);
+  background: color-mix(in srgb, var(--tfs-ink) 3%, var(--rr-paper));
+}
+
+.tfs-caption {
+  margin-top: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--tfs-muted);
+}
+
+.tfs-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.tfs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--tfs-muted);
+}
+
+.tfs-field input,
+.tfs-field select {
+  padding: 0.48rem 0.62rem;
+  border-radius: 8px;
+  border: 1px solid var(--tfs-border);
+  background: var(--rr-paper);
+  color: var(--tfs-ink);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+}
+
+.tfs-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.65rem;
+}
+
+.tfs-metric {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--tfs-border);
+  background: var(--rr-paper);
+}
+
+.tfs-metric-label {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  color: var(--tfs-muted);
+}
+
+.tfs-metric-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--tfs-ink);
+  margin-top: 0.18rem;
+}
+
+.tfs-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tfs-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--tfs-border);
+  background: var(--rr-paper);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--tfs-ink);
+}
+
+.tfs-meter-track {
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tfs-ink) 10%, transparent);
+  overflow: hidden;
+  margin-top: 0.75rem;
+}
+
+.tfs-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--tfs-emerald);
+  transition: width 0.25s ease;
+}
+
+.tfs-stage-desc {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--tfs-border);
+  background: var(--rr-paper);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--tfs-ink);
+}
+
+.tfs-stage-desc strong {
+  display: block;
+  margin-bottom: 0.22rem;
+  font-size: 0.94rem;
+}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" dir="ltr" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <script>
@@ -14,7 +14,7 @@
         // Only parity-verified generated routes may keep their reading view visible.
         html.dataset.appStartup = html.dataset.readingEnhancement === 'true' ? 'enhancing' : 'loading';
         window.setTimeout(function () {
-          if (html.dataset.appStartup === 'loading' || html.dataset.appStartup === 'enhancing') {
+          if ((html.dataset.appStartup === 'loading' || html.dataset.appStartup === 'enhancing') && html.dataset.practiceEnhancement !== 'waiting') {
             html.dataset.appStartup = 'fallback';
             window.dispatchEvent(new Event('learnsmc:startup-timeout'));
           }

@@ -1,6 +1,5 @@
 import { useTranslation } from '../i18n/TranslationProvider';
 import { matchesSearch as matchesLocalizedSearch } from '../i18n/search';
-import { currentDocumentHref } from '../i18n/navigation';
 import { useToolStorage, isBooleanRecord } from '../hooks/useToolStorage';
 import { ToolContentNotice } from './ToolContentNotice';
 import { ReviewedModelSource } from './ReviewedModelSource';
@@ -46,7 +45,7 @@ export const MasterclassWorkbench: React.FC<MasterclassWorkbenchProps> = ({
   initialCategory,
   initialModuleSlug,
   initialSubTab = 'blueprint',
-  onNavigateUrl
+  onNavigateUrl: _onNavigateUrl
 }) => {
   const { t: translateSearch } = useTranslation();
   const normalizedCategory = initialCategory === 'algorithmic_signatures' ? 'masterclass_34' : initialCategory;
@@ -79,33 +78,6 @@ export const MasterclassWorkbench: React.FC<MasterclassWorkbenchProps> = ({
   }, [initialModuleSlug]);
 
   const activeItem = masterclassCollection.find(m => m.id === selectedId) || masterclassCollection[0];
-
-  const updateUrl = (item: MasterclassItem, cat: string) => {
-    const targetUrl = getMasterclassUrl(item);
-
-    if (onNavigateUrl) {
-      onNavigateUrl(targetUrl);
-    } else if (typeof window !== 'undefined' && window.location.pathname !== currentDocumentHref(targetUrl)) {
-      window.location.assign(currentDocumentHref(targetUrl));
-    }
-  };
-
-  const handleSelectMasterclass = (item: MasterclassItem) => {
-    updateUrl(item, selectedCategory);
-  };
-
-  const handleSelectCategory = (catId: string) => {
-    const catMeta = MASTERCLASS_CATEGORIES.find(c => c.id === catId);
-    const targetUrl = catId === 'all' 
-      ? '/tools/masterclass/' 
-      : `/tools/masterclass/${catMeta?.slug || catId}/`;
-    
-    if (onNavigateUrl) {
-      onNavigateUrl(targetUrl);
-    } else if (typeof window !== 'undefined' && window.location.pathname !== currentDocumentHref(targetUrl)) {
-      window.location.assign(currentDocumentHref(targetUrl));
-    }
-  };
 
   const filteredItems = masterclassCollection.filter(item => {
     const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory || (selectedCategory === 'masterclass_34' && item.category === 'algorithmic_signatures');

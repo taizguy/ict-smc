@@ -36,6 +36,11 @@ import {tradingSessionsTranslations} from '../data/chapters/tradingSessionsTrans
 import {killZonesTranslations} from '../data/chapters/killZonesTranslations';
 import {asianLondonTranslations} from '../data/chapters/asianLondonTranslations';
 import {nyLunchAfternoonTranslations} from '../data/chapters/nyLunchAfternoonTranslations';
+import {topDownAnalysisTranslations} from '../data/chapters/topDownAnalysisTranslations';
+import {dailyBiasTranslations} from '../data/chapters/dailyBiasTranslations';
+import {timeframeSelectionTranslations} from '../data/chapters/timeframeSelectionTranslations';
+import {ipdaLookbacksTranslations} from '../data/chapters/ipdaLookbacksTranslations';
+import {chainOfCustodyTranslations} from '../data/chapters/chainOfCustodyTranslations';
 import {priceMovementTranslations} from '../data/chapters/priceMovementTranslations';
 import {curriculumHubUrdu} from '../data/curriculumHubContent';
 import {curriculumPhase1Urdu} from '../data/curriculumPhase1Urdu';
@@ -383,6 +388,16 @@ Object.assign(urdu,Object.fromEntries(Object.entries(killZonesTranslations).filt
 Object.assign(urdu,Object.fromEntries(Object.entries(asianLondonTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu,Object.fromEntries(Object.entries(nyLunchAfternoonTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(topDownAnalysisTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(dailyBiasTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(timeframeSelectionTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(ipdaLookbacksTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(chainOfCustodyTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu, {
   'Order Blocks: Boundaries and Mitigation': 'آرڈر بلاکس: حدود اور مٹیگیشن',

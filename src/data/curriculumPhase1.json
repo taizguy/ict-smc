@@ -816,6 +816,7 @@
       "Connect higher-timeframe context with an intraday observation and entry rule, compare conflicting references and keep bias separate from the entry trigger.",
       "بڑے ٹائم فریم کے تناظر کو انٹراڈے مشاہدے اور انٹری کے اصول سے جوڑیں، متضاد حوالے سمجھیں اور بائس اور ٹرگر کے درمیان واضح فرق رکھیں۔"
     ],
+    "primaryKeyword": "ict top down analysis",
     "status": "published"
   },
   {
@@ -828,11 +829,11 @@
       "ڈیلی بائس: سمت کا منصوبہ بنانا"
     ],
     "description": [
-      "Building a directional daily-bias plan from stated chart references.",
-      "چارٹ کے واضح حوالوں سے ڈیلی بائس اور سمت کا منصوبہ بنانا۔"
+      "Learn how to build a conditional daily bias plan: evaluate PDH/PDL sweeps vs. body-close acceptance, map Draw on Liquidity, and set exact invalidation.",
+      "مشروط ڈیلی بائس منصوبہ بنانا سیکھیں: PDH/PDL سویپ بمقابلہ باڈی کلوز قبولیت، ڈرا آن لیکویڈیٹی اور واضح انویلیڈیشن حدود طے کریں۔"
     ],
     "primaryKeyword": "daily bias trading",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 39,
@@ -847,6 +848,7 @@
       "Choose a consistent timeframe hierarchy, compare higher-timeframe references with local patterns and avoid changing scale only to justify a desired trade.",
       "ٹائم فریمز کی مستقل ترتیب منتخب کریں، بڑے حوالوں اور چھوٹے پیٹرنز کا فرق دیکھیں اور محض پسندیدہ ٹریڈ درست ثابت کرنے کے لیے پیمانہ نہ بدلیں۔"
     ],
+    "primaryKeyword": "ict timeframe selection",
     "status": "published"
   },
   {
@@ -862,6 +864,7 @@
       "Compare 20-, 40- and 60-day lookback conventions, distinguish rolling windows from calendar quarters and retain the position-risk context of each study.",
       "20، 40 اور 60 دن کے لک بیک اصولوں کا موازنہ کریں، رولنگ ونڈو اور کیلنڈر سہ ماہی الگ رکھیں اور ہر مطالعے میں پوزیشن رسک کا تناظر برقرار رکھیں۔"
     ],
+    "primaryKeyword": "ipda data ranges 20 40 60",
     "status": "published"
   },
   {
@@ -877,6 +880,7 @@
       "Follow a daily reference into intraday observations, record when information becomes available and test alternative paths before assigning a narrative.",
       "مقررہ روزانہ حوالے سے چھوٹے ٹائم فریم کے مشاہدے تک ترتیب دیکھیں، معلومات معلوم ہونے کا وقت لکھیں اور کہانی بنانے سے پہلے متبادل راستے پرکھیں۔"
     ],
+    "primaryKeyword": "ict chain of custody",
     "status": "published"
   },
   {

@@ -146,10 +146,14 @@ export const SearchModal: React.FC<SearchModalProps> = ({
               </div>
               <div className="space-y-1.5">
                 {filteredConcepts.map((c) => (
-                  <button
+                  <a
                     key={c.id}
-                    onClick={() => {
-                      onSelectConcept(c.id);
+                    href={href(c.path)}
+                    onClick={(e) => {
+                      if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        onSelectConcept(c.id);
+                      }
                       onClose();
                     }}
                     className="w-full p-3 rounded-xl bg-ink/[0.02] hover:bg-ink/[0.06] border border-ink/[0.05] hover:border-ink/[0.12] text-left transition-[color,background-color,border-color,box-shadow,opacity,transform] flex items-center justify-between gap-3 group cursor-pointer"
@@ -168,7 +172,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                       </p>
                     </div>
                     <ArrowRight className="w-4 h-4 text-ink-muted group-hover:text-ink group-hover:translate-x-0.5 transition-[color,background-color,border-color,box-shadow,opacity,transform] shrink-0" />
-                  </button>
+                  </a>
                 ))}
               </div>
             </div>
@@ -189,10 +193,14 @@ export const SearchModal: React.FC<SearchModalProps> = ({
               </div>
               <div className="space-y-1.5">
                 {filteredChapters.map((ch) => (
-                  <button
+                  <a
                     key={ch.id}
-                    onClick={() => {
-                      onSelectChapter(ch.id, ch.slug);
+                    href={href(`/learn/${ch.slug}/`)}
+                    onClick={(e) => {
+                      if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        onSelectChapter(ch.id, ch.slug);
+                      }
                       onClose();
                     }}
                     className="w-full p-3 rounded-xl bg-ink/[0.02] hover:bg-ink/[0.06] border border-ink/[0.05] hover:border-ink/[0.12] text-left transition-[color,background-color,border-color,box-shadow,opacity,transform] flex items-center justify-between gap-3 group cursor-pointer"
@@ -211,7 +219,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                       </p>
                     </div>
                     <ArrowRight className="w-4 h-4 text-ink-muted group-hover:text-ink group-hover:translate-x-0.5 transition-[color,background-color,border-color,box-shadow,opacity,transform] shrink-0" />
-                  </button>
+                  </a>
                 ))}
               </div>
             </div>

@@ -1,12 +1,25 @@
+import { useEffect, useState } from 'react';
 import { hasMentorship2026Edition, mentorship2026Related, mentorship2026Hub } from '../utils/deliveryEdition';
 import {hasMentorship2025Edition,mentorship2025Ids} from '../data/chapters/mentorship2025Visuals';
-import { deliverySupport, deliverySupportLabels, deliveryLinkReasons } from '../data/chapters/deliverySupport';
+import { deliverySupportLabels, deliveryLinkReasons, type DeliverySupport } from '../data/chapters/deliverySupportLabels';
+import { getRegisteredDeliverySupport, loadChapterSupport } from '../data/chapters/deliverySupportLoader';
 import { allChapterMeta as textbookChapters } from '../data/catalog.generated';
 import { useTranslation } from '../i18n/TranslationProvider';
 import { currentDocumentHref } from '../i18n/navigation';
 
 export function DeliveryLessonSupport({ chapterId, section }: { chapterId: number; section: 'comparison' | 'faq' | 'links' }) {
   const { t } = useTranslation();
+  const [content, setContent] = useState<DeliverySupport | undefined>(() => getRegisteredDeliverySupport(chapterId));
+  useEffect(() => {
+    const sync = getRegisteredDeliverySupport(chapterId);
+    setContent(sync);
+    if (sync || section === 'links') return;
+    let active = true;
+    void loadChapterSupport(chapterId).then(loaded => {
+      if (active) setContent(loaded);
+    });
+    return () => { active = false; };
+  }, [chapterId, section]);
   const is2026=hasMentorship2026Edition(chapterId);
   const is2025=hasMentorship2025Edition(chapterId);
   const position=mentorship2025Ids.indexOf(chapterId);
@@ -14,9 +27,8 @@ export function DeliveryLessonSupport({ chapterId, section }: { chapterId: numbe
   const nextIds=is2026?mentorship2026Related[chapterId]:is2025?[...new Set([mentorship2025Ids[position+1],...related[chapterId]].filter((id):id is number=>id!==undefined))]:[13,14,15,16,33];
   const workshops:Record<number,string>={24:'/tools/masterclass/opening-ranges/five-opening-ranges/',58:'/tools/masterclass/opening-ranges/five-opening-ranges/',25:'/tools/masterclass/entry-models/first-presentation-fvg/',26:'/tools/masterclass/core-masterclasses/smt-masterclass/',53:'/tools/masterclass/entry-models/venom-model/',59:'/tools/masterclass/pd-arrays/suspension-block/',60:'/tools/masterclass/pd-arrays/rejection-block/'};
   const glossary:Record<number,string>={24:'trade-models/nasdaq-session-open',58:'imbalances/opening-gap-matrix',25:'imbalances/fair-value-gap',26:'trade-models/smt-divergence',53:'trade-models/ict-venom-model',59:'order-blocks/suspension-block',60:'liquidity/buy-side-liquidity',61:'time-and-sessions/intraday-macro-continuum',62:'liquidity/event-volatility-hrlr'};
-  const content = deliverySupport[chapterId];
-  if (!content) return null;
-  if (section === 'comparison') return <section className="delivery-reference" id="delivery-comparison">
+  if (section !== 'links' && !content) return null;
+  if (section === 'comparison' && content) return <section className="delivery-reference" id="delivery-comparison">
     <h2>{t(content.heading)}</h2>
     <div className="delivery-table-scroll" role="region" aria-label={t(content.heading)} tabIndex={0}>
       <table><caption>{t(chapterId===49?'Measurements from the May 14 source chart':content.heading)}</caption><thead><tr>{content.columns.map(label => <th scope="col" key={label}>{t(label)}</th>)}</tr></thead>
@@ -24,7 +36,7 @@ export function DeliveryLessonSupport({ chapterId, section }: { chapterId: numbe
       </table>
     </div><p>{t(content.note)}</p>
   </section>;
-  if (section === 'faq') return <section className="delivery-reference delivery-faq" id="delivery-faq">
+  if (section === 'faq' && content) return <section className="delivery-reference delivery-faq" id="delivery-faq">
     <h2>{t(deliverySupportLabels.faq)}</h2>
     {content.faqs.map(item => <details key={item.question}><summary>{t(item.question)}</summary><div><p>{t(item.answer)}</p></div></details>)}
   </section>;

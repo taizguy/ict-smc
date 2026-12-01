@@ -26,7 +26,7 @@ export interface LoadedChapterModule {
 }
 
 export const REBUILT_CONTENT_CHAPTER_IDS = new Set([
-  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 19, 33, 36, 45, 53, 55, 56, 57, 59, 60, 61, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1038, 1039, 1064,
+  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 19, 22, 33, 36, 39, 41, 45, 53, 55, 56, 57, 59, 60, 61, 66, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1038, 1039, 1052, 1064,
 ]);
 
 const registry = new Map<number, LoadedChapterModule>();
@@ -1095,6 +1095,137 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             ),
             interpretation: 'These lessons distinguish measured post-10:00 swings, 12:00–13:30 lunch windows, 15:50 ET MOC rules, and synthetic 100–124 continuation scenarios from live execution or assured reversals. Always predefine intraday expiry rules.',
           },
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 22: {
+        const [{ TopDownAnalysisContent, TopDownAnalysisRelatedLinks }, { topDownAnalysisDates, topDownAnalysisDocument, topDownAnalysisSources, topDownAnalysisQuizzes }] =
+          await Promise.all([
+            import('./TopDownAnalysisContent'),
+            import('../data/chapters/topDownAnalysisLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: TopDownAnalysisContent,
+          RelatedLinks: TopDownAnalysisRelatedLinks,
+          dates: topDownAnalysisDates,
+          tocSections: topDownAnalysisDocument.sections.map((sec, i) => ({
+            id: `22.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.number === 8 ? 'top-down-analysis-faq' : `rr-section-${i}`,
+          })),
+          quickAnswer: topDownAnalysisDocument.quickAnswer,
+          review: {
+            sources: [r[5], r[22], r[26], r[41], ...topDownAnalysisSources].filter(
+              (s, i, a) => a.findIndex((x) => x.url === s.url) === i,
+            ),
+            interpretation: 'All synthetic NQ dealing ranges, ERL/IRL diagrams, 3D multi-timeframe stacks, and cost-adjusted R:R examples are educational studies, not live quotes or trading promises. Always keep entry variants and execution costs separated.',
+          },
+          quizzes: mapQuiz(topDownAnalysisQuizzes, 'tda-22-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1052: {
+        const [{ DailyBiasContent, DailyBiasRelatedLinks }, { dailyBiasDates, dailyBiasDocument, dailyBiasSources, dailyBiasQuizzes }] =
+          await Promise.all([
+            import('./DailyBiasContent'),
+            import('../data/chapters/dailyBiasLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: DailyBiasContent,
+          RelatedLinks: DailyBiasRelatedLinks,
+          dates: dailyBiasDates,
+          tocSections: dailyBiasDocument.sections.map((sec, i) => ({
+            id: `1052.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.number === 7 ? 'daily-bias-faq' : `rr-section-${i}`,
+          })),
+          quickAnswer: dailyBiasDocument.quickAnswer,
+          review: {
+            sources: dailyBiasSources,
+            interpretation: 'All synthetic EUR/USD Judas sweep levels, PDH/PDL diagrams, 3D daily candle paths, and conditional bias scores in this chapter are educational chart-planning tools, not live quotes or trade recommendations.',
+          },
+          quizzes: mapQuiz(dailyBiasQuizzes, 'db-1052-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 39: {
+        const [{ TimeframeSelectionContent, TimeframeSelectionRelatedLinks }, { timeframeSelectionDates, timeframeSelectionDocument, timeframeSelectionSources, timeframeSelectionQuizzes }] =
+          await Promise.all([
+            import('./TimeframeSelectionContent'),
+            import('../data/chapters/timeframeSelectionLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: TimeframeSelectionContent,
+          RelatedLinks: TimeframeSelectionRelatedLinks,
+          dates: timeframeSelectionDates,
+          tocSections: timeframeSelectionDocument.sections.map((sec, i) => ({
+            id: `39.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.number === 7 ? 'timeframe-selection-faq' : `rr-section-${i}`,
+          })),
+          quickAnswer: timeframeSelectionDocument.quickAnswer,
+          review: {
+            sources: timeframeSelectionSources,
+            interpretation: 'All synthetic ES ceiling traps, displacement ratios, trendline breach diagrams, and 3D timeframe lenses in this chapter are educational studies separating candle geometry from unverified institutional intent.',
+          },
+          quizzes: mapQuiz(timeframeSelectionQuizzes, 'tfs-39-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 41: {
+        const [{ IpdaLookbacksContent, IpdaLookbacksRelatedLinks }, { ipdaLookbacksDates, ipdaLookbacksDocument, ipdaLookbacksSources, ipdaLookbacksQuizzes }] =
+          await Promise.all([
+            import('./IpdaLookbacksContent'),
+            import('../data/chapters/ipdaLookbacksLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: IpdaLookbacksContent,
+          RelatedLinks: IpdaLookbacksRelatedLinks,
+          dates: ipdaLookbacksDates,
+          tocSections: ipdaLookbacksDocument.sections.map((sec, i) => ({
+            id: `41.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.number === 8 ? 'ipda-lookbacks-faq' : `rr-section-${i}`,
+          })),
+          quickAnswer: ipdaLookbacksDocument.quickAnswer,
+          review: {
+            sources: ipdaLookbacksSources,
+            interpretation: 'All synthetic EUR/USD 20/40/60-day lookbacks, quarterly shift branches, 3D range horizons, and sleeve-risk tables are educational tools. OHLC charts never reveal pending order books, and stop orders never guarantee planned fills.',
+          },
+          quizzes: mapQuiz(ipdaLookbacksQuizzes, 'ipda-41-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 66: {
+        const [{ ChainOfCustodyContent, ChainOfCustodyRelatedLinks }, { chainOfCustodyDates, chainOfCustodyDocument, chainOfCustodySources, chainOfCustodyQuizzes }, m26SourcesMod] =
+          await Promise.all([
+            import('./ChainOfCustodyContent'),
+            import('../data/chapters/chainOfCustodyLesson'),
+            import('../data/chapters/mentorship2026Sources.json'),
+          ]);
+        const s26 = (m26SourcesMod.default as Record<string, CurriculumSource[]>)['66'] ?? [];
+        const mod: LoadedChapterModule = {
+          Content: ChainOfCustodyContent,
+          RelatedLinks: ChainOfCustodyRelatedLinks,
+          dates: chainOfCustodyDates,
+          tocSections: chainOfCustodyDocument.sections.map((sec, i) => ({
+            id: `66.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: sec.number === 9 ? 'chain-of-custody-faq' : `rr-section-${i}`,
+          })),
+          quickAnswer: chainOfCustodyDocument.quickAnswer,
+          review: {
+            sources: [...s26, ...chainOfCustodySources].filter(
+              (s, i, a) => a.findIndex((x) => x.url === s.url) === i,
+            ),
+            interpretation: 'All synthetic 112–120 wick midpoint examples, 1m close checks, 3D handoff slabs, and three-line study notes are educational chart-traceability tools, not live quotes or trading promises.',
+          },
+          quizzes: mapQuiz(chainOfCustodyQuizzes, 'coc-66-v1'),
         };
         registry.set(chapterId, mod);
         return mod;

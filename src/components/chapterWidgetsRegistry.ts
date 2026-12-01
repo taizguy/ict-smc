@@ -3,6 +3,7 @@ import { Suspense, createElement, lazy, useEffect, useRef, useState, type Compon
 export interface ChapterWidgets {
   ChapterQuiz: ComponentType<any>;
   DeliveryLessonFigure: ComponentType<any>;
+  DeliveryLessonSupport: ComponentType<any>;
   Mentorship2025Replay: ComponentType<any>;
   AlchemyIntent: ComponentType<any>;
   AlchemyRisk: ComponentType<any>;
@@ -35,6 +36,9 @@ export const LazyChapterQuiz = lazy(() =>
 );
 export const LazyDeliveryLessonFigure = lazy(() =>
   import('./DeliveryLessonFigure').then((m) => ({ default: m.DeliveryLessonFigure })),
+);
+export const LazyDeliveryLessonSupport = lazy(() =>
+  import('./DeliveryLessonSupport').then((m) => ({ default: m.DeliveryLessonSupport })),
 );
 export const LazyMentorship2025Replay = lazy(() =>
   import('./Mentorship2025Replay').then((m) => ({ default: m.Mentorship2025Replay })),

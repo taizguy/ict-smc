@@ -1,0 +1,410 @@
+/* Chapter 55 (ID 66) — Chain of Custody: Daily to Intraday Price */
+.coc-document {
+  --coc-ink: var(--rr-ink);
+  --coc-muted: var(--rr-muted);
+  --coc-border: var(--rr-line);
+  --coc-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --coc-accent: #b45309;
+  --coc-cyan: #0891b2;
+  --coc-emerald: #059669;
+  --coc-crimson: #e11d48;
+  --coc-amber: #d97706;
+}
+
+html[data-theme='dark'] .coc-document {
+  --coc-accent: #fbbf24;
+  --coc-cyan: #22d3ee;
+  --coc-emerald: #34d399;
+  --coc-crimson: #fb7185;
+  --coc-amber: #fbbf24;
+}
+
+.coc-document h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .coc-document h2 {
+    font-size: 28px;
+  }
+}
+
+.coc-document h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+html:lang(ur) .coc-document h2,
+html:lang(ur) .coc-document h3 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.coc-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--coc-ink);
+}
+
+.coc-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--coc-accent) 13%, transparent);
+  color: var(--coc-accent);
+  flex-shrink: 0;
+}
+
+.coc-callout {
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid var(--coc-border);
+  border-inline-start: 4px solid var(--coc-accent);
+  background: var(--coc-surface);
+  margin-block: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--coc-ink);
+}
+
+.coc-toc {
+  margin-block: 1.5rem 2rem;
+  border: 1px solid var(--coc-border);
+  border-radius: 10px;
+  background: var(--coc-surface);
+}
+
+.coc-toc summary {
+  cursor: pointer;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--coc-ink);
+}
+
+.coc-toc-list {
+  margin: 0;
+  padding: 0 1.25rem 1rem;
+  padding-inline-start: 2.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.45rem 1.2rem;
+  font-size: 0.92rem;
+}
+
+.coc-toc-list a {
+  color: var(--coc-muted);
+  text-decoration: none;
+}
+
+.coc-toc-list a:hover {
+  color: var(--coc-accent);
+  text-decoration: underline;
+}
+
+.coc-table-wrap {
+  overflow-x: auto;
+  margin-block: 1.25rem 1.5rem;
+  border: 1px solid var(--coc-border);
+  border-radius: 10px;
+}
+
+.coc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.coc-table th,
+.coc-table td {
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid var(--coc-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.coc-table th {
+  background: var(--coc-surface);
+  font-weight: 600;
+  color: var(--coc-ink);
+}
+
+.coc-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.coc-table .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.coc-card {
+  border: 1px solid var(--coc-border);
+  border-radius: 12px;
+  background: var(--coc-surface);
+  padding: 1rem;
+  margin-block: 1.35rem 1.75rem;
+}
+
+.coc-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.coc-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 650;
+  font-size: 0.98rem;
+  color: var(--coc-ink);
+}
+
+.coc-badge {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  border: 1px solid var(--coc-border);
+  background: var(--rr-paper);
+  color: var(--coc-muted);
+}
+
+.coc-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.coc-document .coc-btn,
+.coc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--coc-border);
+  background: var(--rr-paper);
+  color: var(--coc-ink);
+  cursor: pointer;
+}
+
+.coc-document .coc-btn:focus-visible,
+.coc-btn:focus-visible {
+  outline: 2px solid var(--coc-accent);
+  outline-offset: 2px;
+}
+
+.coc-document .coc-btn.is-active,
+.coc-document .coc-btn.is-primary,
+.coc-btn.is-active,
+.coc-btn.is-primary {
+  background-color: #b45309;
+  border-color: #b45309;
+  color: #ffffff;
+}
+
+.coc-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+html:lang(ur) .coc-svg {
+  direction: ltr;
+}
+
+.coc-svg text {
+  font-family: var(--font-sans);
+}
+
+.coc-svg .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.coc-canvas-host {
+  width: 100%;
+  min-height: 276px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--coc-border);
+  background: color-mix(in srgb, var(--coc-ink) 3%, var(--rr-paper));
+}
+
+.coc-caption {
+  margin-top: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--coc-muted);
+}
+
+.coc-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.coc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--coc-muted);
+}
+
+.coc-field input,
+.coc-field select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.48rem 0.62rem;
+  border-radius: 8px;
+  border: 1px solid var(--coc-border);
+  background: var(--rr-paper);
+  color: var(--coc-ink);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+}
+
+.coc-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.65rem;
+}
+
+.coc-metric {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--coc-border);
+  background: var(--rr-paper);
+}
+
+.coc-metric-label {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  color: var(--coc-muted);
+}
+
+.coc-metric-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--coc-ink);
+  margin-top: 0.18rem;
+}
+
+.coc-note-box {
+  margin-top: 0.85rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--coc-border);
+  background: var(--rr-paper);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--coc-ink);
+}
+
+.coc-note-box p {
+  margin: 0.2rem 0;
+}
+
+.coc-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.coc-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--coc-border);
+  background: var(--rr-paper);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--coc-ink);
+}
+
+.coc-meter-track {
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--coc-ink) 10%, transparent);
+  overflow: hidden;
+  margin-top: 0.75rem;
+}
+
+.coc-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--coc-emerald);
+  transition: width 0.25s ease;
+}
+
+.coc-stage-desc {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--coc-border);
+  background: var(--rr-paper);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--coc-ink);
+}
+
+.coc-stage-desc strong {
+  display: block;
+  margin-bottom: 0.22rem;
+  font-size: 0.94rem;
+}
+
+.coc-faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  font: 600 17px/1.7 var(--font-sans);
+}
+
+@media (max-width: 760px) {
+  .coc-faq-q {
+    font-size: 16px;
+  }
+}

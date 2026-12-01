@@ -5,6 +5,7 @@ import { activeCurriculumChapters, textbookChapters } from '../src/data/chapters
 import { masoodPlaylistsData } from '../src/data/masoodData';
 import { ictConcepts } from '../src/data/conceptsData';
 import { masterclassCollection } from '../src/data/masterclassData';
+import { getConceptBySlugOrId, getGlossaryConceptPath } from '../src/utils/glossaryRoutes';
 import { getMasterclassSlug, getMasterclassUrl } from '../src/utils/workbenchToolRoutes';
 
 const data = {
@@ -35,12 +36,14 @@ const output = '// Generated from lesson data by scripts/generate-catalog.ts.\n'
 fs.writeFileSync(new URL('../src/data/catalog.generated.ts', import.meta.url), output + '\n');
 
 // Lightweight index modules to avoid pulling full heavy datasets into unrelated routes.
-const conceptIndex = ictConcepts.map(({ id, name, category, shortDefinition, diagramType }) => ({
-  id, name, category, shortDefinition, diagramType,
-}));
+const conceptIndex = ictConcepts.map(({ id, name, category, shortDefinition, diagramType }) => {
+  const mapping = getConceptBySlugOrId(id);
+  const pathUrl = getGlossaryConceptPath(mapping?.slug || id, mapping?.categorySlug || category);
+  return { id, name, category, shortDefinition, diagramType, path: pathUrl };
+});
 fs.writeFileSync(
   new URL('../src/data/conceptIndex.generated.ts', import.meta.url),
-  `// Generated from conceptsData.ts by scripts/generate-catalog.ts.\nimport type { ICTConcept } from '../types';\nexport interface ConceptIndexEntry { id: string; name: string; category: ICTConcept['category']; shortDefinition: string; diagramType: ICTConcept['diagramType']; }\nexport const conceptIndex: ConceptIndexEntry[] = ${JSON.stringify(conceptIndex, null, 2)};\n`,
+  `// Generated from conceptsData.ts by scripts/generate-catalog.ts.\nimport type { ICTConcept } from '../types';\nexport interface ConceptIndexEntry { id: string; name: string; category: ICTConcept['category']; shortDefinition: string; diagramType: ICTConcept['diagramType']; path: string; }\nexport const conceptIndex: ConceptIndexEntry[] = ${JSON.stringify(conceptIndex, null, 2)};\n`,
 );
 
 const masterclassIndex = masterclassCollection.map(item => ({

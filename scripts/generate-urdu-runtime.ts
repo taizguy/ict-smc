@@ -36,6 +36,11 @@ import {tradingSessionsTranslations} from '../src/data/chapters/tradingSessionsT
 import {killZonesTranslations} from '../src/data/chapters/killZonesTranslations';
 import {asianLondonTranslations} from '../src/data/chapters/asianLondonTranslations';
 import {nyLunchAfternoonTranslations} from '../src/data/chapters/nyLunchAfternoonTranslations';
+import {topDownAnalysisTranslations} from '../src/data/chapters/topDownAnalysisTranslations';
+import {dailyBiasTranslations} from '../src/data/chapters/dailyBiasTranslations';
+import {timeframeSelectionTranslations} from '../src/data/chapters/timeframeSelectionTranslations';
+import {ipdaLookbacksTranslations} from '../src/data/chapters/ipdaLookbacksTranslations';
+import {chainOfCustodyTranslations} from '../src/data/chapters/chainOfCustodyTranslations';
 import {priceMovementTranslations} from '../src/data/chapters/priceMovementTranslations';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -75,6 +80,7 @@ import learningUpdate from '../src/i18n/learning-update-urdu.json';
 import { activeCurriculumChapters, originalTextbookChapters, textbookChapters } from '../src/data/chaptersData';
 import { studyTopics } from '../src/data/searchTopics';
 import { splitUrduLessons } from './split-urdu-lessons';
+import { splitUrduSections } from './split-urdu-sections';
 
 // Keep the complete editorial catalog for HTML generation, but send visitors only
 // interface/search labels and the long copy belonging to their current section.
@@ -85,7 +91,7 @@ const keys = Object.fromEntries(groups.map(group => [group, new Set<string>()]))
 const searchKeys = new Set<string>();
 const chapterUiKeys = new Set<string>();
 const normalize = (text: string) => text.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&rarr;/g, '→').replace(/&larr;/g, '←').replace(/\s+/g, ' ').trim();
-const SINGLE_CHAPTER_COMPONENT_RE = /src\/(?:components|utils)\/(?:SilverLesson(?:Content|Visual|Scene|Atlas)|silverSceneRenderer|Break(?:DocumentContent|Visual)|breakMath|Structure(?:DocumentContent|Visual)|structureMath|Swing(?:DocumentContent|Visual)|swingMath|Liquidity(?:DocumentContent|Visual)|liquidityMath|LiquidityRun(?:Content|Visual|Scene)|liquidityRunMath|BslSsl(?:Content|Visual|Scene)|bslSslMath|EqhEql(?:Content|Visual|Scene)|eqhEqlMath|SweepHunt(?:Content|Visual|Scene)|sweepHuntMath|TrendRange(?:Content|Visual|Scene)|trendRangeMath|Mss(?:Content|Visual|Scene)|mssMath|BosChochMss(?:Content|Visual|Scene)|bosChochMssMath|DealingRange(?:Content|Visual|Scene)|dealingRangeMath|OrderBook(?:Content|Visual)|orderBookMath|MarketMaker(?:Content|Visual)|marketMakerMath|Model2022(?:Content|Visual)|model2022Math|Ote(?:Content|Visual|Scene)|oteSceneRenderer|oteMath|Rdrb(?:Content|Visual|Scene)|rdrbSceneRenderer|rdrbMath|PdArray(?:Content|Visual|Scene)|pdArraySceneRenderer|pdArrayMath|SuspensionReaper(?:Content|Visual|Scene)|suspensionReaperSceneRenderer|suspensionReaperMath|BreakerBlock(?:Content|Visual|ExtendedVisuals|Scene)|breakerBlockSceneRenderer|breakerBlockMath|OrderBlock(?:LessonContent|Visual|ExtendedVisuals|Scene)|orderBlockSceneRenderer|orderBlockMath|Venom(?:LessonContent|Visual|ExtendedVisuals|Scene)|venomSceneRenderer|venomModelMath|BreadButter(?:LessonContent|Visual|ExtendedVisuals|Scene)|breadButterSceneRenderer|breadButterMath|SickSister(?:LessonContent|Visuals|Scene)|sickSisterSceneRenderer|sickSisterMath|ImbalanceRebalancing(?:Content|Visual|Scene)|imbalanceRebalancingMath|VolumeImbalance(?:Content|Visual|Scene)|volumeImbalanceMath|InverseFvg(?:Content|Visual|Scene)|inverseFvgMath|PdArraysCompared(?:Content|Visual|Scene)|pdArraysComparedMath|TradingSessions(?:Content|Visual|Scene)|tradingSessionsMath|KillZones(?:Content|Visual|Scene)|killZonesMath|AsianLondon(?:Content|Visual|Scene)|asianLondonMath|NyLunchAfternoon(?:Content|Visual|Scene)|nyLunchAfternoonMath|Mitigation(?:DocumentContent|Visual)|PriceMovement(?:Content|Visual)|Fvg(?:DocumentContent|Blueprint|LessonDiagram|StoryDiagram|Story)|OrderMatching(?:Content|Visual|Scene)|orderMatchingMath|Displacement(?:Content|Visual|Scene)|displacementMath|CandlestickBasics(?:Content|Visual|Scene)|candlestickBasicsMath|FeedDifferences(?:Content|Visual|Scene)|feedDifferencesMath|ChartSetup(?:Content|Visual|Scene)|chartSetupMath|Dol(?:Content|Visual|Scene)|drawOnLiquidityMath|HtfLiquidity(?:Content|Visual|Scene)|htfLiquidityMath|TurtleSoup(?:Content|Visual|Scene)|turtleSoupMath)\.[jt]sx?$/;
+const SINGLE_CHAPTER_COMPONENT_RE = /src\/(?:components|utils)\/(?:SilverLesson(?:Content|Visual|Scene|Atlas)|silverSceneRenderer|Break(?:DocumentContent|Visual)|breakMath|Structure(?:DocumentContent|Visual)|structureMath|Swing(?:DocumentContent|Visual)|swingMath|Liquidity(?:DocumentContent|Visual)|liquidityMath|LiquidityRun(?:Content|Visual|Scene)|liquidityRunMath|BslSsl(?:Content|Visual|Scene)|bslSslMath|EqhEql(?:Content|Visual|Scene)|eqhEqlMath|SweepHunt(?:Content|Visual|Scene)|sweepHuntMath|TrendRange(?:Content|Visual|Scene)|trendRangeMath|Mss(?:Content|Visual|Scene)|mssMath|BosChochMss(?:Content|Visual|Scene)|bosChochMssMath|DealingRange(?:Content|Visual|Scene)|dealingRangeMath|OrderBook(?:Content|Visual)|orderBookMath|MarketMaker(?:Content|Visual)|marketMakerMath|Model2022(?:Content|Visual)|model2022Math|Ote(?:Content|Visual|Scene)|oteSceneRenderer|oteMath|Rdrb(?:Content|Visual|Scene)|rdrbSceneRenderer|rdrbMath|PdArray(?:Content|Visual|Scene)|pdArraySceneRenderer|pdArrayMath|SuspensionReaper(?:Content|Visual|Scene)|suspensionReaperSceneRenderer|suspensionReaperMath|BreakerBlock(?:Content|Visual|ExtendedVisuals|Scene)|breakerBlockSceneRenderer|breakerBlockMath|OrderBlock(?:LessonContent|Visual|ExtendedVisuals|Scene)|orderBlockSceneRenderer|orderBlockMath|Venom(?:LessonContent|Visual|ExtendedVisuals|Scene)|venomSceneRenderer|venomModelMath|BreadButter(?:LessonContent|Visual|ExtendedVisuals|Scene)|breadButterSceneRenderer|breadButterMath|SickSister(?:LessonContent|Visuals|Scene)|sickSisterSceneRenderer|sickSisterMath|ImbalanceRebalancing(?:Content|Visual|Scene)|imbalanceRebalancingMath|VolumeImbalance(?:Content|Visual|Scene)|volumeImbalanceMath|InverseFvg(?:Content|Visual|Scene)|inverseFvgMath|PdArraysCompared(?:Content|Visual|Scene)|pdArraysComparedMath|TradingSessions(?:Content|Visual|Scene)|tradingSessionsMath|KillZones(?:Content|Visual|Scene)|killZonesMath|AsianLondon(?:Content|Visual|Scene)|asianLondonMath|NyLunchAfternoon(?:Content|Visual|Scene)|nyLunchAfternoonMath|TopDownAnalysis(?:Content|Visual|Scene)|topDownAnalysisMath|DailyBias(?:Content|Visual|Scene)|dailyBiasMath|TimeframeSelection(?:Content|Visual|Scene)|timeframeSelectionMath|IpdaLookbacks(?:Content|Visual|Scene)|ipdaLookbacksMath|ChainOfCustody(?:Content|Visual|Scene)|chainOfCustodyMath|Mitigation(?:DocumentContent|Visual)|PriceMovement(?:Content|Visual)|Fvg(?:DocumentContent|Blueprint|LessonDiagram|StoryDiagram|Story)|OrderMatching(?:Content|Visual|Scene)|orderMatchingMath|Displacement(?:Content|Visual|Scene)|displacementMath|CandlestickBasics(?:Content|Visual|Scene)|candlestickBasicsMath|FeedDifferences(?:Content|Visual|Scene)|feedDifferencesMath|ChartSetup(?:Content|Visual|Scene)|chartSetupMath|Dol(?:Content|Visual|Scene)|drawOnLiquidityMath|HtfLiquidity(?:Content|Visual|Scene)|htfLiquidityMath|TurtleSoup(?:Content|Visual|Scene)|turtleSoupMath)\.[jt]sx?$/;
 function toolsGroupForPath(pathname: string): Group {
   if (pathname.startsWith('/tools/masterclass/')) return 'tools-masterclass';
   if (pathname.startsWith('/tools/glossary/') || pathname.startsWith('/tools/concepts/') || pathname.startsWith('/tools/compare/')) return 'tools-glossary';
@@ -124,7 +130,7 @@ function walk(folder: string) {
       collect(JSON.parse(fs.readFileSync(file, 'utf8')));
       continue;
     }
-    if (!/\.tsx?$/.test(file) || /(?:AcademyWorldMap|TextbookReader|SheryiansHome|OpeningScreen)\.tsx$/.test(file)) continue;
+    if (!/\.tsx?$/.test(file) || /(?:AcademyWorldMap|TextbookReader|OpeningScreen)\.tsx$/.test(file)) continue;
     if (/src\/data\/(?:chapters\/.*Chapters|theinnercircletradersChapters|glossaryReview|searchTopics|(?:catalog|conceptIndex|masterclassIndex|chapterTitleIndex|routeCatalog|articleIndex)\.generated)\.ts$/.test(file)) continue;
     const source = ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
     const group = groupFor(file);
@@ -250,6 +256,7 @@ const searchCatalog = Object.fromEntries(
 fs.writeFileSync(path.join(output, 'search.json'), JSON.stringify(searchCatalog) + '\n');
 console.log(`Urdu search: ${Object.keys(searchCatalog).length} entries / ${Math.round(Buffer.byteLength(JSON.stringify(searchCatalog)) / 1024)} KB`);
 splitUrduLessons(output,chapterUiKeys);
+splitUrduSections(output);
 
 // Lightweight directory-only Urdu pack for /ur/curriculum/ and /ur/curriculum/*/
 {

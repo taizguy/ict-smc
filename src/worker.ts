@@ -11,11 +11,14 @@ interface Env { ASSETS: { fetch: (request: Request) => Promise<Response> } }
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    if (url.hostname === 'www.learnsmc.xyz' || (url.hostname === 'learnsmc.xyz' && url.protocol !== 'https:')) {
-      url.hostname = 'learnsmc.xyz'; url.protocol = 'https:';
-      return Response.redirect(url.href, 301);
+    const needsHostRedirect = url.hostname === 'www.learnsmc.xyz' || (url.hostname === 'learnsmc.xyz' && url.protocol !== 'https:');
+    if (needsHostRedirect) {
+      url.hostname = 'learnsmc.xyz';
+      url.protocol = 'https:';
     }
-    if (request.method !== 'GET' && request.method !== 'HEAD') return env.ASSETS.fetch(request);
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return needsHostRedirect ? Response.redirect(url.href, 301) : env.ASSETS.fetch(request);
+    }
     const original = url.pathname;
     const documentPath = !/\.[a-z0-9]{2,5}$/i.test(original);
     if (documentPath) {
@@ -66,6 +69,7 @@ export default {
         url.pathname = localizedHref(`/learn/${chapter.slug}/`, locale); url.search = '';if(Number.isFinite(Number(legacy))&&canonicalChapterId(Number(legacy))!==Number(legacy))url.hash=`merged-${legacy}`;if(migrated)url.hash=new URL(migrated,url).hash;
         return Response.redirect(url.href, 301);
       }
+      if (needsHostRedirect) return Response.redirect(url.href, 301);
       const page = await env.ASSETS.fetch(new Request(new URL(locale === 'ur' ? '/ur/404.html' : '/404.html', url), request));
       const headers = new Headers(page.headers); headers.set('X-Robots-Tag', 'noindex');
       return new Response(request.method === 'HEAD' ? null : page.body, { status: 404, headers });
@@ -81,7 +85,7 @@ export default {
       url.hash = `mentorship=${encodeURIComponent(mentorship)}`;
       return Response.redirect(url.href, 301);
     }
-    if (url.pathname !== original) return Response.redirect(url.href, 301);
+    if (needsHostRedirect || url.pathname !== original) return Response.redirect(url.href, 301);
     const response = await env.ASSETS.fetch(request);
     if (response.status !== 404) {
       if (!response.headers.get('Content-Type')?.includes('text/html')) return response;

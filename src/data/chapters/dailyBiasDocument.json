@@ -1,0 +1,168 @@
+{
+  "h1": "Daily Bias: Building a Directional Plan",
+  "seoTitle": "Daily Bias Trading: How to Build a Directional Plan (PDH/PDL, DOL & Invalidation)",
+  "metaDescription": "Learn how to determine daily bias in trading step by step: PDH/PDL sweep vs. body-close acceptance, Weekly Profiles, Draw on Liquidity, exact invalidation rules, and neutral stand-aside days.",
+  "quickAnswer": "Daily bias is a conditional directional hypothesis—stating whether price is more likely to reach toward overhead Buy-Side Liquidity (such as Previous Day High) or underlying Sell-Side Liquidity (such as Previous Day Low) during the session. A complete daily bias plan pairs higher-timeframe structure, PDH/PDL interaction, and Weekly Profile context with a pre-defined invalidation level and a Neutral stand-aside option.",
+  "takeaways": [
+    "Daily bias is a directional hypothesis anchored to a Draw on Liquidity (DOL)—never a guarantee that the daily candle closes green or red, and never a standalone entry signal.",
+    "Evaluate Previous Day High (PDH) and Previous Day Low (PDL) by separating a liquidity sweep & rejection (reversal signal) from displacement & body-close acceptance outside the boundary (continuation signal).",
+    "Always include a third regime—Neutral / Stand Aside—when HTF structure conflicts, inside bars compress volatility, or high-impact CPI/FOMC news awaits.",
+    "Define your exact Daily Bias Invalidation Level before London or New York Open so an early session Judas sweep does not trick you—and true thesis failure stops you out cleanly."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "compass",
+      "title": "What Daily Bias Actually Is (and What It Is Not)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Beginners often think daily bias means predicting the exact color of today's daily candlestick at 00:00 midnight. In practice, daily bias is far simpler and far more disciplined: it answers which clean higher-timeframe liquidity pool or imbalance price is most likely drawing toward next, and what intraday evidence would confirm or cancel that roadmap."
+        },
+        {
+          "type": "definition",
+          "name": "Daily Bias",
+          "kind": "definition",
+          "text": "A pre-session directional hypothesis (Bullish, Bearish, or Neutral) derived from higher-timeframe structure, Previous Day High/Low interaction, and the nearest unmitigated Draw on Liquidity, paired with an explicit price level that invalidates the thesis."
+        },
+        {
+          "type": "paragraph",
+          "text": "Keeping Bias, Narrative, and Trigger separate prevents impulsive clicks. Bias names the likely macro destination (for example, Previous Day High); Narrative describes the expected intraday path (for example, a London sweep of Asian lows before expanding in New York); Trigger is the concrete lower-timeframe Market Structure Shift and Fair Value Gap entry inside a Kill Zone."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "layers",
+      "title": "The 4 Pillars of Determining Daily Bias",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Reliable daily bias comes from combining four complementary lenses rather than memorizing a single candle trick. Review these four pillars before the London or New York session begins."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Pillar", "What You Inspect on D1 / 4H", "Bullish Reading", "Bearish Reading", "Neutral / Caution Flag"],
+            ["1. Structure & Swing Context", "Recent Daily/4H Break of Structure (BOS) or MSS", "Higher highs/lows holding a Daily Discount FVG or OB", "Lower highs/lows rejecting a Daily Premium FVG or OB", "Mixed swings inside a multi-day range"],
+            ["2. PDH / PDL Interaction", "How price reacts at Previous Day High & Low", "Sweep of PDL followed by strong reclaim above PDL, or displacement close above PDH", "Sweep of PDH followed by rejection back inside, or displacement close below PDL", "Inside bar failing to touch either PDH or PDL"],
+            ["3. Draw on Liquidity (DOL)", "Nearest clean unmitigated liquidity or FVG magnet", "Clean EQH, PWH, or Daily Premium FVG overhead", "Clean EQL, PWL, or Daily Discount FVG below", "Balanced price equidistant between opposing pools"],
+            ["4. Weekly Profile Timing", "Where today sits in the Monday–Friday cycle", "Early-week (Mon–Wed) low-of-week sweep in a bullish week", "Early-week high-of-week sweep in a bearish week", "Pre-CPI/FOMC wait or Friday profit-taking chop"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "activity",
+      "title": "PDH & PDL Playbook: Sweep vs. Body-Close Acceptance",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Yesterday's range boundaries—Previous Day High (PDH) and Previous Day Low (PDL)—act as the primary intraday battlegrounds. Knowing whether price is rejecting an external raid or accepting beyond yesterday's range keeps you from fading strong trends or chasing exhausted breakouts."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Sweep & Rejection (Reversal Bias): Price wicks above PDH (or below PDL) during London or early NY, fails to hold body closes outside the boundary, and prints an intraday Market Structure Shift back inside yesterday's range toward the opposite extreme.",
+            "Displacement & Acceptance (Continuation Bias): A Daily or 4H candle closes decisively outside PDH (or PDL) with solid body expansion and leaves behind an unmitigated Fair Value Gap—signaling continuation toward Previous Week High/Low (PWH/PWL).",
+            "Inside Consolidation (Stand-Aside Bias): Price drifts inside the middle 30%–70% of yesterday's range without raiding either extreme. Forcing a directional bet here invites whip-saw stops."
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Broker Feed Warning: Spot FX brokers close the daily candle at 17:00 ET (UTC+2/+3 server time), while CME Index Futures settle at 16:15–17:00 ET and cash equities run 09:30–16:00 ET. Always match your PDH/PDL marking to the instrument's official session roll."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "bar-chart",
+      "title": "Worked Synthetic EUR/USD Example: Judas Sweep vs. Invalidation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Take a synthetic EUR/USD teaching scenario (invented prices for study only). Yesterday's Daily candle closed bullish after bouncing from a 4H Discount Order Block, leaving PDH at 1.0920 and PDL at 1.0840, with Previous Week High resting overhead at 1.0965. Your conditional daily bias is Bullish targeting 1.0920–1.0965."
+        },
+        {
+          "type": "formula",
+          "name": "Conditional Daily Bias Invalidation Rule",
+          "kind": "heuristic",
+          "text": "For a bullish PDL-sweep bias, separate the expected early-session raid (wick below 1.0840 followed by reclaim) from true thesis invalidation (4H/1H body close below the deeper structural swing low at 1.0825)."
+        },
+        {
+          "type": "paragraph",
+          "text": "During the 03:00 ET London Kill Zone, EUR/USD dips to 1.0834—sweeping PDL by 6 pips—then surges back above 1.0848 and breaks a 15m swing high at 1.0856, leaving a 15m bullish FVG (1.0844–1.0851). Because the deeper 1.0825 level stayed intact and price reclaimed PDL with displacement, the Bullish conditional bias holds. Conversely, if price had closed a 1H candle at 1.0818 with bearish displacement, your pre-written invalidation rule triggers immediately: stand aside or re-evaluate bearish continuation toward PWL."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "sliders",
+      "title": "3D Daily Candle Expansion & Interactive Daily Bias Scorer",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the interactive 3D Daily Candle & Intraday Path scene, the 4-stage Daily Bias workflow simulator, and the Bias & Invalidation Planner below to see how structure, PDH/PDL state, and Draw on Liquidity combine—and when Neutral / Stand Aside is the smartest call."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "trending-up",
+      "title": "Multi-Asset & Session Calendar Nuances",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Daily bias rules must adapt to the market on your screen. In EUR/USD or GBP/USD, London Open (02:00–05:00 ET) often supplies the Judas sweep of Asian or PDL/PDH extremes before NY expands. In NQ or ES futures, overnight Globex highs/lows and the 08:30 ET economic calendar frequently set up a 09:30 ET NYSE cash-open raid before the real morning trend."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Market Type", "Daily Boundary Anchor", "Common Judas Sweep Window", "Key Bias Caution"],
+            ["Spot FX (EUR/USD, GBP/USD)", "17:00 ET rollover / Prior Daily H/L", "02:00–05:00 ET London Open", "Avoid mid-range chop between Asian H/L when no news catalyst exists"],
+            ["Equity Index Futures (NQ, ES)", "18:00 ET Globex / Prior RTH 09:30–16:00 H/L", "08:30–09:45 ET NY Open", "Check CPI/NFP/FOMC calendar before trusting overnight bias"],
+            ["Gold (XAU/USD)", "17:00–18:00 ET daily roll + London AM fix", "02:30–04:00 ET & 08:30–10:00 ET", "Wider ATR wicks can overshoot PDH/PDL by $10+ before reversing"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "check-square",
+      "title": "Pre-Session Daily Bias Verification & FAQs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Run through the 6-gate Daily Bias checklist before marking entries, and check the FAQs below for common traps."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do you determine daily bias in trading?",
+      "answer": "Combine four steps before the session: (1) check Daily and 4H market structure, (2) mark Previous Day High (PDH), Previous Day Low (PDL), and Previous Week High/Low, (3) identify the nearest clean Draw on Liquidity (old highs/lows or unmitigated Daily FVGs), and (4) wait for London or NY Kill Zone price action to confirm either a liquidity sweep & reclaim or body-close acceptance."
+    },
+    {
+      "question": "What if I cannot tell whether the daily bias is bullish or bearish?",
+      "answer": "Assign a Neutral / Stand Aside bias. Not every trading day offers clean directional clarity—especially inside-range consolidations or mornings ahead of major CPI/FOMC releases. Waiting for a clear external sweep or structure shift protects capital."
+    },
+    {
+      "question": "Does a bullish daily bias mean I can buy anywhere during the day?",
+      "answer": "No. Daily bias only identifies the higher-probability directional objective. You still wait for price to pull into an intraday discount array or sweep sell-side liquidity inside a Kill Zone and print a lower-timeframe Market Structure Shift before entering."
+    },
+    {
+      "question": "How do you know when your daily bias is invalidated?",
+      "answer": "Write an explicit price condition before the session—such as a 1H or 4H candle body closing beyond the structural swing low/high protecting your bias, or price displacing aggressively through your higher-timeframe PD array in the opposite direction."
+    },
+    {
+      "question": "How does Weekly Profile affect daily bias?",
+      "answer": "Weekly Profiles remind you which day of the week is unfolding. In a classic bullish week, Monday–Wednesday often sweep downward to form the Low of the Week before expanding higher into Thursday, whereas Friday frequently consolidates or retraces weekly profits."
+    },
+    {
+      "question": "Why does my PDH/PDL look slightly different on TradingView than another trader's chart?",
+      "answer": "Different CFD and spot FX brokers use different daily candle rollover timestamps (17:00 ET vs. midnight UTC), and equity index futures separate 24-hour Globex highs/lows from 09:30–16:00 ET Regular Trading Hours (RTH). Standardize one feed and document it."
+    }
+  ]
+}

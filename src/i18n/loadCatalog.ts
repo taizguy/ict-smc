@@ -2,6 +2,9 @@ import { withoutLocale } from './locale';
 import type { TranslationCatalog } from './translate';
 import fallbackParts from './runtime/chapter-fallback-parts.json';
 const lessonCatalogs = import.meta.glob<{default:TranslationCatalog}>('./runtime/lessons/*.json');
+const articleCatalogs = import.meta.glob<{default:TranslationCatalog}>('./runtime/articles/*.json');
+const masoodCatalogs = import.meta.glob<{default:TranslationCatalog}>('./runtime/masood/*.json');
+const glossaryCatalogs = import.meta.glob<{default:TranslationCatalog}>('./runtime/glossary/*.json');
 
 export async function loadUrduCatalog(pathname: string): Promise<TranslationCatalog> {
   const path = withoutLocale(pathname).replace(/\/?$/, '/');
@@ -14,26 +17,55 @@ export async function loadUrduCatalog(pathname: string): Promise<TranslationCata
   const loadLesson=slug&&lessonCatalogs[`./runtime/lessons/${slug}.json`];
   if(loadLesson) {
     const [common,lesson]=await Promise.all([import('./runtime/chapter-common.json'),loadLesson()]);
-    const overrides=slug==='silver-bullet-model'?(await import('./runtime/silver-lesson-overrides.json')).default:slug==='break-of-structure-bos-trend-continuation'?(await import('./runtime/break-of-structure-bos-trend-continuation-overrides.json')).default:slug==='change-of-character-choch-the-first-warning'?(await import('./runtime/change-of-character-choch-the-first-warning-overrides.json')).default:slug==='internal-vs-external-structure'?(await import('./runtime/structure-overrides.json')).default:slug==='what-is-a-swing-the-atom-of-structure'?(await import('./runtime/swing-overrides.json')).default:slug==='mitigation-and-rejection-blocks'?(await import('./runtime/mitigation-overrides.json')).default:slug==='liquidity-the-most-misunderstood-word-in-trading'?(await import('./runtime/liquidity-overrides.json')).default:slug==='the-order-book-in-depth'?(await import('./runtime/order-book-overrides.json')).default:slug==='ict-charter-models-6-and-7-universal-models'?(await import('./runtime/market-maker-overrides.json')).default:slug==='ict-charter-model-13-2022-youtube-model'?(await import('./runtime/model-2022-overrides.json')).default:slug==='optimal-trade-entry-ote'?(await import('./runtime/ote-overrides.json')).default:slug==='htf-liquidity-maps'?(await import('./runtime/htf-liquidity-overrides.json')).default:slug==='draw-on-liquidity'?(await import('./runtime/draw-on-liquidity-overrides.json')).default:slug==='ict-liquidity-turtle-soup-rejection-blocks'?(await import('./runtime/turtle-soup-overrides.json')).default:slug==='liquidity-engineering-and-liquidity-runs'?(await import('./runtime/liquidity-run-overrides.json')).default:slug==='buyside-sellside-liquidity'?(await import('./runtime/bsl-ssl-overrides.json')).default:slug==='equal-highs-equal-lows'?(await import('./runtime/eqh-eql-overrides.json')).default:slug==='liquidity-sweep-vs-stop-hunt'?(await import('./runtime/sweep-hunt-overrides.json')).default:slug==='trend-range-transition'?(await import('./runtime/trend-range-overrides.json')).default:slug==='market-structure-shift-mss-verified-directional-shift'?(await import('./runtime/mss-overrides.json')).default:slug==='bos-vs-choch-vs-mss'?(await import('./runtime/bos-choch-mss-overrides.json')).default:slug==='dealing-range-marking'?(await import('./runtime/dealing-range-overrides.json')).default:slug==='rdrb-balanced-price-range-and-enigma-fvg'?(await import('./runtime/rdrb-overrides.json')).default:slug==='ict-pd-array-selection-price-delivery-continuum'?(await import('./runtime/pd-array-overrides.json')).default:slug==='reaper-ifvg-and-suspension-block-advancements'?(await import('./runtime/suspension-reaper-overrides.json')).default:slug==='breaker-blocks-trading-failed-order-blocks'?(await import('./runtime/breaker-block-overrides.json')).default:slug==='order-blocks-ob-and-mitigation'?(await import('./runtime/order-block-overrides.json')).default:slug==='the-ict-venom-model-five-stage-delivery'?(await import('./runtime/venom-model-overrides.json')).default:slug==='core-content-month-9-consolidations-and-bread-and-butter'?(await import('./runtime/bread-butter-overrides.json')).default:slug==='sick-sister-strategy-and-double-purge-framework'?(await import('./runtime/sick-sister-overrides.json')).default:slug==='imbalance-and-rebalancing'?(await import('./runtime/imbalance-rebalancing-overrides.json')).default:slug==='volume-imbalance-liquidity-void'?(await import('./runtime/volume-imbalance-overrides.json')).default:slug==='inverse-fair-value-gaps-ifvg-role-reversal-imbalances'?(await import('./runtime/inverse-fvg-overrides.json')).default:slug==='pd-arrays-compared'?(await import('./runtime/pd-arrays-compared-overrides.json')).default:slug==='time-and-session-liquidity-the-global-clock'?(await import('./runtime/trading-sessions-overrides.json')).default:slug==='kill-zones-explained'?(await import('./runtime/kill-zones-overrides.json')).default:slug==='asian-range-london-open'?(await import('./runtime/asian-london-overrides.json')).default:slug==='ict-lunch-afternoon-session-models'?(await import('./runtime/ny-lunch-afternoon-overrides.json')).default:{};
+    const overrides=slug==='silver-bullet-model'?(await import('./runtime/silver-lesson-overrides.json')).default:slug==='break-of-structure-bos-trend-continuation'?(await import('./runtime/break-of-structure-bos-trend-continuation-overrides.json')).default:slug==='change-of-character-choch-the-first-warning'?(await import('./runtime/change-of-character-choch-the-first-warning-overrides.json')).default:slug==='internal-vs-external-structure'?(await import('./runtime/structure-overrides.json')).default:slug==='what-is-a-swing-the-atom-of-structure'?(await import('./runtime/swing-overrides.json')).default:slug==='mitigation-and-rejection-blocks'?(await import('./runtime/mitigation-overrides.json')).default:slug==='liquidity-the-most-misunderstood-word-in-trading'?(await import('./runtime/liquidity-overrides.json')).default:slug==='the-order-book-in-depth'?(await import('./runtime/order-book-overrides.json')).default:slug==='ict-charter-models-6-and-7-universal-models'?(await import('./runtime/market-maker-overrides.json')).default:slug==='ict-charter-model-13-2022-youtube-model'?(await import('./runtime/model-2022-overrides.json')).default:slug==='optimal-trade-entry-ote'?(await import('./runtime/ote-overrides.json')).default:slug==='htf-liquidity-maps'?(await import('./runtime/htf-liquidity-overrides.json')).default:slug==='draw-on-liquidity'?(await import('./runtime/draw-on-liquidity-overrides.json')).default:slug==='ict-liquidity-turtle-soup-rejection-blocks'?(await import('./runtime/turtle-soup-overrides.json')).default:slug==='liquidity-engineering-and-liquidity-runs'?(await import('./runtime/liquidity-run-overrides.json')).default:slug==='buyside-sellside-liquidity'?(await import('./runtime/bsl-ssl-overrides.json')).default:slug==='equal-highs-equal-lows'?(await import('./runtime/eqh-eql-overrides.json')).default:slug==='liquidity-sweep-vs-stop-hunt'?(await import('./runtime/sweep-hunt-overrides.json')).default:slug==='trend-range-transition'?(await import('./runtime/trend-range-overrides.json')).default:slug==='market-structure-shift-mss-verified-directional-shift'?(await import('./runtime/mss-overrides.json')).default:slug==='bos-vs-choch-vs-mss'?(await import('./runtime/bos-choch-mss-overrides.json')).default:slug==='dealing-range-marking'?(await import('./runtime/dealing-range-overrides.json')).default:slug==='rdrb-balanced-price-range-and-enigma-fvg'?(await import('./runtime/rdrb-overrides.json')).default:slug==='ict-pd-array-selection-price-delivery-continuum'?(await import('./runtime/pd-array-overrides.json')).default:slug==='reaper-ifvg-and-suspension-block-advancements'?(await import('./runtime/suspension-reaper-overrides.json')).default:slug==='breaker-blocks-trading-failed-order-blocks'?(await import('./runtime/breaker-block-overrides.json')).default:slug==='order-blocks-ob-and-mitigation'?(await import('./runtime/order-block-overrides.json')).default:slug==='the-ict-venom-model-five-stage-delivery'?(await import('./runtime/venom-model-overrides.json')).default:slug==='core-content-month-9-consolidations-and-bread-and-butter'?(await import('./runtime/bread-butter-overrides.json')).default:slug==='sick-sister-strategy-and-double-purge-framework'?(await import('./runtime/sick-sister-overrides.json')).default:slug==='imbalance-and-rebalancing'?(await import('./runtime/imbalance-rebalancing-overrides.json')).default:slug==='volume-imbalance-liquidity-void'?(await import('./runtime/volume-imbalance-overrides.json')).default:slug==='inverse-fair-value-gaps-ifvg-role-reversal-imbalances'?(await import('./runtime/inverse-fvg-overrides.json')).default:slug==='pd-arrays-compared'?(await import('./runtime/pd-arrays-compared-overrides.json')).default:slug==='time-and-session-liquidity-the-global-clock'?(await import('./runtime/trading-sessions-overrides.json')).default:slug==='kill-zones-explained'?(await import('./runtime/kill-zones-overrides.json')).default:slug==='asian-range-london-open'?(await import('./runtime/asian-london-overrides.json')).default:slug==='ict-lunch-afternoon-session-models'?(await import('./runtime/ny-lunch-afternoon-overrides.json')).default:slug==='the-complete-ict-top-down-model-and-execution-blueprint'?(await import('./runtime/top-down-analysis-overrides.json')).default:slug==='daily-bias'?(await import('./runtime/daily-bias-overrides.json')).default:slug==='core-content-month-3-institutional-sponsorship-and-traps'?(await import('./runtime/timeframe-selection-overrides.json')).default:slug==='core-content-month-5-quarterly-shifts-and-position-trading'?(await import('./runtime/ipda-lookbacks-overrides.json')).default:slug==='ict-chain-of-custody-of-price'?(await import('./runtime/chain-of-custody-overrides.json')).default:{};
     return {...shared.default,...common.default,...lesson.default,...overrides};
   }
   if (path.startsWith('/tools/') || path.startsWith('/workbench/')) {
-    const subPromise = path.startsWith('/tools/masterclass/')
-      ? import('./runtime/tools-masterclass.json')
-      : path.startsWith('/tools/glossary/') || path.startsWith('/tools/concepts/') || path.startsWith('/tools/compare/') || path.startsWith('/workbench/glossary/')
-      ? import('./runtime/tools-glossary.json')
-      : path.startsWith('/tools/chartlab/') || path.startsWith('/workbench/chartlab/')
-      ? import('./runtime/tools-chartlab.json')
-      : null;
+    let subPromise: Promise<{ default: TranslationCatalog }> | null = null;
+    if (path.startsWith('/tools/masterclass/')) {
+      subPromise = import('./runtime/tools-masterclass.json');
+    } else if (path.startsWith('/tools/compare/')) {
+      const loadCompare = glossaryCatalogs['./runtime/glossary/compare.json'];
+      subPromise = Promise.all([
+        import('./runtime/tools-glossary.json'),
+        loadCompare ? loadCompare() : Promise.resolve({ default: {} }),
+      ]).then(([common, cmp]) => ({ default: { ...common.default, ...cmp.default } }));
+    } else if (path.startsWith('/tools/glossary/') || path.startsWith('/tools/concepts/') || path.startsWith('/workbench/glossary/')) {
+      const catSlug = path.match(/^\/(?:tools|workbench)\/glossary\/([^/]+)\//)?.[1];
+      const loadCat = catSlug ? glossaryCatalogs[`./runtime/glossary/${catSlug}.json`] : undefined;
+      subPromise = loadCat
+        ? Promise.all([import('./runtime/tools-glossary.json'), loadCat()]).then(([common, cat]) => ({
+            default: { ...common.default, ...cat.default },
+          }))
+        : import('./runtime/tools-glossary.json');
+    } else if (path.startsWith('/tools/chartlab/') || path.startsWith('/workbench/chartlab/')) {
+      subPromise = import('./runtime/tools-chartlab.json');
+    }
     const [tools, sub] = await Promise.all([
       import('./runtime/tools.json'),
       subPromise ?? Promise.resolve({ default: {} }),
     ]);
     return { ...shared.default, ...tools.default, ...sub.default };
   }
+  if (path.startsWith('/articles/')) {
+    const artSlug = path.match(/^\/articles\/([^/]+)\/$/)?.[1];
+    const loadArticle = artSlug ? articleCatalogs[`./runtime/articles/${artSlug}.json`] : undefined;
+    const [common, part] = await Promise.all([
+      import('./runtime/articles.json'),
+      loadArticle ? loadArticle() : Promise.resolve({ default: {} }),
+    ]);
+    return { ...shared.default, ...common.default, ...part.default };
+  }
+  if (path.startsWith('/masood/')) {
+    const lectureId = path.match(/^\/masood\/lectures\/([^/]+)\/$/)?.[1];
+    const loadLecture = lectureId ? masoodCatalogs[`./runtime/masood/${lectureId}.json`] : undefined;
+    const [common, part] = await Promise.all([
+      import('./runtime/masood.json'),
+      loadLecture ? loadLecture() : Promise.resolve({ default: {} }),
+    ]);
+    return { ...shared.default, ...common.default, ...part.default };
+  }
   const section = path.startsWith('/curriculum/') || path.startsWith('/learn/') ? await import('./runtime/chapters.json')
-    : path.startsWith('/masood/') ? await import('./runtime/masood.json')
-    : path.startsWith('/articles/') ? await import('./runtime/articles.json')
     : /^\/(?:about|privacy|terms|contact|disclaimer|adsense)\//.test(path) ? await import('./runtime/publisher.json')
     : { default: {} };
   const needsChapterFallback=path.startsWith('/curriculum/')||path.startsWith('/learn/');

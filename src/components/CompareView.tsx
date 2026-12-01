@@ -1,4 +1,3 @@
-import { currentDocumentHref } from '../i18n/navigation';
 import { ToolContentNotice } from './ToolContentNotice';
 import { ReviewedModelSource } from './ReviewedModelSource';
 import React, { useState, useEffect } from 'react';
@@ -16,7 +15,7 @@ export interface CompareViewProps {
 
 export const CompareView: React.FC<CompareViewProps> = ({
   initialComparisonSlug,
-  onNavigateUrl
+  onNavigateUrl: _onNavigateUrl
 }) => {
   const resolvedComparison = initialComparisonSlug
     ? conceptComparisons.find(c => getComparisonSlug(c.id) === initialComparisonSlug || c.id === initialComparisonSlug)
@@ -34,15 +33,6 @@ export const CompareView: React.FC<CompareViewProps> = ({
       }
     }
   }, [initialComparisonSlug]);
-
-  const handleSelectComparison = (id: string) => {
-    const targetUrl = getComparisonUrl(id);
-    if (onNavigateUrl) {
-      onNavigateUrl(targetUrl);
-    } else if (typeof window !== 'undefined' && window.location.pathname !== currentDocumentHref(targetUrl)) {
-      window.location.assign(currentDocumentHref(targetUrl));
-    }
-  };
 
   const comparison = conceptComparisons.find((c) => c.id === selectedComparisonId) || conceptComparisons[0];
   const comparisonSlug = getComparisonSlug(comparison.id);

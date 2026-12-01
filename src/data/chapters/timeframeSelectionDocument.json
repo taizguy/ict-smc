@@ -1,0 +1,171 @@
+{
+  "h1": "Timeframe Selection: Higher-Timeframe Context",
+  "seoTitle": "ICT Timeframe Selection: Higher-Timeframe Context, Sponsorship & Traps",
+  "metaDescription": "Learn ICT timeframe selection and alignment: swing, day-trade, and scalp pairings, institutional sponsorship vs. candle evidence, trendline phantoms, and classical retail traps.",
+  "quickAnswer": "ICT timeframe selection pairs one higher timeframe (for macro context, dealing ranges, and invalidation boundaries) with a narrower intermediate and execution timeframe (typically stepping down 4x–24x in scale). Keeping one chosen stack prevents timeframe hopping, separates measurable displacement from unverified stories about institutional intent, and exposes lower-timeframe setups that run straight into opposing higher-timeframe ceilings.",
+  "takeaways": [
+    "Pick a timeframe stack matched to your research horizon—Swing (Weekly/Daily → 4H/1H), Day Trading (Daily/4H → 1H/15m), or Scalping (1H/15m → 5m/1m)—and record what evidence would contradict your bias before dropping lower.",
+    "Institutional sponsorship is an interpretation of aggressive displacement and Fair Value Gaps relative to a prior candle sample; candle geometry alone never identifies a bank or proves its inventory.",
+    "Trendline breaks and classical patterns (Head & Shoulders, Double Tops/Bottoms) require pre-committed pivots and wick-vs.-close tolerances rather than post-hoc redrawing.",
+    "When a clean 5-minute bullish shift collides directly with a bearish 4-Hour FVG overhead, treat the lower-timeframe bounce as a potential trap or short-lived retracement."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "Why Timeframe Selection & Alignment Prevent Scale Confusion",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Every chart scale tells a partial story. A 5-minute uptrend can look powerful right up until it hits an unmitigated 4-Hour bearish Fair Value Gap and rolls over. Beginner traders often fall into 'timeframe hopping'—dropping from Daily to 4H to 15m to 1m until they finally spot a pattern pointing in the direction they already wanted to click. Locking an explicit higher-timeframe-to-lower-timeframe pairing stops that habit before the session opens."
+        },
+        {
+          "type": "definition",
+          "name": "Timeframe Alignment Pairing",
+          "kind": "definition",
+          "text": "A fixed two- or three-chart hierarchy connecting a Higher Timeframe (HTF) context anchor to an Intermediate structural bridge and a Lower Timeframe (LTF) execution trigger matched to a defined holding period."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Trading Horizon", "HTF Context Chart", "Bridge Chart", "LTF Execution Chart", "Approximate Scale Step"],
+            ["Swing / Position", "Weekly / Daily", "4-Hour (4H)", "1-Hour (1H)", "1W → 1D → 1H (~5x–24x)"],
+            ["Intraday / Day Trade", "Daily / 4-Hour", "1-Hour (1H)", "15-Minute / 5-Minute", "4H → 15m (16x)"],
+            ["Session Scalp", "4-Hour / 1-Hour", "15-Minute (15m)", "5-Minute / 1-Minute", "1H → 5m (12x) / 15m → 1m (15x)"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "compass",
+      "title": "Top-Down Timeframe Selection: The Interbank Hierarchy",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Top-down study starts with a broader question and narrows the observation scale. Monthly, weekly and daily references can disagree; a higher-timeframe label does not tell you in advance which weekday will form the weekly extreme."
+        },
+        {
+          "type": "paragraph",
+          "text": "Choose the sequence appropriate to the research horizon and write what evidence would contradict the initial bias. A one-minute entry needs its own observable condition. Do not treat the larger timeframe as permission to ignore adverse movement or change the stop after entry."
+        },
+        {
+          "type": "callout",
+          "text": "Discipline Check: Never widen a 5-minute stop out to a 4-Hour swing low mid-trade because 'the Daily is still bullish.' Each timeframe entry carries its own risk budget and invalidation rule."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "activity",
+      "title": "Institutional Sponsorship: Interpretation and Evidence",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Institutional sponsorship is an interpretation, not an identity visible in candle geometry. A large body, an FVG or a fast break can be measured, but cannot by itself identify a bank, verify its inventory or establish its intended target."
+        },
+        {
+          "type": "paragraph",
+          "text": "Define displacement relative to a prior sample. A three-candle FVG records non-overlap between outer wicks while the middle candle may have traded through that region. Choppy candles do not prove that institutions are absent."
+        },
+        {
+          "type": "formula",
+          "name": "Sample-Relative Displacement Ratio",
+          "kind": "formula",
+          "text": "Displacement Ratio = Signal Candle Body ÷ Mean Body Size of Prior 10–20 Completed Candles. Comparing against a fixed baseline avoids labeling an ordinary bar as 'heavy institutional sponsorship' after the fact."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "trending-up",
+      "title": "The Trendline Phantom: Engineering Retail Liquidity",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A trendline connects selected pivots under a chosen rule. A break below it can be measured, but the line does not reveal the number of stops or prove that a centralized algorithm deliberately harvested them."
+        },
+        {
+          "type": "paragraph",
+          "text": "Choose the pivots before the breach and state whether a wick or close counts. Record continuation, reversal and no follow-through. Moving the line after the event changes the observation and can make a weak rule appear stronger."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Observation Step", "Flawed Hindsight Habit", "Testable LearnSMC Study Rule"],
+            ["Pivot Selection", "Dragging the trendline anchor to a different wick after a break occurs", "Timestamp exact pivot coordinates before the session opens"],
+            ["Breach Definition", "Calling a wick break valid on winners and invalid on losers", "State beforehand whether wick touch or body close triggers the event"],
+            ["Outcome Logging", "Saving only dramatic stop-run reversals", "Log continuations, reversals, and dull sideways drifts equally"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "bar-chart",
+      "title": "Classical Retail Traps: Head & Shoulders & Double Tops",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Head-and-shoulders patterns and comparable highs or lows can supply research references. They do not require either a textbook reversal or a stop-run reversal. Define the tolerances and structural condition rather than assuming every trader sees the same pattern."
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep the observed prices separate from the story attached to them. A breakout may continue or fail. The chart does not establish that all retail participants were short or that an institution accumulated against them at a particular neckline."
+        },
+        {
+          "type": "paragraph",
+          "text": "Consider a synthetic ES-style conflict example (all prices invented for study): the 4H chart is bearish beneath an unmitigated 4H Fair Value Gap at 5,840–5,855. Meanwhile on the 5-minute chart at 5,836, price forms a tidy inverse Head & Shoulders and breaks upward into 5,844. A trader ignoring the 4H ceiling buys the 5m neckline retest; a top-down researcher recognizes that the 5m rally is delivering straight into higher-timeframe resistance and awaits either a 4H break-and-close above 5,855 or a bearish shift inside it."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "sliders",
+      "title": "3D Timeframe Lenses & Interactive Trap Risk Evaluator",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Explore the 3D Timeframe Lenses scene, step through the 4-stage HTF-to-LTF conflict filter, and test how horizon pairing, candle displacement ratio, and counter-HTF signals affect trap risk."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "check-square",
+      "title": "Anti-Timeframe-Hopping Checklist & FAQs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Verify these six safeguards whenever you switch between higher-timeframe bias and lower-timeframe execution."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What are the best ICT timeframe pairings for day trading vs. scalping?",
+      "answer": "Common ICT pairings step down roughly 12x–16x per tier: Weekly/Daily → 4H → 1H for swing studies, Daily/4H → 1H → 15m/5m for intraday day trading, and 1H/15m → 5m/1m for Kill Zone scalping."
+    },
+    {
+      "question": "What does 'institutional sponsorship' mean in ICT?",
+      "answer": "It describes strong, energetic displacement candles and Fair Value Gaps backing a directional move. In objective chart analysis, you measure that expansion relative to prior candles—remembering that candles alone never identify a bank or reveal its inventory."
+    },
+    {
+      "question": "How do you avoid lower-timeframe traps in ICT trading?",
+      "answer": "Always map nearby Higher-Timeframe (Daily/4H) PD arrays and liquidity pools before dropping to 15m/5m/1m. When a 5m setup forms directly into an opposing 4H FVG or Order Block without higher-timeframe displacement, treat it as elevated trap risk."
+    },
+    {
+      "question": "What is a Trendline Phantom?",
+      "answer": "A Trendline Phantom refers to liquidity assumed to cluster around diagonal trendline pivots. To study it honestly, record the exact pivots and wick-vs.-close breach rule before price reaches the line, and log continuations as well as reversals."
+    },
+    {
+      "question": "Why shouldn't I drop from a 4H chart to a 1m chart to justify a trade?",
+      "answer": "Switching to progressively smaller timeframes until a chart looks bullish or bearish is confirmation bias. Your execution chart should only refine timing and risk for a thesis already supported on your chosen context chart."
+    },
+    {
+      "question": "Do choppy candles prove institutions are not involved?",
+      "answer": "No. Choppy or overlapping price action reflects low net directional displacement in the visible feed, not verified proof of who is or is not participating in the market."
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "h1": "Top-Down Analysis: Context to Execution",
+  "seoTitle": "ICT Top-Down Analysis: Context to Execution Guide (HTF to LTF)",
+  "metaDescription": "Master ICT top-down analysis from Monthly/Daily macro context down to 15m/5m execution: ERL vs. IRL cycles, Premium/Discount rules, worked NQ example, and verification checklist.",
+  "quickAnswer": "ICT top-down analysis connects higher-timeframe context (where price is relative to a dealing range and which liquidity pool is next) to lower-timeframe execution triggers (liquidity sweep, displacement, and entry array). Higher timeframes frame the narrative and risk boundaries, while lower timeframes define the exact invalidation, fill variant, and session timing.",
+  "takeaways": [
+    "Separate three distinct roles: Higher Timeframes (Monthly/Weekly/Daily) set range context and Draw on Liquidity; Intermediate charts (4H/1H) bridge session narrative; Lower Timeframes (15m/5m/1m) provide triggers and tight invalidation.",
+    "There is no single forced Monthly-to-1-Minute ladder—state which timeframe pairing fits your horizon, and remember that a lower-timeframe reversal can simply be a higher-timeframe retracement.",
+    "Premium (>50%) and Discount (<50%) describe relative location inside a chosen range; they never measure fundamental value or force a reversal.",
+    "Keep entry variants (retracement vs. stop entry) and execution costs (spread, commission, slippage, unfilled limit orders) separate when testing any top-down model."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "What Top-Down Analysis Solves for Beginners",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "If you open a 1-minute or 5-minute chart first, every minor swing looks like a major reversal. Top-down analysis fixes that tunnel vision by asking big questions before small ones: What is the multi-day range? Which external highs or lows are still untouched? And is the lower-timeframe setup aligned with that wider road map or fighting directly into an opposing higher-timeframe obstacle?"
+        },
+        {
+          "type": "definition",
+          "name": "ICT Top-Down Analysis",
+          "kind": "definition",
+          "text": "A hierarchical chart-reading sequence that anchors market structure, dealing-range boundaries, and Draw on Liquidity on higher timeframes (Daily/4H/1H) before selecting a session-timed entry trigger and stop boundary on lower timeframes (15m/5m/1m)."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Tier", "Typical Charts", "Core Question Answered", "What This Tier Does NOT Do"],
+            ["Macro Context (HTF)", "Monthly, Weekly, Daily", "Where is the active dealing range and major Draw on Liquidity?", "Does not specify your exact 5m entry price or stop tick"],
+            ["Intermediate Bridge", "4-Hour (4H), 1-Hour (1H)", "Which internal FVG, Order Block, or session swing bridges today's move?", "Does not guarantee a trade every session"],
+            ["Execution Trigger (LTF)", "15-Minute, 5-Minute, 1-Minute", "Did price sweep a local level, displace, and offer a defined-risk entry?", "Cannot override a conflicting HTF obstacle on its own"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "compass",
+      "title": "The Interbank Multi-Timeframe Hierarchy",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use higher-timeframe context to select the range and possible objective, then inspect smaller-timeframe structure for the particular model being studied. Episode 5 uses a 15-minute chart for reference highs, lows and imbalances. Episode 16 shows several possible setups within a wider context; it does not require taking all of them."
+        },
+        {
+          "type": "paragraph",
+          "text": "There is no single verified monthly-to-one-minute ladder that every student must follow. State which timeframes you use and why. A lower-timeframe reversal can be a retracement within a larger trend; an opposing higher-timeframe label does not make every countertrend trade impossible."
+        },
+        {
+          "type": "paragraph",
+          "text": "Premium and discount describe location relative to selected boundaries. They do not measure fundamental value or force a reversal. Episode 22 explicitly discusses how a market can remain in a premium and go higher, or remain in a discount and go lower."
+        },
+        {
+          "type": "formula",
+          "name": "Dealing-Range Equilibrium & Zone Formula",
+          "kind": "formula",
+          "text": "Equilibrium (50%) = Range Low + 0.50 × (Range High − Range Low). Prices above 50% sit in Premium; prices below 50% sit in Discount relative to that chosen boundary pair."
+        },
+        {
+          "type": "callout",
+          "text": "Key Distinction: Higher-timeframe labels organize context—they are not excuses to widen a lower-timeframe stop after entry or ignore continued price expansion through Discount or Premium."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "activity",
+      "title": "ERL ↔ IRL Delivery Loop & Timeframe Pairings",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Across timeframes, price studies frequently pair External Range Liquidity (ERL—old swing highs and lows outside the range) with Internal Range Liquidity (IRL—Fair Value Gaps and Order Blocks resting inside the range). A classic top-down sequence tracks price sweeping an HTF IRL array (or raiding an ERL pool) and then rotating toward the opposite pole."
+        },
+        {
+          "type": "paragraph",
+          "text": "Rather than flipping endlessly across eight charts, pick one coherent pairing matched to your schedule and holding period. Always review your Dealing Range boundaries and Higher-Timeframe Liquidity Map before dropping to execution."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Trading Horizon", "Bias / Context Chart", "Bridge Chart", "Execution Chart", "Typical Holding Window"],
+            ["Swing Study", "Weekly / Daily", "4-Hour (4H)", "1-Hour (1H)", "Multiple days to weeks"],
+            ["Intraday / Day Trade", "Daily / 4-Hour", "1-Hour (1H)", "15-Min / 5-Min", "Single session (London or NY)"],
+            ["Session Scalp", "4-Hour / 1-Hour", "15-Minute (15m)", "5-Min / 1-Min", "Minutes to 1–2 hours inside Kill Zones"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "bar-chart",
+      "title": "Worked Synthetic NQ Top-Down Example (and Failure Branch)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Consider a synthetic NQ teaching example (all prices invented for geometry study, not live market quotes). Suppose the 4H dealing range runs from 20,000.00 (low) to 20,400.00 (high), placing 50% Equilibrium at 20,200.00. Price pulls back into Discount, sweeps a local 1H low at 20,080.00 inside a 4H Fair Value Gap (20,065–20,105) during the 09:30–10:30 NY Kill Zone."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Step 1 (HTF Context): 4H structure is bullish; 20,065–20,105 sits deep in Discount (20% of the 400-point range), with External Buy-Side Liquidity resting above 20,320.00–20,400.00.",
+            "Step 2 (LTF Shift): On the 15m/5m chart, price rallies sharply off 20,080.00 and closes above the prior minor swing high at 20,140.00, confirming a local Market Structure Shift.",
+            "Step 3 (Entry Array & Stop): The displacement candle leaves a 5m bullish Fair Value Gap from 20,115.00 to 20,128.00 (Consequent Encroachment 20,121.50). A retracement entry at 20,125.00 places structural invalidation below the sweep low at 20,072.00 (53.00 points risk) targeting 20,320.00 (195.00 points gross reward, 3.68R before costs).",
+            "Contrasting Failure Branch: If price only bounces sluggishly to 20,130.00 without breaking 20,140.00 and instead closes below 20,065.00, Discount failed to hold—confirming Episode 22's warning that a market in Discount can keep dropping."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "sliders",
+      "title": "3D Timeframe Stack & Interactive Top-Down Planner",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Inspect the 3D multi-timeframe geometry below alongside the interactive 4-stage replay simulator and cost-adjusted R:R planner. Notice how changing the dealing range, entry variant, or spread/slippage alters both your range classification and cost-adjusted break-even rate."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "check-square",
+      "title": "A Research Checklist, Not a Universal Trade Prescription",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before replay, record the product, contract, feed, date-aware New York session window and actual event calendar. Select an already visible liquidity reference and write both the expected scenario and what would make you stand aside."
+        },
+        {
+          "type": "paragraph",
+          "text": "Observe the initial reference crossing, displacement and later FVG completion separately. Episode 4 includes moves without a qualifying FVG; Episode 5 explains that order blocks are not essential to every model. Neither a universal candle-body close nor waiting until 09:45 should be imposed on every 2022 example."
+        },
+        {
+          "type": "paragraph",
+          "text": "Specify the entry variant, invalidation, target and order expiry before entry. Episode 2 mentions both retracement and sell-stop entry approaches. Do not combine the best fill from one variant with the stop and outcome of another. No fixed risk percentage or mandatory partial-profit fraction is established by this checklist."
+        },
+        {
+          "type": "paragraph",
+          "text": "Account for total exposure, spread, commission, slippage and unfilled orders. Retain failures and no-trade observations in the journal. The checklist organizes LearnSMC research; it does not reproduce a single compulsory ICT trade plan or establish a profitable strategy."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "trending-up",
+      "title": "Multi-Asset Nuances & Common Top-Down Traps",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Top-down alignment behaves differently across CME Equity Index Futures (NQ/ES), Spot FX (EUR/USD), and Metals (XAU/USD). Index futures center sharply around 08:30 ET macro releases and the 09:30 ET NYSE cash open; Spot FX frequently sweeps Asian levels at 02:00–05:00 ET London Open before New York continuation; Gold can spike through thin Asian levels and expand sharply on U.S. yield releases."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Common Top-Down Error", "What Goes Wrong", "Objective Correction"],
+            ["Timeframe Hopping", "Dropping from 4H to 1m just to find a bullish FVG that justifies a desired long", "Lock your 2–3 timeframe stack before the session starts"],
+            ["Variant Mixing", "Taking a limit-order fill price while using a stop-order invalidation and fill frequency", "Log retracement entries and stop-break entries as separate samples"],
+            ["Ignoring Unfilled Orders", "Counting a 3.5R winner on a limit level that price missed by 2 ticks", "Record missed fills and slippage honestly in your replay journal"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "help-circle",
+      "title": "Pre-Session Gate & Top-Down Analysis FAQs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Verify all six pre-session gates below before logging or executing a top-down study, then review the direct FAQ answers."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is ICT top-down analysis?",
+      "answer": "ICT top-down analysis is a structured multi-timeframe workflow that starts on higher timeframes (Monthly, Weekly, Daily, or 4H) to map dealing ranges, Premium/Discount zones, and Draw on Liquidity, then drops to intermediate and lower timeframes (1H, 15m, 5m, or 1m) for a session-timed liquidity sweep, displacement, and defined-risk entry."
+    },
+    {
+      "question": "Do I have to analyze every single timeframe from Monthly down to 1-Minute?",
+      "answer": "No. There is no single mandatory eight-chart ladder. Choose a coherent 2–3 timeframe stack suited to your holding period (such as Daily/4H to 15m/5m for intraday trading, or Weekly/Daily to 4H/1H for swing studies) and document why each chart is in your stack."
+    },
+    {
+      "question": "Does a price reaching Discount automatically mean I should buy?",
+      "answer": "No. Premium and Discount only describe where price sits relative to a selected high and low. A market can stay in Discount and keep falling, or stay in Premium and keep rallying—you still need structural confirmation and defined invalidation."
+    },
+    {
+      "question": "Can I take a lower-timeframe trade against the higher-timeframe trend?",
+      "answer": "Yes, a lower-timeframe setup can capture an internal retracement inside a wider trend, provided you recognize that the opposing higher-timeframe PD array is your boundary and adjust targets and expectations rather than assuming a full macro reversal."
+    },
+    {
+      "question": "What is the difference between ERL and IRL in top-down analysis?",
+      "answer": "External Range Liquidity (ERL) refers to swing highs and lows resting outside the current dealing range, whereas Internal Range Liquidity (IRL) refers to Fair Value Gaps and Order Blocks resting inside that range. Top-down studies often track price rotating from IRL to ERL and back."
+    },
+    {
+      "question": "Why must retracement entries and stop-break entries be tracked separately?",
+      "answer": "Retracement entries (such as limit orders at an FVG) get tighter fills and higher reward-to-risk ratios but suffer missed fills when price runs away; stop-break entries fill more reliably at worse prices. Mixing the fill of one with the hit rate of the other distorts backtest results."
+    }
+  ]
+}

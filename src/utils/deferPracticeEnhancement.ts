@@ -1,5 +1,3 @@
-import {auditedReadingRoute} from './auditedReadingRoutes';
-
 const normalized=(s:string|null)=>s?.replace(/\s+/g,' ').trim()||'';
 type Control={label:string;id:string;tag:string;type:string;value:string;checked:boolean};
 function describe(e:HTMLElement):Control{
@@ -14,9 +12,9 @@ function find(c:Control):HTMLElement|undefined{
 /** Progressive reading remains the original production DOM. No hydration swap,
  * loader replacement, content hiding, or startup-gate change is introduced. */
 export function deferPracticeEnhancement(load:()=>Promise<unknown>):boolean{
- const kind=auditedReadingRoute(location.pathname);
- if(!['practice','chartlab','legacy-practice'].includes(kind||'')||document.documentElement.dataset.readingEnhancement!=='true')return false;
- const html=document.documentElement;html.dataset.practiceEnhancement='waiting';
+ const html=document.documentElement;
+ if(html.dataset.deferPractice!=='true'||html.dataset.readingEnhancement!=='true')return false;
+ html.dataset.practiceEnhancement='waiting';
  let loading=false,pendingClick:Control|undefined,focused:Control|undefined;
  const edited=new Map<string,Control>();
  const fields=new Set(['INPUT','SELECT','TEXTAREA']);

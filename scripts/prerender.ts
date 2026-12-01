@@ -1,6 +1,7 @@
 import './register-ssr-chapters';
 import './register-ssr-tools';
-import {curriculumHref} from '../src/utils/curriculumMigration';
+import {curriculumHref, mergedChapterIds} from '../src/utils/curriculumMigration';
+import {hasDeliveryEdition, hasMentorship2025Edition, hasMentorship2026Edition} from '../src/utils/deliveryEdition';
 import {splitCurriculumSitemap} from './curriculum-sitemaps';
 import {curriculumRedirects,curriculumTarget,phase1Entries} from '../src/data/curriculumPhase1';
 import {masterclassCollectionPage} from '../src/data/masterclassCategoryPages';
@@ -130,6 +131,19 @@ function collectRouteCss(routePath: string, chapterId?: number): string[] {
     markers.push('src/components/ChapterRoom.tsx', 'src/components/ReadingRoomLayout.tsx');
     const contentFile = REBUILT_CONTENT_FILE_BY_ID[chapterId];
     if (contentFile) markers.push(`src/components/${contentFile}`);
+    const absorbedIds = Object.entries(mergedChapterIds)
+      .filter(([, host]) => host === chapterId)
+      .map(([id]) => Number(id));
+    if (hasDeliveryEdition(chapterId) || absorbedIds.some(hasDeliveryEdition)) {
+      markers.push('src/components/DeliveryLessonSupport.tsx', 'src/components/DeliveryLessonFigure.tsx');
+    }
+    if (hasMentorship2025Edition(chapterId)) markers.push('src/components/Mentorship2025Replay.tsx');
+    if (hasMentorship2026Edition(chapterId)) markers.push('src/components/Mentorship2026Diagram.tsx');
+    if (chapterId === 49) markers.push('src/components/Mentorship2026AlchemyContext.tsx');
+    if ([13, 15, 18].includes(chapterId)) markers.push('src/components/TopicLearningGuide.tsx');
+    if (!contentFile || chapterId === 41 || absorbedIds.some(id => !hasDeliveryEdition(id))) {
+      markers.push('src/components/ChapterDiagram.tsx', 'src/components/ChapterStory.tsx');
+    }
   } else if (routePath === '/tools/chartlab/') markers.push('src/components/market/ChartLabHubPage.tsx');
   else if (routePath.startsWith('/tools/chartlab/')) markers.push('src/components/TradingToolsWorkbench.tsx', 'src/components/ChartLab.tsx');
   else if (routePath.startsWith('/tools/glossary/')) markers.push('src/components/TradingToolsWorkbench.tsx', 'src/components/GlossaryReference.tsx');
@@ -251,14 +265,14 @@ function escapeHtml(val: unknown): string {
 function generatePrerenderedHtml(meta: RouteMeta): string {
   let html = templateHtml;
 
-  html = html.replace('</head>', '<meta name="learnsmc-prerendered" content="true" /></head>');
+  html = html.replace('</head>', () => '<meta name="learnsmc-prerendered" content="true" /></head>');
   const verification = process.env.GOOGLE_SITE_VERIFICATION;
-  if (verification) html = html.replace('</head>', `<meta name="google-site-verification" content="${escapeHtml(verification)}" /></head>`);
+  if (verification) html = html.replace('</head>', () => `<meta name="google-site-verification" content="${escapeHtml(verification)}" /></head>`);
   if (masterclassJournalForPath(new URL(meta.canonical).pathname) || /\/(learn|masood\/lectures|articles\/[^/]+)\//.test(meta.canonical)) html = html.replace('property="og:type" content="website"', 'property="og:type" content="article"');
-  html = html.replace('</head>', `<meta name="learnsmc-heading" content="${escapeHtml(meta.heading)}" /></head>`);
-  if (meta.outputPath === '404.html') html = html.replace('</head>', '<meta name="learnsmc-status" content="404" /></head>');
+  html = html.replace('</head>', () => `<meta name="learnsmc-heading" content="${escapeHtml(meta.heading)}" /></head>`);
+  if (meta.outputPath === '404.html') html = html.replace('</head>', () => '<meta name="learnsmc-status" content="404" /></head>');
   // Replace Title
-  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(meta.title)}</title>`);
+  html = html.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapeHtml(meta.title)}</title>`);
 
   // Replace Description
   html = html.replace(
@@ -304,7 +318,7 @@ function generatePrerenderedHtml(meta: RouteMeta): string {
   // Optional Schema.org JSON-LD injection
   if (meta.schemaJson) {
     const jsonLdString = `<script type="application/ld+json">\n${JSON.stringify(meta.schemaJson, null, 2).replace(/</g, '\\u003c')}\n</script>`;
-    html = html.replace('</head>', `  ${jsonLdString}\n  </head>`);
+    html = html.replace('</head>', () => `  ${jsonLdString}\n  </head>`);
   }
 
   // Handle Noindex if specified
@@ -329,7 +343,7 @@ function generatePrerenderedHtml(meta: RouteMeta): string {
         .join('\n    ');
   const headInjections = [extraCssLinks, routePreloadLinks].filter(Boolean).join('\n    ');
   if (headInjections) {
-    html = html.replace('</head>', `  ${headInjections}\n  </head>`);
+    html = html.replace('</head>', () => `  ${headInjections}\n  </head>`);
   }
   const activeTabForPath = (p: string): MainTabType => {
     if (p === '/') return 'welcome';
@@ -352,10 +366,12 @@ function generatePrerenderedHtml(meta: RouteMeta): string {
   const readingId=readingTag==='main'?' id="main-content"':'';
   const readingDocument=isReading?`<div id="static-content" class="reading-site"><a class="skip-link" href="#main-content">Skip to main content</a>${readingHeader}<${readingTag}${readingId} class="reading-main" tabindex="-1">${readingBody}</${readingTag}>${renderToStaticMarkup(createElement(SiteFooter,{playground:false,showRisk:!readingChapter||![1,3,4,7,9,10,11,13,18,33,36,55,56,59,60,1010,1011,1015,1016,1017,1018,1019,1023,1024,1031,1034,1064].includes(readingChapter.id)}))}</div>`:'';
   const masterclassDocument=(!!masterclassCollectionPage(readingPath)||!!masterclassJournalForPath(readingPath))?`<div id="static-content" class="mc-collection-document"><a class="skip-link" href="#main-content">Skip to main content</a>${renderToStaticMarkup(createElement(Header,{documentPath:readingPath,activeTab:'masterclass',setActiveTab:()=>{},onOpenSearch:()=>{},onOpenMentorSpotlight:()=>{},onOpenWelcomeIntro:()=>{},progressPercent:0}))}<main id="main-content" tabindex="-1">${meta.bodyHtml}</main>${renderToStaticMarkup(createElement(SiteFooter,{playground:false}))}</div>`:'';
-  const auditedDocument=auditedReadingRoute(readingPath)?renderAuditedReading(readingPath,meta.heading):'';
+  const auditedKind = auditedReadingRoute(readingPath);
+  const auditedDocument=auditedKind?renderAuditedReading(readingPath,meta.heading):'';
   const isNotFound = meta.outputPath === '404.html';
   if (!isNotFound) {
-    html = html.replace('<html ', '<html data-reading-enhancement="true" ');
+    const deferAttr = ['practice', 'chartlab', 'legacy-practice'].includes(auditedKind || '') ? ' data-defer-practice="true"' : '';
+    html = html.replace('<html ', () => `<html data-reading-enhancement="true"${deferAttr} `);
     html = html.replace(/<div id="app-startup"[^>]*>[\s\S]*?<\/div>/, '');
   }
   const siteHeaderHtml = (!auditedDocument && !masterclassDocument && !readingDocument)
@@ -402,14 +418,14 @@ function generatePrerenderedHtml(meta: RouteMeta): string {
 
   // Inject prerendered content into <div id="root">
   if (html.includes('<div id="root"></div>')) {
-    html = html.replace('<div id="root"></div>', `<div id="root">\n${renderedContent}\n</div>`);
+    html = html.replace('<div id="root"></div>', () => `<div id="root">\n${renderedContent}\n</div>`);
   } else {
-    html = html.replace(/<div id="root">[\s\S]*?<\/div>(\s*<script type="module" src="\/src\/main\.tsx"><\/script>)/, `<div id="root">\n${renderedContent}\n</div>$1`);
+    html = html.replace(/<div id="root">[\s\S]*?<\/div>(\s*<script type="module" src="\/src\/main\.tsx"><\/script>)/, (_m, tail) => `<div id="root">\n${renderedContent}\n</div>${tail}`);
     if (!html.includes(renderedContent)) {
-      html = html.replace(/<div id="root">[\s\S]*?<\/div>(\s*<script type="module" src="\/assets\/[^"]+"><\/script>)/, `<div id="root">\n${renderedContent}\n</div>$1`);
+      html = html.replace(/<div id="root">[\s\S]*?<\/div>(\s*<script type="module" src="\/assets\/[^"]+"><\/script>)/, (_m, tail) => `<div id="root">\n${renderedContent}\n</div>${tail}`);
     }
     if (!html.includes(renderedContent)) {
-      html = html.replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">\n${renderedContent}\n</div>`);
+      html = html.replace(/<div id="root">[\s\S]*?<\/div>/, () => `<div id="root">\n${renderedContent}\n</div>`);
     }
   }
 

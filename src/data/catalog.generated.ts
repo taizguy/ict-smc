@@ -538,7 +538,7 @@ export const chapterCatalog = [
     "slug": "daily-bias",
     "title": "Daily Bias: Building a Directional Plan",
     "part": "Part VI - Narrative and Bias",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 39,
@@ -1788,7 +1788,7 @@ export const chapterDirectory = [
     "slug": "daily-bias",
     "title": "Daily Bias: Building a Directional Plan",
     "part": "Part VI - Narrative and Bias",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -3385,7 +3385,7 @@ export const allChapterMeta = [
     "slug": "daily-bias",
     "title": "Daily Bias: Building a Directional Plan",
     "part": "Part VI - Narrative and Bias",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {

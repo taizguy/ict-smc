@@ -1,0 +1,186 @@
+{
+  "h1": "Chain of Custody: Daily to Intraday Price",
+  "seoTitle": "ICT Chain of Custody of Price: Daily to Intraday Handoff Explained",
+  "metaDescription": "Understand ICT Chain of Custody of Price: carrying dated Daily wicks, order blocks, and suspension blocks down to 1-minute triggers, touch vs. close rules, staged waypoints, and 3-line audit notes.",
+  "quickAnswer": "ICT Chain of Custody of Price is a disciplined top-down tracking method that carries an exact, dated Daily PD array (its upper/lower prices and 50% midpoint) onto intraday charts before the session opens, then verifies step by step how lower-timeframe candles react to that fixed interval—separating touch from body close, intermediate waypoints from distant targets, and pre-session facts from hindsight boxes.",
+  "takeaways": [
+    "Tag every Daily reference with its date, array type (wick, order block, FVG, or suspension block), exact upper/lower prices, and 50% midpoint BEFORE dropping to 15m, 5m, or 1m charts.",
+    "Use the exact same two Daily price boundaries on lower timeframes—never slide to a nearby intraday rectangle just to make a completed chart look cleaner.",
+    "Distinguish an intraday touch from a completed body close beyond the Daily midpoint (CE), and test each intervening swing or array one waypoint at a time.",
+    "Record every study as a crisp three-line Chain of Custody note so both qualifying setups and failed interpretations are auditable."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "What is ICT chain of custody of price?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In legal and forensic work, a 'chain of custody' proves that a piece of evidence tracked at the end of an investigation is the exact same item logged at the start, with every handoff timestamped. On a trading chart, beginners often break that chain: they pick a vague Daily area, drop to a 1-minute chart, draw five new rectangles after price moves, and claim the 1-minute move proved the Daily bias."
+        },
+        {
+          "type": "paragraph",
+          "text": "Chain of custody of price is ICT’s way of following a sequence from one dated PD array to another. The useful learner question is: which earlier reference is this new candle reacting to, and what would make that interpretation fail? It is a contextual chart framework. Candles alone do not reveal a hidden master algorithm, trader identities or the quantity of orders waiting beyond a high."
+        },
+        {
+          "type": "definition",
+          "name": "Chain of Custody of Price",
+          "kind": "definition",
+          "text": "A traceable multi-timeframe logging sequence that binds pre-selected, dated Daily PD-array boundaries (such as body edges, wicks, order blocks, or suspension blocks) to subsequent intraday touches, body closes, and local Fair Value Gaps."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "compass",
+      "title": "How to study ICT chain of custody of price step by step",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Start on the daily chart. Name the array, its date, its lower and upper edges and its midpoint. Carry that same price interval to the intraday chart before looking for a trigger. Add the relevant opening-gap and session references, but distinguish overlapping price levels from independent evidence. Then record the sequence of touches, body closes and newly formed fair value gaps. A lower-timeframe gap cannot retroactively create higher-timeframe context that was not selected beforehand."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Custody Link", "Timeframe", "Required Record Before Next Step", "Common Mistake Prevented"],
+            ["Link 1: Anchor Array", "Daily (D1)", "Date, array type (wick/OB/FVG/SB), exact low & high, 50% CE", "Drawing vague zones or moving prices after London opens"],
+            ["Link 2: Intraday Arrival", "1H / 15m / 1m", "Exact session time when price touches the fixed Daily interval", "Claiming an unrelated intraday spike reacted to D1"],
+            ["Link 3: Close Verification", "15m / 5m / 1m", "Completed candle body close beyond CE (or failure to close)", "Treating a raw wick touch as a confirmed close shift"],
+            ["Link 4: Local Follow-On", "5m / 1m", "Newly formed intraday FVG + nearer intermediate waypoint", "Jumping straight from D1 touch to a distant multi-day target"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "bar-chart",
+      "title": "ICT chain of custody of price: a worked example",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Take a daily upper wick with body edge 112 and extreme 120. Its midpoint is 116. On the one-minute chart, price reaches 118 and then completes a close at 115. Under an explicitly bearish study rule, that is a close below the selected wick midpoint. A later bearish FVG at 113–114 is a second observation. The order matters: wick reference first, intraday response second, potential entry study third. A move to 112 is a possible next reference, not a promised payoff."
+        },
+        {
+          "type": "formula",
+          "name": "Daily Wick Midpoint (CE) Formula",
+          "kind": "formula",
+          "text": "Wick Midpoint (CE) = Body Edge + 0.50 × (Wick Extreme − Body Edge). For synthetic wick 112–120: CE = 112 + 0.50 × (120 − 112) = 116."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "activity",
+      "title": "When the ICT chain of custody of price interpretation fails",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Now compare a touch at 116 followed by a close at 118. The required close below CE is absent. Do not call that the same bearish confirmation. Range selection, wick selection and the close-versus-touch rule contain discretion; record them explicitly. A chain is useful when it explains both why an idea qualified and why another did not. Adding more rectangles until the completed chart looks convincing defeats that purpose."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "compass",
+      "title": "Make the reference traceable across timeframes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Give the daily reference a short identity: date, array type, body or wick boundaries and the reason it matters to this session. On the lower timeframe, use the same two prices instead of finding a nearby rectangle that fits better. For the 112–120 wick, label 116 as daily-wick midpoint. A one-minute candle touching 116 can now be described precisely: it reached a previously selected daily reference. Whether the reaction supports a trade remains a separate question."
+        },
+        {
+          "type": "callout",
+          "text": "Suspension Blocks & Daily Wicks: When your Daily anchor is a Suspension Block (body bounded by dual volume imbalances) or an Order Block rather than a bare wick, the exact same traceability rule applies—carry its fixed upper edge, lower edge, and 50% Mean Threshold unchanged down to the intraday chart."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "activity",
+      "title": "Separate a destination from the route toward it",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Suppose the wider bearish idea proposes 108 while price is near the daily-wick midpoint at 116. The chart still has to travel through any intervening swings and arrays. Mark a nearer reference at 112 and ask what the next completed event shows there. Reaching 112 does not establish that 108 must follow. Conversely, a failed bounce at 112 does not prove who sold. This staged approach makes the explanation testable one observation at a time instead of treating the final destination as known."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "check-square",
+      "title": "A three-line chain-of-custody note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Write the study as a chain of explicit statements. First: the daily upper wick is 112–120, selected before the session. Second: the lower-timeframe candle closes at 115, below its 116 midpoint. Third: a later bearish gap at 113–114 is observed and its return will be studied. If the close is 118 instead, the second statement changes and the later idea must be reconsidered. This is more useful than recording only a screenshot with arrows pointing from the eventual high to the eventual low."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Market / Study Case", "Daily Anchor Carried Down", "Intraday Confirmation Check", "Nearer Waypoint vs. Distant Target"],
+            ["Futures (NQ / ES)", "Prior RTH Daily Wick or 1D Suspension Block", "09:30–11:00 ET 1m/5m body close past CE", "Prior session high/low before weekly extreme"],
+            ["Spot FX (EUR/USD)", "17:00 ET Daily Wick or Daily FVG", "London/NY Kill Zone close past CE + FVG", "Asian/London boundary before PWH/PWL"],
+            ["Gold (XAU/USD)", "1D Order Block body/wick boundaries", "15m/5m close past Mean Threshold", "Nearest intraday swing before multi-day pool"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "sliders",
+      "title": "3D Daily-to-Intraday Handoff & Three-Line Audit Generator",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Inspect the 3D Daily Wick Slab cascading into intraday candles below, walk through the 4-stage custody replay, and test the Wick Midpoint & Three-Line Note Generator with both qualifying (close at 115) and failing (close at 118) readings."
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "icon": "help-circle",
+      "title": "Chain of Custody Verification & FAQs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Check off all six traceability gates below before saving a chart study, and review the direct FAQ answers."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is ICT chain of custody of price?",
+      "answer": "A sequence linking dated higher-timeframe arrays to later price observations and lower-timeframe structures."
+    },
+    {
+      "question": "What is a wick midpoint?",
+      "answer": "The halfway price between the chosen body edge and wick extreme."
+    },
+    {
+      "question": "Does a CE touch confirm the thesis?",
+      "answer": "Only if that was the stated rule. A rule requiring a completed close needs that close."
+    },
+    {
+      "question": "Can I choose the best daily wick afterward?",
+      "answer": "That creates hindsight. Preserve the reference selected before the reaction."
+    },
+    {
+      "question": "Does this prove algorithmic control?",
+      "answer": "No. A descriptive relationship between chart levels is not proof of a hidden cause."
+    },
+    {
+      "question": "Why should you carry the exact Daily price interval onto the 1-minute chart?",
+      "answer": "Using the exact Daily boundaries and 50% midpoint ensures that any intraday reaction is tested against an objective pre-session reference rather than sliding to a nearby local rectangle that fits better afterward."
+    },
+    {
+      "question": "Why does Chain of Custody separate a nearer waypoint from the final destination?",
+      "answer": "Price must travel through intervening swings and opposing PD arrays to reach a distant target. Testing one waypoint at a time keeps your explanation falsifiable instead of assuming the final destination must follow automatically."
+    },
+    {
+      "question": "What goes into a three-line Chain-of-Custody study note?",
+      "answer": "Line 1 records the pre-selected Daily array and its exact boundaries/CE; Line 2 records whether the lower-timeframe candle closed past CE or failed; Line 3 records the follow-on intraday FVG or revised thesis."
+    }
+  ]
+}

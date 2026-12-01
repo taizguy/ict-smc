@@ -1,5 +1,5 @@
 import { marketCaseIntro, marketCases, marketSourceLabel } from '../data/chapters/deliveryMarketCases';
-import { deliverySupportLabels } from '../data/chapters/deliverySupport';
+import { deliverySupportLabels } from '../data/chapters/deliverySupportLabels';
 import { useTranslation } from '../i18n/TranslationProvider';
 export function DeliveryMarketWalkthrough() {
   const { t } = useTranslation();

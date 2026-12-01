@@ -74,6 +74,16 @@ import {asianLondonDocument,asianLondonSources,asianLondonQuizzes,asianLondonDat
 import {asianLondonTranslations} from '../src/data/chapters/asianLondonTranslations';
 import {nyLunchAfternoonDocument,nyLunchAfternoonSources,nyLunchAfternoonDates} from '../src/data/chapters/nyLunchAfternoonLesson';
 import {nyLunchAfternoonTranslations} from '../src/data/chapters/nyLunchAfternoonTranslations';
+import {topDownAnalysisDocument,topDownAnalysisSources,topDownAnalysisQuizzes,topDownAnalysisDates} from '../src/data/chapters/topDownAnalysisLesson';
+import {topDownAnalysisTranslations} from '../src/data/chapters/topDownAnalysisTranslations';
+import {dailyBiasDocument,dailyBiasSources,dailyBiasQuizzes,dailyBiasDates} from '../src/data/chapters/dailyBiasLesson';
+import {dailyBiasTranslations} from '../src/data/chapters/dailyBiasTranslations';
+import {timeframeSelectionDocument,timeframeSelectionSources,timeframeSelectionQuizzes,timeframeSelectionDates} from '../src/data/chapters/timeframeSelectionLesson';
+import {timeframeSelectionTranslations} from '../src/data/chapters/timeframeSelectionTranslations';
+import {ipdaLookbacksDocument,ipdaLookbacksSources,ipdaLookbacksQuizzes,ipdaLookbacksDates} from '../src/data/chapters/ipdaLookbacksLesson';
+import {ipdaLookbacksTranslations} from '../src/data/chapters/ipdaLookbacksTranslations';
+import {chainOfCustodyDocument,chainOfCustodySources,chainOfCustodyQuizzes,chainOfCustodyDates} from '../src/data/chapters/chainOfCustodyLesson';
+import {chainOfCustodyTranslations} from '../src/data/chapters/chainOfCustodyTranslations';
 import {priceMovementLesson,priceMovementSources,priceMovementQuizzes,priceMovementDates} from '../src/data/chapters/priceMovementLesson';
 import {orderMatchingDocument,orderMatchingSources,orderMatchingDates} from '../src/data/chapters/orderMatchingLesson';
 import {displacementDocument,displacementSources,displacementDates} from '../src/data/chapters/displacementLesson';
@@ -153,6 +163,11 @@ const CHAPTER_COMPONENT_FILES: Record<number, string[]> = {
   1038: ['src/components/KillZonesContent.tsx', 'src/components/KillZonesVisual.tsx', 'src/components/KillZonesScene.tsx', 'src/utils/killZonesMath.ts'],
   1039: ['src/components/AsianLondonContent.tsx', 'src/components/AsianLondonVisual.tsx', 'src/components/AsianLondonScene.tsx', 'src/utils/asianLondonMath.ts'],
   61: ['src/components/NyLunchAfternoonContent.tsx', 'src/components/NyLunchAfternoonVisual.tsx', 'src/components/NyLunchAfternoonScene.tsx', 'src/utils/nyLunchAfternoonMath.ts'],
+  22: ['src/components/TopDownAnalysisContent.tsx', 'src/components/TopDownAnalysisVisual.tsx', 'src/components/TopDownAnalysisScene.tsx', 'src/utils/topDownAnalysisMath.ts'],
+  1052: ['src/components/DailyBiasContent.tsx', 'src/components/DailyBiasVisual.tsx', 'src/components/DailyBiasScene.tsx', 'src/utils/dailyBiasMath.ts'],
+  39: ['src/components/TimeframeSelectionContent.tsx', 'src/components/TimeframeSelectionVisual.tsx', 'src/components/TimeframeSelectionScene.tsx', 'src/utils/timeframeSelectionMath.ts'],
+  41: ['src/components/IpdaLookbacksContent.tsx', 'src/components/IpdaLookbacksVisual.tsx', 'src/components/IpdaLookbacksScene.tsx', 'src/utils/ipdaLookbacksMath.ts'],
+  66: ['src/components/ChainOfCustodyContent.tsx', 'src/components/ChainOfCustodyVisual.tsx', 'src/components/ChainOfCustodyScene.tsx', 'src/utils/chainOfCustodyMath.ts'],
   1064: ['src/components/SilverLessonContent.tsx', 'src/components/SilverLessonVisual.tsx', 'src/components/SilverLessonScene.tsx', 'src/components/SilverLessonAtlas.tsx', 'src/components/silverSceneRenderer.ts'],
   2: ['src/components/OrderMatchingContent.tsx', 'src/components/OrderMatchingVisual.tsx', 'src/components/OrderMatchingScene.tsx', 'src/utils/orderMatchingMath.ts'],
   5: ['src/components/DisplacementContent.tsx', 'src/components/DisplacementVisual.tsx', 'src/components/DisplacementScene.tsx', 'src/utils/displacementMath.ts'],
@@ -186,6 +201,11 @@ const TRANSLATIONS_BY_CHAPTER: Record<number, Record<string, string>> = {
   1027: volumeImbalanceTranslations, 14: inverseFvgTranslations, 1036: pdArraysComparedTranslations,
   19: tradingSessionsTranslations, 1038: killZonesTranslations, 1039: asianLondonTranslations,
   61: nyLunchAfternoonTranslations,
+  22: topDownAnalysisTranslations,
+  1052: dailyBiasTranslations,
+  39: timeframeSelectionTranslations,
+  41: ipdaLookbacksTranslations,
+  66: chainOfCustodyTranslations,
 };
 
 /** Remove only proven lesson-owned copy; unknown/dynamic UI keys remain common. */
@@ -243,6 +263,11 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
   if(chapter.id===1038){visit(killZonesDocument);visit(killZonesSources);visit(killZonesQuizzes);visit(killZonesDates);}
   if(chapter.id===1039){visit(asianLondonDocument);visit(asianLondonSources);visit(asianLondonQuizzes);visit(asianLondonDates);}
   if(chapter.id===61){visit(nyLunchAfternoonDocument);visit(nyLunchAfternoonSources);visit(nyLunchAfternoonDates);}
+  if(chapter.id===22){visit(topDownAnalysisDocument);visit(topDownAnalysisSources);visit(topDownAnalysisQuizzes);visit(topDownAnalysisDates);}
+  if(chapter.id===1052){visit(dailyBiasDocument);visit(dailyBiasSources);visit(dailyBiasQuizzes);visit(dailyBiasDates);}
+  if(chapter.id===39){visit(timeframeSelectionDocument);visit(timeframeSelectionSources);visit(timeframeSelectionQuizzes);visit(timeframeSelectionDates);}
+  if(chapter.id===41){visit(ipdaLookbacksDocument);visit(ipdaLookbacksSources);visit(ipdaLookbacksQuizzes);visit(ipdaLookbacksDates);}
+  if(chapter.id===66){visit(chainOfCustodyDocument);visit(chainOfCustodySources);visit(chainOfCustodyQuizzes);visit(chainOfCustodyDates);}
   if(chapter.id===7){visit(swingDocument);visit(swingSources);visit(swingQuizzes);visit(swingDates);}
   if(chapter.id===1010){visit(structureDocument);visit(structureSources);visit(structureQuizzes);visit(structureDates);visit(structureReviewScope);visit(structureInterpretation);}
   if(chapter.id===2){visit(orderMatchingDocument);visit(orderMatchingSources);visit(orderMatchingDates);}
@@ -338,6 +363,11 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
  writeDedupedOverrides('kill-zones-explained', 'kill-zones-overrides.json', killZonesTranslations);
  writeDedupedOverrides('asian-range-london-open', 'asian-london-overrides.json', asianLondonTranslations);
  writeDedupedOverrides('ict-lunch-afternoon-session-models', 'ny-lunch-afternoon-overrides.json', nyLunchAfternoonTranslations);
+ writeDedupedOverrides('the-complete-ict-top-down-model-and-execution-blueprint', 'top-down-analysis-overrides.json', topDownAnalysisTranslations);
+ writeDedupedOverrides('daily-bias', 'daily-bias-overrides.json', dailyBiasTranslations);
+ writeDedupedOverrides('core-content-month-3-institutional-sponsorship-and-traps', 'timeframe-selection-overrides.json', timeframeSelectionTranslations);
+ writeDedupedOverrides('core-content-month-5-quarterly-shifts-and-position-trading', 'ipda-lookbacks-overrides.json', ipdaLookbacksTranslations);
+ writeDedupedOverrides('ict-chain-of-custody-of-price', 'chain-of-custody-overrides.json', chainOfCustodyTranslations);
  writeDedupedOverrides('what-is-a-swing-the-atom-of-structure', 'swing-overrides.json', swingTranslations);
  const silverBase=Object.assign({},JSON.parse(fs.readFileSync(path.join(output,'shared.json'),'utf8')),common,lessonParts.find(p=>p.slug==='silver-bullet-model')!.catalog);
  fs.writeFileSync(path.join(output,'silver-lesson-overrides.json'),JSON.stringify(Object.fromEntries(Object.entries(silverLessonTranslations).filter(([key,value])=>silverBase[key]!==value)))+'\n');

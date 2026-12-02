@@ -1,0 +1,183 @@
+{
+  "h1": "SMT Divergence: Bullish, Bearish, NQ and ES",
+  "seoTitle": "ICT SMT Divergence: Bullish, Bearish, NQ, ES & DXY Guide",
+  "metaDescription": "Learn ICT SMT divergence across NQ, ES, EUR/USD, GBP/USD, and DXY: bullish vs. bearish non-confirmation, inverse anchor alignment, disappearing windows, and contract-roll traps.",
+  "quickAnswer": "SMT (Smart Money Technique) divergence is an intermarket non-confirmation between related instruments at aligned timestamps: in a direct pair such as NQ and ES, one breaks a preselected high or low while the other fails to confirm. It acts as a context filter beside liquidity and market structure—not a standalone entry signal.",
+  "takeaways": [
+    "Compare highs with highs and lows with lows on direct pairs (NQ/ES, EUR/USD vs. GBP/USD); closing prices answer a different question.",
+    "For inverse pairs such as DXY vs. EUR/USD, explicitly map DXY highs against EUR/USD lows and vice versa before drawing conclusions.",
+    "A valid SMT snapshot can disappear if the lagging instrument later breaks its anchor inside the same open observation window.",
+    "Match timestamps, session boundaries, and front-month vs. continuous contract adjustment before labeling any difference as divergence.",
+    "Treat SMT as a testable hypothesis alongside liquidity, displacement, and PD arrays rather than an automatic reversal guarantee."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "What is SMT divergence?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "SMT is a non-confirmation between specified extremes in related markets over aligned intervals. In a bearish comparison, one instrument exceeds its earlier high while another fails to exceed its corresponding high. A bullish comparison uses lows. Compare highs with highs and lows with lows; closing prices answer another question. The observation says the series behaved differently. It does not reveal which trader placed an order, prove hidden accumulation, or guarantee the instrument that lagged will lead the next move."
+        },
+        {
+          "type": "definition",
+          "name": "SMT Divergence (Smart Money Technique)",
+          "kind": "definition",
+          "text": "SMT divergence is an intermarket extreme non-confirmation measured across two correlated or inversely correlated instruments at matched timestamps: one instrument clears a preselected swing high or low while the comparison instrument fails to exceed its paired extreme."
+        },
+        {
+          "type": "paragraph",
+          "text": "For total beginners, think of two runners tied by a loose elastic band: NQ (Nasdaq-100 futures) and ES (S&P 500 futures) usually climb and drop together. When ES sprints past an old ceiling while NQ stalls below its own ceiling at the exact same minute, the elastic band shows an asymmetry—one market swept liquidity while the other refused to follow."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["SMT Pattern", "Anchor Comparison", "Asset A (Sweeper)", "Asset B (Laggard)", "Required Next Check"],
+            ["Bearish SMT (Direct)", "High vs. High (e.g., NQ vs. ES)", "Higher High above prior anchor", "Lower High or Equal High below anchor", "Bearish MSS / displacement + FVG at key HTF high"],
+            ["Bullish SMT (Direct)", "Low vs. Low (e.g., NQ vs. ES)", "Lower Low below prior anchor", "Higher Low or Equal Low above anchor", "Bullish MSS / displacement + FVG at key HTF low"],
+            ["Bullish FX SMT (Inverse)", "DXY High vs. EUR/USD Low", "DXY prints Higher High", "EUR/USD holds Higher Low", "Confirm DXY rejection & EUR/USD bullish shift"],
+            ["Bearish FX SMT (Inverse)", "DXY Low vs. EUR/USD High", "DXY prints Lower Low", "EUR/USD holds Lower High", "Confirm DXY bounce & EUR/USD bearish shift"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "compass",
+      "title": "Align the instruments before comparing them",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "NQ and ES can be studied as related equity-index futures, but their price levels and constituent weights differ. Use the same interval, trading session, contract treatment and reliable timestamps. A spot FX quote and a futures chart can have different session boundaries. DXY and a USD-quoted currency pair may often move inversely, but that relationship is conditional. For an inverse comparison, state the expected high-to-low relationship explicitly rather than applying the same-direction high-to-high test without adjustment."
+        },
+        {
+          "type": "formula",
+          "name": "SMT Alignment Rule",
+          "kind": "heuristic",
+          "text": "Valid Comparison = Same Candle Interval + Same Timezone (America/New_York) + Same Session Boundary + Explicit Direct (H/H, L/L) or Inverse (H/L, L/H) Mapping."
+        },
+        {
+          "type": "paragraph",
+          "text": "Because NQ carries heavier mega-cap technology weight while ES tracks a broader 500-company basket, temporary divergence during a sector-specific earnings print or bond-yield shock is normal market composition behavior rather than hidden manipulation. Similarly, EUR/USD and GBP/USD share USD as their quote currency, yet UK-specific CPI or Bank of England headlines can legitimately separate GBP from EUR."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "activity",
+      "title": "Worked example: a divergence can disappear",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "At the first reference, NQ high is 100 and ES high is 200. At the next completed observation, NQ reaches 102 while ES reaches 199. There is a high-based non-confirmation relative to those anchors, despite the different price scales. If ES later trades 201 inside your still-open observation window, both earlier highs have now been exceeded. The earlier snapshot remains real, but the continuing divergence claim no longer holds. Save the time of recognition, the end of the comparison window and the later change."
+        },
+        {
+          "type": "callout",
+          "text": "Synthetic Window Warning: Entering the microsecond a divergence prints ignores sequential liquidity sweeps. In cascading sweeps, Asset B often takes out its paired extreme a few candles later, turning what looked like an SMT reversal into a synchronized sweep."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "bar-chart",
+      "title": "Where does SMT fit in a complete study?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "First choose a meaningful liquidity reference and a directional scenario. Then evaluate the intermarket observation alongside displacement, a selected PD array and a separately defined entry and failure rule. A divergence at an arbitrary micro-swing is not equivalent to one at a preselected session extreme. Compare the same base setup with and without the SMT filter, including rejected winners and accepted losers. Until a properly defined sample demonstrates an improvement after costs, treat the filter as a hypothesis rather than an established advantage."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Anchor First: Mark Higher-Timeframe (Daily, 4H, 1H) or session liquidity extremes (PDH/PDL, London High/Low) before checking SMT.",
+            "Time Gate: Evaluate SMT inside active Killzones or macro windows rather than mid-lunch chop.",
+            "Structure Confirmation: Wait for displacement and a Market Structure Shift (MSS) into a Fair Value Gap (FVG) or Breaker Block.",
+            "Control Group Audit: Log trades taken with SMT alongside setups skipped because SMT was absent so you measure actual filter impact after fees and slippage."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "sliders",
+      "title": "Compare lows without reversing the logic by accident",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For a bullish comparison, suppose NQ’s earlier low is 100 and ES’s is 200. NQ later trades 98 while ES holds 201. NQ has broken its low while ES has not: a low-based non-confirmation. It is not automatically bullish for both instruments, and it does not tell you which one to buy. Record the chosen directional interpretation and the separate response you would need in the instrument under study. Inverse-market comparisons require their own explicitly inverted anchor relationship."
+        },
+        {
+          "type": "paragraph",
+          "text": "Practitioners often ask which instrument to trade once a bullish or bearish SMT appears. One study convention observes the stronger market on bullish setups (the one holding a higher low) or the weaker market on bearish setups (the one holding a lower high), while another trades the instrument that swept liquidity and shifted structure cleanly. Neither rule is universal—state your instrument-selection convention in your plan before the session opens."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "trending-up",
+      "title": "Avoid correlation and contract-roll traps",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A related-market pair is a hypothesis about comparable behaviour, not a permanent mechanical link. Index composition, currency drivers and trading hours can produce legitimate disagreement. Continuous futures may splice or adjust historical contracts, while a front-month chart preserves a specific contract’s prices. Do not compare an adjusted high on one chart with an unadjusted high on another and label the difference institutional intent. Save the actual symbols, contract conventions, date and observation fields so another learner can reproduce the comparison."
+        },
+        {
+          "type": "paragraph",
+          "text": "Apply the comparison alongside a selected opening range or liquidity sweep. In Backtest Lab, keep the same entry model while comparing observations with and without the SMT filter."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Common SMT Trap", "What Actually Happened", "Reproducible Fix"],
+            ["Continuous vs. Front-Month Roll", "Back-adjustment shifted historical highs on one chart only", "Pin both charts to the exact active front-month contract or identical roll method"],
+            ["Mid-Range 1m Micro-SMT", "Tiny tick lag in sideways noise away from any PD array", "Restrict SMT checks to pre-marked session/HTF liquidity anchors"],
+            ["Macro News Divergence", "Single-country CPI or mega-cap earnings moved one index alone", "Check the economic calendar and pause correlation assumptions during isolated shocks"],
+            ["Triple-SMT Overconfidence", "Waiting for 3 assets (e.g., ES, NQ, YM) to agree does not ensure a reversal", "Keep explicit MSS + FVG invalidation regardless of how many indices diverge"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "check-square",
+      "title": "Interactive 3D Scene, SMT Classifier & Pre-Study Checklist",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the interactive 3D NQ/ES candle stage, the step-by-step SMT disappearance simulator, and the anchor alignment calculator below to test bullish, bearish, inverse, and catch-up scenarios on synthetic data before applying SMT as a study filter."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What does SMT stand for in ICT trading?",
+      "answer": "In ICT terminology, SMT stands for Smart Money Technique. It refers to a structural non-confirmation between two normally correlated (or inversely correlated) instruments at matched timestamps—where one sweeps a prior high or low and the other fails to do so."
+    },
+    {
+      "question": "What is the difference between bullish and bearish SMT divergence?",
+      "answer": "On directly correlated pairs like NQ and ES, bullish SMT compares swing lows (one market makes a lower low while the other holds a higher low), whereas bearish SMT compares swing highs (one market makes a higher high while the other prints a lower high)."
+    },
+    {
+      "question": "Should you use candle wicks or candle bodies to spot SMT divergence?",
+      "answer": "Standard SMT compares extreme highs against extreme highs and extreme lows against extreme lows—meaning wick extremes—over aligned intervals. Closing prices answer a separate body-close question and should never be mixed inconsistently with wicks across the two charts."
+    },
+    {
+      "question": "How does inverse SMT work between DXY and EUR/USD or GBP/USD?",
+      "answer": "Because DXY tends to move inversely to USD-quoted pairs, you must state an inverted pairing explicitly: compare a DXY swing high against a EUR/USD or GBP/USD swing low (and vice versa). If DXY makes a higher high while EUR/USD holds a higher low, that is an inverse bullish non-confirmation for EUR/USD."
+    },
+    {
+      "question": "Can an SMT divergence disappear after you spot it?",
+      "answer": "Yes. If NQ makes a higher high at 102 while ES stalls at 199 (below its 200 anchor), a divergence exists at that snapshot. If ES subsequently rallies to 201 inside the same open observation window, both anchors are now broken and the ongoing divergence claim no longer holds."
+    },
+    {
+      "question": "Is SMT divergence a standalone buy or sell signal?",
+      "answer": "No. SMT alone does not reveal trader intent, confirm which instrument to trade, or guarantee a reversal. It should only be evaluated alongside preselected liquidity levels, active session windows, displacement, a Market Structure Shift (MSS), and a defined invalidation stop."
+    },
+    {
+      "question": "Why do continuous futures contracts create false SMT signals?",
+      "answer": "Continuous futures symbols splice or back-adjust historical contract prices around quarterly rolls, whereas front-month charts keep raw contract prints. Comparing an adjusted chart against an unadjusted chart can manufacture artificial highs or lows that never coexisted."
+    }
+  ]
+}

@@ -152,7 +152,7 @@ export const BreakerBlockContent: React.FC<{ staticOnly?: boolean }> = ({ static
           <ol className="bb-toc-grid">
             {lesson.sections.map((sec, idx) => (
               <li key={sec.anchor}>
-                <a href={`#rr-section-${idx}`}>
+                <a href={`#${sec.faqs && sec.faqs.length > 0 ? 'breaker-block-faq' : `rr-section-${idx}`}`}>
                   <span className="bb-toc-index bb-num">{String(sec.number).padStart(2, '0')}</span>
                   <span>{t(sec.title)}</span>
                 </a>

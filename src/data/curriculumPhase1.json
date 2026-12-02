@@ -908,12 +908,13 @@
       "اسٹینڈرڈ ڈیوی ایشن پروجیکشنز: رینج سے باہر اہداف"
     ],
     "description": [
-      "Standard-deviation projection levels beyond a selected reference range.",
-      "منتخب حوالہ جاتی رینج سے باہر اسٹینڈرڈ ڈیوی ایشن کی سطحیں۔"
+      "Project linear Fibonacci multiples (-1, -2, -2.5, -4) beyond a manipulation leg or CBDR range, verify anchor orientation and log invalidation.",
+      "مینیپولیشن لیگ یا CBDR رینج سے باہر لینیئر فبوناچی پروجیکشنز (-1، -2، -2.5، -4)، اینکر سمت کی تصدیق اور ساختی منسوخی سیکھیں۔"
     ],
     "primaryKeyword": "standard deviation targets trading",
-    "status": "in-progress",
-    "seoTitle": "Standard Deviation Projections: Range Targets"
+    "status": "published",
+    "seoTitle": "Standard Deviation Targets: ICT Projections",
+    "seoTitleUr": "اسٹینڈرڈ ڈیوی ایشن اہداف: ICT پروجیکشنز"
   },
   {
     "id": 49,
@@ -940,12 +941,13 @@
       "مارکیٹ نیریٹو بنانا: ٹائم فریم، لیکویڈیٹی اور وقت"
     ],
     "description": [
-      "Combining timeframe, liquidity references and time in a market narrative.",
-      "مارکیٹ نیریٹو میں ٹائم فریم، لیکویڈیٹی کے حوالوں اور وقت کو جوڑنا۔"
+      "Unify higher-timeframe bias, external vs. internal liquidity draws (ERL/IRL), Killzone timing and explicit invalidation into a market narrative.",
+      "بڑی مدت کے رجحان، بیرونی بمقابلہ اندرونی لیکویڈیٹی اہداف (ERL/IRL)، کِل زون اوقات اور منسوخی اصولوں کو منظم مارکیٹ نیریٹو میں جوڑیں۔"
     ],
     "primaryKeyword": "market narrative trading",
-    "status": "in-progress",
-    "seoTitle": "Market Narrative: Timeframe, Liquidity and Time"
+    "status": "published",
+    "seoTitle": "Market Narrative: Timeframe, Liquidity, Time",
+    "seoTitleUr": "مارکیٹ نیریٹو بنانا: ٹائم فریم، لیکویڈیٹی، وقت"
   },
   {
     "id": 42,

@@ -127,6 +127,16 @@ import { IpdaLookbacksContent, IpdaLookbacksRelatedLinks } from '../src/componen
 import { ipdaLookbacksDates, ipdaLookbacksDocument } from '../src/data/chapters/ipdaLookbacksLesson';
 import { ChainOfCustodyContent, ChainOfCustodyRelatedLinks } from '../src/components/ChainOfCustodyContent';
 import { chainOfCustodyDates, chainOfCustodyDocument } from '../src/data/chapters/chainOfCustodyLesson';
+import { SmtDivergenceContent, SmtDivergenceRelatedLinks } from '../src/components/SmtDivergenceContent';
+import { smtDivergenceDates, smtDivergenceDocument } from '../src/data/chapters/smtDivergenceLesson';
+import { StdDevProjectionsContent, StdDevProjectionsRelatedLinks } from '../src/components/StdDevProjectionsContent';
+import { stdDevProjectionsDates, stdDevProjectionsDocument } from '../src/data/chapters/stdDevProjectionsLesson';
+import { MarketAlchemyContent, MarketAlchemyRelatedLinks } from '../src/components/MarketAlchemyContent';
+import { marketAlchemyDates, marketAlchemyDocument } from '../src/data/chapters/marketAlchemyLesson';
+import { MarketNarrativeContent, MarketNarrativeRelatedLinks } from '../src/components/MarketNarrativeContent';
+import { marketNarrativeDates, marketNarrativeDocument } from '../src/data/chapters/marketNarrativeLesson';
+import { CotReportsContent, CotReportsRelatedLinks } from '../src/components/CotReportsContent';
+import { cotReportsDates, cotReportsDocument } from '../src/data/chapters/cotReportsLesson';
 
 registerLegacyChapterSupport({
   getChapter: (id) => textbookChapters.find((c) => c.id === id),
@@ -477,10 +487,10 @@ registerChapterModule(57, {
   Content: SickSisterLessonContent,
   RelatedLinks: SickSisterRelatedLinks,
   dates: sickSisterDates,
-  tocSections: sickSisterDocument.sections.map((sec, i) => ({
+  tocSections: sickSisterDocument.sections.map((sec) => ({
     id: `57.toc.${sec.number}`,
     title: sec.title,
-    stableAnchor: sec.faqs?.length ? 'sick-sister-faq' : `rr-section-${i}`,
+    stableAnchor: sec.anchor,
   })),
   quickAnswer: sickSisterDocument.quickAnswer,
 });
@@ -626,4 +636,74 @@ registerChapterModule(66, {
     stableAnchor: sec.number === 9 ? 'chain-of-custody-faq' : `rr-section-${i}`,
   })),
   quickAnswer: chainOfCustodyDocument.quickAnswer,
+});
+registerChapterModule(26, {
+  Content: SmtDivergenceContent,
+  RelatedLinks: SmtDivergenceRelatedLinks,
+  dates: smtDivergenceDates,
+  tocSections: [
+    ...smtDivergenceDocument.sections.map((sec, i) => ({
+      id: `26.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '26.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'smt-divergence-faq' },
+  ],
+  quickAnswer: smtDivergenceDocument.quickAnswer,
+});
+registerChapterModule(1057, {
+  Content: StdDevProjectionsContent,
+  RelatedLinks: StdDevProjectionsRelatedLinks,
+  dates: stdDevProjectionsDates,
+  tocSections: [
+    ...stdDevProjectionsDocument.sections.map((sec, i) => ({
+      id: `1057.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1057.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'std-dev-projections-faq' },
+  ],
+  quickAnswer: stdDevProjectionsDocument.quickAnswer,
+});
+registerChapterModule(49, {
+  Content: MarketAlchemyContent,
+  RelatedLinks: MarketAlchemyRelatedLinks,
+  dates: marketAlchemyDates,
+  tocSections: [
+    ...marketAlchemyDocument.sections.map((sec, i) => ({
+      id: `49.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '49.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'market-alchemy-faq' },
+  ],
+  quickAnswer: marketAlchemyDocument.quickAnswer,
+});
+registerChapterModule(1059, {
+  Content: MarketNarrativeContent,
+  RelatedLinks: MarketNarrativeRelatedLinks,
+  dates: marketNarrativeDates,
+  tocSections: [
+    ...marketNarrativeDocument.sections.map((sec, i) => ({
+      id: `1059.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1059.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'market-narrative-faq' },
+  ],
+  quickAnswer: marketNarrativeDocument.quickAnswer,
+});
+registerChapterModule(42, {
+  Content: CotReportsContent,
+  RelatedLinks: CotReportsRelatedLinks,
+  dates: cotReportsDates,
+  tocSections: [
+    ...cotReportsDocument.sections.map((sec, i) => ({
+      id: `42.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '42.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'cot-reports-faq' },
+  ],
+  quickAnswer: cotReportsDocument.quickAnswer,
 });

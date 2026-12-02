@@ -1,0 +1,150 @@
+{
+  "h1": "Building a Market Narrative: Timeframe, Liquidity, Time",
+  "seoTitle": "Building a Market Narrative: Timeframe, Liquidity & Time",
+  "metaDescription": "Learn how to build an ICT market narrative by unifying higher-timeframe bias, external vs. internal liquidity draws (ERL/IRL), Killzone timing, and explicit invalidation rules.",
+  "quickAnswer": "A market narrative is a pre-session working thesis built from three pillars: Timeframe (Higher-Timeframe context before lower-timeframe triggers), Liquidity (the Draw on Liquidity between external and internal pools), and Time (active Killzones and macro windows). It guides study context and requires an explicit invalidation boundary rather than predicting outcomes.",
+  "takeaways": [
+    "Build every narrative top-down: Monthly/Weekly/Daily bias first, 4H/1H structure second, and 15m/5m/1m execution last.",
+    "Track the External-to-Internal Range Liquidity cycle (ERL <-> IRL): sweeps of old extremes or rebalances of Fair Value Gaps define candidate paths.",
+    "Time gates Price: identical patterns outside active Killzones or 20-minute macro windows lack the same liquidity context.",
+    "Separate a working narrative from a trade signal—require an LTF Market Structure Shift (MSS) and displacement at the preselected zone.",
+    "Always record a falsifiable invalidation level and accept 'no trade' when HTF bias, liquidity, and time conflict."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "compass",
+      "title": "What a market narrative is (and why patterns fail without one)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Many beginners zoom straight into a 1-minute or 5-minute chart, spot a Fair Value Gap or Order Block, and wonder why price slices straight through it. The missing layer is market narrative: an overarching roadmap explaining where price is drawing from, which objective sits next in line, and during which session window the move makes structural sense."
+        },
+        {
+          "type": "definition",
+          "name": "Market Narrative",
+          "kind": "definition",
+          "text": "A Market Narrative is a pre-session analytical thesis combining Higher-Timeframe (HTF) direction, a specific Draw on Liquidity (DOL), and an active Time window to frame candidate lower-timeframe setups alongside a stated invalidation rule."
+        },
+        {
+          "type": "formula",
+          "name": "Three-Pillar Narrative Equation",
+          "kind": "heuristic",
+          "text": "Market Narrative = Timeframe Alignment (HTF -> ITF -> LTF) + Liquidity Cycle (ERL <-> IRL) + Session Time Window (Killzone / Macro)."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "layers",
+      "title": "Pillar 1: Timeframe hierarchy from Daily bias down to execution",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Top-down analysis assigns a distinct job to each chart tier so you never mistake a 5-minute retracement for a Weekly trend shift. Higher Timeframes establish the destination; Intermediate Timeframes map the connecting swings; Lower Timeframes test whether confirmation actually arrives at the destination."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Chart Tier", "Timeframes", "Primary Job in Narrative", "What It Does NOT Do"],
+            ["Higher Timeframe (HTF)", "Monthly, Weekly, Daily", "Identify directional bias, major PD arrays, and primary Draw on Liquidity", "Does not provide tight intraday stop placement"],
+            ["Intermediate (ITF)", "4-Hour, 1-Hour", "Track dealing ranges, session swings, and internal imbalances along the path", "Does not override a clear Weekly/Daily invalidation"],
+            ["Lower Timeframe (LTF)", "15m, 5m, 1m", "Wait for MSS + displacement FVG/OB strictly inside the HTF/ITF POI", "Does not invent directional bias in mid-range chop"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "activity",
+      "title": "Pillar 2: The External and Internal Liquidity cycle (ERL and IRL)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In structural liquidity analysis, price rotates between External Range Liquidity (ERL—old swing highs, old swing lows, previous day or session extremes) and Internal Range Liquidity (IRL—Fair Value Gaps and internal pivots inside the current dealing range). Identifying which half of the cycle just completed clarifies what the market may seek next."
+        },
+        {
+          "type": "list",
+          "items": [
+            "ERL Sweep -> IRL Draw: After price sweeps a major external high or low and fails to continue, attention shifts inward toward an opposing Fair Value Gap or equilibrium midpoint.",
+            "IRL Rebalance -> ERL Draw: After price dips into a discount Fair Value Gap (or rallies into a premium FVG) inside an active trend, the narrative frames a move toward the opposing external swing high or low.",
+            "Double-Purge Caution: When neither side respects structure during choppy consolidations, refrain from forcing an ERL/IRL story until clean displacement defines the new range."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "clock",
+      "title": "Pillar 3: Time windows, Killzones, and macro alignment",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Price levels without Time are incomplete. An identical Order Block or FVG behaves differently during thin midday consolidation than during the London Open (02:00–05:00 NY) or New York AM Killzone (07:00–10:00 NY) and 20-minute macro intervals (such as 09:50–10:10 NY). Time tells you when to demand evidence and when to step back."
+        },
+        {
+          "type": "callout",
+          "text": "Scheduled Event Filter: High-impact releases such as CPI, FOMC, or Non-Farm Payrolls can re-price an entire weekly profile in seconds. Wait for post-release structure to settle before resuming an intraday narrative."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "sliders",
+      "title": "Putting all three pillars together (and handling conflicts)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A common struggle for intermediate students occurs when the Daily chart is bullish (drawing toward an untouched Weekly High), while the 1-hour chart prints a temporary bearish pullback into Discount. Rather than fighting both directions at once, label the higher-timeframe narrative as primary, mark the discount zone where the pullback is expected to stall, and wait for a New York Killzone sweep + LTF bullish shift at that discount level."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Narrative Scenario", "HTF / Liquidity / Time Status", "Appropriate Action"],
+            ["Full 3-Pillar Alignment", "HTF bullish + Discount FVG / SSL swept + NY AM Killzone", "Monitor 5m/1m for MSS + displacement FVG with pre-defined stop"],
+            ["HTF Bullish, Intraday Pullback", "Daily bullish, 1H pulling down before discount POI", "Wait for pullback to reach HTF discount FVG/low during Killzone"],
+            ["Off-Hours / Pre-News Drift", "Pattern forms at 12:15 NY lunch or 5 minutes before CPI", "Log observation only; stand aside until liquid window or post-news"],
+            ["Invalidation Breached", "Daily/4H reference low closed decisively below invalidation", "Suspend long narrative immediately; avoid revenge-flipping without new structure"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "check-square",
+      "title": "Interactive 3D Narrative Stage, Readiness Scorer & Checklist",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Explore the interactive Timeframe-Liquidity-Time stage, walk through the 4-step pre-session narrative builder, test alignment vs. invalidation in the interactive scorer, and verify all 6 gates before taking or logging a setup."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is a market narrative in ICT trading?",
+      "answer": "A market narrative is a structured pre-session thesis that connects Higher-Timeframe bias, the current External-to-Internal Liquidity draw, and an active trading Time window to define where to look for confirmation—and where the idea is proven wrong."
+    },
+    {
+      "question": "What are the three pillars of a market narrative?",
+      "answer": "The three pillars are Timeframe (top-down Daily/4H context before 5m/1m execution), Liquidity (tracking whether price just swept External Range Liquidity or rebalanced Internal Range Liquidity), and Time (filtering setups inside Killzones and macro windows)."
+    },
+    {
+      "question": "How do External Range Liquidity (ERL) and Internal Range Liquidity (IRL) form a narrative?",
+      "answer": "Price alternates between sweeping external swing highs/lows (ERL) and rebalancing internal Fair Value Gaps (IRL). Recognizing which extreme was just swept or rebalanced frames the next candidate Draw on Liquidity."
+    },
+    {
+      "question": "What should you do when the Daily chart and 15-minute chart disagree?",
+      "answer": "Do not force trades against your higher-timeframe narrative or guess the exact bottom of a pullback. Wait for the lower-timeframe pullback to reach a pre-marked HTF discount or premium array inside an active Killzone and print an aligned Market Structure Shift."
+    },
+    {
+      "question": "How do you know when your market narrative is invalidated?",
+      "answer": "You define an explicit price invalidation level before the session starts—such as a candle close beyond the structural swing supporting your HTF bias. If that level breaks, the original thesis is wrong and you stand aside."
+    },
+    {
+      "question": "Can a good lower-timeframe setup work without a market narrative?",
+      "answer": "Even textbook 1-minute Fair Value Gaps frequently fail when they form against higher-timeframe order flow, inside mid-range chop, or outside active liquidity windows. Narrative filters out low-context patterns rather than guaranteeing outcomes."
+    }
+  ]
+}

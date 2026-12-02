@@ -573,7 +573,7 @@ export const chapterCatalog = [
     "slug": "standard-deviation-projections",
     "title": "Standard Deviation Projections: Targets Beyond the Range",
     "part": "Part VI - Narrative and Bias",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 49,
@@ -587,7 +587,7 @@ export const chapterCatalog = [
     "slug": "building-market-narrative",
     "title": "Building a Market Narrative: Timeframe, Liquidity, Time",
     "part": "Part VI - Narrative and Bias",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 42,
@@ -1868,7 +1868,7 @@ export const chapterDirectory = [
     "slug": "standard-deviation-projections",
     "title": "Standard Deviation Projections: Targets Beyond the Range",
     "part": "Part VI - Narrative and Bias",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -1905,7 +1905,7 @@ export const chapterDirectory = [
     "slug": "building-market-narrative",
     "title": "Building a Market Narrative: Timeframe, Liquidity, Time",
     "part": "Part VI - Narrative and Bias",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -3393,7 +3393,7 @@ export const allChapterMeta = [
     "slug": "standard-deviation-projections",
     "title": "Standard Deviation Projections: Targets Beyond the Range",
     "part": "Part VI - Narrative and Bias",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {
@@ -3401,7 +3401,7 @@ export const allChapterMeta = [
     "slug": "building-market-narrative",
     "title": "Building a Market Narrative: Timeframe, Liquidity, Time",
     "part": "Part VI - Narrative and Bias",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {

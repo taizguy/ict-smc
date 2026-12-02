@@ -84,6 +84,16 @@ import {ipdaLookbacksDocument,ipdaLookbacksSources,ipdaLookbacksQuizzes,ipdaLook
 import {ipdaLookbacksTranslations} from '../src/data/chapters/ipdaLookbacksTranslations';
 import {chainOfCustodyDocument,chainOfCustodySources,chainOfCustodyQuizzes,chainOfCustodyDates} from '../src/data/chapters/chainOfCustodyLesson';
 import {chainOfCustodyTranslations} from '../src/data/chapters/chainOfCustodyTranslations';
+import {smtDivergenceDocument,smtDivergenceSources,smtDivergenceQuizzes,smtDivergenceDates} from '../src/data/chapters/smtDivergenceLesson';
+import {smtDivergenceTranslations} from '../src/data/chapters/smtDivergenceTranslations';
+import {stdDevProjectionsDocument,stdDevProjectionsSources,stdDevProjectionsQuizzes,stdDevProjectionsDates} from '../src/data/chapters/stdDevProjectionsLesson';
+import {stdDevProjectionsTranslations} from '../src/data/chapters/stdDevProjectionsTranslations';
+import {marketAlchemyDocument,marketAlchemySources,marketAlchemyQuizzes,marketAlchemyDates} from '../src/data/chapters/marketAlchemyLesson';
+import {marketAlchemyTranslations} from '../src/data/chapters/marketAlchemyTranslations';
+import {marketNarrativeDocument,marketNarrativeSources,marketNarrativeQuizzes,marketNarrativeDates} from '../src/data/chapters/marketNarrativeLesson';
+import {marketNarrativeTranslations} from '../src/data/chapters/marketNarrativeTranslations';
+import {cotReportsDocument,cotReportsSources,cotReportsQuizzes,cotReportsDates} from '../src/data/chapters/cotReportsLesson';
+import {cotReportsTranslations} from '../src/data/chapters/cotReportsTranslations';
 import {priceMovementLesson,priceMovementSources,priceMovementQuizzes,priceMovementDates} from '../src/data/chapters/priceMovementLesson';
 import {orderMatchingDocument,orderMatchingSources,orderMatchingDates} from '../src/data/chapters/orderMatchingLesson';
 import {displacementDocument,displacementSources,displacementDates} from '../src/data/chapters/displacementLesson';
@@ -143,7 +153,7 @@ const CHAPTER_COMPONENT_FILES: Record<number, string[]> = {
   33: ['src/components/MarketMakerContent.tsx', 'src/components/MarketMakerVisual.tsx', 'src/utils/marketMakerMath.ts'],
   36: ['src/components/Model2022Content.tsx', 'src/components/Model2022Visual.tsx', 'src/utils/model2022Math.ts'],
   45: ['src/components/BreadButterLessonContent.tsx', 'src/components/BreadButterVisual.tsx', 'src/components/BreadButterExtendedVisuals.tsx', 'src/components/BreadButterScene.tsx', 'src/utils/breadButterSceneRenderer.ts', 'src/utils/breadButterMath.ts'],
-  49: ['src/data/chapters/marketAlchemyPilot.ts', 'src/components/Mentorship2026AlchemyContext.tsx', 'src/components/Mentorship2026AlchemyFigure.tsx', 'src/components/Mentorship2026AlchemyScreenshots.tsx'],
+  49: ['src/components/MarketAlchemyContent.tsx', 'src/components/MarketAlchemyVisual.tsx', 'src/components/MarketAlchemyScene.tsx', 'src/utils/marketAlchemyMath.ts', 'src/data/chapters/marketAlchemyPilot.ts', 'src/components/Mentorship2026AlchemyContext.tsx', 'src/components/Mentorship2026AlchemyFigure.tsx', 'src/components/Mentorship2026AlchemyScreenshots.tsx'],
   53: ['src/components/VenomLessonContent.tsx', 'src/components/VenomVisual.tsx', 'src/components/VenomExtendedVisuals.tsx', 'src/components/VenomScene.tsx', 'src/utils/venomSceneRenderer.ts', 'src/utils/venomModelMath.ts'],
   55: ['src/components/SuspensionReaperContent.tsx', 'src/components/SuspensionReaperVisual.tsx', 'src/components/SuspensionReaperScene.tsx', 'src/utils/suspensionReaperSceneRenderer.ts', 'src/utils/suspensionReaperMath.ts'],
   56: ['src/components/RdrbContent.tsx', 'src/components/RdrbVisual.tsx', 'src/components/RdrbScene.tsx', 'src/components/rdrbSceneRenderer.ts', 'src/utils/rdrbMath.ts'],
@@ -168,6 +178,10 @@ const CHAPTER_COMPONENT_FILES: Record<number, string[]> = {
   39: ['src/components/TimeframeSelectionContent.tsx', 'src/components/TimeframeSelectionVisual.tsx', 'src/components/TimeframeSelectionScene.tsx', 'src/utils/timeframeSelectionMath.ts'],
   41: ['src/components/IpdaLookbacksContent.tsx', 'src/components/IpdaLookbacksVisual.tsx', 'src/components/IpdaLookbacksScene.tsx', 'src/utils/ipdaLookbacksMath.ts'],
   66: ['src/components/ChainOfCustodyContent.tsx', 'src/components/ChainOfCustodyVisual.tsx', 'src/components/ChainOfCustodyScene.tsx', 'src/utils/chainOfCustodyMath.ts'],
+  26: ['src/components/SmtDivergenceContent.tsx', 'src/components/SmtDivergenceVisual.tsx', 'src/components/SmtDivergenceScene.tsx', 'src/utils/smtDivergenceMath.ts'],
+  1057: ['src/components/StdDevProjectionsContent.tsx', 'src/components/StdDevProjectionsVisual.tsx', 'src/components/StdDevProjectionsScene.tsx', 'src/utils/stdDevProjectionsMath.ts'],
+  1059: ['src/components/MarketNarrativeContent.tsx', 'src/components/MarketNarrativeVisual.tsx', 'src/components/MarketNarrativeScene.tsx', 'src/utils/marketNarrativeMath.ts'],
+  42: ['src/components/CotReportsContent.tsx', 'src/components/CotReportsVisual.tsx', 'src/components/CotReportsScene.tsx', 'src/utils/cotReportsMath.ts'],
   1064: ['src/components/SilverLessonContent.tsx', 'src/components/SilverLessonVisual.tsx', 'src/components/SilverLessonScene.tsx', 'src/components/SilverLessonAtlas.tsx', 'src/components/silverSceneRenderer.ts'],
   2: ['src/components/OrderMatchingContent.tsx', 'src/components/OrderMatchingVisual.tsx', 'src/components/OrderMatchingScene.tsx', 'src/utils/orderMatchingMath.ts'],
   5: ['src/components/DisplacementContent.tsx', 'src/components/DisplacementVisual.tsx', 'src/components/DisplacementScene.tsx', 'src/utils/displacementMath.ts'],
@@ -206,6 +220,11 @@ const TRANSLATIONS_BY_CHAPTER: Record<number, Record<string, string>> = {
   39: timeframeSelectionTranslations,
   41: ipdaLookbacksTranslations,
   66: chainOfCustodyTranslations,
+  26: smtDivergenceTranslations,
+  1057: stdDevProjectionsTranslations,
+  49: marketAlchemyTranslations,
+  1059: marketNarrativeTranslations,
+  42: cotReportsTranslations,
 };
 
 /** Remove only proven lesson-owned copy; unknown/dynamic UI keys remain common. */
@@ -268,6 +287,11 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
   if(chapter.id===39){visit(timeframeSelectionDocument);visit(timeframeSelectionSources);visit(timeframeSelectionQuizzes);visit(timeframeSelectionDates);}
   if(chapter.id===41){visit(ipdaLookbacksDocument);visit(ipdaLookbacksSources);visit(ipdaLookbacksQuizzes);visit(ipdaLookbacksDates);}
   if(chapter.id===66){visit(chainOfCustodyDocument);visit(chainOfCustodySources);visit(chainOfCustodyQuizzes);visit(chainOfCustodyDates);}
+  if(chapter.id===26){visit(smtDivergenceDocument);visit(smtDivergenceSources);visit(smtDivergenceQuizzes);visit(smtDivergenceDates);}
+  if(chapter.id===1057){visit(stdDevProjectionsDocument);visit(stdDevProjectionsSources);visit(stdDevProjectionsQuizzes);visit(stdDevProjectionsDates);}
+  if(chapter.id===49){visit(marketAlchemyDocument);visit(marketAlchemySources);visit(marketAlchemyQuizzes);visit(marketAlchemyDates);}
+  if(chapter.id===1059){visit(marketNarrativeDocument);visit(marketNarrativeSources);visit(marketNarrativeQuizzes);visit(marketNarrativeDates);}
+  if(chapter.id===42){visit(cotReportsDocument);visit(cotReportsSources);visit(cotReportsQuizzes);visit(cotReportsDates);}
   if(chapter.id===7){visit(swingDocument);visit(swingSources);visit(swingQuizzes);visit(swingDates);}
   if(chapter.id===1010){visit(structureDocument);visit(structureSources);visit(structureQuizzes);visit(structureDates);visit(structureReviewScope);visit(structureInterpretation);}
   if(chapter.id===2){visit(orderMatchingDocument);visit(orderMatchingSources);visit(orderMatchingDates);}
@@ -368,6 +392,11 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
  writeDedupedOverrides('core-content-month-3-institutional-sponsorship-and-traps', 'timeframe-selection-overrides.json', timeframeSelectionTranslations);
  writeDedupedOverrides('core-content-month-5-quarterly-shifts-and-position-trading', 'ipda-lookbacks-overrides.json', ipdaLookbacksTranslations);
  writeDedupedOverrides('ict-chain-of-custody-of-price', 'chain-of-custody-overrides.json', chainOfCustodyTranslations);
+ writeDedupedOverrides('smt-divergence-mechanics', 'smt-divergence-overrides.json', smtDivergenceTranslations);
+ writeDedupedOverrides('standard-deviation-projections', 'std-dev-projections-overrides.json', stdDevProjectionsTranslations);
+ writeDedupedOverrides('market-alchemy-trading-all-time-highs-ath', 'market-alchemy-overrides.json', marketAlchemyTranslations);
+ writeDedupedOverrides('building-market-narrative', 'market-narrative-overrides.json', marketNarrativeTranslations);
+ writeDedupedOverrides('core-content-month-6-swing-trading-mastery', 'cot-reports-overrides.json', cotReportsTranslations);
  writeDedupedOverrides('what-is-a-swing-the-atom-of-structure', 'swing-overrides.json', swingTranslations);
  const silverBase=Object.assign({},JSON.parse(fs.readFileSync(path.join(output,'shared.json'),'utf8')),common,lessonParts.find(p=>p.slug==='silver-bullet-model')!.catalog);
  fs.writeFileSync(path.join(output,'silver-lesson-overrides.json'),JSON.stringify(Object.fromEntries(Object.entries(silverLessonTranslations).filter(([key,value])=>silverBase[key]!==value)))+'\n');

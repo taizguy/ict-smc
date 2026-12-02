@@ -4,7 +4,7 @@ import { useToolStorage, isBooleanRecord } from '../hooks/useToolStorage';
 import { ToolContentNotice } from './ToolContentNotice';
 import { ReviewedModelSource } from './ReviewedModelSource';
 import { SearchFocusGuide } from './SearchFocusGuide';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { 
   Flame, 
   Search, 
@@ -23,7 +23,7 @@ import {
   Info
 } from 'lucide-react';
 import { masterclassCollection, MasterclassItem } from '../data/masterclassData';
-import { InteractiveDiagram } from './InteractiveDiagram';
+const InteractiveDiagram = lazy(() => import('./InteractiveDiagram').then(m => ({ default: m.InteractiveDiagram })));
 import { BauhausNavScroller } from './BauhausNavScroller';
 import { SEO } from './SEO';
 import { ContextualInternalLinker } from './ContextualInternalLinker';
@@ -326,11 +326,13 @@ export const MasterclassWorkbench: React.FC<MasterclassWorkbenchProps> = ({
                   </span>
                 </div>
 
-                <InteractiveDiagram
-                  type={activeItem.diagramType}
-                  title={activeItem.title}
-                  isInteractive={true}
-                />
+                <Suspense fallback={<div className="my-4 min-h-[420px] rounded-2xl border border-ink/[0.08] bg-surface-muted/40" aria-hidden="true" />}>
+                  <InteractiveDiagram
+                    type={activeItem.diagramType}
+                    title={activeItem.title}
+                    isInteractive={true}
+                  />
+                </Suspense>
               </div>
 
               <ReviewedModelSource modelId={activeItem.id} />

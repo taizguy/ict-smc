@@ -50,6 +50,22 @@ if (document.documentElement.dataset.appStartup !== 'fallback' || progressive ||
       // Promote the mounted container itself so React's event delegation stays intact.
       const focused = document.activeElement;
       const href = focused instanceof HTMLAnchorElement ? focused.getAttribute('href') : null;
+      const normalizeSummary = (el: HTMLDetailsElement) =>
+        el.querySelector('summary')?.textContent?.replace(/\s+/g, ' ').trim() || '';
+      const sourceDetails = Array.from(container.querySelectorAll<HTMLDetailsElement>('details'));
+      const openSnapshots = sourceDetails
+        .map((el, index) => (el.open ? { id: el.id, summary: normalizeSummary(el), index } : null))
+        .filter((item): item is { id: string; summary: string; index: number } => item !== null);
+      if (openSnapshots.length > 0) {
+        const targetDetails = Array.from(mount.querySelectorAll<HTMLDetailsElement>('details'));
+        for (const snap of openSnapshots) {
+          const match =
+            (snap.id ? targetDetails.find(d => d.id === snap.id) : undefined) ??
+            (snap.summary ? targetDetails.find(d => normalizeSummary(d) === snap.summary) : undefined) ??
+            targetDetails[snap.index];
+          if (match) match.open = true;
+        }
+      }
       mount.removeAttribute('style'); mount.removeAttribute('aria-hidden'); mount.inert = false;
       container.replaceWith(mount); mount.id = 'root';
       if (href) Array.from(mount.querySelectorAll<HTMLAnchorElement>('a[href]')).find(link => link.getAttribute('href') === href)?.focus({preventScroll:true});

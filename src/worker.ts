@@ -20,6 +20,11 @@ export default {
       return needsHostRedirect ? Response.redirect(url.href, 301) : env.ASSETS.fetch(request);
     }
     const original = url.pathname;
+    const lowerOriginal = original.toLowerCase();
+    if (lowerOriginal === '/index.html' || lowerOriginal === '/ur/index.html') {
+      url.pathname = lowerOriginal === '/ur/index.html' ? '/ur/' : '/';
+      return Response.redirect(url.href, 301);
+    }
     const documentPath = !/\.[a-z0-9]{2,5}$/i.test(original);
     if (documentPath) {
       url.pathname = original.replace(/\/{2,}/g, '/').toLowerCase();

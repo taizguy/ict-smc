@@ -1,10 +1,10 @@
 import { ToolContentNotice } from './ToolContentNotice';
 import { ReviewedModelSource } from './ReviewedModelSource';
 import { GlossaryTopicLink } from './TopicLearningGuide';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { ictConcepts } from '../data/conceptsData';
 import { masterclassCollection } from '../data/masterclassData';
-import { InteractiveDiagram } from './InteractiveDiagram';
+const InteractiveDiagram = lazy(() => import('./InteractiveDiagram').then(m => ({ default: m.InteractiveDiagram })));
 import { 
   CheckCircle2, 
   XCircle, 
@@ -556,11 +556,13 @@ export const ConceptExplorer: React.FC<ConceptExplorerProps> = ({
                     {concept.diagramType}
                   </span>
                 </div>
-                <InteractiveDiagram
-                  type={concept.diagramType}
-                  title={concept.name}
-                  isInteractive={true}
-                />
+                <Suspense fallback={<div className="my-4 min-h-[420px] rounded-2xl border border-ink/[0.08] bg-surface-muted/40" aria-hidden="true" />}>
+                  <InteractiveDiagram
+                    type={concept.diagramType}
+                    title={concept.name}
+                    isInteractive={true}
+                  />
+                </Suspense>
               </div>
 
               <div className="bg-surface border border-ink/[0.08] rounded-2xl p-6 space-y-3">
@@ -861,11 +863,13 @@ export const ConceptExplorer: React.FC<ConceptExplorerProps> = ({
                           {matchedMasterclass.diagramType}
                         </span>
                       </div>
-                      <InteractiveDiagram
-                        type={matchedMasterclass.diagramType}
-                        title={matchedMasterclass.title}
-                        isInteractive={true}
-                      />
+                      <Suspense fallback={<div className="my-4 min-h-[420px] rounded-2xl border border-ink/[0.08] bg-surface-muted/40" aria-hidden="true" />}>
+                        <InteractiveDiagram
+                          type={matchedMasterclass.diagramType}
+                          title={matchedMasterclass.title}
+                          isInteractive={true}
+                        />
+                      </Suspense>
                     </div>
 
                     <div className="bg-surface border border-ink/[0.08] rounded-2xl p-6 space-y-4">

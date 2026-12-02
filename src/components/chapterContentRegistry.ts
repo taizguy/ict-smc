@@ -26,7 +26,7 @@ export interface LoadedChapterModule {
 }
 
 export const REBUILT_CONTENT_CHAPTER_IDS = new Set([
-  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 19, 22, 33, 36, 39, 41, 45, 53, 55, 56, 57, 59, 60, 61, 66, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1038, 1039, 1052, 1064,
+  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 19, 22, 26, 33, 36, 39, 41, 42, 45, 49, 53, 55, 56, 57, 59, 60, 61, 66, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1038, 1039, 1052, 1057, 1059, 1064,
 ]);
 
 const registry = new Map<number, LoadedChapterModule>();
@@ -874,10 +874,10 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
           Content: SickSisterLessonContent,
           RelatedLinks: SickSisterRelatedLinks,
           dates: sickSisterDates,
-          tocSections: sickSisterDocument.sections.map((sec, i) => ({
+          tocSections: sickSisterDocument.sections.map((sec) => ({
             id: `57.toc.${sec.number}`,
             title: sec.title,
-            stableAnchor: sec.faqs?.length ? 'sick-sister-faq' : `rr-section-${i}`,
+            stableAnchor: sec.anchor,
           })),
           quickAnswer: sickSisterDocument.quickAnswer,
           review: {
@@ -1226,6 +1226,146 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             interpretation: 'All synthetic 112–120 wick midpoint examples, 1m close checks, 3D handoff slabs, and three-line study notes are educational chart-traceability tools, not live quotes or trading promises.',
           },
           quizzes: mapQuiz(chainOfCustodyQuizzes, 'coc-66-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 26: {
+        const [{ SmtDivergenceContent, SmtDivergenceRelatedLinks }, { smtDivergenceDates, smtDivergenceDocument, smtDivergenceSources, smtDivergenceQuizzes }] =
+          await Promise.all([
+            import('./SmtDivergenceContent'),
+            import('../data/chapters/smtDivergenceLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: SmtDivergenceContent,
+          RelatedLinks: SmtDivergenceRelatedLinks,
+          dates: smtDivergenceDates,
+          tocSections: [
+            ...smtDivergenceDocument.sections.map((sec, i) => ({
+              id: `26.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '26.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'smt-divergence-faq' },
+          ],
+          quickAnswer: smtDivergenceDocument.quickAnswer,
+          review: {
+            sources: smtDivergenceSources,
+            interpretation: 'All synthetic NQ/ES 100–200 examples, inverse DXY diagrams, dual-pane candlestick stages, and catch-up window studies are educational intermarket tools separating chart observation from trader intent.',
+          },
+          quizzes: mapQuiz(smtDivergenceQuizzes, 'smt-26-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1057: {
+        const [{ StdDevProjectionsContent, StdDevProjectionsRelatedLinks }, { stdDevProjectionsDates, stdDevProjectionsDocument, stdDevProjectionsSources, stdDevProjectionsQuizzes }] =
+          await Promise.all([
+            import('./StdDevProjectionsContent'),
+            import('../data/chapters/stdDevProjectionsLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: StdDevProjectionsContent,
+          RelatedLinks: StdDevProjectionsRelatedLinks,
+          dates: stdDevProjectionsDates,
+          tocSections: [
+            ...stdDevProjectionsDocument.sections.map((sec, i) => ({
+              id: `1057.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1057.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'std-dev-projections-faq' },
+          ],
+          quickAnswer: stdDevProjectionsDocument.quickAnswer,
+          review: {
+            sources: stdDevProjectionsSources,
+            interpretation: 'All synthetic NQ 20,100–20,140 legs, linear Fibonacci levels (-1.0 to -4.0), and stage animations are educational geometric calculations, not statistical sigma bands or reversal guarantees.',
+          },
+          quizzes: mapQuiz(stdDevProjectionsQuizzes, 'sdp-1057-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 49: {
+        const [{ MarketAlchemyContent, MarketAlchemyRelatedLinks }, { marketAlchemyDates, marketAlchemyDocument, marketAlchemySources, marketAlchemyQuizzes }] =
+          await Promise.all([
+            import('./MarketAlchemyContent'),
+            import('../data/chapters/marketAlchemyLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: MarketAlchemyContent,
+          RelatedLinks: MarketAlchemyRelatedLinks,
+          dates: marketAlchemyDates,
+          tocSections: [
+            ...marketAlchemyDocument.sections.map((sec, i) => ({
+              id: `49.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '49.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'market-alchemy-faq' },
+          ],
+          quickAnswer: marketAlchemyDocument.quickAnswer,
+          review: {
+            sources: marketAlchemySources,
+            interpretation: 'These illustrative all-time-high examples separate RTH opening-gap arithmetic, New York lunch-window rules, and Event Horizon references from complete execution algorithms or guaranteed fills.',
+          },
+          quizzes: mapQuiz(marketAlchemyQuizzes, 'ma-49-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1059: {
+        const [{ MarketNarrativeContent, MarketNarrativeRelatedLinks }, { marketNarrativeDates, marketNarrativeDocument, marketNarrativeSources, marketNarrativeQuizzes }] =
+          await Promise.all([
+            import('./MarketNarrativeContent'),
+            import('../data/chapters/marketNarrativeLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: MarketNarrativeContent,
+          RelatedLinks: MarketNarrativeRelatedLinks,
+          dates: marketNarrativeDates,
+          tocSections: [
+            ...marketNarrativeDocument.sections.map((sec, i) => ({
+              id: `1059.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1059.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'market-narrative-faq' },
+          ],
+          quickAnswer: marketNarrativeDocument.quickAnswer,
+          review: {
+            sources: marketNarrativeSources,
+            interpretation: 'All ERL/IRL diagrams, Killzone convergence models, and narrative readiness scores in this chapter are falsifiable study checklists, never predictive trading guarantees.',
+          },
+          quizzes: mapQuiz(marketNarrativeQuizzes, 'mn-1059-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 42: {
+        const [{ CotReportsContent, CotReportsRelatedLinks }, { cotReportsDates, cotReportsDocument, cotReportsSources, cotReportsQuizzes }] =
+          await Promise.all([
+            import('./CotReportsContent'),
+            import('../data/chapters/cotReportsLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: CotReportsContent,
+          RelatedLinks: CotReportsRelatedLinks,
+          dates: cotReportsDates,
+          tocSections: [
+            ...cotReportsDocument.sections.map((sec, i) => ({
+              id: `42.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '42.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'cot-reports-faq' },
+          ],
+          quickAnswer: cotReportsDocument.quickAnswer,
+          review: {
+            sources: cotReportsSources,
+            interpretation: 'All COT net-position calculations, weekly candlestick/Open Interest stages, and seasonal filter workflows are educational swing-journal studies respecting Tuesday-to-Friday publication delays.',
+          },
+          quizzes: mapQuiz(cotReportsQuizzes, 'cot-42-v1'),
         };
         registry.set(chapterId, mod);
         return mod;

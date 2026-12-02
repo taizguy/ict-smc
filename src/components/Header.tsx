@@ -47,7 +47,7 @@ export const Header: React.FC<HeaderProps> = ({activeTab, onOpenSearch, document
   const {t,href,locale}=useTranslation();
   const header=useRef<HTMLElement>(null);
   useEffect(()=>{const close=(event:PointerEvent|KeyboardEvent)=>{if(event instanceof KeyboardEvent&&event.key!=='Escape')return;if(event instanceof PointerEvent&&header.current?.contains(event.target as Node))return;header.current?.querySelectorAll<HTMLDetailsElement>('.playground-library[open], .nav-dropdown[open]').forEach(menu=>{menu.open=false;});};document.addEventListener('pointerdown',close);document.addEventListener('keydown',close);return()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',close);};},[]);
-  const cleanPath=withoutLocale(documentPath||(typeof window!=='undefined'?window.location.pathname:''));
+  const cleanPath=withoutLocale((documentPath||(typeof window!=='undefined'?window.location.pathname:'')).split(/[?#]/)[0]);
   const isStudyPaths=activeTab==='masood'||cleanPath.startsWith('/curriculum/market-foundations/')||cleanPath.startsWith('/curriculum/mentorships/');
   const isGlossary=activeTab==='concepts'||cleanPath.startsWith('/tools/glossary/')||cleanPath.startsWith('/tools/concepts/');
   const isTools=['tools','chartlab','simulator','backtest','journal','graph','compare','dashboard','masterclass','ict_suite'].includes(activeTab)&&!isGlossary;

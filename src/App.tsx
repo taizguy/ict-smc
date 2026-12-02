@@ -497,7 +497,7 @@ export const App: React.FC = () => {
       {preview && <aside className="p-4 text-center border-b border-amber-700/20 bg-white text-sm" role="note">{t("This Urdu edition is being translated and reviewed. It is not the published website. Links to unfinished sections open the English edition.")}</aside>}
       <Header
         activeTab={activeTab}
-        documentPath={typeof window !== 'undefined' ? window.location.pathname : undefined}
+        documentPath={typeof window !== 'undefined' ? `${window.location.pathname}${window.location.search}${window.location.hash}` : undefined}
         setActiveTab={(tab) => {
           if (['chartlab', 'simulator', 'backtest', 'journal', 'graph', 'concepts', 'compare', 'dashboard', 'masterclass', 'ict_suite'].includes(tab)) {
             handleWorkbenchToolChange(tab as TradingToolId);

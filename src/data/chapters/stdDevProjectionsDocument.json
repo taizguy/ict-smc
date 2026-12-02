@@ -1,0 +1,172 @@
+{
+  "h1": "Standard Deviation Projections: Targets Beyond the Range",
+  "seoTitle": "Standard Deviation Targets in Trading: ICT Projections Guide",
+  "metaDescription": "Master ICT standard deviation projections (-1, -2, -2.5, -4) beyond a manipulation leg or CBDR range: linear Fib math, anchor orientation, confluence, and invalidation rules.",
+  "quickAnswer": "Standard deviation projections replicate the height of a chosen manipulation leg, CBDR, or session range outward as linear multiples (-1.0, -2.0, -2.5, -4.0) using a two-point Fibonacci tool. They locate candidate targets and reaction zones beyond an old range rather than computing statistical sample variance or guaranteeing reversals.",
+  "takeaways": [
+    "ICT standard deviation levels are linear range multiples (P0 + r × (P1 - P0)), not statistical population sigma or normal-distribution probabilities.",
+    "Always verify Fib label orientation before reading targets: Fib 1 sits on the manipulation origin extreme and Fib 0 sits on the inner pivot toward expansion.",
+    "The -2.0 to -2.5 band is commonly monitored as a primary reaction/target zone when it overlaps a higher-timeframe liquidity pool or PD array.",
+    "Aggressive displacement through -2.5 shifts focus toward the -4.0 extension, whereas breaking the Fib 1 origin invalidates the manipulation premise.",
+    "Anchor your reference leg before the expansion unfolds and log missed, partial, and extended outcomes without post-hoc anchor shopping."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "Why traders project targets beyond the current range",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When price breaks out of a consolidation or sweeps liquidity and shifts market structure, an immediate question arises: where could the next expansion pause or complete if nearby swing highs or lows have already been cleared? Standard deviation projections answer that question geometrically by measuring an observable reference leg and projecting fixed multiples of its width outward into open price space."
+        },
+        {
+          "type": "definition",
+          "name": "ICT Standard Deviation (SD) Projection",
+          "kind": "definition",
+          "text": "An ICT Standard Deviation projection is a linear geometric extension of a selected price range—most often a manipulation leg, Central Bank Dealers Range (CBDR), or opening gap—plotted with a customized two-point Fibonacci Retracement tool at negative ratios such as -1.0, -2.0, -2.5, and -4.0."
+        },
+        {
+          "type": "callout",
+          "text": "Statistical Warning: Despite the name, these levels do NOT compute statistical variance (σ) from return series and do NOT assign 68% or 95% probability weights. Calling a -2.0 line a two-sigma statistical event conflates two unrelated mathematical tools."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "sliders",
+      "title": "Linear projection formula and Fibonacci orientation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Set up a standard two-point Fibonacci Retracement tool with custom ratios 1, 0.5, 0, -1, -1.5, -2, -2.5, -3, and -4, using linear price arithmetic (keep log scale off). Place Fib 1 on the extreme where liquidity was swept (the origin of the manipulation swing) and place Fib 0 on the opposite extreme of that same leg where the counter-move shifted structure."
+        },
+        {
+          "type": "formula",
+          "name": "Linear Range Projection Formula",
+          "kind": "formula",
+          "text": "P(r) = P0 + r × (P1 - P0), where P1 is the Fib 1 origin extreme, P0 is the Fib 0 inner pivot, and r is the negative projection ratio (-1, -2, -2.5, -4)."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a synthetic bullish NQ example: suppose a manipulation leg sweeps down to P1 = 20,100.00 (Fib 1) and rebounds to an inner high at P0 = 20,140.00 (Fib 0) before displacing upward. The range width is 40.00 points. Plugging into the formula gives -1.0 = 20,180.00, -2.0 = 20,220.00, -2.5 = 20,240.00, and -4.0 = 20,300.00. If you accidentally swap Fib 0 and Fib 1, negative ratios project downward instead of upward—always inspect the 0 and 1 label prices first."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Projection Ratio", "Synthetic Bullish NQ (P1=20,100, P0=20,140)", "Analytical Role in Study", "Management Caveat"],
+            ["1.0 (Origin)", "20,100.00", "Manipulation sweep extreme / premise boundary", "Break beyond 1.0 invalidates the manipulation leg"],
+            ["0.5 (Midpoint)", "20,120.00", "Equilibrium of the measured leg", "Separates premium/discount inside the anchor leg"],
+            ["0.0 (Start)", "20,140.00", "Inner pivot where negative extensions begin", "Confirm wick vs. body convention before locking"],
+            ["-1.0", "20,180.00", "1x measured-move symmetry", "Common first scaling checkpoint if nearby liquidity sits here"],
+            ["-2.0 to -2.5", "20,220.00 – 20,240.00", "Core target and potential reaction band", "Not an automatic fade; watch HTF POI & MSS"],
+            ["-4.0", "20,300.00", "Extended trend-day projection", "Relevant only after strong displacement clears -2.5"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "compass",
+      "title": "Which leg should you anchor: manipulation leg, CBDR, or Asian range?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Practitioners apply linear standard deviation projections to three main reference ranges depending on the study horizon. Selecting the right yardstick before the session begins prevents hindsight switching."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Reference Anchor", "Typical Window / Structure", "When Used", "Common Mistake"],
+            ["Manipulation Leg (Judas Swing)", "Deceptive sweep immediately preceding an MSS", "Intraday expansion targets after London/NY liquidity raids", "Anchoring to an arbitrary mid-range candle after the move ends"],
+            ["CBDR (Central Bank Dealers Range)", "Quiet afternoon/evening bracket (e.g., 14:00–20:00 NY)", "Benchmarking daily range symmetry when tight", "Forcing projections when CBDR is unusually wide or choppy"],
+            ["Asian Range / Opening Gap", "Tokyo session bracket or RTH gap boundaries", "London/NY session extension framing and ATH studies", "Mixing body closes on one side with wicks on the other"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "When anchoring a manipulation leg in a bullish scenario, measure from the sweep low (Fib 1) up to the swing high that precedes the bullish pullback and displacement (Fib 0). In a bearish scenario, anchor from the sweep high (Fib 1) down to the swing low before the bearish breakdown (Fib 0). Keep wick-to-wick or body-to-body rules consistent across your entire test sample."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "trending-up",
+      "title": "Reading -1.0, -2.0/-2.5, and -4.0 with HTF confluence",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A standalone projection line in empty space is weaker than a projection band that converges with an independent higher-timeframe reference. When the -2.0 to -2.5 zone aligns with a Previous Day High, an untouched weekly FVG, or a round institutional figure, the zone carries clear structural context for scaling out of existing positions or monitoring for a lower-timeframe reversal shift."
+        },
+        {
+          "type": "list",
+          "items": [
+            "-1.0 Expansion: Useful as a conservative partial checkpoint when opposing higher-timeframe friction sits close to the entry.",
+            "-2.0 to -2.5 Core Zone: Primary focus for completion of balanced intraday legs; wait for an explicit MSS before studying any counter-trend fade.",
+            "-4.0 Deep Extension: Activated only when candles displace cleanly through -2.5 without rejection—typical of trend days or high-impact macro catalysts."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "activity",
+      "title": "Invalidation rules and common projection errors",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A projection grid maps conditional expectations, not certainties. Three distinct failures occur regularly in live study: structural invalidation, runaway continuation through -2.5, and post-hoc anchor shopping."
+        },
+        {
+          "type": "callout",
+          "text": "Never Blind-Fade -2.0 or -2.5: If price slams through -2.5 on a full-bodied displacement candle with no lower-timeframe Market Structure Shift, assuming a reversal simply because 'price hit 2.5 SD' exposes you to a runaway move toward -4.0."
+        },
+        {
+          "type": "paragraph",
+          "text": "If price reverses back through the Fib 1 manipulation origin before reaching -1.0, the underlying liquidity-sweep premise has failed. Record the invalidated projection in your journal rather than deleting the tool and anchoring a larger swing retroactively."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "check-square",
+      "title": "Interactive 3D Scene, SD Target Calculator & Verification Checklist",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Inspect the Motion Study 02 3D manipulation-leg projection stage, step through the 4-stage projection lock sequence, compute exact synthetic target grids in the calculator, and review the 6-gate checklist below."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What are standard deviation projections in ICT trading?",
+      "answer": "In ICT methodology, standard deviation projections are linear multiples (-1.0, -2.0, -2.5, -4.0) of a chosen manipulation leg, CBDR, or session range plotted with a two-point Fibonacci tool to locate candidate targets and reaction zones beyond an existing range."
+    },
+    {
+      "question": "Are ICT standard deviation levels the same as statistical standard deviation?",
+      "answer": "No. Statistical standard deviation measures dispersion around a mean using squared deviations from sample returns, whereas ICT projections replicate a chosen price interval linearly without assigning statistical probabilities."
+    },
+    {
+      "question": "How do you anchor Fibonacci for bullish vs. bearish standard deviation projections?",
+      "answer": "For a bullish expansion, place Fib 1 on the downward manipulation sweep low and Fib 0 on the top of that manipulation swing so negative ratios project upward. For a bearish expansion, place Fib 1 on the upward sweep high and Fib 0 on the bottom of that swing so negative ratios project downward."
+    },
+    {
+      "question": "Why are -2.0 and -2.5 considered key projection levels?",
+      "answer": "In ICT study conventions, -2.0 to -2.5 is frequently where measured intraday expansions exhaust or meet higher-timeframe PD arrays and liquidity pools. However, reaching -2.0 or -2.5 never guarantees a reversal without a lower-timeframe Market Structure Shift."
+    },
+    {
+      "question": "When does price extend to the -4.0 standard deviation target?",
+      "answer": "Price is monitored toward -4.0 only when strong displacement candles close decisively past the -2.0 to -2.5 zone without structural rejection, usually during high-momentum trend sessions or macro catalyst days."
+    },
+    {
+      "question": "What invalidates an ICT standard deviation projection?",
+      "answer": "A projection premise is invalidated if price breaks back through the Fib 1 origin extreme of the manipulation leg, if the anchors were swapped or selected after the move finished, or if price displaces straight through a supposed reversal zone without structure confirmation."
+    },
+    {
+      "question": "Should you measure manipulation legs using candle wicks or candle bodies?",
+      "answer": "Use the extreme wicks when capturing the full liquidity sweep range, or strictly candle bodies if your study explicitly tests body-only CBDR benchmarks—never mix wicks and bodies inconsistently across setups in the same backtest."
+    }
+  ]
+}

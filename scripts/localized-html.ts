@@ -2,6 +2,7 @@ import { parse, parseFragment, serialize, defaultTreeAdapter, html, type Default
 import { languageAlternates, localizedHref, SITE_ORIGIN } from '../src/i18n/locale';
 import { t, type TranslationCatalog } from '../src/i18n/translate';
 import { contextualFragments } from '../src/utils/contextualLinks';
+import { curriculumHref } from '../src/utils/curriculumMigration';
 
 const textAttributes = new Set(['title', 'alt', 'aria-label', 'aria-description', 'placeholder']);
 const schemaTextKeys = new Set(['name', 'headline', 'description', 'text', 'articleSection', 'alternativeHeadline', 'about', 'educationalLevel', 'learningResourceType']);
@@ -35,11 +36,12 @@ export function localizeHtml(source: string, pathname: string, catalog: Translat
   const deliveryLinkedUrls = new Set<string>();
   const localLink = (href: string) => {
     if (href === '/articles/feed.xml') return '/ur/articles/feed.xml';
+    const canonical = curriculumHref(href);
     let url: URL;
-    try { url = new URL(href, SITE_ORIGIN); } catch { return href; }
-    if (url.origin !== SITE_ORIGIN || (options.availablePaths && !options.availablePaths.has(url.pathname))) return href;
-    const target = localizedHref(href, 'ur');
-    return href.startsWith('https:') && !target.startsWith('https:') ? SITE_ORIGIN + target : target;
+    try { url = new URL(canonical, SITE_ORIGIN); } catch { return canonical; }
+    if (url.origin !== SITE_ORIGIN || (options.availablePaths && !options.availablePaths.has(url.pathname))) return canonical;
+    const target = localizedHref(canonical, 'ur');
+    return canonical.startsWith('https:') && !target.startsWith('https:') ? SITE_ORIGIN + target : target;
   };
   function schema(value: any, key = '', identity = false): any {
     if (Array.isArray(value)) return value.map(v => schema(v, key, identity));

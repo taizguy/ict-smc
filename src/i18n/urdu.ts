@@ -41,6 +41,11 @@ import {dailyBiasTranslations} from '../data/chapters/dailyBiasTranslations';
 import {timeframeSelectionTranslations} from '../data/chapters/timeframeSelectionTranslations';
 import {ipdaLookbacksTranslations} from '../data/chapters/ipdaLookbacksTranslations';
 import {chainOfCustodyTranslations} from '../data/chapters/chainOfCustodyTranslations';
+import {smtDivergenceTranslations} from '../data/chapters/smtDivergenceTranslations';
+import {stdDevProjectionsTranslations} from '../data/chapters/stdDevProjectionsTranslations';
+import {marketAlchemyTranslations} from '../data/chapters/marketAlchemyTranslations';
+import {marketNarrativeTranslations} from '../data/chapters/marketNarrativeTranslations';
+import {cotReportsTranslations} from '../data/chapters/cotReportsTranslations';
 import {priceMovementTranslations} from '../data/chapters/priceMovementTranslations';
 import {curriculumHubUrdu} from '../data/curriculumHubContent';
 import {curriculumPhase1Urdu} from '../data/curriculumPhase1Urdu';
@@ -407,6 +412,16 @@ Object.assign(urdu,Object.fromEntries(Object.entries(timeframeSelectionTranslati
 Object.assign(urdu,Object.fromEntries(Object.entries(ipdaLookbacksTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu,Object.fromEntries(Object.entries(chainOfCustodyTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(smtDivergenceTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(stdDevProjectionsTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(marketAlchemyTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(marketNarrativeTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(cotReportsTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu, {
   'Order Blocks: Boundaries and Mitigation': 'آرڈر بلاکس: حدود اور مٹیگیشن',

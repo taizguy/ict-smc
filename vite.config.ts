@@ -58,6 +58,11 @@ const ROUTE_CSS_MAP: Record<string, string[]> = {
   'src/components/TimeframeSelectionContent.tsx': ['/src/styles/timeframe-selection-lesson.css'],
   'src/components/IpdaLookbacksContent.tsx': ['/src/styles/ipda-lookbacks-lesson.css'],
   'src/components/ChainOfCustodyContent.tsx': ['/src/styles/chain-of-custody-lesson.css'],
+  'src/components/SmtDivergenceContent.tsx': ['/src/styles/smt-divergence-lesson.css'],
+  'src/components/StdDevProjectionsContent.tsx': ['/src/styles/std-dev-projections-lesson.css'],
+  'src/components/MarketAlchemyContent.tsx': ['/src/styles/market-alchemy-lesson.css'],
+  'src/components/MarketNarrativeContent.tsx': ['/src/styles/market-narrative-lesson.css'],
+  'src/components/CotReportsContent.tsx': ['/src/styles/cot-reports-lesson.css'],
   'src/components/SilverLessonContent.tsx': ['/src/styles/silver-lesson.css', '/src/styles/liquidity-document.css'],
   'src/components/BreakDocumentContent.tsx': ['/src/styles/break-document.css', '/src/styles/liquidity-document.css'],
   'src/components/StructureDocumentContent.tsx': ['/src/styles/structure-document.css', '/src/styles/liquidity-document.css'],
@@ -251,6 +256,9 @@ export default defineConfig(() => {
             }
             if (cleanId.endsWith('/src/data/conceptsData.ts')) {
               return 'data-concepts';
+            }
+            if (cleanId.endsWith('/src/utils/curriculumMigration.ts') || cleanId.endsWith('/src/data/curriculumRedirects.json')) {
+              return 'curriculum-migration';
             }
             if (cleanId.endsWith('/src/data/curriculumPhase1.ts') || cleanId.endsWith('/src/data/curriculumPhase1.json')) {
               return 'curriculum-phase1';

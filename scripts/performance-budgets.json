@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "measuredAt": "2026-12-01",
+  "measuredAt": "2026-12-02",
   "evidence": "outputs/practice-performance/latest/bundle.json and per-route prerendered assets",
   "note": "Static entry graph + per-route JS/CSS raw (decoded) and gzip (transfer) budgets across key routes. Motion-vendor must stay absent, dataConceptsUrduRuns must stay 0, and startAppUrduRuns covers only Header/LanguageSwitcher labels.",
   "maxStartAppUrduRuns": 25,
@@ -9,7 +9,7 @@
     "initialJsRaw": 13000,
     "initialJsGzip": 5500,
     "initialJsBrotli": 5200,
-    "allJsRaw": 16000000,
+    "allJsRaw": 16300000,
     "largestJsRaw": 900000,
     "initialCssRaw": 230000,
     "initialCssGzip": 39000

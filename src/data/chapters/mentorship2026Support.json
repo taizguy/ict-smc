@@ -133,11 +133,11 @@
     "faqs": [
       {
         "question": "How do you trade at all-time highs without picking the top?",
-        "answer": "Separate a record high from an entry signal. In this ICT historical study, draw the RTH gap projections, check the specified lunch window and observe the response. The lecture does not provide every entry, stop and sizing rule needed for a complete system."
+        "answer": "Separate a record high from an entry signal. Draw the RTH gap projections, check the specified New York lunch window, and observe whether structural bearish confirmation arrives—knowing that gap projections alone never supply every protective stop or sizing rule needed for a complete trading system."
       },
       {
         "question": "Which range is used for ICT Market Alchemy projections?",
-        "answer": "This May 14 example uses the gap between the prior day’s 16:14 one-minute close, 29,510.00, and the 09:30 open, 29,476.25. It is not the first-hour high–low range."
+        "answer": "This NQ futures example uses the gap between the prior day’s 16:14 one-minute close, 29,510.00, and the 09:30 open, 29,476.25. It is not the first-hour high–low range."
       },
       {
         "question": "Are ICT standard deviation projections statistical standard deviations?",
@@ -145,11 +145,11 @@
       },
       {
         "question": "Why is the −8 line 29,780 rather than 29,746.25?",
-        "answer": "The displayed zero is at the prior-close reference of 29,510.00. Adding eight gaps to the lower opening price instead lands at the source’s −7 line, one gap below −8."
+        "answer": "The displayed zero is at the prior-close reference of 29,510.00. Adding eight gaps to the lower opening price instead lands at the −7 line, one gap below −8."
       },
       {
         "question": "Does touching a projection confirm a short or guarantee an exit?",
-        "answer": "No. Timing and the subsequent bearish response are separate conditions, and the source’s complete stop algorithm remains unspecified. A later target touch also cannot prove that a particular limit order filled."
+        "answer": "No. Timing and the subsequent bearish response are separate conditions, and a complete stop algorithm must still be declared independently. Reaching a lower reference also never guarantees a fill without order-queue visibility."
       }
     ]
   },

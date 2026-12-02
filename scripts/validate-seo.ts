@@ -8,7 +8,7 @@ import { ictConcepts } from '../src/data/conceptsData.ts';
 import { 
   GLOSSARY_CATEGORIES, 
   CONCEPT_SLUG_MAP, 
-  DEEP_SUB_CONCEPTS 
+  GLOSSARY_SUBCONCEPT_REDIRECTS 
 } from '../src/utils/glossaryRoutes.ts';
 import { 
   BASE_URL, 
@@ -163,14 +163,15 @@ for (const concept of ictConcepts) {
     console.error(`Missing concept from sitemap.xml: ${expectedLoc}`);
   }
 }
-for (const sub of DEEP_SUB_CONCEPTS) {
-  const expectedLoc = `<loc>https://learnsmc.xyz/tools/glossary/${sub.categorySlug}/${sub.slug}/</loc>`;
-  if (!sitemapContent.includes(expectedLoc)) {
-    missingGlossaryEntries++;
-    console.error(`Missing sub-concept from sitemap.xml: ${expectedLoc}`);
+assert(missingGlossaryEntries === 0, `All glossary categories and primary concepts present in sitemap.xml`);
+let leakedSubConcepts = 0;
+for (const subPath of Object.keys(GLOSSARY_SUBCONCEPT_REDIRECTS)) {
+  if (sitemapContent.includes(`<loc>https://learnsmc.xyz${subPath}</loc>`) || sitemapContent.includes(`<loc>https://learnsmc.xyz/ur${subPath}</loc>`)) {
+    leakedSubConcepts++;
+    console.error(`Consolidated sub-concept still in sitemap.xml: ${subPath}`);
   }
 }
-assert(missingGlossaryEntries === 0, `All glossary categories, concepts, and deep sub-concepts present in sitemap.xml`);
+assert(leakedSubConcepts === 0, 'Consolidated glossary sub-concepts are excluded from sitemap.xml');
 
 // Verify sitemap does NOT contain non-canonical or query URLs in <loc> entries
 const sitemapLocs: string[] = (sitemapContent.match(/<loc>[\s\S]*?<\/loc>/g) || []);
@@ -277,10 +278,7 @@ for (const concept of ictConcepts) {
   auditHtmlFile(`tools/glossary/${catSlug}/${cSlug}/index.html`, `https://learnsmc.xyz/tools/glossary/${catSlug}/${cSlug}/`);
 }
 
-// Audit all deep sub-concepts
-for (const sub of DEEP_SUB_CONCEPTS) {
-  auditHtmlFile(`tools/glossary/${sub.categorySlug}/${sub.slug}/index.html`, `https://learnsmc.xyz/tools/glossary/${sub.categorySlug}/${sub.slug}/`);
-}
+// Consolidated sub-concepts are 301-redirected in _redirects, worker.ts, and vercel.json (not prerendered as HTML).
 
 // Audit All 53 Chapter Pages at /learn/:slug/
 for (const ch of textbookChapters) {
@@ -324,6 +322,16 @@ assert(distRedirectsContent.includes('/tools/graph        /tools/knowledge-graph
 assert(distRedirectsContent.includes('/tools/dashboard    /tools/profile/       301'), '_redirects has /tools/dashboard 301 rule');
 assert(distRedirectsContent.includes('/tools/ict_suite    /tools/delivery-suite/ 301'), '_redirects has /tools/ict_suite 301 rule');
 assert(!distRedirectsContent.includes('/index.html'), '_redirects does NOT contain /index.html rewrite (prevents Cloudflare error 100324)');
+let subRedirectErrors = 0;
+for (const [from, to] of Object.entries(GLOSSARY_SUBCONCEPT_REDIRECTS)) {
+  for (const prefix of ['', '/ur']) {
+    if (!distRedirectsContent.includes(`${prefix}${from} ${prefix}${to} 301`)) {
+      subRedirectErrors++;
+      console.error(`Missing consolidated sub-concept 301 rule: ${prefix}${from} -> ${prefix}${to}`);
+    }
+  }
+}
+assert(subRedirectErrors === 0, 'All 10 EN + 10 UR consolidated sub-concept 301 rules present in _redirects');
 
 // Verify 200.html exists for Cloudflare Pages native SPA fallback
 const dist200Path = path.resolve(distDir, '200.html');

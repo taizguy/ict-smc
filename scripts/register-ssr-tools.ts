@@ -4,6 +4,7 @@ import { MasterclassHub } from '../src/components/MasterclassHub';
 import { MasterclassWorkbench } from '../src/components/MasterclassWorkbench';
 import { MasterclassJournal } from '../src/components/MasterclassJournal';
 import { masterclassJournalForPath } from '../src/utils/masterclassJournalRoutes';
+import { GlossaryHubView } from '../src/components/GlossaryHubView';
 import { GlossaryReference } from '../src/components/GlossaryReference';
 import { PracticeLoopPage } from '../src/components/practice/PracticeLoopPage';
 import { ChartLab } from '../src/components/ChartLab';
@@ -30,6 +31,7 @@ registerWorkbenchTool('masterclass', {
   MasterclassJournal,
   masterclassJournalForPath,
 });
+registerWorkbenchTool('glossary-hub', GlossaryHubView);
 registerWorkbenchTool('glossary-ref', GlossaryReference);
 registerWorkbenchTool('practice-loop', PracticeLoopPage);
 registerWorkbenchTool('chartlab', {

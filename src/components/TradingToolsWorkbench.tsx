@@ -146,6 +146,12 @@ export const TradingToolsWorkbench: React.FC<TradingToolsWorkbenchProps> = ({
     if (journal) return <mcMod.MasterclassJournal lesson={journal} />;
   }
 
+  if (registryKey === 'glossary-hub') {
+    const GlossaryHubView = getRegisteredWorkbenchTool('glossary-hub');
+    if (!GlossaryHubView) return null;
+    return <GlossaryHubView pathname={glossaryPath} />;
+  }
+
   if (registryKey === 'glossary-ref') {
     const GlossaryReference = getRegisteredWorkbenchTool('glossary-ref');
     if (!GlossaryReference) return null;

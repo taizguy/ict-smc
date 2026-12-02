@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { CONCEPT_SLUG_MAP, DEEP_SUB_CONCEPTS, GLOSSARY_CATEGORIES, getGlossaryConceptPath, getGlossarySubConceptPath } from '../utils/glossaryRoutes';
+import { CONCEPT_SLUG_MAP, GLOSSARY_CATEGORIES, getGlossaryConceptPath } from '../utils/glossaryRoutes';
 import { useTranslation } from '../i18n/TranslationProvider';
 
 const colors = ['#60a5fa','#c4a0ff','#47d6b0','#ffb65b','#ff829b','#b8dc63','#6dd8f0'];
@@ -11,10 +11,8 @@ GLOSSARY_CATEGORIES.forEach((category,i)=>{
  const members=Object.values(CONCEPT_SLUG_MAP).filter(c=>c.category===category.id);
  allNodes.push({id:category.id,label:names[i]||category.name,parent:'root',color:colors[i%colors.length],x,y,z,children:members.length});
  members.forEach((concept,j)=>{
-  const a=angle; const cx=x*2.6+(j%2)*40,cy=y*1.7+(j-(members.length-1)/2)*70,cz=z+(j%3-1)*35;
-  const children=DEEP_SUB_CONCEPTS.filter(d=>d.parentConceptId===concept.id);
-  allNodes.push({id:concept.id,label:concept.shortName||concept.name,parent:category.id,color:colors[i%colors.length],x:cx,y:cy,z:cz,path:getGlossaryConceptPath(concept.slug,concept.categorySlug),children:children.length});
-  children.forEach((d,k)=>allNodes.push({id:d.id,label:d.name,parent:concept.id,color:colors[i%colors.length],x:cx+Math.cos(a)*115,y:cy+Math.sin(a)*100+(k-(children.length-1)/2)*50,z:cz+50,path:getGlossarySubConceptPath(d.categorySlug,d.slug),children:0}));
+  const cx=x*2.6+(j%2)*40,cy=y*1.7+(j-(members.length-1)/2)*70,cz=z+(j%3-1)*35;
+  allNodes.push({id:concept.id,label:concept.shortName||concept.name,parent:category.id,color:colors[i%colors.length],x:cx,y:cy,z:cz,path:getGlossaryConceptPath(concept.slug,concept.categorySlug),children:0});
  });
 });
 interface GraphAPI { update:(nodes:GraphNode[],selected:string)=>void; focus:(id:string)=>void; reset:()=>void; zoom:(factor:number)=>void }

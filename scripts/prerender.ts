@@ -39,7 +39,7 @@ import { ictConcepts } from '../src/data/conceptsData.ts';
 import {
   GLOSSARY_CATEGORIES,
   CONCEPT_SLUG_MAP,
-  DEEP_SUB_CONCEPTS
+  GLOSSARY_SUBCONCEPT_REDIRECTS
 } from '../src/utils/glossaryRoutes.ts';
 import {
   BASE_URL,
@@ -146,7 +146,10 @@ function collectRouteCss(routePath: string, chapterId?: number): string[] {
     }
   } else if (routePath === '/tools/chartlab/') markers.push('src/components/market/ChartLabHubPage.tsx');
   else if (routePath.startsWith('/tools/chartlab/')) markers.push('src/components/TradingToolsWorkbench.tsx', 'src/components/ChartLab.tsx');
-  else if (routePath.startsWith('/tools/glossary/')) markers.push('src/components/TradingToolsWorkbench.tsx', 'src/components/GlossaryReference.tsx');
+  else if (routePath.startsWith('/tools/glossary/')) {
+    const isGlossaryHub = routePath.split('/').filter(Boolean).length <= 3;
+    markers.push('src/components/TradingToolsWorkbench.tsx', isGlossaryHub ? 'src/components/GlossaryHubView.tsx' : 'src/components/GlossaryReference.tsx');
+  }
   else if (routePath.startsWith('/tools/concepts/')) markers.push('src/components/TradingToolsWorkbench.tsx', 'src/components/ConceptExplorer.tsx');
   else if (routePath.startsWith('/tools/masterclass/')) markers.push('src/components/TradingToolsWorkbench.tsx', 'src/components/MasterclassHub.tsx', 'src/components/MasterclassWorkbench.tsx', 'src/components/MasterclassJournal.tsx');
   else if (routePath.startsWith('/tools/delivery-suite/') || routePath.startsWith('/tools/simulator/') || routePath.startsWith('/tools/backtest/')) {
@@ -204,7 +207,12 @@ function collectRoutePreloads(routePath: string, chapterId?: number): string[] {
   } else if (routePath.startsWith('/tools/compare/')) {
     markers.push('src/components/TradingToolsWorkbench.tsx', 'src/components/CompareView.tsx');
   } else if (routePath.startsWith('/tools/glossary/')) {
-    markers.push('src/components/TradingToolsWorkbench.tsx', 'src/components/GlossaryReference.tsx', 'src/components/GlossaryCatalogue.tsx');
+    const isGlossaryHub = routePath.split('/').filter(Boolean).length <= 3;
+    markers.push(
+      'src/components/TradingToolsWorkbench.tsx',
+      isGlossaryHub ? 'src/components/GlossaryHubView.tsx' : 'src/components/GlossaryReference.tsx',
+      'src/components/GlossaryCatalogue.tsx',
+    );
   } else if (routePath.startsWith('/tools/concepts/')) {
     markers.push('src/components/TradingToolsWorkbench.tsx', 'src/components/ConceptExplorer.tsx');
   } else if (routePath.startsWith('/tools/masterclass/')) {
@@ -1546,41 +1554,7 @@ const glossaryConceptRoutes: RouteMeta[] = ictConcepts.map(c => {
   };
 });
 
-// 5d. Multi-Tier Deep Sub-Concepts: /tools/glossary/:category/:subConcept/
-const deepSubConceptRoutes: RouteMeta[] = DEEP_SUB_CONCEPTS.map(sub => {
-  const canonicalUrl = `https://learnsmc.xyz/tools/glossary/${sub.categorySlug}/${sub.slug}/`;
-  return {
-    url: canonicalUrl,
-    outputPath: `tools/glossary/${sub.categorySlug}/${sub.slug}/index.html`,
-    title: sub.metaTitle,
-    description: sub.metaDescription,
-    canonical: canonicalUrl,
-    heading: sub.name,
-    subheading: sub.subtitle,
-    badge: `Deep Sub-Concept • ${sub.categorySlug}`,
-    bodyHtml: `
-      <article style="line-height: 1.7; color: #435b50;">
-        <p style="font-size: 1rem; color: #121c32; margin-bottom: 1rem;">${escapeHtml(sub.shortDefinition)}</p>
-        <div style="background: rgba(34,59,53,0.03); border: 1px solid rgba(34,59,53,0.08); border-radius: 8px; padding: 1.25rem; margin-bottom: 1.5rem;">
-          <h2 style="color: #23796d; margin-top: 0;">Study criteria and rules of thumb</h2>
-          <ul style="padding-left: 1.5rem;">
-            ${sub.keyPoints.map(pt => `<li>${escapeHtml(pt)}</li>`).join('')}
-          </ul>
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
-          <div style="background: rgba(244,63,94,0.08); border: 1px solid rgba(244,63,94,0.2); border-radius: 8px; padding: 1rem;">
-            <strong style="color: #b44746;">Structural Invalidation:</strong>
-            <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem;">${escapeHtml(sub.invalidation)}</p>
-          </div>
-          <div style="background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2); border-radius: 8px; padding: 1rem;">
-            <strong style="color: #25734f;">Market Scenario:</strong>
-            <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem;">${escapeHtml(sub.exampleScenario)}</p>
-          </div>
-        </div>
-      </article>
-    `
-  };
-});
+// 5d. Consolidated glossary sub-concepts are 301-redirected rather than rendered as indexable pages.
 
 // Combine Hub, Tool, and Dynamic Glossary pages
 allRoutes.push(homePage);
@@ -1602,7 +1576,6 @@ allRoutes.push(...profileExamDetailRoutes);
 allRoutes.push(...deliverySuiteSubRoutes);
 allRoutes.push(...glossaryCategoryRoutes);
 allRoutes.push(...glossaryConceptRoutes);
-allRoutes.push(...deepSubConceptRoutes);
 
 // 6. Process All Published Chapters at Canonical /learn/:slug/
 for (const ch of textbookChapters) {
@@ -2001,6 +1974,9 @@ redirectsLines.push('/tools/ict_suite/*  /tools/delivery-suite/ 301');
 redirectsLines.push('');
 // Missing documents use the generated 404 page. No success-status SPA catch-all.
 for (const [from, to] of Object.entries(canonicalAliases)) {
+  redirectsLines.push(`${from} ${to} 301`, `${from.slice(0, -1)} ${to} 301`);
+}
+for (const [from, to] of Object.entries(GLOSSARY_SUBCONCEPT_REDIRECTS)) {
   redirectsLines.push(`${from} ${to} 301`, `${from.slice(0, -1)} ${to} 301`);
 }
 // Cloudflare deduplicates by source path, not by the full formatted line.

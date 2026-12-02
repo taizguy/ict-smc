@@ -1,5 +1,6 @@
 import {curriculumTarget,canonicalChapterId} from './utils/curriculumMigration';
 import { retiredGraphTarget } from './utils/knowledgeGraphRoutes';
+import { GLOSSARY_SUBCONCEPT_REDIRECTS } from './utils/glossaryRoutes';
 import { chapterCatalog } from './data/catalog.generated';
 import { localeFromPath, localizedHref, withoutLocale } from './i18n/locale';
 import { URDU_PUBLISHED } from './i18n/release';
@@ -45,6 +46,7 @@ export default {
       '/masood/lectures/': '/masood/',
       '/masood/bias_calc/': '/masood/bias-calculator/',
       '/masood/rules/': '/masood/golden-rules/',
+      ...GLOSSARY_SUBCONCEPT_REDIRECTS,
     };
     const prefixAliases: Array<[string, string]> = [
       ['/workbench/', '/tools/'],

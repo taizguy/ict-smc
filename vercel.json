@@ -1748,6 +1748,206 @@
       "source": "/ur/curriculum/advanced-2025-2026-institutional-delivery-systems-tape-reading/",
       "destination": "/ur/curriculum/entry-models/",
       "permanent": true
+    },
+    {
+      "source": "/tools/glossary/imbalances/consequent-encroachment-and-gaps",
+      "destination": "/tools/glossary/imbalances/consequent-encroachment/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/imbalances/consequent-encroachment-and-gaps/",
+      "destination": "/tools/glossary/imbalances/consequent-encroachment/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/imbalances/consequent-encroachment-and-gaps",
+      "destination": "/ur/tools/glossary/imbalances/consequent-encroachment/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/imbalances/consequent-encroachment-and-gaps/",
+      "destination": "/ur/tools/glossary/imbalances/consequent-encroachment/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/imbalances/fair-value-gaps-and-inversions",
+      "destination": "/tools/glossary/imbalances/inverse-fair-value-gap/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/imbalances/fair-value-gaps-and-inversions/",
+      "destination": "/tools/glossary/imbalances/inverse-fair-value-gap/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/imbalances/fair-value-gaps-and-inversions",
+      "destination": "/ur/tools/glossary/imbalances/inverse-fair-value-gap/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/imbalances/fair-value-gaps-and-inversions/",
+      "destination": "/ur/tools/glossary/imbalances/inverse-fair-value-gap/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/liquidity/buy-side-and-sell-side-pools",
+      "destination": "/tools/glossary/liquidity/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/liquidity/buy-side-and-sell-side-pools/",
+      "destination": "/tools/glossary/liquidity/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/liquidity/buy-side-and-sell-side-pools",
+      "destination": "/ur/tools/glossary/liquidity/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/liquidity/buy-side-and-sell-side-pools/",
+      "destination": "/ur/tools/glossary/liquidity/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/liquidity/inducement-vs-external-range",
+      "destination": "/tools/glossary/liquidity/inducement-vs-external-liquidity/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/liquidity/inducement-vs-external-range/",
+      "destination": "/tools/glossary/liquidity/inducement-vs-external-liquidity/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/liquidity/inducement-vs-external-range",
+      "destination": "/ur/tools/glossary/liquidity/inducement-vs-external-liquidity/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/liquidity/inducement-vs-external-range/",
+      "destination": "/ur/tools/glossary/liquidity/inducement-vs-external-liquidity/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/order-blocks/mitigation-and-breakers",
+      "destination": "/tools/glossary/order-blocks/breaker-block/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/order-blocks/mitigation-and-breakers/",
+      "destination": "/tools/glossary/order-blocks/breaker-block/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/order-blocks/mitigation-and-breakers",
+      "destination": "/ur/tools/glossary/order-blocks/breaker-block/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/order-blocks/mitigation-and-breakers/",
+      "destination": "/ur/tools/glossary/order-blocks/breaker-block/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/order-blocks/propulsion-and-reclaimed",
+      "destination": "/tools/glossary/order-blocks/propulsion-reclaimed-blocks/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/order-blocks/propulsion-and-reclaimed/",
+      "destination": "/tools/glossary/order-blocks/propulsion-reclaimed-blocks/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/order-blocks/propulsion-and-reclaimed",
+      "destination": "/ur/tools/glossary/order-blocks/propulsion-reclaimed-blocks/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/order-blocks/propulsion-and-reclaimed/",
+      "destination": "/ur/tools/glossary/order-blocks/propulsion-reclaimed-blocks/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/order-blocks/suspension-and-hangman",
+      "destination": "/tools/glossary/order-blocks/suspension-block/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/order-blocks/suspension-and-hangman/",
+      "destination": "/tools/glossary/order-blocks/suspension-block/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/order-blocks/suspension-and-hangman",
+      "destination": "/ur/tools/glossary/order-blocks/suspension-block/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/order-blocks/suspension-and-hangman/",
+      "destination": "/ur/tools/glossary/order-blocks/suspension-block/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/structure/bos-vs-mss-breakdowns",
+      "destination": "/tools/glossary/structure/market-structure-bos-mss-choch/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/structure/bos-vs-mss-breakdowns/",
+      "destination": "/tools/glossary/structure/market-structure-bos-mss-choch/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/structure/bos-vs-mss-breakdowns",
+      "destination": "/ur/tools/glossary/structure/market-structure-bos-mss-choch/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/structure/bos-vs-mss-breakdowns/",
+      "destination": "/ur/tools/glossary/structure/market-structure-bos-mss-choch/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/time-and-sessions/power-of-three-amd-phases",
+      "destination": "/tools/glossary/time-and-sessions/power-of-three-amd/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/time-and-sessions/power-of-three-amd-phases/",
+      "destination": "/tools/glossary/time-and-sessions/power-of-three-amd/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/time-and-sessions/power-of-three-amd-phases",
+      "destination": "/ur/tools/glossary/time-and-sessions/power-of-three-amd/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/time-and-sessions/power-of-three-amd-phases/",
+      "destination": "/ur/tools/glossary/time-and-sessions/power-of-three-amd/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/trade-models/ict-2022-and-silver-bullet-mechanics",
+      "destination": "/tools/glossary/trade-models/ict-2022-model/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/glossary/trade-models/ict-2022-and-silver-bullet-mechanics/",
+      "destination": "/tools/glossary/trade-models/ict-2022-model/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/trade-models/ict-2022-and-silver-bullet-mechanics",
+      "destination": "/ur/tools/glossary/trade-models/ict-2022-model/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/glossary/trade-models/ict-2022-and-silver-bullet-mechanics/",
+      "destination": "/ur/tools/glossary/trade-models/ict-2022-model/",
+      "permanent": true
     }
   ],
   "headers": [

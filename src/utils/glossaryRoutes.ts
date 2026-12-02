@@ -538,7 +538,20 @@ export const CONCEPT_SLUG_MAP: Record<string, ConceptSlugMapping> = {
   }
 };
 
-// 3. Deep Sub-Concepts (Multi-Tier Deep Hierarchy)
+// 3. Deep Sub-Concepts (Multi-Tier Deep Hierarchy — consolidated via 301 redirects)
+export const GLOSSARY_SUBCONCEPT_REDIRECTS: Record<string, string> = {
+  '/tools/glossary/imbalances/consequent-encroachment-and-gaps/': '/tools/glossary/imbalances/consequent-encroachment/',
+  '/tools/glossary/imbalances/fair-value-gaps-and-inversions/': '/tools/glossary/imbalances/inverse-fair-value-gap/',
+  '/tools/glossary/liquidity/buy-side-and-sell-side-pools/': '/tools/glossary/liquidity/',
+  '/tools/glossary/liquidity/inducement-vs-external-range/': '/tools/glossary/liquidity/inducement-vs-external-liquidity/',
+  '/tools/glossary/order-blocks/mitigation-and-breakers/': '/tools/glossary/order-blocks/breaker-block/',
+  '/tools/glossary/order-blocks/propulsion-and-reclaimed/': '/tools/glossary/order-blocks/propulsion-reclaimed-blocks/',
+  '/tools/glossary/order-blocks/suspension-and-hangman/': '/tools/glossary/order-blocks/suspension-block/',
+  '/tools/glossary/structure/bos-vs-mss-breakdowns/': '/tools/glossary/structure/market-structure-bos-mss-choch/',
+  '/tools/glossary/time-and-sessions/power-of-three-amd-phases/': '/tools/glossary/time-and-sessions/power-of-three-amd/',
+  '/tools/glossary/trade-models/ict-2022-and-silver-bullet-mechanics/': '/tools/glossary/trade-models/ict-2022-model/',
+};
+
 export const DEEP_SUB_CONCEPTS: DeepSubConceptInfo[] = [
   // Order Blocks Sub-Concepts
   {
@@ -968,9 +981,9 @@ export const KEYWORD_CROSS_LINKS: KeywordCrossLink[] = [
   },
   {
     term: 'Mitigation Block',
-    url: '/tools/glossary/order-blocks/mitigation-and-breakers/',
+    url: '/tools/glossary/order-blocks/breaker-block/',
     tooltip: 'Failed Order Block that did not sweep liquidity before breaking.',
-    badge: 'Sub-Concept'
+    badge: 'PD Array'
   },
   {
     term: 'Fair Value Gap',
@@ -1046,13 +1059,13 @@ export const KEYWORD_CROSS_LINKS: KeywordCrossLink[] = [
   },
   {
     term: 'Break of Structure',
-    url: '/tools/glossary/structure/bos-vs-mss-breakdowns/',
+    url: '/tools/glossary/structure/market-structure-bos-mss-choch/',
     tooltip: 'Trend-continuation break beyond prior swing high/low.',
     badge: 'Structure'
   },
   {
     term: 'BOS',
-    url: '/tools/glossary/structure/bos-vs-mss-breakdowns/',
+    url: '/tools/glossary/structure/market-structure-bos-mss-choch/',
     tooltip: 'Break of Structure: trend continuation signal.',
     badge: 'Structure'
   },

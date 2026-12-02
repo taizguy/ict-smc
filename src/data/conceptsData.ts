@@ -134,7 +134,7 @@ export const ictConcepts: ICTConcept[] = [
     ],
     invalidCharacteristics: [
       'Marking every minor 1-minute wick as major BSL.',
-      'Assuming price MUST reverse immediately upon touching BSL.'
+      'Assuming price must reverse immediately upon touching BSL without waiting for opposing displacement or confirmation.'
     ],
     howICTUsesIt: 'ICT uses BSL as a primary Draw on Liquidity for bullish trends, or as a manipulation/sweep zone prior to a bearish Market Structure Shift (MSS).',
     commonMistakes: [
@@ -206,7 +206,7 @@ export const ictConcepts: ICTConcept[] = [
       whenToIgnore: 'During severe macroeconomic breakdowns where HTF price accepts below lows with heavy selling momentum (genuine markdown phase).'
     },
     whyItExists: 'Long traders place protective sell stop-loss orders below prominent lows, and momentum sellers place stop-sell orders to capture breakdowns.',
-    problemItSolves: 'Explains why prices often drop sharply below obvious support before violently rallying—large players utilize the sell volume to absorb long positions.',
+    problemItSolves: 'Explains why prices often dip below obvious support before reversing sharply—resting sell orders below the low absorb opposing buying flow.',
     howItForms: 'Constructed when price forms swing lows, equal lows (EQL), previous day lows (PDL), previous week lows (PWL), or Asian session lows.',
     chartAnatomy: 'Marked as a horizontal level or band below key structural lows with downward directional arrows indicating resting sell stops.',
     identificationRules: [
@@ -221,17 +221,17 @@ export const ictConcepts: ICTConcept[] = [
     ],
     invalidCharacteristics: [
       'Every 1-minute dip labeled as institutional SSL.',
-      'Assuming that taking SSL guarantees an automatic bounce.'
+      'Assuming that sweeping SSL automatically triggers a reversal without structural confirmation.'
     ],
     howICTUsesIt: 'Used as an objective downside target (Draw on Liquidity) in bearish order flow, or as the liquidity fuel for bullish institutional accumulation (Turtle Soup / 2022 model).',
     commonMistakes: [
       'Buying immediately when price touches SSL without waiting for displacement and MSS.',
       'Panicking and selling at the very bottom right when SSL is swept.'
     ],
-    advancedNuances: 'If price sweeps SSL in a higher timeframe Discount area and prints strong bullish displacement leaving an FVG, the probability of an intraday reversal reaches its peak.',
+    advancedNuances: 'If price sweeps SSL in a higher timeframe Discount area and prints strong bullish displacement leaving an FVG, the context shifts toward a potential intraday reversal.',
     prerequisites: ['Swing Lows', 'Order Book & Market Liquidity'],
     relatedConcepts: ['Buy Side Liquidity', 'Liquidity Sweeps', 'Power of Three', 'Turtle Soup'],
-    bullishScenario: 'London session opens, dumps price 30 pips below the Asian Low SSL, collects stops, and immediately prints a 5-minute bullish displacement breaking previous structural highs.',
+    bullishScenario: 'London session opens, sweeps below the Asian Low SSL, and reclaims the level with a 5-minute bullish displacement breaking prior swing highs.',
     bearishScenario: 'In a weekly downtrend, price cleanly targets and runs through successive internal SSL levels on its way to the Previous Month Low.',
     counterexample: 'Price crashes through SSL, consolidates beneath it, retests from below and accelerates downward—acceptance below support confirming trend continuation.',
     counterexamples: [
@@ -279,7 +279,7 @@ export const ictConcepts: ICTConcept[] = [
       lectureReference: '2022 Mentorship Episode 2 & 3'
     },
     tripartiteView: {
-      ictTeaching: 'Michael distinguishes between a standard trend continuation (BOS) and a genuine Market Structure Shift (MSS). An MSS requires a prior liquidity raid followed by energetic displacement that violently closes past a protected swing high/low.',
+      ictTeaching: 'Michael distinguishes between a standard trend continuation (BOS) and a genuine Market Structure Shift (MSS). An MSS requires a prior liquidity raid followed by energetic displacement that closes decisively past a protected swing high/low.',
       observableMarketBehavior: 'Transition from series of higher-highs/higher-lows to lower-lows. When a structural swing breaks with wide range candles and high volume, resting stops inside the old structure are cleared.',
       derivedInterpretation: 'Structural trend regime change: A Break of Structure (BOS) represents trend continuation in the same regime; a Market Structure Shift (MSS) signals a valid transition into an opposing regime.'
     },
@@ -300,7 +300,7 @@ export const ictConcepts: ICTConcept[] = [
       'BOS = Continuation of the existing established trend.',
       'CHoCH = First warning/interruption of the existing rhythm.',
       'MSS = Structural transition backed by displacement and liquidity sweep.',
-      'Always evaluate across 5 dimensions: Scale, Strength, Acceptance, Context, and Purpose.'
+      'Evaluate across 5 dimensions: Scale, Strength, Acceptance, Context, and Purpose.'
     ],
     validCharacteristics: [
       'Displacement candle body closing decisively beyond the swing point (not just a wick).',
@@ -313,15 +313,15 @@ export const ictConcepts: ICTConcept[] = [
     ],
     howICTUsesIt: 'ICT uses MSS as the primary confirmation trigger before looking for an entry into a Fair Value Gap or Order Block.',
     commonMistakes: [
-      'Treating every CHoCH as a guaranteed reversal (most lower-timeframe CHoCHs are just pullbacks).',
+      'Treating every CHoCH as an automatic reversal (most lower-timeframe CHoCHs are just pullbacks).',
       'Forgetting that structure is fractal (a 5M bearish MSS inside a Daily bullish trend is just a discount retracement).'
     ],
     advancedNuances: 'A Protected Low is the swing low from which price successfully broke the previous high. If price stays above this protected low, the bullish auction is structurally intact.',
     prerequisites: ['Swing Points', 'Protected Highs/Lows', 'Displacement'],
     relatedConcepts: ['Fair Value Gaps', 'Order Blocks', 'Liquidity Sweeps', '2022 Model'],
     bullishScenario: 'After sweeping SSL, price produces 3 large green candles that close above the previous lower high, creating a bullish MSS and leaving a pristine 5M FVG.',
-    bearishScenario: 'Price sweeps previous day high BSL, fails to accept higher, and violently crashes through the protected higher low with displacement, confirming a bearish MSS.',
-    counterexample: 'Price wicks 2 pips below a higher low during a quiet session and immediately closes back inside the range—this is a liquidity probe/sweep, NOT an MSS.',
+    bearishScenario: 'Price sweeps previous day high BSL, fails to accept higher, and closes decisively through the protected higher low with displacement, confirming a bearish MSS.',
+    counterexample: 'Price wicks marginally below a higher low during a quiet session and immediately closes back inside the range—this is a liquidity probe/sweep, NOT an MSS.',
     counterexamples: [
       {
         title: 'The "Wick Only" Fake MSS Trap',
@@ -334,7 +334,7 @@ export const ictConcepts: ICTConcept[] = [
       {
         targetConceptId: 'fair_value_gap',
         targetLabel: 'Fair Value Gap (FVG)',
-        whyThisFollows: 'The displacement candle that creates the MSS inevitably leaves behind an unbalance/FVG because of one-sided order velocity.',
+        whyThisFollows: 'The displacement candle that creates the MSS frequently leaves behind an imbalance (FVG) because of one-sided order velocity.',
         institutionalMechanic: 'Rapid execution exhausts opposing bids/offers, creating a price imbalance corridor that needs to be revisited.',
         riskOfSkipping: 'Trying to enter on the breakout candle of the MSS instead of waiting for the retest of the FVG results in wide stops and poor R:R.'
       }
@@ -397,24 +397,24 @@ export const ictConcepts: ICTConcept[] = [
     ],
     invalidCharacteristics: [
       'Gradual grinding candles with large overlapping wicks on both sides.',
-      'Slow movement that takes 20 candles to travel 10 pips.'
+      'Slow, overlapping candle drift that covers very little range relative to recent bars.'
     ],
     howICTUsesIt: 'ICT views displacement as the non-negotiable prerequisite for any valid 2022 Model or Silver Bullet setup.',
     commonMistakes: [
       'Chasing the displacement candle and buying at the very top of the move.',
       'Mistaking news spike wicks (with 90% wick and 10% body) for genuine displacement.'
     ],
-    advancedNuances: 'If price shows displacement but immediately retraces 100% and breaks the origin candle, the displacement was an institutional trap/spoof.',
+    advancedNuances: 'If price shows displacement but immediately retraces 100% and breaks the origin candle, the initial expansion is invalidated and treated as a failed move.',
     prerequisites: ['Order Book Mechanics', 'Candlestick Anatomy'],
     relatedConcepts: ['Fair Value Gaps', 'Market Structure Shift', 'Order Blocks', '2022 Model'],
-    bullishScenario: 'Price taps Daily Discount FVG, prints a 5-minute candle that moves 25 pips in 3 minutes, closes at its high, and leaves a 12-pip FVG behind.',
-    bearishScenario: 'After London sweeps Asian High, a 15-minute black candle drops 40 pips, breaking the Asian low and creating a massive imbalance.',
-    counterexample: 'A 50-pip wick created in 1 second during CPI news that immediately pulls back to the open, closing as a doji—this is a volatility spike, NOT displacement.',
+    bullishScenario: 'Price taps a Daily Discount FVG, expands sharply in a 5-minute candle closing near its high, and leaves a clear three-candle FVG behind.',
+    bearishScenario: 'After London sweeps the Asian High, a wide-bodied 15-minute bearish candle closes strongly below the Asian low and leaves a clear bearish FVG.',
+    counterexample: 'A wide volatility wick created in seconds during CPI news that immediately pulls back to the open, closing as a doji—this is an event spike, not displacement.',
     counterexamples: [
       {
         title: 'The News Spike Doji Trap',
-        trapDescription: 'Interpreting a high-impact news candle with giant 50-pip wicks on both sides as directional displacement.',
-        whyItFails: 'High wicks represent dual-sided liquidity liquidation without institutional directional commitment.',
+        trapDescription: 'Interpreting a high-impact news candle with deep wicks on both sides as directional displacement.',
+        whyItFails: 'High wicks represent dual-sided liquidity liquidation without sustained directional commitment.',
         ruleOfThumb: 'Only recognize displacement when candle bodies are solid and close near the extreme high or low.'
       }
     ],
@@ -467,10 +467,10 @@ export const ictConcepts: ICTConcept[] = [
       level4Advanced: 'If a candle body closes past CE, it warns that the FVG is weak and price may fully violate the gap or invert into an IFVG.',
       level5ICTFramework: 'CE represents the algorithmic pricing threshold. When IPDA touches CE, the gap is mathematically balanced and ready for expansion.',
       whenItMatters: 'Every time price retraces into a confirmed FVG on any timeframe.',
-      whenToIgnore: 'On microscopic 1-pip gaps on 1-second charts where spread slippage exceeds the gap width.'
+      whenToIgnore: 'On tiny gaps on ultra-low timeframes where spread and slippage exceed the gap width.'
     },
     whyItExists: 'Price does not always need to fill 100% of an imbalance to be considered rebalanced; testing 50% (CE) is mathematically sufficient for institutional algorithms.',
-    problemItSolves: 'Provides a single, objective mathematical price tick for limit order placement instead of guessing where inside a large 20-pip gap price will reverse.',
+    problemItSolves: 'Provides a single, objective arithmetic midpoint inside a wide imbalance rather than guessing arbitrarily inside the gap.',
     howItForms: 'Calculated directly from the coordinates of the Fair Value Gap: CE = (Top of Gap + Bottom of Gap) / 2.',
     chartAnatomy: 'Drawn as a dashed horizontal line directly across the exact center of the shaded FVG box.',
     identificationRules: [
@@ -494,7 +494,7 @@ export const ictConcepts: ICTConcept[] = [
     prerequisites: ['Fair Value Gap (FVG)', 'Displacement (The Engine)'],
     relatedConcepts: ['Fair Value Gap', 'Mean Threshold', 'Inverse FVG', '2022 Model'],
     bullishScenario: '15M FVG spans 1.1000 to 1.1020 (CE is 1.1010). Price retraces, wicks down to 1.1008, but the 15M candle closes at 1.1014. Strong bullish expansion follows.',
-    bearishScenario: '1H Bearish FVG has CE at 15,250. Price rallies to 15,248, taps CE, and violently rolls over into new lows.',
+    bearishScenario: '1H Bearish FVG has CE at 15,250. Price rallies to 15,248, taps CE, and turns decisively lower toward underlying liquidity.',
     counterexample: 'Price enters a bullish FVG and prints a solid candle body closing below the CE line at the bottom of the gap—the FVG is compromised.',
     counterexamples: [
       {
@@ -516,7 +516,7 @@ export const ictConcepts: ICTConcept[] = [
     timeframeMatrix: {
       htfApplication: 'Daily CE levels are respected for days and serve as major turning points.',
       ltfApplication: '1M/5M CE levels are used for precise limit order entry.',
-      sessionAndTiming: 'CE fills during London or NY Killzones provide immediate explosive delivery.'
+      sessionAndTiming: 'CE reactions during London or NY Killzones often show clear directional delivery.'
     },
     tradeRules: {
       entryModels: ['Limit buy/sell order placed directly on the CE line.'],
@@ -532,7 +532,7 @@ export const ictConcepts: ICTConcept[] = [
     id: 'breaker_block',
     name: 'Breaker Block',
     category: 'order_blocks',
-    shortDefinition: 'A failed Order Block that swept liquidity (formed a higher high or lower low) before being violently broken by displacement, inverting its support/resistance role.',
+    shortDefinition: 'A failed Order Block that swept liquidity (formed a higher high or lower low) before being broken cleanly by an OHLC close with displacement, inverting its support/resistance role.',
     source: {
       mentorship: '2016-2017 Core Content & Scout Sniper Series',
       seriesOrMonth: 'Core Content Month 5: Order Blocks & Breakers',
@@ -542,70 +542,70 @@ export const ictConcepts: ICTConcept[] = [
       lectureReference: 'Core Content Month 5 - Video 1 & 2'
     },
     tripartiteView: {
-      ictTeaching: 'Michael emphasizes that Breaker Blocks are among the framework-selected setups in the entire ICT universe because they involve trapped institutional orderflow and a complete liquidity purge.',
-      observableMarketBehavior: 'Failed breakout retest: Traders who bought the breakout high are trapped when price crashes. When price returns to their entry, they sell to break even, creating strong resistance.',
-      derivedInterpretation: 'Trapped liquidity mitigation: Market participants who accumulated positions at the swing failure point exit at breakeven during the pullback, fueling the reversal.'
+      ictTeaching: 'Michael distinguishes Breaker Blocks from Mitigation Blocks by the prior liquidity sweep: a Breaker traps opposing breakout participants above/below a swept extreme before an OHLC close-through flips the origin OB.',
+      observableMarketBehavior: 'Failed breakout retest: Traders who bought the breakout high are trapped when price closes back down through the origin. When price returns to that zone, breakeven exits create overhead supply.',
+      derivedInterpretation: 'Trapped liquidity mitigation: Market participants who accumulated positions at the swing failure point exit near breakeven during the pullback, reinforcing role reversal.'
     },
     explanationLadder: {
       level1Child: 'Imagine a wooden trapdoor. You stand on it, jump high to touch the ceiling, but when you land, the trapdoor breaks open. When you try to climb back up from below, the broken door hits your head and blocks you.',
-      level2Beginner: 'A Bullish Breaker is a down candle that took out a low, then price skyrocketed past the previous high. When price comes back down to that down candle, it bounces upward.',
-      level3Trader: 'The key distinction between a Breaker and a Mitigation block is the LIQUIDITY SWEEP: A Breaker MUST sweep liquidity (make a Higher High in bearish or Lower Low in bullish).',
-      level4Advanced: 'Because a Breaker swept liquidity, it carries much higher institutional conviction than a simple Order Block.',
-      level5ICTFramework: 'Breakers represent IPDA resetting directional intent. The algorithm uses the Breaker to purge stale orders before launching the true trend.',
-      whenItMatters: 'After a confirmed sweep of major BSL/SSL followed by an immediate aggressive MSS.',
-      whenToIgnore: 'When price broke the swing without sweeping any prior liquidity (this is a Mitigation block, not a Breaker).'
+      level2Beginner: 'A Bullish Breaker is a down candle at an intermediate high that was broken after price swept a lower low and displaced past the previous high. On pullback to that candle, it acts as support.',
+      level3Trader: 'The key distinction between a Breaker and a Mitigation block is the liquidity sweep: a Breaker sweeps liquidity first (Point C beyond Point A), whereas a Mitigation block forms from a failure swing with no prior sweep.',
+      level4Advanced: 'When an active Fair Value Gap overlaps the flipped Breaker Block, the combined intersection forms the ICT Unicorn model, which offers tighter alignment subject to OHLC close-through invalidation.',
+      level5ICTFramework: 'Breakers represent IPDA resetting directional intent. The algorithm uses the swept swing and origin block to clear trapped orders before continuing toward opposing liquidity.',
+      whenItMatters: 'After a confirmed sweep of major BSL/SSL followed by an immediate OHLC close-through and displacement MSS.',
+      whenToIgnore: 'When price broke the swing without sweeping any prior liquidity (that structure is a Mitigation block, not a Breaker).'
     },
-    whyItExists: 'When price sweeps liquidity and aggressively reverses, traders who entered during the sweep are trapped in underwater positions. When price returns to this zone, their breakeven mitigation orders create powerful rejection.',
-    problemItSolves: 'Provides model-based reversal entries with built-in trapped liquidity confirmation.',
-    howItForms: 'Bearish Breaker: Low -> High -> Lower Low (SSL Swept) -> Price shoots up breaking the High. The down candle at the initial Low is the Bullish Breaker. Bearish is inverted: High -> Low -> Higher High (BSL swept) -> price crashes below Low.',
-    chartAnatomy: 'Marked on the extreme opposing candle of the initial swing that was subsequently violated by displacement.',
+    whyItExists: 'When price sweeps liquidity and closes back through the origin block with displacement, participants positioned on the wrong side of the sweep create mitigation flow upon retest.',
+    problemItSolves: 'Distinguishes high-conviction swept reversals (Breakers) from non-swept structural pullbacks (Mitigation Blocks) and pairs cleanly with FVG Unicorn overlaps.',
+    howItForms: 'Bullish Breaker (A-B-C-D): Swing High (A) -> Origin Down-Close OB Low (B) -> Lower Low Sweeping Prior SSL (C) -> OHLC Close Above High (A) with Displacement (D). Bearish Breaker inverts the exact sequence.',
+    chartAnatomy: 'Marked across the Point B opposing candle(s) after Point C sweeps Point A and Point D closes through with displacement, optionally shaded where a Unicorn FVG overlaps.',
     identificationRules: [
-      'In a Bearish Breaker: Identify Low (1) -> Higher High (2, BSL swept) -> Lower Low (3, displacement break).',
-      'The up candle at Low (1) is the Bearish Breaker.',
-      'When price pulls back up to Low (1), look for a short entry.',
-      'Verify that High (2) took out prior liquidity.'
+      'Bearish Breaker: Identify Swing Low (A) -> Origin Up-Close OB High (B) -> Higher High sweeping BSL (C) -> OHLC close below Low (A) and origin OB (D).',
+      'Distinguish Breaker from Mitigation Block: confirm Point C swept prior liquidity beyond Point A.',
+      'Mark any Fair Value Gap overlapping the flipped Breaker (ICT Unicorn overlap) as refined confluence.',
+      'Require OHLC close-through confirmation on D and define close-beyond-Breaker invalidation before retest.'
     ],
     validCharacteristics: [
-      'Must have a distinct liquidity raid (Higher High in bearish, Lower Low in bullish).',
-      'Violent displacement breaking the intermediate swing.',
-      'Clean retest with rejection wicks.'
+      'Distinct liquidity sweep at Point C beyond Point A before displacement reversal.',
+      'Clear OHLC close-through and displacement breaking the Point B origin block.',
+      'Clean retest honoring the flipped Breaker or overlapping Unicorn FVG.'
     ],
     invalidCharacteristics: [
-      'Did not sweep liquidity (made a failure swing / lower high instead).',
-      'Slow drifting price action without displacement.'
+      'Did not sweep liquidity (made a failure swing / lower high instead—classify as a Mitigation Block).',
+      'Candle body closes completely back beyond the Breaker extreme after retest (OHLC close-through invalidation).'
     ],
-    howICTUsesIt: 'One of ICT\'s favorite model-based execution PD Arrays, often combined with OTE (Optimal Trade Entry) Fibonacci levels.',
+    howICTUsesIt: 'Pairs failed Order Blocks after a sweep with OTE Fibonacci zones or overlapping Fair Value Gaps (Unicorn model) for directional continuation with clear close-based invalidation.',
     commonMistakes: [
-      'Confusing a Breaker Block with a Mitigation Block (Mitigation does NOT sweep liquidity).',
-      'Placing entry on the wrong candle (must be the opposing candle at the swing pivot).'
+      'Confusing a Breaker Block with a Mitigation Block (Mitigation has no prior liquidity sweep).',
+      'Ignoring OHLC close-through invalidation when candles close straight back through the Breaker boundary.'
     ],
-    advancedNuances: 'A Breaker Block overlapping with an unmitigated Fair Value Gap creates an model-based confluence known as a "Breaker + FVG Matrix".',
+    advancedNuances: 'A Breaker Block overlapping an unmitigated Fair Value Gap creates the ICT Unicorn confluence; neither guarantees a bounce if a candle body closes completely through the Breaker.',
     prerequisites: ['Order Block', 'Liquidity Sweeps', 'Market Structure Shift'],
     relatedConcepts: ['Mitigation Block', 'Order Block', 'Fair Value Gap', '2022 Model'],
-    bullishScenario: 'Price makes a High at 100, drops to 90 (sweeping SSL), then violently blasts through 100 to 110. The down candle at 90 is the Bullish Breaker. Price pulls back to 95-100 and rockets to 130.',
-    bearishScenario: 'Price makes a Low at 50, rallies to 65 (sweeping BSL), then crashes down through 50 to 35. The up candle at 50 is the Bearish Breaker. Retest of 50 offers prime short entry.',
+    bullishScenario: 'Price forms Swing High A near 100, leaves an origin block at B, sweeps below prior SSL at C (90), and displaces with an OHLC close above 100 to 110. The flipped down candle at B acts as a Bullish Breaker (often with a Unicorn FVG overlap) on retest toward overhead liquidity, invalidated on a close below the Breaker.',
+    bearishScenario: 'Price makes Low A at 50, rallies past prior BSL at C (65), then closes cleanly below 50 with bearish displacement to 35. The flipped up candle at B acts as a Bearish Breaker on retest toward lower SSL, invalidated on an OHLC close above the Breaker.',
     counterexample: 'Price makes a Lower High (failed to sweep BSL) and breaks structure—the retested block is a Mitigation Block, NOT a Breaker.',
     counterexamples: [
       {
         title: 'The "No Liquidity Sweep" Mitigation Mistake',
         trapDescription: 'Calling a swing a Breaker Block when the swing failed to sweep prior highs/lows.',
-        whyItFails: 'Without a liquidity sweep, there are no trapped breakout traders to fuel the reversal.',
-        ruleOfThumb: 'If High (2) did NOT take out prior BSL, it is a Mitigation Block with lower probability.'
+        whyItFails: 'Without a prior sweep, it is a Mitigation Block representing failure-swing continuation rather than a trapped-sweep Breaker.',
+        ruleOfThumb: 'Verify Point C swept Point A liquidity first; otherwise treat the zone as a Mitigation Block.'
       }
     ],
     causalConnections: [
       {
         targetConceptId: 'optimal_trade_entry_ote',
         targetLabel: 'Optimal Trade Entry (OTE)',
-        whyThisFollows: 'Breaker Blocks frequently line up precisely with the 62% - 79% Fibonacci retracement of the displacement leg.',
-        institutionalMechanic: 'Algorithmic confluence of trapped orderflow mitigation and discount/premium pricing.',
-        riskOfSkipping: 'Entering without checking OTE levels can lead to getting stopped out by deeper retracements.'
+        whyThisFollows: 'Breaker Blocks frequently align with the 62% - 79% Fibonacci retracement and overlapping Unicorn FVG of the displacement leg.',
+        institutionalMechanic: 'Overlap of trapped breakout mitigation, FVG rebalancing, and discount/premium equilibrium.',
+        riskOfSkipping: 'Entering without checking FVG/OTE alignment or close-based invalidation can lead to catching deep pullbacks.'
       }
     ],
     timeframeMatrix: {
-      htfApplication: 'Daily Breakers produce multi-hundred pip trends across major FX pairs and indices.',
-      ltfApplication: '1M-5M Breakers provide explosive scalp entries during NY AM session.',
-      sessionAndTiming: 'Most effective during London Open (03:00-04:00 NY) and NY Open (09:30-10:30 NY).'
+      htfApplication: 'Daily and 4H Breakers frame major multi-session swings across FX pairs and index futures.',
+      ltfApplication: '1M-5M Breakers offer intraday structural retests during active Killzones.',
+      sessionAndTiming: 'Frequently align during London Open (03:00-04:00 NY) and NY AM Open (09:30-10:30 NY).'
     },
     tradeRules: {
       entryModels: ['Limit order at the Breaker Block boundary or overlap with FVG'],
@@ -670,7 +670,7 @@ export const ictConcepts: ICTConcept[] = [
     advancedNuances: 'If an IFVG lines up with a Breaker Block, the confluence is considered an A+ Institutional Setup.',
     prerequisites: ['Fair Value Gap (FVG)', 'Displacement (The Engine)'],
     relatedConcepts: ['Fair Value Gap', 'Breaker Block', '2022 Model', 'Silver Bullet'],
-    bullishScenario: 'A bearish FVG is blown through by a massive 5M green candle that closes above the top of the gap. Price retraces to test the top of the gap from above and launches a 50-pip rally.',
+    bullishScenario: 'A bearish FVG is broken through by an opposing 5M displacement candle closing above the far boundary; price retests the broken ceiling from above and expands toward opposing upside liquidity.',
     bearishScenario: 'A bullish FVG is pierced by a red displacement candle closing below the bottom of the gap. Price bounces back up into the gap, gets rejected, and dumps to sell-side liquidity.',
     counterexample: 'Price wicks through a bullish FVG by 2 ticks, but the candle closes inside the gap—this is a normal deep mitigation, NOT an IFVG.',
     counterexamples: [
@@ -759,15 +759,15 @@ export const ictConcepts: ICTConcept[] = [
     advancedNuances: 'If SMT Divergence is present at the liquidity sweep point (e.g. ES sweeps high but NQ fails to sweep high), the setup is considered an A+ Tier 1 execution.',
     prerequisites: ['Buy/Sell Side Liquidity', 'Displacement', 'Market Structure Shift', 'Fair Value Gap'],
     relatedConcepts: ['Silver Bullet Model', 'Optimal Trade Entry', 'SMT Divergence', 'Power of Three'],
-    bullishScenario: '1. 15M SSL swept at 09:35 NY. 2. 5M chart explodes upward with 3 large green candles. 3. Breaks 09:30 swing high (MSS). 4. Leaves a 5M FVG at 18,250. 5. Limit buy fills at 18,252; stops at 18,238; targets BSL at 18,300 (+3.5R win).',
-    bearishScenario: '1. Daily BSL swept at London open. 2. 1M chart crashes downward with displacement. 3. 1M MSS confirmed. 4. Retrace into 1M FVG. 5. Target Asian Low SSL.',
-    counterexample: 'A trader spots an FVG and enters long, but forgets that NO liquidity was swept and structure never shifted—price dumps and stops them out.',
+    bullishScenario: '1. 15M SSL is swept at 09:35 NY. 2. The 5M chart prints clean upward displacement. 3. Price breaks above the 09:30 swing high (MSS). 4. A 5M FVG remains around 18,250. 5. A limit retest into the FVG holds with invalidation below the 18,238 sweep low toward the 18,300 BSL pool.',
+    bearishScenario: '1. Daily BSL is swept at London open. 2. The 1M chart displaces downward cleanly. 3. A 1M bearish MSS confirms with body close. 4. Price retests the 1M FVG. 5. Expansion targets Asian Low SSL with close-above-swing invalidation.',
+    counterexample: 'A trader spots an FVG and enters long, but forgets that NO liquidity was swept and structure never shifted—price continues lower through the gap.',
     counterexamples: [
       {
         title: 'The "Premature FVG" Trap',
         trapDescription: 'Entering an FVG formed during a move that did not sweep any liquidity.',
-        whyItFails: 'Without a liquidity purge, the move lacks institutional backing and is prone to immediate failure.',
-        ruleOfThumb: 'No Sweep = No Trade. Always verify Step 1 before looking for Step 4.'
+        whyItFails: 'Without a liquidity sweep and displacement shift, an FVG often lacks directional backing.',
+        ruleOfThumb: 'No sweep and MSS confirmation, no 2022 entry—verify Step 1 before Step 4.'
       }
     ],
     causalConnections: [
@@ -797,7 +797,7 @@ export const ictConcepts: ICTConcept[] = [
     id: 'silver_bullet_model',
     name: 'ICT Silver Bullet Model',
     category: 'models',
-    shortDefinition: 'A time-based execution model focused on a 1-hour algorithmic window (10:00 - 11:00 AM NY time) targeting a minimum of 10-15 handles on indices or 15-20 pips on forex.',
+    shortDefinition: 'A time-window execution framework focusing on three 1-hour New York-local windows—03:00–04:00 (London), 10:00–11:00 (NY AM), and 14:00–15:00 (NY PM) in America/New_York time—pairing a liquidity objective with a completed three-candle FVG.',
     source: {
       mentorship: '2023 YouTube Mentorship & Live Streams',
       seriesOrMonth: '2023 YouTube Mentorship: The Silver Bullet Hour',
@@ -807,80 +807,80 @@ export const ictConcepts: ICTConcept[] = [
       lectureReference: '2023 Silver Bullet Series - Video 1 & 2'
     },
     tripartiteView: {
-      ictTeaching: 'Michael teaches that the algorithm runs a dedicated repricing cycle between 10:00 AM and 11:00 AM NY time every single trading day. An FVG formed during this hour will reliably deliver toward the day\'s draw on liquidity.',
-      observableMarketBehavior: 'Post-NYSE open liquidity expansion: After the initial 09:30-10:00 open volatility subsides, institutional asset managers deploy systematic algorithmic volume for the remainder of the morning session.',
-      derivedInterpretation: 'Time-window edge: Constraining execution to the highest-liquidity 60-minute interval eliminates middle-of-the-day chop and provides consistent volatility.'
+      ictTeaching: 'ICT defines three specific 60-minute America/New_York windows—03:00–04:00 (London), 10:00–11:00 (NY AM), and 14:00–15:00 (NY PM)—where a completed Fair Value Gap formed inside the active hour can be evaluated toward an external liquidity objective.',
+      observableMarketBehavior: 'During key session handoffs and morning/afternoon order-flow bursts, liquidity expansion often establishes an FVG inside these 60-minute windows toward a nearby swing high or low.',
+      derivedInterpretation: 'Time-window discipline focuses observation on fixed hourly intervals with DST-aware America/New_York timing, though no window guarantees a daily setup or completed fill.'
     },
     explanationLadder: {
-      level1Child: 'Imagine a commuter train that leaves the station at exactly 10:00 AM every single morning. You just need to be on the platform with your ticket when the train pulls in.',
-      level2Beginner: 'Between 10:00 AM and 11:00 AM New York time, look for the first clean Fair Value Gap on a 1-minute or 5-minute chart and enter in the direction of the daily trend.',
-      level3Trader: 'Aim for a fixed target: 10 to 15 points on E-mini S&P (ES) or 15 to 20 pips on EUR/USD. Once your target is hit, close the platform for the day.',
-      level4Advanced: 'Check if the 10:00 AM macro swept London High/Low or Asian High/Low during the 09:30-10:00 open; if so, the 10:00-11:00 move will be a clean expansion.',
-      level5ICTFramework: 'The Silver Bullet exploits the morning algorithmic re-pricing window where IPDA distributes positions to external liquidity.',
-      whenItMatters: 'Strictly between 10:00:00 AM and 10:59:59 AM Eastern Time (New York).',
-      whenToIgnore: 'Any time before 10:00 AM or after 11:00 AM.'
+      level1Child: 'Imagine three scheduled train departures each day (03:00, 10:00, and 14:00 NY time). You check the clock first and only look for the completed FVG inside those exact one-hour windows.',
+      level2Beginner: 'Inside one of the three Silver Bullet hours (03:00–04:00 London, 10:00–11:00 NY AM, or 14:00–15:00 NY PM), identify a nearby liquidity draw and wait for a clean 1M/5M Fair Value Gap.',
+      level3Trader: 'Target the next logical opposing liquidity pool (such as Asian, London, or intraday swing highs/lows) rather than expecting unbounded continuation after the hour closes.',
+      level4Advanced: 'Check if the preceding session open (such as 02:00 London or 09:30–10:00 NY) already swept opposing liquidity; a clean FVG formed inside 03:00–04:00, 10:00–11:00, or 14:00–15:00 then aligns with the day\'s Draw on Liquidity.',
+      level5ICTFramework: 'The three Silver Bullet hours align LTF imbalance delivery with London, NY AM, and NY PM session liquidity rotation, adjusting automatically for US daylight-saving time.',
+      whenItMatters: 'During 03:00–04:00, 10:00–11:00, or 14:00–15:00 America/New_York time when a clear HTF/intraday liquidity pool sits within reach.',
+      whenToIgnore: 'Outside the three 60-minute windows or when price sits in dead consolidation with no reachable liquidity target.'
     },
-    whyItExists: 'Removes the fatigue of staring at charts all day by restricting trading to one ultra-precise 60-minute institutional window.',
-    problemItSolves: 'Solves over-trading, analysis paralysis, and getting chopped up in non-algorithmic time windows.',
-    howItForms: 'At 10:00 AM NY, identify the Draw on Liquidity. When price creates an FVG on the 1M or 5M chart, enter immediately on the FVG and target the opposing pool.',
-    chartAnatomy: 'Highlighted 1-hour shaded vertical band on the chart between 10:00 and 11:00 AM NY with the active FVG marked inside the window.',
+    whyItExists: 'Reduces screen fatigue by limiting observation to three structured 60-minute America/New_York windows rather than trading random hours.',
+    problemItSolves: 'Helps prevent over-trading and midday chop by anchoring imbalance setups to fixed clock windows and clear opposing liquidity pools.',
+    howItForms: 'Wait for 03:00–04:00 (London), 10:00–11:00 (NY AM), or 14:00–15:00 (NY PM) NY time, identify the Draw on Liquidity, wait for a completed three-candle FVG inside the hour, and define close-based invalidation before entry.',
+    chartAnatomy: 'Vertical shaded bands highlighting the three 1-hour Silver Bullet windows (03:00–04:00, 10:00–11:00, 14:00–15:00 NY) with the liquidity sweep, active FVG, and opposing Draw on Liquidity marked.',
     identificationRules: [
-      'Clock must be strictly between 10:00 AM and 11:00 AM NY Time (London window is 03:00-04:00 AM NY, PM window is 02:00-03:00 PM NY).',
-      'Identify the obvious Draw on Liquidity (BSL or SSL).',
-      'Look for the first clean FVG formed inside the hour.',
-      'Enter on the FVG with stop placed at the swing invalidation.',
-      'Target 10-15 handles on ES/NQ or 15 pips on Forex.'
+      'Verify America/New_York DST time falls strictly inside 03:00–04:00 (London), 10:00–11:00 (NY AM), or 14:00–15:00 (NY PM).',
+      'Identify the nearby Draw on Liquidity (BSL or SSL) on the 15M/1H chart beforehand.',
+      'Wait for a completed three-candle Fair Value Gap inside the active 60-minute window.',
+      'Anchor invalidation beyond the swing origin or far FVG boundary before limit evaluation.',
+      'Objective targets are opposing swing/session liquidity pools within the structural leg rather than fixed pip or handle quotas.'
     ],
     validCharacteristics: [
       'Clear draw on liquidity visible on the 15M/1H chart.',
-      'Clean FVG formed after 10:00 AM.',
-      'Quick delivery to target within the 1-hour window.'
+      'Completed three-candle FVG formed inside 03:00–04:00, 10:00–11:00, or 14:00–15:00 NY time.',
+      'Explicit invalidation level and realistic liquidity objective defined before entry.'
     ],
     invalidCharacteristics: [
-      'Taking trades at 11:15 AM after the window has expired.',
-      'Trading when the market is stuck in a 5-point consolidation range with no clear draw.'
+      'Taking trades after a Silver Bullet hour expires (e.g., 11:15 AM or 15:15 PM).',
+      'Trading inside tight consolidation chop with no clear liquidity draw.'
     ],
-    howICTUsesIt: 'The ultimate streamlined model for busy traders with limited screen time.',
+    howICTUsesIt: 'Provides a focused three-window intraday framework for London, NY AM, and NY PM delivery toward clear liquidity pools.',
     commonMistakes: [
-      'Forcing a trade at 10:50 AM when no clean FVG formed during the hour.',
-      'Greedily trying to hold for 100 points instead of taking the mechanical 15 handles.'
+      'Forcing a trade late in the hour when no clean FVG formed inside the window.',
+      'Holding aggressively past the window or ignoring opposing liquidity pools along the delivery path.'
     ],
-    advancedNuances: 'The 10:00 AM Economic News releases (like ISM, Consumer Confidence, Existing Home Sales) often provide the exact displacement needed to create the Silver Bullet FVG.',
+    advancedNuances: 'Scheduled 10:00 AM macro releases (such as ISM or Consumer Confidence) or London/NY PM macro handoffs can produce the displacement forming a window FVG—verify spread behavior and window boundaries carefully.',
     prerequisites: ['Fair Value Gap', 'Sessions & Killzones', 'Draw on Liquidity'],
     relatedConcepts: ['2022 Model', 'Sessions & Killzones', 'Power of Three'],
-    bullishScenario: '10:03 AM NY: NQ sweeps London Low, prints a 1M bullish displacement, leaves a 5-point FVG at 18,320. Enter long at 18,322; stop at 18,312; target 18,340 (+18 points hit by 10:24 AM).',
-    bearishScenario: '10:05 AM NY: EUR/USD sweeps PDH, prints 5M bearish FVG. Enter short; target PDL; 20 pips banked by 10:45 AM.',
-    counterexample: 'A trader enters a "Silver Bullet" at 11:30 AM during lunch chop and gets stopped out by sideways drift.',
+    bullishScenario: 'At 10:03 AM NY (NY AM Silver Bullet), NQ sweeps the London Low, prints 1M bullish displacement leaving an FVG near 18,320, retests the gap with invalidation below the 18,312 sweep low, and expands toward overhead BSL at 18,340.',
+    bearishScenario: 'At 03:15 AM NY (London SB) or 10:05 AM NY (NY AM SB), EUR/USD sweeps Previous Day High, completes a 5M bearish FVG inside the hour, and delivers downward toward the Previous Day Low SSL with invalidation above the sweep high.',
+    counterexample: 'A trader enters a setup at 11:30 AM NY during midday chop—outside all three Silver Bullet windows—and gets stopped out in directionless range drift.',
     counterexamples: [
       {
         title: 'The "Outside the Window" Trap',
-        trapDescription: 'Entering an FVG at 11:15 AM and calling it a Silver Bullet.',
-        whyItFails: 'Institutional morning order routing concludes at 11:00 AM, entering the low-volume NY lunch lull.',
-        ruleOfThumb: 'If it\'s 11:01 AM, cancel all resting limit orders.'
+        trapDescription: 'Entering an FVG at 11:15 AM NY or 15:15 PM NY and calling it a Silver Bullet.',
+        whyItFails: 'The trade falls outside the three defined 60-minute America/New_York windows, often entering low-follow-through transition chop.',
+        ruleOfThumb: 'Verify 03:00–04:00, 10:00–11:00, or 14:00–15:00 NY time; stand aside if no clean FVG forms inside the hour.'
       }
     ],
     causalConnections: [
       {
         targetConceptId: 'sessions_killzones_timing',
         targetLabel: 'Sessions & Killzones Timing',
-        whyThisFollows: 'Understanding macro session delivery makes the 10:00-11:00 AM Silver Bullet window predictable.',
-        institutionalMechanic: 'Session orderflow synchronizes multi-asset liquidity distribution.',
-        riskOfSkipping: 'Trading blindly without knowing whether London or NY created the high of the day.'
+        whyThisFollows: 'Understanding London, NY AM, and NY PM killzone rotation frames where each of the three Silver Bullet hours sits.',
+        institutionalMechanic: 'Session orderflow synchronizes liquidity draws across the three hourly observation windows.',
+        riskOfSkipping: 'Trading blindly without knowing which session high or low already swept liquidity weakens window alignment.'
       }
     ],
     timeframeMatrix: {
-      htfApplication: 'Daily chart determines the draw on liquidity (Bullish or Bearish DOL).',
-      ltfApplication: '1M-5M chart provides the exact FVG entry inside the 1-hour window.',
-      sessionAndTiming: 'Strictly 10:00 AM - 11:00 AM NY (Morning), 02:00 PM - 03:00 PM NY (Afternoon), or 03:00 AM - 04:00 AM NY (London).'
+      htfApplication: 'Daily/1H chart determines the overarching Draw on Liquidity (BSL or SSL).',
+      ltfApplication: '1M-5M chart provides the completed three-candle FVG inside the hour.',
+      sessionAndTiming: 'Strictly 03:00–04:00 (London), 10:00–11:00 (NY AM), and 14:00–15:00 (NY PM) America/New_York time (DST-adjusted).'
     },
     tradeRules: {
-      entryModels: ['Limit entry on the first clean FVG formed inside the 60-minute window'],
-      targetingLogic: ['Fixed 10-15 handles on ES/NQ or opposing session liquidity'],
-      invalidationCriteria: 'Candle body closing beyond the swing low/high of the displacement candle.'
+      entryModels: ['Limit evaluation on a completed three-candle FVG formed inside 03:00–04:00, 10:00–11:00, or 14:00–15:00 NY time'],
+      targetingLogic: ['Nearest opposing session high/low, intraday swing, or HTF liquidity pool'],
+      invalidationCriteria: 'Candle body closing beyond the far FVG edge or displacement swing origin.'
     },
-    invalidationCriteria: 'Price failing to reach target before 11:00 AM or violating the displacement swing.',
+    invalidationCriteria: 'Price failing to form/hold the window FVG or closing beyond the displacement swing origin.',
     diagramType: 'session_timeline',
-    simplifiedExplanation: 'The Silver Bullet is like a happy hour discount. It is only valid from 10:00 to 11:00. Once the clock strikes 11:00, the special deal is gone.'
+    simplifiedExplanation: 'The Silver Bullet gives you three one-hour New York windows (03:00–04:00, 10:00–11:00, and 14:00–15:00 NY) to pair a clear liquidity target with a completed FVG—nothing outside those hours qualifies.'
   },
   {
     id: 'power_of_three_amd',
@@ -942,9 +942,9 @@ export const ictConcepts: ICTConcept[] = [
     counterexamples: [
       {
         title: 'The "Buying Above the Open" Trap',
-        trapDescription: 'Entering long on a bullish day when price is already trading 50 pips above the Midnight Open.',
+        trapDescription: 'Entering long on a bullish day when price has already expanded far above the Midnight Open without pulling back into discount.',
         whyItFails: 'You are buying in deep Premium during the late distribution phase, making you vulnerable to pullbacks.',
-        ruleOfThumb: 'Only enter longs BELOW the Midnight Open during the manipulation phase.'
+        ruleOfThumb: 'Evaluate long ideas below or near the Midnight Open during the manipulation phase rather than chasing late expansion.'
       }
     ],
     causalConnections: [
@@ -1024,9 +1024,9 @@ export const ictConcepts: ICTConcept[] = [
     advancedNuances: 'If London expands in one direction without retracing, New York will often provide a continuation setup at 09:30-10:00 AM after a brief pullback into a 15M FVG.',
     prerequisites: ['Market Mechanics', 'Candlestick Anatomy'],
     relatedConcepts: ['Power of Three', 'Silver Bullet Model', '2022 Model', 'Judas Swing'],
-    bullishScenario: 'Asian Session creates a 20-pip range. London opens at 02:30 AM, dives 15 pips below Asian Low, sweeps SSL, creates 5M MSS, and rallies 60 pips.',
-    bearishScenario: 'NY AM opens at 08:30, rallies above London High at 09:30, traps breakout buyers, sweeps BSL, and dumps 100 handles into the 11:00 AM London Close.',
-    counterexample: 'A trader sees a beautiful 1M FVG at 12:45 PM NY time, enters, and gets chopped out in a 4-point range for 2 hours.',
+    bullishScenario: 'The Asian Session builds a compact range. London opens around 02:30 NY, dips below the Asian Low to sweep SSL, confirms a 5M bullish MSS, and expands toward the Asian High and Previous Day High.',
+    bearishScenario: 'NY AM opens at 08:30 NY, rallies above the London High around 09:30 NY to sweep BSL, confirms opposing displacement, and delivers lower toward sell-side liquidity into London Close.',
+    counterexample: 'A trader enters a 1M FVG at 12:45 PM NY during lunch chop and gets stopped out repeatedly in tight, overlapping range noise.',
     counterexamples: [
       {
         title: 'The "NY Lunch Chop" Trap',
@@ -1079,7 +1079,7 @@ export const ictConcepts: ICTConcept[] = [
     explanationLadder: {
       level1Child: 'Imagine twin brothers running a race. Usually they finish together. If Twin A crosses the finish line but Twin B trips and stops 10 feet early, you know Twin B is exhausted and both will stop running soon.',
       level2Beginner: 'Compare S&P 500 (ES) and Nasdaq (NQ). If NQ makes a new highest peak today, but ES fails to make a new peak (makes a lower peak), an SMT divergence has occurred. Expect a drop.',
-      level3Trader: 'Always trade the asset that showed WEAKNESS if you want to go SHORT (it will fall faster). Trade the asset that showed STRENGTH if you want to go LONG (it will rally faster).',
+      level3Trader: 'Once directional bias is confirmed, consider the relatively weaker asset for shorts (or stronger asset for longs), subject to that chart\'s own FVG/MSS and invalidation.',
       level4Advanced: 'Combine SMT with DXY (US Dollar Index). If DXY makes a lower low, but EUR/USD fails to make a higher high, EUR/USD is harboring hidden institutional selling.',
       level5ICTFramework: 'SMT Divergence is the ultimate institutional confirmation tool for IPDA manipulation phases.',
       whenItMatters: 'At major HTF turning points when price sweeps key BSL or SSL.',
@@ -1109,11 +1109,11 @@ export const ictConcepts: ICTConcept[] = [
       'Shorting the strong asset that made the higher high instead of the weak asset that failed to make the high.',
       'Searching for SMT in the middle of a trend without any HTF liquidity context.'
     ],
-    advancedNuances: 'Triple SMT: Comparing ES, NQ, and YM (Dow Jones) simultaneously. If two make higher highs and one fails, the failure points to an explosive institutional reversal.',
+    advancedNuances: 'Triple SMT compares ES, NQ, and YM (Dow Jones) simultaneously. If two sweep a high while the lagging third fails to confirm at matched timestamps, that crack warns of potential reversal until the lagging market catches up and invalidates the divergence.',
     prerequisites: ['Market Structure', 'Liquidity Pools', 'Intermarket Analysis'],
     relatedConcepts: ['2022 Model', 'Buy/Sell Side Liquidity', 'Sessions & Killzones'],
-    bullishScenario: 'NQ sweeps the Asian Low and makes a new low of the day at 09:35 AM. At the exact same minute, ES refuses to break its Asian Low and forms a higher low. Both explode upward (+4R win).',
-    bearishScenario: 'EUR/USD sweeps yesterday\'s high, but GBP/USD fails to reach yesterday\'s high. Both pairs print massive bearish displacement candles 5 minutes later.',
+    bullishScenario: 'NQ sweeps the Asian Low at 09:35 AM NY while ES holds above its matching Asian Low (higher low) at the same timestamp. Both index futures confirm displacement upward toward prior highs, invalidated on a break of the NQ sweep low.',
+    bearishScenario: 'EUR/USD sweeps the prior day high while GBP/USD fails to break its own prior high at the same matched timestamp; both pairs subsequently print bearish displacement toward opposing SSL.',
     counterexample: 'Both ES and NQ make clean higher highs together and continue expanding—this is correlated trend continuation, NOT SMT.',
     counterexamples: [
       {
@@ -1148,92 +1148,92 @@ export const ictConcepts: ICTConcept[] = [
   },
   {
     id: 'daily_bias_masood',
-    name: '4-Pillar Daily Bias Engine (Abdullah Masood Model)',
+    name: 'Daily Bias (4-Pillar Framework)',
     category: 'time_sessions',
-    shortDefinition: 'A mechanical, model-based daily bias determination model utilizing Previous Day High/Low, the 00:00 NY Midnight Open, and HTF Draw on Liquidity.',
+    shortDefinition: 'A structured daily bias process evaluating Higher Timeframe (HTF) Draw on Liquidity, Previous Day High/Low (PDH/PDL) sweep vs. body-close acceptance, and the 00:00 NY Midnight Open—always including invalidation and a Neutral stand-aside option.',
     source: {
-      mentorship: 'Trader Abdullah Masood Daily Bias Mentorship',
-      seriesOrMonth: '2025/2026 ICT Daily Bias Mentorship Series',
-      approximateDate: '2025 - 2026',
-      originalTerminology: 'Mechanical Daily Bias & Directional Delivery Protocol',
+      mentorship: 'ICT Core Content & Daily Bias Curriculum',
+      seriesOrMonth: 'Daily Bias & Directional Delivery Protocol',
+      approximateDate: '2026',
+      originalTerminology: '4-Pillar Daily Bias & Draw on Liquidity',
       conceptStatus: 'Active Core',
-      lectureReference: 'Daily Bias Mentorship & Live Analysis Masterclasses (@TraderAbdullahMasood)'
+      lectureReference: 'ICT Daily Bias: Sweep vs. Acceptance & Invalidation'
     },
     tripartiteView: {
-      ictTeaching: 'Michael J. Huddleston teaches that every daily candle follows the Power of Three (PO3) sequence: Open, Manipulation (Low/High), Distribution (Expansion), and Close.',
-      observableMarketBehavior: 'Central bank and institutional order flow benchmarks execute relative to the 00:00 NY Midnight Open. Aggressive liquidity sweeps occur at the Previous Day High/Low (PDH/PDL) before intraday expansion.',
-      derivedInterpretation: 'Abdullah Masood\'s 4-Pillar framework synthesizes HTF Draw on Liquidity (DOL), PDH/PDL sweeps, the Midnight Open discount/premium boundary, and session Judas swings into an actionable pre-market protocol.'
+      ictTeaching: 'ICT frames each daily session around Power of Three (Open, Manipulation, Distribution, Close) alongside Previous Day High/Low (PDH/PDL) and the Draw on Liquidity (DOL).',
+      observableMarketBehavior: 'Price action is benchmarked relative to the 00:00 NY Midnight Open and PDH/PDL: a wick sweep and reclaim points one way, whereas sustained candle body closes beyond PDH/PDL indicate acceptance in that direction.',
+      derivedInterpretation: 'The 4-Pillar Daily Bias combines HTF structure, PDH/PDL sweep vs. body-close acceptance, Draw on Liquidity (DOL), and explicit invalidation—selecting Neutral whenever evidence conflicts.'
     },
     explanationLadder: {
-      level1Child: 'Imagine deciding if it will rain today before walking outside. You look at big weather clouds (daily direction), the morning temperature (midnight open), and check if the puddles dried up (swept lows).',
-      level2Beginner: 'Never flip your directional bias on every 1-minute candle. If the Daily chart is heading toward a Weekly high, only look for buy setups when price dips below the Midnight Open.',
-      level3Trader: 'Identify whether today is an Expansion Day (clean run to PDH/PDL) or a Consolidation/Retracement Day. Look for early session sweeps of PDL in London to trigger long entries toward PDH.',
-      level4Advanced: 'Combine IPDA 20/40/60-day lookback data with the Previous Day range. If the previous day closed as a massive expansion candle, expect a smaller consolidation or retest of the daily FVG before continuation.',
-      level5ICTFramework: 'Directional conviction is established when: (1) HTF DOL is unfilled, (2) Price trades below Midnight Open on a bullish day, (3) London sweeps the Asian Low/PDL, and (4) Lower timeframe MSS forms with displacement.',
-      whenItMatters: 'Mandatory pre-market analysis before taking any intraday trades in London or New York Killzones.',
-      whenToIgnore: 'Ignore low-timeframe structure shifts that occur in the opposite direction of the established 4-Pillar Daily Bias.'
+      level1Child: 'Imagine checking the weather before leaving home: look at higher-timeframe direction, see whether yesterday\'s high or low was swept or accepted, and know what makes your plan wrong.',
+      level2Beginner: 'Avoid flipping your daily view on every 1-minute bar. Use PDH/PDL, HTF structure, and the 00:00 NY Midnight Open to frame a bullish, bearish, or Neutral daily bias before looking at intraday setups.',
+      level3Trader: 'Separate a PDH/PDL wick sweep and reclaim from a body-close acceptance beyond that boundary; freeze your Draw on Liquidity (DOL) and exact invalidation threshold beforehand.',
+      level4Advanced: 'Pair IPDA 20/40/60 trading-day ranges with the previous daily candle profile. After an extended expansion day, be prepared for consolidation inside the prior range and choose Neutral when structure conflicts.',
+      level5ICTFramework: 'Daily Bias commits to directional clarity only when: (1) HTF structure agrees, (2) PDH/PDL shows sweep/reclaim or clear acceptance, (3) an opposing DOL is defined, and (4) invalidation remains intact.',
+      whenItMatters: 'Pre-market before London or New York Killzones, and whenever intraday direction appears unclear.',
+      whenToIgnore: 'Choose the Neutral stand-aside option when PDH/PDL cues conflict with HTF structure or price sits trapped in mid-range chop.'
     },
-    whyItExists: 'Retail traders lose money by changing bias continuously. Establishing a mechanical daily bias aligns intraday execution with macro institutional capital flow.',
-    problemItSolves: 'Eliminates directional confusion, revenge trading, and buying at the top of daily expansion moves.',
-    howItForms: 'Formed through the sequential interaction of: HTF Draw on Liquidity -> Previous Day High/Low boundaries -> 00:00 NY Midnight Open -> Asian Session Range -> London Judas Swing.',
-    chartAnatomy: 'Mark PDH and PDL as horizontal ray lines. Draw a horizontal line at 00:00 NY Open. Mark Asian session high and low. Observe how London probes below 00:00 Open into PDL before exploding upward.',
+    whyItExists: 'Prevents impulsive mid-session bias flipping by grounding intraday observation in HTF Draw on Liquidity, PDH/PDL behavior, and pre-defined invalidation.',
+    problemItSolves: 'Eliminates directional confusion and over-trading when ranges are unclear by providing a disciplined Neutral stand-aside branch.',
+    howItForms: 'Evaluated through four pillars before session action: (1) HTF trend/dealing range, (2) PDH/PDL sweep vs. body-close acceptance, (3) clear Draw on Liquidity (DOL), and (4) explicit close-based invalidation or Neutral decision.',
+    chartAnatomy: 'Daily PDH and PDL horizontal rays alongside the 00:00 NY Midnight Open line, distinguishing a wick sweep and reclaim back inside from full candle body-close acceptance beyond PDH/PDL.',
     identificationRules: [
-      '1. Identify the Weekly / Daily Draw on Liquidity (DOL).',
-      '2. Mark Previous Day High (PDH) and Previous Day Low (PDL).',
-      '3. Anchor the 00:00 NY Midnight Open price level.',
-      '4. Bullish Day Rule: Buy entries MUST occur BELOW Midnight Open (Discount).',
-      '5. Bearish Day Rule: Sell entries MUST occur ABOVE Midnight Open (Premium).'
+      '1. Identify HTF market structure and the nearest Draw on Liquidity (DOL).',
+      '2. Mark Previous Day High (PDH), Previous Day Low (PDL), and the 00:00 NY Midnight Open.',
+      '3. Distinguish a wick sweep + reclaim back inside PDH/PDL from body-close acceptance beyond that boundary.',
+      '4. Define exact invalidation (e.g., body close beyond the swept PDL/PDH extreme) before entering any intraday setup.',
+      '5. Assign a Neutral bias and stand aside whenever the pillars conflict.'
     ],
     validCharacteristics: [
-      'Clean sweep of PDL/PDH followed by immediate aggressive displacement.',
-      'Price respecting the 00:00 NY Open as dynamic support/resistance after the Judas swing.',
-      'Clear unmitigated target (Draw on Liquidity) with ample room to run (minimum 2R-3R).'
+      'Clean sweep of PDL/PDH with reclaim back inside—or clear body-close acceptance supporting HTF direction.',
+      'Price respecting the 00:00 NY Open relative to Discount (bullish) or Premium (bearish) after manipulation.',
+      'Explicitly mapped Draw on Liquidity target and close-based invalidation level.'
     ],
     invalidCharacteristics: [
-      'Trading when price is trapped in the middle of a multi-day HTF consolidation without clear DOL.',
-      'Buying above the Midnight Open on a bullish day (chasing expensive prices).'
+      'Forcing a bullish or bearish bias when price sits mid-range with conflicting HTF/LTF signals (use Neutral instead).',
+      'Maintaining a directional bias after a candle body closes across the pre-defined invalidation boundary.'
     ],
-    howICTUsesIt: 'Used to filter out 90% of lower-timeframe counter-trend noise and focus execution strictly on model-based expansion days.',
+    howICTUsesIt: 'Frames higher-timeframe directional bias and filters out counter-trend LTF setups—while defaulting to Neutral when clarity is absent.',
     commonMistakes: [
-      'Changing daily bias because a 1-minute candle dumped for 5 minutes.',
-      'Ignoring high-impact economic news releases (CPI, NFP, FOMC) that override normal session timing.'
+      'Flipping daily bias repeatedly after brief 1-minute pullbacks or forcing trades on Neutral consolidation days.',
+      'Ignoring scheduled high-impact news (CPI, NFP, FOMC) or body-close invalidation beyond PDH/PDL.'
     ],
-    advancedNuances: 'When yesterday\'s candle is an inside bar or doji, the probability of an explosive expansion day sweeping BOTH PDH and PDL increases exponentially.',
+    advancedNuances: 'After a narrow inside daily bar, breakouts can sweep one side of PDH/PDL before reversing or accepting; wait for a confirmed close vs. reclaim rather than assuming direction ahead of the break.',
     prerequisites: ['Power of Three (PO3)', 'Draw on Liquidity', 'Sessions & Killzones'],
     relatedConcepts: ['Gold Legacy SMC', 'Inducement vs Liquidity', '2022 Mentorship Model'],
-    bullishScenario: 'Daily DOL is a Weekly Buy-Side Liquidity pool at 1.1050. Price opens at 00:00 NY at 1.0950. London sweeps PDL down to 1.0920 (Discount below Midnight Open), prints a 5M MSS with displacement, and mitigates a 5M FVG at 1.0935. Price rallies straight to PDH at 1.1000 (+4.5R).',
-    bearishScenario: 'Daily DOL is a Daily FVG low at 2,380. Price trades above 00:00 NY Open in London to sweep PDH at 2,415, forms a bearish breaker block, and dumps to PDL at 2,385 (+3R).',
-    counterexample: 'Price opens, immediately chops sideways around the Midnight Open with no displacement and no sweep of Asian extremes—a uncertain consolidation day.',
+    bullishScenario: 'HTF structure favors a Weekly BSL pool near 1.1050. Price opens at 00:00 NY around 1.0950, sweeps PDL at 1.0920 by wick in London, and closes back inside with a 5M displacement MSS + FVG at 1.0935 targeting PDH (1.1000), invalidated on a body close below 1.0920.',
+    bearishScenario: 'Bearish HTF structure targets a Daily FVG low near 2,380. Price trades above the 00:00 NY Open to sweep PDH at 2,415, reclaims inside via a bearish breaker block, and expands toward PDL (2,385), invalidated on a close above 2,415.',
+    counterexample: 'Price opens near 00:00 NY and trades sideways mid-range without sweeping PDH or PDL or showing displacement—the 4-Pillar checklist flags Neutral (stand aside).',
     counterexamples: [
       {
         title: 'The "Mid-Range Chop" Bias Trap',
-        trapDescription: 'Forcing a daily bias when price is trading dead in the center of a 5-day range without reaching any HTF POI or sweeping PDH/PDL.',
-        whyItFails: 'Institutions are building liquidity, not expanding.',
-        ruleOfThumb: 'If price has not swept PDH/PDL or reached an HTF FVG, stand aside.'
+        trapDescription: 'Forcing a directional daily bias when price sits in the middle of a multi-day range without sweeping PDH/PDL or touching an HTF POI.',
+        whyItFails: 'Without a clear liquidity sweep or body-close acceptance, directional edge is absent and Neutral stand-aside applies.',
+        ruleOfThumb: 'If PDH/PDL and HTF structure conflict or remain untouched mid-range, select Neutral and stand aside.'
       }
     ],
     causalConnections: [
       {
         targetConceptId: 'gold_legacy_smc',
         targetLabel: 'The Gold Legacy SMC Playbook',
-        whyThisFollows: 'Applying the 4-Pillar Daily Bias to Gold unlocks the highest win-rate execution setups in XAUUSD.',
-        institutionalMechanic: 'Gold algorithms strictly adhere to Midnight Open discount/premium boundaries.',
-        riskOfSkipping: 'Trading Gold without daily bias results in severe whipsaws and stopouts.'
+        whyThisFollows: 'Applying clear Daily Bias sweep-vs-acceptance criteria frames session setups on high-volatility instruments like XAUUSD.',
+        institutionalMechanic: 'Session liquidity sweeps relative to PDH/PDL and Midnight Open anchor intraday draw objectives.',
+        riskOfSkipping: 'Trading volatile instruments without Daily Bias and invalidation rules invites impulsive counter-trend whipsaws.'
       }
     ],
     timeframeMatrix: {
-      htfApplication: 'Daily and Weekly charts establish the directional target (DOL).',
-      ltfApplication: '15M and 5M charts provide the Judas swing sweep and FVG entry.',
+      htfApplication: 'Daily and Weekly charts establish HTF structure and Draw on Liquidity (DOL).',
+      ltfApplication: '15M and 5M charts confirm sweep/reclaim vs. acceptance and LTF FVG entry.',
       sessionAndTiming: '00:00 NY Midnight Open benchmark, London Killzone (02:00-05:00 NY), and NY AM (07:00-10:00 NY).'
     },
     tradeRules: {
-      entryModels: ['Enter on 5M FVG mitigation following a Judas sweep of PDL/PDH below/above Midnight Open.'],
-      targetingLogic: ['Opposing Previous Day High (PDH) or Next HTF Draw on Liquidity.'],
-      invalidationCriteria: 'Loss of the displacement swing low/high formed during the London/NY Judas sweep.'
+      entryModels: ['Evaluate LTF FVG retest only after 4-Pillar Daily Bias confirms sweep/reclaim or acceptance (stay Neutral on conflict).'],
+      targetingLogic: ['Previous Day High (PDH), Previous Day Low (PDL), or opposing HTF Draw on Liquidity.'],
+      invalidationCriteria: 'Candle body closing beyond the swept PDH/PDL extreme or violating the LTF displacement origin.'
     },
-    invalidationCriteria: 'Price trading back below the Judas swing origin or violating the HTF dealing range low.',
+    invalidationCriteria: 'Body-close acceptance beyond the opposite side of PDH/PDL or breaking the HTF dealing range boundary.',
     diagramType: 'session_timeline',
-    simplifiedExplanation: 'Think of Daily Bias like catching a train. The Daily chart tells you which city the train is heading to. The Midnight Open tells you whether tickets are on discount. The London session is the boarding call.'
+    simplifiedExplanation: 'Daily Bias asks four simple questions: What is the higher-timeframe trend? Was yesterday\'s high or low swept or accepted by a close? Where is the next liquidity target? What invalidates the idea—or should you stay Neutral?'
   },
   {
     id: 'gold_legacy_smc',
@@ -1250,28 +1250,28 @@ export const ictConcepts: ICTConcept[] = [
     },
     tripartiteView: {
       ictTeaching: 'Michael J. Huddleston teaches that precious metals are delivered by the same central bank algorithms as currencies, but exhibit heightened sensitivity to geopolitical liquidity and USD flows.',
-      observableMarketBehavior: 'Gold (XAUUSD) possesses massive intraday volatility and deep liquidity pools. Market makers frequently overshoot Asian session extremes by 15-30 pips to trap breakout traders before reversing.',
-      derivedInterpretation: 'Abdullah Masood\'s Gold Legacy methodology establishes that Gold requires wider tolerance for initial session sweeps, mandatory alignment with DXY inverse strength, and strict limit orders at 50% Consequent Encroachment of 5M/15M FVGs.'
+      observableMarketBehavior: 'Gold (XAUUSD) possesses high intraday volatility and deep stop clusters around session extremes, frequently overshooting Asian highs or lows before returning inside the range.',
+      derivedInterpretation: 'The Gold Legacy methodology documented in the Trader Abdullah Masood Masterclass pairs HTF daily bias, DXY context, session range sweeps, and 50% Consequent Encroachment FVG mitigations with explicit invalidation rather than chasing breakouts.'
     },
     explanationLadder: {
-      level1Child: 'Gold is like a spirited horse: if you try to jump on while it is bucking wild in the morning (Asian session), you get thrown off. You wait until it calms down and faces the right direction (London open) before riding.',
-      level2Beginner: 'Never place market buy orders on Gold just because it breaks an Asian high. Gold almost always fakes out first (Judas Swing) before making the real move.',
-      level3Trader: 'Mark the Asian High and Low (20:00 - 00:00 NY). In London (02:00 - 05:00 NY), wait for a deep sweep of one side. Once a 5M Market Structure Shift with displacement forms, place a limit order at the 50% FVG level.',
-      level4Advanced: 'Monitor the US Dollar Index (DXY). If DXY sweeps Buy-Side Liquidity and rejects at 08:30 AM NY, Gold will produce an explosive upward expansion. Execute with a stop loss resting just beyond the sweep wick.',
+      level1Child: 'Gold is like a spirited horse: if you jump on during noisy Asian consolidation, you risk getting shaken out. Wait for a clear sweep and displacement during London or NY sessions before acting.',
+      level2Beginner: 'Avoid chasing immediate market orders when Gold pokes past an Asian high or low. Watch for a sweep back inside, displacement shift, and retest of an FVG.',
+      level3Trader: 'Mark the Asian High and Low (20:00 - 00:00 NY). In London (02:00 - 05:00 NY) or NY AM, observe whether a sweep of one side triggers a 5M Market Structure Shift with displacement, then evaluate the FVG 50% midpoint.',
+      level4Advanced: 'Cross-check the US Dollar Index (DXY) at key timestamps. If DXY sweeps Buy-Side Liquidity and turns lower near 08:30 NY, XAUUSD can confirm upside expansion—always keeping invalidation strictly beyond the sweep extreme.',
       level5ICTFramework: 'XAUUSD institutional delivery requires: (1) Daily Bias alignment, (2) Asian liquidity sweep, (3) London or NY Judas reversal, (4) 15M/5M SIBI/BISI mitigation, and (5) Targeting previous session liquidity or HTF equal highs.',
       whenItMatters: 'Essential for day trading or scalping Gold (XAUUSD) during London and New York Killzones.',
       whenToIgnore: 'Avoid holding tight-stop intraday positions during high-impact news releases (CPI, Non-Farm Payrolls, FOMC interest rate announcements).'
     },
-    whyItExists: 'Gold has high retail participation, making it a prime playground for institutional stop runs and aggressive liquidity purges.',
-    problemItSolves: 'Prevents getting stopped out on Gold\'s notorious "wicks" and allows traders to enter with tight, defined risk (10-20 pips) for 50-100+ pip targets.',
-    howItForms: 'Formed when Asian session builds double highs/lows -> London session violently sweeps the extreme into an unmitigated 4H/Daily POI -> Explosive displacement forms leaving a pristine 5M FVG -> Price retraces to 50% CE and expands.',
-    chartAnatomy: 'Asian Range marked in purple box (20:00-00:00 NY). A sharp 20-pip wick pierces the Asian Low at 03:15 NY. Three consecutive bullish 5M candles break the swing high. A clean cyan FVG box appears. Price wicks into the midpoint and launches 80 pips higher.',
+    whyItExists: 'Gold has high retail participation, making it a prime market for session-boundary stop runs and wide wicks.',
+    problemItSolves: 'Helps prevent buying or selling premature session breakouts by requiring a completed sweep, displacement shift, and close-based invalidation past the sweep wick.',
+    howItForms: 'Formed when Asian session builds clear highs/lows -> London or NY sweeps an extreme into an unmitigated 4H/Daily POI -> clear displacement forms leaving a 5M FVG -> price retests the FVG or 50% CE before expanding toward opposing liquidity.',
+    chartAnatomy: 'Asian Range boxed between 20:00-00:00 NY. A wick sweeps the Asian Low around 03:15 NY, followed by bullish 5M displacement breaking structure and leaving an FVG whose 50% midpoint acts as a retest reference.',
     identificationRules: [
       '1. Define the Asian Range High and Low (20:00 - 00:00 NY).',
       '2. Wait for London (02:00-05:00 NY) or NY Open (07:00-09:30 NY) to sweep one side.',
       '3. Confirm a clear Market Structure Shift with displacement (tall candle body, not just a wick).',
       '4. Identify the Fair Value Gap (FVG) and calculate its 50% Consequent Encroachment.',
-      '5. Place a limit entry at 50% CE with stop loss 2 pips past the sweep low.'
+      '5. Anchor invalidation strictly beyond the sweep extreme (accounting for live broker spreads and volatility).'
     ],
     validCharacteristics: [
       'Deep sweep that immediately closes back inside the previous range (liquidity raid).',
@@ -1282,16 +1282,16 @@ export const ictConcepts: ICTConcept[] = [
       'Entering before the Asian range has been swept.',
       'Chasing price at the high of the displacement candle with a market order.'
     ],
-    howICTUsesIt: 'Precision execution model for high-beta commodities, delivering asymmetric Reward-to-Risk ratios (1:3 to 1:6+).',
+    howICTUsesIt: 'Structures XAUUSD session analysis around sweeps, displacement, and PD-array mitigations while accounting for spread widening and synthetic vs. live feed differences.',
     commonMistakes: [
-      'Overleveraging on Gold due to pip-value excitement.',
+      'Overleveraging on Gold because of large intraday swings.',
       'Failing to account for spread widening during market open or session rollovers.'
     ],
-    advancedNuances: 'Gold often prints a secondary retest during the New York session (08:30 - 09:30 AM) that mitigates the original London breaker block before the final expansion.',
+    advancedNuances: 'Gold often prints a secondary retest during the New York session (08:30 - 09:30 AM) that mitigates the original London breaker block before continuation.',
     prerequisites: ['Daily Bias', 'Fair Value Gaps', 'Sessions & Killzones'],
     relatedConcepts: ['Daily Bias Engine', 'Inducement vs Liquidity', 'Liquidity Sweeps'],
-    bullishScenario: 'Gold sweeps Asian Low at $2,340 during London Open at 03:30 NY. Displaces violently to $2,352 breaking 15M swing high. 5M FVG forms between $2,344 and $2,348. Limit order placed at 50% CE ($2,346) with stop at $2,338. Price taps $2,346 and rallies straight to Asian High at $2,368 (+4.4R).',
-    bearishScenario: 'Gold sweeps Asian High at $2,420 at NY Open 08:30, prints a massive bearish displacement candle to $2,408. 5M SIBI mitigated at $2,414, price collapses to $2,385 (+4.8R).',
+    bullishScenario: 'Gold sweeps the Asian Low at $2,340 during London Open at 03:30 NY and displaces cleanly to $2,352 breaking the 15M high, leaving a 5M FVG between $2,344 and $2,348. Retest at 50% CE ($2,346) holds with invalidation below $2,338 toward the opposing $2,368 Asian High.',
+    bearishScenario: 'Gold sweeps the Asian High at $2,420 around 08:30 NY and displaces downward to $2,408, leaving a 5M bearish FVG around $2,414; retest holds below the FVG with invalidation above $2,422 toward lower liquidity at $2,385.',
     counterexample: 'Price breaks Asian High with 5 massive green daily candles without looking back due to an emergency geopolitical event—pure macro trending breakout, not a mean-reverting sweep.',
     counterexamples: [
       {
@@ -1353,7 +1353,7 @@ export const ictConcepts: ICTConcept[] = [
     },
     whyItExists: 'Institutional participants cannot fill hundreds of millions in orders without counterparties. Inducement engineers those counterparties directly in front of their entry zones.',
     problemItSolves: 'Explains why beginners experience "my order block got breached, stopped me out, and then immediately went in my direction!"',
-    howItForms: 'Price breaks structure -> retraces slightly (creating IDM) -> pushes higher without momentum -> reverses down to sweep the IDM stops -> taps the Extreme Order Block -> explodes upward.',
+    howItForms: 'Price breaks structure -> retraces slightly (creating IDM) -> pushes higher without momentum -> reverses down to sweep the IDM stops -> taps the Extreme Order Block -> expands upward toward external range liquidity.',
     chartAnatomy: 'Mark the first minor swing low as "IDM (Inducement)". Mark the lowest down-candle before the original rally as "Extreme OB". Note how price cuts straight through the first fake OB, sweeps IDM, hits Extreme OB to the tick, and flies.',
     identificationRules: [
       '1. Identify a clean Break of Structure (BOS) or Market Structure Shift (MSS).',
@@ -1379,8 +1379,8 @@ export const ictConcepts: ICTConcept[] = [
     advancedNuances: 'If the Inducement is swept with a full candle body close on the 15M chart, price often targets the Extreme POI at the absolute origin of the swing.',
     prerequisites: ['Market Structure Shift (MSS)', 'Order Blocks', 'Liquidity Pools'],
     relatedConcepts: ['Daily Bias Engine', 'Gold Legacy SMC', 'Breaker Blocks'],
-    bullishScenario: 'EUR/USD breaks 15M high at 1.0850. Creates a minor pullback at 1.0820 (IDM) and pushes to 1.0860. Price retraces, smashes through 1.0820 IDM to take retail stop losses, taps the Extreme OB at 1.0795, and launches straight to 1.0900 (+5R).',
-    bearishScenario: 'NASDAQ sweeps 15M low, pushes up to 18,200 creating IDM high at 18,150. Price sweeps 18,150 IDM, tags Extreme Bearish OB at 18,180, and dumps 200 points.',
+    bullishScenario: 'EUR/USD breaks a 15M high at 1.0850, pulls back to form an internal low at 1.0820 (IDM), then revisits to sweep 1.0820 before tapping the Extreme OB at 1.0795 and expanding toward the opposing 1.0900 high.',
+    bearishScenario: 'NQ sweeps a 15M low and rallies to 18,200, leaving an internal IDM high at 18,150. Price later sweeps 18,150 IDM, tags the Extreme Bearish OB at 18,180, and expands lower toward the opposing external range low.',
     counterexample: 'Price breaks structure and aggressively expands without creating any internal pullback—a runaway delivery where only IFVGs/FVGs are respected.',
     counterexamples: [
       {
@@ -1415,69 +1415,69 @@ export const ictConcepts: ICTConcept[] = [
   },
   {
     id: 'nasdaq_session_open',
-    name: 'NASDAQ (NQ) 09:30 AM Open & SMT Correlated Delivery',
+    name: 'ICT Opening Range (09:30–10:00 NY) & Index SMT',
     category: 'models',
-    shortDefinition: 'Precision index trading model utilizing the 09:30 AM New York Equities Opening Bell, SMT divergence with ES/YM, and the 10:00 AM Silver Bullet window.',
+    shortDefinition: 'Index session study marking the developing 09:30–10:00 America/New_York Opening Range High and Low once complete at 10:00, distinguishing sweeps and returns inside from sustained breakout acceptance, alongside ES/NQ/YM SMT divergence.',
     source: {
-      mentorship: 'Trader Abdullah Masood Index Execution Mentorship',
-      seriesOrMonth: 'ICT Gold & NASDAQ Precision Analysis',
-      approximateDate: '2024 - 2026',
-      originalTerminology: '09:30 AM Opening Bell Judas & Index SMT Divergence',
+      mentorship: 'ICT Index Opening Range & Mentorship Framework',
+      seriesOrMonth: '09:30–10:00 NY Opening Range & SMT Delivery',
+      approximateDate: '2026',
+      originalTerminology: '09:30–10:00 Opening Range & Index SMT Divergence',
       conceptStatus: 'Active Core',
-      lectureReference: 'NASDAQ Live Execution & SMT Mastery (@TraderAbdullahMasood)'
+      lectureReference: 'ICT Index Opening Range (09:30–10:00) Study Guide'
     },
     tripartiteView: {
-      ictTeaching: 'Michael J. Huddleston teaches that index futures (NQ, ES, YM) algorithmically synchronize price delivery at the 09:30 AM New York cash open.',
-      observableMarketBehavior: 'At 09:30 AM NY, institutional equity trading desks flood market orders into NYSE and NASDAQ member stocks. Imbalances across correlated index futures create instant SMT divergence.',
-      derivedInterpretation: 'Abdullah Masood teaches waiting through the initial 09:30 - 09:45 AM opening turbulence, identifying whether NQ or ES is leading the move, spotting the SMT crack, and executing on the first clean 5M/1M FVG during the 10:00 - 11:00 AM Silver Bullet window.'
+      ictTeaching: 'ICT marks the 09:30 NY cash open immediately, monitors the developing 09:30–10:00 Opening Range High and Low until 10:00 closes, and evaluates post-10:00 sweeps back inside versus sustained acceptance alongside cross-index SMT divergence.',
+      observableMarketBehavior: 'At 09:30 AM NY, equities rebalancing drives rapid opening volatility across NQ, ES, and YM futures. Breaches before or just after 10:00 frequently either return inside the Opening Range or sustain expansion.',
+      derivedInterpretation: 'Wait until the 09:30–10:00 Opening Range settles at 10:00 before classifying a level as completed, then separate temporary sweeps from directional acceptance with SMT and FVG confirmation.'
     },
     explanationLadder: {
-      level1Child: 'When the school bell rings at 09:30, all the kids rush out through the door at once. You don\'t stand in the doorway; you wait 15 minutes for the crowd to clear, see where the game is being played, and join in.',
-      level2Beginner: 'Do not click buy or sell at 09:30:00. The opening 15 minutes are designed to sweep both sides of morning liquidity. Wait for 09:45 - 10:00 AM.',
-      level3Trader: 'Open two charts side-by-side: NQ (NASDAQ) and ES (S&P 500). At 09:35 AM, if NQ makes a new low of the day but ES refuses to make a new low (forming a higher low), this is Bullish SMT Divergence.',
-      level4Advanced: 'Once Bullish SMT is confirmed, look for NQ to print a strong 5-minute Market Structure Shift with an energetic Fair Value Gap. Enter at the FVG with stop below the divergence low.',
-      level5ICTFramework: 'Index execution combines: (1) Daily Bias & Pre-Market High/Low (08:30 - 09:30), (2) 09:30 Opening Judas Sweep, (3) Cross-index SMT divergence, (4) 10:00 AM Silver Bullet macro injection, (5) Targeting overnight liquidity.',
-      whenItMatters: 'Every trading day between 09:30 AM and 11:00 AM New York time.',
-      whenToIgnore: 'Do not trade 5 minutes before or after major Federal Reserve FOMC rate announcements or Chair press conferences.'
+      level1Child: 'Wait during the first 30 minutes after the 09:30 NY bell so the box from 09:30 to 10:00 finishes forming before judging whether a breakout holds or slips back inside.',
+      level2Beginner: 'Mark the 09:30 NY open price, treat the 09:30–10:00 Opening Range High and Low as developing until 10:00 AM NY, and avoid guessing a finished range early.',
+      level3Trader: 'Compare NQ, ES, and YM at matched timestamps: once 10:00 closes the Opening Range, watch whether a breach above/below rejects back inside or accepts beyond with an FVG.',
+      level4Advanced: 'If one index sweeps past the Opening Range or pre-market level while a correlated index fails to confirm (SMT), look for a 1M/5M displacement FVG and anchor invalidation beyond the sweep extreme.',
+      level5ICTFramework: 'Index Opening Range delivery pairs: (1) Daily Bias & Pre-Market High/Low (08:30–09:30), (2) 09:30–10:00 Opening Range High/Low frozen at 10:00, (3) Cross-index SMT divergence, and (4) Post-10:00 Silver Bullet continuation or failed-OR return.',
+      whenItMatters: 'Every trading day between 09:30 AM and 11:00 AM America/New_York time across NQ, ES, and YM.',
+      whenToIgnore: 'Stand aside immediately ahead of FOMC announcements or when wide Opening Range chop lacks clean displacement.'
     },
-    whyItExists: 'Index futures represent weighted baskets of corporate equities. When big funds rebalance at the open, algorithmic pricing discrepancies between NQ and ES create highly reliable setups.',
-    problemItSolves: 'Prevents getting whipsawed during the opening 15-minute chaos and gives traders a clear, systematic ruleset for trading US indices.',
-    howItForms: 'Formed at 09:30 AM NY when cash market opens -> Judas swing sweeps Pre-Market High/Low -> SMT divergence appears between NQ and ES -> 5M MSS triggers -> 10:00 AM macro algorithm delivers price to the session target.',
-    chartAnatomy: 'Side-by-side chart: Left (NQ 1M), Right (ES 1M). NQ sweeps 08:30 low at 09:38 AM. ES holds 20 points above its 08:30 low. NQ breaks 1M swing high at 09:42 leaving a 15-point FVG. Price taps FVG and expands 120 points higher.',
+    whyItExists: 'Prevents premature breakout chasing during the volatile first half-hour by separating the developing 09:30–10:00 Opening Range from completed post-10:00 reactions.',
+    problemItSolves: 'Stops traders from getting whipsawed by treating early 09:35 wicks as completed range boundaries or confusing temporary sweeps with sustained Opening Range acceptance.',
+    howItForms: 'At 09:30 NY cash open, track developing highs and lows until 10:00 NY completes the Opening Range -> evaluate post-10:00 breaches for either sweep-and-return inside the Opening Range or sustained displacement acceptance -> confirm with index SMT and 1M/5M FVG.',
+    chartAnatomy: 'Shaded 09:30–10:00 NY Opening Range box with dashed horizontal lines at 10:00 OR High and 10:00 OR Low, contrasting a post-10:00 sweep & return inside against sustained breakout acceptance and side-by-side ES/NQ SMT comparison.',
     identificationRules: [
-      '1. Mark the Pre-Market High (PMH) and Pre-Market Low (PML) between 08:30 and 09:30 AM NY.',
-      '2. Do NOT enter trades between 09:30:00 and 09:35:00 AM.',
-      '3. Watch for a sweep of PMH or PML.',
-      '4. Compare NQ vs ES for SMT Divergence (one sweeps while the other fails to sweep).',
-      '5. Enter on the first clean 5M or 1M FVG after Market Structure Shift occurs.',
-      '6. Target the opposing Pre-Market extreme or Previous Day High/Low.'
+      '1. Mark the 09:30 NY open and track the developing Opening Range High/Low until 10:00 NY closes.',
+      '2. Treat the Opening Range as developing—not fixed—between 09:30 and 10:00.',
+      '3. After 10:00, separate a sweep and body close back inside the Opening Range from sustained acceptance outside.',
+      '4. Compare NQ, ES, and YM at matched timestamps for SMT divergence.',
+      '5. Require a completed 1M/5M FVG and close-based invalidation beyond the sweep extreme.',
+      '6. Target opposing Opening Range boundaries, Pre-Market High/Low, or PDH/PDL.'
     ],
     validCharacteristics: [
-      'Clear, undeniable SMT divergence across index futures at key session times.',
-      'Energetic displacement candle leaving a 3-candle imbalance (FVG).',
-      'Execution occurring between 09:45 AM and 10:45 AM NY.'
+      'Opening Range boundaries frozen cleanly at 10:00 America/New_York time.',
+      'Clear displacement candle leaving a 3-candle FVG accompanied by index SMT divergence.',
+      'Execution aligned within the 10:00–11:00 NY window with explicit close-based invalidation.'
     ],
     invalidCharacteristics: [
-      'Both NQ and ES breaking levels simultaneously without any divergence (take standard trend setup, not SMT).',
-      'Trading after 11:30 AM NY during the midday lunch stagnation.'
+      'Treating a developing 09:40 high/low as the final Opening Range before 10:00 closes.',
+      'Holding a failed Opening Range reversal after candle bodies close and accept outside the boundary.'
     ],
-    howICTUsesIt: 'The premier intraday setup for index futures traders seeking 20-50+ points on NQ with minimal drawdown.',
+    howICTUsesIt: 'Frames US equity index trading around the 09:30–10:00 Opening Range, separating sweep-and-return reversals from true breakout continuations.',
     commonMistakes: [
-      'Gambling at 09:30:00 on the opening second.',
-      'Trading NQ without looking at ES or DXY.'
+      'Chasing market orders at 09:30:00 before the Opening Range has even established structure.',
+      'Ignoring correlated ES/YM alignment or holding a reversal after post-10:00 Opening Range acceptance confirms against you.'
     ],
-    advancedNuances: 'If NQ is significantly stronger than ES and YM at the open, always take long setups on NQ (the leader) and avoid shorting until all three show SMT.',
+    advancedNuances: 'When one index outperforms strongly while correlated peers lag without sweeping opposing levels, treat trend continuation cautiously until all three align or confirm SMT.',
     prerequisites: ['SMT Divergence', 'Sessions & Killzones', 'Fair Value Gaps'],
     relatedConcepts: ['Daily Bias Engine', 'Inducement vs Liquidity', '2022 Mentorship Model'],
-    bullishScenario: 'NQ sweeps Pre-Market Low at 19,800 at 09:36 AM. ES holds well above its low. At 09:42 AM, NQ prints a 1M MSS breaking 19,830 with an FVG at 19,815. Limit buy filled at 19,815 with stop at 19,795. NQ rallies 140 points to Pre-Market High at 19,955 (+7R).',
-    bearishScenario: 'NQ sweeps Pre-Market High at 20,100 at 09:33 AM. ES fails to make a higher high. NQ displaces downward breaking 20,060, retests 5M FVG at 20,080, and drops 180 points to PML (+6R).',
-    counterexample: 'Market opens with no sweep, low volume chop inside a 15-point range ahead of a 2:00 PM FOMC meeting—stand aside until FOMC.',
+    bullishScenario: 'Between 09:30 and 10:00 NY, NQ establishes its Opening Range Low near 19,800 while ES holds a higher low (SMT). After 10:00, price sweeps below 19,800 and closes back inside the Opening Range with a 1M bullish FVG at 19,815, expanding toward the 19,955 Opening Range High with invalidation below 19,795.',
+    bearishScenario: 'After 10:00 NY completes the Opening Range High near 20,100, NQ pokes above while ES fails to clear its high (bearish SMT), closes back inside the Opening Range with downward displacement, and retests a 5M FVG near 20,080 toward the Opening Range Low.',
+    counterexample: 'Following a 10:00 breakout, NQ closes successive candles outside the Opening Range High and holds above it on retest—this is sustained Opening Range acceptance, invalidating short-return expectations.',
     counterexamples: [
       {
-        title: 'The "09:30:00 Market Order" Gamble',
-        trapDescription: 'Entering at the exact second the bell rings based on a pre-market bias.',
-        whyItFails: 'Opening algorithmic spreads widen and the initial 5 minutes are almost always a Judas fakeout.',
-        ruleOfThumb: 'Let the opening 10-15 minutes paint the liquidity map before entering.'
+        title: 'The "09:30:00 Market Order" Trap',
+        trapDescription: 'Entering at the exact opening second before the 09:30–10:00 Opening Range develops.',
+        whyItFails: 'Opening spreads widen and early swings frequently probe both directions before 10:00 establishes completed boundaries.',
+        ruleOfThumb: 'Let the 09:30–10:00 Opening Range develop clearly and confirm sweep-vs-acceptance before acting.'
       }
     ],
     causalConnections: [
@@ -1507,7 +1507,7 @@ export const ictConcepts: ICTConcept[] = [
     id: 'propulsion_and_reclaimed_blocks',
     name: 'Propulsion Blocks & Reclaimed Order Blocks',
     category: 'order_blocks',
-    shortDefinition: 'Advanced institutional order block variants that either accelerate momentum violently (Propulsion) or resurrect invalidated blocks as revived support/resistance (Reclaimed).',
+    shortDefinition: 'Specialized order block variants: a Propulsion Block develops after dipping into a parent OB and respecting its 50% Mean Threshold, while a Reclaimed Block is broken and later regained via a qualifying close.',
     source: {
       mentorship: 'ICT Core Content (2016-2017)',
       seriesOrMonth: 'Month 4 - Reinforcing Liquidity Concepts',
@@ -1536,7 +1536,7 @@ export const ictConcepts: ICTConcept[] = [
       'An established Bullish Order Block exists at Level A.',
       'Price advances, then pulls back and tests Level A with a candle that closes bullishly.',
       'This reaction candle is the Propulsion Block.',
-      'The subsequent candle opens and immediately uses the top of the Propulsion Block body as support to rocket upward.'
+      'The subsequent candle opens and respects the 50% Mean Threshold of the Propulsion Block as support for directional continuation.'
     ],
     chartAnatomy: 'Marked on the candle body that touched the previous Order Block. Stop loss is tucked safely beneath the low of the Propulsion Block, with entry at its open/high.',
     identificationRules: [
@@ -1559,15 +1559,15 @@ export const ictConcepts: ICTConcept[] = [
       'Treating any random continuation candle as a Propulsion Block without verifying the underlying OB test.',
       'Placing the stop loss too far away instead of anchoring it directly to the Propulsion Block.'
     ],
-    advancedNuances: 'If a Bullish Propulsion Block forms inside an Inversion Fair Value Gap (IFVG), the win rate exceeds 80% on intraday timeframes.',
+    advancedNuances: 'When a Bullish Propulsion Block forms alongside an overlapping Inversion Fair Value Gap (IFVG), both references align directionally, though invalidation still rests on a candle body close through its 50% Mean Threshold.',
     prerequisites: ['order_block', 'displacement_engine', 'fair_value_gap'],
     relatedConcepts: ['Breaker Block', 'Mitigation Block', 'Reclaimed Order Block'],
-    bullishScenario: 'EUR/USD has a 1H Bullish OB at 1.0820. Price rallies to 1.0860, then drops to 1.0825 at 08:30 AM NY Open. The 15M candle rejects 1.0825 and closes at 1.0845. This candle is the Propulsion Block. Next candle dips to 1.0842 (open of propulsion block) and shoots straight to 1.0920.',
-    bearishScenario: 'GBP/USD has a Bearish OB at 1.2750. Price pushes down, retraces into 1.2745 and rejects, forming a 15M Propulsion Block down to 1.2715. Retest of 1.2720 sparks an immediate 60-pip dump to SSL.',
+    bullishScenario: 'EUR/USD has a 1H Bullish OB at 1.0820. Price rallies to 1.0860, dips into 1.0825 at 08:30 AM NY Open, and closes bullishly at 1.0845 to form a Propulsion Block. Retest of its upper body/open respects the 50% Mean Threshold and expands toward 1.0920.',
+    bearishScenario: 'GBP/USD forms a 1H Bearish OB near 1.2750, pulls back to test 1.2745, and closes lower to leave a 15M Propulsion Block toward 1.2715. Retest of 1.2720 respects the 50% Mean Threshold and expands toward SSL, invalidated on a close above the block.',
     counterexample: 'Price dips into an OB, forms a candle, but the next candle closes completely below the OB low—the setup failed and is converting to a Breaker.',
     invalidationCriteria: 'A full candle body close through the 50% Mean Threshold of the Propulsion Block.',
     diagramType: 'order_block',
-    simplifiedExplanation: 'A Propulsion Block is like a booster rocket attached to an already moving spacecraft—it gives price a second, violent push in the same direction.'
+    simplifiedExplanation: 'A Propulsion Block is a continuation candle launched off an existing Order Block while holding its 50% Mean Threshold, whereas a Reclaimed OB is broken and later regained by a qualifying close.'
   },
   {
     id: 'interest_rate_triad',
@@ -1626,7 +1626,7 @@ export const ictConcepts: ICTConcept[] = [
     advancedNuances: 'Gold (XAU/USD) has an inverse relationship with real yields. When 10Y yields surge, non-yielding Gold faces heavy institutional distribution.',
     prerequisites: ['market_mechanics_liquidity', 'daily_bias_masood'],
     relatedConcepts: ['SMT Divergence', '90-Day Quarterly Shifts', 'Commercial COT Hedging'],
-    bullishScenario: 'US 10-Year yield sweeps a major swing high at 4.50% and prints a sharp bearish displacement. DXY follows downward. EUR/USD sweeps Sell-Side Liquidity and stages a massive 150-pip rally.',
+    bullishScenario: 'US 10-Year yields sweep a prior high near 4.50% and turn lower while the 30-Year diverges, creating intermarket context as DXY turns softer and EUR/USD sweeps Sell-Side Liquidity toward overhead liquidity.',
     bearishScenario: 'US 10-Year yield breaks out above resistance with strong green daily candles. EUR/USD fails to rally and breaks down through weekly lows.',
     counterexample: 'Yields spike temporarily during an emergency rate cut headline but reverse instantly—wait for the daily candle close to confirm true yield trend.',
     invalidationCriteria: 'Yields failing to produce displacement and getting absorbed back into consolidation.',
@@ -1635,73 +1635,73 @@ export const ictConcepts: ICTConcept[] = [
   },
   {
     id: 'quarterly_shifts_ipda',
-    name: '90-Day Quarterly Shifts & 6-Month IPDA Lookback',
+    name: 'Quarterly Shifts & 20/40/60-Day IPDA Lookbacks',
     category: 'time_sessions',
-    shortDefinition: 'The macro cycle framework taught in Month 5: how institutional balance sheets rebalance every 90 days across 20, 40, and 60-day IPDA lookback data ranges.',
+    shortDefinition: 'Macro shift and IPDA lookback framework taught in Month 5: measuring rolling 20-, 40-, and 60-trading-day lookback ranges on the Daily chart to frame Premium/Discount equilibrium and open-float liquidity objectives—distinct from fixed calendar quarters.',
     source: {
       mentorship: 'ICT Core Content (2016-2017)',
       seriesOrMonth: 'Month 5 - IPDA Data Ranges',
       approximateDate: '2017-01-10',
-      originalTerminology: 'Quarterly Shifts / IPDA Data Range',
+      originalTerminology: 'Quarterly Shifts / 20-40-60 Day IPDA Data Range',
       conceptStatus: 'Active Core',
       lectureReference: 'Month 5 Lecture 1 & Lecture 2'
     },
     tripartiteView: {
-      ictTeaching: 'Michael teaches that the Interbank Price Delivery Algorithm tracks rolling 20, 40, and 60-day lookback periods. Major institutional portfolio rebalancing occurs every 90 days (roughly each quarter). When price reaches the boundary of a 60-day range at the start of a quarterly shift, generational position trades unfold.',
-      observableMarketBehavior: 'Fiscal quarter-ends and quarter-starts consistently coincide with volatility expansion and multi-month trend reversals across major asset classes.',
-      derivedInterpretation: 'Institutional benchmark rebalancing windows where pension funds, corporate treasuries, and hedge funds rotate capital across macro risk assets.'
+      ictTeaching: 'Michael teaches that IPDA tracks rolling 20-, 40-, and 60-trading-day lookback ranges backward from the current Daily bar—NOT fixed calendar quarters—to mark key liquidity highs/lows and cast forward intermediate position shifts.',
+      observableMarketBehavior: 'Daily highs, lows, and 50% equilibrium levels drawn from 20-, 40-, and 60-trading-day windows often align with multi-week swing turns when price tags a Higher Timeframe Monthly or Weekly PD Array.',
+      derivedInterpretation: 'Rolling multi-week range measurement maps where recent 1-month (~20d), 2-month (~40d), and 3-month (~60d) liquidity sits, without serving as an automatic predictive calendar reset.'
     },
     explanationLadder: {
-      level1Child: 'Just like the seasons change from summer to fall to winter every three months, the market changes its master direction every three months.',
-      level2Beginner: 'Every quarter (January, April, July, October), look for the market to reverse its trend or start a brand new major multi-week run.',
-      level3Trader: 'Look back 20, 40, and 60 days on the daily chart. Mark the highest high and lowest low of that 60-day window to know if the market is at a 60-day Discount or Premium.',
-      level4Advanced: 'Combine the 60-day IPDA range with 30-year seasonal tendencies and commercial COT hedging extremes for 500+ pip position trade captures.',
-      level5ICTFramework: 'IPDA resets its pricing algorithm on 90-day cycles, targeting opposing open float liquidity pools created during the previous quarterly cycle.',
-      whenItMatters: 'At the start of Q1, Q2, Q3, and Q4, and when price reaches the extreme highs/lows of the 60-day IPDA data range.',
-      whenToIgnore: 'Mid-quarter when price is cleanly in the middle of a 60-day expansion leg.'
+      level1Child: 'Instead of circling calendar dates blindly, count backward 20, 40, and 60 completed trading days on your Daily chart to find where the big three-month high and low sit.',
+      level2Beginner: 'Mark the highest high and lowest low of the past 20, 40, and 60 trading days on the Daily chart—note that these are rolling trading-day windows, not fixed calendar quarters.',
+      level3Trader: 'Measure the 20-, 40-, and 60-trading-day lookbacks from your anchor bar and compute the 50% Equilibrium of the 60-day range to judge whether price sits in multi-month Discount or Premium.',
+      level4Advanced: 'Pair the 20/40/60-trading-day IPDA data ranges with Weekly/Monthly PD Arrays, COT extreme positioning, and seasonal context to frame position-trading targets.',
+      level5ICTFramework: 'Rolling 20-, 40-, and 60-trading-day IPDA lookbacks define the surrounding external liquidity highs/lows and intermediate swing shifts projected forward along HTF order flow.',
+      whenItMatters: 'Whenever framing Weekly/Daily bias or assessing whether price sits at the edge of a 20-, 40-, or 60-trading-day range near an HTF PD Array.',
+      whenToIgnore: 'Do not confuse rolling trading-day windows with fixed calendar quarters or trade mid-range chop expecting an automatic calendar-date reversal.'
     },
-    whyItExists: 'Institutional reporting, fund performance evaluation, and tax cycles operate on quarterly horizons.',
-    problemItSolves: 'Explains why perfectly good technical patterns fail when a quarter ends, and gives traders a macro calendar to anticipate major market turns.',
+    whyItExists: 'Maps multi-week institutional liquidity extremes dynamically using completed trading days rather than arbitrary indicators.',
+    problemItSolves: 'Stops traders from mistaking short-term 5-day swings or fixed calendar dates for the full 20-, 40-, and 60-trading-day macro dealing range.',
     howItForms: [
-      'Price trends for 60 to 90 days in one direction.',
-      'As the calendar approaches January, April, July, or October, price tags a Monthly or Weekly PD Array.',
-      'A weekly Market Structure Shift occurs with heavy volume.',
-      'A new 90-day quarterly trend is born in the opposite direction.'
+      'Select an anchor Daily bar and count backward 20, 40, and 60 completed trading days.',
+      'Mark the highest high and lowest low inside each lookback bracket and calculate the 60-day 50% equilibrium.',
+      'Observe when price tests an outer 60-day extreme coinciding with a Monthly or Weekly PD Array.',
+      'Confirm a Weekly or Daily Market Structure Shift with displacement before projecting a multi-week swing shift.'
     ],
-    chartAnatomy: 'Annotated on the Daily chart by marking 20-day, 40-day, and 60-day vertical lookback lines and horizontal range extremes.',
+    chartAnatomy: 'Annotated on the Daily chart with vertical lookback brackets spanning 20, 40, and 60 completed trading days backward from the anchor date, marking range highs, lows, and the 50% equilibrium.',
     identificationRules: [
-      'Count back 20, 40, and 60 trading days from the current date.',
-      'Identify the absolute highest high and lowest low within that 60-day window.',
-      'Calculate the 50% Equilibrium level of that 60-day range.',
-      'Determine whether price is in the Discount or Premium half of the 60-day IPDA range.'
+      'Count back 20, 40, and 60 completed trading days (not calendar days or fixed calendar quarters).',
+      'Identify the highest high and lowest low within the 20-, 40-, and 60-trading-day windows.',
+      'Calculate the 50% Equilibrium level of the 60-trading-day range.',
+      'Require a Weekly or Daily MSS + PD-array reaction before treating a 60-day boundary test as a directional shift.'
     ],
     validCharacteristics: [
-      'Alignment with calendar quarter changes (Jan, Apr, Jul, Oct).',
-      'Tagging an HTF Monthly/Weekly PD Array at the 60-day range extreme.'
+      'Strict measurement across 20, 40, and 60 completed trading days anchored cleanly on the Daily chart.',
+      'Price tapping an HTF Monthly or Weekly PD Array near the 60-trading-day extreme followed by displacement.'
     ],
     invalidCharacteristics: [
-      'Mid-range chop with no alignment to quarterly cycle dates.'
+      'Conflating rolling 20/40/60 trading-day lookbacks with fixed calendar-quarter dates or expecting guaranteed reversals.'
     ],
-    howICTUsesIt: 'Used to anchor macro position trades delivering 300 to 1,000+ pips over several months.',
+    howICTUsesIt: 'Anchors macro position-trading analysis across multi-week swing turns with explicit HTF invalidation rather than fixed pip projections.',
     commonMistakes: [
-      'Fighting a newly initiated quarterly shift by trying to scalp counter-trend against the macro institutional flow.',
-      'Ignoring the 60-day lookback and assuming a short-term 5-day high is a major ceiling.'
+      'Treating rolling 20-, 40-, and 60-trading-day lookbacks as fixed calendar-quarter intervals.',
+      'Ignoring the 60-day range context and mistaking a short-term pullback for a major structural ceiling or floor.'
     ],
-    advancedNuances: 'The August/September summer-to-autumn shift is historically one of the most violent quarterly reversals across equities and currencies.',
+    advancedNuances: 'Transition periods following 60-trading-day range extremes and COT positioning alignment can trigger major swings, but always require a confirmed Weekly/Daily MSS.',
     prerequisites: ['market_mechanics_liquidity', 'time_sessions'],
     relatedConcepts: ['IPDA Data Range', 'Position Trading', 'Seasonal Tendencies'],
-    bullishScenario: 'In late March (end of Q1), EUR/USD sweeps the 60-day low at 1.0700 into a Monthly Bullish Order Block. On April 2 (start of Q2), price produces a weekly displacement candle. Over the next 90 days, EUR/USD rallies 650 pips to 1.1350.',
-    bearishScenario: 'In early October (start of Q4), S&P 500 tags a 60-day high in extreme Premium, creates a weekly MSS, and drops 8% over the next two months.',
-    counterexample: 'Price consolidates tightly for 10 days in the middle of a quarter—this is internal range rebalancing, not a quarterly shift.',
-    invalidationCriteria: 'Failure of weekly candle bodies to displace in the expected quarterly direction.',
+    bullishScenario: 'Counting backward 20, 40, and 60 trading days on EUR/USD highlights a 60-day range low near 1.0700 aligned with a Monthly Bullish OB. After sweeping 1.0700 and confirming a Weekly bullish MSS, price expands steadily toward the upper 60-day range high near 1.1350.',
+    bearishScenario: 'An index sweeps the top of its rolling 60-trading-day lookback in deep Premium at a Monthly Bearish FVG, confirms a Weekly MSS with displacement, and rotates toward the 60-day 50% midpoint and opposing range low.',
+    counterexample: 'Expecting a reversal strictly on a calendar-quarter turn while Daily price action remains mid-range inside its 20/40/60-day brackets with no MSS.',
+    invalidationCriteria: 'Failure of Weekly or Daily candle bodies to displace away from the 60-day extreme, closing instead beyond the HTF PD Array.',
     diagramType: 'top_down_matrix',
-    simplifiedExplanation: 'Every 90 days the institutional game resets. Know the quarterly calendar, and you will never be caught on the wrong side of the master trend.'
+    simplifiedExplanation: 'Count backward 20, 40, and 60 completed trading days on the Daily chart to see where true macro Premium, Discount, and liquidity sit—never confuse rolling trading days with fixed calendar dates.'
   },
   {
     id: 'lrlr_vs_hrlr',
     name: 'Low Resistance Liquidity Runs (LRLR) vs. High Resistance (HRLR)',
     category: 'liquidity',
-    shortDefinition: 'The core concept from Month 7 distinguishing between effortless, explosive price delivery (LRLR) and choppy, grindy price action impeded by opposing PD arrays (HRLR).',
+    shortDefinition: 'The core concept from Month 7 distinguishing between smoother directional delivery (LRLR) and choppy, grindy price action impeded by opposing PD arrays (HRLR).',
     source: {
       mentorship: 'ICT Core Content (2016-2017)',
       seriesOrMonth: 'Month 7 - Short Term Trading',
@@ -1730,7 +1730,7 @@ export const ictConcepts: ICTConcept[] = [
       'Price creates very clean, smooth swing highs (Equal Highs) during a previous session.',
       'Price sweeps a discount liquidity pool and shifts market structure with strong displacement.',
       'Between the entry level and the Equal Highs, there are NO active bearish Order Blocks or Breakers.',
-      'Price expands rapidly in 1 to 3 giant candles straight into the equal highs.'
+      'Price expands cleanly in consecutive directional candles toward the equal highs.'
     ],
     chartAnatomy: 'Characterized by large displacement candles with little to no overlapping wicks moving directly toward a prominent BSL or SSL line.',
     identificationRules: [
@@ -1754,8 +1754,8 @@ export const ictConcepts: ICTConcept[] = [
     advancedNuances: 'During an LRLR, price will frequently disrespect smaller lower-timeframe opposing FVGs, blowing straight through them as Inversions.',
     prerequisites: ['buy_side_liquidity', 'sell_side_liquidity', 'displacement_engine'],
     relatedConcepts: ['Market Maker Buy Model', 'Order Blocks', 'Liquidity Voids'],
-    bullishScenario: 'EUR/USD has perfectly equal highs at 1.0900 from Tuesday and Wednesday. On Thursday London Open, price sweeps the Asian low and forms a 5M MSS at 1.0840. The path to 1.0900 is completely open. Price prints 4 giant green 15M candles and reaches 1.0900 in under 90 minutes (+60 pips).',
-    bearishScenario: 'NQ has three identical swing lows at 19,500. At 09:30 AM open, price sweeps pre-market highs and violently dumps 200 points to 19,500 with zero green candles.',
+    bullishScenario: 'EUR/USD leaves clean equal highs at 1.0900 from Tuesday and Wednesday. On Thursday London Open, price sweeps the Asian low and confirms a 5M MSS at 1.0840 with no opposing blocks overhead, expanding along an unobstructed path toward 1.0900.',
+    bearishScenario: 'NQ leaves three equal swing lows near 19,500. After sweeping pre-market highs at the 09:30 AM NY open with bearish displacement, price expands cleanly toward the 19,500 equal lows along an unobstructed LRLR path.',
     counterexample: 'Price tries to rally toward a high, but hits a 4H Bearish OB, then a Daily Bearish FVG, pulling back 70% each time—this is an HRLR.',
     invalidationCriteria: 'Price failing to maintain expansion momentum and falling back into deep overlapping consolidation.',
     diagramType: 'liquidity_sweep',
@@ -1780,16 +1780,16 @@ export const ictConcepts: ICTConcept[] = [
       derivedInterpretation: 'Psychological round-number clustering reinforced by automated institutional matching engines and option strike spacing.'
     },
     explanationLadder: {
-      level1Child: 'Think of bus stops along a street at 00, 20, 50, and 80. The bus always stops at those exact stations.',
-      level2Beginner: 'Never place your stop or profit target at an arbitrary decimal. Big banks buy at 20 and 80, and take profits at 00 and 50.',
+      level1Child: 'Think of bus stops along a street at 00, 20, 50, and 80. Price reactions frequently cluster near those numbered increments.',
+      level2Beginner: 'Consider round-number tiers on the price ladder: 00, 20, 50, and 80 serve as common structural price-grid references alongside PD Arrays.',
       level3Trader: 'When bullish, look for an entry at the 20 level (institutional discount). When bearish, look for an entry at the 80 level (institutional premium).',
       level4Advanced: 'Combine the 00/20/50/80 levels with Fair Value Gaps. If an FVG 50% Consequent Encroachment lands exactly on an 80 or 50 level, it is institutional perfection.',
       level5ICTFramework: 'IPDA algorithms use institutional price tiers to programmatically execute sovereign and corporate cross-border currency conversion requests.',
-      whenItMatters: 'On every single Forex, Commodity, and Index trade when deciding where to place limit orders and profit targets.',
-      whenToIgnore: 'On illiquid, erratic crypto shitcoins with low institutional volume.'
+      whenItMatters: 'Across FX, Index, and Commodity charts as secondary price-scale context alongside validated PD Arrays.',
+      whenToIgnore: 'On illiquid, erratic low-volume instruments with wide spreads and fragmented pricing.'
     },
-    whyItExists: 'Institutional dealing desks and central banks require standardized pricing increments for liquidity clearing.',
-    problemItSolves: 'Eliminates the common retail tragedy of missing a take profit by 1 or 2 pips because the target was placed at an un-algorithmic price.',
+    whyItExists: 'Institutional dealing desks and central banks often transact around standardized round-number price tiers.',
+    problemItSolves: 'Helps avoid placing targets or limits on arbitrary decimals directly in front of or behind an obvious round-number tier where liquidity clusters.',
     howItForms: [
       'Price expands away from the Big Figure (00).',
       'It pauses and tests the 20 level (Institutional Accumulation).',
@@ -1804,22 +1804,22 @@ export const ictConcepts: ICTConcept[] = [
       'Anchor limit entries and profit targets directly to these institutional levels.'
     ],
     validCharacteristics: [
-      'Price cleanly rebalancing and stalling within 1-3 pips of the institutional number.',
+      'Price cleanly reacting or stalling near the round-number institutional level in alignment with an active PD Array.',
       'Alignment of an FVG or Order Block with an institutional level.'
     ],
     invalidCharacteristics: [
-      'Expecting price to respect arbitrary retail Fibonacci lines that ignore the institutional numbers.'
+      'Treating round numbers as standalone entry triggers without HTF bias, displacement, or FVG confirmation.'
     ],
     howICTUsesIt: 'Used as the final precision filter for placing limit orders, stop losses, and take-profit extractions.',
     commonMistakes: [
-      'Targeting 1.0898 instead of front-running the Big Figure at 1.0890 to 1.0895.',
-      'Ignoring how often price reverses within a few pips of the 80 or 20 level.'
+      'Targeting just past a Big Figure instead of accounting for spread and front-running near the 00 level.',
+      'Assuming a 20, 50, or 80 level must hold price without confirming displacement or market structure.'
     ],
     advancedNuances: 'In Gold (XAU/USD), the Big Figures are every $10 ($2600, $2610, $2620), and the mid figures are $5 ($2605, $2615).',
     prerequisites: ['market_mechanics_liquidity', 'fair_value_gap'],
     relatedConcepts: ['Bread and Butter Setup', 'Optimal Trade Entry', 'Equilibrium'],
-    bullishScenario: 'EUR/USD is bullish. Price pulls back from 1.0860 to 1.0820 (Institutional 20 level) inside a 15M Bullish FVG. Trader enters long at 1.0820 with stop at 1.0805. Price rejects 1.0820 cleanly and rallies to 1.0880 (Institutional 80 level) where 80% is closed (+60 pips).',
-    bearishScenario: 'GBP/USD is bearish. Price rallies into 1.2880 (Institutional 80 level) at 09:30 AM NY Open. Limit sell executes at 1.2880. Price drops to the 1.2820 level for an easy 60-pip delivery.',
+    bullishScenario: 'EUR/USD shows bullish HTF bias and pulls back from 1.0860 to 1.0820 (20 level) inside a 15M Bullish FVG; holding above 1.0805 invalidation, price expands toward the 1.0880 level and opposing liquidity.',
+    bearishScenario: 'GBP/USD turns lower from a 4H PD Array near 1.2880 (80 level) at 09:30 NY Open with bearish displacement, targeting the 1.2820 level and opposing sell-side liquidity.',
     counterexample: 'Placing a limit order at 1.08373 because of an arbitrary retail moving average line.',
     invalidationCriteria: 'Price slicing through the Big Figure with heavy displacement without any hesitation.',
     diagramType: 'top_down_matrix',
@@ -1829,7 +1829,7 @@ export const ictConcepts: ICTConcept[] = [
     id: 'mega_trades_framework',
     name: 'The ICT Mega-Trades Multi-Asset Architecture',
     category: 'models',
-    shortDefinition: 'The pinnacle macro model from Month 11: identifying multi-month institutional setups capturing 500 to 1,500+ pips across Currencies, Commodities, Stocks, and Bonds.',
+    shortDefinition: 'Macro position-trading synthesis from Month 11 pairing HTF Quarterly Shifts (20/40/60 trading-day lookbacks), commercial COT hedging context, sovereign yield spreads, and Monthly/Weekly PD Arrays.',
     source: {
       mentorship: 'ICT Core Content (2016-2017)',
       seriesOrMonth: 'Month 11 - Mega-Trades',
@@ -1839,52 +1839,51 @@ export const ictConcepts: ICTConcept[] = [
       lectureReference: 'Month 11 Lectures 1-4'
     },
     tripartiteView: {
-      ictTeaching: 'Michael teaches that Mega-Trades are the generational setups that appear 2 to 4 times per year when all four institutional pillars align: a 90-Day Quarterly Shift, extreme Commercial COT Hedging, sovereign yield divergence, and a pristine Monthly/Weekly PD Array reaction. A single Mega-Trade can define a trader\'s entire annual return.',
+      ictTeaching: 'Michael teaches that macro Mega-Trades arise infrequently when four higher-timeframe elements align: a 20/40/60 trading-day Quarterly Shift extreme, pronounced Commercial COT Hedging, sovereign yield divergence, and a clean Monthly/Weekly PD Array reaction.',
       observableMarketBehavior: 'Multi-month structural trends driven by fundamental balance-of-payments shifts, commodity supply/demand imbalances, or sovereign central bank rate cycles.',
-      derivedInterpretation: 'Macro global macro regime shift with high statistical persistence and minimal drawdown on higher timeframes.'
+      derivedInterpretation: 'Macro regime alignment pairing macro fundamentals and COT data with Monthly/Weekly PD-array invalidation.'
     },
     explanationLadder: {
-      level1Child: 'Catching a Mega-Trade is like boarding a high-speed express train that travels across the entire country with only two stops.',
-      level2Beginner: 'A Mega-Trade is a trade that you enter on the Weekly chart and hold for 3 to 6 months, capturing 500 to 1,000+ pips.',
-      level3Trader: 'You don\'t trade a Mega-Trade with a fixed lot size. You enter initial size, and as new Daily/Weekly Order Blocks form in the trend, you pyramid additional positions.',
-      level4Advanced: 'Mega-Trades require intermarket confirmation: US Treasury yields, Commodity COT, and the US Dollar Index must all point in the same direction.',
-      level5ICTFramework: 'IPDA executes a multi-month repricing program to bring a mispriced macro asset back to fair value or to liquidate an entire quarterly float.',
-      whenItMatters: 'When COT reports show commercial hedgers at 3-year extreme positions coinciding with a quarterly shift.',
-      whenToIgnore: 'For everyday day-trading or when markets are in late-stage parabolic exhaustion.'
+      level1Child: 'A Mega-Trade is like waiting until the season, tide, and wind all point the same direction before launching a long sea voyage.',
+      level2Beginner: 'A Mega-Trade is a macro swing studied on Monthly and Weekly charts across several months rather than an intraday scalp.',
+      level3Trader: 'Enter with disciplined initial risk, and consider scaling only from newly confirmed Daily or Weekly Order Blocks if structure keeps holding.',
+      level4Advanced: 'Mega-Trades cross-check intermarket context: US Treasury yields, Commercial COT extremes, and the US Dollar Index must align before expanding exposure.',
+      level5ICTFramework: 'IPDA executes a multi-month repricing leg between Monthly/Weekly PD Arrays and opposing open-float liquidity objectives.',
+      whenItMatters: 'When COT reports show commercial hedgers near multi-year extremes coinciding with a 60-day range boundary and Monthly/Weekly PD Array.',
+      whenToIgnore: 'For everyday intraday trading or when Monthly/Weekly price sits mid-range without intermarket alignment.'
     },
-    whyItExists: 'Sovereign and commercial macro capital moves slowly and deliberately over multi-month horizons.',
-    problemItSolves: 'Frees experienced traders from the daily screen addiction by providing generational wealth-building setups that require only 15 minutes of chart review per week.',
+    whyItExists: 'Sovereign and commercial macro capital adjusts over multi-month horizons rather than 5-minute charts.',
+    problemItSolves: 'Replaces over-trading low timeframes by synthesizing COT, sovereign yields, seasonal tendencies, and Weekly/Monthly PD Arrays into clear higher-timeframe bias.',
     howItForms: [
-      'Commercial COT reaches multi-year net position extreme.',
-      'A 90-Day Quarterly Shift date arrives (e.g., October start of Q4).',
-      'Price sweeps a multi-month liquidity pool into a Monthly Order Block or Breaker.',
-      'Weekly chart produces an explosive displacement candle and MSS.',
-      'Position is entered on the first Weekly FVG and held through subsequent months.'
+      'Commercial COT approaches multi-year net positioning extremes.',
+      'Price tags a 20/40/60 trading-day Quarterly Shift boundary into a Monthly Order Block or Breaker.',
+      'Weekly chart prints clear displacement and Market Structure Shift.',
+      'Pullback into the Weekly FVG/OB anchors risk beneath the Weekly/Monthly invalidation extreme.'
     ],
-    chartAnatomy: 'Monthly and Weekly charts with multi-hundred pip expansion legs annotated with pyramiding entry blocks.',
+    chartAnatomy: 'Monthly and Weekly charts mapping multi-month expansion legs between HTF PD Arrays and opposing macro liquidity pools.',
     identificationRules: [
-      'Monitor CFTC COT reports for commercial extreme net positions.',
-      'Verify 30-year seasonal tendency support for the current month.',
-      'Identify a Monthly PD Array acting as the macro launchpad.',
-      'Confirm weekly Market Structure Shift and enter on weekly FVG.'
+      'Monitor CFTC COT reports for commercial net positioning context.',
+      'Verify 30-year seasonal tendency context for the current window.',
+      'Identify a Monthly or Weekly PD Array at a 60-trading-day extreme.',
+      'Confirm a Weekly Market Structure Shift with body close before acting.'
     ],
     validCharacteristics: [
-      'Unanimous alignment of COT, Quarterly Shift, Yields, and Monthly PD Array.',
-      'Weekly candle bodies continually respecting newly formed Weekly Order Blocks.'
+      'Alignment across COT context, 20/40/60-day range boundaries, Yields, and Monthly PD Array.',
+      'Weekly candle bodies respecting newly formed Weekly Order Blocks.'
     ],
     invalidCharacteristics: [
       'Conflicting intermarket signals (e.g., yields disagreeing with currency direction).'
     ],
-    howICTUsesIt: 'Used to build generational wealth and produce life-changing portfolio expansions.',
+    howICTUsesIt: 'Synthesizes Top-Down macro analysis from Monthly/Weekly narrative down to Daily/Weekly PD-array management.',
     commonMistakes: [
-      'Closing the trade after 50 pips out of fear instead of letting the multi-month macro run unfold.',
-      'Over-leveraging the initial entry instead of scaling in as the trend proves itself.'
+      'Abandoning a multi-month macro thesis over normal intraday noise—or conversely refusing to exit when Weekly invalidation breaks.',
+      'Over-leveraging the initial entry instead of respecting Monthly/Weekly stop distances.'
     ],
-    advancedNuances: 'Pyramiding must only be done from newly confirmed Weekly Order Blocks, never on lower-timeframe impulse entries.',
+    advancedNuances: 'Scaling positions must only be evaluated at newly confirmed Weekly Order Blocks with clear stop adjustments, never chased mid-swing.',
     prerequisites: ['quarterly_shifts_ipda', 'interest_rate_triad', 'market_mechanics_liquidity'],
     relatedConcepts: ['Position Trading', 'Commercial COT Hedging', 'Top-Down Analysis'],
-    bullishScenario: 'Commercials reach record net-long in Crude Oil in December. In January (Q1 shift), Oil sweeps multi-year lows at $65 and rejects from a Monthly Bullish Breaker. Weekly MSS confirms at $72. Trader enters long and pyramids at $78 and $84. Oil expands to $105 over 5 months (+4,000 ticks).',
-    bearishScenario: 'Commercials hit record net-short in GBP/USD while US 10-Year yields breakout. Cable rejects Monthly Bearish OB at 1.3400. Over the next 4 months, GBP/USD plunges 1,200 pips to 1.2200.',
+    bullishScenario: 'Commercial COT reaches a deep net-long extreme in Crude Oil as price sweeps multi-year lows into a Monthly Bullish Breaker inside a 60-trading-day Discount. A Weekly MSS confirms upside delivery toward opposing Monthly BSL, invalidated on a close below the Monthly Breaker.',
+    bearishScenario: 'Commercial COT builds heavy net-short exposure in GBP/USD while US Treasury yields break higher. Price rejects a Monthly Bearish OB near 1.3400, confirms a Weekly MSS, and expands across months toward opposing Monthly SSL near 1.2200.',
     counterexample: 'Entering a "swing" trade based only on a 15-minute chart pattern and calling it a macro trade.',
     invalidationCriteria: 'Loss and full weekly candle body close through the Monthly PD Array origin.',
     diagramType: 'top_down_matrix',
@@ -1892,66 +1891,66 @@ export const ictConcepts: ICTConcept[] = [
   },
   {
     id: 'from_vision_to_execution',
-    name: 'From Vision to Execution: The 2026 Core Protocol',
+    name: 'Top-Down Context to Execution (ERL & IRL)',
     category: 'models',
-    shortDefinition: 'The foundational 2026 mental and mechanical framework where market narrative, draw on liquidity, and entry timing are mathematically projected before taking order entry.',
+    shortDefinition: 'Top-down framework connecting Higher Timeframe External and Internal Range Liquidity (ERL <-> IRL) narrative to a separate Lower Timeframe sweep, displacement MSS, and FVG entry trigger.',
     source: {
-      mentorship: '2026 ICT Smart Money Concepts Lectures',
-      seriesOrMonth: '2026 Master Series',
+      mentorship: 'ICT Top-Down Execution & Blueprint Series',
+      seriesOrMonth: 'Top-Down ERL / IRL & Execution Model',
       approximateDate: '2026',
-      originalTerminology: 'From Vision To Execution & The Trinity Rule',
+      originalTerminology: 'Complete Top-Down Model & Execution Blueprint',
       conceptStatus: 'Advanced Execution',
-      lectureReference: 'From Vision To Execution & How New Students Should Start (Parts 1 & 2)'
+      lectureReference: 'The Complete ICT Top-Down Model and Execution Blueprint'
     },
     tripartiteView: {
-      ictTeaching: 'Michael teaches that amateur execution without a prior vision is gambling. The trader must project the exact algorithmic pathway: where liquidity rests, what PD Array will absorb the manipulation, and what macro window will deliver the expansion. Trading only occurs when Time, Price, and Narrative achieve 100% mutual alignment.',
-      observableMarketBehavior: 'Algorithmic quotation does not wander randomly. Price moves from imbalances (FVGs) to resting liquidity pools (BSL/SSL) within standardized macro windows (08:30, 09:50, 10:50, 11:50, 13:30, 15:00).',
-      derivedInterpretation: 'Structured three-tier confirmation protocol eliminating discretionary impulsivity through rule-gated trade sequencing.'
+      ictTeaching: 'Michael teaches that higher-timeframe narrative (ERL <-> IRL dealing range context) must remain strictly separate from lower-timeframe execution triggers: HTF shows where liquidity sits, while LTF confirms whether sweep, displacement, and an FVG actually print.',
+      observableMarketBehavior: 'Price alternates between External Range Liquidity (swing highs/lows) and Internal Range Liquidity (FVGs inside the dealing range) across Weekly/Daily/4H timeframes, while 5M/1M charts resolve exact sweep and displacement entries.',
+      derivedInterpretation: 'Rule-gated top-down cascade: never enter solely because price touches an HTF level; skip the setup if the lower-timeframe sweep, MSS, and FVG trigger never appear.'
     },
     explanationLadder: {
-      level1Child: 'Before an architect builds a house, they draw every room on paper. "From Vision to Execution" means you draw the winning path on your chart before you press any button.',
-      level2Beginner: 'Never take a trade just because a green candle is moving fast. You must have three questions answered: Why is price moving (Narrative)? Where will it react (Price/PD Array)? When is it allowed to move (Time/Macro)?',
-      level3Trader: 'Execute only when HTF context (e.g. Daily FVG reaction), LTF structure (1M/5M Market Structure Shift with displacement), and an active Macro window (e.g. 09:50 - 10:10 AM ET) align simultaneously.',
-      level4Advanced: 'The 2026 protocol requires multi-timeframe nesting: 15-minute narrative framing, 5-minute PD array selection, and 1-minute execution on either the FVG boundary or 50% Consequent Encroachment.',
-      level5ICTFramework: 'IPDA requires time-based trigger gates. When an economic calendar catalyst activates IPDA, price delivers systematically toward the predetermined open float pool.',
-      whenItMatters: 'Every single trading day during the New York morning session (09:30 - 11:00 AM ET) and afternoon session (13:30 - 15:30 PM ET).',
-      whenToIgnore: 'Never. Taking an execution without a clear vision violates core ICT risk protocols.'
+      level1Child: 'First read the big map (HTF ERL and IRL) to see where price is traveling; then wait on the small street chart (LTF) for a clear sweep and displacement before stepping in.',
+      level2Beginner: 'Separate Higher Timeframe bias from your Lower Timeframe entry trigger. Even when price taps a Daily FVG (IRL) or sweeps a Weekly high (ERL), wait for a 1M/5M sweep + MSS + FVG.',
+      level3Trader: 'Map the HTF dealing range between ERL (old highs/lows) and IRL (opposing FVG/OB). Only look for LTF entries inside active Killzones when LTF displacement confirms the HTF premise.',
+      level4Advanced: 'Cascade cleanly across tiers: Weekly/Daily ERL <-> IRL context, 4H/1H/15M liquidity event and PD-array location, and 5M/1M sweep, MSS, and FVG/CE entry with stop at invalidation.',
+      level5ICTFramework: 'IPDA delivers from ERL (external swing extremes) to IRL (internal imbalances) and back; top-down execution validates HTF location through LTF displacement.',
+      whenItMatters: 'During London and New York Killzones when price reaches a pre-mapped HTF ERL or IRL objective.',
+      whenToIgnore: 'Skip setups when price sits mid-range with no HTF ERL/IRL touch—or when price reaches the HTF level without forming an LTF trigger.'
     },
-    whyItExists: 'Human emotion leads to reactive trading, chasing green candles, and revenge trading. A systematic vision precedes consistent execution.',
-    problemItSolves: 'Cures premature entries, FOMO, over-trading, and catastrophic drawdown by enforcing a strict pre-flight confirmation checklist.',
+    whyItExists: 'Separates higher-timeframe market narrative from lower-timeframe entry confirmation so traders do not enter blindly on touch.',
+    problemItSolves: 'Prevents premature entries at HTF PD Arrays where no LTF displacement has confirmed that price is actually rejecting.',
     howItForms: [
-      'Step 1: Identify the Higher Timeframe Draw on Liquidity (e.g., Previous Day High or unmitigated 1H FVG).',
-      'Step 2: Map pre-market liquidity boundaries (Asian High/Low, London High/Low, NDOG 50% CE).',
-      'Step 3: Wait for session open (09:30 ET) and observe the Judas Swing sweep of liquidity.',
-      'Step 4: Confirm 1M or 5M Market Structure Shift with displacement leaving a clean Fair Value Gap during the 09:50 - 10:10 AM Macro.',
-      'Step 5: Execute limit order at FVG boundary with stop loss safely anchored behind the structural sweep extreme.'
+      'Step 1 (HTF Context): Map External Range Liquidity (ERL highs/lows) and Internal Range Liquidity (IRL FVGs/OBs) on Daily/4H.',
+      'Step 2 (Pre-Session Framing): Mark 1H/15M Asian/London liquidity and NDOG boundaries.',
+      'Step 3 (Location Test): Wait for price to tap an HTF IRL imbalance or sweep an HTF ERL boundary during a Killzone.',
+      'Step 4 (LTF Trigger): Confirm a 5M/1M sweep followed by displacement MSS and a clean FVG.',
+      'Step 5 (Invalidation): Place risk beyond the LTF sweep extreme; stand aside completely if no LTF trigger forms.'
     ],
-    chartAnatomy: 'A sequence showing HTF DOL target, pre-market Asian/London range sweep, 09:30 Judas swing, 09:50 macro displacement, and clean FVG retest leading to rapid target reach.',
+    chartAnatomy: 'Dual-tier schematic contrasting (1) HTF ERL <-> IRL dealing range context on the left with (2) LTF sweep, displacement MSS, FVG retest, and sweep-extreme invalidation on the right.',
     identificationRules: [
-      'Narrative must be defined before 09:30 AM ET open.',
-      'Time must match an active Macro Window (09:50-10:10, 10:50-11:10, 13:30-14:00, 15:00-15:30).',
-      'Price must be entering an undiscounted/unmitigated institutional PD Array.',
-      'Displacement must be verified by full candle bodies, not mere wicks.'
+      'Keep HTF ERL/IRL narrative separate from the LTF entry trigger.',
+      'Time must align with an active Killzone or Macro window.',
+      'Price must test a clearly mapped HTF ERL extreme or IRL PD Array.',
+      'LTF must confirm with full-body displacement MSS and an FVG—otherwise skip the setup.'
     ],
     validCharacteristics: [
-      'All three components (Time, Price, Narrative) in unanimous agreement.',
-      'Clear, uncontested Draw on Liquidity with resting stop orders.'
+      'Clean alignment of HTF ERL/IRL context, active session Killzone, and LTF sweep + MSS + FVG trigger.',
+      'Explicit invalidation anchored beyond the LTF sweep origin.'
     ],
     invalidCharacteristics: [
-      'Entering mid-range without any HTF PD Array reaction.',
-      'Entering during the 12:10 - 13:15 PM lunch hour dead zone.'
+      'Entering mid-range without any HTF ERL/IRL reaction.',
+      'Clicking market orders at an HTF zone without waiting for LTF displacement confirmation.'
     ],
-    howICTUsesIt: 'The foundational master protocol taught to all 2026 students to bridge the gap between theoretical knowledge and profitable live execution.',
+    howICTUsesIt: 'Establishes the complete top-down workflow linking Macro/HTF liquidity targets with precise 5M/1M execution rules.',
     commonMistakes: [
-      'Focusing only on the entry pattern (FVG) while completely ignoring whether time or narrative support the move.',
-      'Changing narrative mid-trade when lower-timeframe pullbacks occur.'
+      'Treating HTF narrative alone as an entry signal without LTF sweep + MSS + FVG confirmation.',
+      'Forcing a trade when the LTF chart chops straight through the HTF zone without shifting structure.'
     ],
-    advancedNuances: 'If the narrative is bullish but price creates a lower low during 09:50 AM macro, check if it just swept NDOG 50% CE before abandoning the vision.',
+    advancedNuances: 'If price enters a Daily IRL FVG but keeps breaking LTF lows without a 1M/5M MSS, the top-down rule protects capital by keeping you out until genuine displacement prints.',
     prerequisites: ['market_mechanics_liquidity', 'fair_value_gap', 'killzones_sessions'],
-    relatedConcepts: ['The Trinity Rule', '09:50 AM Macro', 'New Day Opening Gap', 'Judas Swing'],
-    bullishScenario: 'NQ sweeps London low at 09:34 AM into a Daily Bullish FVG. At 09:52 AM, a 1-minute MSS breaks the 09:40 high with displacement leaving a 4-point FVG. Trader enters long at the FVG with stop below 09:34 low. Price expands into Previous Day High (+85 points) by 10:45 AM.',
-    bearishScenario: 'ES sweeps Asian High at 08:30 news into a 4H Bearish Breaker. At 09:55 AM, price displaces downward through pre-market lows. Trader enters short on 5M FVG retest targeting the London Low (+32 points).',
-    counterexample: 'Clicking buy at 09:30:15 AM because the 1-minute candle looks strong green without any liquidity sweep or PD Array confluence.',
+    relatedConcepts: ['Top-Down Analysis', 'ERL vs IRL', 'New Day Opening Gap', 'Judas Swing'],
+    bullishScenario: 'Daily HTF context targets overhead ERL (Previous Day High) after dipping into an HTF IRL FVG. During 09:50 NY time, the 1M chart sweeps an LTF low, displaces upward with an MSS and bullish FVG, and retests the gap with invalidation below the 09:34 sweep low toward PDH.',
+    bearishScenario: 'Weekly/4H context targets lower ERL after sweeping an HTF high. In NY AM, price forms a 5M bearish MSS and FVG after sweeping pre-market highs, expanding lower toward the London Low with invalidation above the sweep high.',
+    counterexample: 'Clicking buy immediately when price reaches a 4H FVG without waiting for a 5M/1M sweep or displacement MSS—price continues straight through the gap.',
     invalidationCriteria: 'Candle bodies closing through the invalidation level of the HTF PD Array.',
     diagramType: 'po3_amd',
     simplifiedExplanation: 'Plan the journey before you board the bus: know why the market is moving, where it will turn, and enter only when the clock strikes the macro window.'
@@ -2013,7 +2012,7 @@ export const ictConcepts: ICTConcept[] = [
     advancedNuances: 'If price tags the 1.618 extension during the 09:50 AM macro and forms a volume imbalance, expect an intraday retracement back into the 1.0 dealing range high before the afternoon resumption.',
     prerequisites: ['market_mechanics_liquidity', 'inverse_fair_value_gap', 'propulsion_block'],
     relatedConcepts: ['Dealing Range', 'Fibonacci Extensions', 'Inversion FVG', 'Propulsion Block'],
-    bullishScenario: 'NQ breaks ATH at 19,500 after a 300-point consolidation between 19,200 and 19,500. Trader anchors Fib from 19,500 down to 19,200. The 1.272 extension sits at 19,581 and 1.618 sits at 19,685. NQ pulls back to an Inversion FVG at 19,510 during the 09:50 macro, bounces aggressively, and hits 19,685 (+175 pts) into the 10:50 AM macro.',
+    bullishScenario: 'NQ breaks above its prior all-time high near 19,500 after consolidating between 19,200 and 19,500. Freezing the range from 19,500 to 19,200 sets 1.272 and 1.618 projection references at 19,581 and 19,685; an IFVG pullback near 19,510 holds above breakout support toward the projected 1.618 zone, invalidated on a close back below 19,500.',
     bearishScenario: 'Not applicable for initiating fresh shorts at ATH; used only to anticipate the exhaustion point where longs must be liquidated.',
     counterexample: 'Drawing Fibonacci extensions from random 15-second wicks and expecting the entire market to respect them.',
     invalidationCriteria: 'A full Daily candle body close back below the prior historical swing high.',
@@ -2064,7 +2063,7 @@ export const ictConcepts: ICTConcept[] = [
     ],
     validCharacteristics: [
       'Candle wicks penetrate into the NDOG/NWOG but candle bodies close outside the 50% CE line.',
-      'Immediate explosive displacement away from the gap during a macro window.'
+      'Immediate, clear displacement away from the gap during a macro window.'
     ],
     invalidCharacteristics: [
       'Candle bodies slicing completely through the entire gap without pausing (indicating high resistance or invalid gap context).'
@@ -2074,10 +2073,10 @@ export const ictConcepts: ICTConcept[] = [
       'Erasing the gap just because overnight Asian or London trading printed candles inside it (the algorithm still remembers the gap boundaries).',
       'Confusing a regular 1-minute FVG with an inter-session NDOG.'
     ],
-    advancedNuances: 'When price opens inside an NDOG at 09:30 AM, the initial move almost always sweeps the nearest boundary of the gap before expanding toward the opposite side.',
+    advancedNuances: 'When price opens inside an NDOG at 09:30 AM, the initial move frequently tests the nearest boundary or 50% midpoint of the gap before directional expansion.',
     prerequisites: ['fair_value_gap', 'consequent_encroachment', 'killzones_sessions'],
     relatedConcepts: ['New Week Opening Gap', 'Consequent Encroachment', '09:30 Judas Swing', 'CSoD'],
-    bullishScenario: 'NQ prints an NDOG between 19,400 (close) and 19,440 (open). 50% CE is 19,420. At 09:32 AM, the open dumps 30 points, wicking down to 19,418 but closing its 1-minute body at 19,425 above the 50% CE. A bullish FVG forms at 09:35 AM. Long entry is taken targeting Previous Day High (+75 points).',
+    bullishScenario: 'An NDOG forms between 19,400 (close) and 19,440 (open), setting a 50% midpoint at 19,420. After 09:30 NY time, price dips by wick to 19,418, closes back above the 19,420 midpoint, forms a bullish FVG, and expands toward Previous Day High while close-below-gap invalidates the idea.',
     bearishScenario: 'ES rallies at 09:30 into the 50% CE of an NWOG from two weeks ago at 5,520. Candle bodies fail to close above 5,520. A 5M bearish displacement candle breaks down at 09:45 AM. Trader enters short targeting Asian Low.',
     counterexample: 'Marking a gap between two random intraday 5-minute candles and calling it an NDOG.',
     invalidationCriteria: 'Full candle bodies closing and sustaining on the opposite side of the gap during expansion.',
@@ -2105,7 +2104,7 @@ export const ictConcepts: ICTConcept[] = [
     explanationLadder: {
       level1Child: 'Imagine climbing an escalator going up. Suddenly, someone flips the switch and the escalator instantly moves down. That moment the switch flips is the Changing State of Delivery.',
       level2Beginner: 'Before price breaks a major swing low, it gives an earlier clue: a down candle closes below the starting price (open) of the last up candle. That tells you the buyers have lost control.',
-      level3Trader: 'CSoD allows you to anticipate an MSS rather than reacting after a large displacement has already consumed 30 points of risk. It marks the flip from BISI to SIBI.',
+      level3Trader: 'CSoD allows you to anticipate an MSS earlier—before wider displacement has already consumed most of the available range—marking the flip from BISI to SIBI.',
       level4Advanced: 'Combine CSoD with an NDOG or HTF PD Array: when price hits an HTF Bearish OB and prints a 1-minute CSoD, you can enter with a tight stop before the 5-minute MSS even forms.',
       level5ICTFramework: 'IPDA algorithmically changes state from premium repricing to discount repricing. The open of the violated candle becomes the institutional mitigation threshold.',
       whenItMatters: 'At major liquidity sweeps, HTF PD Array touches, and during the 09:30 - 10:00 AM opening balance phase.',
@@ -2141,7 +2140,7 @@ export const ictConcepts: ICTConcept[] = [
     advancedNuances: 'When a CSoD occurs directly inside an NDOG or NWOG Consequent Encroachment, it has the highest statistical continuation probability.',
     prerequisites: ['market_mechanics_liquidity', 'fair_value_gap', 'market_structure_shift'],
     relatedConcepts: ['Market Structure Shift (MSS)', 'Change of Character (CHoCH)', 'BISI / SIBI', 'NDOG'],
-    bullishScenario: 'NQ drops into London low at 09:33 AM. At 09:36 AM, a strong 1-minute green candle forms and its body closes cleanly above the open of the last down-candle at 19,450. CSoD is confirmed. Long entered at 19,451 with stop at 19,442. Price rallies 60 points.',
+    bullishScenario: 'NQ dips into the London low at 09:33 AM NY time, then prints a 1-minute bullish candle whose body closes cleanly above the opening price of the prior down-close run near 19,450 (confirming CSoD). Retest of that flipped open holds with invalidation below the 19,442 sweep low toward overhead liquidity.',
     bearishScenario: 'ES rallies into Previous Day High at 10:02 AM. At 10:05 AM, a red candle closes below the 5,510 open of the impulse candle. CSoD confirms sell-side delivery. Trader shorts at 5,510 targeting Asian low.',
     counterexample: 'A candle wicking below the open but closing back inside the candle body, followed by immediate continuation.',
     invalidationCriteria: 'Price immediately reclaiming the swing extreme of the reversal move.',
@@ -2152,7 +2151,7 @@ export const ictConcepts: ICTConcept[] = [
     id: 'lunch_and_afternoon_macros_2026',
     name: 'The 2026 Intraday Macro Continuum (Lunch Macro 11:50, Afternoon 13:30 & Final Hour ES)',
     category: 'time_sessions',
-    shortDefinition: 'The systematic framework for navigating the 11:50-12:10 Lunch Macro, avoiding the 12:10-13:15 retail graveyard, and trading the 13:30 PM acceleration and Final Hour settlement tape.',
+    shortDefinition: 'Structured schedule for navigating the 11:50–12:10 NY Lunch Macro, standing aside during the choppy 12:10–13:15 midday consolidation, and observing the 13:30–14:00 Afternoon Macro and 15:00–16:00 Final Hour tape.',
     source: {
       mentorship: '2026 ICT Smart Money Concepts Lectures',
       seriesOrMonth: '2026 Live Tape Reading',
@@ -2184,7 +2183,7 @@ export const ictConcepts: ICTConcept[] = [
       '13:30 - 14:00 PM ET: Watch for displacement breaking the lunch range and enter on a 1M/5M FVG retest.',
       '15:00 - 15:30 PM ET: Execute the Final Hour tape reading setup aligned with the required Daily candle close.'
     ],
-    chartAnatomy: 'Intraday chart displaying the distinct colored session blocks: AM Session, Lunch Graveyard, PM Acceleration Macro, and Final Hour Settlement Run.',
+    chartAnatomy: 'Intraday chart displaying distinct America/New_York time blocks: AM Session, Midday Consolidation (12:10–13:15), 13:30 Afternoon Macro, and 15:00–16:00 Final Hour.',
     identificationRules: [
       'Strict adherence to the clock: set alarms for 11:50, 12:10, 13:30, 15:00 ET.',
       'Lunch range must be clearly mapped before trading the 13:30 macro.',
@@ -2206,9 +2205,9 @@ export const ictConcepts: ICTConcept[] = [
     advancedNuances: 'On Federal Reserve FOMC days, the entire morning and lunch schedule is suspended; the only tradeable macro of the day is the 14:30 - 15:15 PM post-press-conference run.',
     prerequisites: ['killzones_sessions', 'po3_amd', 'market_structure_shift'],
     relatedConcepts: ['New York PM Session', 'Lunch Macro', 'Daily Candle Profiles', 'Settlement Hour'],
-    bullishScenario: 'NQ trends up in the morning, then consolidates between 19,480 and 19,510 during lunch. At 13:32 PM, price dips to 19,475 sweeping lunch low into an NDOG CE, then prints a 5M displacement candle to 19,520. Long entered at 19,512 FVG. NQ expands to 19,590 into the 15:00-15:30 PM settlement macro (+78 points).',
-    bearishScenario: 'ES rejects HTF 4H Bearish FVG in the morning. At 13:35 PM, the PM macro breaks below the lunch consolidation floor. Trader shorts the 1M FVG at 13:40 PM, riding the move down into the 15:15 PM settlement low (+25 points).',
-    counterexample: 'Taking 8 trades back-and-forth between 12:20 PM and 12:50 PM ET and losing 40 points in chop.',
+    bullishScenario: 'NQ trends higher in the morning, then consolidates between 19,480 and 19,510 during lunch. At 13:32 NY, price dips to 19,475 sweeping the lunch low into an NDOG CE, prints a 5M bullish displacement candle above 19,520, and expands from the 19,512 FVG toward the 19,590 settlement zone.',
+    bearishScenario: 'ES rejects an HTF 4H Bearish FVG in the morning and ranges through lunch. At 13:35 NY, the Afternoon Macro displaces below the lunch consolidation low, retesting a 1M bearish FVG toward the 15:15 NY settlement low.',
+    counterexample: 'Taking multiple impulsive trades back and forth between 12:20 and 12:50 NY during low-follow-through midday chop.',
     invalidationCriteria: 'Trading inside lunch hours or exceeding the daily risk allotment.',
     diagramType: 'session_timeline',
     simplifiedExplanation: 'Treat trading like a professional job: work the morning rush, take a real lunch break, come back for the 13:30 PM afternoon wave, and read the tape into the closing bell.'
@@ -2234,20 +2233,20 @@ export const ictConcepts: ICTConcept[] = [
     explanationLadder: {
       level1Child: 'Before a hurricane arrives, the sea gets rough and choppy with big waves going every which way. That is what the market does the day before a giant news announcement.',
       level2Beginner: 'On the Thursday before NFP (first Friday of the month), the market does not want to run far. It moves slowly and chops up traders. Expect hard conditions and do not expect big trends.',
-      level3Trader: 'Identify whether the market is in a Low Resistance Liquidity Run (LRLR - clean one-way displacement) or High Resistance Liquidity Run (HRLR - choppy, dense opposing blocks). If HRLR, reduce target size to 10-15 points on NQ and trail aggressively.',
-      level4Advanced: 'During Seek and Destroy events (Jackson Hole, FOMC), the algorithm sweeps both sides of the initial balance. The only model-based entry is waiting for the day after the speech, when the market reverts to clean LRLR.',
+      level3Trader: 'Identify whether the market is in a Low Resistance Liquidity Run (LRLR - clean one-way displacement) or High Resistance Liquidity Run (HRLR - choppy, dense opposing blocks). If HRLR, scale down position size, widen invalidation awareness, or stand aside until post-release structure clarifies.',
+      level4Advanced: 'During Seek and Destroy events (Jackson Hole, FOMC), the algorithm sweeps both sides of the initial balance. A cleaner structural read often develops after the release once spreads normalize.',
       level5ICTFramework: 'IPDA holds price inside a statistical clearing corridor while awaiting the macroeconomic data input, preventing capital commitment before the fundamental repricing mandate.',
       whenItMatters: 'Every NFP week (specifically Thursday), FOMC statement days, and major central banker symposia (Jackson Hole).',
       whenToIgnore: 'Normal trend days with clean economic calendar schedules.'
     },
-    whyItExists: 'Institutional algorithms must avoid accumulating directional directional imbalances ahead of massive volatility events.',
-    problemItSolves: 'Protects trading accounts from the single most common cause of prop firm evaluation failures: blowing up in high-resistance event chop.',
+    whyItExists: 'Institutional algorithms must avoid accumulating directional imbalances ahead of massive volatility events.',
+    problemItSolves: 'Helps protect capital from oversized drawdowns and whipsaws caused by widened spreads and overlapping HRLR swings around scheduled news.',
     howItForms: [
-      'Check economic calendar: verify that tomorrow is NFP or this afternoon is FOMC/Jackson Hole.',
-      'Observe pre-market price action: candle bodies are small, wicks are long on both sides, and displacement candles fail to follow through.',
-      'Classify market environment as High Resistance Liquidity Run (HRLR).',
-      'Decision A (Recommended): Close terminal and paper-trade only.',
-      'Decision B: Reduce risk by 75%, trade 1 Micro contract (MNQ), take 10-15 point quick targets, and set a hard maximum 1-loss rule for the day.'
+      'Check the official economic calendar to identify upcoming NFP, CPI, FOMC, or central-bank events.',
+      'Observe pre-market price action: candle bodies remain small, wicks extend on both sides, and breaks fail to follow through.',
+      'Classify the market environment as High Resistance Liquidity Run (HRLR).',
+      'Default response: step aside, review structure without committing risk, or practice on replay.',
+      'If participating under strict risk rules, reduce size sharply using micro contracts (MNQ/MES), verify spread widening, and cap daily losses.'
     ],
     chartAnatomy: 'A messy, choppy chart showing multiple overlapping consolidation boxes, long wicks sweeping highs and lows without follow-through, labeled "HRLR - High Resistance Liquidity Run".',
     identificationRules: [
@@ -2257,10 +2256,10 @@ export const ictConcepts: ICTConcept[] = [
     ],
     validCharacteristics: [
       'Accepting the choppy reality and strictly preserving capital.',
-      'Using micro contracts (MNQ/MES) to keep dollar risk under $50.'
+      'Using micro contracts (MNQ/MES) or standing aside when spreads widen and follow-through stalls.'
     ],
     invalidCharacteristics: [
-      'Using standard lot sizes and expecting a 100-point trend run on NFP Thursday.',
+      'Using standard full-size contracts and expecting effortless trend expansion during pre-event HRLR conditions.',
       'Adding to losing positions as price wicks against you.'
     ],
     howICTUsesIt: 'ICT explicitly uses these days to demonstrate market maker withholding and teaches students that patience and capital preservation are their greatest assets.',
@@ -2268,12 +2267,12 @@ export const ictConcepts: ICTConcept[] = [
       'Assuming every day will offer an easy 2022 mentorship model setup.',
       'Revenge trading after getting stopped out by a double-sided Seek & Destroy sweep.'
     ],
-    advancedNuances: 'The day following an NFP Thursday or FOMC speech frequently produces the cleanest Low Resistance Liquidity Run (LRLR) of the entire month—being patient guarantees you have capital to trade it.',
+    advancedNuances: 'Following a high-impact release like FOMC or NFP, clearer directional delivery often emerges once spreads normalize—stepping aside during pre-event chop preserves capital for cleaner post-release structure.',
     prerequisites: ['market_mechanics_liquidity', 'low_resistance_liquidity_runs', 'killzones_sessions'],
     relatedConcepts: ['LRLR vs HRLR', 'Seek and Destroy Profile', 'NFP Thursday', 'Micro Contracts MNQ'],
-    bullishScenario: 'Trader recognizes NFP Thursday. Instead of trading 4 NQ contracts, trader executes 1 MNQ micro contract on a small 10-point scalp off London low, banks +$30, and shuts down the computer by 10:15 AM with account 100% intact.',
-    bearishScenario: 'Trader recognizes FOMC at 14:00 PM. Morning ES price action is trapped in a 6-point range with alternating wicks. Trader steps aside completely, waits for Friday morning post-announcement, and catches a clean 40-point LRLR trend.',
-    counterexample: 'Trading 5 NQ contracts on NFP Thursday at 11:30 AM, getting whipped on both sides, and blowing a $50,000 prop firm evaluation.',
+    bullishScenario: 'Ahead of Friday NFP, Thursday price action prints overlapping wicks around Asian lows without displacement. A trader cuts risk to minimal micro sizing on a brief structural test to a nearby internal pool and stops early rather than forcing trend targets.',
+    bearishScenario: 'On an FOMC announcement day, morning index price action remains trapped in a tight overlapping range with alternating sweeps. The trader stands aside through the release window and evaluates the cleaner directional LRLR structure in the post-event session.',
+    counterexample: 'Taking oversized full-contract positions ahead of a scheduled macro release and absorbing two-sided slippage across widened spreads.',
     invalidationCriteria: 'Exceeding 0.25% risk or taking multiple discretionary trades in choppy market regimes.',
     diagramType: 'liquidity_sweep',
     simplifiedExplanation: 'When storm flags are raised before a hurricane, smart sailors stay in the harbor. On event-related sessions and FOMC days, preserve your cash and let the amateurs get washed away.'

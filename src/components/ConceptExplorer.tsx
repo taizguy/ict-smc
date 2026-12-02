@@ -28,7 +28,6 @@ import {
   ShieldCheck,
   Flame,
   Info,
-  CornerDownRight,
   Compass,
   ArrowRight
 } from 'lucide-react';
@@ -38,14 +37,13 @@ import { SEO } from './SEO';
 import { ContextualInternalLinker } from './ContextualInternalLinker';
 import { 
   GLOSSARY_CATEGORIES, 
-  DEEP_SUB_CONCEPTS, 
+  GLOSSARY_SUBCONCEPT_REDIRECTS,
   getCategoryBySlugOrId, 
   getConceptBySlugOrId, 
   getDeepSubConceptBySlug, 
   getGlossaryRootPath,
   getGlossaryCategoryPath,
   getGlossaryConceptPath,
-  getGlossarySubConceptPath,
   DeepSubConceptInfo
 } from '../utils/glossaryRoutes';
 
@@ -136,15 +134,6 @@ export const ConceptExplorer: React.FC<ConceptExplorerProps> = ({
     ...GLOSSARY_CATEGORIES.map(c => ({ id: c.id, slug: c.slug, label: c.name.split('&')[0].trim() }))
   ];
 
-  // Available deep sub-concepts for the current category or selected concept
-  const availableSubConcepts = DEEP_SUB_CONCEPTS.filter(sc => {
-    if (selectedCategory !== 'all') {
-      const catObj = getCategoryBySlugOrId(selectedCategory);
-      return sc.categorySlug === catObj?.slug;
-    }
-    return sc.parentConceptId === selectedConceptId;
-  });
-
   // Determine current active SEO metadata
   let dynamicTitle = 'ICT & SMC Institutional Concepts Glossary & Reference | LearnSMC';
   let dynamicDesc = 'Searchable encyclopedia of 41+ institutional trading concepts, Fair Value Gaps, Order Blocks, Liquidity Pools, and algorithmic mechanics.';
@@ -153,7 +142,7 @@ export const ConceptExplorer: React.FC<ConceptExplorerProps> = ({
   if (activeSubConcept) {
     dynamicTitle = activeSubConcept.metaTitle;
     dynamicDesc = activeSubConcept.metaDescription;
-    dynamicCanonicalPath = getGlossarySubConceptPath(activeSubConcept.categorySlug, activeSubConcept.slug);
+    dynamicCanonicalPath = GLOSSARY_SUBCONCEPT_REDIRECTS[`/tools/glossary/${activeSubConcept.categorySlug}/${activeSubConcept.slug}/`] || getGlossaryRootPath();
   } else if (selectedConceptId) {
     const cMap = getConceptBySlugOrId(selectedConceptId);
     if (cMap) {
@@ -289,43 +278,6 @@ export const ConceptExplorer: React.FC<ConceptExplorerProps> = ({
           ))}
         </BauhausNavScroller>
       </div>
-
-      {/* Deep Sub-Concepts Quick Bar (If category or concept has specialized deep sub-concepts) */}
-      {availableSubConcepts.length > 0 && (
-        <div className="bg-surface-raised border border-brand/20 rounded-xl p-3.5 space-y-2">
-          <div className="flex items-center justify-between text-[0.8125rem] font-sans tabular-nums">
-            <span className="text-teal uppercase tracking-wider flex items-center gap-1.5 font-semibold">
-              <CornerDownRight className="w-3.5 h-3.5" />
-              Deep Sub-Concepts ({availableSubConcepts.length} Specialized Analyses):
-            </span>
-            <span className="text-[0.8125rem] text-ink-secondary">Hierarchical Multi-Tier Exploration</span>
-          </div>
-
-          <div className="flex flex-wrap gap-2 pt-1">
-            {availableSubConcepts.map((sub) => {
-              const isSubActive = activeSubConcept?.id === sub.id;
-              return (
-                <a
-                  key={sub.id}
-
-                  href={getGlossarySubConceptPath(sub.categorySlug, sub.slug)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-sans tabular-nums transition-[color,background-color,border-color,box-shadow,opacity,transform] flex items-center gap-1.5 cursor-pointer border ${
-                    isSubActive
-                      ? 'bg-brand/25 border-brand text-ink shadow-sm'
-                      : 'bg-ink/[0.03] border-ink/[0.08] text-ink-secondary hover:text-ink hover:bg-ink/[0.06]'
-                  }`}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-teal" />
-                  <span>{sub.name}</span>
-                  <span className="text-[0.8125rem] uppercase px-1.5 py-0.2 rounded bg-teal/10 text-teal">
-                    Sub-Concept
-                  </span>
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {!isLeaf && conceptDirectory}

@@ -107,7 +107,7 @@ function groupFor(file: string): Group {
   if (/RouteStud(?:y|ies)/.test(file)) return 'tools-chartlab';
   if (/history-(?:art|paths|sources)|articles/i.test(file)) return 'articles';
   if (SINGLE_CHAPTER_COMPONENT_RE.test(file)) return 'chapters';
-  if (/InteractiveDiagram|data\/(?:glossaryReview|concepts|comparisons)|(?:GlossaryCatalogue|GlossaryReference|ConceptExplorer|CompareView)|utils\/(?:glossary|comparisonRoutes)/.test(file)) return 'tools-glossary';
+  if (/InteractiveDiagram|GlossaryDiagram|GlossaryConceptDiagrams|GlossaryModelDiagrams|data\/(?:glossaryReview|concepts|comparisons)|(?:GlossaryCatalogue|GlossaryReference|ConceptExplorer|CompareView)|utils\/(?:glossary|comparisonRoutes)/.test(file)) return 'tools-glossary';
   if (/data\/(?:chapters|curriculumSources)|DeliveryLesson|Mentorship2025|Mentorship2026|Chapters|ChapterRoom|ChapterQuiz|Curriculum|TopicLearningGuide|TopicLinks|MergedCurriculumFeatures|MentorshipLessonNav|ReadingRoomLayout|LessonExtract|LessonFaq|LessonRelatedLinks|curriculumReview|curriculumPhase1|curriculumHubContent|curriculumHubPractice|curriculumQuizzes|cornerstoneGuides|CornerstoneGuide|fvgLesson|fvgStory|chapterStories|ChapterStory|topicClusters|topicJourneys|topicGlossary|SearchFocusGuide|mentorshipRecordings|mentorshipReviewSources|mentorshipTracks|MentorshipsView|ChapterDiagram|OctantJournalFigure|Model2022JournalFigure|ict2022Sources|lessonBreadcrumbs/.test(file)) return 'chapters';
   if (/masood/i.test(file)) return 'masood';
   if (/Legal|publisherPageCopy/.test(file)) return 'publisher';

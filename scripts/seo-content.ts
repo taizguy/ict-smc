@@ -301,7 +301,6 @@ export function enrichRoute(r: RouteMeta, routes: RouteMeta[]) {
   if (path.startsWith('/masood/lectures/') && r.schemaJson?.['@type'] === 'LearningResource') r.schemaJson = {...r.schemaJson, description:r.description};
   if (/^\/(learn|masood\/lectures)\//.test(path)) r.heading = studyTopics[path] || conciseHeading(r.heading);
   const curriculum=curriculumMetadata(path);if(curriculum){r.title=curriculum.title;r.heading=curriculum.heading;r.description=curriculum.description;}
-  if (path === '/tools/glossary/order-blocks/propulsion-and-reclaimed/') r.heading = 'Propulsion & Reclaimed Blocks: Comparison and Rules';
   if (/^\/tools\/(journal|profile)\//.test(path) || path === '/adsense/') r.isNoindex = true;
   const chapter = textbookChapters.find(c => path === `/learn/${c.slug}/`);
   if(chapter?.status==='in-progress'){r.isNoindex=true;r.schemaJson=undefined;r.bodyHtml="<p>We're working on this chapter.</p>";return;}

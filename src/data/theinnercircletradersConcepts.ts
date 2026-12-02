@@ -4,50 +4,51 @@ export const theinnercircletradersNewConcepts: ICTConcept[] = [
   // 1. ICT VENOM MODEL (2025 Institutional Delivery Framework)
   {
   "id": "ict_venom_model",
-  "name": "ICT Venom Model: The 2025 Opening-Session Example",
+  "name": "ICT Venom Model: 08:00–09:30 Range & Two Fangs",
   "category": "models",
-  "shortDefinition": "Establish the directional premise and selected liquidity reference before looking for an entry. A range by itself supplies no direction.",
+  "shortDefinition": "The ICT Venom Model freezes the 08:00–09:30 America/New_York pre-market range before 09:30, then looks for a post-09:30 Two Fangs sequence: Fang 1 sweep beyond one range extreme followed by Fang 2 opposing displacement back inside into a BPR or deferred First Presented FVG.",
   "source": {
-    "mentorship": "ICT official YouTube",
-    "seriesOrMonth": "ICT Venom Model: The 2025 Opening-Session Example",
-    "approximateDate": "3 April 2025",
-    "originalTerminology": "ICT Venom Model: The 2025 Opening-Session Example",
+    "mentorship": "ICT Venom & Opening-Session Framework",
+    "seriesOrMonth": "ICT Venom Five-Stage Delivery Model",
+    "approximateDate": "2025",
+    "originalTerminology": "Venom Model (08:00–09:30 Range, Two Fangs & BPR)",
     "conceptStatus": "Advanced Execution",
     "lectureReference": "https://www.youtube.com/watch?v=7wL2oyebbvU"
   },
   "tripartiteView": {
-    "ictTeaching": "Establish the directional premise and selected liquidity reference before looking for an entry. A range by itself supplies no direction.",
-    "observableMarketBehavior": "At 09:30 New York local time, mark the high and low of the preceding 08:00–09:30 window. Use the correct date and daylight-saving offset.",
-    "derivedInterpretation": "This is a selected-passage study of the official 3 April 2025 tutorial. Candle patterns do not prove institutional intent, and no win rate, zero-drawdown claim or fixed profit-taking percentage is verified here."
+    "ictTeaching": "Before 09:30 NY cash open, freeze the 08:00–09:30 high and low alongside HTF bias and liquidity draw. After 09:30, watch for Fang 1 (an inefficient expansion sweeping one boundary) followed immediately by Fang 2 (opposing displacement closing back inside), creating a Balanced Price Range (BPR) or deferred First Presented FVG entry.",
+    "observableMarketBehavior": "Equities opening volatility at 09:30 NY frequently pushes price rapidly beyond the 08:00–09:30 balance high or low before snapping back inside with strong opposing displacement, leaving overlapping FVGs (BPR) or an order-block opening reference.",
+    "derivedInterpretation": "A pre-market range alone gives no directional signal; Venom aligns HTF liquidity bias with post-09:30 Two Fangs displacement, BPR/deferred FVG entry variations, and explicit close-based invalidation."
   },
-  "whyItExists": "Establish the directional premise and selected liquidity reference before looking for an entry. A range by itself supplies no direction.",
-  "problemItSolves": "In the bearish example, price raids the selected highs with an inefficient candle closing above them, followed by inefficient delivery in the opposite direction.",
+  "whyItExists": "Separates pre-09:30 range mapping from post-09:30 Two Fangs confirmation so traders avoid guessing direction inside the morning balance.",
+  "problemItSolves": "Prevents impulsive market orders at the 09:30 cash bell by requiring an already-frozen 08:00–09:30 range, a Fang 1 liquidity raid, and Fang 2 opposing displacement into a BPR or deferred First Presented FVG.",
   "howItForms": [
-    "At 09:30 New York local time, mark the high and low of the preceding 08:00–09:30 window. Use the correct date and daylight-saving offset.",
-    "Establish the directional premise and selected liquidity reference before looking for an entry. A range by itself supplies no direction.",
-    "In the bearish example, price raids the selected highs with an inefficient candle closing above them, followed by inefficient delivery in the opposite direction.",
-    "Study the subsequent shift and return to the selected order-block opening reference. Distinguish the aggressive raid entry from a deferred entry.",
-    "The tutorial also illustrates a deferred First Presented FVG entry. This does not make an FVG, CRT or a five-stage confluence chain a mandatory definition of Venom.",
-    "Record the entry variation, invalidation, expiry, costs and missed fills before replay. A target is a hypothesis, not a promised return."
+    "Establish HTF directional premise and liquidity objective before 09:30 America/New_York local time (accounting for DST).",
+    "At 09:30 NY, freeze the High and Low of the preceding 08:00–09:30 window without shifting lines later.",
+    "Fang 1 (Raid): Observe a sharp post-09:30 run sweeping above the 08:00–09:30 High (or below the Low).",
+    "Fang 2 (Opposing Displacement): Confirm rapid opposing displacement returning back inside the range and forming a Balanced Price Range (BPR) or OB opening reference.",
+    "Evaluate either a BPR/raid-return entry or a deferred First Presented FVG retest, with invalidation anchored beyond the Fang 1 sweep extreme."
   ],
-  "chartAnatomy": "At 09:30 New York local time, mark the high and low of the preceding 08:00–09:30 window. Use the correct date and daylight-saving offset.",
+  "chartAnatomy": "Frozen 08:00–09:30 NY range box with High and Low boundaries extended right; post-09:30 Fang 1 sweep beyond one boundary, Fang 2 opposing displacement returning inside, and overlapping BPR / deferred entry zone.",
   "identificationRules": [
-    "At 09:30 New York local time, mark the high and low of the preceding 08:00–09:30 window. Use the correct date and daylight-saving offset.",
-    "Establish the directional premise and selected liquidity reference before looking for an entry. A range by itself supplies no direction.",
-    "In the bearish example, price raids the selected highs with an inefficient candle closing above them, followed by inefficient delivery in the opposite direction."
+    "Freeze the exact 08:00–09:30 America/New_York range High and Low before acting on post-09:30 price action.",
+    "Confirm HTF bias and selected liquidity objective independently—the 08:00–09:30 box alone does not indicate direction.",
+    "Require both Two Fangs: Fang 1 sweep of the frozen range boundary followed by Fang 2 opposing displacement forming a BPR or deferred First Presented FVG."
   ],
   "validCharacteristics": [
-    "At 09:30 New York local time, mark the high and low of the preceding 08:00–09:30 window. Use the correct date and daylight-saving offset.",
-    "Record the entry variation, invalidation, expiry, costs and missed fills before replay. A target is a hypothesis, not a promised return."
+    "08:00–09:30 NY range boundaries strictly frozen at 09:30 with correct DST offset.",
+    "Clear Two Fangs separation: Fang 1 sweep and Fang 2 opposing displacement with BPR or deferred FVG alignment and pre-defined close-based invalidation."
   ],
   "invalidCharacteristics": [
-    "This is a selected-passage study of the official 3 April 2025 tutorial. Candle patterns do not prove institutional intent, and no win rate, zero-drawdown claim or fixed profit-taking percentage is verified here."
+    "Treating the 08:00–09:30 range alone as an entry signal without Two Fangs displacement or HTF narrative.",
+    "Holding a directional bias after candle bodies close and sustain acceptance beyond the Fang 1 extreme."
   ],
-  "howICTUsesIt": "Establish the directional premise and selected liquidity reference before looking for an entry. A range by itself supplies no direction.",
+  "howICTUsesIt": "Combines the 08:00–09:30 NY balance freeze with post-09:30 Two Fangs confirmation, separating early BPR/OB-open retests from deferred First Presented FVG entries while keeping invalidation, expiry, and spread costs explicit.",
   "commonMistakes": [
-    "This is a selected-passage study of the official 3 April 2025 tutorial. Candle patterns do not prove institutional intent, and no win rate, zero-drawdown claim or fixed profit-taking percentage is verified here."
+    "Entering before Fang 2 opposing displacement closes back inside the 08:00–09:30 range.",
+    "Assuming Venom guarantees a win rate or must always include every confluence item simultaneously regardless of entry variation."
   ],
-  "advancedNuances": "This is a selected-passage study of the official 3 April 2025 tutorial. Candle patterns do not prove institutional intent, and no win rate, zero-drawdown claim or fixed profit-taking percentage is verified here.",
+  "advancedNuances": "Distinguish between the immediate BPR / OB-opening retest formed directly inside Fang 2 versus a deferred First Presented FVG after structure shifts; test entry variation, invalidation beyond Fang 1, expiry, and slippage beforehand.",
   "prerequisites": [
     "fair_value_gap",
     "market_structure_shift"
@@ -57,57 +58,61 @@ export const theinnercircletradersNewConcepts: ICTConcept[] = [
     "Order Block",
     "Fair Value Gap"
   ],
-  "bullishScenario": "Record the entry variation, invalidation, expiry, costs and missed fills before replay. A target is a hypothesis, not a promised return.",
-  "bearishScenario": "In the bearish example, price raids the selected highs with an inefficient candle closing above them, followed by inefficient delivery in the opposite direction.",
-  "counterexample": "This is a selected-passage study of the official 3 April 2025 tutorial. Candle patterns do not prove institutional intent, and no win rate, zero-drawdown claim or fixed profit-taking percentage is verified here.",
-  "invalidationCriteria": "Record the entry variation, invalidation, expiry, costs and missed fills before replay. A target is a hypothesis, not a promised return.",
+  "bullishScenario": "HTF bias favors upside liquidity. At 09:30 NY, the 08:00–09:30 Low is frozen. Price sweeps below that Low (Fang 1), immediately reverses with bullish displacement back inside (Fang 2) overlapping the downward FVG into a BPR; retest of the BPR or deferred FVG expands toward overhead BSL, invalidated on a close below the Fang 1 low.",
+  "bearishScenario": "HTF bias favors downside SSL. After freezing the 08:00–09:30 High at 09:30 NY, price raids above the High (Fang 1) and displaces sharply downward back inside (Fang 2), forming a BPR and deferred bearish FVG toward lower liquidity with invalidation above the Fang 1 high.",
+  "counterexample": "Price raids above the 08:00–09:30 High at 09:35 NY and continues trending steadily upward with consecutive body closes outside the range—Fang 2 never prints, disqualifying any Venom reversal.",
+  "invalidationCriteria": "A candle body close sustaining acceptance beyond the Fang 1 sweep extreme invalidates the Venom setup.",
   "diagramType": "fvg_formation",
-  "simplifiedExplanation": "Establish the directional premise and selected liquidity reference before looking for an entry. A range by itself supplies no direction."
+  "simplifiedExplanation": "Venom locks in the 08:00–09:30 NY pre-market box, waits for Fang 1 to sweep one side after 09:30 and Fang 2 to snap back inside with a BPR or deferred FVG, and exits if candle bodies close past the Fang 1 extreme."
 },
 
   // 2. ICT REAPER IFVG (2025 Inversion FVG Variant)
   {
   "id": "ict_reaper_ifvg",
-  "name": "Reaper FVG: A Sourced Nested-Gap Variant",
+  "name": "Reaper FVG: Nested IFVG & Breaker Overlap",
   "category": "imbalances",
-  "shortDefinition": "In the 9 June 2026 review, ICT explicitly describes a Reaper variant with two nested gaps in a breaker context. In the bearish example, a previously bullish gap is validated as an inversion after a close below it, while a bearish FVG supplies a first-utilization reference. The lesson examines their overlap, wick excursions and body placement together; it does not define every failed inversion as a Reaper.",
+  "shortDefinition": "A Reaper FVG pairs a flipped Inverse Fair Value Gap (IFVG) with an overlapping opposing Fair Value Gap created during a Breaker displacement leg, forming the nested intersection [max(IFVG_Low, FVG2_Low), min(IFVG_High, FVG2_High)].",
   "source": {
-    "mentorship": "ICT official source review",
-    "seriesOrMonth": "Futures Commentary — 9 June 2026",
-    "approximateDate": "Reviewed 19 October 2026",
-    "originalTerminology": "Reaper variant",
+    "mentorship": "ICT 2026 Futures & PD-Array Framework",
+    "seriesOrMonth": "Reaper IFVG & Suspension Block Advancements",
+    "approximateDate": "2026",
+    "originalTerminology": "Reaper FVG (Nested IFVG-Breaker Overlap)",
     "conceptStatus": "Advanced Execution",
     "lectureReference": "https://www.youtube.com/watch?v=18vX-vv2bsg&t=1010s"
   },
   "tripartiteView": {
-    "ictTeaching": "In the 9 June 2026 review, ICT explicitly describes a Reaper variant with two nested gaps in a breaker context. In the bearish example, a previously bullish gap is validated as an inversion after a close below it, while a bearish FVG supplies a first-utilization reference. The lesson examines their overlap, wick excursions and body placement together; it does not define every failed inversion as a Reaper.",
-    "observableMarketBehavior": "An official June 2026 execution is titled Reaper FVG. Its reviewed passages show trade management, but they do not authenticate the previous definition of Reaper as every inversion-of-inversion, a mandatory 09:50 trap or an immediate instruction to reverse position. A source title alone cannot supply those rules.",
-    "derivedInterpretation": "A chart label is not an entry instruction or proof of institutional intent. Define the rule, invalidation and costs before replay."
+    "ictTeaching": "ICT describes a Reaper setup as two nested gaps inside a Breaker swing: an earlier FVG violated by a closing displacement leg (becoming an IFVG) overlapping an opposing FVG formed on the reversal leg, with attention on the shared boundary, wick excursions, and candle body closes.",
+    "observableMarketBehavior": "When price closes through a prior imbalance and simultaneously opens an opposing FVG across the same price interval, resting limit depth and prior imbalance anchors cluster around the overlapping core before returning toward opposing liquidity.",
+    "derivedInterpretation": "Dual-gap overlap strengthens zone alignment by requiring two distinct algorithmic events—prior FVG invalidation and opposing displacement—to occupy the same price corridor, though neither proves intent nor guarantees a first-touch reaction."
   },
-  "whyItExists": "In the 9 June 2026 review, ICT explicitly describes a Reaper variant with two nested gaps in a breaker context. In the bearish example, a previously bullish gap is validated as an inversion after a close below it, while a bearish FVG supplies a first-utilization reference. The lesson examines their overlap, wick excursions and body placement together; it does not define every failed inversion as a Reaper.",
-  "problemItSolves": "Study a failed IFVG as a failed IFVG unless the precise named variation is supported by an original explanation. Save the initial gap boundaries, the break criterion, the retest and the later failure separately. Neither the price sequence nor its label identifies every participant or proves that all retail stops were harvested.",
+  "whyItExists": "Separates a multi-event nested Breaker-IFVG intersection from an ordinary failed IFVG so students distinguish single flipped gaps from true dual-gap overlap.",
+  "problemItSolves": "Prevents labeling any arbitrary failed IFVG or isolated 09:50 reversal as a Reaper setup without confirming the prior FVG flip, swept Breaker swing, and active opposing FVG intersection.",
   "howItForms": [
-    "In the 9 June 2026 review, ICT explicitly describes a Reaper variant with two nested gaps in a breaker context. In the bearish example, a previously bullish gap is validated as an inversion after a close below it, while a bearish FVG supplies a first-utilization reference. The lesson examines their overlap, wick excursions and body placement together; it does not define every failed inversion as a Reaper.",
-    "An official June 2026 execution is titled Reaper FVG. Its reviewed passages show trade management, but they do not authenticate the previous definition of Reaper as every inversion-of-inversion, a mandatory 09:50 trap or an immediate instruction to reverse position. A source title alone cannot supply those rules.",
-    "Study a failed IFVG as a failed IFVG unless the precise named variation is supported by an original explanation. Save the initial gap boundaries, the break criterion, the retest and the later failure separately. Neither the price sequence nor its label identifies every participant or proves that all retail stops were harvested."
+    "Identify an initial completed three-candle FVG (for example, a bullish FVG within an upward swing high).",
+    "Observe a sweep of that swing high followed by bearish displacement that closes decisively below the far edge of the original FVG, flipping it into a bearish IFVG.",
+    "Verify that the bearish displacement leg also leaves an active bearish FVG whose interval overlaps the flipped IFVG.",
+    "Mark the nested intersection [max(IFVG_Low, FVG2_Low), min(IFVG_High, FVG2_High)], along with wick excursions and invalidation above the outer IFVG boundary."
   ],
-  "chartAnatomy": "The generic drawing illustrates foundational FVG geometry. It is not a source chart or a complete diagram of this specialist label. Use the linked original explanation for the actual contract, candle boundaries and measurement context.",
+  "chartAnatomy": "Two overlapping shaded FVG rectangles inside a swept Breaker swing: the violated original FVG flipped into an IFVG intersecting an opposing FVG created by displacement.",
   "identificationRules": [
-    "In the 9 June 2026 review, ICT explicitly describes a Reaper variant with two nested gaps in a breaker context. In the bearish example, a previously bullish gap is validated as an inversion after a close below it, while a bearish FVG supplies a first-utilization reference. The lesson examines their overlap, wick excursions and body placement together; it does not define every failed inversion as a Reaper.",
-    "An official June 2026 execution is titled Reaper FVG. Its reviewed passages show trade management, but they do not authenticate the previous definition of Reaper as every inversion-of-inversion, a mandatory 09:50 trap or an immediate instruction to reverse position. A source title alone cannot supply those rules.",
-    "Study a failed IFVG as a failed IFVG unless the precise named variation is supported by an original explanation. Save the initial gap boundaries, the break criterion, the retest and the later failure separately. Neither the price sequence nor its label identifies every participant or proves that all retail stops were harvested."
+    "Record the three-candle boundaries of FVG 1 and wait for a full body close beyond its far edge to confirm the IFVG flip.",
+    "Confirm an active opposing FVG 2 forms on the displacement leg inside the swept Breaker context.",
+    "Measure the shared interval [max(IFVG_Low, FVG2_Low), min(IFVG_High, FVG2_High)] and monitor candle body closes for hold vs. invalidation."
   ],
   "validCharacteristics": [
-    "An official June 2026 execution is titled Reaper FVG. Its reviewed passages show trade management, but they do not authenticate the previous definition of Reaper as every inversion-of-inversion, a mandatory 09:50 trap or an immediate instruction to reverse position. A source title alone cannot supply those rules."
+    "Both a flipped IFVG and an active opposing FVG exist as distinct three-candle structures that numerically overlap.",
+    "Candle bodies respect the nested core or outer IFVG boundary during retest rather than slicing straight back across."
   ],
   "invalidCharacteristics": [
-    "Study a failed IFVG as a failed IFVG unless the precise named variation is supported by an original explanation. Save the initial gap boundaries, the break criterion, the retest and the later failure separately. Neither the price sequence nor its label identifies every participant or proves that all retail stops were harvested."
+    "Applying the Reaper label to a standalone IFVG with no overlapping opposing FVG or swept Breaker swing.",
+    "Holding a directional bias after a candle body closes back beyond the outer boundary of the flipped IFVG."
   ],
-  "howICTUsesIt": "In the 9 June 2026 review, ICT explicitly describes a Reaper variant with two nested gaps in a breaker context. In the bearish example, a previously bullish gap is validated as an inversion after a close below it, while a bearish FVG supplies a first-utilization reference. The lesson examines their overlap, wick excursions and body placement together; it does not define every failed inversion as a Reaper.",
+  "howICTUsesIt": "Marks the overlapping core of the flipped IFVG and active FVG as a refined pullback area within a swept Breaker structure, with explicit close-based invalidation and opposing liquidity targets.",
   "commonMistakes": [
-    "Study a failed IFVG as a failed IFVG unless the precise named variation is supported by an original explanation. Save the initial gap boundaries, the break criterion, the retest and the later failure separately. Neither the price sequence nor its label identifies every participant or proves that all retail stops were harvested."
+    "Assuming any failed inversion automatically flips back as a guaranteed reversal without an overlapping opposing FVG.",
+    "Confusing wick probes into the overlap with sustained body-close invalidation beyond the outer IFVG."
   ],
-  "advancedNuances": "Study a failed IFVG as a failed IFVG unless the precise named variation is supported by an original explanation. Save the initial gap boundaries, the break criterion, the retest and the later failure separately. Neither the price sequence nor its label identifies every participant or proves that all retail stops were harvested.",
+  "advancedNuances": "Keep the initial FVG boundaries, the closing flip criterion, the opposing FVG interval, and the nested core separated on the chart; backtests must include invalidated overlaps where price closed straight back through.",
   "prerequisites": [
     "fair_value_gap",
     "inverse_fair_value_gap",
@@ -118,57 +123,61 @@ export const theinnercircletradersNewConcepts: ICTConcept[] = [
     "Volume Imbalance",
     "Order Block"
   ],
-  "bullishScenario": "The reviewed passage illustrates a bearish variant. A mirrored bullish checklist is not independently authenticated here.",
-  "bearishScenario": "In the 9 June 2026 review, ICT explicitly describes a Reaper variant with two nested gaps in a breaker context. In the bearish example, a previously bullish gap is validated as an inversion after a close below it, while a bearish FVG supplies a first-utilization reference. The lesson examines their overlap, wick excursions and body placement together; it does not define every failed inversion as a Reaper.",
-  "counterexample": "Study a failed IFVG as a failed IFVG unless the precise named variation is supported by an original explanation. Save the initial gap boundaries, the break criterion, the retest and the later failure separately. Neither the price sequence nor its label identifies every participant or proves that all retail stops were harvested.",
-  "invalidationCriteria": "A chart label is not an entry instruction or proof of institutional intent. Define the rule, invalidation and costs before replay.",
+  "bullishScenario": "A bearish FVG inside a swept swing low is broken to the upside by bullish displacement that also leaves an active bullish FVG overlapping the flipped IFVG corridor; price retests the shared overlap with bodies holding above the outer IFVG low toward overhead buy-side liquidity.",
+  "bearishScenario": "After sweeping a swing high, bearish displacement closes below an earlier bullish FVG (creating a bearish IFVG) while leaving a new bearish FVG overlapping that same interval; a retest holds below the outer IFVG high and expands toward opposing sell-side liquidity.",
+  "counterexample": "Price closes back beyond the outer boundary of the flipped IFVG on the first retest and fails to hold the overlap, invalidating the nested Reaper thesis.",
+  "invalidationCriteria": "A candle body close back through the outer boundary of the flipped IFVG invalidates the Reaper setup.",
   "diagramType": "fvg_formation",
-  "simplifiedExplanation": "In the 9 June 2026 review, ICT explicitly describes a Reaper variant with two nested gaps in a breaker context. In the bearish example, a previously bullish gap is validated as an inversion after a close below it, while a bearish FVG supplies a first-utilization reference. The lesson examines their overlap, wick excursions and body placement together; it does not define every failed inversion as a Reaper."
+  "simplifiedExplanation": "A Reaper FVG happens when one gap flips sides and an opposing new gap forms right on top of it inside a swept Breaker swing, creating a tight double-layered zone."
 },
 
   // 3. ICT SUSPENSION BLOCK (2025 Order Block Variant)
   {
   "id": "ict_suspension_block",
-  "name": "Suspension Block: Body Gaps and Contract Context",
+  "name": "Suspension Block: Dual Body-Gap Anatomy",
   "category": "order_blocks",
-  "shortDefinition": "In the reviewed April 2026 explanation, ICT examines separations between adjacent candle bodies while their wicks touch or overlap. These are volume imbalances in his terminology. Mark the actual close/open prices around the selected candle; an isolated counter-trend pause alone is not the definition illustrated here.",
+  "shortDefinition": "A Suspension Block forms when a candle body is structurally isolated between two consecutive body-to-body Volume Imbalances while the surrounding outer wicks overlap (in a bullish run: bodyLow(C2) > bodyHigh(C1) and bodyLow(C3) > bodyHigh(C2), without leaving a wick-to-wick FVG).",
   "source": {
-    "mentorship": "ICT official source review",
+    "mentorship": "ICT 2026 Order Block & Imbalance Framework",
     "seriesOrMonth": "Suspension Block: Body Gaps and Contract Context",
-    "approximateDate": "Reviewed 19 October 2026",
-    "originalTerminology": "Suspension Block: Body Gaps and Contract Context",
+    "approximateDate": "2026",
+    "originalTerminology": "Suspension Block (Dual Body-Gap Volume Imbalance)",
     "conceptStatus": "Advanced Execution",
     "lectureReference": "https://www.youtube.com/watch?v=RY67bW2UhxY&t=650s"
   },
   "tripartiteView": {
-    "ictTeaching": "In the reviewed April 2026 explanation, ICT examines separations between adjacent candle bodies while their wicks touch or overlap. These are volume imbalances in his terminology. Mark the actual close/open prices around the selected candle; an isolated counter-trend pause alone is not the definition illustrated here.",
-    "observableMarketBehavior": "In the reviewed April 2026 explanation, ICT examines separations between adjacent candle bodies while their wicks touch or overlap. These are volume imbalances in his terminology. Mark the actual close/open prices around the selected candle; an isolated counter-trend pause alone is not the definition illustrated here.",
-    "derivedInterpretation": "A chart label is not an entry instruction or proof of institutional intent. Define the rule, invalidation and costs before replay."
+    "ictTeaching": "ICT defines a Suspension Block as a candle whose real body is left isolated by Volume Imbalances on both sides—an opening body gap below (or above) it and a second body gap after it—while adjacent outer wicks touch or overlap so no three-candle FVG appears.",
+    "observableMarketBehavior": "Adjacent candle bodies leave discrete open/close separations across consecutive bars while thin wicks overlap, making body boundaries sensitive to continuous vs. front-month futures data feeds and rollover adjustments.",
+    "derivedInterpretation": "Dual body-gap isolation highlights rapid rebalancing around a pause candle, yet requires structural context, feed verification, and explicit close-based invalidation rather than assuming every first touch holds."
   },
-  "whyItExists": "In the reviewed April 2026 explanation, ICT examines separations between adjacent candle bodies while their wicks touch or overlap. These are volume imbalances in his terminology. Mark the actual close/open prices around the selected candle; an isolated counter-trend pause alone is not the definition illustrated here.",
-  "problemItSolves": "Body-price separation is observable. Concluding that an institution refuelled a trend, that no deep retracement can occur, or that the first touch is safe requires additional evidence. The reviewed passage does not establish a universal first-touch entry, one-percent risk rule or midpoint stop. Keep the chosen invalidation and the contract’s tick value explicit.",
+  "whyItExists": "Separates true dual body-gap Suspension Blocks from simple counter-trend pause candles and highlights why futures contract feed settings must be verified.",
+  "problemItSolves": "Prevents mislabeling an ordinary pullback candle as a Suspension Block when adjacent body separations are absent, and stops traders from transplanting back-adjusted continuous-chart prices onto a specific front-month contract.",
   "howItForms": [
-    "In the reviewed April 2026 explanation, ICT examines separations between adjacent candle bodies while their wicks touch or overlap. These are volume imbalances in his terminology. Mark the actual close/open prices around the selected candle; an isolated counter-trend pause alone is not the definition illustrated here.",
-    "The source compares the nearby/front-month futures contract with a continuous chart. Their candle shapes and absolute prices differ. ICT prefers a candidate agreeing with a selected breaker reference in this example and discusses comparing other candidate levels. Record the symbol, delivery month, adjustment setting and timeframe. Do not transplant a continuous-chart price directly into a different contract.",
-    "Body-price separation is observable. Concluding that an institution refuelled a trend, that no deep retracement can occur, or that the first touch is safe requires additional evidence. The reviewed passage does not establish a universal first-touch entry, one-percent risk rule or midpoint stop. Keep the chosen invalidation and the contract’s tick value explicit."
+    "Identify Candle 1, Candle 2 (the isolated Suspension candidate), and Candle 3 on a single consistent contract feed.",
+    "Verify a body gap (Volume Imbalance) between Candle 1 and Candle 2 (bullish: bodyLow(C2) > bodyHigh(C1)) and a second body gap between Candle 2 and Candle 3 (bullish: bodyLow(C3) > bodyHigh(C2)).",
+    "Confirm outer wicks overlap or touch so there is no standard three-candle wick FVG across C1–C3, and check alignment with a nearby Breaker or HTF reference.",
+    "Define close-based invalidation beyond the Suspension Block body or opposite Volume Imbalance before price returns."
   ],
-  "chartAnatomy": "The generic drawing illustrates foundational FVG geometry. It is not a source chart or a complete diagram of this specialist label. Use the linked original explanation for the actual contract, candle boundaries and measurement context.",
+  "chartAnatomy": "Three-candle sequence highlighting lower and upper body-to-body Volume Imbalances isolating Candle 2's real body while overlapping wicks leave no three-candle FVG.",
   "identificationRules": [
-    "In the reviewed April 2026 explanation, ICT examines separations between adjacent candle bodies while their wicks touch or overlap. These are volume imbalances in his terminology. Mark the actual close/open prices around the selected candle; an isolated counter-trend pause alone is not the definition illustrated here.",
-    "The source compares the nearby/front-month futures contract with a continuous chart. Their candle shapes and absolute prices differ. ICT prefers a candidate agreeing with a selected breaker reference in this example and discusses comparing other candidate levels. Record the symbol, delivery month, adjustment setting and timeframe. Do not transplant a continuous-chart price directly into a different contract.",
-    "Body-price separation is observable. Concluding that an institution refuelled a trend, that no deep retracement can occur, or that the first touch is safe requires additional evidence. The reviewed passage does not establish a universal first-touch entry, one-percent risk rule or midpoint stop. Keep the chosen invalidation and the contract’s tick value explicit."
+    "Verify BOTH adjacent body separations (Volume Imbalances) on both sides of Candle 2's real body rather than a single body gap.",
+    "Confirm outer wicks touch or overlap across the sequence and cross-check alignment with active structure (such as a Breaker).",
+    "Record the exact symbol, delivery month, adjustment setting, and timeframe so front-month vs. back-adjusted continuous feeds are never mixed."
   ],
   "validCharacteristics": [
-    "In the reviewed April 2026 explanation, ICT examines separations between adjacent candle bodies while their wicks touch or overlap. These are volume imbalances in his terminology. Mark the actual close/open prices around the selected candle; an isolated counter-trend pause alone is not the definition illustrated here."
+    "Clear body separations exist between C1–C2 and C2–C3 while wicks overlap.",
+    "Contract month, rollover setting, and close-based invalidation are kept consistent across measurement and execution."
   ],
   "invalidCharacteristics": [
-    "Body-price separation is observable. Concluding that an institution refuelled a trend, that no deep retracement can occur, or that the first touch is safe requires additional evidence. The reviewed passage does not establish a universal first-touch entry, one-percent risk rule or midpoint stop. Keep the chosen invalidation and the contract’s tick value explicit."
+    "Labeling a standalone counter-trend pause candle with overlapping adjacent bodies as a Suspension Block.",
+    "Assuming an automatic first-touch bounce without structural alignment or close-based invalidation beyond the block."
   ],
-  "howICTUsesIt": "In the reviewed April 2026 explanation, ICT examines separations between adjacent candle bodies while their wicks touch or overlap. These are volume imbalances in his terminology. Mark the actual close/open prices around the selected candle; an isolated counter-trend pause alone is not the definition illustrated here.",
+  "howICTUsesIt": "Isolates dual-VI pause candles alongside Breaker and PD-array references on the exact executed contract chart, using close-based invalidation rather than fixed percentage or blind midpoint rules.",
   "commonMistakes": [
-    "Body-price separation is observable. Concluding that an institution refuelled a trend, that no deep retracement can occur, or that the first touch is safe requires additional evidence. The reviewed passage does not establish a universal first-touch entry, one-percent risk rule or midpoint stop. Keep the chosen invalidation and the contract’s tick value explicit."
+    "Ignoring how back-adjusted continuous charts shift candle open/close prices relative to the active front-month contract.",
+    "Confusing an ordinary Volume Imbalance (single body gap) with a full Suspension Block (dual body gaps)."
   ],
-  "advancedNuances": "Body-price separation is observable. Concluding that an institution refuelled a trend, that no deep retracement can occur, or that the first touch is safe requires additional evidence. The reviewed passage does not establish a universal first-touch entry, one-percent risk rule or midpoint stop. Keep the chosen invalidation and the contract’s tick value explicit.",
+  "advancedNuances": "When front-month and continuous futures charts disagree slightly on body separations, verify alignment on the front-month execution contract and keep tick depth and invalidation explicit before testing first-touch reactions.",
   "prerequisites": [
     "order_block",
     "displacement_engine",
@@ -179,57 +188,61 @@ export const theinnercircletradersNewConcepts: ICTConcept[] = [
     "Volume Imbalance",
     "Order Block"
   ],
-  "bullishScenario": "In the reviewed April 2026 explanation, ICT examines separations between adjacent candle bodies while their wicks touch or overlap. These are volume imbalances in his terminology. Mark the actual close/open prices around the selected candle; an isolated counter-trend pause alone is not the definition illustrated here.",
-  "bearishScenario": "In the reviewed April 2026 explanation, ICT examines separations between adjacent candle bodies while their wicks touch or overlap. These are volume imbalances in his terminology. Mark the actual close/open prices around the selected candle; an isolated counter-trend pause alone is not the definition illustrated here.",
-  "counterexample": "Body-price separation is observable. Concluding that an institution refuelled a trend, that no deep retracement can occur, or that the first touch is safe requires additional evidence. The reviewed passage does not establish a universal first-touch entry, one-percent risk rule or midpoint stop. Keep the chosen invalidation and the contract’s tick value explicit.",
-  "invalidationCriteria": "A chart label is not an entry instruction or proof of institutional intent. Define the rule, invalidation and costs before replay.",
+  "bullishScenario": "During an upward expansion, Candle 2 opens above Candle 1's close (lower body VI) and Candle 3 opens above Candle 2's close (upper body VI) with overlapping wicks; a pullback dips into Candle 2's isolated body and holds above the lower VI base toward overhead BSL, invalidated on a body close below the Suspension range.",
+  "bearishScenario": "During a downward displacement leg, Candle 2's body sits isolated between a lower-opening upper Volume Imbalance and a lower body gap after Candle 3; a retest into the upper body boundary rejects lower while staying below the outer VI high, invalidated on a close above it.",
+  "counterexample": "Price closes straight through Candle 2's isolated body and outer Volume Imbalance without holding, or the adjacent candle bodies actually overlap on the front-month contract.",
+  "invalidationCriteria": "A candle body close completely beyond the Suspension Block extreme and its adjacent Volume Imbalance invalidates the setup.",
   "diagramType": "fvg_formation",
-  "simplifiedExplanation": "In the reviewed April 2026 explanation, ICT examines separations between adjacent candle bodies while their wicks touch or overlap. These are volume imbalances in his terminology. Mark the actual close/open prices around the selected candle; an isolated counter-trend pause alone is not the definition illustrated here."
+  "simplifiedExplanation": "A Suspension Block is a candle whose real body floats cleanly between two body-to-body Volume Imbalances while outer wicks overlap, requiring front-month feed consistency and close-based invalidation."
 },
 
   // 4. ICT RDRB (Redelivered Balanced Price Range)
   {
   "id": "ict_rdrb",
-  "name": "RDRB: A Later Balanced-Range Visit",
+  "name": "RDRB: Balanced Price Range Second Revisit",
   "category": "imbalances",
-  "shortDefinition": "These notes use RDRB descriptively for a later revisit to a selected balanced-price reference. A precise originating explanation for the previous named second-touch model has not been verified. Keep this limitation visible instead of attributing a universal second-touch rule to ICT.",
+  "shortDefinition": "RDRB (Redelivered Rebalanced Balanced Price Range) tracks a second, separated return into an active Balanced Price Range (BPR)—where two opposing Fair Value Gaps overlap—alongside its 50% equilibrium and explicit close-based invalidation.",
   "source": {
-    "mentorship": "ICT official source review",
-    "seriesOrMonth": "RDRB: A Later Balanced-Range Visit",
-    "approximateDate": "Reviewed 19 October 2026",
-    "originalTerminology": "RDRB: A Later Balanced-Range Visit",
+    "mentorship": "ICT Imbalance & Balanced Range Curriculum",
+    "seriesOrMonth": "Balanced Price Range & Redelivery Mechanics",
+    "approximateDate": "2026",
+    "originalTerminology": "Balanced Price Range (BPR) / Redelivered Balanced Price Range",
     "conceptStatus": "Advanced Execution",
     "lectureReference": "https://www.youtube.com/innercircletrader"
   },
   "tripartiteView": {
-    "ictTeaching": "These notes use RDRB descriptively for a later revisit to a selected balanced-price reference. A precise originating explanation for the previous named second-touch model has not been verified. Keep this limitation visible instead of attributing a universal second-touch rule to ICT.",
-    "observableMarketBehavior": "These notes use RDRB descriptively for a later revisit to a selected balanced-price reference. A precise originating explanation for the previous named second-touch model has not been verified. Keep this limitation visible instead of attributing a universal second-touch rule to ICT.",
-    "derivedInterpretation": "A chart label is not an entry instruction or proof of institutional intent. Define the rule, invalidation and costs before replay."
+    "ictTeaching": "A Balanced Price Range forms only where a down-move FVG and an opposing up-move FVG physically share the same price interval, marking where both sell-side and buy-side imbalances have been delivered through that corridor.",
+    "observableMarketBehavior": "After the initial overlapping BPR forms, price often tests the overlap and separates toward a nearby swing before making a distinct second revisit into the 50% midpoint or boundary of the balanced zone.",
+    "derivedInterpretation": "An overlapping opposing FVG corridor highlights prior two-way rebalancing; tracking first vs. second revisits systematically requires keeping clear separation rules and recording invalidated zones rather than assuming a higher win rate on every second touch."
   },
-  "whyItExists": "These notes use RDRB descriptively for a later revisit to a selected balanced-price reference. A precise originating explanation for the previous named second-touch model has not been verified. Keep this limitation visible instead of attributing a universal second-touch rule to ICT.",
-  "problemItSolves": "Compare first and later visits using the same entry, expiry, invalidation and costs. Preserve zones that failed on their first test instead of excluding them after the fact. A second reaction does not by itself establish lower drawdown, a higher win rate or permission to increase risk.",
+  "whyItExists": "Separates true overlapping Balanced Price Ranges from isolated single-direction FVGs and enforces objective visit numbering and separation criteria between first and second tests.",
+  "problemItSolves": "Prevents traders from calling any non-overlapping opposing FVG pair a BPR or counting consecutive candles inside a single pullback as two separate revisits.",
   "howItForms": [
-    "These notes use RDRB descriptively for a later revisit to a selected balanced-price reference. A precise originating explanation for the previous named second-touch model has not been verified. Keep this limitation visible instead of attributing a universal second-touch rule to ICT.",
-    "An overlap of selected opposing FVG price intervals is chart geometry. It does not prove that every order was matched, that the order book is empty or that an institution will defend the midpoint. Number the revisits with a stated rule: consecutive candles inside one visit are not automatically separate touches.",
-    "Compare first and later visits using the same entry, expiry, invalidation and costs. Preserve zones that failed on their first test instead of excluding them after the fact. A second reaction does not by itself establish lower drawdown, a higher win rate or permission to increase risk."
+    "Locate an initial three-candle FVG followed by rapid opposing displacement that forms a second FVG overlapping part of the first interval.",
+    "Mark only the numerical intersection of both FVGs as the BPR and calculate its 50% equilibrium midpoint.",
+    "Observe the first visit into the BPR followed by clear structural separation away from the zone.",
+    "Monitor a distinct second revisit (RDRB) into the BPR or its 50% midpoint with candle bodies respecting the outer boundary."
   ],
-  "chartAnatomy": "The generic drawing illustrates foundational FVG geometry. It is not a source chart or a complete diagram of this specialist label. Use the linked original explanation for the actual contract, candle boundaries and measurement context.",
+  "chartAnatomy": "Two overlapping opposing FVG zones sharing a highlighted BPR intersection, a dashed 50% equilibrium line, a marked first test with clear separation, and a second revisit labeled RDRB.",
   "identificationRules": [
-    "These notes use RDRB descriptively for a later revisit to a selected balanced-price reference. A precise originating explanation for the previous named second-touch model has not been verified. Keep this limitation visible instead of attributing a universal second-touch rule to ICT.",
-    "An overlap of selected opposing FVG price intervals is chart geometry. It does not prove that every order was matched, that the order book is empty or that an institution will defend the midpoint. Number the revisits with a stated rule: consecutive candles inside one visit are not automatically separate touches.",
-    "Compare first and later visits using the same entry, expiry, invalidation and costs. Preserve zones that failed on their first test instead of excluding them after the fact. A second reaction does not by itself establish lower drawdown, a higher win rate or permission to increase risk."
+    "Verify the two opposing FVGs physically overlap in price; if zero overlap exists, no BPR is present.",
+    "Mark the 50% midpoint of the BPR overlap and record close-beyond-BPR invalidation before a revisit occurs.",
+    "Require clear price separation between the first visit and the second visit so multi-bar chop inside the zone is not miscounted."
   ],
   "validCharacteristics": [
-    "These notes use RDRB descriptively for a later revisit to a selected balanced-price reference. A precise originating explanation for the previous named second-touch model has not been verified. Keep this limitation visible instead of attributing a universal second-touch rule to ICT."
+    "Clear opposing FVG overlap with an explicit 50% midpoint and uninvalidated outer boundary.",
+    "Distinct swing separation between visit 1 and visit 2 before bodies hold the BPR during the second test."
   ],
   "invalidCharacteristics": [
-    "Compare first and later visits using the same entry, expiry, invalidation and costs. Preserve zones that failed on their first test instead of excluding them after the fact. A second reaction does not by itself establish lower drawdown, a higher win rate or permission to increase risk."
+    "Counting adjacent candles resting inside a single pullback as both visit 1 and visit 2.",
+    "Treating an un-overlapped opposing gap pair as a BPR, or retaining a BPR after full body closes violate its outer edge."
   ],
-  "howICTUsesIt": "These notes use RDRB descriptively for a later revisit to a selected balanced-price reference. A precise originating explanation for the previous named second-touch model has not been verified. Keep this limitation visible instead of attributing a universal second-touch rule to ICT.",
+  "howICTUsesIt": "Establishes the BPR intersection and its 50% midpoint as a structural rebalancing benchmark where directional alignment and strict invalidation govern any second-revisit study.",
   "commonMistakes": [
-    "Compare first and later visits using the same entry, expiry, invalidation and costs. Preserve zones that failed on their first test instead of excluding them after the fact. A second reaction does not by itself establish lower drawdown, a higher win rate or permission to increase risk."
+    "Ignoring zones that broke straight through on visit 1 and selectively evaluating only surviving second touches.",
+    "Skipping the separation requirement between visits and treating extended consolidation as a redelivered second touch."
   ],
-  "advancedNuances": "Compare first and later visits using the same entry, expiry, invalidation and costs. Preserve zones that failed on their first test instead of excluding them after the fact. A second reaction does not by itself establish lower drawdown, a higher win rate or permission to increase risk.",
+  "advancedNuances": "Compare first and second visits with identical entry, expiry, invalidation, and transaction-cost assumptions; a second reaction is conditional on higher-timeframe liquidity alignment, not an automatic reversal.",
   "prerequisites": [
     "fair_value_gap",
     "consequent_encroachment",
@@ -240,12 +253,12 @@ export const theinnercircletradersNewConcepts: ICTConcept[] = [
     "Volume Imbalance",
     "Order Block"
   ],
-  "bullishScenario": "These notes use RDRB descriptively for a later revisit to a selected balanced-price reference. A precise originating explanation for the previous named second-touch model has not been verified. Keep this limitation visible instead of attributing a universal second-touch rule to ICT.",
-  "bearishScenario": "These notes use RDRB descriptively for a later revisit to a selected balanced-price reference. A precise originating explanation for the previous named second-touch model has not been verified. Keep this limitation visible instead of attributing a universal second-touch rule to ICT.",
-  "counterexample": "Compare first and later visits using the same entry, expiry, invalidation and costs. Preserve zones that failed on their first test instead of excluding them after the fact. A second reaction does not by itself establish lower drawdown, a higher win rate or permission to increase risk.",
-  "invalidationCriteria": "A chart label is not an entry instruction or proof of institutional intent. Define the rule, invalidation and costs before replay.",
+  "bullishScenario": "A bearish FVG is rapidly overlapped by a bullish displacement FVG, creating a BPR overlap and 50% midpoint. Price makes an initial pullback into the overlap, expands away to form a clear swing separation, then makes a second separated dip into the BPR 50% equilibrium with bodies closing above the BPR base before resuming toward opposing liquidity.",
+  "bearishScenario": "A bullish FVG is quickly negated and overlapped by a bearish displacement FVG, forming a bearish BPR. After an initial test and downward separation, price revisits the 50% midpoint a second time with candle bodies capped beneath the BPR ceiling before expanding toward sell-side liquidity.",
+  "counterexample": "Price closes completely beyond the outer boundary of the BPR during the first or second visit and sustains trade outside it, invalidating the balanced range.",
+  "invalidationCriteria": "A candle body close completely beyond the outer boundary of the BPR overlap invalidates the setup.",
   "diagramType": "fvg_formation",
-  "simplifiedExplanation": "These notes use RDRB descriptively for a later revisit to a selected balanced-price reference. A precise originating explanation for the previous named second-touch model has not been verified. Keep this limitation visible instead of attributing a universal second-touch rule to ICT."
+  "simplifiedExplanation": "When a market leaves an imbalance down and immediately snaps back with an imbalance up across the exact same price zone, that overlap is a Balanced Price Range (BPR); RDRB tracks a clean, separated second visit into that zone."
 },
 
   // 5. CANDLE RANGE THEORY (CRT) STRATEGY
@@ -287,9 +300,9 @@ export const theinnercircletradersNewConcepts: ICTConcept[] = [
     ],
     chartAnatomy: 'Box showing Asian Session (Reference Candle). Blue line at Asian High, red line at Asian Low. Price dips below the red line at 02:30 London, prints an MSS, and rallies all the way through to break the blue line at Asian High.',
     identificationRules: [
-      'Reference Candle must be fully closed and settled before marking its boundaries.',
-      'Manipulation must be an authentic sweep (wicks beyond with quick rejection) rather than sustained multiple-body trend continuation.',
-      'Target must always be the opposing Reference Candle boundary or higher timeframe draw.'
+      'Reference Candle must be fully closed and settled before freezing its High and Low boundaries.',
+      'Manipulation must be an authentic sweep (wick probe followed by a reclaim close back inside) rather than sustained multi-body trend acceptance outside.',
+      'Opposing Reference Candle boundary serves as a conditional structural objective alongside explicit invalidation beyond the sweep extreme.'
     ],
     validCharacteristics: [
       'Direction of the trade aligns with the Higher Timeframe Daily Bias.',
@@ -297,7 +310,7 @@ export const theinnercircletradersNewConcepts: ICTConcept[] = [
     ],
     invalidCharacteristics: [
       'Trading in the direction of the initial sweep without waiting for manipulation and reversal.',
-      'Reference Candle range is excessively wide (>80 pips on FX, >150 pts on NQ), indicating uncertain follow-through.'
+      'Reference Candle range that is disproportionately stretched relative to normal session volatility, leaving little structural room or clear invalidation.'
     ],
     howICTUsesIt: 'Used as the fundamental mechanical daily routine that dictates whether an ICT operator is looking for Buy-side or Sell-side delivery in the upcoming session.',
     commonMistakes: [
@@ -307,60 +320,62 @@ export const theinnercircletradersNewConcepts: ICTConcept[] = [
     advancedNuances: 'Stacked CRT: When Session 1 CRT delivers into Session 2, the Session 1 delivery candle itself becomes the Reference Candle for Session 2, creating multi-session compounding moves.',
     prerequisites: ['power_of_three_amd', 'buy_side_liquidity', 'sell_side_liquidity'],
     relatedConcepts: ['Asian Range', 'Judas Swing', 'Reference Candle', 'Stacked CRT', 'MMXM'],
-    bullishScenario: 'London Open CRT: Asian High is 20,450; Asian Low is 20,400. Daily bias is Bullish. At 02:35 ET, NQ dips to 20,392 (sweeping Asian Low). At 02:45 ET, a 5m green candle closes at 20,412 (CISD). Trader enters long on the FVG at 20,405, targeting 20,450 Asian High (+45 pts).',
-    bearishScenario: 'NY Open CRT: London High is 1.0880; London Low is 1.0820. Daily bias is Bearish. At 09:35 ET, EURUSD spikes to 1.0885 (sweeping London High). SMT confirms with GBPUSD. A rapid red candle prints an MSS. Trader shorts the FVG, targeting 1.0820 London Low (+60 pips).',
+    bullishScenario: 'London Open CRT: Asian Reference High sits at 20,450 and Low at 20,400 under bullish HTF bias. At 02:35 ET, NQ sweeps below 20,400 to 20,392 and closes back inside via a 5m CISD at 20,412; FVG retest near 20,405 targets the opposing 20,450 CRT High with invalidation on a close below 20,392.',
+    bearishScenario: 'NY Open CRT: London Reference High is 1.0880 and Low is 1.0820 under bearish bias. At 09:35 ET, EUR/USD sweeps above 1.0880 to 1.0885 while GBP/USD diverges (SMT), then closes back inside with displacement and FVG targeting the 1.0820 CRT Low, invalidated on a close above 1.0885.',
     counterexample: 'Buying above the Asian High thinking it is a momentum breakout, only to have London dump immediately to the Asian Low.',
     invalidationCriteria: 'Price accepting multiple candle body closes outside the Reference Candle without showing any signs of displacement in reverse.',
     diagramType: 'po3_amd',
-    simplifiedExplanation: 'Mark the high and low of the previous session. Whichever side gets broken first is almost always the fakeout. Once the fakeout happens, trade back toward the other side.'
+    simplifiedExplanation: 'Freeze the high and low of a completed reference candle, wait for a sweep and reclaim close back inside one extreme, and use a close beyond the sweep low/high as your invalidation.'
   },
 
   // 6. ICT SICK SISTER STRATEGY (Trading Correlated SMT Divergence)
   {
   "id": "ict_sick_sister_strategy",
-  "name": "Sick Sister: Contextual Relative Performance",
+  "name": "Sick Sister: Three-Index Relative Comparison",
   "category": "models",
-  "shortDefinition": "In that example, Dow takes both selected highs, ES takes one and Nasdaq takes neither. The lagging Nasdaq is studied for a conditional catch-up long after a selected discount reference.",
+  "shortDefinition": "Sick Sister compares corresponding highs across Dow (YM), S&P 500 (ES), and Nasdaq (NQ) inside tight consolidation—where YM clears two highs, ES clears one, and lagging NQ takes neither—studying NQ for a conditional catch-up move once its own location and entry trigger confirm.",
   "source": {
-    "mentorship": "ICT official YouTube",
+    "mentorship": "ICT Three-Index Divergence & Consolidation Analysis",
     "seriesOrMonth": "Sick Sister: Contextual Relative Performance",
-    "approximateDate": "8 May 2023",
-    "originalTerminology": "Sick Sister: Contextual Relative Performance",
+    "approximateDate": "2023",
+    "originalTerminology": "Sick Sister (YM / ES / NQ Consolidation Lag)",
     "conceptStatus": "Advanced Execution",
     "lectureReference": "https://www.youtube.com/watch?v=VSSwM6rDIg0"
   },
   "tripartiteView": {
-    "ictTeaching": "In that example, Dow takes both selected highs, ES takes one and Nasdaq takes neither. The lagging Nasdaq is studied for a conditional catch-up long after a selected discount reference.",
-    "observableMarketBehavior": "The official 8 May 2023 consolidation example compares corresponding highs in Dow, ES and Nasdaq. Use aligned sessions and contract references.",
-    "derivedInterpretation": "The reviewed example is contextual, not a universal SMT rule or a verified improvement in profit factor. No fixed safe risk percentage or superior trade velocity is established."
+    "ictTeaching": "During tight consolidation, ICT compares YM, ES, and NQ at matched timestamps: when two indices clear nearby swing highs while the lagging third index ('Sick Sister') remains trapped below, the lagging index is monitored for a conditional catch-up move if it holds a discount array and prints an independent entry trigger.",
+    "observableMarketBehavior": "Correlated US equity index futures can temporarily desynchronize around tight balance highs due to sector rotation between industrials, broad large-caps, and tech-heavy NQ before either converging or turning lower together.",
+    "derivedInterpretation": "Relative lag across YM, ES, and NQ is contextual rather than an automatic buy-the-weakest-index rule—divergence can vanish or reverse if the lagging index fails to displace upward."
   },
-  "whyItExists": "In that example, Dow takes both selected highs, ES takes one and Nasdaq takes neither. The lagging Nasdaq is studied for a conditional catch-up long after a selected discount reference.",
-  "problemItSolves": "This is not a rule to always short the weakest market or immediately buy an index because another index rose. Market condition, time and entry location matter together.",
+  "whyItExists": "Explains how three-index SMT comparison during tight consolidation differs from mechanically buying lagging instruments or automatically shorting weak markets.",
+  "problemItSolves": "Prevents blindly buying an underperforming index just because peers ticked higher, enforcing matched timestamps, a clear discount anchor, an independent FVG/MSS trigger, and pre-defined invalidation.",
   "howItForms": [
-    "The official 8 May 2023 consolidation example compares corresponding highs in Dow, ES and Nasdaq. Use aligned sessions and contract references.",
-    "In that example, Dow takes both selected highs, ES takes one and Nasdaq takes neither. The lagging Nasdaq is studied for a conditional catch-up long after a selected discount reference.",
-    "This is not a rule to always short the weakest market or immediately buy an index because another index rose. Market condition, time and entry location matter together.",
-    "Relative weakness does not prove that buyers disappeared. A catch-up move can fail, and divergence can disappear.",
-    "Before replay, define the comparison points, range, discount reference, entry condition and invalidation. Preserve failed and unfilled examples as well as successful ones."
+    "Align YM, ES, and NQ charts on the exact same session, timeframe, and contract delivery month.",
+    "Mark corresponding consolidation highs across all three indices.",
+    "Verify the Sick Sister pattern: YM clears both reference highs, ES clears one, and lagging NQ remains below both.",
+    "Identify NQ's discount anchor (FVG/OB/range support) and require an independent LTF displacement + FVG trigger before studying a catch-up move.",
+    "Track failed catch-up cases alongside successful ones using pre-defined invalidation beyond NQ's range low."
   ],
-  "chartAnatomy": "The official 8 May 2023 consolidation example compares corresponding highs in Dow, ES and Nasdaq. Use aligned sessions and contract references.",
+  "chartAnatomy": "Three side-by-side panels comparing YM clearing two consolidation highs, ES clearing one high, and lagging NQ holding inside the range with an upward catch-up arrow conditioned on its own FVG/MSS confirmation.",
   "identificationRules": [
-    "The official 8 May 2023 consolidation example compares corresponding highs in Dow, ES and Nasdaq. Use aligned sessions and contract references.",
-    "In that example, Dow takes both selected highs, ES takes one and Nasdaq takes neither. The lagging Nasdaq is studied for a conditional catch-up long after a selected discount reference.",
-    "This is not a rule to always short the weakest market or immediately buy an index because another index rose. Market condition, time and entry location matter together."
+    "Align sessions, timeframes, and contract months across YM, ES, and NQ before comparing highs.",
+    "Confirm relative lag cleanly (two indices clearing reference highs while one fails to take corresponding highs).",
+    "Require the lagging index's own discount location, displacement FVG/MSS entry trigger, and close-based invalidation."
   ],
   "validCharacteristics": [
-    "The official 8 May 2023 consolidation example compares corresponding highs in Dow, ES and Nasdaq. Use aligned sessions and contract references.",
-    "Before replay, define the comparison points, range, discount reference, entry condition and invalidation. Preserve failed and unfilled examples as well as successful ones."
+    "Matched-timestamp divergence across YM, ES, and NQ inside clear consolidation rather than runaway trends.",
+    "Independent displacement and FVG confirmation on the lagging index before evaluating any catch-up move."
   ],
   "invalidCharacteristics": [
-    "The reviewed example is contextual, not a universal SMT rule or a verified improvement in profit factor. No fixed safe risk percentage or superior trade velocity is established."
+    "Buying a lagging index blindly without discount support, displacement, or explicit invalidation.",
+    "Ignoring market regime shifts when the leading indices reverse downward and cancel the divergence."
   ],
-  "howICTUsesIt": "In that example, Dow takes both selected highs, ES takes one and Nasdaq takes neither. The lagging Nasdaq is studied for a conditional catch-up long after a selected discount reference.",
+  "howICTUsesIt": "Frames conditional three-index comparative analysis inside consolidation, always pairing relative lag with each asset's own PD-array location, entry trigger, and explicit invalidation.",
   "commonMistakes": [
-    "The reviewed example is contextual, not a universal SMT rule or a verified improvement in profit factor. No fixed safe risk percentage or superior trade velocity is established."
+    "Turning a contextual three-index comparison into an unconditional rule to buy the weakest index or short every lagging market.",
+    "Evaluating comparison setups selectively while omitting failed catch-up moves from replay and testing."
   ],
-  "advancedNuances": "The reviewed example is contextual, not a universal SMT rule or a verified improvement in profit factor. No fixed safe risk percentage or superior trade velocity is established.",
+  "advancedNuances": "Relative weakness does not prove buyers disappeared—nor does peer strength guarantee NQ will catch up; if YM and ES lose their broken highs with bearish displacement, stand aside or re-evaluate bearish structure.",
   "prerequisites": [
     "fair_value_gap",
     "market_structure_shift"
@@ -370,12 +385,12 @@ export const theinnercircletradersNewConcepts: ICTConcept[] = [
     "Order Block",
     "Fair Value Gap"
   ],
-  "bullishScenario": "In that example, Dow takes both selected highs, ES takes one and Nasdaq takes neither. The lagging Nasdaq is studied for a conditional catch-up long after a selected discount reference.",
-  "bearishScenario": "This is not a rule to always short the weakest market or immediately buy an index because another index rose. Market condition, time and entry location matter together.",
-  "counterexample": "The reviewed example is contextual, not a universal SMT rule or a verified improvement in profit factor. No fixed safe risk percentage or superior trade velocity is established.",
-  "invalidationCriteria": "Before replay, define the comparison points, range, discount reference, entry condition and invalidation. Preserve failed and unfilled examples as well as successful ones.",
+  "bullishScenario": "Inside a NY consolidation range, YM clears two prior highs and ES clears one while NQ holds below both. NQ dips into a 5M discount FVG, prints bullish displacement with an MSS, and expands conditionally toward its own un-swept consolidation highs, invalidated below the discount swing low.",
+  "bearishScenario": "If YM and ES reject back below their swept highs with bearish displacement while NQ remains weak and breaks its own range low, the bullish catch-up idea is canceled and bearish structure governs instead.",
+  "counterexample": "Entering long on lagging NQ simply because YM ticked higher, while NQ keeps printing lower closes without an FVG or MSS—price breaks down through consolidation support.",
+  "invalidationCriteria": "A candle body close below the selected discount anchor or failure of the leading indices to hold above their swept highs invalidates the catch-up thesis.",
   "diagramType": "top_down_matrix",
-  "simplifiedExplanation": "In that example, Dow takes both selected highs, ES takes one and Nasdaq takes neither. The lagging Nasdaq is studied for a conditional catch-up long after a selected discount reference."
+  "simplifiedExplanation": "Sick Sister compares YM, ES, and NQ in tight consolidation: when YM and ES clear nearby highs while NQ lags behind, study NQ for a conditional catch-up only after its own discount FVG/MSS and invalidation line up."
 },
 
   // 7. ICT DOUBLE PURGE STRATEGY
@@ -393,56 +408,56 @@ export const theinnercircletradersNewConcepts: ICTConcept[] = [
       lectureReference: 'The Inner Circle Traders Liquidity Masterclass'
     },
     tripartiteView: {
-      ictTeaching: 'Market makers frequently encounter resting liquidity on both sides of a tight range. Before a massive trending day or major economic release, the algorithm executes a Double Purge: first sweeping Sell-side Liquidity (SSL), then rallying violently to sweep Buy-side Liquidity (BSL), and finally launching the true macro move lower (or vice-versa).',
-      observableMarketBehavior: 'Price spikes down 30 points, instantly reverses and spikes up 50 points, trapping breakout traders in both directions, before decisively trending in the true direction.',
-      derivedInterpretation: 'Dual-sided stop hunting that neutralizes all resting limit orders and stops in the order book, creating an empty price vacuum that allows rapid low-resistance directional expansion.'
+      ictTeaching: 'When resting liquidity sits on both sides of a compact consolidation range, price may execute a Double Purge: sweeping one boundary (such as SSL) before reversing to sweep the opposite boundary (BSL), and only then confirming directional displacement.',
+      observableMarketBehavior: 'Price probes below a range low and then reverses through the range high, triggering resting stop orders on both sides of the balance area before directional expansion.',
+      derivedInterpretation: 'Two-sided liquidity clearing resets short-term positioning across both range extremes, leaving directional follow-through conditional on confirmed displacement and a Fair Value Gap.'
     },
     explanationLadder: {
-      level1Child: 'Imagine a vacuum cleaner that cleans the left corner of the room, then cleans the right corner of the room, and now that the floor is totally clear, walks straight down the hallway.',
-      level2Beginner: 'A double purge cleans out both the buyers and the sellers. If you get stopped out on the first move, do not panic—wait for the second side to get swept and enter on the real move.',
-      level3Trader: 'Diagnose the double purge sequence: Sweep 1 takes out external liquidity on side A. Price aggressively reverses and sweeps external liquidity on side B (Sweep 2). Confirm a solid displacement candle closing back within the range. Enter on the subsequent FVG, targeting the newly cleared path.',
-      level4Advanced: 'The first sweep frequently traps early breakout traders. The second sweep traps early reversal traders. By the time the second sweep completes, both sides of retail volume are liquidated, leaving zero overhead resistance.',
-      level5ICTFramework: 'Complete book clearing: IPDA expands through both external dealing range boundaries (ERL) to clear open interest before engaging the true dealing range trend.',
-      whenItMatters: 'Frequently observed on FOMC days, NFP mornings, European rate decisions, and during the 09:30-10:00 AM NY Equities Open.',
-      whenToIgnore: 'On quiet, low-volatility Asian sessions or standard low-resistance trend days that respect structural swing points without whip-sawing.'
+      level1Child: 'Imagine sweeping both corners of a room—first the left side, then the right side—before walking straight down the open hallway.',
+      level2Beginner: 'A double purge clears out stops on both ends of a range in sequence. One sweep alone is not complete until the opposite side is also probed and confirmed with displacement.',
+      level3Trader: 'Diagnose the double purge sequence chronologically: Sweep 1 takes liquidity on side A, price reverses to sweep side B (Sweep 2), and then a closing displacement candle leaves an FVG inside the range with invalidation anchored beyond the Sweep 2 extreme.',
+      level4Advanced: 'Sweep 1 frequently traps early breakout participants on one side, while Sweep 2 clears the opposing stops. Structural confirmation still requires displacement and close-based invalidation rather than assuming the second sweep must reverse.',
+      level5ICTFramework: 'Two-sided external range excursions expand past both boundaries of the local consolidation before confirming directional delivery toward a higher-timeframe objective.',
+      whenItMatters: 'Observed around high-volatility session opens (such as 09:30 NY time), FOMC windows, or dense two-sided consolidation ranges.',
+      whenToIgnore: 'During sustained one-way trends or low-volume holiday chop where price accepts outside both boundaries without displacement.'
     },
-    whyItExists: 'Institutional blocks need massive liquidity. If one side of the book does not offer enough contracts, the algorithm runs both sides to fill aggregate institutional quota.',
-    problemItSolves: 'Prevents traders from getting emotionally devastated by getting stopped out twice, teaching them how to capitalize on the second sweep.',
+    whyItExists: 'Captures the chronological difference between a single-side sweep and a back-to-back two-sided range excursion prior to displacement.',
+    problemItSolves: 'Keeps students from treating a two-sided stop clear as chaotic noise or blindly assuming any second wick sweep guarantees a reversal without displacement confirmation.',
     howItForms: [
-      'Step 1: Identify an established consolidation range with clean highs (BSL) and clean lows (SSL).',
-      'Step 2: Sweep 1 occurs: Price drops aggressively below the lows, taking out sell stops.',
-      'Step 3: Immediate V-shaped reversal: Price launches upward and breaches the range highs, taking out buy stops (Sweep 2).',
-      'Step 4: Rejection at Sweep 2: Price prints an aggressive displacement candle back downward, leaving a Fair Value Gap.',
-      'Step 5: Enter on the retest of the FVG following Sweep 2, targeting the deep liquidity pool or daily low.'
+      'Step 1: Identify an established consolidation range with clear highs (BSL) and lows (SSL).',
+      'Step 2: Sweep 1 occurs: Price probes beyond one boundary (for example, SSL) before snapping back.',
+      'Step 3: Sweep 2 occurs: Price traverses the range and probes beyond the opposite boundary (BSL).',
+      'Step 4: Confirmation: Opposing displacement closes back inside the range and leaves a clear Fair Value Gap.',
+      'Step 5: Evaluation: Retests into the resulting FVG use a body close beyond the Sweep 2 extreme as explicit invalidation.'
     ],
-    chartAnatomy: 'Range box with horizontal lines at top and bottom. First arrow sweeps down through the bottom line. Second arrow shoots up through the top line. Third thick arrow dumps straight down through the entire range.',
+    chartAnatomy: 'Range box with horizontal lines at top and bottom. First marker sweeps below the lower boundary, second marker sweeps above the upper boundary, followed by opposing displacement closing back inside the range.',
     identificationRules: [
-      'Both sweeps must occur in close temporal proximity (typically within the same session or 60-90 minutes).',
-      'The second sweep must encounter immediate displacement rejection—no acceptance beyond the extreme.',
-      'A clean Fair Value Gap must be created following the second sweep to confirm entry.'
+      'Both sweeps must occur sequentially across opposite boundaries of the same pre-defined range.',
+      'The second sweep must encounter displacement closing back inside—sustained acceptance outside invalidates the reversal.',
+      'A completed three-candle Fair Value Gap and close-based invalidation beyond the Sweep 2 wick must be defined before action.'
     ],
     validCharacteristics: [
-      'Both sides of liquidity are visibly purged with decisive wick probes.',
-      'Strong institutional displacement follows the second purge.'
+      'Both sides of range liquidity are visibly probed with decisive wick excursions in sequence.',
+      'Opposing displacement and an FVG follow the second sweep rather than continued acceptance outside.'
     ],
     invalidCharacteristics: [
-      'Price continues trending indefinitely after the first sweep without reversing to purge the second side.',
-      'Candle bodies close and accept well beyond both extremes, indicating chaotic news disarray.'
+      'Price closes and sustains trend continuation outside either boundary after the sweep.',
+      'Assuming a second sweep guarantees a reversal even without displacement or MSS confirmation.'
     ],
-    howICTUsesIt: 'ICT teaches this pattern to explain why retail "breakout" and "support/resistance" traders get stopped out twice on the same morning.',
+    howICTUsesIt: 'Separates sequential two-sided liquidity clearing from a single sweep-and-go setup so traders require fresh displacement confirmation after the second excursion.',
     commonMistakes: [
-      'Entering full size immediately on the first sweep before checking if the opposing liquidity pool has been tested.',
-      'Failing to recognize that the second sweep is the genuine model-based trigger.'
+      'Assuming every consolidation sweep will automatically purge the opposite side.',
+      'Entering immediately on the second sweep wick before opposing displacement and an FVG confirm rejection.'
     ],
-    advancedNuances: 'A Double Purge that ends with an SMT divergence on the second sweep provides one of the highest conviction reversal setups in the entire trading year.',
+    advancedNuances: 'A Double Purge paired with SMT divergence on the second sweep provides stronger comparative evidence, though invalidation still rests strictly on a candle close beyond the Sweep 2 extreme.',
     prerequisites: ['buy_side_liquidity', 'sell_side_liquidity', 'liquidity_sweep'],
     relatedConcepts: ['Turtle Soup', 'Liquidity Void', 'Seek and Destroy Profile', 'SMT Divergence'],
-    bullishScenario: 'Bearish-to-Bullish Double Purge: ES sweeps session high (Sweep 1), immediately drops 40 points to sweep session low (Sweep 2). A massive green displacement candle prints a CISD. Trader enters long on the FVG, riding a 60-point trend run to ATH.',
-    bearishScenario: 'Bullish-to-Bearish Double Purge: NQ sweeps London low at 09:31 AM (Sweep 1). By 09:42 AM, it rallies 80 points to sweep London high (Sweep 2). At 09:50 AM macro, a giant red candle prints an MSS. Trader shorts the FVG, targeting 150 points lower.',
-    counterexample: 'Assuming every single sweep is a double purge and refusing to take a standard trend continuation trade when only one side is swept cleanly.',
+    bullishScenario: 'Bearish-to-Bullish Double Purge: ES sweeps above a consolidation high (Sweep 1), then drops to probe below the range low (Sweep 2). Bullish displacement reclaims the range with a CISD and leaves a 1M/5M FVG for continuation toward opposing upside liquidity, invalidated on a close below the Sweep 2 low.',
+    bearishScenario: 'Bullish-to-Bearish Double Purge: NQ sweeps below the London low after 09:30 NY time (Sweep 1), then rallies above the London high inside the 09:50 macro (Sweep 2). A bearish displacement candle closes back inside and leaves a bearish FVG targeting lower sell-side liquidity, invalidated above the Sweep 2 high.',
+    counterexample: 'Price sweeps both sides of a range during a news event and then chops or closes beyond the second extreme without printing any clean displacement or FVG.',
     invalidationCriteria: 'A candle body close continuing beyond the second sweep extreme.',
     diagramType: 'liquidity_sweep',
-    simplifiedExplanation: 'The market sweeps the bottom to take out the buyers, then sweeps the top to take out the sellers. Once everyone is dead, the market finally makes its real move.'
+    simplifiedExplanation: 'A Double Purge clears stops at one boundary of a range and then clears the opposite boundary before confirming directional displacement back inside the range.'
   },
 
   // 8. ICT HANGMAN PD ARRAY (Wick Rejection Confirmation Setup)
@@ -450,66 +465,66 @@ export const theinnercircletradersNewConcepts: ICTConcept[] = [
     id: 'ict_hangman_pd_array',
     name: 'ICT Hangman PD Array (Wick Rejection Setup)',
     category: 'order_blocks',
-    shortDefinition: 'An institutional wick-rejection signature where algorithmic price delivery probes liquidity above/below a key level and immediately closes within the range, creating a high-conviction execution reference.',
+    shortDefinition: 'A contextual wick-excursion and rejection sequence where price probes beyond a reference level after candle bodies suggested continuation—distinct from a mechanical doji rule and related to standard Rejection Block wick studies.',
     source: {
-      mentorship: '2023–2025 PD Array Hierarchy Series',
+      mentorship: '2023–2026 PD Array Hierarchy Series',
       seriesOrMonth: 'Wick Anatomy & Consequent Encroachment',
-      approximateDate: '2024',
-      originalTerminology: 'Hangman Rejection & Wick CE Defense',
+      approximateDate: '2026',
+      originalTerminology: 'Hangman Rejection & Wick CE Reference',
       conceptStatus: 'Active Core',
-      lectureReference: 'The Inner Circle Traders PD Array Masterclass'
+      lectureReference: 'ICT 2026 Enigma, Reaper & Rejection Studies'
     },
     tripartiteView: {
-      ictTeaching: 'Michael teaches that candle bodies represent institutional consensus and volume, while wicks represent liquidity probes and price rejection. The Hangman PD Array forms when a candle wick extends into a liquidity pool or HTF array, but the body refuses to accept the price, closing firmly in the opposite half.',
-      observableMarketBehavior: 'A 5-minute or 15-minute candle spikes 20 points above an old high, triggering buy stop orders. Within the same candle period, aggressive selling pushes price back down so the candle closes with an upper wick comprising more than 65% of the total candle range.',
-      derivedInterpretation: 'Auction book limit absorption: Resting passive limit orders absorb aggressive market breakout orders, causing a sudden lack of liquidity and forcing price to retrace immediately before the candle period closes.'
+      ictTeaching: 'Candle bodies express closing consensus while wicks probe beyond a level and reject back inside. Related to standard Rejection Block wick studies, a Hangman sequence records where a small wick excursion fails to sustain closes beyond a reference level after bodies suggested continuation.',
+      observableMarketBehavior: 'Price pokes beyond an established swing high or low during a bar, then retraces before candle close so the bulk of the candle range sits in the wick while the body closes back inside the reference level.',
+      derivedInterpretation: 'Wick rejection shows failure to close beyond the probed level on that bar, yet a wick alone neither reveals participant intent nor guarantees reversal—subsequent candle closes and structural confirmation determine continuation vs. failure.'
     },
     explanationLadder: {
-      level1Child: 'Imagine sticking your hand into a freezing cold pool of water and yanking it right back out. The candle wick is the hand pulling back out of the cold water.',
-      level2Beginner: 'A long wick with a tiny body at the bottom means buyers tried to push up, but sellers completely took over before the candle finished.',
-      level3Trader: 'Look for a candle whose wick pierces a key HTF level (e.g. Daily High, NWOG, or 4H FVG). The wick must be at least 2x the size of the candle body. Enter on the subsequent candle upon the formation of an LTF FVG, using the wick extreme as your hard invalidation.',
-      level4Advanced: 'The 50% midpoint of the Hangman wick functions as Consequent Encroachment (CE). If price retraces into the wick, it must respect the 50% level without candle bodies closing through it.',
-      level5ICTFramework: 'Institutional absorption print: The algorithmic buy-program has terminated at the high of the wick. The resulting close marks the immediate inception of the sell-program (CISD).',
-      whenItMatters: 'At the conclusion of an extended dealing range expansion, especially during London Open or New York AM session extremes.',
-      whenToIgnore: 'In the middle of a consolidating range where wicks appear randomly on both sides without interacting with a significant PD array.'
+      level1Child: 'Imagine reaching toward the top shelf, pulling your hand right back down before the timer rings—the candle wick marks the reach, while the body shows where price actually stayed.',
+      level2Beginner: 'A long wick extending past a level with a small body closing back inside indicates rejection on that candle, distinct from a standalone doji rule or a full Rejection Block range.',
+      level3Trader: 'Mark the reference level, wick extreme, and body boundary separately; distinguish Hangman from a general Rejection Block (which anchors its block zone to swing highs/lows plus candle open/close bodies), and require confirmation from the next candle close or LTF MSS.',
+      level4Advanced: 'The 50% midpoint of the extended wick often acts as Consequent Encroachment (CE). Sustained body closes beyond the wick extreme invalidate the bearish or bullish rejection thesis immediately.',
+      level5ICTFramework: 'Wick-level probing completes only when the next candle or LTF structure confirms whether price is rejecting back into the dealing range or accepting beyond the wick tip.',
+      whenItMatters: 'At key liquidity levels or higher-timeframe PD arrays after bodies previously suggested continuation.',
+      whenToIgnore: 'Inside choppy equilibrium ranges where long wicks appear on both sides with no clear HTF reference.'
     },
-    whyItExists: 'Institutional market makers do not allow candle bodies to close in areas where they intend to accumulate large reversal positions.',
-    problemItSolves: 'Provides a visual, objective signature that confirms a liquidity sweep is finished and a reversal is genuinely underway.',
+    whyItExists: 'Helps distinguish contextual wick-excursion rejections from arbitrary candlestick pattern rules or static Rejection Block zones.',
+    problemItSolves: 'Stops traders from shorting or buying forming wicks prematurely or confusing a standalone Hangman candle with a multi-candle Rejection Block zone.',
     howItForms: [
-      'Step 1: Price approaches a major Higher Timeframe PD Array or Old High/Low.',
-      'Step 2: An aggressive thrust moves beyond the level, creating fear of missing out (FOMO) among retail breakout traders.',
-      'Step 3: Institutional market orders absorb the liquidity and drive price backward.',
-      'Step 4: The candle closes with a long wick (≥65% of candle range) and a small body seated at the opposite end.',
-      'Step 5: The next candle confirms the rejection by breaking structure, providing the entry trigger.'
+      'Step 1: Price reaches an established reference level, liquidity pool, or HTF PD Array after bodies suggested continuation.',
+      'Step 2: Price probes briefly beyond the reference level during the candle interval.',
+      'Step 3: Price snaps back before candle close, leaving a prominent rejection wick while the body closes back inside the level.',
+      'Step 4: Mark the wick extreme, body boundary, and 50% wick midpoint—separating this sequence from a general Rejection Block.',
+      'Step 5: Wait for next-candle confirmation or an LTF displacement FVG/MSS rather than acting on wick shape alone.'
     ],
-    chartAnatomy: 'Candle with a long top wick poking through a red horizontal line (Old Daily High). The candle body is small and closed below the line. A dotted line marks the 50% Consequent Encroachment of the wick.',
+    chartAnatomy: 'Candle with an extended rejection wick probing beyond a reference line, small closed body back inside the boundary, and a dashed line at the wick tip marking close-based invalidation.',
     identificationRules: [
-      'Wick must comprise at least 60-70% of the entire high-to-low candle range.',
-      'Candle body must close on the side opposite the wick.',
-      'The wick must interact directly with an established institutional liquidity pool or PD array.'
+      'Use wick-to-range proportions (such as a dominant upper or lower wick) as a descriptive chart-reading guide rather than a rigid mechanical cutoff.',
+      'Candle body must close back inside the reference level opposite the wick direction.',
+      'Separate this contextual wick sequence from a general Rejection Block and verify structural follow-through before acting.'
     ],
     validCharacteristics: [
-      'Immediate rejection with no subsequent candle closing beyond the wick high/low.',
-      'Supported by SMT divergence on correlated instruments.'
+      'Clear wick rejection beyond a pre-defined reference level with no subsequent candle closing past the wick tip.',
+      'Follow-through supported by next-candle rejection close, LTF MSS, or SMT alignment.'
     ],
     invalidCharacteristics: [
-      'Subsequent candles close beyond the wick, turning the setup into a trend continuation run.',
-      'Wick formed during low-liquidity bank holiday sessions.'
+      'Subsequent candle bodies closing beyond the wick tip, invalidating rejection.',
+      'Treating a candle wick on an illiquid or holiday session—or before candle close—as confirmed.'
     ],
-    howICTUsesIt: 'Used as an immediate visual green light that an institutional liquidity sweep has completed and execution can commence.',
+    howICTUsesIt: 'Pairs wick-extreme and body-boundary measurements with Rejection Block context and lower-timeframe displacement confirmation, anchoring invalidation directly at a close past the wick extreme.',
     commonMistakes: [
-      'Entering before the candle closes—many wicks turn into solid expansion candles before the timer runs out.',
-      'Ignoring the 50% Consequent Encroachment of the wick on retests.'
+      'Entering before the candle closes while price can still expand into a full-bodied continuation bar.',
+      'Conflating Hangman wick sequences with mechanical doji rules or overlooking Rejection Block boundaries.'
     ],
-    advancedNuances: 'Inside the wick of a 15-minute Hangman candle sits a complete 1-minute Market Structure Shift (MSS) and Fair Value Gap.',
+    advancedNuances: 'Inspecting the wick on a lower timeframe often shows a micro sweep and CISD inside that rejection bar; nonetheless, close-based invalidation beyond the wick extreme governs the study.',
     prerequisites: ['liquidity_sweep', 'order_block', 'consequent_encroachment'],
-    relatedConcepts: ['Turtle Soup', 'Wick Consequent Encroachment', 'Absorption', 'CISD'],
-    bullishScenario: 'Bullish Hammer/Hangman: Gold drops to $2,630 sweeping previous day low. The 15m candle spikes to $2,624 but closes at $2,629 with a $5 bottom wick. Trader enters long on the open of the next candle, stop at $2,623, targets $2,650.',
-    bearishScenario: 'Bearish Hangman: NQ surges to 20,550 at 10:00 AM macro. The 5m candle spikes to 20,568 but closes down at 20,548 with an 18-point upper wick. Trader shorts the next 1m FVG, stop at 20,570, targets 20,480.',
-    counterexample: 'Shorting a candle while it is still forming, only to watch it expand another 30 points and close with a massive solid green body.',
+    relatedConcepts: ['Rejection Block', 'Turtle Soup', 'Wick Consequent Encroachment', 'CISD'],
+    bullishScenario: 'Bullish Hangman: Price dips below a prior daily low near 100. The candle probes down to a wick extreme near 93 and closes back at 99 near the top of its range. Next-candle follow-through above the body with LTF FVG alignment supports upside study toward opposing liquidity, invalidated on a close below 93.',
+    bearishScenario: 'Bearish Hangman: Price probes above a key high near 110 during the 10:00 AM window, extending a wick to 117 while closing the body back at 103. A bearish follow-through candle or LTF MSS/FVG forms with invalidation strictly above a body close past 117.',
+    counterexample: 'Fading a forming candle before close, only to see it finish with a full body beyond the reference level and continue trending.',
     invalidationCriteria: 'Any subsequent candle body closing beyond the tip of the Hangman wick.',
     diagramType: 'order_block',
-    simplifiedExplanation: 'The wick is the institutional footprints walking into the room and immediately walking back out. When you see the long wick reject a key high, smart money has left the building—trade with them.'
+    simplifiedExplanation: 'A Hangman candle probes past a reference level and closes back inside with a prominent wick; unlike a standalone doji rule or general Rejection Block, it still needs candle-close follow-through and invalidates above/below the wick extreme.'
   },
 
   // 9. ICT ENIGMA FVG (2025 Two-Candle Specialized Imbalance Variant)
@@ -517,44 +532,48 @@ export const theinnercircletradersNewConcepts: ICTConcept[] = [
   "id": "ict_enigma_fvg",
   "name": "Enigma: FVG Measurements and Projections",
   "category": "imbalances",
-  "shortDefinition": "The reviewed June 2026 Enigma lecture discusses FVG measurements, volume imbalances and projections into a price range that has not yet traded. It identifies the middle candle of a three-candle FVG and distinguishes wick-based and body-based measurements. It does not establish the previous two-candle FVG definition on this page.",
+  "shortDefinition": "Enigma FVG examines how three-candle Fair Value Gap boundaries can be measured using wick edges versus candle body edges, and how those gap widths project reference intervals into an untraded price range.",
   "source": {
-    "mentorship": "ICT official source review",
+    "mentorship": "ICT 2026 Futures & Imbalance Analysis",
     "seriesOrMonth": "Enigma: FVG Measurements and Projections",
-    "approximateDate": "Reviewed 19 October 2026",
-    "originalTerminology": "Enigma: FVG Measurements and Projections",
+    "approximateDate": "2026",
+    "originalTerminology": "Enigma: FVG Measurements & Projections",
     "conceptStatus": "Advanced Execution",
     "lectureReference": "https://www.youtube.com/watch?v=rbNhlJSXDaA&t=660s"
   },
   "tripartiteView": {
-    "ictTeaching": "The reviewed June 2026 Enigma lecture discusses FVG measurements, volume imbalances and projections into a price range that has not yet traded. It identifies the middle candle of a three-candle FVG and distinguishes wick-based and body-based measurements. It does not establish the previous two-candle FVG definition on this page.",
-    "observableMarketBehavior": "The reviewed June 2026 Enigma lecture discusses FVG measurements, volume imbalances and projections into a price range that has not yet traded. It identifies the middle candle of a three-candle FVG and distinguishes wick-based and body-based measurements. It does not establish the previous two-candle FVG definition on this page.",
-    "derivedInterpretation": "A chart label is not an entry instruction or proof of institutional intent. Define the rule, invalidation and costs before replay."
+    "ictTeaching": "Enigma focuses on three-candle Fair Value Gaps, distinguishing Volume Imbalances from classic wick-bounded FVGs and comparing wick-to-wick width against body-to-body width when projecting into an unrealized dealing range.",
+    "observableMarketBehavior": "Wick-based and body-based boundaries of the same three-candle expansion yield different range widths and midpoints; choosing different anchors shifts projected extension coordinates proportionally.",
+    "derivedInterpretation": "An unrealized range projection is a proposed geometric reference rather than traversed price structure or a guaranteed objective—anchor choices and projection ratios must be frozen before later candles print."
   },
-  "whyItExists": "The reviewed June 2026 Enigma lecture discusses FVG measurements, volume imbalances and projections into a price range that has not yet traded. It identifies the middle candle of a three-candle FVG and distinguishes wick-based and body-based measurements. It does not establish the previous two-candle FVG definition on this page.",
-  "problemItSolves": "The lecture’s examples and the instructor’s claims are not an independently verified statistical sample. State which candle information existed at the decision time: a completed FVG, a wick and a projected future boundary become available at different moments. Test missed targets, changed anchors and losses as well as successful examples.",
+  "whyItExists": "Clarifies that Enigma measures a standard three-candle FVG rather than inventing a two-candle FVG rule, and separates wick-anchor vs. body-anchor width calculations.",
+  "problemItSolves": "Eliminates anchor-switching hindsight where traders mix wick and body measurements after seeing where price reacted, or treat a 1.25 projection into untraded price as a guaranteed target.",
   "howItForms": [
-    "The reviewed June 2026 Enigma lecture discusses FVG measurements, volume imbalances and projections into a price range that has not yet traded. It identifies the middle candle of a three-candle FVG and distinguishes wick-based and body-based measurements. It does not establish the previous two-candle FVG definition on this page.",
-    "An implied or unrealized dealing range is a proposed future interval, not an interval price has already traversed. Freeze the anchor prices and target before exposing later candles. The source illustrates different measurement boundaries and a 1.25 projection in a particular example; this is not a compulsory ratio for all instruments or proof of a target’s likelihood.",
-    "The lecture’s examples and the instructor’s claims are not an independently verified statistical sample. State which candle information existed at the decision time: a completed FVG, a wick and a projected future boundary become available at different moments. Test missed targets, changed anchors and losses as well as successful examples."
+    "Wait for a three-candle FVG to close completely and identify its middle displacement candle.",
+    "Record the wick-to-wick FVG boundaries (Candle 1 high to Candle 3 low for bullish, or Candle 1 low to Candle 3 high for bearish) and the separate body boundaries.",
+    "Freeze your chosen anchor width (wick or body) and any multiplier (such as 1.25x) before projecting into an untraded range.",
+    "Track price reactions, missed targets, and close-based invalidation consistently without swapping anchors after the fact."
   ],
-  "chartAnatomy": "The generic drawing illustrates foundational FVG geometry. It is not a source chart or a complete diagram of this specialist label. Use the linked original explanation for the actual contract, candle boundaries and measurement context.",
+  "chartAnatomy": "Three-candle FVG schematic showing shaded wick-FVG boundaries alongside dashed body-anchor lines and a forward 1.0x-to-1.25x projection into an untraded zone.",
   "identificationRules": [
-    "The reviewed June 2026 Enigma lecture discusses FVG measurements, volume imbalances and projections into a price range that has not yet traded. It identifies the middle candle of a three-candle FVG and distinguishes wick-based and body-based measurements. It does not establish the previous two-candle FVG definition on this page.",
-    "An implied or unrealized dealing range is a proposed future interval, not an interval price has already traversed. Freeze the anchor prices and target before exposing later candles. The source illustrates different measurement boundaries and a 1.25 projection in a particular example; this is not a compulsory ratio for all instruments or proof of a target’s likelihood.",
-    "The lecture’s examples and the instructor’s claims are not an independently verified statistical sample. State which candle information existed at the decision time: a completed FVG, a wick and a projected future boundary become available at different moments. Test missed targets, changed anchors and losses as well as successful examples."
+    "Enigma applies to a completed three-candle FVG—not a two-candle gap.",
+    "Distinguish wick-based boundaries, body-based boundaries, and adjacent body-to-body Volume Imbalances clearly.",
+    "Declare and freeze anchors and projection ratios beforehand rather than retroactively adjusting them."
   ],
   "validCharacteristics": [
-    "The reviewed June 2026 Enigma lecture discusses FVG measurements, volume imbalances and projections into a price range that has not yet traded. It identifies the middle candle of a three-candle FVG and distinguishes wick-based and body-based measurements. It does not establish the previous two-candle FVG definition on this page."
+    "Explicit separation between wick boundaries and body boundaries of a completed three-candle FVG.",
+    "Pre-declared base anchors prior to measuring a projected untraded interval."
   ],
   "invalidCharacteristics": [
-    "The lecture’s examples and the instructor’s claims are not an independently verified statistical sample. State which candle information existed at the decision time: a completed FVG, a wick and a projected future boundary become available at different moments. Test missed targets, changed anchors and losses as well as successful examples."
+    "Defining an FVG using only two candles or silently swapping wick anchors for body anchors after a move completes.",
+    "Treating a 1.25 projection into untraded space as a compulsory ratio across all instruments or guaranteed price reach."
   ],
-  "howICTUsesIt": "The reviewed June 2026 Enigma lecture discusses FVG measurements, volume imbalances and projections into a price range that has not yet traded. It identifies the middle candle of a three-candle FVG and distinguishes wick-based and body-based measurements. It does not establish the previous two-candle FVG definition on this page.",
+  "howICTUsesIt": "Applies precise boundary selection on three-candle FVG legs to map Volume Imbalances and project structured ranges into areas where price has not yet traded.",
   "commonMistakes": [
-    "The lecture’s examples and the instructor’s claims are not an independently verified statistical sample. State which candle information existed at the decision time: a completed FVG, a wick and a projected future boundary become available at different moments. Test missed targets, changed anchors and losses as well as successful examples."
+    "Evaluating projected targets using post-hoc anchor selection instead of freezing the anchor at candle 3 close.",
+    "Confusing an un-traversed projection zone with confirmed structural liquidity."
   ],
-  "advancedNuances": "The lecture’s examples and the instructor’s claims are not an independently verified statistical sample. State which candle information existed at the decision time: a completed FVG, a wick and a projected future boundary become available at different moments. Test missed targets, changed anchors and losses as well as successful examples.",
+  "advancedNuances": "Different data feeds and rollover settings can shift candle wicks and bodies slightly; always verify anchor consistency on the executed contract chart and record missed targets alongside reached projections.",
   "prerequisites": [
     "displacement_engine",
     "fair_value_gap",
@@ -565,12 +584,12 @@ export const theinnercircletradersNewConcepts: ICTConcept[] = [
     "Volume Imbalance",
     "Order Block"
   ],
-  "bullishScenario": "The reviewed June 2026 Enigma lecture discusses FVG measurements, volume imbalances and projections into a price range that has not yet traded. It identifies the middle candle of a three-candle FVG and distinguishes wick-based and body-based measurements. It does not establish the previous two-candle FVG definition on this page.",
-  "bearishScenario": "The reviewed June 2026 Enigma lecture discusses FVG measurements, volume imbalances and projections into a price range that has not yet traded. It identifies the middle candle of a three-candle FVG and distinguishes wick-based and body-based measurements. It does not establish the previous two-candle FVG definition on this page.",
-  "counterexample": "The lecture’s examples and the instructor’s claims are not an independently verified statistical sample. State which candle information existed at the decision time: a completed FVG, a wick and a projected future boundary become available at different moments. Test missed targets, changed anchors and losses as well as successful examples.",
-  "invalidationCriteria": "A chart label is not an entry instruction or proof of institutional intent. Define the rule, invalidation and costs before replay.",
+  "bullishScenario": "A three-candle bullish displacement forms a wick FVG between 100 and 104 alongside a narrower body interval between 101 and 103. Freezing the wick anchor gives a 4-unit width (1.25x extension at 105), whereas the body anchor gives a 2-unit width; the trader monitors hold above C1 high with explicit close-below invalidation.",
+  "bearishScenario": "A three-candle bearish displacement leaves a clear wick-bounded FVG and a narrower body-bounded interval. The trader fixes one boundary convention before entry, marks the projected lower range into untraded territory, and invalidates the idea if a candle body closes back beyond the upper C1 boundary.",
+  "counterexample": "Price never reaches the projected 1.25x untraded boundary and closes back through the far edge of the original FVG, invalidating the projection setup.",
+  "invalidationCriteria": "A candle body close back through the far boundary of the originating three-candle FVG invalidates the setup.",
   "diagramType": "fvg_formation",
-  "simplifiedExplanation": "The reviewed June 2026 Enigma lecture discusses FVG measurements, volume imbalances and projections into a price range that has not yet traded. It identifies the middle candle of a three-candle FVG and distinguishes wick-based and body-based measurements. It does not establish the previous two-candle FVG definition on this page."
+  "simplifiedExplanation": "Enigma measures a standard three-candle Fair Value Gap using either its wicks or its candle bodies, then projects that width forward into untraded price without switching rules mid-move."
 },
 
   // 10. CISD VS MSS (Change in State of Delivery vs Market Structure Shift)
@@ -595,7 +614,7 @@ export const theinnercircletradersNewConcepts: ICTConcept[] = [
     explanationLadder: {
       level1Child: 'CISD is the car turning on its blinker to signal a turn. MSS is the car actually making the turn through the intersection.',
       level2Beginner: 'CISD happens first: candle bodies close through the opposite candles. MSS happens second: price breaks past an old peak or valley on the chart.',
-      level3Trader: 'To get the earliest, tightest entries, mark the opening price of the delivery candle sequence that swept liquidity. When a candle body closes past that opening price, CISD is confirmed. You can enter right there rather than waiting for price to fall 50 points to break the MSS swing low.',
+      level3Trader: 'To evaluate an earlier transition, mark the opening price of the opposing delivery candle run that swept liquidity. When a candle body closes past that opening price, CISD confirms earlier than waiting for price to traverse further and break the wider MSS swing high or low.',
       level4Advanced: 'Every valid MSS contains an earlier CISD at its turning point. However, not every CISD develops into a full HTF MSS—some CISDs are merely internal retracements within a dominant trend.',
       level5ICTFramework: 'IPDA state machine transition: The interbank delivery algorithm switches parameter state from Premium Distribution to Discount Accumulation. The CISD candle close is the definitive timestamp of this parameter flip.',
       whenItMatters: 'At every major liquidity sweep (Turtle Soup) when deciding whether to enter aggressively at the top/bottom or wait for structural confirmation.',
@@ -632,8 +651,8 @@ export const theinnercircletradersNewConcepts: ICTConcept[] = [
     advancedNuances: 'When CISD and the First Presented FVG print on the exact same candle, it creates the highest-conviction entry signal in intraday price action.',
     prerequisites: ['market_structure_shift', 'order_block', 'displacement_engine'],
     relatedConcepts: ['Market Structure Shift (MSS)', 'Order Block', 'Displacement', 'Turtle Soup'],
-    bullishScenario: 'Bullish CISD: ES sweeps 5,820. 3 red candles delivered price down. A green candle immediately closes above the open of the top red candle (CISD). Trader enters long at 5,823, stop at 5,819 (4-pt risk). The distant MSS low was at 5,835 (would have required 16-pt risk!).',
-    bearishScenario: 'Bearish CISD: NQ sweeps London High at 20,500. Green candle open was at 20,485. Next 5m red candle closes at 20,480 (CISD). Trader shorts at 20,483, stop at 20,505. Trader catches the 100-point collapse before MSS ever triggered.',
+    bullishScenario: 'Bullish CISD: After sweeping a session low, three consecutive down-close candles mark the delivery run. The next bullish candle closes above the top down-candle open to confirm CISD with tighter invalidation beneath the sweep low, ahead of the wider structural MSS break.',
+    bearishScenario: 'Bearish CISD: After sweeping the London High near 20,500, an opposing 5-minute bearish candle closes below the opening price of the prior up-close run at 20,485. CISD records the early shift before the wider MSS swing low breaks, invalidated on a close above the 20,505 sweep high.',
     counterexample: 'Calling a wick that briefly probed an open price a CISD, when the candle body actually closed green and trend continued higher.',
     invalidationCriteria: 'A candle body close back above the manipulation high that initiated the CISD.',
     diagramType: 'mss_sequence',

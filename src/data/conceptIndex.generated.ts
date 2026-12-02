@@ -62,7 +62,7 @@ export const conceptIndex: ConceptIndexEntry[] = [
     "id": "order_block",
     "name": "Order Block (OB)",
     "category": "order_blocks",
-    "shortDefinition": "A selected reference candle or candle run in an ICT study model. Record the run, first opening reference and body or full-range boundaries before evaluating a retest.",
+    "shortDefinition": "The last opposing candle or consecutive candle run before a structural Break of Structure with displacement, anchored by its Opening Price, Full Wick Range, Body boundaries, and 50% Mean Threshold within CISD order-flow transitions.",
     "diagramType": "order_block",
     "path": "/tools/glossary/order-blocks/order-block/"
   },
@@ -70,7 +70,7 @@ export const conceptIndex: ConceptIndexEntry[] = [
     "id": "breaker_block",
     "name": "Breaker Block",
     "category": "order_blocks",
-    "shortDefinition": "A failed Order Block that swept liquidity (formed a higher high or lower low) before being violently broken by displacement, inverting its support/resistance role.",
+    "shortDefinition": "A failed Order Block that swept liquidity (formed a higher high or lower low) before being broken cleanly by an OHLC close with displacement, inverting its support/resistance role.",
     "diagramType": "breaker_block",
     "path": "/tools/glossary/order-blocks/breaker-block/"
   },
@@ -94,7 +94,7 @@ export const conceptIndex: ConceptIndexEntry[] = [
     "id": "silver_bullet_model",
     "name": "ICT Silver Bullet Model",
     "category": "models",
-    "shortDefinition": "A time-based execution model focused on a 1-hour algorithmic window (10:00 - 11:00 AM NY time) targeting a minimum of 10-15 handles on indices or 15-20 pips on forex.",
+    "shortDefinition": "A time-window execution framework focusing on three 1-hour New York-local windows—03:00–04:00 (London), 10:00–11:00 (NY AM), and 14:00–15:00 (NY PM) in America/New_York time—pairing a liquidity objective with a completed three-candle FVG.",
     "diagramType": "session_timeline",
     "path": "/tools/glossary/trade-models/silver-bullet-model/"
   },
@@ -124,9 +124,9 @@ export const conceptIndex: ConceptIndexEntry[] = [
   },
   {
     "id": "daily_bias_masood",
-    "name": "4-Pillar Daily Bias Engine (Abdullah Masood Model)",
+    "name": "Daily Bias (4-Pillar Framework)",
     "category": "time_sessions",
-    "shortDefinition": "A mechanical, model-based daily bias determination model utilizing Previous Day High/Low, the 00:00 NY Midnight Open, and HTF Draw on Liquidity.",
+    "shortDefinition": "A structured daily bias process evaluating Higher Timeframe (HTF) Draw on Liquidity, Previous Day High/Low (PDH/PDL) sweep vs. body-close acceptance, and the 00:00 NY Midnight Open—always including invalidation and a Neutral stand-aside option.",
     "diagramType": "session_timeline",
     "path": "/tools/glossary/time-and-sessions/daily-bias-engine/"
   },
@@ -148,9 +148,9 @@ export const conceptIndex: ConceptIndexEntry[] = [
   },
   {
     "id": "nasdaq_session_open",
-    "name": "NASDAQ (NQ) 09:30 AM Open & SMT Correlated Delivery",
+    "name": "ICT Opening Range (09:30–10:00 NY) & Index SMT",
     "category": "models",
-    "shortDefinition": "Precision index trading model utilizing the 09:30 AM New York Equities Opening Bell, SMT divergence with ES/YM, and the 10:00 AM Silver Bullet window.",
+    "shortDefinition": "Index session study marking the developing 09:30–10:00 America/New_York Opening Range High and Low once complete at 10:00, distinguishing sweeps and returns inside from sustained breakout acceptance, alongside ES/NQ/YM SMT divergence.",
     "diagramType": "session_timeline",
     "path": "/tools/glossary/trade-models/nasdaq-session-open/"
   },
@@ -158,7 +158,7 @@ export const conceptIndex: ConceptIndexEntry[] = [
     "id": "propulsion_and_reclaimed_blocks",
     "name": "Propulsion Blocks & Reclaimed Order Blocks",
     "category": "order_blocks",
-    "shortDefinition": "Advanced institutional order block variants that either accelerate momentum violently (Propulsion) or resurrect invalidated blocks as revived support/resistance (Reclaimed).",
+    "shortDefinition": "Specialized order block variants: a Propulsion Block develops after dipping into a parent OB and respecting its 50% Mean Threshold, while a Reclaimed Block is broken and later regained via a qualifying close.",
     "diagramType": "order_block",
     "path": "/tools/glossary/order-blocks/propulsion-reclaimed-blocks/"
   },
@@ -172,9 +172,9 @@ export const conceptIndex: ConceptIndexEntry[] = [
   },
   {
     "id": "quarterly_shifts_ipda",
-    "name": "90-Day Quarterly Shifts & 6-Month IPDA Lookback",
+    "name": "Quarterly Shifts & 20/40/60-Day IPDA Lookbacks",
     "category": "time_sessions",
-    "shortDefinition": "The macro cycle framework taught in Month 5: how institutional balance sheets rebalance every 90 days across 20, 40, and 60-day IPDA lookback data ranges.",
+    "shortDefinition": "Macro shift and IPDA lookback framework taught in Month 5: measuring rolling 20-, 40-, and 60-trading-day lookback ranges on the Daily chart to frame Premium/Discount equilibrium and open-float liquidity objectives—distinct from fixed calendar quarters.",
     "diagramType": "top_down_matrix",
     "path": "/tools/glossary/time-and-sessions/quarterly-shifts-ipda/"
   },
@@ -182,7 +182,7 @@ export const conceptIndex: ConceptIndexEntry[] = [
     "id": "lrlr_vs_hrlr",
     "name": "Low Resistance Liquidity Runs (LRLR) vs. High Resistance (HRLR)",
     "category": "liquidity",
-    "shortDefinition": "The core concept from Month 7 distinguishing between effortless, explosive price delivery (LRLR) and choppy, grindy price action impeded by opposing PD arrays (HRLR).",
+    "shortDefinition": "The core concept from Month 7 distinguishing between smoother directional delivery (LRLR) and choppy, grindy price action impeded by opposing PD arrays (HRLR).",
     "diagramType": "liquidity_sweep",
     "path": "/tools/glossary/liquidity/low-resistance-liquidity-runs/"
   },
@@ -198,15 +198,15 @@ export const conceptIndex: ConceptIndexEntry[] = [
     "id": "mega_trades_framework",
     "name": "The ICT Mega-Trades Multi-Asset Architecture",
     "category": "models",
-    "shortDefinition": "The pinnacle macro model from Month 11: identifying multi-month institutional setups capturing 500 to 1,500+ pips across Currencies, Commodities, Stocks, and Bonds.",
+    "shortDefinition": "Macro position-trading synthesis from Month 11 pairing HTF Quarterly Shifts (20/40/60 trading-day lookbacks), commercial COT hedging context, sovereign yield spreads, and Monthly/Weekly PD Arrays.",
     "diagramType": "top_down_matrix",
     "path": "/tools/glossary/trade-models/mega-trades-framework/"
   },
   {
     "id": "from_vision_to_execution",
-    "name": "From Vision to Execution: The 2026 Core Protocol",
+    "name": "Top-Down Context to Execution (ERL & IRL)",
     "category": "models",
-    "shortDefinition": "The foundational 2026 mental and mechanical framework where market narrative, draw on liquidity, and entry timing are mathematically projected before taking order entry.",
+    "shortDefinition": "Top-down framework connecting Higher Timeframe External and Internal Range Liquidity (ERL <-> IRL) narrative to a separate Lower Timeframe sweep, displacement MSS, and FVG entry trigger.",
     "diagramType": "po3_amd",
     "path": "/tools/glossary/trade-models/from-vision-to-execution/"
   },
@@ -238,7 +238,7 @@ export const conceptIndex: ConceptIndexEntry[] = [
     "id": "lunch_and_afternoon_macros_2026",
     "name": "The 2026 Intraday Macro Continuum (Lunch Macro 11:50, Afternoon 13:30 & Final Hour ES)",
     "category": "time_sessions",
-    "shortDefinition": "The systematic framework for navigating the 11:50-12:10 Lunch Macro, avoiding the 12:10-13:15 retail graveyard, and trading the 13:30 PM acceleration and Final Hour settlement tape.",
+    "shortDefinition": "Structured schedule for navigating the 11:50–12:10 NY Lunch Macro, standing aside during the choppy 12:10–13:15 midday consolidation, and observing the 13:30–14:00 Afternoon Macro and 15:00–16:00 Final Hour tape.",
     "diagramType": "session_timeline",
     "path": "/tools/glossary/time-and-sessions/intraday-macro-continuum/"
   },
@@ -252,33 +252,33 @@ export const conceptIndex: ConceptIndexEntry[] = [
   },
   {
     "id": "ict_venom_model",
-    "name": "ICT Venom Model: The 2025 Opening-Session Example",
+    "name": "ICT Venom Model: 08:00–09:30 Range & Two Fangs",
     "category": "models",
-    "shortDefinition": "Establish the directional premise and selected liquidity reference before looking for an entry. A range by itself supplies no direction.",
+    "shortDefinition": "The ICT Venom Model freezes the 08:00–09:30 America/New_York pre-market range before 09:30, then looks for a post-09:30 Two Fangs sequence: Fang 1 sweep beyond one range extreme followed by Fang 2 opposing displacement back inside into a BPR or deferred First Presented FVG.",
     "diagramType": "fvg_formation",
     "path": "/tools/glossary/trade-models/ict-venom-model/"
   },
   {
     "id": "ict_reaper_ifvg",
-    "name": "Reaper FVG: A Sourced Nested-Gap Variant",
+    "name": "Reaper FVG: Nested IFVG & Breaker Overlap",
     "category": "imbalances",
-    "shortDefinition": "In the 9 June 2026 review, ICT explicitly describes a Reaper variant with two nested gaps in a breaker context. In the bearish example, a previously bullish gap is validated as an inversion after a close below it, while a bearish FVG supplies a first-utilization reference. The lesson examines their overlap, wick excursions and body placement together; it does not define every failed inversion as a Reaper.",
+    "shortDefinition": "A Reaper FVG pairs a flipped Inverse Fair Value Gap (IFVG) with an overlapping opposing Fair Value Gap created during a Breaker displacement leg, forming the nested intersection [max(IFVG_Low, FVG2_Low), min(IFVG_High, FVG2_High)].",
     "diagramType": "fvg_formation",
     "path": "/tools/glossary/imbalances/ict-reaper-ifvg/"
   },
   {
     "id": "ict_suspension_block",
-    "name": "Suspension Block: Body Gaps and Contract Context",
+    "name": "Suspension Block: Dual Body-Gap Anatomy",
     "category": "order_blocks",
-    "shortDefinition": "In the reviewed April 2026 explanation, ICT examines separations between adjacent candle bodies while their wicks touch or overlap. These are volume imbalances in his terminology. Mark the actual close/open prices around the selected candle; an isolated counter-trend pause alone is not the definition illustrated here.",
+    "shortDefinition": "A Suspension Block forms when a candle body is structurally isolated between two consecutive body-to-body Volume Imbalances while the surrounding outer wicks overlap (in a bullish run: bodyLow(C2) > bodyHigh(C1) and bodyLow(C3) > bodyHigh(C2), without leaving a wick-to-wick FVG).",
     "diagramType": "fvg_formation",
     "path": "/tools/glossary/order-blocks/suspension-block/"
   },
   {
     "id": "ict_rdrb",
-    "name": "RDRB: A Later Balanced-Range Visit",
+    "name": "RDRB: Balanced Price Range Second Revisit",
     "category": "imbalances",
-    "shortDefinition": "These notes use RDRB descriptively for a later revisit to a selected balanced-price reference. A precise originating explanation for the previous named second-touch model has not been verified. Keep this limitation visible instead of attributing a universal second-touch rule to ICT.",
+    "shortDefinition": "RDRB (Redelivered Rebalanced Balanced Price Range) tracks a second, separated return into an active Balanced Price Range (BPR)—where two opposing Fair Value Gaps overlap—alongside its 50% equilibrium and explicit close-based invalidation.",
     "diagramType": "fvg_formation",
     "path": "/tools/glossary/imbalances/redelivered-balanced-price-range/"
   },
@@ -292,9 +292,9 @@ export const conceptIndex: ConceptIndexEntry[] = [
   },
   {
     "id": "ict_sick_sister_strategy",
-    "name": "Sick Sister: Contextual Relative Performance",
+    "name": "Sick Sister: Three-Index Relative Comparison",
     "category": "models",
-    "shortDefinition": "In that example, Dow takes both selected highs, ES takes one and Nasdaq takes neither. The lagging Nasdaq is studied for a conditional catch-up long after a selected discount reference.",
+    "shortDefinition": "Sick Sister compares corresponding highs across Dow (YM), S&P 500 (ES), and Nasdaq (NQ) inside tight consolidation—where YM clears two highs, ES clears one, and lagging NQ takes neither—studying NQ for a conditional catch-up move once its own location and entry trigger confirm.",
     "diagramType": "top_down_matrix",
     "path": "/tools/glossary/trade-models/sick-sister-strategy/"
   },
@@ -310,7 +310,7 @@ export const conceptIndex: ConceptIndexEntry[] = [
     "id": "ict_hangman_pd_array",
     "name": "ICT Hangman PD Array (Wick Rejection Setup)",
     "category": "order_blocks",
-    "shortDefinition": "An institutional wick-rejection signature where algorithmic price delivery probes liquidity above/below a key level and immediately closes within the range, creating a high-conviction execution reference.",
+    "shortDefinition": "A contextual wick-excursion and rejection sequence where price probes beyond a reference level after candle bodies suggested continuation—distinct from a mechanical doji rule and related to standard Rejection Block wick studies.",
     "diagramType": "order_block",
     "path": "/tools/glossary/order-blocks/hangman-pd-array/"
   },
@@ -318,7 +318,7 @@ export const conceptIndex: ConceptIndexEntry[] = [
     "id": "ict_enigma_fvg",
     "name": "Enigma: FVG Measurements and Projections",
     "category": "imbalances",
-    "shortDefinition": "The reviewed June 2026 Enigma lecture discusses FVG measurements, volume imbalances and projections into a price range that has not yet traded. It identifies the middle candle of a three-candle FVG and distinguishes wick-based and body-based measurements. It does not establish the previous two-candle FVG definition on this page.",
+    "shortDefinition": "Enigma FVG examines how three-candle Fair Value Gap boundaries can be measured using wick edges versus candle body edges, and how those gap widths project reference intervals into an untraded price range.",
     "diagramType": "fvg_formation",
     "path": "/tools/glossary/imbalances/ict-enigma-fvg/"
   },

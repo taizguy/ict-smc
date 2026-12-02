@@ -48,4 +48,31 @@ function reference(chapterId: number, id: string, name: string, category: ICTCon
   };
 }
 export const fvgReference = reference(13,'fair_value_gap','Fair Value Gap (FVG)','imbalances','fvg_formation');
-export const orderBlockReference = reference(15,'order_block','Order Block (OB)','order_blocks','order_block');
+const obBase = reference(15,'order_block','Order Block (OB)','order_blocks','order_block');
+export const orderBlockReference: ICTConcept = {
+  ...obBase,
+  shortDefinition: 'The last opposing candle or consecutive candle run before a structural Break of Structure with displacement, anchored by its Opening Price, Full Wick Range, Body boundaries, and 50% Mean Threshold within CISD order-flow transitions.',
+  howItForms: 'An opposing down-close candle run (bullish OB) or up-close run (bearish OB) completes just before a Change in State of Delivery (CISD) and displacement leg breaks a prior swing. Record the Opening Price, Body boundaries, Full Wick Range, and 50% Mean Threshold consistently.',
+  chartAnatomy: 'Marked across the last opposing candle run preceding displacement, displaying the Opening Price, Body range, Full Wick Range, and dashed 50% Mean Threshold line alongside the invalidation extreme.',
+  identificationRules: [
+    'Wait for displacement to break a prior structural swing and confirm a Change in State of Delivery (CISD) before marking the Order Block.',
+    'Mark the Opening Price, Body boundaries, and Full Wick Range of the opposing candle run alongside its exact 50% Mean Threshold.',
+    'Keep one consistent measurement rule; a 50% Mean Threshold is a structural reference level, not guaranteed support or resistance.',
+  ],
+  validCharacteristics: [
+    'Precedes genuine displacement that breaks a real swing high or low.',
+    'Candle bodies respect the 50% Mean Threshold and Opening Price on mitigation retests without closing beyond the block extreme.',
+  ],
+  invalidCharacteristics: [
+    'Marking an arbitrary candle run with no subsequent displacement or swing break.',
+    'Ignoring a decisive candle body close beyond the block extreme (or 50% Mean Threshold failure under strict rules).',
+  ],
+  advancedNuances: 'When an Order Block aligns with an overlapping FVG and CISD after a liquidity sweep, price reactions often respect the Opening Price or 50% Mean Threshold before continuing; a close beyond the far OB boundary invalidates it and can invert it into a Breaker or Mitigation context.',
+  explanationLadder: {
+    ...obBase.explanationLadder,
+    level2Beginner: 'An Order Block is the last opposing candle or run right before a sharp directional move breaks a swing point, marked with its Opening Price, Body/Wick range, and 50% Mean Threshold.',
+    level3Trader: 'Wait for CISD and a displacement Break of Structure first, then choose a consistent boundary rule (Body or Full Wick Range) and mark the 50% Mean Threshold and far invalidation extreme.',
+    level4Advanced: 'Bodies closing past the 50% Mean Threshold weaken the OB defense, while a full candle close beyond the far boundary invalidates the block cleanly.',
+  },
+  invalidationCriteria: 'A decisive candle body close beyond the far boundary of the Order Block (and, under strict body rules, sustained acceptance past its 50% Mean Threshold) invalidates the zone.',
+};

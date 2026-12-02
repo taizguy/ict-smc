@@ -25,6 +25,7 @@ const ROUTE_CSS_MAP: Record<string, string[]> = {
   'src/components/MasterclassHub.tsx': ['/src/styles/masterclass-hub.css', '/src/styles/masterclass-journal.css'],
   'src/components/MasterclassWorkbench.tsx': ['/src/styles/masterclass-journal.css'],
   'src/components/MasterclassJournal.tsx': ['/src/styles/masterclass-journal.css'],
+  'src/components/GlossaryHubView.tsx': ['/src/styles/glossary-reference.css'],
   'src/components/GlossaryReference.tsx': ['/src/styles/glossary-reference.css'],
   'src/components/practice/PracticeLoopPage.tsx': ['/src/styles/workbench-hallmark/page.css', '/src/styles/practice-loop.css', '/src/styles/visual-lab.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css'],
   'src/components/TradingToolsOverview.tsx': ['/src/styles/study-workbench.css', '/src/styles/workbench-hallmark/page.css'],

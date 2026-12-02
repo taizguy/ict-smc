@@ -18,6 +18,7 @@ export type WorkbenchRegistryKey =
   | 'overview'
   | 'masterclass-hub'
   | 'masterclass'
+  | 'glossary-hub'
   | 'glossary-ref'
   | 'practice-loop'
   | 'chartlab'
@@ -42,6 +43,7 @@ export interface WorkbenchToolRegistryMap {
     MasterclassJournal: ComponentType<{ lesson: any }>;
     masterclassJournalForPath: (path: string, allowDraft?: boolean) => any;
   };
+  'glossary-hub': ComponentType<{ pathname: string }>;
   'glossary-ref': ComponentType<{ pathname: string }>;
   'practice-loop': ComponentType<{ tool: 'simulator' | 'backtest' | 'delivery' }>;
   chartlab: {
@@ -127,7 +129,8 @@ export function resolveWorkbenchRegistryKey(opts: {
     return 'masterclass-hub';
   }
   if (activeTool === 'concepts' && isPrimaryGlossaryRoute(glossaryPath)) {
-    return 'glossary-ref';
+    const segments = withoutLocale(glossaryPath).split('/').filter(Boolean);
+    return segments.length <= 3 ? 'glossary-hub' : 'glossary-ref';
   }
   if (activeTool === 'simulator' && !simulatorModelSlug) return 'practice-loop';
   if (activeTool === 'backtest' && !backtestStrategySlug) return 'practice-loop';
@@ -176,6 +179,11 @@ export async function loadWorkbenchTool<K extends WorkbenchRegistryKey>(key: K):
         const mod = { MasterclassWorkbench, MasterclassJournal, masterclassJournalForPath };
         registry.set(key, mod);
         return mod;
+      }
+      case 'glossary-hub': {
+        const { GlossaryHubView } = await import('./GlossaryHubView');
+        registry.set(key, GlossaryHubView);
+        return GlossaryHubView;
       }
       case 'glossary-ref': {
         const { GlossaryReference } = await import('./GlossaryReference');

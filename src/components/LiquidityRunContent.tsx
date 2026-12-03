@@ -239,7 +239,8 @@ export function LiquidityRunContent({ staticOnly = false }: { staticOnly?: boole
               <LiquidityRunVisual key={kind} kind={kind} staticOnly={staticOnly} />
             ))}
             {sec.number === 12 && (
-              <div className="fvg-faq" id="liquidity-run-faq">
+              <div className="fvg-faq" id="topic-practice">
+                <div id="liquidity-run-faq">
                 {lesson.faqs.map((faq, fi) => (
                   <LessonFaq
                     key={fi}
@@ -251,6 +252,7 @@ export function LiquidityRunContent({ staticOnly = false }: { staticOnly?: boole
                     <p>{linkifyText(t(faq.answer), href, urlCount, 1)}</p>
                   </LessonFaq>
                 ))}
+                </div>
               </div>
             )}
           </section>

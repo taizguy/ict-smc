@@ -1,6 +1,5 @@
 import type { ComponentType } from 'react';
-import { curriculumSources, type CurriculumSource } from '../data/curriculumSources';
-import { reviewed2022Sources as r } from '../data/ict2022Sources';
+import type { CurriculumSource } from '../data/curriculumSources';
 import { rotateQuizQuestion, type ChapterQuizQuestion } from '../utils/quizRotate';
 
 export interface ChapterDatePair {
@@ -619,10 +618,12 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
         return mod;
       }
       case 13: {
-        const [{ FvgDocumentContent }, { fvgDocumentDates, fvgDocument }, deliveryQuizzesMod] = await Promise.all([
+        const [{ FvgDocumentContent }, { fvgDocumentDates, fvgDocument }, deliveryQuizzesMod, { curriculumSources }, { reviewed2022Sources: r }] = await Promise.all([
           import('./FvgDocumentContent'),
           import('../data/chapters/fvgDocument'),
           import('../data/chapters/deliveryQuizzes.json'),
+          import('../data/curriculumSources'),
+          import('../data/ict2022Sources'),
         ]);
         const raw = (deliveryQuizzesMod.default as Record<string, Omit<ChapterQuizQuestion, 'id'>[]>)['13'] ?? [];
         const mod: LoadedChapterModule = {
@@ -639,10 +640,12 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
         return mod;
       }
       case 15: {
-        const [{ OrderBlockLessonContent, OrderBlockRelatedLinks }, { orderBlockDates, orderBlockDocument, orderBlockSources, orderBlockQuizzes }] =
+        const [{ OrderBlockLessonContent, OrderBlockRelatedLinks }, { orderBlockDates, orderBlockDocument, orderBlockSources, orderBlockQuizzes }, { curriculumSources }, { reviewed2022Sources: r }] =
           await Promise.all([
             import('./OrderBlockLessonContent'),
             import('../data/chapters/orderBlockLesson'),
+            import('../data/curriculumSources'),
+            import('../data/ict2022Sources'),
           ]);
         const mod: LoadedChapterModule = {
           Content: OrderBlockLessonContent,
@@ -664,10 +667,11 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
         return mod;
       }
       case 16: {
-        const [{ BreakerBlockContent, BreakerBlockRelatedLinks }, { breakerBlockDates, breakerBlockDocument, breakerBlockSources, breakerBlockQuizzes }] =
+        const [{ BreakerBlockContent, BreakerBlockRelatedLinks }, { breakerBlockDates, breakerBlockDocument, breakerBlockSources, breakerBlockQuizzes }, { curriculumSources }] =
           await Promise.all([
             import('./BreakerBlockContent'),
             import('../data/chapters/breakerBlockLesson'),
+            import('../data/curriculumSources'),
           ]);
         const mod: LoadedChapterModule = {
           Content: BreakerBlockContent,
@@ -689,10 +693,11 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
         return mod;
       }
       case 45: {
-        const [{ BreadButterLessonContent, BreadButterRelatedLinks }, { breadButterDates, breadButterDocument, breadButterSources, breadButterQuizzes }] =
+        const [{ BreadButterLessonContent, BreadButterRelatedLinks }, { breadButterDates, breadButterDocument, breadButterSources, breadButterQuizzes }, { curriculumSources }] =
           await Promise.all([
             import('./BreadButterLessonContent'),
             import('../data/chapters/breadButterLesson'),
+            import('../data/curriculumSources'),
           ]);
         const mod: LoadedChapterModule = {
           Content: BreadButterLessonContent,
@@ -714,10 +719,11 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
         return mod;
       }
       case 53: {
-        const [{ VenomLessonContent, VenomRelatedLinks }, { venomModelDates, venomModelDocument, venomModelSources, venomModelQuizzes }] =
+        const [{ VenomLessonContent, VenomRelatedLinks }, { venomModelDates, venomModelDocument, venomModelSources, venomModelQuizzes }, { curriculumSources }] =
           await Promise.all([
             import('./VenomLessonContent'),
             import('../data/chapters/venomModelLesson'),
+            import('../data/curriculumSources'),
           ]);
         const mod: LoadedChapterModule = {
           Content: VenomLessonContent,
@@ -942,11 +948,12 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
         return mod;
       }
       case 14: {
-        const [{ InverseFvgContent, InverseFvgRelatedLinks }, { inverseFvgDates, inverseFvgDocument, inverseFvgSources }, deliveryQuizzesMod] =
+        const [{ InverseFvgContent, InverseFvgRelatedLinks }, { inverseFvgDates, inverseFvgDocument, inverseFvgSources }, deliveryQuizzesMod, { curriculumSources }] =
           await Promise.all([
             import('./InverseFvgContent'),
             import('../data/chapters/inverseFvgLesson'),
             import('../data/chapters/deliveryQuizzes.json'),
+            import('../data/curriculumSources'),
           ]);
         const raw = (deliveryQuizzesMod.default as Record<string, Omit<ChapterQuizQuestion, 'id'>[]>)['14'] ?? [];
         const mod: LoadedChapterModule = {
@@ -994,10 +1001,12 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
         return mod;
       }
       case 19: {
-        const [{ TradingSessionsContent, TradingSessionsRelatedLinks }, { tradingSessionsDates, tradingSessionsDocument, tradingSessionsSources }] =
+        const [{ TradingSessionsContent, TradingSessionsRelatedLinks }, { tradingSessionsDates, tradingSessionsDocument, tradingSessionsSources }, { curriculumSources }, { reviewed2022Sources: r }] =
           await Promise.all([
             import('./TradingSessionsContent'),
             import('../data/chapters/tradingSessionsLesson'),
+            import('../data/curriculumSources'),
+            import('../data/ict2022Sources'),
           ]);
         const mod: LoadedChapterModule = {
           Content: TradingSessionsContent,
@@ -1100,10 +1109,11 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
         return mod;
       }
       case 22: {
-        const [{ TopDownAnalysisContent, TopDownAnalysisRelatedLinks }, { topDownAnalysisDates, topDownAnalysisDocument, topDownAnalysisSources, topDownAnalysisQuizzes }] =
+        const [{ TopDownAnalysisContent, TopDownAnalysisRelatedLinks }, { topDownAnalysisDates, topDownAnalysisDocument, topDownAnalysisSources, topDownAnalysisQuizzes }, { reviewed2022Sources: r }] =
           await Promise.all([
             import('./TopDownAnalysisContent'),
             import('../data/chapters/topDownAnalysisLesson'),
+            import('../data/ict2022Sources'),
           ]);
         const mod: LoadedChapterModule = {
           Content: TopDownAnalysisContent,

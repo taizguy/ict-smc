@@ -156,7 +156,7 @@ registerLegacyChapterSupport({
     originalTextbookChapters.filter((c) => mergedChapterIds[c.id] === chapterId),
   getQuiz: (chapterId) => {
     const ch = textbookChapters.find((c) => c.id === chapterId);
-    return ch ? curriculumQuiz(ch) : [];
+    return ch ? curriculumQuiz(ch, originalTextbookChapters) : [];
   },
   getReview: (chapter) => {
     const full = textbookChapters.find((c) => c.id === chapter.id) ?? ({ id: chapter.id, slug: chapter.slug } as typeof textbookChapters[number]);

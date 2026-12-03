@@ -193,6 +193,7 @@ export const MasoodAnimatedExplainer: React.FC<MasoodAnimatedExplainerProps> = (
             return (
               <button
                 key={tab.id}
+                id={tab.id}
                 onClick={() => {
                   setSelectedType(tab.id as AnimationKind);
                   setProgress(0);

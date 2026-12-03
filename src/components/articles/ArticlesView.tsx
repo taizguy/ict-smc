@@ -8,7 +8,7 @@ import { getRegisteredArticleWidgets, LazyArticleContent } from './articleWidget
 import { ArticleHeadline } from './ArticleHeadline';
 
 export function ArticlesView({ slug, staticMode = false, initialArticle }: { slug?: string; staticMode?: boolean; initialArticle?: Article }) {
-  const { t: translateSearch } = useTranslation();
+  const { t, href } = useTranslation();
   const [topic, setTopic] = useState(slug === 'history' ? 'History' : 'All');
   const [query, setQuery] = useState('');
   const [loadedArticle, setLoadedArticle] = useState<Article | undefined>(() => initialArticle ?? getLoadedArticle(slug));
@@ -24,18 +24,18 @@ export function ArticlesView({ slug, staticMode = false, initialArticle }: { slu
   const article = initialArticle ?? loadedArticle ?? getLoadedArticle(slug);
   const articleMeta = slug ? articleIndex.find(a => a.slug === slug) : undefined;
   const related = articleIndex.filter(a => a.slug !== slug && (!articleMeta?.historyOrder || a.historyOrder)).sort((a,b) => articleMeta?.historyOrder ? Math.abs((a.historyOrder || 0)-articleMeta.historyOrder)-Math.abs((b.historyOrder || 0)-articleMeta.historyOrder) : 0).slice(0,6);
-  if (slug && slug!=='history' && !articleMeta) return <section><h1>Article not found</h1><a href="/articles/">Browse all articles</a></section>;
+  if (slug && slug!=='history' && !articleMeta) return <section><h1>Article not found</h1><a href={href('/articles/')}>Browse all articles</a></section>;
   if (article || articleMeta) {
     const meta = article ?? articleMeta!;
     const syncWidgets = getRegisteredArticleWidgets();
     return <div className="article-layout"><article className="fieldnotes article-detail">
-      <header className="article-title-block"><nav aria-label="Article breadcrumb"><a href="/articles/">← All articles</a><span>{meta.historyOrder?<a href="/articles/history/">History · {meta.historyOrder}/20</a>:meta.topic}</span></nav><p className="notes-eyebrow">{meta.historyOrder?'LearnSMC / History of money and trading':'LearnSMC / Field notes'}</p><h1><ArticleHeadline article={meta}/></h1><p className="article-deck">{meta.description}</p></header>
+      <header className="article-title-block"><nav aria-label="Article breadcrumb"><a href={href('/articles/')}>{t('← All articles')}</a><span>{meta.historyOrder?<a href="/articles/history/">History · {meta.historyOrder}/20</a>:meta.topic}</span></nav><p className="notes-eyebrow">{meta.historyOrder?'LearnSMC / History of money and trading':'LearnSMC / Field notes'}</p><h1><ArticleHeadline article={meta}/></h1><p className="article-deck">{meta.description}</p></header>
       {article ? (syncWidgets ? <syncWidgets.ArticleContent article={article} staticMode={staticMode} /> : <Suspense fallback={null}><LazyArticleContent article={article} staticMode={staticMode} /></Suspense>) : null}
-    </article><aside className="article-sidebar" aria-labelledby="more-articles-heading"><div className="article-sidebar-inner"><p className="notes-eyebrow">Keep exploring</p><h2 id="more-articles-heading">Other articles</h2><nav aria-label="Other articles">{related.map(a => <a translate={a.historyOrder?'no':undefined} lang={a.historyOrder?'en':undefined} className="sidebar-article" key={a.slug} href={`/articles/${a.slug}/`}><img src={`/images/articles/${a.imageKey}.svg`} alt={a.coverAlt} width="720" height="400" loading="lazy" /><span className="notes-label">{a.topic} · {a.readingMinutes} min</span><strong>{a.title}</strong></a>)}</nav><a className="notes-read" href="/articles/">Browse all articles →</a></div></aside></div>;
+    </article><aside className="article-sidebar" aria-labelledby="more-articles-heading"><div className="article-sidebar-inner"><p className="notes-eyebrow">Keep exploring</p><h2 id="more-articles-heading">Other articles</h2><nav aria-label="Other articles">{related.map(a => <a translate={a.historyOrder?'no':undefined} lang={a.historyOrder?'en':undefined} className="sidebar-article" key={a.slug} href={`/articles/${a.slug}/`}><img src={`/images/articles/${a.imageKey}.svg`} alt={a.coverAlt} width="720" height="400" loading="lazy" /><span className="notes-label">{a.topic} · {a.readingMinutes} min</span><strong>{a.title}</strong></a>)}</nav><a className="notes-read" href={href('/articles/')}>Browse all articles →</a></div></aside></div>;
   }
   const featured = articleIndex[0];
   const showFeatured = slug !== 'history' && topic === 'All' && !query.trim();
-  const visible = articleIndex.filter(a => (slug==='history' ? a.topic==='History' : (topic === 'All' || a.topic === topic)) && (!showFeatured || a.slug !== featured.slug) && matchesLocalizedSearch(query, [a.title, a.description, a.topic], translateSearch));
+  const visible = articleIndex.filter(a => (slug==='history' ? a.topic==='History' : (topic === 'All' || a.topic === topic)) && (!showFeatured || a.slug !== featured.slug) && matchesLocalizedSearch(query, [a.title, a.description, a.topic], t));
   return <div className="fieldnotes articles-index">
     {slug!=='history'&&<header className="notes-masthead"><p className="notes-eyebrow">LearnSMC / An illustrated trading journal</p><h1>Markets are complicated.<br/><em>Let’s draw them out.</em></h1><p>Thoughtful articles about trading, the decisions behind it, and the data we sometimes trust a little too much.</p><div className="notes-edition"><span>Issue 02 · From patterns to practice</span><a href="/articles/feed.xml">RSS feed ↗</a></div></header>}
     {showFeatured&&<section className="notes-feature" aria-label="Featured article"><a className="notes-feature-art" href={`/articles/${featured.slug}/`} aria-label={`Read ${featured.title}`}><img src={`/images/articles/${featured.imageKey}.svg`} alt={featured.coverAlt} width="720" height="400" fetchPriority="high" /></a><div><span className="notes-label">Start here / {featured.topic}</span><h2><a href={`/articles/${featured.slug}/`}><ArticleHeadline article={featured}/></a></h2><p>{featured.description}</p><p className="notes-meta">Muhammad Umer Ijaz · {featured.readingMinutes} min</p><a className="notes-read" href={`/articles/${featured.slug}/`}>Follow the thought <span aria-hidden="true">→</span></a></div></section>}

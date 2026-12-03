@@ -174,8 +174,11 @@ export const App: React.FC = () => {
       if (rawLegacyChapter) {
         const resolved = resolveLegacyChapter(rawLegacyChapter, textbookChapters);
         if (resolved) {
-          const { hasRebuiltChapterContent, loadChapterModule } = await import('./components/chapterContentRegistry');
-          await (hasRebuiltChapterContent(resolved.id) ? loadChapterModule(resolved.id) : loadLegacyChapterSupport());
+          const legacyMatch = textbookChapters.find(c => c.id === resolved.id);
+          if (legacyMatch?.status !== 'in-progress') {
+            const { hasRebuiltChapterContent, loadChapterModule } = await import('./components/chapterContentRegistry');
+            await (hasRebuiltChapterContent(resolved.id) ? loadChapterModule(resolved.id) : loadLegacyChapterSupport());
+          }
           setSelectedChapterId(resolved.id);
           setActiveTab('chapter_room');
           return;
@@ -199,8 +202,10 @@ export const App: React.FC = () => {
         const match = textbookChapters.find(c => c.slug === slugOrId || String(c.id) === slugOrId);
         if (match) {
           const cid = canonicalChapterId(match.id);
-          const { hasRebuiltChapterContent, loadChapterModule } = await import('./components/chapterContentRegistry');
-          await (hasRebuiltChapterContent(cid) ? loadChapterModule(cid) : loadLegacyChapterSupport());
+          if (match.status !== 'in-progress') {
+            const { hasRebuiltChapterContent, loadChapterModule } = await import('./components/chapterContentRegistry');
+            await (hasRebuiltChapterContent(cid) ? loadChapterModule(cid) : loadLegacyChapterSupport());
+          }
           setSelectedChapterId(cid);
           setActiveTab('chapter_room');
           return;

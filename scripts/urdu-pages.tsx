@@ -245,18 +245,17 @@ export function generateUrduPages(dist: string, routes: RouteMeta[]) {
       markers.push('src/i18n/runtime/publisher.json');
     }
     const files = new Set<string>();
-    const seen = new Set<string>();
-    const visit = (c: typeof bundleChunks[number] | undefined) => {
-      if (!c || seen.has(c.file)) return;
-      seen.add(c.file);
-      if (!c.entry && fs.existsSync(path.join(dist, c.file))) files.add(c.file);
-      c.imports.forEach(imp => visit(bundleByFile.get(imp)));
-    };
     for (const c of bundleChunks) {
-      if (c.modules.some(m => {
-        const id = m.id.replace(/\\/g, '/');
-        return markers.some(marker => id.endsWith(marker));
-      })) visit(c);
+      if (
+        !c.entry &&
+        fs.existsSync(path.join(dist, c.file)) &&
+        c.modules.some(m => {
+          const id = m.id.replace(/\\/g, '/');
+          return markers.some(marker => id.endsWith(marker));
+        })
+      ) {
+        files.add(c.file);
+      }
     }
     return [...files];
   };
@@ -302,7 +301,13 @@ export function generateUrduPages(dist: string, routes: RouteMeta[]) {
     if (!preview) fs.writeFileSync(sourcePath, addEnglishAlternates(source, englishPath, !route.isNoindex));
     manifest.push({ path: localizedHref(englishPath, 'ur'), outputPath, title: primaryGlossaryRoute(englishPath)?t(glossaryMetadata(englishPath,'ur').title,'ur',urdu):t(route.title, 'ur', urdu), description: primaryGlossaryRoute(englishPath)?t(glossaryMetadata(englishPath,'ur').description,'ur',urdu):t(route.description, 'ur', urdu), indexable: !preview && !route.isNoindex, locale: 'ur' });
   }
-  if (fs.existsSync(path.join(dist, '404.html'))) fs.writeFileSync(path.join(dist, 'ur/404.html'), withUrduHeadAssets(localizeHtml(fs.readFileSync(path.join(dist, '404.html'), 'utf8'), '/404.html', urdu, { preview: true, availablePaths: available })));
+  if (fs.existsSync(path.join(dist, '404.html'))) {
+    const ur404 = withUrduHeadAssets(
+      localizeHtml(fs.readFileSync(path.join(dist, '404.html'), 'utf8'), '/404.html', urdu, { preview, indexable: false, availablePaths: available })
+        .replaceAll(`${SITE_ORIGIN}/404.html`, `${SITE_ORIGIN}/ur/404.html`)
+    );
+    fs.writeFileSync(path.join(dist, 'ur/404.html'), ur404);
+  }
 
   // Standalone cover SVGs cannot inherit the document font. Embed the local Urdu face.
   const font = fs.readFileSync('public/fonts/noto-naskh-arabic.woff2').toString('base64');

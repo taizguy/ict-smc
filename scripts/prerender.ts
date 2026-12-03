@@ -222,21 +222,16 @@ function collectRoutePreloads(routePath: string, chapterId?: number): string[] {
   }
 
   const preloadFiles = new Set<string>();
-  const visited = new Set<string>();
-  const visitChunk = (chunk: BundleChunkInfo | undefined) => {
-    if (!chunk || visited.has(chunk.file)) return;
-    visited.add(chunk.file);
-    if (!chunk.entry && fs.existsSync(path.join(distDir, chunk.file))) {
-      preloadFiles.add(chunk.file);
-    }
-    chunk.imports.forEach(imp => visitChunk(bundleByFile.get(imp)));
-  };
   for (const chunk of bundleChunks) {
-    if (chunk.modules.some(mod => {
-      const normalized = mod.id.replace(/\\/g, '/');
-      return markers.some(marker => normalized.endsWith(marker) || normalized.includes(marker));
-    })) {
-      visitChunk(chunk);
+    if (
+      !chunk.entry &&
+      fs.existsSync(path.join(distDir, chunk.file)) &&
+      chunk.modules.some(mod => {
+        const normalized = mod.id.replace(/\\/g, '/');
+        return markers.some(marker => normalized.endsWith(marker) || normalized.includes(marker));
+      })
+    ) {
+      preloadFiles.add(chunk.file);
     }
   }
   return [...preloadFiles];
@@ -378,11 +373,9 @@ function generatePrerenderedHtml(meta: RouteMeta): string {
   const auditedKind = auditedReadingRoute(readingPath);
   const auditedDocument=auditedKind?renderAuditedReading(readingPath,meta.heading):'';
   const isNotFound = meta.outputPath === '404.html';
-  if (!isNotFound) {
-    const deferAttr = ['practice', 'chartlab', 'legacy-practice'].includes(auditedKind || '') ? ' data-defer-practice="true"' : '';
-    html = html.replace('<html ', () => `<html data-reading-enhancement="true"${deferAttr} `);
-    html = html.replace(/<div id="app-startup"[^>]*>[\s\S]*?<\/div>/, '');
-  }
+  const deferAttr = !isNotFound && ['practice', 'chartlab', 'legacy-practice'].includes(auditedKind || '') ? ' data-defer-practice="true"' : '';
+  html = html.replace('<html ', () => `<html data-reading-enhancement="true"${deferAttr} `);
+  html = html.replace(/<div id="app-startup"[^>]*>[\s\S]*?<\/div>/, '');
   const siteHeaderHtml = (!auditedDocument && !masterclassDocument && !readingDocument)
     ? renderToStaticMarkup(createElement(Header, {
         documentPath: readingPath,

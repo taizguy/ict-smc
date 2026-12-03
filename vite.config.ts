@@ -254,6 +254,7 @@ export default defineConfig(() => {
         output: {
           manualChunks(id) {
             const cleanId = id.replace(/\\/g, '/');
+            if (/node_modules[\\/]lucide-react[\\/]/.test(id)) return 'icons-vendor';
             if (/node_modules[\\/](?:lightweight-charts|fancy-canvas)[\\/]/.test(id)) return 'chart-vendor';
             if (/node_modules[\\/]three[\\/]/.test(id)) return 'three-vendor';
             if (/node_modules[\\/](?:motion|motion-dom|motion-utils|framer-motion)[\\/]/.test(id)) return 'motion-vendor';

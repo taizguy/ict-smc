@@ -8,6 +8,29 @@ import { mentorshipTracks } from './data/mentorshipTracks';
 
 interface Env { ASSETS: { fetch: (request: Request) => Promise<Response> } }
 
+async function fetchStatic404(
+  assetPath: '/404' | '/ur/404',
+  url: URL,
+  request: Request,
+  env: Env,
+  extraHeaders?: Record<string, string>,
+): Promise<Response> {
+  let page = await env.ASSETS.fetch(new Request(new URL(assetPath, url), request));
+  if (page.status >= 300 && page.status < 400) {
+    const location = page.headers.get('location');
+    if (location) {
+      page = await env.ASSETS.fetch(new Request(new URL(location, url), request));
+    }
+  }
+  const headers = new Headers(page.headers);
+  headers.delete('location');
+  headers.set('X-Robots-Tag', 'noindex');
+  if (extraHeaders) {
+    for (const [key, value] of Object.entries(extraHeaders)) headers.set(key, value);
+  }
+  return new Response(request.method === 'HEAD' ? null : page.body, { status: 404, headers });
+}
+
 /** Normalize documents at the edge; static assets and missing pages retain their real statuses. */
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
@@ -77,9 +100,7 @@ export default {
         return Response.redirect(url.href, 301);
       }
       if (needsHostRedirect) return Response.redirect(url.href, 301);
-      const page = await env.ASSETS.fetch(new Request(new URL(locale === 'ur' ? '/ur/404.html' : '/404.html', url), request));
-      const headers = new Headers(page.headers); headers.set('X-Robots-Tag', 'noindex');
-      return new Response(request.method === 'HEAD' ? null : page.body, { status: 404, headers });
+      return fetchStatic404(locale === 'ur' ? '/ur/404' : '/404', url, request, env, locale === 'ur' ? { 'Content-Language': 'ur' } : undefined);
     }
     // Mentorship is a reading preference. Redirect old query links to fragment
     // state so language alternates refer only to canonical lesson documents.
@@ -100,11 +121,12 @@ export default {
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     }
     if (locale === 'ur') {
-      const page = await env.ASSETS.fetch(new Request(new URL('/ur/404.html', url), request));
-      const headers = new Headers(page.headers); headers.set('X-Robots-Tag', 'noindex'); headers.set('Content-Language', 'ur');
-      return new Response(request.method === 'HEAD' ? null : page.body, { status: 404, headers });
+      return fetchStatic404('/ur/404', url, request, env, { 'Content-Language': 'ur' });
+    }
+    if (!response.body || !response.headers.get('Content-Type')?.includes('text/html')) {
+      return fetchStatic404('/404', url, request, env);
     }
     const headers = new Headers(response.headers); headers.set('X-Robots-Tag', 'noindex');
-    return new Response(response.body, { status: 404, headers });
+    return new Response(request.method === 'HEAD' ? null : response.body, { status: 404, headers });
   },
 };

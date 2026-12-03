@@ -44,7 +44,7 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({activeTab, onOpenSearch, documentPath}) => {
-  const {t,href,locale}=useTranslation();
+  const {t,href}=useTranslation();
   const header=useRef<HTMLElement>(null);
   useEffect(()=>{const close=(event:PointerEvent|KeyboardEvent)=>{if(event instanceof KeyboardEvent&&event.key!=='Escape')return;if(event instanceof PointerEvent&&header.current?.contains(event.target as Node))return;header.current?.querySelectorAll<HTMLDetailsElement>('.playground-library[open], .nav-dropdown[open]').forEach(menu=>{menu.open=false;});};document.addEventListener('pointerdown',close);document.addEventListener('keydown',close);return()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',close);};},[]);
   const cleanPath=withoutLocale((documentPath||(typeof window!=='undefined'?window.location.pathname:'')).split(/[?#]/)[0]);
@@ -78,18 +78,18 @@ export const Header: React.FC<HeaderProps> = ({activeTab, onOpenSearch, document
         </details>
       </nav>
       <details className="playground-library mobile-library">
-        <summary>{locale==='ur'?'لائبریری':'The library'} <span aria-hidden="true">＋</span></summary>
-        <nav aria-label={locale==='ur'?'تعلیمی لائبریری':'Learning library'}>
-          <p>{locale==='ur'?'آج کیا سیکھنا چاہتے ہیں؟':'Where does your curiosity go next?'}</p>
+        <summary>{t('The library')} <span aria-hidden="true">＋</span></summary>
+        <nav aria-label={t('Learning library')}>
+          <p>{t('Where does your curiosity go next?')}</p>
           {([
-            ['/curriculum/','Curriculum','نصاب','01'],
-            ['/tools/glossary/','Glossary','لغت','02'],
-            ['/tools/','Practice Lab','پریکٹس لیب','03'],
-            ['/articles/','Articles','مضامین','04'],
-            ['/curriculum/market-foundations/','Beginner Roadmap','ابتدائی روڈ میپ','05'],
-            ['/curriculum/mentorships/','Mentorships','مینٹرشپس','06'],
-            ['/masood/','Masood Academy','مسعود اکیڈمی','07'],
-          ] as const).map(([path,en,ur,n])=><a key={path} href={href(path)}><small>{n}</small><span>{locale==='ur'?ur:en}</span><span aria-hidden="true">↗</span></a>)}
+            ['/curriculum/','Curriculum','01'],
+            ['/tools/glossary/','Glossary','02'],
+            ['/tools/','Practice Lab','03'],
+            ['/articles/','Articles','04'],
+            ['/curriculum/market-foundations/','Beginner Roadmap','05'],
+            ['/curriculum/mentorships/','Mentorships','06'],
+            ['/masood/','Masood Academy','07'],
+          ] as const).map(([path,label,n])=><a key={path} href={href(path)}><small>{n}</small><span>{t(label)}</span><span aria-hidden="true">↗</span></a>)}
         </nav>
       </details>
       <div className="site-nav-utilities">

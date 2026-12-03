@@ -136,7 +136,7 @@ export const IpdaLookbacksContent: React.FC<{ staticOnly?: boolean }> = ({ stati
         const anchorId = sec.number === 8 ? 'ipda-lookbacks-faq' : `rr-section-${i}`;
         return (
           <section className="rr-text-section fvg-document-section" key={sec.number} id={anchorId}>
-            <h2 className="ipda-sec-head">
+            <h2 className="ipda-sec-head" id={sec.number === 2 ? 'ipda-20-day-lookback' : undefined}>
               <span className="ipda-sec-icon"><Icon size={17} aria-hidden="true" /></span>
               <span>{sec.number}. {t(sec.title)}</span>
             </h2>

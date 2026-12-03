@@ -30,7 +30,7 @@ import {
   marketMakerSources,
   type MarketMakerBlock,
 } from '../data/chapters/marketMakerLesson';
-import { coreContentChapters } from '../data/chapters/coreContentChapters';
+import { chapter43 } from '../data/chapters/chapter43';
 import { applyContentReview } from '../data/chapters/applyContentReview';
 import { lessonParagraphs } from '../utils/lessonText';
 import { useTranslation } from '../i18n/TranslationProvider';
@@ -38,7 +38,7 @@ import { LessonExtract } from './LessonExtract';
 import { LessonFaq } from './LessonFaq';
 import { MarketMakerVisual, type MarketMakerVisualKind } from './MarketMakerVisual';
 
-const mergedCh43 = applyContentReview(coreContentChapters.find((c) => c.id === 43)!);
+const mergedCh43 = applyContentReview(chapter43);
 
 const iconMap: Record<string, React.ComponentType<{ size?: number; 'aria-hidden'?: boolean }>> = {
   users: Users,

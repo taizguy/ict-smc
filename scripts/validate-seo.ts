@@ -444,6 +444,14 @@ for (const route of seoManifest.filter((r: any) => r.indexable)) {
     assert(publishedPaths.has(new URL(alternate.href).pathname), `${route.path}: ${alternate.language} target is published and indexable`);
     assert(!!entry?.includes(`hreflang="${alternate.language}" href="${alternate.href}"`), `${route.path}: ${alternate.language} sitemap parity`);
   }
+  const metas = (head?.childNodes || []).filter((n: any) => n.tagName === 'meta').map((n: any) => Object.fromEntries(n.attrs.map((a: any) => [a.name, a.value])));
+  for (const key of ['og:image', 'twitter:image']) {
+    const imgUrl = metas.find((m: any) => m.property === key || m.name === key)?.content;
+    if (imgUrl && imgUrl.startsWith(SITE_ORIGIN)) {
+      const localImgPath = path.join(distDir, new URL(imgUrl).pathname.replace(/^\//, ''));
+      assert(fs.existsSync(localImgPath), `${route.path}: ${key} asset exists (${new URL(imgUrl).pathname})`);
+    }
+  }
 }
 
 console.log('\n--------------------------------------------------');

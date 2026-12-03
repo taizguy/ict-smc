@@ -42,7 +42,7 @@ export async function loadLegacyChapterSupport(): Promise<LegacyChapterSupport> 
           chaptersMod.originalTextbookChapters.filter(c => mergedChapterIds[c.id] === chapterId),
         getQuiz: (chapterId) => {
           const ch = chaptersMod.textbookChapters.find(c => c.id === chapterId);
-          return ch ? quizzesMod.curriculumQuiz(ch) : [];
+          return ch ? quizzesMod.curriculumQuiz(ch, chaptersMod.originalTextbookChapters) : [];
         },
         getReview: (chapter) => {
           const full = chaptersMod.textbookChapters.find(c => c.id === chapter.id) ?? ({ id: chapter.id, slug: chapter.slug } as TextbookChapter);

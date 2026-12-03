@@ -321,7 +321,7 @@ export const chapterCatalog = [
     "slug": "inducement-false-breakouts",
     "title": "Inducement and False Breakouts",
     "part": "Part III - Liquidity",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 60,
@@ -1212,7 +1212,7 @@ export const chapterDirectory = [
     "slug": "inducement-false-breakouts",
     "title": "Inducement and False Breakouts",
     "part": "Part III - Liquidity",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -3321,7 +3321,7 @@ export const allChapterMeta = [
     "slug": "inducement-false-breakouts",
     "title": "Inducement and False Breakouts",
     "part": "Part III - Liquidity",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {

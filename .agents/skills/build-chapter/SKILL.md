@@ -23,29 +23,49 @@ Before writing any chapter data or TSX components:
 
 ## Phase 2: Anti-AI-Slop Authoring & UI Implementation
 
-1. **Content Quality & Beginner-to-Advanced Depth:**
+1. **Content Quality, Claims-Gate & YMYL Compliance:**
    - Start with crystal-clear intuition and plain-English answers for total beginners, then progress cleanly into exact mechanics, formulas, worked numerical examples, invalidation/edge cases, multi-asset nuances, and pre-execution checklists for advanced learners.
    - Preserve any required baseline sections in `src/data/curriculumPhase1.json` verbatim so `scripts/verify-curriculum-phase1-static.ts` passes cleanly.
    - Maintain LearnSMC's claims-gate rigor (explicit synthetic-example labels, no profit promises or unverified institutional assertions).
-2. **SEO, AEO, AIO & GEO Structure:**
-   - Natural primary keyword in `<title>`, `<h1>`, meta description, opening quick-answer box, and logical `<h2>`/`<h3>` hierarchy.
+   - **Banned source/meta phrasing in visible copy:** Never cite specific ICT episodes, video timestamps, `"Month N"` references in prose, `"ICT chart studies"`, `"Related primary sources"`, meta/audit phrasing, or ungrounded pip targets/hype. Keep existing live URL slugs intact for URL stability (e.g., Chapter 60's `month-6` slug).
+   - **Single YMYL disclaimer:** Render strictly **one** `.ymyl-disclaimer` financial notice per chapter page (neither zero nor duplicated).
+   - **Related chapters:** Use the shared `"Continue Studying / Related Chapters"` component/styling rather than ad-hoc related links.
+2. **SEO, AEO, AIO, GEO & Routing/Linking:**
+   - Natural primary keyword in `<title>`, crisp definitional `<h1>`, meta description (**126–154 characters**), opening quick-answer box, and logical `<h2>`/`<h3>` hierarchy.
    - Scoped definition/formula cards, semantic comparison tables (`<table>`), direct AEO FAQ answers (`LessonFaq`, `.fvg-faq-card` style, `<h3>` `17px`, weight `600`, `var(--font-sans)`), and JSON-LD (`LearningResource`, `Article`, `FAQPage`, `DefinedTermSet`, `BreadcrumbList`).
-3. **Typography, Icons & Visual Craft (No AI Slop):**
-   - Strictly use M3 typography tokens (`--font-editorial` `Lora` `30px` desktop / `28px` mobile weight `400` for section `<h2>`; `--font-sans` `16px` weight `400` for body/FAQ answers; `--font-mono` + `tabular-nums` for numbers/formulas/ticks). Never add `@font-face`, `'Inter'`, `system-ui`, or raw `ui-monospace` stacks.
+   - **Locale-prefix & trailing-slash discipline:** Keep `/ur/` prefixes on all internal links within `/ur/` routes, keep EN links unprefixed, end all internal paths with a trailing slash (`/`), and never link to `/index.html` or legacy aliases.
+   - **DOM `#anchor` validation & crawlable nav:** Ensure every in-page `#anchor` link resolves to an actual rendered `id="..."` on the target page. Use semantic `<a href="...">` elements for chapter cards and navigation links—never `<button onClick>`.
+   - **Redirects, sitemap & OG images:** If a slug changes or an alias is added, sync single-hop `301` redirects across `src/worker.ts`, `_redirects`, and `vercel.json` (asserted by `scripts/validate-seo.ts` and `scripts/verify-crawl.ts`), and exclude redirected or `noindex` routes from `sitemap.xml`. Confirm both EN and UR OG/social image assets exist in `public/` and return `200` (no 404s).
+3. **Typography, Icons, Visual Craft, Animations & SSR:**
+   - **Self-hosted WOFF2 & M3 tokens:** Use self-hosted WOFF2 fonts only—never add external Google Fonts CDN `<link>` tags, never add `@font-face` rules outside `src/styles/typography.css`, and never preload `noto-naskh-arabic.woff2` globally on English routes. Reference `--md-sys-typescale-*` tokens in `src/styles/typography.css` (`--font-editorial` `Lora` `30px` desktop / `28px` mobile weight `400` for section `<h2>`; `--font-sans` `16px` weight `400` for body/FAQ answers; `--font-mono` + `tabular-nums` for numbers/formulas/ticks). Never use `'Inter'`, `system-ui`, or raw `ui-monospace` stacks.
+   - **`Patrick Hand` scope:** `Patrick Hand` (`--md-ref-typeface-hand` / `--font-hand` / `--pg-hand` in `src/styles/typography.css`) is allowed only for explicit handwriting/playground accents—never for body prose, headings, tables, or FAQ answers, and never preloaded on English routes.
+   - **SVG typography:** SVG `<text>` must use `var(--font-sans)` or `var(--font-mono)` (never hardcoded `sans-serif`/`monospace`) and inherit the Urdu font stack under `html:lang(ur)`.
    - Use restrained Lucide icons paired with crisp editorial spacing—avoid neon glow cards, generic gradient SaaS hero templates, repetitive filler cards, or decorative fluff.
-   - Build bespoke Colour-block Atlas 2D SVGs and Motion Study 02 interactive/3D animations (with reduced-motion support, keyboard controls, accurate labels, and EN/UR support).
-4. **Full Bilingual Parity & Registration:**
-   - Register the chapter in `src/components/chapterContentRegistry.ts`, `scripts/register-ssr-chapters.ts`, `scripts/seo-content.ts`, `scripts/urdu-pages.tsx`, `scripts/verify-chapter-sections.ts`, `src/data/curriculumReview.ts`, and `src/index.css`.
-   - Provide natural, complete Urdu translations for every heading, paragraph, diagram label, table cell, checklist, quiz, and FAQ (with `html:lang(ur)` `letter-spacing: 0`, headings `line-height: 1.4`, body `line-height: 1.75–1.85`).
+   - **Bespoke visuals & state-driven animations:** Build Colour-block Atlas 2D SVGs and Motion Study 02 interactive/3D animations (with reduced-motion support, keyboard controls, accurate labels, and EN/UR support). Interactive animations must be genuinely state-driven (`setInterval` or `requestAnimationFrame` with proper cleanup) with working **Play, Pause, Step, and Reset** controls—never CSS-only loops disguised as interactive players.
+   - **Synchronous SSR & hydration parity:** Static SVG diagrams must render synchronously during SSR so they appear in initial HTML without client-JS flash. Client hydration (`startApp.tsx`) must preserve SSR parity and never collapse user-opened `<details>` FAQ panels.
+4. **Bundling, CSS Scoping, Bilingual Parity & Registration:**
+   - Register the chapter in `src/components/chapterContentRegistry.ts`, `scripts/register-ssr-chapters.ts`, `scripts/seo-content.ts`, `scripts/urdu-pages.tsx`, `scripts/verify-chapter-sections.ts`, `src/data/curriculumReview.ts`, and `vite.config.ts` (`ROUTE_CSS_MAP`). Scope chapter/track-specific styles via `ROUTE_CSS_MAP` in `vite.config.ts` rather than bloating global `src/index.css`.
+   - **Strict bundle budget & lazy-loading (`scripts/verify-bundle-budget.mjs`):** Lazy-load all Three.js scenes, `InteractiveDiagram`, `ReadingChart`, and heavy chapter widgets per route—never eagerly import them into shared layouts or entry chunks. Keep initial entry JS minimal (`data-defer-practice="true"`) and never pull monolithic data files (`curriculum-phase1`, `catalog.generated.ts`) into shared/root chunks. Split Urdu chapter translations into per-slug runtime chunks under `src/i18n/runtime/`.
+   - **Full EN + UR parity (0 missing keys):** Provide natural, complete Urdu translations for every heading, paragraph, diagram label, table cell, checklist, quiz, and FAQ (with `html:lang(ur)` `letter-spacing: 0`, headings `line-height: 1.4`, body `line-height: 1.75–1.85`), with **0 missing keys** in `urdu-generated.json` and `src/i18n/diagrams-urdu.json` (for SVG diagram labels).
    - Verify all contextual/related links point to canonical `/learn/<slug>/` paths in `src/data/curriculumPhase1.json`.
+   - **Package manager:** Use `npm` and `package-lock.json` strictly; never generate or commit `bun.lock` (must match `chartlab-guards.yml`).
 
 ## Phase 3: Build & Live Visual Verification
 
-1. Run `npm run lint` (`tsc --noEmit`) and `npm run build` (plus any chapter-specific verifier script). Confirm zero errors across SEO, crawl, claims gate, Urdu localization, and bundle budgets.
+1. Run all verification gates using `npm` only and confirm **zero errors** across:
+   - `npm run lint` (`tsc --noEmit`)
+   - `npm run build`
+   - `scripts/validate-seo.ts`
+   - `scripts/verify-crawl.ts`
+   - `scripts/verify-claims-gate.ts` & `scripts/verify-emitted-claims.ts`
+   - `scripts/verify-bundle-budget.mjs`
+   - `scripts/verify-chapter-sections.ts` (and any chapter-specific verifier)
 2. Preview the built/running chapter in the **browser** (`browser` subagent on `http://localhost:3000/` or preview server):
    - Inspect **every single image, SVG diagram, and interactive/3D animation** in both desktop and mobile viewports (and light/dark + EN/UR).
+   - Confirm strictly one `.ymyl-disclaimer` renders, EN and UR OG/social image assets exist in `public/` and return `200`, and every in-page `#anchor` link resolves to a rendered `id`.
+   - Confirm static SVG diagrams render in initial SSR HTML without client-JS flash, and client hydration (`startApp.tsx`) preserves SSR parity without collapsing user-opened `<details>` FAQ panels.
    - Verify text inside SVGs/canvases is crisp, unclipped, accurately spelled, and properly aligned (never overlapping candles or axes).
-   - Verify all animations, phase controls, play/pause/step buttons, and interactive calculators move and update smoothly.
+   - Verify all state-driven animations have working **Play, Pause, Step, and Reset** controls and interactive calculators update smoothly.
    - Fix any visual or motion defect before moving to Phase 4.
 
 ## Phase 4: Top 5–6 Google URL Benchmark & 9+/10 Review
@@ -57,13 +77,13 @@ Adopt the mindset of a **Google Search Quality & Indexing insider** reviewing wh
    - Heading structure, comparison tables, formulas, worked examples, and FAQs
    - Search intent satisfaction & direct AEO/AIO/GEO extractability
    - Visual clarity (diagrams, animations, icons, readability vs. walls of text)
-3. Rate our page honestly out of 10 on each dimension:
-   - **SEO**
-   - **AEO** (Answer Engine Optimization)
-   - **AIO** (AI Overview / LLM Citation Readiness)
-   - **GEO** (Generative Engine Optimization)
-   - **Content Quality & Completeness** (Basic -> Advanced)
-   - **Beginner Friendliness**
-   - **Originality / Zero Copyright Risk**
-   - **Visual & Animation Polish (Non-AI-Slop)**
+3. Rate our page honestly out of 10 across these 8 dimensions:
+   1. **SEO**
+   2. **AEO** (Answer Engine Optimization)
+   3. **AIO** (AI Overview / LLM Citation Readiness)
+   4. **GEO** (Generative Engine Optimization)
+   5. **Content Quality & Completeness** (Basic -> Advanced)
+   6. **Beginner Friendliness**
+   7. **Originality / Zero Copyright Risk**
+   8. **Visual & Animation Polish (Non-AI-Slop)**
 4. If **any category scores 9 or below** (`<= 9/10`), or if any useful subtopic/table/FAQ/visual from the top 5–6 URLs or YouTube research is missing or weak, update the chapter immediately, re-run `npm run lint && npm run build`, re-verify visuals in the browser, and re-score until every category clears **> 9/10**.

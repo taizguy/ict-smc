@@ -26,7 +26,7 @@ export interface LoadedChapterModule {
 }
 
 export const REBUILT_CONTENT_CHAPTER_IDS = new Set([
-  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 19, 22, 26, 33, 36, 39, 41, 42, 45, 49, 53, 55, 56, 57, 59, 60, 61, 66, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1038, 1039, 1052, 1057, 1059, 1064,
+  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 19, 20, 22, 24, 25, 26, 33, 36, 39, 41, 42, 45, 48, 49, 50, 53, 55, 56, 57, 59, 60, 61, 66, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1021, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1038, 1039, 1052, 1057, 1059, 1064,
 ]);
 
 const registry = new Map<number, LoadedChapterModule>();
@@ -1366,6 +1366,174 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             interpretation: 'All COT net-position calculations, weekly candlestick/Open Interest stages, and seasonal filter workflows are educational swing-journal studies respecting Tuesday-to-Friday publication delays.',
           },
           quizzes: mapQuiz(cotReportsQuizzes, 'cot-42-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1021: {
+        const [{ InducementContent, InducementRelatedLinks }, { inducementDates, inducementDocument, inducementSources, inducementQuizzes }] =
+          await Promise.all([
+            import('./InducementContent'),
+            import('../data/chapters/inducementLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: InducementContent,
+          RelatedLinks: InducementRelatedLinks,
+          dates: inducementDates,
+          tocSections: [
+            ...inducementDocument.sections.map((sec, i) => ({
+              id: `1021.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1021.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'inducement-faq' },
+          ],
+          quickAnswer: inducementDocument.quickAnswer,
+          review: {
+            sources: inducementSources,
+            interpretation: 'All synthetic EUR/USD and NQ inducement pullbacks, deeper Order Block traps, and failed continuation branches in this chapter are educational chart-structure studies, never standalone reversal guarantees.',
+          },
+          quizzes: mapQuiz(inducementQuizzes, 'idm-1021-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 24: {
+        const [{ OpeningRangeContent, OpeningRangeRelatedLinks }, { openingRangeDates, openingRangeDocument, openingRangeSources, openingRangeQuizzes }] =
+          await Promise.all([
+            import('./OpeningRangeContent'),
+            import('../data/chapters/openingRangeLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: OpeningRangeContent,
+          RelatedLinks: OpeningRangeRelatedLinks,
+          dates: openingRangeDates,
+          tocSections: [
+            ...openingRangeDocument.sections.map((sec, i) => ({
+              id: `24.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '24.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'opening-range-faq' },
+          ],
+          quickAnswer: openingRangeDocument.quickAnswer,
+          review: {
+            sources: openingRangeSources,
+            interpretation: 'All 09:30–10:00 America/New_York opening-range intervals, midpoint calculations, and session comparisons are educational clock conventions; morning ranges never guarantee full-day direction.',
+          },
+          quizzes: mapQuiz(openingRangeQuizzes, 'or-24-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 25: {
+        const [{ FirstPresentedFvgContent, FirstPresentedFvgRelatedLinks }, { firstPresentedFvgDates, firstPresentedFvgDocument, firstPresentedFvgSources, firstPresentedFvgQuizzes }] =
+          await Promise.all([
+            import('./FirstPresentedFvgContent'),
+            import('../data/chapters/firstPresentedFvgLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: FirstPresentedFvgContent,
+          RelatedLinks: FirstPresentedFvgRelatedLinks,
+          dates: firstPresentedFvgDates,
+          tocSections: [
+            ...firstPresentedFvgDocument.sections.map((sec, i) => ({
+              id: `25.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: sec.anchorId || `rr-section-${i}`,
+            })),
+            { id: '25.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'first-presented-fvg-faq' },
+          ],
+          quickAnswer: firstPresentedFvgDocument.quickAnswer,
+          review: {
+            sources: firstPresentedFvgSources,
+            interpretation: 'All 09:31 First Presented FVG examples, 09:30–10:30 first-hour dealing ranges, and projection ratios are educational timing frameworks that separate gap detection from execution and invalidation rules.',
+          },
+          quizzes: mapQuiz(firstPresentedFvgQuizzes, 'fpfvg-25-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 48: {
+        const [{ PremarketRangeContent, PremarketRangeRelatedLinks }, { premarketRangeDates, premarketRangeDocument, premarketRangeSources, premarketRangeQuizzes }] =
+          await Promise.all([
+            import('./PremarketRangeContent'),
+            import('../data/chapters/premarketRangeLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: PremarketRangeContent,
+          RelatedLinks: PremarketRangeRelatedLinks,
+          dates: premarketRangeDates,
+          tocSections: [
+            ...premarketRangeDocument.sections.map((sec, i) => ({
+              id: `48.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '48.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'premarket-range-faq' },
+          ],
+          quickAnswer: premarketRangeDocument.quickAnswer,
+          review: {
+            sources: premarketRangeSources,
+            interpretation: 'All 07:00–09:00 New York pre-market ranges, 08:30 cutoff branches, octant ratios, and NQ/ES context comparisons are educational tools distinguishing completed ranges from developing intraday levels.',
+          },
+          quizzes: mapQuiz(premarketRangeQuizzes, 'pmr-48-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 50: {
+        const [{ OpeningGapsContent, OpeningGapsRelatedLinks }, { openingGapsDates, openingGapsDocument, openingGapsSources, openingGapsQuizzes }] =
+          await Promise.all([
+            import('./OpeningGapsContent'),
+            import('../data/chapters/openingGapsLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: OpeningGapsContent,
+          RelatedLinks: OpeningGapsRelatedLinks,
+          dates: openingGapsDates,
+          tocSections: [
+            ...openingGapsDocument.sections.map((sec, i) => ({
+              id: `50.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: sec.anchorId || `rr-section-${i}`,
+            })),
+            { id: '50.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'opening-gaps-faq' },
+          ],
+          quickAnswer: openingGapsDocument.quickAnswer,
+          review: {
+            sources: openingGapsSources,
+            interpretation: 'All NDOG, NWOG, RTH opening-gap calculations, 00:00–00:30 midnight opening range studies, and CISD bar-close rules are educational reference conventions rather than mandatory fill guarantees.',
+          },
+          quizzes: mapQuiz(openingGapsQuizzes, 'og-50-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 20: {
+        const [{ WeeklyProfileContent, WeeklyProfileRelatedLinks }, { weeklyProfileDates, weeklyProfileDocument, weeklyProfileSources, weeklyProfileQuizzes }] =
+          await Promise.all([
+            import('./WeeklyProfileContent'),
+            import('../data/chapters/weeklyProfileLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: WeeklyProfileContent,
+          RelatedLinks: WeeklyProfileRelatedLinks,
+          dates: weeklyProfileDates,
+          tocSections: [
+            ...weeklyProfileDocument.sections.map((sec, i) => ({
+              id: `20.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '20.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'weekly-profile-faq' },
+          ],
+          quickAnswer: weeklyProfileDocument.quickAnswer,
+          review: {
+            sources: weeklyProfileSources,
+            interpretation: 'All five-day weekly profile templates, developing Mon–Wed equilibrium levels, and macro-calendar scenarios are falsifiable hypotheses evaluated without post-close look-ahead filtering.',
+          },
+          quizzes: mapQuiz(weeklyProfileQuizzes, 'wp-20-v1'),
         };
         registry.set(chapterId, mod);
         return mod;

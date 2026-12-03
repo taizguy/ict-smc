@@ -94,6 +94,18 @@ import {marketNarrativeDocument,marketNarrativeSources,marketNarrativeQuizzes,ma
 import {marketNarrativeTranslations} from '../src/data/chapters/marketNarrativeTranslations';
 import {cotReportsDocument,cotReportsSources,cotReportsQuizzes,cotReportsDates} from '../src/data/chapters/cotReportsLesson';
 import {cotReportsTranslations} from '../src/data/chapters/cotReportsTranslations';
+import {inducementDocument,inducementSources,inducementQuizzes,inducementDates} from '../src/data/chapters/inducementLesson';
+import {inducementTranslations} from '../src/data/chapters/inducementTranslations';
+import {openingRangeDocument,openingRangeSources,openingRangeQuizzes,openingRangeDates} from '../src/data/chapters/openingRangeLesson';
+import {openingRangeTranslations} from '../src/data/chapters/openingRangeTranslations';
+import {firstPresentedFvgDocument,firstPresentedFvgSources,firstPresentedFvgQuizzes,firstPresentedFvgDates} from '../src/data/chapters/firstPresentedFvgLesson';
+import {firstPresentedFvgTranslations} from '../src/data/chapters/firstPresentedFvgTranslations';
+import {premarketRangeDocument,premarketRangeSources,premarketRangeQuizzes,premarketRangeDates} from '../src/data/chapters/premarketRangeLesson';
+import {premarketRangeTranslations} from '../src/data/chapters/premarketRangeTranslations';
+import {openingGapsDocument,openingGapsSources,openingGapsQuizzes,openingGapsDates} from '../src/data/chapters/openingGapsLesson';
+import {openingGapsTranslations} from '../src/data/chapters/openingGapsTranslations';
+import {weeklyProfileDocument,weeklyProfileSources,weeklyProfileQuizzes,weeklyProfileDates} from '../src/data/chapters/weeklyProfileLesson';
+import {weeklyProfileTranslations} from '../src/data/chapters/weeklyProfileTranslations';
 import {priceMovementLesson,priceMovementSources,priceMovementQuizzes,priceMovementDates} from '../src/data/chapters/priceMovementLesson';
 import {orderMatchingDocument,orderMatchingSources,orderMatchingDates} from '../src/data/chapters/orderMatchingLesson';
 import {displacementDocument,displacementSources,displacementDates} from '../src/data/chapters/displacementLesson';
@@ -182,6 +194,12 @@ const CHAPTER_COMPONENT_FILES: Record<number, string[]> = {
   1057: ['src/components/StdDevProjectionsContent.tsx', 'src/components/StdDevProjectionsVisual.tsx', 'src/components/StdDevProjectionsScene.tsx', 'src/utils/stdDevProjectionsMath.ts'],
   1059: ['src/components/MarketNarrativeContent.tsx', 'src/components/MarketNarrativeVisual.tsx', 'src/components/MarketNarrativeScene.tsx', 'src/utils/marketNarrativeMath.ts'],
   42: ['src/components/CotReportsContent.tsx', 'src/components/CotReportsVisual.tsx', 'src/components/CotReportsScene.tsx', 'src/utils/cotReportsMath.ts'],
+  1021: ['src/components/InducementContent.tsx', 'src/components/InducementVisual.tsx', 'src/components/InducementScene.tsx', 'src/utils/inducementMath.ts'],
+  24: ['src/components/OpeningRangeContent.tsx', 'src/components/OpeningRangeVisual.tsx', 'src/components/OpeningRangeScene.tsx', 'src/utils/openingRangeMath.ts'],
+  25: ['src/components/FirstPresentedFvgContent.tsx', 'src/components/FirstPresentedFvgVisual.tsx', 'src/components/FirstPresentedFvgScene.tsx', 'src/utils/firstPresentedFvgMath.ts'],
+  48: ['src/components/PremarketRangeContent.tsx', 'src/components/PremarketRangeVisual.tsx', 'src/components/PremarketRangeScene.tsx', 'src/utils/premarketRangeMath.ts'],
+  50: ['src/components/OpeningGapsContent.tsx', 'src/components/OpeningGapsVisual.tsx', 'src/components/OpeningGapsScene.tsx', 'src/utils/openingGapsMath.ts'],
+  20: ['src/components/WeeklyProfileContent.tsx', 'src/components/WeeklyProfileVisual.tsx', 'src/components/WeeklyProfileScene.tsx', 'src/utils/weeklyProfileMath.ts'],
   1064: ['src/components/SilverLessonContent.tsx', 'src/components/SilverLessonVisual.tsx', 'src/components/SilverLessonScene.tsx', 'src/components/SilverLessonAtlas.tsx', 'src/components/silverSceneRenderer.ts'],
   2: ['src/components/OrderMatchingContent.tsx', 'src/components/OrderMatchingVisual.tsx', 'src/components/OrderMatchingScene.tsx', 'src/utils/orderMatchingMath.ts'],
   5: ['src/components/DisplacementContent.tsx', 'src/components/DisplacementVisual.tsx', 'src/components/DisplacementScene.tsx', 'src/utils/displacementMath.ts'],
@@ -225,6 +243,12 @@ const TRANSLATIONS_BY_CHAPTER: Record<number, Record<string, string>> = {
   49: marketAlchemyTranslations,
   1059: marketNarrativeTranslations,
   42: cotReportsTranslations,
+  1021: inducementTranslations,
+  24: openingRangeTranslations,
+  25: firstPresentedFvgTranslations,
+  48: premarketRangeTranslations,
+  50: openingGapsTranslations,
+  20: weeklyProfileTranslations,
 };
 
 /** Remove only proven lesson-owned copy; unknown/dynamic UI keys remain common. */
@@ -292,6 +316,12 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
   if(chapter.id===49){visit(marketAlchemyDocument);visit(marketAlchemySources);visit(marketAlchemyQuizzes);visit(marketAlchemyDates);}
   if(chapter.id===1059){visit(marketNarrativeDocument);visit(marketNarrativeSources);visit(marketNarrativeQuizzes);visit(marketNarrativeDates);}
   if(chapter.id===42){visit(cotReportsDocument);visit(cotReportsSources);visit(cotReportsQuizzes);visit(cotReportsDates);}
+  if(chapter.id===1021){visit(inducementDocument);visit(inducementSources);visit(inducementQuizzes);visit(inducementDates);}
+  if(chapter.id===24){visit(openingRangeDocument);visit(openingRangeSources);visit(openingRangeQuizzes);visit(openingRangeDates);}
+  if(chapter.id===25){visit(firstPresentedFvgDocument);visit(firstPresentedFvgSources);visit(firstPresentedFvgQuizzes);visit(firstPresentedFvgDates);}
+  if(chapter.id===48){visit(premarketRangeDocument);visit(premarketRangeSources);visit(premarketRangeQuizzes);visit(premarketRangeDates);}
+  if(chapter.id===50){visit(openingGapsDocument);visit(openingGapsSources);visit(openingGapsQuizzes);visit(openingGapsDates);}
+  if(chapter.id===20){visit(weeklyProfileDocument);visit(weeklyProfileSources);visit(weeklyProfileQuizzes);visit(weeklyProfileDates);}
   if(chapter.id===7){visit(swingDocument);visit(swingSources);visit(swingQuizzes);visit(swingDates);}
   if(chapter.id===1010){visit(structureDocument);visit(structureSources);visit(structureQuizzes);visit(structureDates);visit(structureReviewScope);visit(structureInterpretation);}
   if(chapter.id===2){visit(orderMatchingDocument);visit(orderMatchingSources);visit(orderMatchingDates);}
@@ -397,6 +427,12 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
  writeDedupedOverrides('market-alchemy-trading-all-time-highs-ath', 'market-alchemy-overrides.json', marketAlchemyTranslations);
  writeDedupedOverrides('building-market-narrative', 'market-narrative-overrides.json', marketNarrativeTranslations);
  writeDedupedOverrides('core-content-month-6-swing-trading-mastery', 'cot-reports-overrides.json', cotReportsTranslations);
+ writeDedupedOverrides('inducement-false-breakouts', 'inducement-overrides.json', inducementTranslations);
+ writeDedupedOverrides('0930-am-opening-range-theory', 'opening-range-overrides.json', openingRangeTranslations);
+ writeDedupedOverrides('the-1st-presented-fvg-the-0931-rule', 'first-presented-fvg-overrides.json', firstPresentedFvgTranslations);
+ writeDedupedOverrides('nq-es-premarket-session-rules-morning-engine', 'premarket-range-overrides.json', premarketRangeTranslations);
+ writeDedupedOverrides('opening-gap-matrices-ndog-nwog-csod', 'opening-gaps-overrides.json', openingGapsTranslations);
+ writeDedupedOverrides('the-weekly-profile-and-five-day-delivery-model', 'weekly-profile-overrides.json', weeklyProfileTranslations);
  writeDedupedOverrides('what-is-a-swing-the-atom-of-structure', 'swing-overrides.json', swingTranslations);
  const silverBase=Object.assign({},JSON.parse(fs.readFileSync(path.join(output,'shared.json'),'utf8')),common,lessonParts.find(p=>p.slug==='silver-bullet-model')!.catalog);
  fs.writeFileSync(path.join(output,'silver-lesson-overrides.json'),JSON.stringify(Object.fromEntries(Object.entries(silverLessonTranslations).filter(([key,value])=>silverBase[key]!==value)))+'\n');

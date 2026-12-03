@@ -95,6 +95,12 @@ const ROUTE_CSS_MAP: Record<string, string[]> = {
   'src/components/MitigationDocumentContent.tsx': ['/src/styles/mitigation-document.css'],
   'src/components/PriceMovementContent.tsx': ['/src/styles/price-movement.css'],
   'src/components/FvgDocumentContent.tsx': ['/src/styles/fvg-document.css'],
+  'src/components/InducementContent.tsx': ['/src/styles/inducement-lesson.css'],
+  'src/components/OpeningRangeContent.tsx': ['/src/styles/opening-range-lesson.css'],
+  'src/components/FirstPresentedFvgContent.tsx': ['/src/styles/first-presented-fvg-lesson.css'],
+  'src/components/PremarketRangeContent.tsx': ['/src/styles/premarket-range-lesson.css'],
+  'src/components/OpeningGapsContent.tsx': ['/src/styles/opening-gaps-lesson.css'],
+  'src/components/WeeklyProfileContent.tsx': ['/src/styles/weekly-profile-lesson.css'],
 };
 
 function routeCssPlugin() {

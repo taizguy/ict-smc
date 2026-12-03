@@ -1,0 +1,145 @@
+{
+  "h1": "Pre-Market Range: NQ and ES 7–9 AM Study",
+  "seoTitle": "NQ & ES Pre-Market Range: 7–9 AM Rules",
+  "metaDescription": "Mark the declared 7–9 AM New York pre-market range, compare NQ and ES context and separate completed references from levels changing during formation.",
+  "quickAnswer": "The ICT 7–9 AM pre-market range tracks the highest and lowest traded prices between 07:00 and 09:00 New York local time (or an explicitly declared 08:30 cutoff on major release days) to place later Fair Value Gaps and PD arrays into defined midpoint, quarter, and octant locations. Keep it separate from the 08:00–09:30 Venom window and pair location with an actual event and execution rule.",
+  "takeaways": [
+    "Freeze L and H only after the 07:00–09:00 New York cutoff (or a pre-declared 08:30 cutoff on scheduled report days); a bar opening at 09:00 belongs to the next window.",
+    "Divide H − L by 8 to compute octants (0.125 increments) alongside the 0.25/0.75 quarters and 0.50 midpoint—location is a filter, never a standalone entry trigger.",
+    "Keep 07:00–09:00 pre-market separate from 08:00–09:30 Venom, 00:00–00:30 midnight, and 09:30–10:30 first-hour ranges.",
+    "Combine three distinct layers: Location (octant/PD array overlap), Event (sweep + close back inside), and Execution (entry price, invalidation, and unfilled limits)."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "compass",
+      "title": "What is the ICT 7–9 AM pre-market range?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2026 pre-market study measures the high and low within 07:00–09:00 New York time, then carries those boundaries forward. Its purpose is to put later PD arrays in a defined location. It is not the 2025 Venom 08:00–09:30 range, the midnight opening range or the first hour after the cash open. On a scheduled 08:30 report day, the selected Friday lesson uses an earlier 08:30 cutoff; label that changed sample explicitly."
+        },
+        {
+          "type": "definition",
+          "name": "7–9 AM Pre-Market Range",
+          "kind": "definition",
+          "text": "The 7–9 AM Pre-Market Range is the frozen high–low boundary formed across 07:00–09:00 America/New_York (or 07:00–08:30 on pre-declared report days), subdivided into quarters and octants to locate subsequent NQ and ES imbalances."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "sliders",
+      "title": "How to study the ICT 7–9 AM pre-market range step by step",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confirm the calendar before starting. During the window, the range is developing: each new high or low can change its midpoint. After the declared cutoff, freeze L and H. Calculate midpoint L + 0.5(H − L), quarters at 0.25 and 0.75, and octants in steps of 0.125. Next watch whether the later fair value gap or inversion fair value gap is actually near one of those references. Location is a filter, not permission to trade."
+        },
+        {
+          "type": "formula",
+          "name": "Pre-Market Octant & Quadrant Formula",
+          "kind": "formula",
+          "text": "D = H − L | Octant Step = (H − L) ÷ 8 = 0.125D | Levels = L + k × 0.125D (k = 1..7), with Quarters at k = 2 (0.25), Midpoint at k = 4 (0.50), and k = 6 (0.75)."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "activity",
+      "title": "The ICT 7–9 AM pre-market range: a worked example",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use an invented completed range of 100–116. Its midpoint is 108, each octant is 2 points, and the upper eighth is 114. A later 113–115 FVG overlaps 114; a 109–110 FVG does not. Both may be valid three-candle gaps, but they answer different location questions. If your hypothesis is a rejection after a sweep of 116, first require the stated sweep and response. A gap printed earlier cannot be relabelled as post-sweep confirmation."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Fraction", "Price (100–116)", "Pre-Market Location Role", "FVG Overlap Check"],
+            ["1.000 (H)", "116", "Frozen Pre-Market High (BSL)", "Sweep target above range"],
+            ["0.875 (7/8)", "114", "Upper Eighth Octant", "113–115 FVG overlaps 114 cleanly"],
+            ["0.750 (3/4)", "112", "Upper Quarter Boundary", "Premium upper-quarter reference"],
+            ["0.500 (1/2)", "108", "Equilibrium Midpoint", "109–110 FVG sits near mid, not upper eighth"],
+            ["0.250 (1/4)", "104", "Lower Quarter Boundary", "Discount lower-quarter reference"],
+            ["0.000 (L)", "100", "Frozen Pre-Market Low (SSL)", "Sweep target below range"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "shield-alert",
+      "title": "When the ICT 7–9 AM pre-market range interpretation fails",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A trending pre-market can be followed by balance, but it can also keep trending after 09:30. Treat that tendency as a research hypothesis, not a fixed reversal rule. Decide before replay whether an overlap means wick contact, body contact or an exact price tolerance. Record every eligible case, including a gap that fails and a reference that is never revisited. Keep the range fixed instead of moving its low to improve a later result."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "clock",
+      "title": "Draw the range without mixing sessions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Place a vertical boundary at 07:00 and another at the declared cutoff. Use only bars belonging to that interval when finding the extremes. On a one-minute study, state whether timestamps identify bar opens; a bar opening at 09:00 belongs to the next interval when the study ends at 09:00. Record the final values only when the selected bars have closed. The chart timezone, not the clock on your desk, determines which candles enter this measurement."
+        },
+        {
+          "type": "callout",
+          "text": "Bar-timestamp rule: on a 1-minute chart where timestamps mark bar opens, include 07:00 through 08:59 (closing at 09:00); exclude the 09:00 opening candle from the 7–9 AM box."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "git-compare",
+      "title": "A trending morning versus a balanced morning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Two sessions can finish with the same 100–116 high and low yet take different paths. One may climb steadily from 100 to 116; another may cross 108 several times before finishing near it. The boundary arithmetic is identical, but the delivery record differs. Describe that difference before assigning a label. For a reproducible study, state how you recognise trend or balance, such as the sequence of swings and the closing location, rather than deciding from whether the later trade won."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "layers",
+      "title": "Combine location, event and execution",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Suppose price first sweeps 116, closes back at 113 and then forms a bearish FVG at 113–115. Its overlap with the 114 octant explains location; the sweep and completed return explain sequence. A proposed short at 114 with invalidation above 117 is a separate execution specification. If price falls directly from 113, a 114 sell limit may remain unfilled. If it returns and later exceeds the invalidation, keep that failure. This is why identifying an octant or drawing a gap alone is not a complete trade study."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the ICT 2026 pre-market range?",
+      "answer": "The selected lessons study 07:00–09:00 New York highs and lows, with explicitly declared event-day adjustments."
+    },
+    {
+      "question": "How do I calculate its octants?",
+      "answer": "Divide H − L by eight and add each increment to L."
+    },
+    {
+      "question": "Is 7–9 AM the Venom range?",
+      "answer": "No. The referenced 2025 Venom example uses 08:00–09:30."
+    },
+    {
+      "question": "Does a trending pre-market guarantee a reversal?",
+      "answer": "No. Continued expansion is a necessary contrasting case."
+    },
+    {
+      "question": "Can the range be changed after an entry?",
+      "answer": "Retain the original study anchors; document any new analysis as a separate version."
+    },
+    {
+      "question": "Why should NQ and ES pre-market ranges be tracked side by side?",
+      "answer": "Comparing aligned 07:00–09:00 boundaries on NQ and ES highlights intermarket SMT divergences at pre-market highs or lows without mixing session cutoffs."
+    }
+  ]
+}

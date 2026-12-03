@@ -1,0 +1,133 @@
+{
+  "h1": "ICT Opening Range: 9:30 to 10:00",
+  "seoTitle": "ICT Opening Range: 9:30–10:00 AM",
+  "metaDescription": "Define the 9:30–10:00 New York opening range, distinguish developing and completed levels and compare breakouts, returns and failed opening-range ideas.",
+  "quickAnswer": "In ICT study, the 09:30–10:00 New York Opening Range is the highest and lowest traded price inside the first thirty minutes of the U.S. cash equity session (America/New_York). Mark the 09:30 opening print immediately, treat the high and low as developing until 10:00 closes, and only then freeze the boundaries and 50% midpoint to classify acceptance, rejection, or unresolved balance.",
+  "takeaways": [
+    "An opening range is a timed high–low interval (09:30–10:00 New York), distinct from the single 09:30 opening price, the first 1-minute candle, or an overnight opening gap.",
+    "Never plot a 09:52 extreme onto a 09:35 chart—keep developing values strictly separate from the frozen 10:00 range.",
+    "Keep five New York clock windows distinct: midnight (00:00–00:30), pre-open Venom (08:00–09:30), cash opening (09:30–10:00), afternoon opening (13:30–14:00), and final-hour MOC context.",
+    "Compare 09:30–10:00 and 13:30–14:00 in points and ticks with separate samples, and verify America/New_York DST, exchange holidays, and ETH vs. RTH feeds."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "compass",
+      "title": "What is an ICT opening range?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An opening range is the highest and lowest traded price within a stated time window. It is not the first candle, the opening price alone, or a gap across a market closure. In this study, the New York morning window is 09:30–10:00. Mark its opening price immediately, but treat its high and low as developing until the window ends. A level drawn at 09:35 must not use a high first printed at 09:52."
+        },
+        {
+          "type": "definition",
+          "name": "09:30–10:00 Opening Range",
+          "kind": "definition",
+          "text": "The 09:30–10:00 New York Opening Range is the interval between the lowest and highest traded prices observed from 09:30:00 through 09:59:59 America/New_York, frozen at the 10:00 close with midpoint (High + Low) ÷ 2."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "clock",
+      "title": "Which session windows should you study?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Keep five references distinct: midnight 00:00–00:30, the Venom reference 08:00–09:30, the cash-opening study 09:30–10:00, the afternoon opening study 13:30–14:00, and the final cash-session context approaching 16:00. These are New York local times. The 08:00 range is a pre-open reference, not another stock-exchange opening. The final hour and market-on-close discussion are context, not interchangeable thirty-minute opening ranges. Different models use different parts of this clock."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["New York Window", "Clock Span (ET)", "Reference Role", "Common Mixing Trap"],
+            ["Midnight Range", "00:00–00:30", "Overnight session open & initial range", "Treating midnight open as NYSE cash open"],
+            ["Pre-Open Venom", "08:00–09:30", "Pre-cash reference before 09:30 bell", "Calling 08:00 a stock-exchange open"],
+            ["Morning Opening Range", "09:30–10:00", "First 30-min cash-session high/low", "Freezing boundaries before 10:00 closes"],
+            ["Afternoon Opening Range", "13:30–14:00", "Post-lunch 30-min cash reference", "Ignoring realized morning path and width"],
+            ["Final Hour / MOC", "Approaching 16:00", "Closing auction & end-of-day context", "Treating as a 30-minute opening range"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "activity",
+      "title": "Worked example: freeze the range before judging the break",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Suppose the 09:30 opening price is 100. By 09:40, observed prices span 98–103. At 09:52 a new high reaches 106. The completed range at 10:00 is therefore 98–106, with midpoint 102. An excursion to 107 is above that completed range. A return below 106 is a different observation from sustained trading above it. Neither outcome, by itself, identifies a profitable entry. The first presented FVG adds a selection question; liquidity context adds a possible objective."
+        },
+        {
+          "type": "formula",
+          "name": "Opening Range Midpoint & Excursion Arithmetic",
+          "kind": "formula",
+          "text": "Range Width D = High − Low (106 − 98 = 8 pts). Midpoint = Low + 0.5 × D = 102. Post-10:00 excursion to 107 = +1 pt above frozen high; a close back below 106 tests rejection vs. sustained acceptance."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "globe",
+      "title": "How do daylight saving, holidays and feeds change the study?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the America/New_York timezone and the actual exchange calendar, rather than a fixed EST offset. The normal NYSE core session is 09:30–16:00 Eastern, with calendar exceptions. Futures can trade outside that cash session. Record contract month, chart session, aggregation and data provider. Do not combine an ETH premarket high from one feed with an RTH low from another without labelling the difference. If a holiday changes the session, adapt the observation plan before the day, not after seeing its outcome."
+        },
+        {
+          "type": "callout",
+          "text": "Feed check: U.S. daylight saving transitions and early-close days (e.g., 13:00 ET holidays) shift UTC offsets and afternoon volume—always log the exchange calendar date before starting replay."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "layers",
+      "title": "How to build a morning observation sheet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before 09:30, record the overnight and premarket extremes, the prior regular-session references and any scheduled release. At the open, note where price begins relative to those levels. During the window, update only the prices already observed. After 10:00, freeze the range and classify the subsequent response as acceptance, rejection or unresolved. Finally, ask whether a separate model offered a recognised entry before the selected objective was reached. This sequence prevents a common mistake: seeing the completed day, drawing an opening box, and assuming every later reaction to it was tradable."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "git-compare",
+      "title": "Compare the morning with the afternoon fairly",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the same measurement method when comparing 09:30–10:00 with 13:30–14:00, but keep their samples separate. A wide morning range and a narrow afternoon range create different distances to a midpoint or boundary. Report distances in the instrument’s points and ticks before translating them into monetary risk. The two windows also begin with different available information: the afternoon already has the morning’s path. Copying a morning interpretation into the afternoon without checking the current objective ignores that difference."
+        },
+        {
+          "type": "paragraph",
+          "text": "Before adding entry rules, compare the first presented FVG lesson and the Venom model. Use Chart Laboratory to practise identifying what is visible before the range completes."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is the ICT 9:30 opening range the same as the first 1-minute candle?",
+      "answer": "No. The 09:30–10:00 opening range captures the highest and lowest traded prices across the full 30-minute cash-opening window, not just the 09:30 opening print or a single 1-minute bar."
+    },
+    {
+      "question": "Why can't I lock the opening range before 10:00 AM New York?",
+      "answer": "Until 10:00 closes, the high and low remain developing. Drawing a level at 09:35 using a high that only prints at 09:52 introduces look-ahead bias into your historical study."
+    },
+    {
+      "question": "How is the 09:30–10:00 opening range different from the 08:00–09:30 Venom range?",
+      "answer": "The 08:00–09:30 Venom range is a pre-open reference window, whereas 09:30–10:00 measures the first 30 minutes of regular cash equity trading; keep their rules and samples separate."
+    },
+    {
+      "question": "Should 09:30–10:00 and 13:30–14:00 opening ranges be combined in one dataset?",
+      "answer": "No. Measure both with the same method, but evaluate them in separate samples because the 13:30–14:00 window begins after the morning session's path and often has a different range width."
+    },
+    {
+      "question": "What post-10:00 outcomes should an observation sheet track?",
+      "answer": "Track sustained acceptance beyond the frozen range, failed excursions that reject back inside, and unresolved rotation near the midpoint—alongside whether a separate qualifying entry rule ever triggered."
+    }
+  ]
+}

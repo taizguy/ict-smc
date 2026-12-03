@@ -1,0 +1,181 @@
+{
+  "h1": "Weekly Profile: The Five-Day Range",
+  "seoTitle": "ICT Weekly Profile: Classic Expansion, Reversal & 5-Day Model",
+  "metaDescription": "Map the 5-day weekly profile from Sunday open to Friday close—covering Tuesday LOW/HOW tests, midweek reversals, and NFP weeks.",
+  "quickAnswer": "A weekly profile is a conditional study of how Monday through Friday assemble one weekly OHLC bar around the Sunday 18:00 ET opening reference—never a fixed timetable that forces Tuesday to set the weekly high or low.",
+  "takeaways": [
+    "A completed weekly candle displays Open, High, Low, and Close only; weekday sequence requires dropping to daily and session bars.",
+    "Treat Classic Tuesday LOW/HOW expansion, Midweek Reversal, and Friday NFP expansion as competing hypotheses anchored by NY clock rules.",
+    "Post-close filters (studying only closed bullish or bearish weeks) create look-ahead bias; every sample must include trend, reversal, and chop weeks.",
+    "High-impact Wednesday (FOMC/CPI) and Friday (NFP) releases change when weekly range expansion typically arrives."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "The Anatomy of the Weekly Candlestick",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A completed weekly candle shows its open, high, low and close. It does not show which weekday formed each extreme unless lower-timeframe data is inspected. During the week, the final high, low and closing direction remain unknown."
+        },
+        {
+          "type": "paragraph",
+          "text": "An early decline followed by expansion can be used as an illustrative bullish profile. It is not a required sequence: a week can trend immediately, reverse late, or remain range-bound. Label examples as scenarios rather than a timetable the market must follow."
+        },
+        {
+          "type": "definition",
+          "name": "Weekly Profile",
+          "kind": "definition",
+          "text": "A weekly profile classifies how five individual trading days (Monday through Friday) construct the single weekly candlestick's Open, High, Low, and Close relative to the Weekly Open and higher-timeframe reference pools."
+        },
+        {
+          "type": "callout",
+          "text": "Before labeling any Monday-to-Friday sequence, anchor one exact Weekly Open timestamp—most index and FX studies use the Sunday 18:00 New York futures reopen (or Monday cash session open if explicitly logged)."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "clock",
+      "title": "The Classic Tuesday LOW/HOW Template",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the Tuesday high-or-low idea as a hypothesis for a specified market and sample. The earlier claim of approximately 70% probability had no documented dataset or reproducible calculation here and has been removed."
+        },
+        {
+          "type": "paragraph",
+          "text": "Before measuring, define the trading week, timezone, instrument and treatment of holidays. Count every week in the sample, including weeks whose extreme forms on another day. A bullish-week filter selected after the close uses future information and must not be confused with a tradable forecast."
+        },
+        {
+          "type": "paragraph",
+          "text": "During replay, mark Monday’s range and observe Tuesday without assuming a reversal. Keep later weeks separate for evaluation. Report counts and uncertainty rather than presenting a weekday tendency as a promise."
+        },
+        {
+          "type": "definition",
+          "name": "Classic Tuesday LOW/HOW Hypothesis",
+          "kind": "heuristic",
+          "text": "A conditional scenario where Monday establishes an initial reference range and Tuesday's London or New York morning sweep prints the weekly Low of the Week (LOW) in a bullish week or High of the Week (HOW) in a bearish week—evaluated only after testing alternative Wednesday, Thursday, and Friday extremes."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "compass",
+      "title": "Core Five-Day Weekly Profile Archetypes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Rather than forcing every week into one Tuesday template, experienced chart reviewers track four distinct five-day structures. Each profile corresponds to different economic release schedules and nearby higher-timeframe liquidity."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Weekly Archetype", "Early Week (Mon–Tue)", "Midweek to Close (Wed–Fri)", "Primary Risk / Failure Mode"],
+            ["Classic Expansion", "Early sweep sets initial extreme near Weekly Open", "Wed–Thu trend expansion; Fri consolidation", "Monday already forms extreme and never retests Tuesday"],
+            ["Midweek Reversal", "Mon–Tue rally or drop into HTF PD array", "Wednesday catalyst reverses range Wed–Fri", "Calling reversal early on Tuesday while trend runs"],
+            ["Pre-NFP Consolidation", "Tight Mon–Wed overlap around weekly open", "Thursday compression, Friday 08:30 expansion", "Over-trading chop Monday through Thursday"],
+            ["Two-Sided Range (Seek & Destroy)", "Early breakout fails quickly above/below open", "Alternating Wed/Thu sweeps with weak follow-through", "Expecting multi-day expansion in balanced conditions"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Comparing competing weekly templates prevents confirmation bias. When Monday through Tuesday stays narrow ahead of a Friday payroll release, aggressive Tuesday breakout assumptions commonly get whipsawed until macro news unlocks expansion."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "sliders",
+      "title": "Measuring the Developing Weekly Range Live",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During live trading, you never see Friday's finished weekly close. What you actually hold on Wednesday morning is the developing Mon–Wed high, Mon–Wed low, the Weekly Open line, and the current price position inside that unfinished range."
+        },
+        {
+          "type": "formula",
+          "name": "Developing Weekly Equilibrium",
+          "kind": "formula",
+          "text": "Weekly Midpoint = Mon–Wed Low + 0.50 × (Mon–Wed High − Mon–Wed Low); Upper Quartile = 75% (Premium), Lower Quartile = 25% (Discount)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Adjusting the interactive tracker below lets you inspect how a fixed Weekly Open interacts with expanding Monday-to-Wednesday boundaries and scheduled Wednesday or Friday news events."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "calendar",
+      "title": "How Economic Calendars Reshape Weekday Timing",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Economic release clustering shifts where the weekly extreme forms. Weeks dominated by Tuesday CPI or midweek Fed rate decisions behave differently from weeks built around Friday morning employment data."
+        },
+        {
+          "type": "paragraph",
+          "text": "On Wednesday FOMC weeks, Monday and Tuesday often expand into an exterior liquidity pool before Wednesday afternoon's 14:00 ET volatility forces a midweek reversal. On First-Friday Non-Farm Payroll weeks, directional conviction may pause until Friday 08:30 ET."
+        },
+        {
+          "type": "callout",
+          "text": "Never blend holiday-shortened weeks (Thanksgiving, Memorial Day, Christmas–New Year) with normal five-day futures sessions in your empirical statistics without tagging them in a separate column."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "activity",
+      "title": "Day-by-Day Forward Logging Without Post-Close Bias",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Post-close selection bias happens when a student opens a completed Friday weekly candle, sees a clean green body with a lower wick, and concludes 'Tuesday was clearly the weekly low.' Real decisions happen before Wednesday, Thursday, and Friday bars exist."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the four-step forward-log workflow below during replay or live practice: freeze the Sunday 18:00 ET open first, record Monday's boundaries, log Tuesday's test as a timestamped note, and score Wednesday-to-Friday delivery without revising earlier predictions."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "shield-alert",
+      "title": "Verification Protocol & Hindsight Traps",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before treating any weekly profile label as part of a study rulebook, verify timezone consistency (America/New_York across DST changes), sample size completeness, and out-of-sample separation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Documenting both classic expansions and weeks where Monday or Thursday printed the weekly extreme builds genuine probabilistic literacy instead of memorizing idealized Friday retrospectives."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does Tuesday always form the High or Low of the Week in an ICT weekly profile?",
+      "answer": "No. While classic expansion templates highlight Tuesday London or New York sweeps, real weeks frequently print their high or low on Monday, Wednesday (around FOMC/CPI), Thursday, or even Friday during major employment releases."
+    },
+    {
+      "question": "Why must I avoid filtering only closed bullish weeks when backtesting Tuesday LOW?",
+      "answer": "Selecting bullish weeks after Friday close uses future information not available on Tuesday morning. Including all weeks—reversal, range-bound, and losing sequences—is required to know how often a Tuesday sweep actually holds."
+    },
+    {
+      "question": "What timestamp defines the Weekly Open on index futures and forex charts?",
+      "answer": "Most ICT weekly studies anchor the Weekly Open to Sunday 18:00 America/New_York (futures reopen) alongside the New Week Opening Gap (NWOG) between Friday's close and Sunday's reopen, though any consistent convention works if documented explicitly."
+    },
+    {
+      "question": "When is a Midweek Reversal weekly profile more plausible than Classic Tuesday Expansion?",
+      "answer": "Midweek reversals tend to cluster around major Wednesday catalysts (such as FOMC statements or midweek CPI releases) after Monday and Tuesday have already reached into a higher-timeframe draw on liquidity or unbalanced PD array."
+    },
+    {
+      "question": "How should I treat Monday–Thursday price action during a Friday NFP week?",
+      "answer": "Non-Farm Payroll weeks often keep Monday through Thursday inside a tighter developing range or two-sided consolidation ahead of Friday 08:30 ET; avoiding forced midweek swing targets helps limit overtrading before the release."
+    }
+  ]
+}

@@ -1,0 +1,427 @@
+/* Chapter 21 (ID 1021) — Inducement and False Breakouts */
+.idm-document {
+  --idm-ink: var(--rr-ink);
+  --idm-muted: var(--rr-muted);
+  --idm-border: var(--rr-line);
+  --idm-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --idm-accent: #d97706;
+  --idm-cyan: #0891b2;
+  --idm-emerald: #059669;
+  --idm-crimson: #e11d48;
+  --idm-amber: #d97706;
+}
+
+html[data-theme='dark'] .idm-document {
+  --idm-accent: #fbbf24;
+  --idm-cyan: #22d3ee;
+  --idm-emerald: #34d399;
+  --idm-crimson: #fb7185;
+  --idm-amber: #fbbf24;
+}
+
+.idm-document h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .idm-document h2 {
+    font-size: 28px;
+  }
+}
+
+.idm-document h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+html:lang(ur) .idm-document h2,
+html:lang(ur) .idm-document h3 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.idm-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--idm-ink);
+}
+
+.idm-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--idm-accent) 13%, transparent);
+  color: var(--idm-accent);
+  flex-shrink: 0;
+}
+
+.idm-callout {
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid var(--idm-border);
+  border-inline-start: 4px solid var(--idm-amber);
+  background: var(--idm-surface);
+  margin-block: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--idm-ink);
+}
+
+.idm-toc {
+  margin-block: 1.5rem 2rem;
+  border: 1px solid var(--idm-border);
+  border-radius: 10px;
+  background: var(--idm-surface);
+}
+
+.idm-toc summary {
+  cursor: pointer;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--idm-ink);
+}
+
+.idm-toc-list {
+  margin: 0;
+  padding: 0 1.25rem 1rem;
+  padding-inline-start: 2.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.45rem 1.2rem;
+  font-size: 0.92rem;
+}
+
+.idm-toc-list a {
+  color: var(--idm-muted);
+  text-decoration: none;
+}
+
+.idm-toc-list a:hover {
+  color: var(--idm-accent);
+  text-decoration: underline;
+}
+
+.idm-table-wrap {
+  overflow-x: auto;
+  margin-block: 1.25rem 1.5rem;
+  border: 1px solid var(--idm-border);
+  border-radius: 10px;
+}
+
+.idm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.idm-table th,
+.idm-table td {
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid var(--idm-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.idm-table th {
+  background: var(--idm-surface);
+  font-weight: 600;
+  color: var(--idm-ink);
+}
+
+.idm-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.idm-card {
+  border: 1px solid var(--idm-border);
+  border-radius: 12px;
+  background: var(--idm-surface);
+  padding: 1rem;
+  margin-block: 1.35rem 1.75rem;
+}
+
+.idm-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.idm-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 650;
+  font-size: 0.98rem;
+  color: var(--idm-ink);
+}
+
+.idm-badge {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  border: 1px solid var(--idm-border);
+  background: var(--rr-paper);
+  color: var(--idm-muted);
+}
+
+.idm-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.idm-document .idm-btn,
+.idm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--idm-border);
+  background: var(--rr-paper);
+  color: var(--idm-ink);
+  cursor: pointer;
+}
+
+.idm-document .idm-btn.is-active,
+.idm-btn.is-active {
+  background-color: #b45309;
+  border-color: #b45309;
+  color: #ffffff;
+}
+
+.idm-svg,
+.idm-svg-stage {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+html:lang(ur) .idm-svg,
+html:lang(ur) .idm-svg-stage {
+  direction: ltr;
+}
+
+.idm-svg text,
+.idm-svg-stage text {
+  font-family: var(--font-sans);
+}
+
+.idm-svg .mono,
+.idm-svg-stage .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.idm-caption {
+  margin-top: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--idm-muted);
+}
+
+.idm-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.idm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--idm-muted);
+}
+
+.idm-field input,
+.idm-field select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.48rem 0.62rem;
+  border-radius: 8px;
+  border: 1px solid var(--idm-border);
+  background: var(--rr-paper);
+  color: var(--idm-ink);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+}
+
+.idm-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.65rem;
+}
+
+.idm-metric {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--idm-border);
+  background: var(--rr-paper);
+}
+
+.idm-metric-label {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  color: var(--idm-muted);
+}
+
+.idm-metric-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--idm-ink);
+  margin-top: 0.18rem;
+}
+
+.idm-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.idm-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--idm-border);
+  background: var(--rr-paper);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--idm-ink);
+}
+
+.idm-meter-track {
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--idm-ink) 10%, transparent);
+  overflow: hidden;
+  margin-top: 0.75rem;
+}
+
+.idm-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--idm-emerald);
+  transition: width 0.25s ease;
+}
+
+.idm-stage-desc {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--idm-border);
+  background: var(--rr-paper);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--idm-ink);
+}
+
+.idm-stage-desc strong {
+  display: block;
+  margin-bottom: 0.22rem;
+  font-size: 0.94rem;
+}
+
+.idm-stage-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  margin-bottom: 0.65rem;
+}
+
+.idm-stage-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.idm-step-pills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-bottom: 0.7rem;
+}
+
+.idm-step-pill {
+  padding: 0.4rem 0.5rem;
+  border-radius: 7px;
+  border: 1px solid var(--idm-border);
+  background: var(--rr-paper);
+  color: var(--idm-muted);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+
+.idm-step-pill.is-done {
+  border-color: color-mix(in srgb, var(--idm-accent) 45%, var(--idm-border));
+  color: var(--idm-ink);
+}
+
+.idm-step-pill.is-active {
+  background: color-mix(in srgb, var(--idm-accent) 14%, var(--rr-paper));
+  border-color: var(--idm-accent);
+  color: var(--idm-accent);
+}
+
+@media (max-width: 640px) {
+  .idm-step-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@keyframes idmCandleEnter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.idm-candle-enter {
+  animation: idmCandleEnter 0.28s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .idm-candle-enter { animation: none; }
+}

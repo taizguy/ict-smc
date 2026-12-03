@@ -1,0 +1,223 @@
+{
+  "h1": "Opening Gaps: NDOG, NWOG and RTH",
+  "seoTitle": "Opening Gaps: NDOG, NWOG, RTH & CISD",
+  "metaDescription": "Measure daily, weekly and regular-session opening gaps, distinguish the midnight open from a range and compare midpoint tests, full returns and failures.",
+  "quickAnswer": "ICT opening gaps—NDOG (New Day), NWOG (New Week), and RTH regular-session gaps—measure the price interval between two declared session closes and opens rather than three-candle FVGs or 30-minute opening ranges. Track each gap's 50% Consequent Encroachment (CE), quarters, and premium/discount orientation inside a dated gap register, and require a completed candle close across a defined candle-run open for CISD.",
+  "takeaways": [
+    "NDOG, NWOG, NSOG, and RTH gaps join two stated close/open prices—never confuse them with a 3-candle Fair Value Gap or the 00:00–00:30 midnight opening range.",
+    "Distinguish an official exchange settlement from the last plotted chart bar before logging gap anchors.",
+    "A 50% CE midpoint touch is a half-gap test, not a full traversal to the far edge; premium vs. discount orientation changes which edge price opens on.",
+    "A bullish or bearish CISD requires a completed close across the opening price of a defined consecutive candle run—not a wick alone, and not a substitute for swing BOS."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "compass",
+      "title": "What are ICT opening gaps and CISD?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An opening gap joins two specified session prices. NDOG means new day opening gap; NWOG means new week opening gap. An RTH opening gap uses a regular-hours reference and the next cash-session opening price. These are not three-candle fair value gaps and are not the high–low range of the first half hour. NSOG is used for a new session opening gap; a session label alone is incomplete without its actual open and close conventions."
+        },
+        {
+          "type": "definition",
+          "name": "Opening Gap & CISD",
+          "kind": "definition",
+          "text": "An opening gap is the price interval [Low, High] between a declared prior closing/settlement reference and the next session open (NDOG daily, NWOG weekly, RTH cash session), with Consequent Encroachment at (Low + High) ÷ 2. CISD (Change in State of Delivery) is a completed close through the opening price of a specified consecutive opposing candle run."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "sliders",
+      "title": "How to study ICT opening gaps and CISD step by step",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Write the contract, timezone and two timestamps next to each gap. Distinguish an official settlement from a final plotted bar or a chosen close: those are not automatically the same price. Take lower edge L and upper edge H; CE is (L + H)/2. Carry only still-relevant gaps, retaining their dates. For a change in state of delivery, identify the preceding directional candle run and the opening-price reference whose completed crossing matters under your stated CISD rule."
+        },
+        {
+          "type": "formula",
+          "name": "Opening Gap Quartile & CE Arithmetic",
+          "kind": "formula",
+          "text": "L = min(Prior Reference, New Open), H = max(Prior Reference, New Open) | CE (50%) = (L + H) ÷ 2 | Quartiles = L + 0.25(H − L), CE, L + 0.75(H − L)."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "activity",
+      "title": "ICT opening gaps and CISD: a worked example",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Suppose the selected prior close is 120 and today opens at 108. The RTH gap is 108–120; CE is 114. A rally to 114 reaches half of the gap, not a full fill. Reaching 120 traverses the entire selected interval. Now suppose the opening price of the chosen bearish candle run is 112. A later completed close above 112 satisfies this example’s bullish CISD condition, but does not establish that 120 will be reached."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Gap Type", "Price Anchors", "50% CE", "Distinction to Preserve"],
+            ["RTH Opening Gap", "Prior RTH ref (120) -> Next RTH Open (108)", "114", "114 is half-gap; 120 is full traversal"],
+            ["NDOG (Daily)", "Prior daily settlement/close -> Next daily open", "(L + H) ÷ 2", "State whether chart close or settlement is used"],
+            ["NWOG (Weekly)", "Friday close (108) -> Sunday reopen (104)", "106", "FX broker and futures Sunday reopen times differ"],
+            ["Midnight Range (00:00–00:30)", "30-min high–low (e.g., 200–208)", "204", "Timed range, distinct from single 00:00 open print"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "shield-alert",
+      "title": "When the ICT opening gaps and CISD interpretation fails",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Price may reject at 114, continue to 120 or move lower without touching either. Do not delete the untouched gap because the day did something else. The anchor price, gap expiry and CISD candle-run selection are model choices that must stay visible in the journal. A displayed midpoint is arithmetic; the claim that it attracts price with a particular frequency requires a defined dataset and independent testing."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "layers",
+      "title": "A first opposite FVG does not replace the wider gap context",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The first imbalance after the open may point against the wider directional hypothesis. Keep its geometry, later utilisation and the opening-gap location separate. For example, a bearish first gap at 112–114 can later be crossed and revisited from above in an inverse fair value gap study, while the original opening gap remains a different reference. That later use requires a declared crossing and return rule; it cannot be assumed when the bearish gap first forms. A weekly-range reference may add context, but it does not impose a compulsory retracement percentage on every day."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "book-open",
+      "title": "Build a gap register rather than an undated wall of boxes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For each gap, save its type, creation date, instrument, contract, two source timestamps and two prices. Add the midpoint and a status such as untouched, midpoint reached or fully traversed. A 108–120 RTH gap and a 112–116 NWOG can overlap while retaining different origins. Keep their labels separate. If one historical reference is removed from the active chart, keep the original journal entry so its relevance can be assessed without reconstructing it from memory."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "git-compare",
+      "title": "Opening above or below the selected prior close",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "If the selected prior close is 120 and the new open is 108, this example has a discount opening gap. Reversing the prices, with prior close 108 and new open 120, gives a premium opening gap. Both have midpoint 114, but the session begins at a different edge. Mark the opening-side edge and far edge before discussing a fill. A move from 120 down to 114 is halfway through the premium gap; it is not the same directional path as a rise from 108 to 114."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "check-square",
+      "title": "A CISD reference needs a defined candle run",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For a simple bullish change-in-delivery exercise, select a preceding run of bearish closes and mark the opening price of the run specified by your rule. Suppose that reference is 112. A candle wicking to 113 but closing at 111 does not satisfy a completed-close-above-112 rule; a later close at 113 does. The choice of run and whether the condition uses a close belong in the specification. Keep this separate from a break of structure, which compares price with a selected swing, rather than automatically calling every crossing both events."
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "omitNumber": true,
+      "anchorId": "merged-58",
+      "icon": "clock",
+      "title": "Midnight opening range versus opening price",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The midnight opening price is the first price of the selected New York date. The midnight opening range in this study spans 00:00–00:30. Its high, low and opening price are separate references. If prices during that window range from 200 to 208, the midpoint is 204 and quarter levels are 202 and 206. A later revisit to 204 is a midpoint test, not proof that midnight created a permanent support or resistance level."
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "omitNumber": true,
+      "icon": "compass",
+      "title": "How do you measure an RTH opening gap?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An RTH opening gap compares the selected previous regular-session closing reference with the next regular-session opening price. For a close of 100 and next open of 108, the interval is 100–108; its midpoint is 104. The gap size is eight points, even if the first half-hour range is 106–112. A futures chart’s last RTH bar is not automatically the exchange settlement price. State the exact session template and closing convention. Do not substitute a stock-market close for a futures reference without explanation."
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "omitNumber": true,
+      "icon": "activity",
+      "title": "What is a new week opening gap?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "NWOG compares the last quoted price before the weekend closure with the first quoted price after reopening, using one instrument and feed. FX broker quotes and futures exchange sessions differ; do not apply one Sunday opening time to every product. A Friday close of 108 and Sunday open of 104 create a 104–108 reference with midpoint 106. Weekday overnight gaps, an RTH gap and a three-candle fair value gap answer different questions. Keep their names and anchors visible on your chart."
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "omitNumber": true,
+      "icon": "layers",
+      "title": "Gap tests: partial return, full traversal and no return",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "With an upward 100–108 gap, a decline to 106 tests the upper quarter; 104 reaches the midpoint; 100 traverses the full reference. Price can stop at any of these points, cross the interval, or never return. An unvisited older gap remains historical context, not a debt the market must repay. Before replay, choose which gaps remain displayed, when they expire and whether a wick or a close counts as crossing a boundary. Otherwise an increasingly crowded chart makes almost any outcome look predicted."
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "omitNumber": true,
+      "icon": "sliders",
+      "title": "A downward gap uses the same arithmetic",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For a previous closing reference of 212 and a new opening price of 204, the interval is 204–212. The midpoint is 208; quarters are 206 and 210. On a rise from the new opening side, 206 is the first quarter reached, 208 the middle and 212 the far boundary. The quarter labels describe location, not an instruction to buy or sell. When several daily and weekly gaps overlap, label each by its formation date and keep its own anchors; combining them into one unexplained rectangle loses the original measurements."
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "omitNumber": true,
+      "icon": "shield-alert",
+      "title": "Choose which historical gaps remain relevant",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Write a retention rule before study: for example, display the current NWOG and a specified number of earlier weekly gaps, with daily gaps tracked separately. That is an organisational choice, not an authenticated universal ICT expiry rule. If you change the rule later, preserve the original test and label the new version. Add the actual amount of traversal and the time it occurred to the journal. A market that crosses a midpoint five times differs from a clean first revisit even when the same horizontal level appears on both charts."
+        },
+        {
+          "type": "paragraph",
+          "text": "Compare this measurement with the first presented FVG lesson: a reopening gap and a three-candle imbalance are different references. Chart Laboratory helps practise the candle geometry separately."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is an ICT opening gap?",
+      "answer": "The interval between two declared session prices, rather than a three-candle imbalance."
+    },
+    {
+      "question": "What does CE mean for an opening gap?",
+      "answer": "Consequent encroachment is the midpoint of the selected gap."
+    },
+    {
+      "question": "Is a half-gap touch a full fill?",
+      "answer": "No. A full traversal requires reaching the opposite edge."
+    },
+    {
+      "question": "Is settlement always the chart close?",
+      "answer": "No. Record the actual reference used by the data and study."
+    },
+    {
+      "question": "Does CISD guarantee a reversal?",
+      "answer": "No. It is a specified change in price delivery that can fail."
+    }
+  ]
+}

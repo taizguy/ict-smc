@@ -1,0 +1,316 @@
+/* Chapter 41 (ID 24) — ICT Opening Range: 9:30 to 10:00 */
+.or-document {
+  --or-ink: var(--rr-ink);
+  --or-muted: var(--rr-muted);
+  --or-border: var(--rr-line);
+  --or-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --or-accent: #0891b2;
+  --or-cyan: #0891b2;
+  --or-emerald: #059669;
+  --or-crimson: #e11d48;
+  --or-amber: #d97706;
+}
+
+html[data-theme='dark'] .or-document {
+  --or-accent: #22d3ee;
+  --or-cyan: #22d3ee;
+  --or-emerald: #34d399;
+  --or-crimson: #fb7185;
+  --or-amber: #fbbf24;
+}
+
+.or-document h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .or-document h2 { font-size: 28px; }
+}
+
+.or-document h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+html:lang(ur) .or-document h2,
+html:lang(ur) .or-document h3 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.or-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--or-ink);
+}
+
+.or-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--or-accent) 13%, transparent);
+  color: var(--or-accent);
+  flex-shrink: 0;
+}
+
+.or-callout {
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid var(--or-border);
+  border-inline-start: 4px solid var(--or-amber);
+  background: var(--or-surface);
+  margin-block: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--or-ink);
+}
+
+.or-toc {
+  margin-block: 1.5rem 2rem;
+  border: 1px solid var(--or-border);
+  border-radius: 10px;
+  background: var(--or-surface);
+}
+
+.or-toc summary {
+  cursor: pointer;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--or-ink);
+}
+
+.or-toc-list {
+  margin: 0;
+  padding: 0 1.25rem 1rem;
+  padding-inline-start: 2.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.45rem 1.2rem;
+  font-size: 0.92rem;
+}
+
+.or-toc-list a { color: var(--or-muted); text-decoration: none; }
+.or-toc-list a:hover { color: var(--or-accent); text-decoration: underline; }
+
+.or-table-wrap {
+  overflow-x: auto;
+  margin-block: 1.25rem 1.5rem;
+  border: 1px solid var(--or-border);
+  border-radius: 10px;
+}
+
+.or-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.or-table th,
+.or-table td {
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid var(--or-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.or-table th { background: var(--or-surface); font-weight: 600; color: var(--or-ink); }
+.or-table tr:last-child td { border-bottom: 0; }
+
+.or-card {
+  border: 1px solid var(--or-border);
+  border-radius: 12px;
+  background: var(--or-surface);
+  padding: 1rem;
+  margin-block: 1.35rem 1.75rem;
+}
+
+.or-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.or-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 650;
+  font-size: 0.98rem;
+  color: var(--or-ink);
+}
+
+.or-badge {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  border: 1px solid var(--or-border);
+  background: var(--rr-paper);
+  color: var(--or-muted);
+}
+
+.or-btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+.or-document .or-btn,
+.or-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--or-border);
+  background: var(--rr-paper);
+  color: var(--or-ink);
+  cursor: pointer;
+}
+
+.or-document .or-btn.is-active,
+.or-btn.is-active {
+  background-color: #0e7490;
+  border-color: #0e7490;
+  color: #ffffff;
+}
+
+.or-svg,
+.or-svg-stage { width: 100%; height: auto; display: block; }
+html:lang(ur) .or-svg,
+html:lang(ur) .or-svg-stage { direction: ltr; }
+.or-svg text,
+.or-svg-stage text { font-family: var(--font-sans); }
+.or-svg .mono,
+.or-svg-stage .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.or-caption {
+  margin-top: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--or-muted);
+}
+
+.or-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.or-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--or-muted);
+}
+
+.or-field input,
+.or-field select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.48rem 0.62rem;
+  border-radius: 8px;
+  border: 1px solid var(--or-border);
+  background: var(--rr-paper);
+  color: var(--or-ink);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+}
+
+.or-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.65rem;
+}
+
+.or-metric {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--or-border);
+  background: var(--rr-paper);
+}
+
+.or-metric-label { font-family: var(--font-sans); font-size: 0.76rem; color: var(--or-muted); }
+.or-metric-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.94rem; font-weight: 700; color: var(--or-ink); margin-top: 0.18rem; }
+
+.or-checklist { display: flex; flex-direction: column; gap: 0.5rem; }
+.or-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--or-border);
+  background: var(--rr-paper);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--or-ink);
+}
+
+.or-meter-track { height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--or-ink) 10%, transparent); overflow: hidden; margin-top: 0.75rem; }
+.or-meter-fill { height: 100%; border-radius: 999px; background: var(--or-emerald); transition: width 0.25s ease; }
+
+.or-stage-desc {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--or-border);
+  background: var(--rr-paper);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--or-ink);
+}
+
+.or-stage-desc strong { display: block; margin-bottom: 0.22rem; font-size: 0.94rem; }
+.or-stage-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.55rem; margin-bottom: 0.65rem; }
+.or-stage-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.or-step-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; margin-bottom: 0.7rem; }
+.or-step-pill {
+  padding: 0.4rem 0.5rem;
+  border-radius: 7px;
+  border: 1px solid var(--or-border);
+  background: var(--rr-paper);
+  color: var(--or-muted);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+.or-step-pill.is-done { border-color: color-mix(in srgb, var(--or-accent) 45%, var(--or-border)); color: var(--or-ink); }
+.or-step-pill.is-active { background: color-mix(in srgb, var(--or-accent) 14%, var(--rr-paper)); border-color: var(--or-accent); color: var(--or-accent); }
+
+@media (max-width: 640px) { .or-step-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@keyframes orCandleEnter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.or-candle-enter { animation: orCandleEnter 0.28s ease-out; }
+@media (prefers-reduced-motion: reduce) { .or-candle-enter { animation: none; } }

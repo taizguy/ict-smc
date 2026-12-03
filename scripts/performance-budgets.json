@@ -9,7 +9,7 @@
     "initialJsRaw": 13000,
     "initialJsGzip": 5500,
     "initialJsBrotli": 5200,
-    "allJsRaw": 16450000,
+    "allJsRaw": 17050000,
     "largestJsRaw": 900000,
     "initialCssRaw": 230000,
     "initialCssGzip": 39000

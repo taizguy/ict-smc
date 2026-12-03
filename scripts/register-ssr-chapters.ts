@@ -137,6 +137,18 @@ import { MarketNarrativeContent, MarketNarrativeRelatedLinks } from '../src/comp
 import { marketNarrativeDates, marketNarrativeDocument } from '../src/data/chapters/marketNarrativeLesson';
 import { CotReportsContent, CotReportsRelatedLinks } from '../src/components/CotReportsContent';
 import { cotReportsDates, cotReportsDocument } from '../src/data/chapters/cotReportsLesson';
+import { InducementContent, InducementRelatedLinks } from '../src/components/InducementContent';
+import { inducementDates, inducementDocument } from '../src/data/chapters/inducementLesson';
+import { OpeningRangeContent, OpeningRangeRelatedLinks } from '../src/components/OpeningRangeContent';
+import { openingRangeDates, openingRangeDocument } from '../src/data/chapters/openingRangeLesson';
+import { FirstPresentedFvgContent, FirstPresentedFvgRelatedLinks } from '../src/components/FirstPresentedFvgContent';
+import { firstPresentedFvgDates, firstPresentedFvgDocument } from '../src/data/chapters/firstPresentedFvgLesson';
+import { PremarketRangeContent, PremarketRangeRelatedLinks } from '../src/components/PremarketRangeContent';
+import { premarketRangeDates, premarketRangeDocument } from '../src/data/chapters/premarketRangeLesson';
+import { OpeningGapsContent, OpeningGapsRelatedLinks } from '../src/components/OpeningGapsContent';
+import { openingGapsDates, openingGapsDocument } from '../src/data/chapters/openingGapsLesson';
+import { WeeklyProfileContent, WeeklyProfileRelatedLinks } from '../src/components/WeeklyProfileContent';
+import { weeklyProfileDates, weeklyProfileDocument } from '../src/data/chapters/weeklyProfileLesson';
 
 registerLegacyChapterSupport({
   getChapter: (id) => textbookChapters.find((c) => c.id === id),
@@ -706,4 +718,94 @@ registerChapterModule(42, {
     { id: '42.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'cot-reports-faq' },
   ],
   quickAnswer: cotReportsDocument.quickAnswer,
+});
+
+registerChapterModule(1021, {
+  Content: InducementContent,
+  RelatedLinks: InducementRelatedLinks,
+  dates: inducementDates,
+  tocSections: [
+    ...inducementDocument.sections.map((sec, i) => ({
+      id: `1021.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1021.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'inducement-faq' },
+  ],
+  quickAnswer: inducementDocument.quickAnswer,
+});
+
+registerChapterModule(24, {
+  Content: OpeningRangeContent,
+  RelatedLinks: OpeningRangeRelatedLinks,
+  dates: openingRangeDates,
+  tocSections: [
+    ...openingRangeDocument.sections.map((sec, i) => ({
+      id: `24.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '24.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'opening-range-faq' },
+  ],
+  quickAnswer: openingRangeDocument.quickAnswer,
+});
+
+registerChapterModule(25, {
+  Content: FirstPresentedFvgContent,
+  RelatedLinks: FirstPresentedFvgRelatedLinks,
+  dates: firstPresentedFvgDates,
+  tocSections: [
+    ...firstPresentedFvgDocument.sections.map((sec, i) => ({
+      id: `25.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: sec.anchorId || `rr-section-${i}`,
+    })),
+    { id: '25.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'first-presented-fvg-faq' },
+  ],
+  quickAnswer: firstPresentedFvgDocument.quickAnswer,
+});
+
+registerChapterModule(48, {
+  Content: PremarketRangeContent,
+  RelatedLinks: PremarketRangeRelatedLinks,
+  dates: premarketRangeDates,
+  tocSections: [
+    ...premarketRangeDocument.sections.map((sec, i) => ({
+      id: `48.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '48.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'premarket-range-faq' },
+  ],
+  quickAnswer: premarketRangeDocument.quickAnswer,
+});
+
+registerChapterModule(50, {
+  Content: OpeningGapsContent,
+  RelatedLinks: OpeningGapsRelatedLinks,
+  dates: openingGapsDates,
+  tocSections: [
+    ...openingGapsDocument.sections.map((sec, i) => ({
+      id: `50.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: sec.anchorId || `rr-section-${i}`,
+    })),
+    { id: '50.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'opening-gaps-faq' },
+  ],
+  quickAnswer: openingGapsDocument.quickAnswer,
+});
+
+registerChapterModule(20, {
+  Content: WeeklyProfileContent,
+  RelatedLinks: WeeklyProfileRelatedLinks,
+  dates: weeklyProfileDates,
+  tocSections: [
+    ...weeklyProfileDocument.sections.map((sec, i) => ({
+      id: `20.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '20.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'weekly-profile-faq' },
+  ],
+  quickAnswer: weeklyProfileDocument.quickAnswer,
 });

@@ -1,0 +1,241 @@
+{
+  "h1": "ICT First Presented FVG and First-Hour Range",
+  "seoTitle": "ICT 1st Presented FVG & First-Hour Range",
+  "metaDescription": "Qualify a first presented FVG in context, track the 9:30–10:30 range without future information and compare valid gaps with missing or failed conditions.",
+  "quickAnswer": "The ICT First Presented Fair Value Gap (09:31 rule) is a session-filtered 3-candle imbalance that departs from a preceding balanced area after the 09:30 New York cash open and confirms only when candle 3 closes. Paired with the 09:30–10:30 first-hour dealing range (frozen after 10:30 with midpoint and ±0.5D/±1.0D projections), it separates selection, entry, and invalidation without hindsight.",
+  "takeaways": [
+    "Qualifying the 1st Presented FVG requires both 3-candle geometry (confirmed at candle 3 close) and departure from the preceding balanced range—not merely the earliest gap spotted.",
+    "Keep three decisions separate: Selection (identifying the interval), Entry (edge, 50% CE midpoint, or deeper), and Invalidation (e.g., completed close beyond the opposite edge).",
+    "Track the 09:30–10:30 first-hour dealing range as running until 10:30 closes (1m bars 09:30–10:29), then freeze D = H − L, midpoint, and ±0.5D / ±1.0D projections.",
+    "Compare accepted setups, rejected inside-balance winners, and unfilled no-return moves honestly rather than rewriting plans with later extremes."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "compass",
+      "title": "What makes the first presented FVG qualify?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The ICT 1st presented FVG (first presented fair value gap) is a session-based selection of a qualifying three-candle imbalance, not simply the earliest gap you notice. A bullish fair value gap exists when candle 1 high is below candle 3 low after candle 3 completes; reverse the inequality for a bearish gap. That geometry is only the first check. First-presented selection also asks whether the candidate departs from the preceding balanced area in the chosen session and direction. A geometrically valid gap can therefore be rejected for this particular model without ceasing to be an FVG. Mark the preceding range before choosing the candidate, rather than redrawing it around the winner."
+        },
+        {
+          "type": "definition",
+          "name": "First Presented FVG (09:31 Rule)",
+          "kind": "definition",
+          "text": "The First Presented FVG is the first qualifying 3-candle Fair Value Gap after the 09:30 New York equity open that both satisfies candle 1/candle 3 gap geometry upon candle 3 close and cleanly departs from the pre-open or preceding balanced range."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "clock",
+      "title": "Does the rule always start at 09:31?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The basic one-minute morning study selects a qualifying FVG in the 09:31–10:00 New York window. The advanced 09:30 treatment uses additional opening-gap and preceding-liquidity context; it is not permission to relabel every opening imbalance. A candle stamped 09:30 is still forming until 09:31. A three-candle pattern is only confirmed when its third candle closes. Write both the bar timestamp and the recognition time so the exercise cannot use information from an unfinished candle."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "layers",
+      "title": "Worked selection: reject A, then evaluate B",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Assume the preceding balanced area is 99–104. Candidate A has outer-candle boundaries 101–102: a genuine bullish FVG, but entirely inside that area. Candidate B later has boundaries 104–106 following an upward departure; it is a different contextual candidate. Its consequent encroachment is 105. A subsequent low of 105.5 enters B without reaching a 105 midpoint order. A low of 104.5 passes the midpoint, but actual execution still depends on order type and available liquidity. Neither case earns a fictional fill."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Candidate", "Boundaries & Location", "Context Check", "CE (50%) & Fill Reality"],
+            ["Candidate A (101–102)", "Inside 99–104 prior balance", "Rejected by departure filter (still a genuine FVG)", "Log even if it later reacts to test filter cost"],
+            ["Candidate B (104–106)", "Departs upward out of 99–104", "Qualifies as 1st presented departure candidate", "CE = 105; 105.5 misses CE, 104.5 passes CE (fill depends on liquidity)"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "shield-alert",
+      "title": "What ends the idea, and what if there is no retracement?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Choose a reference, entry convention, failure condition, observation deadline and cost assumption before replay. A completed close below 104 could end a bullish 104–106 study under one stated rule; it is not a universal rule for all ICT models. If price leaves without returning to 105, record an unfilled idea rather than chasing it or awarding a win. Compare qualified failures, rejected gaps that later worked, and no-return moves. That comparison tests selection honestly and prevents first from becoming a synonym for best."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "sliders",
+      "title": "Separate selection, entry and invalidation prices",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Selection identifies the interval. Entry chooses where, if anywhere, participation would be considered. Invalidation defines the event that ends the particular idea. These are three different decisions. For the invented 104–106 bullish interval, an edge study uses 106, a midpoint study 105, and a deeper study another predeclared price. They cannot share the same fill statistics. A stop chosen below the associated swing also differs from a rule ending the zone’s directional use after a close. State both rather than assuming a chart label supplies them automatically."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "git-compare",
+      "title": "Study the bearish mirror and rejected winners",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A bearish example with candle 1 low 108 and candle 3 high 106 has boundaries 106–108 and midpoint 107. Check the preceding balance and bearish departure before accepting it in the chosen model. If a rejected inside-balance gap later reacts beautifully, keep that example: it tests the cost of the filter rather than invalidating the historical rejection. Compare it with accepted candidates that fail. A selection rule is evaluated across all its decisions, not defended by showing only the later move that agrees with it."
+        },
+        {
+          "type": "paragraph",
+          "text": "Combine the measurement with SMT and a declared PD array rather than treating a first gap as a complete trade. Use Trade Simulator to examine the difference between an observed setup and an actual entry condition."
+        },
+        {
+          "type": "definition",
+          "name": "First Presented FVG Reflection",
+          "kind": "definition",
+          "text": "A 1st Presented FVG reflection (mirror-polarity model) occurs when an initial post-09:30 First Presented FVG fails or reverses after an opening sweep and the very next opposing Fair Value Gap forms in the opposite direction—often overlapping or inverting across the initial interval or its 50% CE midpoint as a conditional role-reversal reference."
+        },
+        {
+          "type": "paragraph",
+          "text": "When logging Reflection FVG sequences, record the initial opening gap (for example a bullish 104–106 FPFVG), whether an opening swing sweep occurred, and the exact close of the first opposing bearish reflection gap separately. Never treat a mirror reflection as a guaranteed reversal without stated displacement and invalidation thresholds."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "omitNumber": true,
+      "anchorId": "merged-65",
+      "icon": "compass",
+      "title": "What is the ICT first hour dealing range?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The first hour dealing range is the high–low interval formed between 09:30 and 10:30 New York time in this 2026 study. It measures what the first cash-session hour actually traded. It is different from the RTH opening gap, which joins a prior closing reference to today’s opening price, and from a 09:30–10:00 opening range. A daily chart cannot reveal the exact intrahour order of its high and low."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "omitNumber": true,
+      "icon": "activity",
+      "title": "How to study the ICT first hour dealing range step by step",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During the hour, display only the running high and low. At the declared 10:30 cutoff, freeze the completed values. Let D = H − L. Midpoint is L + 0.5D; a half-range projection above the high is H + 0.5D and below the low is L − 0.5D. Those arithmetic levels describe distance. They are neither observed future liquidity nor statistical confidence bounds. Use the same range definition across all reviewed days."
+        },
+        {
+          "type": "formula",
+          "name": "First-Hour Range & Projection Arithmetic",
+          "kind": "formula",
+          "text": "D = H − L | Midpoint = L + 0.5D | ±0.5D Projections = H + 0.5D and L − 0.5D | ±1.0D Projections = H + D and L − D (frozen strictly after the 10:29 1m bar closes at 10:30)."
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "omitNumber": true,
+      "icon": "layers",
+      "title": "The ICT first hour dealing range: a worked example",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "At 09:50 the visible range is 100–110. At 10:20 a new high of 116 forms. At 10:30 the completed range is 100–116, so midpoint is 108, D is 16 and the half-range upper projection is 124. The 124 level cannot be credited to a plan written at 09:50 using the later 116 high. After 10:30, a move above 116 that holds can be studied separately from a break to 118 that closes back at 114."
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "omitNumber": true,
+      "icon": "shield-alert",
+      "title": "When the ICT first hour dealing range interpretation fails",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Compare expansion toward 124 with a failed break back into the range and with continued balance around 108. All use the same frozen anchors. Choosing whether a wick, close or retest counts as a breakout changes the experiment; write that choice before the next candle. A late-arriving high should update a developing range, but it must not rewrite a completed range or an earlier entry decision."
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "omitNumber": true,
+      "icon": "compass",
+      "title": "What if there is no clear initial daily bias?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An uncertain initial view does not require guessing at the opening bell. Let the declared first-hour references develop, then compare conditional scenarios against them. In a 100–116 completed range, a close above 108 and sustained upper-half delivery is different from a failure below 108 into the lower quarter. Define which completed event would change the view and when the idea expires. Those are observation scenarios, not an instruction to buy the first break. If neither path becomes clear under the written rule, keep a no-trade result."
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "omitNumber": true,
+      "icon": "clock",
+      "title": "Keep the running range separate from the completed range",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "At 09:50 the 100–110 running range has midpoint 105. If a new high of 116 forms at 10:20, the running midpoint becomes 108. Both calculations are correct at their respective times. Keep a record of the change rather than replacing the earlier screenshot. In this lesson’s one-minute convention, the completed first hour contains bars opening from 09:30 through 10:29, available after the last bar closes at 10:30. A different bar convention must be named explicitly."
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "omitNumber": true,
+      "icon": "sliders",
+      "title": "Measure projections in both directions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For the frozen 100–116 range, a half-range above the high is 124 and a half-range below the low is 92. A full range above the high would be 132; a full range below the low would be 84. These labels tell you which distance was measured. Keep the anchor range visible when extending the lines. Then record whether a level is untouched, touched or passed. A chart that reaches 123.75 has not reached a 124 target, even if the difference looks tiny when zoomed out."
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "omitNumber": true,
+      "icon": "git-compare",
+      "title": "Three later-session outcomes to compare",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After the range closes, compare three paths using the same 116 upper boundary. Price may close above it and hold a retest; it may reach 118 and close back at 114; or it may remain inside the range. The first supports a declared breakout hypothesis, the second shows a failed excursion and the third supplies no breakout. If a practice order requires a retest at 116, even the first path can produce no fill when price never returns. Recognition and participation are different results."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the ICT first hour dealing range?",
+      "answer": "The high and low formed from 09:30 to 10:30 New York in this study."
+    },
+    {
+      "question": "How is its midpoint calculated?",
+      "answer": "Add the high and low, then divide by two."
+    },
+    {
+      "question": "Is it the same as the RTH opening gap?",
+      "answer": "No. The opening gap joins two session prices; the first-hour range measures an interval’s extremes."
+    },
+    {
+      "question": "Can I use the final high before 10:30?",
+      "answer": "Only the running high is known. Using a later high earlier introduces look-ahead bias."
+    },
+    {
+      "question": "Must a range projection be reached?",
+      "answer": "No. Failure and balance are necessary contrasting outcomes."
+    },
+    {
+      "question": "Why does the first presented FVG rule start at 09:31 instead of 09:30?",
+      "answer": "Because the 09:30 1-minute candle takes 60 seconds to finish printing, and a three-candle FVG is only confirmed when candle 3 closes."
+    },
+    {
+      "question": "What is a 1st Presented FVG reflection (mirror FVG)?",
+      "answer": "A Reflection FVG is the first opposing-polarity Fair Value Gap printed immediately after an initial post-09:30 First Presented FVG fails or reverses around an opening sweep. Traders check its edges and 50% CE midpoint alongside explicit displacement and invalidation rules rather than assuming every opening bounce creates a valid mirror."
+    }
+  ]
+}

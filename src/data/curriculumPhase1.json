@@ -336,11 +336,11 @@
       "انڈیوسمنٹ اور ناکام بریک آؤٹ"
     ],
     "description": [
-      "Inducement terminology and false-breakout price references.",
-      "انڈیوسمنٹ کی اصطلاح اور ناکام بریک آؤٹ کے قیمت کے حوالے۔"
+      "Learn inducement (IDM) and false breakouts in SMC: tell valid pullbacks from noise, avoid premature POI traps, confirm MSS reversals, and log failures.",
+      "SMC میں انڈیوسمنٹ (IDM) اور ناکام بریک آؤٹ سیکھیں: درست پُل بیک کو شور سے الگ کریں، جلد بازی کے POI ٹریپس سے بچیں، MSS کی تصدیق کریں اور ناکامیاں درج کریں۔"
     ],
     "primaryKeyword": "inducement trading",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 60,

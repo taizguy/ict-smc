@@ -46,6 +46,12 @@ import {stdDevProjectionsTranslations} from '../data/chapters/stdDevProjectionsT
 import {marketAlchemyTranslations} from '../data/chapters/marketAlchemyTranslations';
 import {marketNarrativeTranslations} from '../data/chapters/marketNarrativeTranslations';
 import {cotReportsTranslations} from '../data/chapters/cotReportsTranslations';
+import {inducementTranslations} from '../data/chapters/inducementTranslations';
+import {openingRangeTranslations} from '../data/chapters/openingRangeTranslations';
+import {firstPresentedFvgTranslations} from '../data/chapters/firstPresentedFvgTranslations';
+import {premarketRangeTranslations} from '../data/chapters/premarketRangeTranslations';
+import {openingGapsTranslations} from '../data/chapters/openingGapsTranslations';
+import {weeklyProfileTranslations} from '../data/chapters/weeklyProfileTranslations';
 import {priceMovementTranslations} from '../data/chapters/priceMovementTranslations';
 import {curriculumHubUrdu} from '../data/curriculumHubContent';
 import {curriculumPhase1Urdu} from '../data/curriculumPhase1Urdu';
@@ -422,6 +428,18 @@ Object.assign(urdu,Object.fromEntries(Object.entries(marketAlchemyTranslations).
 Object.assign(urdu,Object.fromEntries(Object.entries(marketNarrativeTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu,Object.fromEntries(Object.entries(cotReportsTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(inducementTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(openingRangeTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(firstPresentedFvgTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(premarketRangeTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(openingGapsTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(weeklyProfileTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu, {
   'Order Blocks: Boundaries and Mitigation': 'آرڈر بلاکس: حدود اور مٹیگیشن',

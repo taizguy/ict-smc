@@ -101,6 +101,16 @@ const ROUTE_CSS_MAP: Record<string, string[]> = {
   'src/components/PremarketRangeContent.tsx': ['/src/styles/premarket-range-lesson.css'],
   'src/components/OpeningGapsContent.tsx': ['/src/styles/opening-gaps-lesson.css'],
   'src/components/WeeklyProfileContent.tsx': ['/src/styles/weekly-profile-lesson.css'],
+  'src/components/WeeklyProfilesContent.tsx': ['/src/styles/weekly-profiles-lesson.css'],
+  'src/components/DailyProfilesContent.tsx': ['/src/styles/daily-profiles-lesson.css'],
+  'src/components/TimePriceGridsContent.tsx': ['/src/styles/time-price-grids-lesson.css'],
+  'src/components/QuarterlyTheoryContent.tsx': ['/src/styles/quarterly-theory-lesson.css'],
+  'src/components/IntradayMacrosContent.tsx': ['/src/styles/intraday-macros-lesson.css'],
+  'src/components/IntermarketYieldsContent.tsx': ['/src/styles/intermarket-yields-lesson.css'],
+  'src/components/CandleRangeTheoryContent.tsx': ['/src/styles/candle-range-theory-lesson.css'],
+  'src/components/EntryModelAnatomyContent.tsx': ['/src/styles/entry-model-anatomy-lesson.css'],
+  'src/components/JudasSwingContent.tsx': ['/src/styles/judas-swing-lesson.css'],
+  'src/components/UnicornModelContent.tsx': ['/src/styles/unicorn-model-lesson.css'],
 };
 
 function routeCssPlugin() {

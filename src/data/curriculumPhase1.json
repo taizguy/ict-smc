@@ -735,9 +735,10 @@
       "ویکلی پروفائلز: صورتیں اور حدود"
     ],
     "description": [
-      "Compare weekly-profile scenarios using fixed references, state the conditions for each interpretation and keep failed or unclear weeks in the study record.",
-      "مقررہ حوالوں سے ہفتہ وار صورتوں کا موازنہ کریں، ہر تشریح کی شرائط لکھیں اور ناکام یا غیر واضح ہفتے بھی مطالعاتی ریکارڈ میں رکھیں۔"
+      "Compare the 12 ICT weekly profiles (6 bullish, 6 bearish) as testable scenarios—covering Tuesday extremes, midweek reversals, ATHs, and Friday limits.",
+      "12 ICT ویکلی پروفائلز (6 بلش، 6 بیئرش) کا قابلِ جانچ صورتوں کے طور پر موازنہ کریں—منگل کی انتہاؤں، وسطِ ہفتہ ریورسلز، ATH اور جمعہ کی حدود سمیت۔"
     ],
+    "primaryKeyword": "12 ICT weekly profiles",
     "status": "published"
   },
   {
@@ -750,9 +751,10 @@
       "ڈیلی پروفائلز اور پاور آف تھری"
     ],
     "description": [
-      "Study daily-range anatomy and PO3 phases together, distinguish the session narrative from entry conditions and compare expansion with continued balance.",
-      "روزانہ رینج کی ساخت اور PO3 کے مراحل ساتھ سمجھیں، سیشن کی کہانی کو انٹری کی شرائط سے الگ رکھیں اور ایکسپینشن اور برقرار بیلنس کا فرق دیکھیں۔"
+      "Learn ICT Daily Profiles & Power of Three (PO3 / AMD): Accumulation, Manipulation, Distribution, 00:00 NY midnight open filters, and no-return days.",
+      "ICT ڈیلی پروفائلز اور پاور آف تھری (PO3 / AMD) سیکھیں: اکیومیولیشن، مینیپولیشن، ڈسٹری بیوشن، نیو یارک مڈنائٹ اوپن فلٹرز، اور نو-ریٹرن ٹرینڈ ڈیز۔"
     ],
+    "primaryKeyword": "ICT daily profiles power of three PO3",
     "status": "published"
   },
   {
@@ -765,9 +767,10 @@
       "وقت اور قیمت: کواڈرنٹس اور آکٹنٹس"
     ],
     "description": [
-      "Divide a stated time or price range into quadrants and octants, calculate the levels and compare meaningful reference tests with retrospective fitting.",
-      "مقررہ وقت یا قیمت کی رینج کو کواڈرنٹس اور آکٹنٹس میں بانٹیں، سطحیں نکالیں اور بامعنی ٹیسٹ کو نتیجہ دیکھ کر رینج بدلنے سے الگ سمجھیں۔"
+      "Divide dealing ranges into quadrants (25%, 50%, 75%) and octants (12.5% steps), compute body vs. wick CE, and pair grids with declared time windows.",
+      "ڈیلنگ رینجز کو کواڈرنٹس (25%، 50%، 75%) اور آکٹنٹس (12.5% مراحل) میں تقسیم کریں، کینڈل باڈی بمقابلہ وک CE نکالیں اور گرڈز کو طے شدہ اوقات سے جوڑیں۔"
     ],
+    "primaryKeyword": "ICT quadrants and octants",
     "status": "published"
   },
   {
@@ -780,11 +783,12 @@
       "کوارٹرلی تھیوری اور موسمی رجحانات"
     ],
     "description": [
-      "Quarterly timing conventions and seasonal tendencies in chart studies.",
-      "چارٹ مطالعات میں سہ ماہی اوقات کے اصول اور موسمی رجحانات۔"
+      "Master Quarterly Theory trading: fractal Q1–Q4 cycles from yearly to 90-minute blocks, AMDX vs. XAMD sequences, True Open anchors, and seasonal limits.",
+      "کوارٹرلی تھیوری ٹریڈنگ سیکھیں: سالانہ سے 90 منٹ بلاکس تک Q1–Q4 سائیکلز، AMDX بمقابلہ XAMD ترتیب، ٹرو اوپن اینکرز اور موسمی رجحانات کی حدود۔"
     ],
     "primaryKeyword": "quarterly theory trading",
-    "status": "in-progress"
+    "status": "published",
+    "seoTitle": "Quarterly Theory: AMDX & True Opens"
   },
   {
     "id": 1050,
@@ -796,12 +800,12 @@
       "انٹراڈے میکروز: سیشنز میں مختصر وقتی ونڈوز"
     ],
     "description": [
-      "Short intraday time windows within sessions in ICT macro teaching.",
-      "ICT میکرو مطالعے میں سیشن کے اندر مختصر انٹراڈے وقتی ونڈوز۔"
+      "Complete America/New_York ICT macro windows guide: London, NY AM (09:50–10:10, 10:50–11:10), Lunch, and PM macros—plus Killzone vs. Macro rules.",
+      "مکمل America/New_York ICT میکرو ونڈوز گائیڈ: لندن، NY AM (09:50–10:10، 10:50–11:10)، لنچ اور PM میکروز—مع کل زون بمقابلہ میکرو اصول۔"
     ],
     "primaryKeyword": "ict macros",
-    "status": "in-progress",
-    "seoTitle": "ICT Intraday Macros: Session Time Windows"
+    "status": "published",
+    "seoTitle": "ICT Intraday Macros: Session Windows"
   },
   {
     "id": 22,
@@ -974,10 +978,12 @@
       "انٹرمارکیٹ تجزیہ: ییلڈز، شرحیں اور ڈالر"
     ],
     "description": [
-      "Compare yields, rates and the dollar as market context, recognise changing relationships and avoid treating a correlation as a fixed trading instruction.",
-      "ییلڈز، شرحوں اور ڈالر کا باہمی تناظر سمجھیں، بدلتے تعلقات پہچانیں اور کوریلیشن کو ٹریڈنگ کی مستقل ہدایت سمجھنے سے گریز کریں۔"
+      "Compare Treasury yields, sovereign spreads, DXY context, and advanced PD arrays (Breakers, Propulsion, Rejection Blocks) without correlation myths.",
+      "ٹریژری ییلڈز، خودمختار اسپریڈز، DXY تناظر اور جدید PD اریز (بریکر، پروپلشن، ریجیکشن بلاکس) کا بغیر مفروضوں کے موازنہ کریں۔"
     ],
-    "status": "published"
+    "status": "published",
+    "seoTitle": "Intermarket Analysis: Yields, Rates & DXY Guide",
+    "seoTitleUr": "انٹرمارکیٹ تجزیہ: ییلڈز، شرحیں اور DXY گائیڈ"
   },
   {
     "id": 54,
@@ -989,10 +995,12 @@
       "کینڈل رینج تھیوری: حدود اور ٹیسٹ"
     ],
     "description": [
-      "Define a reference candle and its range before studying a sweep or return, then compare CRT interpretations with failures and uncertain intrabar sequences.",
-      "سویپ یا واپسی دیکھنے سے پہلے حوالہ کینڈل اور اس کی رینج متعین کریں، پھر CRT کی تشریحات، ناکامی اور غیر واضح انٹرا بار ترتیب کا موازنہ کریں۔"
+      "Study Candle Range Theory (CRT): mark completed reference highs, lows, and 50% equilibrium, separate sweeps from continuations, and audit replay.",
+      "کینڈل رینج تھیوری (CRT) کا معروضی مطالعہ کریں: مکمل حوالہ ہائی، لو اور 50% ایکولیبریم لگائیں، سویپس کو تسلسل سے الگ رکھیں اور ری پلے آڈٹ کریں۔"
     ],
-    "status": "published"
+    "status": "published",
+    "seoTitle": "Candle Range Theory (CRT): Boundaries & Tests",
+    "seoTitleUr": "کینڈل رینج تھیوری (CRT): حدود اور ٹیسٹ"
   },
   {
     "id": 1063,
@@ -1004,11 +1012,13 @@
       "انٹری ماڈل کیا ہے؟ سیٹ اپ کی ساخت"
     ],
     "description": [
-      "The components and sequence that make up a stated trading entry model.",
-      "ٹریڈنگ کے مقررہ انٹری ماڈل کے اجزا اور ان کی ترتیب۔"
+      "Deconstruct any ICT entry model into six verifiable layers: higher-timeframe draw, time window, sweep, displacement MSS, PD trigger, and stop/target math.",
+      "کسی بھی ICT انٹری ماڈل کو چھ قابلِ تصدیق پرتوں میں سمجھیں: ہائر ٹائم فریم ڈرا، وقتی ونڈو، سویپ، ڈسپلیسمنٹ MSS، PD ٹریگر اور اسٹاپ/ہدف حساب۔"
     ],
     "primaryKeyword": "entry model trading",
-    "status": "in-progress"
+    "status": "published",
+    "seoTitle": "ICT Entry Model Anatomy: 6 Layers of a Setup",
+    "seoTitleUr": "ICT انٹری ماڈل کی ساخت: سیٹ اپ کی 6 پرتیں"
   },
   {
     "id": 1064,
@@ -1038,11 +1048,13 @@
       "جوڈاس سوئنگ: ابتدائی مخالف حرکت اور بعد کا راستہ"
     ],
     "description": [
-      "The Judas Swing convention and the sequence of an opening excursion.",
-      "جوڈاس سوئنگ کا اصول اور اوپننگ کے بعد مخالف سمت کی حرکت کی ترتیب۔"
+      "Master the ICT Judas Swing at London Open and NY AM using the 00:00 ET Midnight Open, Asian liquidity sweeps, MSS displacement, and breakout filters.",
+      "لندن اوپن اور NY AM میں 00:00 ET مڈنائٹ اوپن، ایشیائی لیکویڈیٹی سویپس، MSS ڈسپلیسمنٹ اور بریک آؤٹ فلٹرز کے ساتھ جوڈاس سوئنگ سمجھیں۔"
     ],
     "primaryKeyword": "judas swing",
-    "status": "in-progress"
+    "status": "published",
+    "seoTitle": "ICT Judas Swing: Timing, Midnight Open & Strategy",
+    "seoTitleUr": "ICT جوڈاس سوئنگ: اوقات، مڈنائٹ اوپن اور طریقہ کار"
   },
   {
     "id": 1066,
@@ -1054,11 +1066,13 @@
       "یونیکورن ماڈل: بریکر اور FVG کا اوورلیپ"
     ],
     "description": [
-      "The breaker and fair value gap overlap used in Unicorn model studies.",
-      "یونیکورن ماڈل کے مطالعے میں بریکر اور فیئر ویلیو گیپ کا اوورلیپ۔"
+      "Master the ICT Unicorn Model: verify true Breaker Block swing sweeps, compute Breaker × FVG interval overlap and 50% CE, and spot fake OB setups.",
+      "ICT یونیکورن ماڈل سمجھیں: حقیقی بریکر بلاک سویپ، بریکر × FVG اوورلیپ اور 50% CE نکالیں اور جعلی OB سیٹ اپس سے بچیں۔"
     ],
     "primaryKeyword": "unicorn model",
-    "status": "in-progress"
+    "status": "published",
+    "seoTitle": "ICT Unicorn Model: Breaker & FVG Overlap Guide",
+    "seoTitleUr": "ICT یونیکورن ماڈل: بریکر اور FVG اوورلیپ گائیڈ"
   },
   {
     "id": 53,

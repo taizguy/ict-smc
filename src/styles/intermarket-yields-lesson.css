@@ -1,0 +1,357 @@
+/* Chapter 61 (ID 40) — Intermarket Analysis: Yields, Rates and Dollar */
+.iy-document {
+  --iy-ink: var(--rr-ink);
+  --iy-muted: var(--rr-muted);
+  --iy-border: var(--rr-line);
+  --iy-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --iy-accent: #4f46e5;
+  --iy-cyan: #0891b2;
+  --iy-emerald: #059669;
+  --iy-crimson: #e11d48;
+  --iy-amber: #d97706;
+}
+
+html[data-theme='dark'] .iy-document {
+  --iy-accent: #818cf8;
+  --iy-cyan: #22d3ee;
+  --iy-emerald: #34d399;
+  --iy-crimson: #fb7185;
+  --iy-amber: #fbbf24;
+}
+
+.iy-document h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .iy-document h2 {
+    font-size: 28px;
+  }
+}
+
+.iy-document h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+html:lang(ur) .iy-document h2,
+html:lang(ur) .iy-document h3 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.iy-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--iy-ink);
+}
+
+.iy-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--iy-accent) 13%, transparent);
+  color: var(--iy-accent);
+  flex-shrink: 0;
+}
+
+.iy-toc {
+  margin: 0 0 28px;
+  border: 1px solid var(--iy-border);
+  border-radius: 10px;
+  background: var(--iy-surface);
+  padding: 12px 16px;
+}
+
+.iy-toc summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--iy-ink);
+}
+
+.iy-toc-list {
+  margin: 12px 0 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.iy-toc-list a {
+  color: var(--rr-accent);
+  text-decoration: none;
+}
+
+.iy-toc-list a:hover {
+  text-decoration: underline;
+}
+
+.iy-table-wrap {
+  margin: 20px 0;
+  overflow-x: auto;
+  border: 1px solid var(--iy-border);
+  border-radius: 10px;
+}
+
+.iy-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+}
+
+.iy-table th,
+.iy-table td {
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--iy-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.iy-table th {
+  background: var(--iy-surface);
+  font-weight: 600;
+}
+
+.iy-card {
+  margin: 22px 0;
+  padding: 16px;
+  border: 1px solid var(--iy-border);
+  border-radius: 12px;
+  background: var(--rr-paper);
+}
+
+.iy-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.iy-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--iy-ink);
+}
+
+.iy-badge {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--iy-accent) 12%, transparent);
+  color: var(--iy-accent);
+}
+
+.iy-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.iy-svg text {
+  font-family: var(--font-sans);
+}
+
+.iy-svg text.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.iy-caption,
+.iy-stage-note,
+.iy-note {
+  margin-top: 10px;
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: var(--iy-muted);
+}
+
+.iy-stage-note,
+.iy-note {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--iy-surface);
+  color: var(--iy-ink);
+}
+
+.iy-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.iy-mode-tabs,
+.iy-playback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.iy-btn,
+.iy-icon-btn,
+.iy-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border: 1px solid var(--iy-border);
+  border-radius: 7px;
+  background: var(--rr-paper);
+  color: var(--iy-ink);
+  font-size: 12.8px;
+  cursor: pointer;
+}
+
+.iy-btn.is-active,
+.iy-step-btn.is-active {
+  background: color-mix(in srgb, var(--iy-accent) 14%, transparent);
+  border-color: var(--iy-accent);
+  color: var(--iy-accent);
+  font-weight: 600;
+}
+
+.iy-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.iy-field {
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--iy-muted);
+}
+
+.iy-field input,
+.iy-field select {
+  padding: 7px 9px;
+  border: 1px solid var(--iy-border);
+  border-radius: 7px;
+  background: var(--rr-paper);
+  color: var(--iy-ink);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+}
+
+.iy-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.iy-metric {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--iy-border);
+  background: var(--iy-surface);
+  display: grid;
+  gap: 4px;
+}
+
+.iy-metric-label {
+  font-size: 12px;
+  color: var(--iy-muted);
+}
+
+.iy-metric-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--iy-ink);
+}
+
+.iy-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.iy-step-btn {
+  justify-content: center;
+  text-align: center;
+}
+
+.iy-traps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.iy-trap-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--iy-crimson) 32%, transparent);
+  background: color-mix(in srgb, var(--iy-crimson) 6%, transparent);
+}
+
+.iy-trap-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--iy-crimson);
+  margin-bottom: 4px;
+}
+
+.iy-trap-item p {
+  margin: 0;
+  font-size: 13.2px;
+  line-height: 1.5;
+}
+
+.iy-gates {
+  display: grid;
+  gap: 7px;
+}
+
+.iy-gate-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid var(--iy-border);
+  border-radius: 8px;
+  background: var(--rr-paper);
+  color: var(--iy-ink);
+  text-align: start;
+  font-size: 13.2px;
+  cursor: pointer;
+}
+
+.iy-gate-btn.is-checked {
+  border-color: var(--iy-emerald);
+  background: color-mix(in srgb, var(--iy-emerald) 10%, transparent);
+  color: var(--iy-emerald);
+}
+
+html:lang(ur) .iy-document .iy-svg text {
+  font-family: var(--font-urdu);
+}
+
+html:lang(ur) .iy-document .iy-caption,
+html:lang(ur) .iy-document .iy-stage-note,
+html:lang(ur) .iy-document .iy-note {
+  line-height: 1.78;
+}

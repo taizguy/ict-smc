@@ -30,7 +30,10 @@ Before writing any chapter data or TSX components:
    - **Banned source/meta phrasing in visible copy:** Never cite specific ICT episodes, video timestamps, `"Month N"` references in prose, `"ICT chart studies"`, `"Related primary sources"`, meta/audit phrasing, or ungrounded pip targets/hype. Keep existing live URL slugs intact for URL stability (e.g., Chapter 60's `month-6` slug).
    - **Single YMYL disclaimer:** Render strictly **one** `.ymyl-disclaimer` financial notice per chapter page (neither zero nor duplicated).
    - **Related chapters:** Use the shared `"Continue Studying / Related Chapters"` component/styling rather than ad-hoc related links.
-2. **SEO, AEO, AIO, GEO & Routing/Linking:**
+3. **Semantic Highlighting & Unique Internal Links:**
+   - **Color-coded semantic highlights:** Highlight key concepts, exact numeric levels/windows, confirmation cues, and invalidation/risk warnings using restrained semantic tokens (`.hl-key`, `.hl-level`, `.hl-confirm`, `.hl-warn`, plus `.hl-line-*` key-line callouts in `src/styles/lesson-semantics.css`) via the shared `renderLessonRichText` helper in `src/utils/lessonRichText.tsx`. Keep contrast crisp across light and dark modes (never rainbow/neon clutter).
+   - **Unique internal links (once per target URL per chapter):** Link every relevant internal `/learn/<slug>/` topic naturally inside chapter prose and related links, strictly deduplicating by canonical target URL per chapter (`usedUrls: Set<string>`) so repeated mentions of a term (e.g., multiple FVG or Breaker references) only link once per chapter.
+4. **SEO, AEO, AIO, GEO & Routing/Linking:**
    - Natural primary keyword in `<title>`, crisp definitional `<h1>`, meta description (**126–154 characters**), opening quick-answer box, and logical `<h2>`/`<h3>` hierarchy.
    - Scoped definition/formula cards, semantic comparison tables (`<table>`), direct AEO FAQ answers (`LessonFaq`, `.fvg-faq-card` style, `<h3>` `17px`, weight `600`, `var(--font-sans)`), and JSON-LD (`LearningResource`, `Article`, `FAQPage`, `DefinedTermSet`, `BreadcrumbList`).
    - **Locale-prefix & trailing-slash discipline:** Keep `/ur/` prefixes on all internal links within `/ur/` routes, keep EN links unprefixed, end all internal paths with a trailing slash (`/`), and never link to `/index.html` or legacy aliases.

@@ -1,0 +1,167 @@
+{
+  "h1": "What Is an Entry Model? Anatomy of a Setup",
+  "seoTitle": "ICT Entry Model Anatomy: 6 Layers of a Setup",
+  "metaDescription": "Deconstruct any ICT entry model into six verifiable layers: higher-timeframe draw, time window, sweep, displacement MSS, PD trigger, and stop/target math.",
+  "quickAnswer": "An ICT entry model is not a single candlestick pattern—it is a rule-based six-layer execution sequence combining Higher-Timeframe Draw on Liquidity, an Authorized Time Window, an Observable Liquidity Sweep, Displacement + Market Structure Shift (MSS), a Premium/Discount PD Array Trigger (such as an FVG or Breaker), and a Pre-Defined Stop and Target.",
+  "takeaways": [
+    "Every recognized ICT entry setup—whether Silver Bullet, Judas Swing, Unicorn Model, or the 2022 Model—is assembled from the exact same six structural components.",
+    "Isolating a Fair Value Gap or Order Block trigger without checking higher-timeframe context and active Killzone/Macro timing turns valid geometry into low-expectancy noise.",
+    "Always require clear Displacement and a verified Market Structure Shift (MSS) after a liquidity sweep before deploying limit orders inside a PD array.",
+    "Risk management lives inside the model itself: structural stop distance, limit entry placement (edge vs. 50% CE), and target liquidity determine whether Reward-to-Risk stays worthwhile after spreads and fees."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "Why an Entry Model Is a System—Not a Pattern",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Beginners frequently mistake entry model trading for hunting an isolated Fair Value Gap or Order Block anywhere on a 1-minute chart. In reality, price prints small three-candle gaps during quiet mid-session chop every few minutes—most lead nowhere because nothing behind them required repricing."
+        },
+        {
+          "type": "paragraph",
+          "text": "A complete ICT entry model answers six questions in strict chronological order before you ever place an order: Where is higher-timeframe price drawing? When is the session active? What liquidity was swept? Did momentum confirm via displacement and MSS? Which PD array defines entry? And where is the exact invalidation?"
+        },
+        {
+          "type": "definition",
+          "name": "Six-Component Setup Architecture",
+          "kind": "definition",
+          "text": "A complete setup aligns (1) HTF Draw on Liquidity, (2) DST-aware Killzone or Macro Window, (3) Buy-Side or Sell-Side Liquidity Sweep, (4) Displacement + Market Structure Shift (MSS), (5) Premium/Discount PD Array Trigger, and (6) Fixed Structural Stop + Opposing Target."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "compass",
+      "title": "How Specific Models Specialize Within the Same Six Layers",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Rather than memorizing unrelated strategies, observe how named ICT frameworks fill those exact six slots cleanly. Whether studying the ICT Silver Bullet, a London Judas Swing, or the Unicorn Model, every model swaps only the clock window or specific PD array—not the underlying logic."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Setup Framework", "Primary Time Window (ET)", "Typical Purge / Catalyst", "Core Entry Array"],
+            ["2022 Mentorship Model", "London / NY AM Killzones", "External BSL/SSL sweep into HTF POI", "First Displacement FVG after MSS"],
+            ["Silver Bullet Model", "03:00–04:00, 10:00–11:00, 14:00–15:00", "Session high/low sweep inside window", "1M/5M Fair Value Gap inside hour"],
+            ["Judas Swing", "London Open (02:00–05:00) / NY 08:30", "Asian range excursion across 00:00 Open", "MSS + FVG back across Midnight Open"],
+            ["Unicorn Model", "Active Killzone or :50–:10 Macro", "Swing raid creating structural Breaker", "Breaker Block + FVG Overlap Zone"]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "key",
+          "text": "Core Principle: Changing a setup's nickname does not change expectancy—switching from 10:00 AM Silver Bullet to Unicorn still fails if higher-timeframe narrative is missing or opposing liquidity was never cleared."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "activity",
+      "title": "Context vs. Isolated Triggers: Why Standalone FVGs Fail",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Consider two identical bullish 1-minute Fair Value Gaps spanning 100–102. Gap A forms during dead 12:30 PM New York lunch inside a downtrend without sweeping any prior low. Gap B forms at 10:04 ET right after sweeping an overnight sell-side pool and breaking a short-term swing high with energetic displacement."
+        },
+        {
+          "type": "paragraph",
+          "text": "Geometrically, both gaps look identical on a cropped screenshot. Functionally, Gap A lacks higher-timeframe draw, active liquidity participation, and prior stop-clearing fuel—making full-context filtering essential before labeling any setup complete."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Context Filter: An entry model without a pre-declared Draw on Liquidity and time window is merely an incomplete trigger pattern—skip it rather than forcing action during flat mid-day balance."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "trending-up",
+      "title": "Entry Placement, Structural Stops & Reward-to-Risk Math",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Even when all context and structure conditions line up, execution geometry decides viability. Placing a limit order at the proximal edge of an FVG increases fill frequency with a wider stop, while waiting for 50% Consequent Encroachment shrinks stop size and boosts Reward-to-Risk at the cost of occasional missed fills."
+        },
+        {
+          "type": "formula",
+          "name": "Setup Reward-to-Risk & Expectancy Ratio",
+          "kind": "formula",
+          "text": "Reward-to-Risk (R:R) = |Target − Entry| / |Entry − Stop|; Always evaluate net payoff after spread, commission, and missed-fill rate rather than picking aggressive stops retroactively."
+        },
+        {
+          "type": "callout",
+          "tone": "level",
+          "text": "Stop Discipline: Anchor stops strictly beyond the structural swing extreme that triggered the sweep—arbitrary 5-tick stops inside noisy wicks inflate theoretical R:R on paper while failing live execution."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "sliders",
+      "title": "Live Six-Component Entry Model Completeness & R:R Evaluator",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the interactive motion stage and setup grader below to inspect how missing a time window or displacement weakens a pattern—and verify whether your entry, structural stop, and target yield a defensible Reward-to-Risk ratio."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "clock",
+      "title": "Pre-Execution Sequence Before Submitting Any Order",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Running a disciplined four-phase countdown before clicking buy or sell ensures you never confuse an early pullback inside manipulation for a verified post-MSS entry opportunity."
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "Go / No-Go Standard: Only submit an order once HTF bias, clock window, sweep, and displacement shift are all marked complete on screen—never anticipate steps 3 and 4 ahead of close confirmation."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "shield-alert",
+      "title": "Three Entry-Model Traps & Readiness Audit",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Most strategy frustration stems from inconsistent execution rather than missing another indicator. Guard against time-blind entries, shifting stops mid-trade, and blurring different model rules inside one backtest log."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What are the six essential parts of a complete ICT entry model?",
+      "answer": "Every complete setup consists of (1) Higher-Timeframe Draw on Liquidity, (2) Authorized Killzone or Macro Window, (3) Liquidity Sweep or Inducement, (4) Displacement + Market Structure Shift (MSS), (5) PD Array Trigger in Premium/Discount, and (6) Defined Stop Loss and Target Liquidity."
+    },
+    {
+      "question": "Why does an FVG or Order Block fail when traded without time and context?",
+      "answer": "Small three-candle imbalances form constantly during low-volume lunch hours or counter to higher-timeframe order flow. Without a liquidity sweep and active session participation, price frequently slices straight through them."
+    },
+    {
+      "question": "What is the trade-off between entering at an FVG edge versus 50% Consequent Encroachment?",
+      "answer": "Entering at the near edge captures more shallow pullbacks with a slightly larger stop distance, whereas bidding at 50% improves Reward-to-Risk when filled yet leaves more orders unexecuted when price bounces early."
+    },
+    {
+      "question": "How does Displacement confirm a genuine Market Structure Shift?",
+      "answer": "Displacement displays strong energetic candle bodies breaking through a swing high or low with minimal overlapping wicks, distinguishing decisive repricing from slow drifting chop."
+    },
+    {
+      "question": "Should beginners learn multiple entry models simultaneously?",
+      "answer": "No. Pick one clean combination—such as one New York AM window paired with one FVG or Breaker trigger—and audit at least 50 to 100 blind replay samples before adding another variation."
+    },
+    {
+      "question": "Where should a protective stop loss go inside a structured entry model?",
+      "answer": "Place the stop strictly beyond the structural swing extreme that performed the liquidity sweep (or the documented origin of the displacement candle), ensuring thesis invalidation is unmistakable."
+    }
+  ]
+}

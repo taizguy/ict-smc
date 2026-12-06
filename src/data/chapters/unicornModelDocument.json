@@ -1,0 +1,160 @@
+{
+  "h1": "Unicorn Model: Breaker and FVG Overlap",
+  "seoTitle": "ICT Unicorn Model: Breaker & FVG Overlap Guide",
+  "metaDescription": "Master the ICT Unicorn Model: verify true Breaker Block swing sweeps, compute Breaker × FVG interval overlap and 50% CE, and spot fake OB setups.",
+  "quickAnswer": "The ICT Unicorn Model identifies an overlapping confluence zone where a true structural Breaker Block (forged by an explicit swing sweep and reversal) intersects an active displacement Fair Value Gap (FVG) created during the exact same structural shift. Rather than treating any standard Order Block + FVG pair as a Unicorn, true Unicorn setups require both the liquidity raid behind the Breaker and exact interval overlap inside a Killzone or Macro window.",
+  "takeaways": [
+    "A genuine Unicorn Model requires two distinct PD arrays colliding in the same price zone: a structural Breaker Block (L-H-LL-Break-H for bullish, H-L-HH-Break-L for bearish) plus an overlapping displacement Fair Value Gap.",
+    "Standard Order Blocks overlapped by an FVG are NOT Unicorns—if no opposing swing high or low was swept prior to the shift, the structural Breaker component is missing.",
+    "Compute the exact Unicorn overlap zone using interval intersection: [max(BreakerLow, FvgLow), min(BreakerHigh, FvgHigh)], with 50% Consequent Encroachment serving as a tactical limit reference.",
+    "Confluence narrows the pullback zone cleanly without forcing guaranteed bounces: always align with Higher-Timeframe Draw on Liquidity, trade during active NY/London hours, and anchor stops beyond the Breaker sweep extreme."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "What Is the ICT Unicorn Model?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Unicorn Model earned its name among ICT practitioners because two high-importance structures materialize simultaneously inside the same narrow price band: a failed Order Block converted into a Breaker Block alongside an unfilled Fair Value Gap born from the very displacement leg that flipped structure."
+        },
+        {
+          "type": "paragraph",
+          "text": "Because one array provides structural support-turned-resistance (or resistance-turned-support) while the other leaves an unmitigated imbalance, retracements into the intersecting band combine two clear reasons for price reaction—provided the setup aligns with Higher-Timeframe Draw on Liquidity and session timing."
+        },
+        {
+          "type": "definition",
+          "name": "Unicorn Model Intersection",
+          "kind": "definition",
+          "text": "A valid Unicorn zone exists strictly where [max(Breaker_Low, FVG_Low) < min(Breaker_High, FVG_High)], linking a prior liquidity sweep + displacement Market Structure Shift directly to a shared retest band."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "activity",
+      "title": "Bullish vs. Bearish Unicorn Geometry (Sweep First, Shift Second)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Both bullish and bearish Unicorn setups follow exact symmetrical rules. Without an initial swing raid creating the Breaker, an overlapping imbalance is merely an ordinary pullback continuation rather than a structural Unicorn."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Unicorn Type", "Prerequisite Liquidity Raid", "Displacement Break", "Overlapping Retest Zone"],
+            ["Bullish Unicorn", "Swing Low -> High -> Lower Low sweeps sell stops", "Energetic rally breaks above intervening swing High", "Up-close failed OB candle (Bull Breaker) + Bull FVG"],
+            ["Bearish Unicorn", "Swing High -> Low -> Higher High sweeps buy stops", "Energetic selloff breaks below intervening swing Low", "Down-close failed OB candle (Bear Breaker) + Bear FVG"]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "key",
+          "text": "Structural Rule: Confirm that the Lower Low (for Bullish) or Higher High (for Bearish) genuinely purged a prior swing pool before labeling the breached candle a Breaker Block."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "compass",
+      "title": "Overlap Math, 50% CE & Spotting Fake 'Unicorns'",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Two common mistakes distort Unicorn analysis on intraday charts. First, traders call any ordinary Order Block + FVG pair a Unicorn even though no sweep-and-inversion Breaker formed. Second, traders eyeball a Breaker at 100–104 and an FVG way above at 107–111 as 'aligned' even though the intervals share zero overlapping ticks."
+        },
+        {
+          "type": "formula",
+          "name": "Overlap Zone & Midpoint Formula",
+          "kind": "formula",
+          "text": "Overlap Low = max(Breaker_Low, FVG_Low); Overlap High = min(Breaker_High, FVG_High); Overlap CE = (Overlap_Low + Overlap_High) / 2 — Valid Only When Overlap_Low < Overlap_High."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Disjoint Warning: When max(Breaker_Low, FVG_Low) >= min(Breaker_High, FVG_High), zero intersection exists—evaluate the FVG or Breaker independently rather than forcing the Unicorn label."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "trending-up",
+      "title": "Worked Synthetic Setup: Breaker 104–108 × FVG 105–111",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Suppose a 5-minute chart prints a short-term high at 108, drops to 101 sweeping sell-side stops during a 09:50 ET Macro Window, and rockets to 114 cleanly breaking above 108. The up-close candle before the raid defines Bullish Breaker bounds 104–108, while the upward displacement prints an unmitigated Fair Value Gap spanning 105–111."
+        },
+        {
+          "type": "paragraph",
+          "text": "Computing the intersection immediately narrows the primary retest focus to 105–108, with an internal 50% Consequent Encroachment midpoint at 106.50. Placing protective invalidation at 100.50 (below the 101 raid) and targeting opposing buy-side liquidity at 116 yields clean risk symmetry."
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "Execution Check: Aligning the Unicorn pullback inside an active Killzone or NY Macro window keeps participation speed high—avoid dead overnight hours where overlapping bands drift sideways."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "sliders",
+      "title": "Live Unicorn Breaker × FVG Overlap Calculator & Motion Study",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the motion study below to walk through Bullish, Bearish, and Disjoint / Failed setups—then plug exact Breaker and FVG coordinates into the Overlap & CE Calculator to compute intersection bounds and net Reward-to-Risk."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "clock",
+      "title": "Four-Step Execution Flow & When Unicorns Fail",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Even textbook Breaker + FVG intersections fail whenever higher-timeframe order flow pushes strongly the other way, or when the initial break through structure lacked true displacement. Keep both Venom/Judas context and hard structural invalidation visible."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "shield-alert",
+      "title": "Three Unicorn Traps & Verification Checklist",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Guard against mistaking standard Order Blocks for Breakers, forcing zero-overlap zones together, or resizing stops too tight inside the overlap box when true invalidation belongs behind the sweep origin."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How Does the Unicorn Model Define Breaker + FVG Confluence?",
+      "answer": "The Unicorn Model is an ICT setup formed where a true structural Breaker Block overlaps directly with an unmitigated Fair Value Gap (FVG) generated by the same displacement Market Structure Shift."
+    },
+    {
+      "question": "How is a Unicorn setup different from a normal Order Block + FVG?",
+      "answer": "A standard Order Block forms off a push without necessarily sweeping a prior swing extreme first, whereas a Unicorn requires a true Breaker formed after a swing liquidity raid reverses violently across the intervening high or low."
+    },
+    {
+      "question": "Do the Breaker Block and Fair Value Gap have to overlap in price?",
+      "answer": "Yes. Mathematically, max(Breaker Low, FVG Low) must be strictly less than min(Breaker High, FVG High). If there is zero shared price interval between them, it is not a valid Unicorn intersection."
+    },
+    {
+      "question": "What time windows work best for trading the Unicorn Model?",
+      "answer": "Unicorn setups perform best when the liquidity sweep and displacement MSS print during high-liquidity Killzones (London Open 02:00–05:00 ET, NY AM 07:00–11:00 ET) or short :50–:10 intraday macros."
+    },
+    {
+      "question": "Where should stop loss go on a Unicorn setup?",
+      "answer": "Place protective stops beyond the structural swing extreme that swept liquidity before forming the Breaker, or safely outside the opposite edge of the Breaker Block where structure clearly fails."
+    },
+    {
+      "question": "Does a Unicorn overlap guarantee price cannot slice right through?",
+      "answer": "No. Counter-trend Unicorn patterns formed directly against a strong higher-timeframe Draw on Liquidity routinely fail; higher-timeframe narrative and strict risk limits remain mandatory."
+    }
+  ]
+}

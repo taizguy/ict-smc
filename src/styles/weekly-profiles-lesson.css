@@ -1,0 +1,424 @@
+/* Chapter 46 (ID 27) — Weekly Profiles: Scenarios and Limits */
+.wp12-document {
+  --wp12-ink: var(--rr-ink);
+  --wp12-muted: var(--rr-muted);
+  --wp12-border: var(--rr-line);
+  --wp12-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --wp12-accent: #7c3aed;
+  --wp12-cyan: #0891b2;
+  --wp12-emerald: #059669;
+  --wp12-crimson: #e11d48;
+  --wp12-amber: #d97706;
+}
+
+html[data-theme='dark'] .wp12-document {
+  --wp12-accent: #a78bfa;
+  --wp12-cyan: #22d3ee;
+  --wp12-emerald: #34d399;
+  --wp12-crimson: #fb7185;
+  --wp12-amber: #fbbf24;
+}
+
+.wp12-document h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .wp12-document h2 {
+    font-size: 28px;
+  }
+}
+
+.wp12-document h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+html:lang(ur) .wp12-document h2,
+html:lang(ur) .wp12-document h3 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.wp12-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--wp12-ink);
+}
+
+.wp12-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--wp12-accent) 13%, transparent);
+  color: var(--wp12-accent);
+  flex-shrink: 0;
+}
+
+.wp12-callout {
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid var(--wp12-border);
+  border-inline-start: 4px solid var(--wp12-amber);
+  background: var(--wp12-surface);
+  margin-block: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--wp12-ink);
+}
+
+.wp12-toc {
+  margin-block: 1.5rem 2rem;
+  border: 1px solid var(--wp12-border);
+  border-radius: 10px;
+  background: var(--wp12-surface);
+}
+
+.wp12-toc summary {
+  cursor: pointer;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--wp12-ink);
+}
+
+.wp12-toc-list {
+  margin: 0;
+  padding: 0.25rem 1.4rem 1.1rem 2.2rem;
+  display: grid;
+  gap: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+}
+
+.wp12-toc-list a {
+  color: var(--wp12-muted);
+  text-decoration: none;
+}
+
+.wp12-toc-list a:hover {
+  color: var(--wp12-accent);
+  text-decoration: underline;
+}
+
+.wp12-table-wrap {
+  overflow-x: auto;
+  margin-block: 1.4rem;
+  border: 1px solid var(--wp12-border);
+  border-radius: 10px;
+}
+
+.wp12-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.wp12-table th,
+.wp12-table td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--wp12-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.wp12-table th {
+  background: var(--wp12-surface);
+  font-weight: 600;
+  color: var(--wp12-ink);
+}
+
+.wp12-card {
+  margin: 1.6rem 0;
+  padding: 1.15rem;
+  border-radius: 12px;
+  border: 1px solid var(--wp12-border);
+  background: var(--wp12-surface);
+}
+
+.wp12-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.wp12-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--wp12-ink);
+}
+
+.wp12-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--wp12-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--wp12-accent) 10%, transparent);
+  color: var(--wp12-accent);
+}
+
+.wp12-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wp12-svg text {
+  font-family: var(--font-sans);
+}
+
+.wp12-svg text.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.wp12-caption {
+  margin-top: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--wp12-muted);
+}
+
+.wp12-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.wp12-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--wp12-muted);
+}
+
+.wp12-field input,
+.wp12-field select {
+  padding: 0.48rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--wp12-border);
+  background: var(--rr-paper);
+  color: var(--wp12-ink);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.wp12-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.wp12-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--wp12-border);
+  background: var(--rr-paper);
+  color: var(--wp12-ink);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.reading-room .wp12-document .wp12-btn[aria-pressed='true'],
+.wp12-btn[aria-pressed='true'],
+.wp12-btn.active {
+  border-color: #6d28d9;
+  background: #6d28d9;
+  background-color: #6d28d9;
+  color: #ffffff;
+}
+
+.wp12-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 0.85rem;
+}
+
+.wp12-metric {
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--wp12-border);
+  background: var(--rr-paper);
+}
+
+.wp12-metric-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--wp12-muted);
+}
+
+.wp12-metric-val {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.98rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--wp12-ink);
+}
+
+.wp12-note {
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--wp12-border);
+  background: var(--rr-paper);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--wp12-ink);
+}
+
+.wp12-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.wp12-step-btn {
+  text-align: start;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--wp12-border);
+  background: var(--rr-paper);
+  color: var(--wp12-ink);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+}
+
+.wp12-step-btn.active {
+  border-color: var(--wp12-accent);
+  background: color-mix(in srgb, var(--wp12-accent) 12%, transparent);
+}
+
+.wp12-traps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.wp12-trap-card {
+  padding: 0.8rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--wp12-crimson) 32%, transparent);
+  background: color-mix(in srgb, var(--wp12-crimson) 5%, var(--rr-paper));
+}
+
+.wp12-trap-title {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--wp12-crimson);
+  margin-bottom: 0.3rem;
+}
+
+.wp12-trap-body {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--wp12-ink);
+}
+
+.wp12-check-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.wp12-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--wp12-border);
+  background: var(--rr-paper);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.wp12-stage-wrap {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.wp12-stage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.wp12-stage-tab {
+  padding: 0.36rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--wp12-border);
+  background: var(--rr-paper);
+  color: var(--wp12-muted);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.wp12-stage-tab.active {
+  border-color: var(--wp12-accent);
+  color: var(--wp12-accent);
+  background: color-mix(in srgb, var(--wp12-accent) 11%, transparent);
+  font-weight: 600;
+}
+
+.wp12-scene-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid var(--wp12-border);
+  background: var(--rr-paper);
+}
+
+.wp12-scene-svg text {
+  font-family: var(--font-sans);
+}
+
+.wp12-scene-svg text.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

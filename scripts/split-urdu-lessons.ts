@@ -106,6 +106,26 @@ import {openingGapsDocument,openingGapsSources,openingGapsQuizzes,openingGapsDat
 import {openingGapsTranslations} from '../src/data/chapters/openingGapsTranslations';
 import {weeklyProfileDocument,weeklyProfileSources,weeklyProfileQuizzes,weeklyProfileDates} from '../src/data/chapters/weeklyProfileLesson';
 import {weeklyProfileTranslations} from '../src/data/chapters/weeklyProfileTranslations';
+import {weeklyProfilesDocument,weeklyProfilesSources,weeklyProfilesQuizzes,weeklyProfilesDates} from '../src/data/chapters/weeklyProfilesLesson';
+import {weeklyProfilesTranslations} from '../src/data/chapters/weeklyProfilesTranslations';
+import {dailyProfilesDocument,dailyProfilesSources,dailyProfilesQuizzes,dailyProfilesDates} from '../src/data/chapters/dailyProfilesLesson';
+import {dailyProfilesTranslations} from '../src/data/chapters/dailyProfilesTranslations';
+import {timePriceGridsDocument,timePriceGridsSources,timePriceGridsQuizzes,timePriceGridsDates} from '../src/data/chapters/timePriceGridsLesson';
+import {timePriceGridsTranslations} from '../src/data/chapters/timePriceGridsTranslations';
+import {quarterlyTheoryDocument,quarterlyTheorySources,quarterlyTheoryQuizzes,quarterlyTheoryDates} from '../src/data/chapters/quarterlyTheoryLesson';
+import {quarterlyTheoryTranslations} from '../src/data/chapters/quarterlyTheoryTranslations';
+import {intradayMacrosDocument,intradayMacrosSources,intradayMacrosQuizzes,intradayMacrosDates} from '../src/data/chapters/intradayMacrosLesson';
+import {intradayMacrosTranslations} from '../src/data/chapters/intradayMacrosTranslations';
+import {intermarketYieldsDocument,intermarketYieldsSources,intermarketYieldsQuizzes,intermarketYieldsDates} from '../src/data/chapters/intermarketYieldsLesson';
+import {intermarketYieldsTranslations} from '../src/data/chapters/intermarketYieldsTranslations';
+import {candleRangeTheoryDocument,candleRangeTheorySources,candleRangeTheoryQuizzes,candleRangeTheoryDates} from '../src/data/chapters/candleRangeTheoryLesson';
+import {candleRangeTheoryTranslations} from '../src/data/chapters/candleRangeTheoryTranslations';
+import {entryModelAnatomyDocument,entryModelAnatomySources,entryModelAnatomyQuizzes,entryModelAnatomyDates} from '../src/data/chapters/entryModelAnatomyLesson';
+import {entryModelAnatomyTranslations} from '../src/data/chapters/entryModelAnatomyTranslations';
+import {judasSwingDocument,judasSwingSources,judasSwingQuizzes,judasSwingDates} from '../src/data/chapters/judasSwingLesson';
+import {judasSwingTranslations} from '../src/data/chapters/judasSwingTranslations';
+import {unicornModelDocument,unicornModelSources,unicornModelQuizzes,unicornModelDates} from '../src/data/chapters/unicornModelLesson';
+import {unicornModelTranslations} from '../src/data/chapters/unicornModelTranslations';
 import {priceMovementLesson,priceMovementSources,priceMovementQuizzes,priceMovementDates} from '../src/data/chapters/priceMovementLesson';
 import {orderMatchingDocument,orderMatchingSources,orderMatchingDates} from '../src/data/chapters/orderMatchingLesson';
 import {displacementDocument,displacementSources,displacementDates} from '../src/data/chapters/displacementLesson';
@@ -200,6 +220,16 @@ const CHAPTER_COMPONENT_FILES: Record<number, string[]> = {
   48: ['src/components/PremarketRangeContent.tsx', 'src/components/PremarketRangeVisual.tsx', 'src/components/PremarketRangeScene.tsx', 'src/utils/premarketRangeMath.ts'],
   50: ['src/components/OpeningGapsContent.tsx', 'src/components/OpeningGapsVisual.tsx', 'src/components/OpeningGapsScene.tsx', 'src/utils/openingGapsMath.ts'],
   20: ['src/components/WeeklyProfileContent.tsx', 'src/components/WeeklyProfileVisual.tsx', 'src/components/WeeklyProfileScene.tsx', 'src/utils/weeklyProfileMath.ts'],
+  27: ['src/components/WeeklyProfilesContent.tsx', 'src/components/WeeklyProfilesVisual.tsx', 'src/components/WeeklyProfilesScene.tsx', 'src/utils/weeklyProfilesMath.ts'],
+  21: ['src/components/DailyProfilesContent.tsx', 'src/components/DailyProfilesVisual.tsx', 'src/components/DailyProfilesScene.tsx', 'src/utils/dailyProfilesMath.ts'],
+  67: ['src/components/TimePriceGridsContent.tsx', 'src/components/TimePriceGridsVisual.tsx', 'src/components/TimePriceGridsScene.tsx', 'src/utils/timePriceGridsMath.ts'],
+  1049: ['src/components/QuarterlyTheoryContent.tsx', 'src/components/QuarterlyTheoryVisual.tsx', 'src/components/QuarterlyTheoryScene.tsx', 'src/utils/quarterlyTheoryMath.ts'],
+  1050: ['src/components/IntradayMacrosContent.tsx', 'src/components/IntradayMacrosVisual.tsx', 'src/components/IntradayMacrosScene.tsx', 'src/utils/intradayMacrosMath.ts'],
+  40: ['src/components/IntermarketYieldsContent.tsx', 'src/components/IntermarketYieldsVisual.tsx', 'src/components/IntermarketYieldsScene.tsx', 'src/utils/intermarketYieldsMath.ts'],
+  54: ['src/components/CandleRangeTheoryContent.tsx', 'src/components/CandleRangeTheoryVisual.tsx', 'src/components/CandleRangeTheoryScene.tsx', 'src/utils/candleRangeTheoryMath.ts'],
+  1063: ['src/components/EntryModelAnatomyContent.tsx', 'src/components/EntryModelAnatomyVisual.tsx', 'src/components/EntryModelAnatomyScene.tsx', 'src/utils/entryModelAnatomyMath.ts'],
+  1065: ['src/components/JudasSwingContent.tsx', 'src/components/JudasSwingVisual.tsx', 'src/components/JudasSwingScene.tsx', 'src/utils/judasSwingMath.ts'],
+  1066: ['src/components/UnicornModelContent.tsx', 'src/components/UnicornModelVisual.tsx', 'src/components/UnicornModelScene.tsx', 'src/utils/unicornModelMath.ts'],
   1064: ['src/components/SilverLessonContent.tsx', 'src/components/SilverLessonVisual.tsx', 'src/components/SilverLessonScene.tsx', 'src/components/SilverLessonAtlas.tsx', 'src/components/silverSceneRenderer.ts'],
   2: ['src/components/OrderMatchingContent.tsx', 'src/components/OrderMatchingVisual.tsx', 'src/components/OrderMatchingScene.tsx', 'src/utils/orderMatchingMath.ts'],
   5: ['src/components/DisplacementContent.tsx', 'src/components/DisplacementVisual.tsx', 'src/components/DisplacementScene.tsx', 'src/utils/displacementMath.ts'],
@@ -249,6 +279,16 @@ const TRANSLATIONS_BY_CHAPTER: Record<number, Record<string, string>> = {
   48: premarketRangeTranslations,
   50: openingGapsTranslations,
   20: weeklyProfileTranslations,
+  27: weeklyProfilesTranslations,
+  21: dailyProfilesTranslations,
+  67: timePriceGridsTranslations,
+  1049: quarterlyTheoryTranslations,
+  1050: intradayMacrosTranslations,
+  40: intermarketYieldsTranslations,
+  54: candleRangeTheoryTranslations,
+  1063: entryModelAnatomyTranslations,
+  1065: judasSwingTranslations,
+  1066: unicornModelTranslations,
 };
 
 /** Remove only proven lesson-owned copy; unknown/dynamic UI keys remain common. */
@@ -322,6 +362,16 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
   if(chapter.id===48){visit(premarketRangeDocument);visit(premarketRangeSources);visit(premarketRangeQuizzes);visit(premarketRangeDates);}
   if(chapter.id===50){visit(openingGapsDocument);visit(openingGapsSources);visit(openingGapsQuizzes);visit(openingGapsDates);}
   if(chapter.id===20){visit(weeklyProfileDocument);visit(weeklyProfileSources);visit(weeklyProfileQuizzes);visit(weeklyProfileDates);}
+  if(chapter.id===27){visit(weeklyProfilesDocument);visit(weeklyProfilesSources);visit(weeklyProfilesQuizzes);visit(weeklyProfilesDates);}
+  if(chapter.id===21){visit(dailyProfilesDocument);visit(dailyProfilesSources);visit(dailyProfilesQuizzes);visit(dailyProfilesDates);}
+  if(chapter.id===67){visit(timePriceGridsDocument);visit(timePriceGridsSources);visit(timePriceGridsQuizzes);visit(timePriceGridsDates);}
+  if(chapter.id===1049){visit(quarterlyTheoryDocument);visit(quarterlyTheorySources);visit(quarterlyTheoryQuizzes);visit(quarterlyTheoryDates);}
+  if(chapter.id===1050){visit(intradayMacrosDocument);visit(intradayMacrosSources);visit(intradayMacrosQuizzes);visit(intradayMacrosDates);}
+  if(chapter.id===40){visit(intermarketYieldsDocument);visit(intermarketYieldsSources);visit(intermarketYieldsQuizzes);visit(intermarketYieldsDates);}
+  if(chapter.id===54){visit(candleRangeTheoryDocument);visit(candleRangeTheorySources);visit(candleRangeTheoryQuizzes);visit(candleRangeTheoryDates);}
+  if(chapter.id===1063){visit(entryModelAnatomyDocument);visit(entryModelAnatomySources);visit(entryModelAnatomyQuizzes);visit(entryModelAnatomyDates);}
+  if(chapter.id===1065){visit(judasSwingDocument);visit(judasSwingSources);visit(judasSwingQuizzes);visit(judasSwingDates);}
+  if(chapter.id===1066){visit(unicornModelDocument);visit(unicornModelSources);visit(unicornModelQuizzes);visit(unicornModelDates);}
   if(chapter.id===7){visit(swingDocument);visit(swingSources);visit(swingQuizzes);visit(swingDates);}
   if(chapter.id===1010){visit(structureDocument);visit(structureSources);visit(structureQuizzes);visit(structureDates);visit(structureReviewScope);visit(structureInterpretation);}
   if(chapter.id===2){visit(orderMatchingDocument);visit(orderMatchingSources);visit(orderMatchingDates);}
@@ -433,6 +483,16 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
  writeDedupedOverrides('nq-es-premarket-session-rules-morning-engine', 'premarket-range-overrides.json', premarketRangeTranslations);
  writeDedupedOverrides('opening-gap-matrices-ndog-nwog-csod', 'opening-gaps-overrides.json', openingGapsTranslations);
  writeDedupedOverrides('the-weekly-profile-and-five-day-delivery-model', 'weekly-profile-overrides.json', weeklyProfileTranslations);
+ writeDedupedOverrides('the-12-weekly-profiles', 'weekly-profiles-overrides.json', weeklyProfilesTranslations);
+ writeDedupedOverrides('daily-profiles-and-intraday-power-of-three-po3', 'daily-profiles-overrides.json', dailyProfilesTranslations);
+ writeDedupedOverrides('ict-time-price-grids-quadrants-octants', 'time-price-grids-overrides.json', timePriceGridsTranslations);
+ writeDedupedOverrides('quarterly-theory-seasonality', 'quarterly-theory-overrides.json', quarterlyTheoryTranslations);
+ writeDedupedOverrides('intraday-macro-windows', 'intraday-macros-overrides.json', intradayMacrosTranslations);
+ writeDedupedOverrides('core-content-month-4-advanced-pd-arrays-and-yields', 'intermarket-yields-overrides.json', intermarketYieldsTranslations);
+ writeDedupedOverrides('candle-range-theory-crt-strategy', 'candle-range-theory-overrides.json', candleRangeTheoryTranslations);
+ writeDedupedOverrides('entry-model-anatomy', 'entry-model-anatomy-overrides.json', entryModelAnatomyTranslations);
+ writeDedupedOverrides('judas-swing', 'judas-swing-overrides.json', judasSwingTranslations);
+ writeDedupedOverrides('unicorn-model', 'unicorn-model-overrides.json', unicornModelTranslations);
  writeDedupedOverrides('what-is-a-swing-the-atom-of-structure', 'swing-overrides.json', swingTranslations);
  const silverBase=Object.assign({},JSON.parse(fs.readFileSync(path.join(output,'shared.json'),'utf8')),common,lessonParts.find(p=>p.slug==='silver-bullet-model')!.catalog);
  fs.writeFileSync(path.join(output,'silver-lesson-overrides.json'),JSON.stringify(Object.fromEntries(Object.entries(silverLessonTranslations).filter(([key,value])=>silverBase[key]!==value)))+'\n');

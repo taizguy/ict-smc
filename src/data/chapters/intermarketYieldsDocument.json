@@ -1,0 +1,185 @@
+{
+  "h1": "Intermarket Analysis: Yields, Rates and Dollar",
+  "seoTitle": "Intermarket Analysis: Yields, Rates & DXY Guide",
+  "metaDescription": "Compare Treasury yields, sovereign spreads, DXY context, and advanced PD arrays (Breakers, Propulsion, Rejection Blocks) without correlation myths.",
+  "quickAnswer": "Intermarket analysis tracks how sovereign bond prices, Treasury yields (10Y/30Y), yield spreads, and the US Dollar Index (DXY) frame macro currency context alongside advanced PD arrays such as Breaker, Mitigation, Propulsion, Reclaimed, and Rejection Blocks—treating macro spreads strictly as contextual evidence rather than fixed mechanical buy/sell signals.",
+  "takeaways": [
+    "Always distinguish a bond's price from its yield: when Treasury prices fall, yields rise—and sovereign yield spreads help contextualize dollar strength only when dates, maturities, and news times match.",
+    "Advanced Month-4 PD arrays (Breaker, Mitigation, Propulsion, Reclaimed, and Rejection Blocks) are defined strictly by observable price sequence and candle-boundary conventions, not unverified stories about trapped institutional inventories.",
+    "Distinguish an adjacent-bar Vacuum Block / session discontinuity gap from a three-candle Fair Value Gap (FVG) and a fast low-overlap Liquidity Void; none guarantees an automatic full fill.",
+    "Never force a rising yield differential or reclaimed Order Block into an unconditional trade trigger—document correlation regime breaks, failed reactions, and execution costs equally."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "globe",
+      "title": "Rate-Market Comparisons, Yields & Source Limits",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An interest-rate comparison must distinguish a bond’s price, its yield and the instrument being charted. The earlier three-item list is not a verified universal definition of ICT’s Interest Rate Triad; consult the exact original lesson before applying that label."
+        },
+        {
+          "type": "paragraph",
+          "text": "Comparing specified maturities or sovereign yield spreads can be a contextual research input. Align dates, units and release times. A rising yield differential does not guarantee a currency move or reveal the true direction days in advance."
+        },
+        {
+          "type": "definition",
+          "name": "Bond Price, Yield & Spread Alignment",
+          "kind": "definition",
+          "text": "Treasury bond price and yield move inversely: falling Treasury futures prices raise yields, while rising bond prices compress yields. Comparing US 10-Year or 30-Year yields against German Bunds or UK Gilts maps relative yield attractiveness across aligned settlement windows."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Key Distinction: Never invert a bond-futures price chart as if it were a yield chart without checking contract symbol, basis, and release timestamp—misreading price vs. yield flips the entire macro premise backward."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "layers",
+      "title": "DXY Context & Advanced Order Block Suite: Mitigations and Breakers",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Once yield spreads and US Dollar Index (DXY) direction are aligned with scheduled macro releases, intraday chart study narrows focus onto specific Premium and Discount arrays rather than trading every minor fluctuation in isolation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Define each array from its price sequence, not an assumed inventory story. An order-block study preserves the selected candle or run and boundary convention. A bearish breaker illustration includes a selected high–low–higher-high sequence followed by a break of the intervening low."
+        },
+        {
+          "type": "paragraph",
+          "text": "A mitigation-block variation distinguishes a failure to exceed the prior extreme before the break. Save the source-specific swing and close rules. A later return does not prove trapped orders unwound at breakeven."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["PD Array Type", "Observable Sequence", "Structural Role", "Required Verification"],
+            ["Order Block (OB)", "Last opposite-close candle/run before displacement", "Primary origin zone inside Premium or Discount", "State body open vs. high/low boundary upfront"],
+            ["Mitigation Block", "Failed swing extreme (LH or HL) followed by break of structure", "Retest of prior failed push after shift", "Separate lower-high failure cleanly from sweep"],
+            ["Breaker Block", "Sweep extreme (HH or LL) followed by break through intervening swing", "Inverted failed OB after liquidity run", "Verify both the liquidity sweep and displacement break"],
+            ["Propulsion Block", "Reaction candle dipping into and bouncing off an active OB", "Secondary acceleration launchpad", "Keep original OB bounds intact alongside reaction body"],
+            ["Reclaimed OB", "Prior OB breached temporarily then recovered by strong bodies", "Renewed reaction boundary after reclaim", "Record failed re-claims as well as successful holds"],
+            ["Rejection Block", "Long rejection wick beyond candle body close/open border", "Shallow body-edge reaction before wick extreme", "Wait for full candle close before marking body limit"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "trending-up",
+      "title": "Propulsion Blocks & Reclaimed Order Blocks",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A propulsion study marks a selected reaction candle at a prior order-block reference. A reclaimed-block study records a breach and later recovery of a saved region. State which body, wick or opening boundary defines each example."
+        },
+        {
+          "type": "paragraph",
+          "text": "These labels do not establish that underlying liquidity was exhausted or that price cannot retrace through a midpoint. Preserve the original bounds and include failed reactions. A reclaimed region can fail again; no renewed institutional support is observable from the label alone."
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "Confirmation Rule: Always preserve both the underlying Order Block 50% threshold and the Propulsion candle's open/body extreme before classifying a follow-through bounce in replay."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "activity",
+      "title": "Rejection Blocks, Vacuum Blocks & Liquidity Voids",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A rejection-block study can mark a selected candle-body region near a long wick. Define the boundaries and the candle-completion rule before testing a later return. The wick is a record of price movement, not identification of the traders responsible."
+        },
+        {
+          "type": "paragraph",
+          "text": "Separate a discontinuity between adjacent bars from an FVG between outer candles around a traded middle candle. A data gap, session closure and a rapid continuous move are not interchangeable. The feed and session settings affect the appearance."
+        },
+        {
+          "type": "paragraph",
+          "text": "A rapid low-overlap move may be labelled a liquidity void in chart study. Neither that label nor a true session gap requires a later full fill. Test any revisit hypothesis with failures, elapsed time and costs included."
+        },
+        {
+          "type": "callout",
+          "tone": "level",
+          "text": "Measurement Standard: Record whether the chart shows an overnight RTH session gap (adjacent bars), a Volatility Vacuum Block around scheduled news, or an active three-candle Fair Value Gap before measuring midpoint fills."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "sliders",
+      "title": "Interactive Yield Spread & Intermarket Context Evaluator",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Test how changing US 10-Year yield moves, foreign Bund yields, Treasury futures bond direction, and macro risk-regime shifts interact with DXY and EUR/USD PD array selection."
+        },
+        {
+          "type": "formula",
+          "name": "Sovereign Yield Differential",
+          "kind": "formula",
+          "text": "Spread (bps) = (US10Y − Foreign10Y) × 100; Widening Positive Spread Supports USD Carry Bias Only During Normal Growth/Rate Regimes — Safe-Haven Flights Can Break Correlation."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "compass",
+      "title": "Connecting Macro Spreads to Intraday PD Array Studies",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use intermarket yields and DXY strictly as a top-down directional lens alongside COT open interest before evaluating intraday Candle Range Theory or PD array setups. First check whether US yields and DXY agree or print SMT divergence at a key level, then demand lower-timeframe displacement and clear invalidation."
+        },
+        {
+          "type": "callout",
+          "tone": "key",
+          "text": "Workflow Discipline: A supportive macro yield spread never replaces stop-loss placement or local structure—log regime flips when flight-to-safety buying lifts both bonds and the dollar simultaneously."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "shield-alert",
+      "title": "Three Intermarket Traps & Audit Checklist",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Intermarket analysis fails whenever traders turn statistical correlations into rigid trade commands, ignore bond-price inversion, or Cherry-pick matching yield spikes after a currency swing has already completed."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do US Treasury yields relate to Treasury bond prices and DXY?",
+      "answer": "Bond prices and yields move inversely: when Treasury bond prices drop, yields rise. Higher relative US Treasury yields often attract capital toward the US Dollar (DXY) during rate-driven regimes, though safe-haven flights can alter short-term correlation."
+    },
+    {
+      "question": "What is the exact difference between a Mitigation Block and a Breaker Block?",
+      "answer": "A Breaker Block forms after price sweeps an extreme (such as a higher high above prior buy-side liquidity) before breaking structure in the opposite direction, whereas a Mitigation Block breaks structure after failing to exceed the prior swing extreme."
+    },
+    {
+      "question": "How does a Propulsion Block differ from a standard Order Block?",
+      "answer": "A Propulsion Block marks a secondary reaction candle that dips into an existing Order Block reference and pushes away—requiring explicit tracking of both original bounds and failed follow-through examples."
+    },
+    {
+      "question": "Are a Vacuum Block, a Fair Value Gap (FVG), and a Liquidity Void the same thing?",
+      "answer": "No. A Vacuum Block or opening gap is a literal price discontinuity between adjacent candles with no traded overlap, an FVG is a three-candle imbalance around a traded middle candle, and a Liquidity Void describes a fast low-overlap expansion run."
+    },
+    {
+      "question": "Does a rising US10Y–German Bund spread guarantee that EUR/USD must fall immediately?",
+      "answer": "No. Sovereign yield differentials provide macro research context across aligned maturities and dates, not an automatic timing trigger or guarantee against counter-trend squeezes and risk-off regime shifts."
+    },
+    {
+      "question": "Why must rejection blocks wait for candle completion before execution?",
+      "answer": "Because a long wick inside a forming candle can expand or close completely as a full body by period close; defining body vs. wick boundaries upfront prevents retroactive curve-fitting."
+    }
+  ]
+}

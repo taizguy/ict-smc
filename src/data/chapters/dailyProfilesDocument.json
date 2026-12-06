@@ -1,0 +1,204 @@
+{
+  "h1": "Daily Profiles and Power of Three",
+  "seoTitle": "ICT Daily Profiles & Power of Three (PO3 / AMD) Guide",
+  "metaDescription": "Learn ICT Daily Profiles & Power of Three (PO3 / AMD): Accumulation, Manipulation, Distribution, 00:00 NY midnight open filters, and no-return days.",
+  "quickAnswer": "Power of Three (PO3 / AMD) models one daily candlestick across three stages—Accumulation, Manipulation (Judas Swing), and Distribution—anchored to the 00:00 America/New_York Midnight Open. Use it as a session-by-session hypothesis rather than a compulsory daily script.",
+  "takeaways": [
+    "PO3 (Accumulation, Manipulation, Distribution) maps intraday session flow onto a daily OHLC candle, where the opposing wick often reflects an early liquidity sweep.",
+    "The New York Midnight Open (00:00 America/New_York, DST-aware) is a chart anchor—filtering bullish entries below it or bearish entries above it is a model choice, not a market law.",
+    "On strong trend sessions ('no-return' days), price leaves 00:00 or 08:30 ET without revisiting either open; waiting for a return means skipping the trade rather than chasing.",
+    "Daily profiles include Classic London-Low/NY-Continuation, NY Reversal, London Close Pullback, and balanced Consolidation—never assume fixed 70% Tuesday or 20%/38.2% rules."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "The Mechanics of Power of Three (PO3 / AMD)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Power of Three (PO3), also called accumulation, manipulation and distribution, is an ICT framework for interpreting a range, an initial move against an expected direction and a later directional expansion. Episode 9 applies that reasoning to daily context and New York afternoon opportunities. It does not establish that every candle must follow a fixed Asian–London–New York sequence."
+        },
+        {
+          "type": "paragraph",
+          "text": "First record the opening reference, expected direction and observation window. A completed candle can look like a neat three-stage story even when the direction was unclear beforehand. Consolidation, an immediate trend and repeated two-sided moves must remain possible outcomes."
+        },
+        {
+          "type": "paragraph",
+          "text": "Describe the visible price path separately from inferred accumulation or manipulation. Candle data does not identify who accumulated inventory or prove a coordinated intent. Use the framework as a hypothesis to investigate, not a guarantee about the final daily candle."
+        },
+        {
+          "type": "definition",
+          "name": "Power of Three (PO3 / AMD)",
+          "kind": "definition",
+          "text": "An analytical model breaking a daily OHLC bar into three sequential behavioral hypotheses: Accumulation (range formation around the open), Manipulation (opposing sweep or Judas Swing forming the candle wick), and Distribution (directional expansion forming the candle body)."
+        },
+        {
+          "type": "callout",
+          "text": "Describe the visible price path separately from inferred intent. Candlestick charts do not identify who accumulated inventory or prove coordinated manipulation—treat AMD strictly as a hypothesis to test."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "clock",
+      "title": "Using the New York Midnight Open as a Reference",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The midnight open is the first available price at or after 00:00 America/New_York under the selected feed and session convention. It is a chart reference, not a universal exchange opening or a directly observable institutional cost basis."
+        },
+        {
+          "type": "paragraph",
+          "text": "One study model may filter bullish entries to prices below this reference and bearish entries to prices above it. That is a chosen constraint. A bullish day can trade above the open without offering the desired retracement, and a move below the open can keep falling."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not treat above or below the daily open as equivalent to premium or discount of every dealing range. Record the range endpoints, date and timezone separately. Compare the filter with an alternative on later data rather than presenting never-buy or never-sell rules as universal facts."
+        },
+        {
+          "type": "formula",
+          "name": "Midnight Open Filter Rule",
+          "kind": "heuristic",
+          "text": "Bullish Discount Filter: Entry Price <= 00:00 ET Midnight Open (or 08:30 ET Open); Bearish Premium Filter: Entry Price >= 00:00 ET Midnight Open. Treating this as a strict filter accepts missed no-return trends instead of chasing."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "compass",
+      "title": "Core Daily Profiles & Session Archetypes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Linking PO3 phases to actual session clocks produces four recurring daily profiles. Instead of forcing every morning into one template, compare how London Open, New York AM, and London Close interact."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Daily Profile", "Asia & London (00:00–05:00 ET)", "New York AM (08:30–11:00 ET)", "London Close & Risk Note"],
+            ["Classic PO3 Expansion", "Tight Asia range; London Judas sweeps 00:00 Open", "NY AM expands body toward HTF draw on liquidity", "Partial trim into 10:00–12:00 ET; fails if London never reverses"],
+            ["New York Reversal", "London expands early into an HTF PD array", "08:30–09:30 NY sweeps London extreme and flips day", "Reversal leg drives afternoon; early London buyers get trapped"],
+            ["London Close Retracement", "Morning trend exhausts into opposing daily liquidity", "Midday loses displacement after target touch", "Late pullback inside day's range—no fixed 20% or 38.2% ratio"],
+            ["Two-Sided Consolidation", "Choppy overlap above and below 00:00 Midnight Open", "Repeated failed breakouts around 08:30 and 09:30", "No clean distribution leg; forcing bias causes overtrading"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A London-open Judas-swing example and a London-close retracement study use different observation windows. Name the source, date and local timezone; use America/New_York where that is the source clock, not fixed EST throughout the year."
+        },
+        {
+          "type": "paragraph",
+          "text": "Neither interval must produce the day’s absolute extreme. A later retracement need not equal 20% or 38.2% of the range. Select the reference and response condition before replay, and keep days with no reversal in the sample."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "sliders",
+      "title": "Evaluating Midnight Open & 08:30 Filters Live",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before New York cash equity hours open, record three numbers: the 00:00 ET Midnight Open, the 08:30 ET macro open (if active), and the overnight session high and low. Together they tell you immediately whether price is trading on the discount or premium side of your chosen filter."
+        },
+        {
+          "type": "paragraph",
+          "text": "Test different combinations in the interactive PO3 evaluator below to see when a strict midnight-open filter passes a setup versus when a strong trend triggers a disciplined stand-aside."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "trending-up",
+      "title": "When Price Does Not Return to the Open",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In Episode 7, consolidation around equilibrium makes the daily bias difficult to read. Uncertainty is a valid state; a learner need not force a bullish or bearish prediction every morning."
+        },
+        {
+          "type": "paragraph",
+          "text": "Episode 21 shows a bearish case that does not rally above either the New York midnight open or the 08:30 opening reference. Those prices are useful context, not mandatory destinations. Waiting for a particular return can mean no trade. Do not chase a missed move or silently remove a filter after seeing how far price travelled."
+        },
+        {
+          "type": "callout",
+          "text": "Do not confuse above/below the 00:00 Midnight Open with the 50% equilibrium of every higher-timeframe dealing range. Always log the exact range endpoints, date, and America/New_York timezone separately."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "anchorId": "merged-44",
+      "icon": "activity",
+      "title": "Connecting Daily Candles to the Weekly Cycle",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A bullish daily candle closes above its open; it does not reveal whether the low or high occurred first. OLHC is one possible intraday sequence, not the definition of every bullish day. Choose the daily session and feed before identifying its open."
+        },
+        {
+          "type": "paragraph",
+          "text": "Midnight New York, a futures session opening and the cash-equity open are different references. A daily low may form at any time. Being above the daily open is not the same as being in premium of a selected high–low range."
+        },
+        {
+          "type": "paragraph",
+          "text": "Weekly context can frame a daily hypothesis but does not make every pullback a high-probability entry. Choose the weekly reference before the daily setup and record what would contradict the bias."
+        },
+        {
+          "type": "paragraph",
+          "text": "After a proposed weekly objective is reached, continuation, consolidation and reversal all remain possible. Do not assign a lower probability to Thursday or Friday without a defined dataset. A target touch and a completed daily entry condition are separate observations."
+        },
+        {
+          "type": "paragraph",
+          "text": "Weekday profiles are hypotheses for organizing observations. They do not establish that Tuesday has a 70% probability of forming the weekly extreme, or that Thursday must reach a target and Friday must take profits."
+        },
+        {
+          "type": "paragraph",
+          "text": "Define the instrument, years, session boundaries and trending-week selection before counting outcomes. Report the denominator and failed cases. Knowing which weeks trended only after completion creates hindsight bias if used to select earlier trades."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "shield-alert",
+      "title": "Daily Profile Research Traps & Checklist",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Looking at a finished daily bar at 17:00 ET makes every wick look like obvious Manipulation and every body look like textbook Distribution. Genuine skill comes from logging your opening reference and competing hypotheses before London or New York unfolds."
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep days with no return to the open, days with no London reversal, and pure consolidation sessions inside your study sample so your statistics reflect real market distribution."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What does PO3 (Power of Three) mean in ICT trading?",
+      "answer": "Power of Three (PO3) stands for Accumulation, Manipulation, and Distribution (AMD)—a framework mapping how a daily candle builds a range around the open, sweeps opposing liquidity to form a wick, and expands directionally to form its body."
+    },
+    {
+      "question": "What time is the New York Midnight Open?",
+      "answer": "It is the first available chart price at or after 00:00 America/New_York (adjusted automatically for Daylight Saving Time rather than locked to fixed EST all year)."
+    },
+    {
+      "question": "Does price always return to the New York Midnight Open before expanding?",
+      "answer": "No. On strong trend days ('no-return' sessions), price can expand straight away from 00:00 or 08:30 ET without revisiting the open. Strict open filters accept skipping those days instead of chasing."
+    },
+    {
+      "question": "Is being below the Midnight Open the same as being in Discount?",
+      "answer": "Not automatically. The 00:00 Midnight Open is an intraday reference filter. True premium and discount are defined as above or below the 50% midpoint of an explicit swing high-to-low dealing range."
+    },
+    {
+      "question": "What is a Judas Swing in a daily profile?",
+      "answer": "A Judas Swing is an early-session move—often around London Open—that pushes against the eventual daily direction to sweep nearby highs or lows before reversing into the main distribution leg."
+    },
+    {
+      "question": "Why should fixed percentage claims like 70% Tuesday lows or 20% London Close pullbacks be avoided?",
+      "answer": "Without a disclosed instrument, date range, timezone rule, and complete sample including losing days, exact percentage claims create false certainty and hindsight bias."
+    }
+  ]
+}

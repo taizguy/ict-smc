@@ -517,14 +517,14 @@ export const chapterCatalog = [
     "slug": "quarterly-theory-seasonality",
     "title": "Quarterly Theory and Seasonal Tendencies",
     "part": "Part V - Time and Sessions",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 1050,
     "slug": "intraday-macro-windows",
     "title": "Intraday Macros: Short Time Windows Inside Sessions",
     "part": "Part V - Time and Sessions",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 22,
@@ -615,7 +615,7 @@ export const chapterCatalog = [
     "slug": "entry-model-anatomy",
     "title": "What Is an Entry Model? Anatomy of a Setup",
     "part": "Part VII - Entry Models",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 1064,
@@ -629,14 +629,14 @@ export const chapterCatalog = [
     "slug": "judas-swing",
     "title": "Judas Swing: The Fake Move Before the Real One",
     "part": "Part VII - Entry Models",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 1066,
     "slug": "unicorn-model",
     "title": "Unicorn Model: Breaker and FVG Overlap",
     "part": "Part VII - Entry Models",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 53,
@@ -1752,7 +1752,7 @@ export const chapterDirectory = [
     "slug": "quarterly-theory-seasonality",
     "title": "Quarterly Theory and Seasonal Tendencies",
     "part": "Part V - Time and Sessions",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -1761,7 +1761,7 @@ export const chapterDirectory = [
     "slug": "intraday-macro-windows",
     "title": "Intraday Macros: Short Time Windows Inside Sessions",
     "part": "Part V - Time and Sessions",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -1965,7 +1965,7 @@ export const chapterDirectory = [
     "slug": "entry-model-anatomy",
     "title": "What Is an Entry Model? Anatomy of a Setup",
     "part": "Part VII - Entry Models",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -1996,7 +1996,7 @@ export const chapterDirectory = [
     "slug": "judas-swing",
     "title": "Judas Swing: The Fake Move Before the Real One",
     "part": "Part VII - Entry Models",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -2005,7 +2005,7 @@ export const chapterDirectory = [
     "slug": "unicorn-model",
     "title": "Unicorn Model: Breaker and FVG Overlap",
     "part": "Part VII - Entry Models",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -3369,7 +3369,7 @@ export const allChapterMeta = [
     "slug": "quarterly-theory-seasonality",
     "title": "Quarterly Theory and Seasonal Tendencies",
     "part": "Part V - Time and Sessions",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {
@@ -3377,7 +3377,7 @@ export const allChapterMeta = [
     "slug": "intraday-macro-windows",
     "title": "Intraday Macros: Short Time Windows Inside Sessions",
     "part": "Part V - Time and Sessions",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {
@@ -3409,7 +3409,7 @@ export const allChapterMeta = [
     "slug": "entry-model-anatomy",
     "title": "What Is an Entry Model? Anatomy of a Setup",
     "part": "Part VII - Entry Models",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {
@@ -3417,7 +3417,7 @@ export const allChapterMeta = [
     "slug": "judas-swing",
     "title": "Judas Swing: The Fake Move Before the Real One",
     "part": "Part VII - Entry Models",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {
@@ -3425,7 +3425,7 @@ export const allChapterMeta = [
     "slug": "unicorn-model",
     "title": "Unicorn Model: Breaker and FVG Overlap",
     "part": "Part VII - Entry Models",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {

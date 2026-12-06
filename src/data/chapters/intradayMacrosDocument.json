@@ -1,0 +1,181 @@
+{
+  "h1": "Intraday Macros: Short Time Windows Inside Sessions",
+  "seoTitle": "ICT Macros: 20-Minute Intraday Time Windows & Schedule",
+  "metaDescription": "Complete America/New_York ICT macro windows guide: London, NY AM (09:50–10:10, 10:50–11:10), Lunch, and PM macros—plus Killzone vs. Macro rules.",
+  "quickAnswer": "ICT intraday macros are short 20- to 30-minute time windows (in DST-aware America/New_York time) inside broader trading sessions—such as 09:50–10:10 ET and 10:50–11:10 ET—used to monitor concentrated liquidity sweeps and Fair Value Gap displacement toward a pre-defined draw on liquidity.",
+  "takeaways": [
+    "Killzones define broad 2–3 hour session activity windows, whereas intraday macros isolate crisp 20–30 minute execution windows (often straddling the top of the hour from :50 to :10).",
+    "All macro timestamps must run on DST-aware America/New_York local time—covering London (02:33–03:00, 04:03–04:30), NY AM (08:50–09:10, 09:50–10:10, 10:50–11:10), Lunch (11:50–12:10), NY PM (13:10–13:40, 14:50–15:10), and Close (15:15–15:45).",
+    "Inside a macro, watch for one of three distinct behaviors: Expansion toward liquidity, Retracement/Reversal from a PD array, or quiet Consolidation requiring patience.",
+    "A macro window never creates directional bias on its own; without higher-timeframe context, a nearby liquidity pool, and clear displacement, every :50–:10 box is just clock noise."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "clock",
+      "title": "What Are Intraday Macros vs. Killzones?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "If Killzones tell you which 2- to 3-hour session window deserves your focus, intraday macros narrow that watch to brief 20- to 30-minute bursts around key institutional clock transitions."
+        },
+        {
+          "type": "paragraph",
+          "text": "Most New York macros follow a symmetrical 'ten-before to ten-after' pattern (XX:50–XX:10 America/New_York), spanning the top-of-hour transition when scheduled releases, hourly candle closes, and index equity rotations often cluster. Treat macros as observation lenses rather than mechanical trade triggers."
+        },
+        {
+          "type": "definition",
+          "name": "Intraday Macro Window",
+          "kind": "definition",
+          "text": "A pre-defined 20- to 30-minute clock interval in America/New_York local time inside a major trading session used to watch for short-term liquidity sweeps, displacement, or Fair Value Gap rebalancing toward a pre-selected higher-timeframe target."
+        },
+        {
+          "type": "callout",
+          "text": "A macro clock box does not supply directional bias. Always establish your dealing range, daily bias, and nearest resting liquidity pool before the macro window opens."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "calendar",
+      "title": "Complete America/New_York Intraday Macro Schedule",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Every standard ICT macro schedule uses New York local time (automatically adjusted for Daylight Saving Time). Keeping this single reference eliminates winter/summer offset errors across forex and US equity index futures."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Session Group", "Window (America/New_York)", "Duration", "Primary Market Focus"],
+            ["London Macro 1", "02:33 – 03:00 ET", "27 min", "Early London open liquidity sweep & daily wick check"],
+            ["London Macro 2", "04:03 – 04:30 ET", "27 min", "Late London continuation or pre-NY retracement"],
+            ["NY Premarket Macro", "08:50 – 09:10 ET", "20 min", "Bridges 08:30 macro news digestion into 09:00 hour"],
+            ["NY AM Macro 1", "09:50 – 10:10 ET", "20 min", "Spans 10:00 AM data (ISM/JOLTS) & post-open rotation"],
+            ["NY AM Macro 2", "10:50 – 11:10 ET", "20 min", "Late-morning Silver Bullet delivery / morning extreme"],
+            ["NY Lunch Macro", "11:50 – 12:10 ET", "20 min", "Midday liquidity sweep, consolidation, or noon pivot"],
+            ["NY PM Macro 1", "13:10 – 13:40 ET", "30 min", "Afternoon opening drive after lunch compression"],
+            ["NY PM Macro 2", "14:50 – 15:10 ET", "20 min", "Transition into final hour; pre-MOC positioning"],
+            ["Closing / MOC Macro", "15:15 – 15:45 ET", "30 min", "Final-hour settlement & closing imbalance repricing"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Index futures traders typically focus heavily on the 09:50–10:10, 10:50–11:10, and 15:15–15:45 ET windows, whereas FX traders also log the two London windows (02:33–03:00 and 04:03–04:30 ET)."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "activity",
+      "title": "Inside the XX:50–XX:10 20-Minute Anatomy",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When price enters a 20-minute NY macro cleanly aligned with higher-timeframe order flow, a compact two-step sequence often becomes visible on the 1-minute or 5-minute chart: first a quick probe into nearby resting stops or an unmitigated PD array, followed by sharp displacement leaving a Fair Value Gap."
+        },
+        {
+          "type": "formula",
+          "name": "Macro Observation Sequence",
+          "kind": "heuristic",
+          "text": "Pre-Macro Context (HTF Bias + Nearest BSL/SSL) -> Inside Window (Sweep or PD Array Touch) -> Displacement + 1m/5m FVG -> Exit / Manage Before Next Session Transition."
+        },
+        {
+          "type": "paragraph",
+          "text": "Crucially, not every 20-minute window produces a clean sweep-and-displacement setup. Comparing Expansion, Retracement, and Consolidation outcomes keeps you from forcing entries inside quiet hours."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "sliders",
+      "title": "Live New York Macro Finder & Session Window Tracker",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Because macro windows are brief, checking the exact clock minutes before entering prevents clicking just as a window closes or during dead midday chop."
+        },
+        {
+          "type": "paragraph",
+          "text": "Enter any America/New_York timestamp below to check whether you are currently inside an active macro window, how many minutes remain, or how long until the next scheduled macro opens."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "compass",
+      "title": "Expansion, Retracement, and Consolidation Macros",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Even when higher-timeframe bias is clear, individual macro windows behave in three distinct ways. Misreading a Consolidation Macro as an Expansion Macro is one of the fastest ways to suffer stop-outs on 1-minute charts."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Macro Behavior", "What Appears on 1m / 5m", "Correct Action"],
+            ["Expansion Macro", "Clean sweep of minor high/low + rapid displacement away from open", "Execute FVG retracement or break-away aligned with HTF draw"],
+            ["Retracement / Reversal Macro", "Pullback into HTF PD array (or sweep of session extreme) that shifts structure", "Wait for displacement back toward primary session trend or reversal target"],
+            ["Consolidation Macro", "Tight overlapping candles with zero follow-through inside a narrow band", "Stand aside—never manufacture urgency; wait for the next macro window"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "trending-up",
+      "title": "Integrating Macros With Economic Releases & Silver Bullet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Notice how the 09:50–10:10 ET NY AM macro wraps directly around 10:00 AM scheduled economic data (ISM, JOLTS, consumer confidence) and immediately precedes the 10:00–11:00 ET Morning Silver Bullet hour. Similarly, the 10:50–11:10 ET macro bridges the end of Morning Silver Bullet into the pre-lunch transition."
+        },
+        {
+          "type": "paragraph",
+          "text": "On days with 14:00 ET FOMC decisions, midday and early-PM macros frequently stay compressed until the official statement drops—proving that macro calendar events always outrank generic clock boxes."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "shield-alert",
+      "title": "Macro-Clock Traps & Audit Checklist",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "If you review only screenshots of explosive 09:50–10:10 ET moves, macros look magical. An honest journal logs every single scheduled window across at least 20 consecutive sessions—recording dull consolidation windows and failed sweeps alongside clean winners."
+        },
+        {
+          "type": "callout",
+          "text": "Never enter blindly at :50 just because a macro clock started. Require a pre-defined draw on liquidity, a sweep or PD array touch, and visible displacement before risking capital."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What are ICT intraday macros?",
+      "answer": "ICT intraday macros are short 20- to 30-minute time windows in America/New_York local time (such as 09:50–10:10 ET and 10:50–11:10 ET) inside larger sessions where traders monitor for concentrated liquidity sweeps, displacement, and Fair Value Gap delivery."
+    },
+    {
+      "question": "What is the difference between a Killzone and an ICT Macro?",
+      "answer": "A Killzone is a broad 2- to 3-hour session window (such as London 02:00–05:00 ET or NY AM 08:30–11:00 ET), while a Macro is a tight 20- to 30-minute sub-window inside that session."
+    },
+    {
+      "question": "What are the most popular New York AM macro times?",
+      "answer": "Traders most commonly track 08:50–09:10 ET (premarket/09:00 shift), 09:50–10:10 ET (spanning 10:00 AM data and post-equity-open momentum), and 10:50–11:10 ET (late-morning delivery)."
+    },
+    {
+      "question": "Why are most New York macros structured from :50 to :10?",
+      "answer": "The 20-minute XX:50–XX:10 span straddles the top of the hour, capturing hourly candle close transitions, scheduled 10:00 AM economic releases, and short-term order-flow rotations."
+    },
+    {
+      "question": "Does a macro window tell you whether to buy or sell?",
+      "answer": "No. A macro only tells you when to look closely. Directional bias must come beforehand from higher-timeframe structure, dealing ranges, and nearby buy-side or sell-side liquidity."
+    },
+    {
+      "question": "Should you trade every single macro window in a day?",
+      "answer": "No. Many windows—especially Lunch (11:50–12:10 ET) or pre-FOMC windows—print tight consolidation with no clear setup. Stand aside whenever sweep and displacement criteria are absent."
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "h1": "Time and Price: Quadrants and Octants",
+  "seoTitle": "ICT Time & Price Grids: Quadrants (25/50/75) & Octants",
+  "metaDescription": "Divide dealing ranges into quadrants (25%, 50%, 75%) and octants (12.5% steps), compute body vs. wick CE, and pair grids with declared time windows.",
+  "quickAnswer": "An ICT price grid divides a chosen dealing range [L, H] into quadrants (0.25, 0.50, 0.75) and octants (0.125 increments) via L + f(H − L), while a time grid marks declared observation windows beside it—helping audit where and when price reacts without turning every grid line into a guaranteed reversal.",
+  "takeaways": [
+    "Always select the exact interval before dividing it: a full dealing range, an opening gap, a candle body, and an individual wick produce completely different midpoints (CE).",
+    "Use L + f(H − L) for reproducible fractions—on a 100–140 range (width 40), quarters sit at 110, 120, and 130, and intermediate octants sit at 105, 115, 125, and 135.",
+    "Changing the range anchor changes classification without moving price: 132 sits in the upper quarter of 100–140 yet sits below equilibrium in 100–180.",
+    "Add time windows only after price anchors are declared beforehand, and avoid overcrowding charts with so many lines that accidental alignment looks like confluence."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "What are ICT time and price grids?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A price grid divides a selected interval into reproducible fractions; a time grid marks declared observation windows. Together they help answer where and when an event occurs. They do not reveal why it occurs. A quadrant is one quarter and an octant one eighth of the chosen range. The word algorithmic in this framework is an interpretation, not independent evidence that a specific program must turn at every line."
+        },
+        {
+          "type": "definition",
+          "name": "Quadrants and Octants",
+          "kind": "definition",
+          "text": "Quadrants divide a dealing range into four equal 25% bands (0.25, 0.50 Equilibrium, 0.75). Octants divide the same range into eight equal 12.5% bands (adding 0.125, 0.375, 0.625, and 0.875) to evaluate shallower or deeper reactions."
+        },
+        {
+          "type": "callout",
+          "text": "Choose the reference interval before subdividing it: a full dealing range, an opening gap, a candle body, or an isolated wick represent distinct measurements."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "sliders",
+      "title": "How to study ICT time and price grids step by step",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Choose the reference before subdividing it: a full dealing range, an opening gap, a daily body or a particular wick are different intervals. For low L and high H, level f is L + f(H − L). Mark f = 0.25, 0.5 and 0.75, then add eighths only if they answer a specific question. Place the actual session clock beside the grid. Never use the final daily high and low to justify a morning decision before those extremes existed."
+        },
+        {
+          "type": "formula",
+          "name": "Grid Level Formula",
+          "kind": "formula",
+          "text": "Level(f) = L + f × (H − L), where f ∈ {0.25, 0.50, 0.75} defines Quadrants and f ∈ {0.125, 0.250, 0.375, 0.500, 0.625, 0.750, 0.875} defines Octants."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Fraction (f)", "Division Type", "100–140 Range Value", "Structural Interpretation"],
+            ["0.000 (0%)", "Range Low (L)", "100", "Discount boundary / external reference low"],
+            ["0.125 (12.5%)", "Lower Octant 1", "105", "Deep discount boundary near range bottom"],
+            ["0.250 (25%)", "Lower Quadrant (Q1)", "110", "Lower quartile threshold inside discount"],
+            ["0.375 (37.5%)", "Lower Octant 3", "115", "Discount inner step approaching midpoint"],
+            ["0.500 (50%)", "Equilibrium (CE / Q2)", "120", "Arithmetic midpoint separating discount & premium"],
+            ["0.625 (62.5%)", "Upper Octant 5", "125", "Inner premium step (overlaps FVG 124–126 example)"],
+            ["0.750 (75%)", "Upper Quadrant (Q3)", "130", "Upper quartile threshold inside premium"],
+            ["0.875 (87.5%)", "Upper Octant 7", "135", "Deep premium step near range top"],
+            ["1.000 (100%)", "Range High (H)", "140", "Premium boundary / external reference high"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For 100–140, range width is 40. The quarter levels are 110, 120 and 130. The intermediate eighths are 105, 115, 125 and 135. Writing the numbers once makes the grid easy to audit. If a selected FVG spans 124–126, it overlaps the 125 octant. That is a geometric overlap, not an independent confirmation of a trade. Record the gap’s actual formation and wider context next, using the same boundaries whether the later reaction succeeds or fails."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "compass",
+      "title": "ICT time and price grids: a worked example",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For 100–140, each octant is 5: the upper-quarter boundary is 130 and midpoint is 120. Price 132 sits in the upper quarter. Change the selected interval to 100–180 and the same 132 lies below its 140 midpoint. Price did not change; the reference did. Separately, an upper wick from body edge 128 to high 140 has midpoint 134, not the full-candle midpoint of 120. Those are two different CE questions."
+        },
+        {
+          "type": "paragraph",
+          "text": "Never shift range endpoints after seeing the result just to make an entry look like deep discount or deep premium."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "activity",
+      "title": "A body, a wick and a full candle are different intervals",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Take a candle with open 112, close 128, low 100 and high 140. The body interval is 112–128 with midpoint 120. The upper wick is 128–140 with midpoint 134. The lower wick is 100–112 with midpoint 106. The full high–low interval is 100–140 with midpoint 120. Two midpoints happen to coincide here, but their definitions differ. Label the interval whenever using CE so another reader knows whether the observation concerns a body, a wick or the whole range."
+        },
+        {
+          "type": "callout",
+          "text": "Always label the interval whenever reporting a 50% CE test so another reader immediately knows whether you measured a wick midpoint, a body midpoint, or the full candle range."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "sliders",
+      "title": "Work the quarter and eighth calculations",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the live grid calculator below to verify exact quadrant and octant prices via L + f(H − L), inspect where a test price lands relative to 50% equilibrium, and compute separate midpoints for full range, body, upper wick, and lower wick."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "clock",
+      "title": "Add time only after the price reference is clear",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A price touch at 09:45 and the same price touch at 15:45 occur at different points in the session. A time grid helps keep those observations separate. Before replay, state which window is being examined and whether the price level was available beforehand. Then log all qualifying touches in that window. Counting only the touch nearest a profitable reversal makes an apparently precise time-and-price combination from hindsight. Start with one range and one window; add complexity only when the extra distinction can be explained."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "shield-alert",
+      "title": "When the ICT time and price grids interpretation fails",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Compare a body close that respects a selected wick midpoint with a wick that crosses it but closes back. Keep the same anchors while making the comparison. More grid lines create more opportunities for accidental alignment; they are not automatically stronger confluence. Choosing which range deserves attention and how much proximity counts as overlap remains discretionary. A useful diagram names those choices and allows the opposite outcome."
+        },
+        {
+          "type": "paragraph",
+          "text": "Adding dozens of octants, sub-octants, and gap midpoints guarantees that almost every bounce lands near some line by pure geometry. Start with one clear dealing range and one session window, adding finer fractions only when they answer a specific documented question."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is an ICT price octant?",
+      "answer": "One eighth of the explicitly selected price interval."
+    },
+    {
+      "question": "How is a grid level calculated?",
+      "answer": "Use L + f(H − L), with f expressing the chosen fraction."
+    },
+    {
+      "question": "Is premium an absolute price label?",
+      "answer": "No. It depends on the range whose midpoint is being used."
+    },
+    {
+      "question": "Should every chart have eight lines?",
+      "answer": "No. Add subdivisions only when they answer a defined study question."
+    },
+    {
+      "question": "Does touching a grid line predict reversal?",
+      "answer": "No. Location and the later response must be evaluated separately."
+    },
+    {
+      "question": "How is a wick's Consequent Encroachment (CE) different from a body or full candle midpoint?",
+      "answer": "For a candle with Open 112, Close 128, Low 100, and High 140, the upper wick (128–140) has midpoint 134 and lower wick (100–112) has midpoint 106, whereas the body (112–128) and full candle (100–140) each have midpoint 120."
+    },
+    {
+      "question": "When should you place a time grid over a price grid?",
+      "answer": "Declare the pre-existing price anchors first, then add your fixed America/New_York session or macro window before price reaches the level—never use the end-of-day extreme to draw a morning grid."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "h1": "Candle Range Theory: Boundaries and Tests",
+  "seoTitle": "Candle Range Theory (CRT): Boundaries & Tests",
+  "metaDescription": "Study Candle Range Theory (CRT): mark completed reference highs, lows, and 50% equilibrium, separate sweeps from continuations, and audit replay.",
+  "quickAnswer": "Candle Range Theory (CRT) treats a single completed higher-timeframe candlestick—such as an H4 or Daily bar—as a self-contained dealing range with defined high, low, and 50% midpoint boundaries. Rather than guaranteeing mean-reversion toward the opposing extreme, CRT compares post-sweep closes back inside the range against continuation closes outside it.",
+  "takeaways": [
+    "Choose one completed reference candle, its timeframe, and its session convention upfront before logging any later breach of its high or low.",
+    "A candle closing back inside after purging an extreme differs fundamentally from a bar closing strongly outside the range—retain both continuation breakouts and no-entry cases in your sample.",
+    "Never mix distinct session containers: Asian range, London range, and Venom opening-range boundaries follow separate clocks and cannot share ambiguous definitions.",
+    "The 50% midpoint is strictly (High + Low) / 2—useful as an observational checkpoint, never an automatic rejection line or substitute for a completed three-candle Fair Value Gap."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "Reference Candles: A Descriptive Study",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Candle Range Theory is used here as a descriptive range-study exercise; a precise originating ICT lecture for the earlier named multi-session system has not been verified. Choose one completed candle, its timeframe and session, then save its high and low."
+        },
+        {
+          "type": "paragraph",
+          "text": "A later breach is an observation, not proof of intentional manipulation. Do not treat the Asian range, London range and 2025 Venom reference as interchangeable. Each requires its own interval and source; a session does not have to cross the entire prior range."
+        },
+        {
+          "type": "definition",
+          "name": "Reference Candle Dealing Range",
+          "kind": "definition",
+          "text": "Any closed candlestick defines an objective High (H), Low (L), and 50% Equilibrium ((H + L) / 2). Subsequent bars either accept outside that container or purge one boundary and re-enter the range."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "activity",
+      "title": "Sweep-and-Return vs. Outside-Close Continuation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In popular three-candle CRT templates, Candle 1 sets the reference range, Candle 2 briefly probes beyond Candle 1's high or low before closing back inside, and Candle 3 tests whether price delivers toward equilibrium or the opposing boundary."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["CRT Branch", "Candle 2 Behavior", "Lower-Timeframe Check", "Audit Requirement"],
+            ["Bullish Low-Sweep CRT", "Wick breaks C1 Low, body closes >= C1 Low", "Inspect discount FVG or MSS shift upward", "Log cases that stall at 50% midpoint or re-break low"],
+            ["Bearish High-Sweep CRT", "Wick breaks C1 High, body closes <= C1 High", "Inspect premium FVG or MSS shift downward", "Define exact invalidation above C2 sweep wick"],
+            ["Trend Expansion Close", "C2 body closes strongly outside C1 range", "Do not fade blindly into opposite range", "Keep failed-fade / trend days inside dataset"]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Critical Caution: A closed higher-timeframe candle never reveals intrabar order flow on its own—whether the wick formed before or after the midpoint test requires inspecting lower timeframes."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "clock",
+      "title": "Multi-Session Stacking and Equilibrium Targets",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "If you study consecutive sessions, keep a separate completed reference for each one. Do not mark a whole London session as completed at 08:30 New York while simultaneously defining that same session through a later time. State boundaries consistently."
+        },
+        {
+          "type": "paragraph",
+          "text": "The midpoint is the arithmetic average of the saved high and low. It is not a compulsory rejection, partial-exit level or source of a new FVG. A later completed FVG needs its own three-candle geometry."
+        },
+        {
+          "type": "formula",
+          "name": "CRT Midpoint & Range Location",
+          "kind": "formula",
+          "text": "Equilibrium = (C1_High + C1_Low) / 2; Normalized Location (%) = ((Price − C1_Low) / (C1_High − C1_Low)) × 100."
+        },
+        {
+          "type": "callout",
+          "tone": "level",
+          "text": "Boundary Integrity: Lock each session window in America/New_York time first so a developing London candle is never logged as completed before its actual closing bell."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "compass",
+      "title": "An Original Range-Replay Exercise",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For an original replay variation: select the completed reference candle, mark both extremes and midpoint, then advance one candle. Record any breach and your previously chosen return-inside rule. Only evaluate a subsequent entry if its separate conditions complete."
+        },
+        {
+          "type": "paragraph",
+          "text": "The opposite boundary is a hypothetical objective, not a guaranteed destination. Define expiry, invalidation and costs; retain continuations outside the range and no-entry cases. This exercise is not a verified mandatory ICT execution checklist."
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "Replay Rule: Record expiry timestamps and spread/commission assumptions before testing Candle 3 delivery so stalled middle-of-range bars do not get edited out afterward."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "sliders",
+      "title": "Live CRT Reference Candle & Midpoint Replay Calculator",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Enter a completed reference candle's high and low along with the next bar's extreme and close to compute 50% equilibrium, percentage range location, and whether Candle 2 qualifies as an inside-close sweep or an outside expansion."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "play",
+      "title": "Four-Step Blind Candle-Range Audit",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Follow a repeatable four-step sequence whenever auditing CRT setups across Daily, 4-Hour, or session bars, keeping entry-model triggers strictly separate from simple range labels."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "shield-alert",
+      "title": "Three CRT Hindsight Traps & Verification Checklist",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "CRT analysis becomes misleading when traders ignore intrabar OHLC ambiguity, swap session clocks mid-test, or erase outside-close trend bars from their review sample."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What does Candle Range Theory (CRT) mean?",
+      "answer": "CRT treats a completed higher-timeframe candlestick's high and low as a self-contained dealing range with a 50% equilibrium midpoint, observing how later candles sweep or break beyond those saved bounds."
+    },
+    {
+      "question": "Is Candle Range Theory a verified original ICT lecture system?",
+      "answer": "While grounded in general dealing-range and Power of Three concepts, CRT as a named multi-session system is used here as a descriptive range-study exercise rather than citing an unverified original lecture."
+    },
+    {
+      "question": "What separates a valid CRT sweep from a trend continuation breakout?",
+      "answer": "In a sweep-and-return branch, Candle 2 pierces Candle 1's high or low by wick yet closes its body back inside Candle 1's range; strong body closes outside point toward continuation rather than automatic mean reversion."
+    },
+    {
+      "question": "Is the 50% midpoint of a CRT candle also a Fair Value Gap?",
+      "answer": "No. The 50% midpoint is simply (High + Low) / 2 of the selected reference bar. A Fair Value Gap requires its own explicit three-candle non-overlapping wick geometry."
+    },
+    {
+      "question": "Why should Asian, London, and Venom ranges never be mixed carelessly?",
+      "answer": "Each session container covers different clock hours and volatility profiles; mixing incomplete London boundaries with finished 08:30 ET references creates lookahead bias."
+    },
+    {
+      "question": "Does a swept reference candle guarantee price will reach the opposite extreme?",
+      "answer": "No. The opposite extreme is strictly a conditional objective; traders must define expiry, stop invalidation beyond the sweep wick, and log stalled or continuation failures."
+    }
+  ]
+}

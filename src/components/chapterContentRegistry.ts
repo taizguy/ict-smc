@@ -25,7 +25,7 @@ export interface LoadedChapterModule {
 }
 
 export const REBUILT_CONTENT_CHAPTER_IDS = new Set([
-  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 19, 20, 22, 24, 25, 26, 33, 36, 39, 41, 42, 45, 48, 49, 50, 53, 55, 56, 57, 59, 60, 61, 66, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1021, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1038, 1039, 1052, 1057, 1059, 1064,
+  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 19, 20, 21, 22, 24, 25, 26, 27, 33, 36, 39, 40, 41, 42, 45, 48, 49, 50, 53, 54, 55, 56, 57, 59, 60, 61, 66, 67, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1021, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1038, 1039, 1049, 1050, 1052, 1057, 1059, 1063, 1064, 1065, 1066,
 ]);
 
 const registry = new Map<number, LoadedChapterModule>();
@@ -1544,6 +1544,286 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             interpretation: 'All five-day weekly profile templates, developing Mon–Wed equilibrium levels, and macro-calendar scenarios are falsifiable hypotheses evaluated without post-close look-ahead filtering.',
           },
           quizzes: mapQuiz(weeklyProfileQuizzes, 'wp-20-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 27: {
+        const [{ WeeklyProfilesContent, WeeklyProfilesRelatedLinks }, { weeklyProfilesDates, weeklyProfilesDocument, weeklyProfilesSources, weeklyProfilesQuizzes }] =
+          await Promise.all([
+            import('./WeeklyProfilesContent'),
+            import('../data/chapters/weeklyProfilesLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: WeeklyProfilesContent,
+          RelatedLinks: WeeklyProfilesRelatedLinks,
+          dates: weeklyProfilesDates,
+          tocSections: [
+            ...weeklyProfilesDocument.sections.map((sec, i) => ({
+              id: `27.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '27.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'weekly-profiles-faq' },
+          ],
+          quickAnswer: weeklyProfilesDocument.quickAnswer,
+          review: {
+            sources: weeklyProfilesSources,
+            interpretation: 'All 12 weekly profile templates (6 bullish, 6 bearish), worked 100–120 Wednesday branches, ATH limits, and TGIF pullbacks are falsifiable scenario hypotheses rather than deterministic weekday guarantees.',
+          },
+          quizzes: mapQuiz(weeklyProfilesQuizzes, 'wp12-27-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 21: {
+        const [{ DailyProfilesContent, DailyProfilesRelatedLinks }, { dailyProfilesDates, dailyProfilesDocument, dailyProfilesSources, dailyProfilesQuizzes }] =
+          await Promise.all([
+            import('./DailyProfilesContent'),
+            import('../data/chapters/dailyProfilesLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: DailyProfilesContent,
+          RelatedLinks: DailyProfilesRelatedLinks,
+          dates: dailyProfilesDates,
+          tocSections: [
+            ...dailyProfilesDocument.sections.map((sec, i) => ({
+              id: `21.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: sec.anchorId || `rr-section-${i}`,
+            })),
+            { id: '21.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'daily-profiles-faq' },
+          ],
+          quickAnswer: dailyProfilesDocument.quickAnswer,
+          review: {
+            sources: dailyProfilesSources,
+            interpretation: 'All PO3/AMD phases, 00:00 America/New_York Midnight Open filters, no-return trend days, and daily session archetypes are testable chart hypotheses without unverified 70% or 20%/38.2% claims.',
+          },
+          quizzes: mapQuiz(dailyProfilesQuizzes, 'dp-21-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 67: {
+        const [{ TimePriceGridsContent, TimePriceGridsRelatedLinks }, { timePriceGridsDates, timePriceGridsDocument, timePriceGridsSources, timePriceGridsQuizzes }] =
+          await Promise.all([
+            import('./TimePriceGridsContent'),
+            import('../data/chapters/timePriceGridsLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: TimePriceGridsContent,
+          RelatedLinks: TimePriceGridsRelatedLinks,
+          dates: timePriceGridsDates,
+          tocSections: [
+            ...timePriceGridsDocument.sections.map((sec, i) => ({
+              id: `67.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '67.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'time-price-grids-faq' },
+          ],
+          quickAnswer: timePriceGridsDocument.quickAnswer,
+          review: {
+            sources: timePriceGridsSources,
+            interpretation: 'All quadrant and octant fractions via L + f(H − L), candle body/wick CE intervals, and declared America/New_York windows are reproducible measurement conventions requiring pre-locked anchors.',
+          },
+          quizzes: mapQuiz(timePriceGridsQuizzes, 'tpg-67-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1049: {
+        const [{ QuarterlyTheoryContent, QuarterlyTheoryRelatedLinks }, { quarterlyTheoryDates, quarterlyTheoryDocument, quarterlyTheorySources, quarterlyTheoryQuizzes }] =
+          await Promise.all([
+            import('./QuarterlyTheoryContent'),
+            import('../data/chapters/quarterlyTheoryLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: QuarterlyTheoryContent,
+          RelatedLinks: QuarterlyTheoryRelatedLinks,
+          dates: quarterlyTheoryDates,
+          tocSections: [
+            ...quarterlyTheoryDocument.sections.map((sec, i) => ({
+              id: `1049.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1049.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'quarterly-theory-faq' },
+          ],
+          quickAnswer: quarterlyTheoryDocument.quickAnswer,
+          review: {
+            sources: quarterlyTheorySources,
+            interpretation: 'All Q1–Q4 fractal cycles, AMDX/XAMD classifications, True Open references, and multi-year seasonal curves are timing frameworks requiring live structure confirmation.',
+          },
+          quizzes: mapQuiz(quarterlyTheoryQuizzes, 'qt-1049-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1050: {
+        const [{ IntradayMacrosContent, IntradayMacrosRelatedLinks }, { intradayMacrosDates, intradayMacrosDocument, intradayMacrosSources, intradayMacrosQuizzes }] =
+          await Promise.all([
+            import('./IntradayMacrosContent'),
+            import('../data/chapters/intradayMacrosLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: IntradayMacrosContent,
+          RelatedLinks: IntradayMacrosRelatedLinks,
+          dates: intradayMacrosDates,
+          tocSections: [
+            ...intradayMacrosDocument.sections.map((sec, i) => ({
+              id: `1050.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1050.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'intraday-macros-faq' },
+          ],
+          quickAnswer: intradayMacrosDocument.quickAnswer,
+          review: {
+            sources: intradayMacrosSources,
+            interpretation: 'All America/New_York macro schedules, XX:50–XX:10 windows, and Expansion/Retracement/Consolidation classifications are timing filters that never generate standalone directional bias.',
+          },
+          quizzes: mapQuiz(intradayMacrosQuizzes, 'imw-1050-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 40: {
+        const [{ IntermarketYieldsContent, IntermarketYieldsRelatedLinks }, { intermarketYieldsDocument, intermarketYieldsDates, intermarketYieldsSources, intermarketYieldsQuizzes }] =
+          await Promise.all([
+            import('./IntermarketYieldsContent'),
+            import('../data/chapters/intermarketYieldsLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: IntermarketYieldsContent,
+          RelatedLinks: IntermarketYieldsRelatedLinks,
+          dates: intermarketYieldsDates,
+          tocSections: [
+            ...intermarketYieldsDocument.sections.map((sec, i) => ({
+              id: `40.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '40.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'intermarket-yields-faq' },
+          ],
+          quickAnswer: intermarketYieldsDocument.quickAnswer,
+          review: {
+            sources: intermarketYieldsSources,
+            interpretation: 'Bond yield correlations, SMT divergences, and DXY intermarket shifts provide contextual directional bias rather than standalone entry triggers.',
+          },
+          quizzes: mapQuiz(intermarketYieldsQuizzes, 'iy-40-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 54: {
+        const [{ CandleRangeTheoryContent, CandleRangeTheoryRelatedLinks }, { candleRangeTheoryDocument, candleRangeTheoryDates, candleRangeTheorySources, candleRangeTheoryQuizzes }] =
+          await Promise.all([
+            import('./CandleRangeTheoryContent'),
+            import('../data/chapters/candleRangeTheoryLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: CandleRangeTheoryContent,
+          RelatedLinks: CandleRangeTheoryRelatedLinks,
+          dates: candleRangeTheoryDates,
+          tocSections: [
+            ...candleRangeTheoryDocument.sections.map((sec, i) => ({
+              id: `54.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '54.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'candle-range-theory-faq' },
+          ],
+          quickAnswer: candleRangeTheoryDocument.quickAnswer,
+          review: {
+            sources: candleRangeTheorySources,
+            interpretation: 'Candle Range Theory (CRT) defines HTF Accumulation, Manipulation, and Distribution windows conceptually across sessions without claiming fixed strike-rate predictability.',
+          },
+          quizzes: mapQuiz(candleRangeTheoryQuizzes, 'crt-54-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1063: {
+        const [{ EntryModelAnatomyContent, EntryModelAnatomyRelatedLinks }, { entryModelAnatomyDocument, entryModelAnatomyDates, entryModelAnatomySources, entryModelAnatomyQuizzes }] =
+          await Promise.all([
+            import('./EntryModelAnatomyContent'),
+            import('../data/chapters/entryModelAnatomyLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: EntryModelAnatomyContent,
+          RelatedLinks: EntryModelAnatomyRelatedLinks,
+          dates: entryModelAnatomyDates,
+          tocSections: [
+            ...entryModelAnatomyDocument.sections.map((sec, i) => ({
+              id: `1063.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1063.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'entry-model-anatomy-faq' },
+          ],
+          quickAnswer: entryModelAnatomyDocument.quickAnswer,
+          review: {
+            sources: entryModelAnatomySources,
+            interpretation: 'The four-stage entry sequence (Sweep, Displacement, Shift, PD Array) organizes structural risk placement and invalidation boundaries without guaranteeing trade fills or profit targets.',
+          },
+          quizzes: mapQuiz(entryModelAnatomyQuizzes, 'ema-1063-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1065: {
+        const [{ JudasSwingContent, JudasSwingRelatedLinks }, { judasSwingDocument, judasSwingDates, judasSwingSources, judasSwingQuizzes }] =
+          await Promise.all([
+            import('./JudasSwingContent'),
+            import('../data/chapters/judasSwingLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: JudasSwingContent,
+          RelatedLinks: JudasSwingRelatedLinks,
+          dates: judasSwingDates,
+          tocSections: [
+            ...judasSwingDocument.sections.map((sec, i) => ({
+              id: `1065.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1065.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'judas-swing-faq' },
+          ],
+          quickAnswer: judasSwingDocument.quickAnswer,
+          review: {
+            sources: judasSwingSources,
+            interpretation: 'Judas Swing studies examine opening fakeouts around Midnight Open (00:00 NY) and 09:30 NY Killzones as session-context setups subject to strong-trend invalidation.',
+          },
+          quizzes: mapQuiz(judasSwingQuizzes, 'jsw-1065-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1066: {
+        const [{ UnicornModelContent, UnicornModelRelatedLinks }, { unicornModelDocument, unicornModelDates, unicornModelSources, unicornModelQuizzes }] =
+          await Promise.all([
+            import('./UnicornModelContent'),
+            import('../data/chapters/unicornModelLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: UnicornModelContent,
+          RelatedLinks: UnicornModelRelatedLinks,
+          dates: unicornModelDates,
+          tocSections: [
+            ...unicornModelDocument.sections.map((sec, i) => ({
+              id: `1066.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1066.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'unicorn-model-faq' },
+          ],
+          quickAnswer: unicornModelDocument.quickAnswer,
+          review: {
+            sources: unicornModelSources,
+            interpretation: 'Unicorn Model overlap conditions combine a Breaker Block and an intersecting Fair Value Gap strictly as defined execution geometry subject to HTF invalidation.',
+          },
+          quizzes: mapQuiz(unicornModelQuizzes, 'uni-1066-v1'),
         };
         registry.set(chapterId, mod);
         return mod;

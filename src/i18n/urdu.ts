@@ -52,6 +52,16 @@ import {firstPresentedFvgTranslations} from '../data/chapters/firstPresentedFvgT
 import {premarketRangeTranslations} from '../data/chapters/premarketRangeTranslations';
 import {openingGapsTranslations} from '../data/chapters/openingGapsTranslations';
 import {weeklyProfileTranslations} from '../data/chapters/weeklyProfileTranslations';
+import {weeklyProfilesTranslations} from '../data/chapters/weeklyProfilesTranslations';
+import {dailyProfilesTranslations} from '../data/chapters/dailyProfilesTranslations';
+import {timePriceGridsTranslations} from '../data/chapters/timePriceGridsTranslations';
+import {quarterlyTheoryTranslations} from '../data/chapters/quarterlyTheoryTranslations';
+import {intradayMacrosTranslations} from '../data/chapters/intradayMacrosTranslations';
+import {intermarketYieldsTranslations} from '../data/chapters/intermarketYieldsTranslations';
+import {candleRangeTheoryTranslations} from '../data/chapters/candleRangeTheoryTranslations';
+import {entryModelAnatomyTranslations} from '../data/chapters/entryModelAnatomyTranslations';
+import {judasSwingTranslations} from '../data/chapters/judasSwingTranslations';
+import {unicornModelTranslations} from '../data/chapters/unicornModelTranslations';
 import {priceMovementTranslations} from '../data/chapters/priceMovementTranslations';
 import {curriculumHubUrdu} from '../data/curriculumHubContent';
 import {curriculumPhase1Urdu} from '../data/curriculumPhase1Urdu';
@@ -440,6 +450,26 @@ Object.assign(urdu,Object.fromEntries(Object.entries(premarketRangeTranslations)
 Object.assign(urdu,Object.fromEntries(Object.entries(openingGapsTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu,Object.fromEntries(Object.entries(weeklyProfileTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(weeklyProfilesTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(dailyProfilesTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(timePriceGridsTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(quarterlyTheoryTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(intradayMacrosTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(intermarketYieldsTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(candleRangeTheoryTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(entryModelAnatomyTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(judasSwingTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(unicornModelTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu, {
   'Order Blocks: Boundaries and Mitigation': 'آرڈر بلاکس: حدود اور مٹیگیشن',

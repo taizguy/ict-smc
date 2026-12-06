@@ -1,0 +1,424 @@
+/* Chapter 49 (ID 1049) — Quarterly Theory and Seasonal Tendencies */
+.qt-document {
+  --qt-ink: var(--rr-ink);
+  --qt-muted: var(--rr-muted);
+  --qt-border: var(--rr-line);
+  --qt-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --qt-accent: #7c3aed;
+  --qt-cyan: #0891b2;
+  --qt-emerald: #059669;
+  --qt-crimson: #e11d48;
+  --qt-amber: #d97706;
+}
+
+html[data-theme='dark'] .qt-document {
+  --qt-accent: #a78bfa;
+  --qt-cyan: #22d3ee;
+  --qt-emerald: #34d399;
+  --qt-crimson: #fb7185;
+  --qt-amber: #fbbf24;
+}
+
+.qt-document h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .qt-document h2 {
+    font-size: 28px;
+  }
+}
+
+.qt-document h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+html:lang(ur) .qt-document h2,
+html:lang(ur) .qt-document h3 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.qt-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--qt-ink);
+}
+
+.qt-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--qt-accent) 13%, transparent);
+  color: var(--qt-accent);
+  flex-shrink: 0;
+}
+
+.qt-callout {
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid var(--qt-border);
+  border-inline-start: 4px solid var(--qt-amber);
+  background: var(--qt-surface);
+  margin-block: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--qt-ink);
+}
+
+.qt-toc {
+  margin-block: 1.5rem 2rem;
+  border: 1px solid var(--qt-border);
+  border-radius: 10px;
+  background: var(--qt-surface);
+}
+
+.qt-toc summary {
+  cursor: pointer;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--qt-ink);
+}
+
+.qt-toc-list {
+  margin: 0;
+  padding: 0.25rem 1.4rem 1.1rem 2.2rem;
+  display: grid;
+  gap: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+}
+
+.qt-toc-list a {
+  color: var(--qt-muted);
+  text-decoration: none;
+}
+
+.qt-toc-list a:hover {
+  color: var(--qt-accent);
+  text-decoration: underline;
+}
+
+.qt-table-wrap {
+  overflow-x: auto;
+  margin-block: 1.4rem;
+  border: 1px solid var(--qt-border);
+  border-radius: 10px;
+}
+
+.qt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.qt-table th,
+.qt-table td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--qt-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.qt-table th {
+  background: var(--qt-surface);
+  font-weight: 600;
+  color: var(--qt-ink);
+}
+
+.qt-card {
+  margin: 1.6rem 0;
+  padding: 1.15rem;
+  border-radius: 12px;
+  border: 1px solid var(--qt-border);
+  background: var(--qt-surface);
+}
+
+.qt-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.qt-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--qt-ink);
+}
+
+.qt-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--qt-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--qt-accent) 10%, transparent);
+  color: var(--qt-accent);
+}
+
+.qt-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.qt-svg text {
+  font-family: var(--font-sans);
+}
+
+.qt-svg text.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.qt-caption {
+  margin-top: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--qt-muted);
+}
+
+.qt-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.qt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--qt-muted);
+}
+
+.qt-field input,
+.qt-field select {
+  padding: 0.48rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--qt-border);
+  background: var(--rr-paper);
+  color: var(--qt-ink);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.qt-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.qt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--qt-border);
+  background: var(--rr-paper);
+  color: var(--qt-ink);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.reading-room .qt-document .qt-btn[aria-pressed='true'],
+.qt-btn[aria-pressed='true'],
+.qt-btn.active {
+  border-color: #6d28d9;
+  background: #6d28d9;
+  background-color: #6d28d9;
+  color: #ffffff;
+}
+
+.qt-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 0.85rem;
+}
+
+.qt-metric {
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--qt-border);
+  background: var(--rr-paper);
+}
+
+.qt-metric-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--qt-muted);
+}
+
+.qt-metric-val {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--qt-ink);
+}
+
+.qt-note {
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--qt-border);
+  background: var(--rr-paper);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--qt-ink);
+}
+
+.qt-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.qt-step-btn {
+  text-align: start;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--qt-border);
+  background: var(--rr-paper);
+  color: var(--qt-ink);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+}
+
+.qt-step-btn.active {
+  border-color: var(--qt-accent);
+  background: color-mix(in srgb, var(--qt-accent) 12%, transparent);
+}
+
+.qt-traps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.qt-trap-card {
+  padding: 0.8rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--qt-crimson) 32%, transparent);
+  background: color-mix(in srgb, var(--qt-crimson) 5%, var(--rr-paper));
+}
+
+.qt-trap-title {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--qt-crimson);
+  margin-bottom: 0.3rem;
+}
+
+.qt-trap-body {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--qt-ink);
+}
+
+.qt-check-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.qt-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--qt-border);
+  background: var(--rr-paper);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.qt-stage-wrap {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.qt-stage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.qt-stage-tab {
+  padding: 0.36rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--qt-border);
+  background: var(--rr-paper);
+  color: var(--qt-muted);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.qt-stage-tab.active {
+  border-color: var(--qt-accent);
+  color: var(--qt-accent);
+  background: color-mix(in srgb, var(--qt-accent) 11%, transparent);
+  font-weight: 600;
+}
+
+.qt-scene-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid var(--qt-border);
+  background: var(--rr-paper);
+}
+
+.qt-scene-svg text {
+  font-family: var(--font-sans);
+}
+
+.qt-scene-svg text.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

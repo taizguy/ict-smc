@@ -1,0 +1,162 @@
+{
+  "h1": "Judas Swing: The Fake Move Before the Real One",
+  "seoTitle": "ICT Judas Swing: Timing, Midnight Open & Strategy",
+  "metaDescription": "Master the ICT Judas Swing at London Open and NY AM using the 00:00 ET Midnight Open, Asian liquidity sweeps, MSS displacement, and breakout filters.",
+  "quickAnswer": "A Judas Swing is an early-session false excursion—most commonly during London Open (02:00–05:00 ET) or NY AM (08:30–10:00 ET)—that expands past the 00:00 America/New_York Midnight Open and Asian range boundary to sweep resting stops before reversing sharply with displacement into the true directional move. It requires MSS confirmation rather than blindly fading every opening breakout.",
+  "takeaways": [
+    "Anchor charts strictly to DST-aware America/New_York time: the 00:00 ET Midnight Open divides early session movement while Asian High/Low pools frame the opening trap zone.",
+    "Primary Judas Swing activity concentrates during the London Open Killzone (02:00–05:00 ET), with secondary excursions occurring around the 08:30 ET macro transition.",
+    "Never fade the first move blindly on open—require a sweep of Asian or Midnight liquidity followed by a quick reclaim back across Midnight Open and decisive MSS displacement.",
+    "Strong trend days expand cleanly beyond the Asian boundary without shifting back; if no MSS occurs within your window, accept a genuine trend breakout and stand aside from fading."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "compass",
+      "title": "What Is a Judas Swing Inside Daily Power of Three?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Inside ICT Daily Profiles and Power of Three (PO3), most sessions evolve through Accumulation, Manipulation, and Distribution. The Judas Swing corresponds directly to Manipulation—an opening surge engineered away from the intended daily objective to harvest resting stop orders and pull impatient breakout traders onto the wrong side."
+        },
+        {
+          "type": "paragraph",
+          "text": "In plain terms, the Judas Swing looks like an exciting breakout right as Europe or New York wakes up. Because overnight Asian consolidation leaves crisp equal highs and lows right above and below the 00:00 Midnight Open, pushing briefly past one side activates stop-losses and breakout buy/sell stops before structure reverses."
+        },
+        {
+          "type": "definition",
+          "name": "Judas Swing Convention",
+          "kind": "definition",
+          "text": "An opening liquidity excursion during London Open (02:00–05:00 ET) or NY AM (08:30–10:00 ET) that pierces an Asian boundary opposite the higher-timeframe draw, sweeps stops, reclaims the 00:00 ET Midnight Open, and confirms via displacement MSS."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "clock",
+      "title": "Anchors & Timing: 00:00 Midnight Open, Asian Range & Session Windows",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Three chart ingredients frame every Judas Swing checklist before volatility picks up. All clock measurements must adjust automatically for Daylight Saving Time on America/New_York local time rather than staying fixed to EST year-round."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Reference Anchor", "America/New_York Window", "Bullish Judas Role", "Bearish Judas Role"],
+            ["00:00 Midnight Open", "00:00 ET Exact Bar Open", "Price dips below 00:00 then reclaims upward", "Price spikes above 00:00 then drops below"],
+            ["Asian Session Range", "Approx. 20:00–00:00 ET", "Asian Low swept to harvest sell stops (SSL)", "Asian High swept to harvest buy stops (BSL)"],
+            ["London Open Killzone", "02:00–05:00 ET (Primary)", "Prints classic manipulation low ahead of NY trend", "Prints classic manipulation high ahead of NY drop"],
+            ["NY AM Macro Open", "08:30–10:00 ET (Secondary)", "Secondary stop sweep below 08:30 / London base", "Secondary spike into BSL before NY selloff"]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "level",
+          "text": "Anchor Precision: Always mark both the 00:00 Midnight Open and the finished Asian High/Low before 02:00 ET—avoid redrawing Asian hours later when London has already printed."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "activity",
+      "title": "Judas Reversal vs. Genuine Trend Breakout (Never Fade Blindly)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A common mistake taught on social media is that the first move of London is always a lie. In reality, genuine trend days regularly break out of the Asian range and expand relentlessly in that same direction without ever returning to the Midnight Open."
+        },
+        {
+          "type": "paragraph",
+          "text": "Separation relies strictly on evidence rather than guessing. A genuine Judas Swing shows sharp rejection at higher-timeframe liquidity, swift reclaim back across the Midnight Open, and energetic Displacement breaking an internal swing high or low to form a Fair Value Gap."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Critical Safety Rule: Never place blind counter-trend limit orders simply because price tagged an Asian boundary at 02:30 ET—wait for confirmed MSS + Displacement so real trend breakouts never crush your stop."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "trending-up",
+      "title": "Worked Synthetic Comparison: Bullish vs. Bearish Judas Flows",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Suppose 00:00 Midnight Open prints at 110 and the Asian Range locks between 106 (Low) and 114 (High) inside a bullish higher-timeframe bias targeting 124. At 02:45 ET, price dives rapidly through 106 down to 103, sweeps sell stops, snaps back above 110, breaks internal high 112 with displacement, and leaves a discount FVG spanning 108–110."
+        },
+        {
+          "type": "formula",
+          "name": "Judas Validation Criterion",
+          "kind": "formula",
+          "text": "Valid Judas Entry = (HTF Bias Aligned) + (Asian Extremum Swept in Window) + (MSS + Displacement Back Toward Midnight Open) + (Retrace Into Resulting PD Array)."
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "Execution Check: Setting stop below the 103 manipulation wick while targeting the opposing 114 Asian High and 124 HTF pool aligns structural risk cleanly behind the sweep."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "sliders",
+      "title": "Live Judas Swing vs. Trend Breakout Classifier & Motion Study",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Step through the interactive candlestick stage below to compare Bullish London Judas, Bearish NY 08:30 Judas, and an Unconfirmed Trend Breakout—then test exact Midnight Open and Asian range coordinates in the live classifier."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "layers",
+      "title": "Four-Step Session Execution & Invalidation Sequence",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Follow one consistent four-step routine from pre-London mapping through post-London evaluation—accepting missed No-Return trend sessions rather than forcing reversals."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "shield-alert",
+      "title": "Three Judas Swing Traps & Verification Gates",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Review the three fastest ways traders turn a valid Judas concept into oversized losses—fading unshifted trends, fighting higher-timeframe draws, and trading dead post-Killzone hours."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is a Judas Swing in ICT trading?",
+      "answer": "A Judas Swing is an early-session false excursion—typically at London Open (02:00–05:00 ET) or NY AM (08:30–10:00 ET)—that sweeps overnight Asian range stops across the 00:00 ET Midnight Open before reversing into the day's primary directional leg."
+    },
+    {
+      "question": "What time does the classic London Judas Swing occur?",
+      "answer": "Most classic Judas Swings develop during the London Open Killzone between 02:00 and 05:00 America/New_York local time, with secondary opening manipulations appearing between 08:30 and 10:00 ET."
+    },
+    {
+      "question": "Should you always trade against the first London Open breakout?",
+      "answer": "No. On strong trend days, price breaks out of the Asian range and continues expanding without returning to Midnight Open. Always demand a liquidity sweep followed by clear MSS displacement before entering."
+    },
+    {
+      "question": "Why is the 00:00 ET Midnight Open critical to the Judas Swing?",
+      "answer": "The 00:00 ET Midnight Open serves as the daily reference anchor; bullish Judas setups aim to scoop liquidity below Midnight Open before rallying back above it, while bearish setups spike above before cracking downward."
+    },
+    {
+      "question": "Can a Judas Swing setup qualify inside a Bearish higher-timeframe bias?",
+      "answer": "Yes. In a bearish daily bias, London or NY spikes upward above the Asian High and 00:00 Open to trigger buy stops, shifts market structure downward with displacement, and leaves a bearish FVG for continuation shorts."
+    },
+    {
+      "question": "Where is the invalidation point for a confirmed Judas Swing trade?",
+      "answer": "Place protective stops strictly beyond the extreme wick forged during the Judas manipulation sweep; if price returns beyond that swept extreme after an MSS, the false-breakout premise is cancelled."
+    }
+  ]
+}

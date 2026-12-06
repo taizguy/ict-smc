@@ -1,0 +1,173 @@
+{
+  "h1": "Weekly Profiles: Scenarios and Limits",
+  "seoTitle": "12 ICT Weekly Profiles: Scenarios, Reversals & Limits",
+  "metaDescription": "Compare the 12 ICT weekly profiles (6 bullish, 6 bearish) as testable scenarios—covering Tuesday extremes, midweek reversals, ATHs, and Friday limits.",
+  "quickAnswer": "The '12 ICT weekly profiles' are six bullish and six bearish mirror templates for tracking how a week's extremes and expansions unfold across Monday through Friday. Treat them as competing scenarios updated as evidence arrives—never as guaranteed weekday scripts.",
+  "takeaways": [
+    "All 12 weekly profiles map onto 6 core mirror structures: Classic Tuesday Extreme, Wednesday Low/High, Wednesday Midweek Reversal, Consolidation Thursday Reversal, Consolidation Midweek Push, and Seek & Destroy.",
+    "At Monday's open, the final weekly high and low do not exist; update your active scenario only as Tuesday and Wednesday prove acceptance or rejection around prior extremes.",
+    "At all-time highs, the absence of prior chart resistance does not force a ceiling; similarly, TGIF-style Friday retracements are conditional rather than mandatory.",
+    "Never let a distant weekly target rescue an invalidated intraday trade—separate daily draws from weekly objectives with independent invalidation rules."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "What Do the 12 Weekly Profiles Actually Describe?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A weekly profile is a framework for comparing the location and sequence of a week’s extremes, expansions and retracements. It is not twelve guaranteed weekday scripts. Begin with completed higher-timeframe ranges, the current week opening gap and scheduled events. At Monday’s open, the final weekly high and low do not exist yet. Distinguish a provisional expectation from a completed descriptive label, and keep the alternative continuation or reversal scenario visible."
+        },
+        {
+          "type": "definition",
+          "name": "12 Weekly Profile Scenarios",
+          "kind": "definition",
+          "text": "Six bullish weekday delivery templates and their six exact bearish mirrors—each classifying when the weekly extreme is hypothesized to print (Tuesday, Wednesday, or Thursday), where midweek expansion runs, and when two-sided liquidity sweeps invalidate trend expectations."
+        },
+        {
+          "type": "callout",
+          "text": "The historical URL retains its legacy name for continuity; this lesson replaces deterministic twelve-profile predictions with evidence-based scenario evaluation."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "compass",
+      "title": "The 6 Bullish & 6 Bearish Scenario Pairings",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Every bullish weekly template has an inverted bearish twin. Grouping the twelve labels into six paired mechanics keeps study notes concise and forces you to inspect both sides of a developing week before committing to a narrative."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Scenario Pair (Bull / Bear)", "Early-Week Action (Mon–Tue)", "Mid-to-Late Week (Wed–Fri)", "Primary Falsification / Trap"],
+            ["1–2. Classic Tuesday Extreme", "Mon builds base; Tue sweeps into HTF PD array", "Wed–Thu expand toward opposite weekly liquidity", "Tue sweep continues straight through Wed without recovery"],
+            ["3–4. Wednesday Extreme (Extended)", "Mon–Tue consolidate or drift slowly against bias", "Wed sweeps Tue extreme and launches Thu–Fri run", "Assuming Mon–Tue slowness guarantees a Wed flip"],
+            ["5–6. Wednesday Midweek Reversal", "Mon–Tue rally or drop into major HTF pool", "Wed macro catalyst reverses direction into Fri", "Front-running a Wed reversal on Tuesday before structure shifts"],
+            ["7–8. Consolidation Thu Reversal", "Mon–Wed stay locked in tight balanced range", "Thu morning false breakout reverses sharply into Fri", "Trading Wed range breakouts as confirmed weekly trends"],
+            ["9–10. Consolidation Midweek Push", "Mon–Tue compress tightly around weekly open", "Wed–Thu release smoothly without deep trap wick", "Waiting forever for a deep Tue sweep that never arrives"],
+            ["11–12. Seek & Destroy (Bull/Bear/Chop)", "Repeated stop sweeps above Mon & Tue highs/lows", "Two-sided whipsaws persist into Thu–Fri", "Forcing trend targets during balanced stop-clearing weeks"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Notice how three of the six pairs depend on early consolidation before Wednesday or Thursday. Whenever high-impact macro news sits late in the week, early breakout assumptions frequently fail inside Seek & Destroy or pre-release compression."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "activity",
+      "title": "Worked Week: Updating the Thesis as Evidence Arrives",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Suppose the prior week spans 100–120 and the new week opens at 116. Monday trades 114–119. Tuesday exceeds 120, but Wednesday accepts back below it. A bearish scenario toward a selected lower reference can now be evaluated; Monday alone did not establish that path. In the contrast, Wednesday holds above 120 and continues to 124. Calling Tuesday the inevitable weekly high in both cases confuses a possible profile with knowledge of the outcome. Record the time when each scenario becomes plausible and the evidence that cancels it."
+        },
+        {
+          "type": "paragraph",
+          "text": "In this synthetic example, Tuesday's breakout above 120 generates two competing Wednesday branches: acceptance back below 120 favors testing lower references (116 open, 110 midpoint, or 100 prior low), whereas holding above 120 cancels the bearish reversal thesis."
+        },
+        {
+          "type": "formula",
+          "name": "Scenario Transition Rule",
+          "kind": "heuristic",
+          "text": "Hypothesis Active = Prior Reference Swept + Wednesday/Thursday Acceptance Inside (Reversal) OR Sustained Close Outside (Continuation); Record Exact Timestamp of Both Thesis Activation and Cancellation."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "sliders",
+      "title": "Testing Developing Weekly Scenarios Live",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To evaluate which of the six scenario pairs fits a live week without hindsight, feed your prior week's high and low, the current weekly open, and Tuesday/Wednesday's realized extremes into a structured diagnostic."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the live scenario evaluator below to test how breaking above 120 or dipping below 100 interacts with current Wednesday price acceptance—and notice when a conflicting intraday draw disagrees with the wider weekly target."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "trending-up",
+      "title": "All-Time Highs and the Limits of Friday Retracements",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "At an all-time high, there may be no previously traded high above price on that chart history. That absence does not create a ceiling or eliminate the possibility of continuation. A TGIF-style Friday retracement is conditional; do not force it because the calendar says Friday. Define the completed expansion you are measuring and the selected retracement reference. A strong directional week can extend into its close, while another can reverse before Friday. Neither outcome should be erased from the study."
+        },
+        {
+          "type": "callout",
+          "text": "Treat Friday pullbacks only after a documented Monday–Thursday expansion leg has swept a clear objective and shown lower-timeframe displacement back into the weekly range."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "calendar",
+      "title": "Separating Daily Draws From Weekly Objectives",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the weekly map to choose relevant objectives, then require a daily and intraday sequence for any separate setup. A weekly premium location does not authorise an immediate short. Journal the current quadrant, old extremes, NWOG, event calendar and the point that would invalidate the proposed path. Compare the same intraday model across different weekly conditions instead of mixing unrelated entries into one success rate. The historical URL retains its old name for continuity; this lesson replaces deterministic twelve-profile claims with evidence-based scenario work."
+        },
+        {
+          "type": "paragraph",
+          "text": "A weekly objective can remain relevant while a particular day moves in the opposite direction. For example, a proposed move toward 100 does not prevent an intraday return from 114 to 118. A short entry aimed at the weekly level needs a timeframe, holding rule, protective reference and costs consistent with that horizon. Do not use a distant weekly objective to rescue an invalidated intraday idea. Review the weekly narrative and each daily setup independently, then ask whether their alignment improved the defined sample."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the PD array lesson to define the range and the opening range lesson for intraday timing. Backtest Lab can help keep an intraday entry test separate from a hindsight weekly narrative."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "shield-alert",
+      "title": "Scenario Journal Discipline & Common Traps",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before calling any week a textbook Classic Expansion or Seek & Destroy sample, journal the current dealing-range quadrant, prior extremes, NWOG, scheduled event calendar, and the exact price point that would cancel the proposed path."
+        },
+        {
+          "type": "paragraph",
+          "text": "Review the weekly narrative and each daily setup independently. Compare how your Opening Range or PD array entry model performs across different weekly environments instead of blending unrelated trades into one undifferentiated average."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What are the 12 ICT weekly profiles?",
+      "answer": "They are six bullish weekly delivery archetypes and their six bearish mirror templates—covering Classic Tuesday extremes, Wednesday extremes, Wednesday Midweek Reversals, Consolidation Thursday Reversals, Consolidation Midweek pushes, and two-sided Seek & Destroy weeks."
+    },
+    {
+      "question": "Why should weekly profiles be treated as scenarios rather than fixed rules?",
+      "answer": "Because at Monday's open, Tuesday through Friday's bars do not exist yet. A sweep above prior resistance on Tuesday can either reject back inside for a reversal or accept higher and continue trending."
+    },
+    {
+      "question": "What happens to weekly profiles at all-time highs (ATH)?",
+      "answer": "At all-time highs, there are no left-side swing highs to act as automatic resistance. Price discovery can keep expanding upward for multiple sessions unless an actual structural shift and rejection occur."
+    },
+    {
+      "question": "Is a Friday TGIF retracement guaranteed after a strong Mon–Thu move?",
+      "answer": "No. A Friday retracement into the weekly range is strictly conditional on an exhausted expansion leg and local shift; strong trend weeks frequently consolidate or close right near their weekly extreme."
+    },
+    {
+      "question": "Can I hold an invalidated intraday trade because the weekly profile points the same way?",
+      "answer": "No. A weekly bias toward 100 never prevents a sharp intraday bounce from 114 to 118. Daily and intraday setups require their own timeframe-matched stop-loss and invalidation rules."
+    },
+    {
+      "question": "How do you recognize a Seek & Destroy weekly profile early?",
+      "answer": "Watch for tight early-week consolidation paired with repeated false breakouts above Monday highs and below Monday lows without sustained follow-through—especially ahead of late-week high-impact economic releases."
+    }
+  ]
+}

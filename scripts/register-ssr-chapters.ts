@@ -149,6 +149,26 @@ import { OpeningGapsContent, OpeningGapsRelatedLinks } from '../src/components/O
 import { openingGapsDates, openingGapsDocument } from '../src/data/chapters/openingGapsLesson';
 import { WeeklyProfileContent, WeeklyProfileRelatedLinks } from '../src/components/WeeklyProfileContent';
 import { weeklyProfileDates, weeklyProfileDocument } from '../src/data/chapters/weeklyProfileLesson';
+import { WeeklyProfilesContent, WeeklyProfilesRelatedLinks } from '../src/components/WeeklyProfilesContent';
+import { weeklyProfilesDates, weeklyProfilesDocument } from '../src/data/chapters/weeklyProfilesLesson';
+import { DailyProfilesContent, DailyProfilesRelatedLinks } from '../src/components/DailyProfilesContent';
+import { dailyProfilesDates, dailyProfilesDocument } from '../src/data/chapters/dailyProfilesLesson';
+import { TimePriceGridsContent, TimePriceGridsRelatedLinks } from '../src/components/TimePriceGridsContent';
+import { timePriceGridsDates, timePriceGridsDocument } from '../src/data/chapters/timePriceGridsLesson';
+import { QuarterlyTheoryContent, QuarterlyTheoryRelatedLinks } from '../src/components/QuarterlyTheoryContent';
+import { quarterlyTheoryDates, quarterlyTheoryDocument } from '../src/data/chapters/quarterlyTheoryLesson';
+import { IntradayMacrosContent, IntradayMacrosRelatedLinks } from '../src/components/IntradayMacrosContent';
+import { intradayMacrosDates, intradayMacrosDocument } from '../src/data/chapters/intradayMacrosLesson';
+import { IntermarketYieldsContent, IntermarketYieldsRelatedLinks } from '../src/components/IntermarketYieldsContent';
+import { intermarketYieldsDates, intermarketYieldsDocument } from '../src/data/chapters/intermarketYieldsLesson';
+import { CandleRangeTheoryContent, CandleRangeTheoryRelatedLinks } from '../src/components/CandleRangeTheoryContent';
+import { candleRangeTheoryDates, candleRangeTheoryDocument } from '../src/data/chapters/candleRangeTheoryLesson';
+import { EntryModelAnatomyContent, EntryModelAnatomyRelatedLinks } from '../src/components/EntryModelAnatomyContent';
+import { entryModelAnatomyDates, entryModelAnatomyDocument } from '../src/data/chapters/entryModelAnatomyLesson';
+import { JudasSwingContent, JudasSwingRelatedLinks } from '../src/components/JudasSwingContent';
+import { judasSwingDates, judasSwingDocument } from '../src/data/chapters/judasSwingLesson';
+import { UnicornModelContent, UnicornModelRelatedLinks } from '../src/components/UnicornModelContent';
+import { unicornModelDates, unicornModelDocument } from '../src/data/chapters/unicornModelLesson';
 
 registerLegacyChapterSupport({
   getChapter: (id) => textbookChapters.find((c) => c.id === id),
@@ -808,4 +828,154 @@ registerChapterModule(20, {
     { id: '20.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'weekly-profile-faq' },
   ],
   quickAnswer: weeklyProfileDocument.quickAnswer,
+});
+
+registerChapterModule(27, {
+  Content: WeeklyProfilesContent,
+  RelatedLinks: WeeklyProfilesRelatedLinks,
+  dates: weeklyProfilesDates,
+  tocSections: [
+    ...weeklyProfilesDocument.sections.map((sec, i) => ({
+      id: `27.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '27.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'weekly-profiles-faq' },
+  ],
+  quickAnswer: weeklyProfilesDocument.quickAnswer,
+});
+
+registerChapterModule(21, {
+  Content: DailyProfilesContent,
+  RelatedLinks: DailyProfilesRelatedLinks,
+  dates: dailyProfilesDates,
+  tocSections: [
+    ...dailyProfilesDocument.sections.map((sec, i) => ({
+      id: `21.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: sec.anchorId || `rr-section-${i}`,
+    })),
+    { id: '21.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'daily-profiles-faq' },
+  ],
+  quickAnswer: dailyProfilesDocument.quickAnswer,
+});
+
+registerChapterModule(67, {
+  Content: TimePriceGridsContent,
+  RelatedLinks: TimePriceGridsRelatedLinks,
+  dates: timePriceGridsDates,
+  tocSections: [
+    ...timePriceGridsDocument.sections.map((sec, i) => ({
+      id: `67.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '67.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'time-price-grids-faq' },
+  ],
+  quickAnswer: timePriceGridsDocument.quickAnswer,
+});
+
+registerChapterModule(1049, {
+  Content: QuarterlyTheoryContent,
+  RelatedLinks: QuarterlyTheoryRelatedLinks,
+  dates: quarterlyTheoryDates,
+  tocSections: [
+    ...quarterlyTheoryDocument.sections.map((sec, i) => ({
+      id: `1049.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1049.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'quarterly-theory-faq' },
+  ],
+  quickAnswer: quarterlyTheoryDocument.quickAnswer,
+});
+
+registerChapterModule(1050, {
+  Content: IntradayMacrosContent,
+  RelatedLinks: IntradayMacrosRelatedLinks,
+  dates: intradayMacrosDates,
+  tocSections: [
+    ...intradayMacrosDocument.sections.map((sec, i) => ({
+      id: `1050.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1050.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'intraday-macros-faq' },
+  ],
+  quickAnswer: intradayMacrosDocument.quickAnswer,
+});
+
+registerChapterModule(40, {
+  Content: IntermarketYieldsContent,
+  RelatedLinks: IntermarketYieldsRelatedLinks,
+  dates: intermarketYieldsDates,
+  tocSections: [
+    ...intermarketYieldsDocument.sections.map((sec, i) => ({
+      id: `40.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '40.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'intermarket-yields-faq' },
+  ],
+  quickAnswer: intermarketYieldsDocument.quickAnswer,
+});
+
+registerChapterModule(54, {
+  Content: CandleRangeTheoryContent,
+  RelatedLinks: CandleRangeTheoryRelatedLinks,
+  dates: candleRangeTheoryDates,
+  tocSections: [
+    ...candleRangeTheoryDocument.sections.map((sec, i) => ({
+      id: `54.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '54.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'candle-range-theory-faq' },
+  ],
+  quickAnswer: candleRangeTheoryDocument.quickAnswer,
+});
+
+registerChapterModule(1063, {
+  Content: EntryModelAnatomyContent,
+  RelatedLinks: EntryModelAnatomyRelatedLinks,
+  dates: entryModelAnatomyDates,
+  tocSections: [
+    ...entryModelAnatomyDocument.sections.map((sec, i) => ({
+      id: `1063.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1063.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'entry-model-anatomy-faq' },
+  ],
+  quickAnswer: entryModelAnatomyDocument.quickAnswer,
+});
+
+registerChapterModule(1065, {
+  Content: JudasSwingContent,
+  RelatedLinks: JudasSwingRelatedLinks,
+  dates: judasSwingDates,
+  tocSections: [
+    ...judasSwingDocument.sections.map((sec, i) => ({
+      id: `1065.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1065.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'judas-swing-faq' },
+  ],
+  quickAnswer: judasSwingDocument.quickAnswer,
+});
+
+registerChapterModule(1066, {
+  Content: UnicornModelContent,
+  RelatedLinks: UnicornModelRelatedLinks,
+  dates: unicornModelDates,
+  tocSections: [
+    ...unicornModelDocument.sections.map((sec, i) => ({
+      id: `1066.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1066.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'unicorn-model-faq' },
+  ],
+  quickAnswer: unicornModelDocument.quickAnswer,
 });

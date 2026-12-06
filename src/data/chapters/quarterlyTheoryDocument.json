@@ -1,0 +1,177 @@
+{
+  "h1": "Quarterly Theory and Seasonal Tendencies",
+  "seoTitle": "Quarterly Theory: AMDX, XAMD, True Opens & Cycles",
+  "metaDescription": "Master Quarterly Theory trading: fractal Q1–Q4 cycles from yearly to 90-minute blocks, AMDX vs. XAMD sequences, True Open anchors, and seasonal limits.",
+  "quickAnswer": "Quarterly Theory divides recurring market time cycles—Yearly, Monthly, Weekly, 6-Hour Sessions, and 90-Minute blocks—into four equal quarters (Q1–Q4) to track Accumulation, Manipulation, Distribution, and Reversal/Continuation (AMDX or XAMD) relative to each cycle's Q2 True Open.",
+  "takeaways": [
+    "Every time cycle splits into four equal quarters (Q1, Q2, Q3, Q4) anchored to DST-aware America/New_York time—from 3-month yearly quarters down to 90-minute and 22.5-minute intraday blocks.",
+    "In a standard AMDX sequence, Q1 accumulates, Q2 manipulates away from the True Open, Q3 distributes directionally, and Q4 continues or reverses; XAMD shifts that timing by placing X (expansion/reversal) in Q1.",
+    "The True Open marks the start of Q2 (e.g., 00:00 ET Daily, 07:30 ET in NY AM 06:00–12:00, Tuesday 00:00 ET Weekly, April 1 Yearly) rather than the start of Q1.",
+    "Quarterly SMT divergence and seasonal tendencies serve strictly as historical context and timing filters—never standalone guarantees without price displacement and liquidity confirmation."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "What Is Quarterly Theory in Trading?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quarterly Theory is a time-segmentation framework that divides any repeating calendar or trading session into four equal quarters: Q1, Q2, Q3, and Q4. Rather than watching random intraday bars, an analyst checks which quarter of the session, day, week, month, or year is currently active."
+        },
+        {
+          "type": "paragraph",
+          "text": "The idea adapts Power of Three (Accumulation, Manipulation, Distribution) onto fixed clock divisions in America/New_York time. Treat quarterly labels as an organizing map for timing hypotheses, not a deterministic promise that every Q2 must trap or every Q3 must trend."
+        },
+        {
+          "type": "definition",
+          "name": "Quarterly Cycle & True Open",
+          "kind": "definition",
+          "text": "A repeating four-part time block (Yearly, Monthly, Weekly, 6-Hour Session, 90-Minute, or 22.5-Minute) where Q2 opens at the cycle's 'True Open' reference price—used to test whether early movement is manipulation or expansion."
+        },
+        {
+          "type": "callout",
+          "text": "Always keep the chart clock set to DST-aware America/New_York so 6-hour session quarters (18:00, 00:00, 06:00, 12:00) stay aligned with futures and cash equity transitions year-round."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "compass",
+      "title": "The Fractal Four-Quarter Ladder (Yearly to 22.5-Minute)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Each macro quarter nests four smaller quarters inside it. Understanding this ladder prevents mixing a 90-minute intraday pullback with a multi-week seasonal shift."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Cycle Scale", "Q1 (Quarter 1)", "Q2 (True Open Anchor)", "Q3 (Primary Expansion)", "Q4 (X / Wrap)"],
+            ["Yearly (12 Months)", "Jan – Mar", "Apr – Jun (April Open)", "Jul – Sep", "Oct – Dec"],
+            ["Monthly (~4 Weeks)", "Week 1", "Week 2 (2nd Monday)", "Week 3", "Week 4"],
+            ["Weekly (4–5 Days)", "Monday", "Tuesday (Tue 00:00 ET)", "Wednesday", "Thursday (Fri wrap)"],
+            ["Daily 6h Sessions", "18:00–00:00 Asia", "00:00–06:00 London", "06:00–12:00 NY AM", "12:00–18:00 NY PM"],
+            ["90-Min (NY AM Example)", "06:00–07:30 ET", "07:30–09:00 ET", "09:00–10:30 ET", "10:30–12:00 ET"],
+            ["22.5-Min Micro", "00.0–22.5 min", "22.5–45.0 min", "45.0–67.5 min", "67.5–90.0 min"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Notice how the True Open repeatedly sits at the Q1-to-Q2 transition: April for the year, Second Monday for the month, Tuesday 00:00 ET for the week, 00:00 ET Midnight for the daily 6-hour sequence, and 07:30 ET inside the 06:00–12:00 NY AM block."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "activity",
+      "title": "AMDX vs. XAMD Sequences and the True Open",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cycles generally follow one of two rotational templates: AMDX (Accumulation -> Manipulation -> Distribution -> Continuation/Reversal) or XAMD (Early Expansion/Reversal -> Accumulation -> Manipulation -> Distribution)."
+        },
+        {
+          "type": "paragraph",
+          "text": "In AMDX, Q1 consolidates, Q2 sweeps liquidity away from the True Open, Q3 delivers the primary directional leg, and Q4 continues or reverses into the next block. In XAMD, an extended prior move or news catalyst uses Q1 as the continuation/reversal leg (X), delaying Accumulation to Q2, Manipulation to Q3, and Distribution to Q4."
+        },
+        {
+          "type": "formula",
+          "name": "Cycle Shift Rule",
+          "kind": "heuristic",
+          "text": "AMDX = Q1 Balance -> Q2 Sweep vs. True Open -> Q3 Delivery -> Q4 Wrap; XAMD = Q1 Spillover/Turn -> Q2 Balance -> Q3 Sweep -> Q4 Delivery. Identify which sequence is unfolding before forcing Q2 reversals."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "clock",
+      "title": "Live New York Quarterly Clock & True Open Lookup",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During an active New York morning session, checking both your 6-hour session quarter and your nested 90-minute quarter helps avoid entering right before a quarter boundary shifts."
+        },
+        {
+          "type": "paragraph",
+          "text": "Enter any America/New_York timestamp in the quarterly clock below to see the active 6-hour session quarter, 90-minute block, 22.5-minute micro-quarter, and True Open reference."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "trending-up",
+      "title": "Seasonal Tendencies: Historical Priors, Not Guarantees",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quarterly Theory pairs intraday cycles with macro seasonal tendencies—multi-year historical tendencies observed across asset classes such as equity index quarterly rebalancing, bond rollover windows, commodity harvest cycles, or summer vs. autumn FX volatility regimes."
+        },
+        {
+          "type": "paragraph",
+          "text": "A seasonal chart averages many past years into one composite curve. Any single year can invert that historical average completely due to interest-rate shocks, earnings surprises, or macro policy shifts. Treat seasonal tendencies strictly as background context requiring real-time market structure confirmation."
+        },
+        {
+          "type": "callout",
+          "text": "Before citing any seasonal tendency in a journal, state the instrument, exact multi-year window (e.g., 15-year or 20-year average), and how many individual years actually contradicted the composite curve."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "sliders",
+      "title": "Quarterly SMT Divergence & Multi-Timeframe Alignment",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Comparing correlated pairs (such as ES vs. NQ, or EUR/USD vs. GBP/USD) across the exact same quarterly clock boundary can reveal Quarterly SMT Divergence—where Asset A sweeps a Q1/Q2 high or low while Asset B fails to confirm."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the four-step alignment sequence below to connect macro context down to 90-minute and 22.5-minute execution checks without overfitting every minor swing."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "shield-alert",
+      "title": "Quarterly Overfitting Traps & Verification Checklist",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Because time can always be subdivided from 6 hours to 90 minutes to 22.5 minutes to 5.6 minutes, an analyst can easily invent a matching Q2 sweep after the fact by picking whichever timeframe looks neatest."
+        },
+        {
+          "type": "paragraph",
+          "text": "Freeze your primary cycle scale (for example, 6-hour sessions + 90-minute NY AM quarters) before the trading day begins, and log flat/choppy cycles honestly alongside textbook AMDX trends."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is Quarterly Theory in ICT and SMC trading?",
+      "answer": "Quarterly Theory divides repeating time cycles—Yearly, Monthly, Weekly, 6-hour Daily Sessions, and 90-minute intraday blocks—into four equal quarters (Q1–Q4) to evaluate Accumulation, Manipulation, Distribution, and Continuation/Reversal."
+    },
+    {
+      "question": "What is the difference between AMDX and XAMD?",
+      "answer": "In AMDX, Q1 consolidates, Q2 manipulates away from the True Open, Q3 distributes, and Q4 wraps or reverses. In XAMD, Q1 starts with expansion or reversal (X), shifting Accumulation to Q2, Manipulation to Q3, and Distribution to Q4."
+    },
+    {
+      "question": "What is the 'True Open' in Quarterly Theory?",
+      "answer": "The True Open is the opening price of Q2 in a cycle—such as 00:00 ET Midnight for the daily cycle, 07:30 ET for the NY AM 06:00–12:00 block, Tuesday 00:00 ET for the week, and April 1 for the year."
+    },
+    {
+      "question": "How do the 90-minute quarters inside New York AM work?",
+      "answer": "The 6-hour NY AM block (06:00–12:00 ET) splits into four 90-minute quarters: Q1 06:00–07:30, Q2 07:30–09:00 (True Open at 07:30), Q3 09:00–10:30, and Q4 10:30–12:00 ET."
+    },
+    {
+      "question": "Are seasonal tendencies reliable on their own for entries?",
+      "answer": "No. Seasonal tendencies summarize multi-year historical averages and individual years often deviate sharply; they should only serve as macro context paired with live structure and liquidity levels."
+    },
+    {
+      "question": "How does Quarterly SMT Divergence work?",
+      "answer": "When two correlated instruments cross the same Q2 or Q3 boundary and one sweeps a prior high or low while the peer fails to follow, that divergence flags potential relative strength or reversal—if confirmed by displacement."
+    }
+  ]
+}

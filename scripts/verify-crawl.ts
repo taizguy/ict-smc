@@ -103,7 +103,7 @@ for (const route of routes) {
   const nodes = graph.flatMap(g => g['@graph'] || [g]);
   if (!placeholder&&(route.path.startsWith('/learn/') || route.path.startsWith('/masood/lectures/'))) {
     const resource = nodes.find(n => n['@type'] === 'LearningResource');
-    check(resource?.author?.name === 'Muhammad Umer Ijaz', `Actual author missing: ${route.path}`);
+    check(resource?.author?.name === 'Umer', `Actual author missing: ${route.path}`);
     check(hasContentDisclaimer(html), `In-content disclaimer missing or incomplete: ${route.path}`);
     if (route.path.startsWith('/learn/')) check((html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || '').includes('<a href="/learn/'), `Context links missing: ${route.path}`);
     if (route.path.startsWith('/masood/lectures/')) check(html.includes('https://www.youtube.com/watch?v='), `Original source missing: ${route.path}`);

@@ -55,7 +55,7 @@ const routeTitles: Record<string, string> = {
   '/learn/order-blocks-ob-and-mitigation/': 'Order Blocks: Selection, Boundaries & Mitigation',
   '/learn/breaker-blocks-trading-failed-order-blocks/': 'Breaker Blocks: Trading Failed Order Blocks',
   '/': 'Learn ICT & Smart Money Concepts',
-  '/about/': 'About LearnSMC & Muhammad Umer Ijaz',
+  '/about/': 'About LearnSMC & Umer',
   '/contact/': 'Contact LearnSMC: Corrections & Support',
   '/terms/': 'Terms of Service & Acceptable Use',
   '/privacy/': 'Privacy & Cookie Policy',

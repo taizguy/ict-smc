@@ -20,7 +20,7 @@ for(const [index,locale] of (['en','ur'] as const).entries()){
  const blocks=nodes.filter(n=>n.tagName==='script'&&attr(n,'type')==='application/ld+json');assert.equal(blocks.length,1);
  const graph=JSON.parse(text(blocks[0]))['@graph'];assert.ok(graph&&graph.every((n:any)=>n['@type']));
  assert.deepEqual(graph.map((n:any)=>n['@type']).sort(),['BreadcrumbList','LearningResource','WebApplication','WebPage']);
- assert.equal(graph.find((n:any)=>n['@type']==='LearningResource').author.name,'Muhammad Umer Ijaz');
+ assert.equal(graph.find((n:any)=>n['@type']==='LearningResource').author.name,'Umer');
  assert.equal(graph.find((n:any)=>n['@type']==='WebPage').dateModified,'2026-11-02');
  assert.ok(!JSON.stringify(graph).includes('datePublished'));
  const crumb=nodes.find(n=>n.tagName==='nav'&&['Breadcrumbs','رہنمائی کا راستہ'].includes(attr(n,'aria-label')));

@@ -68,13 +68,13 @@ terms = {
  'Order': 'آرڈر', 'Orders': 'آرڈرز', 'Stop': 'اسٹاپ', 'Stops': 'اسٹاپس',
  'Long': 'لانگ (Long)', 'Short': 'شارٹ (Short)', 'Spread': 'اسپریڈ (Spread)',
  'Free Roam': 'آزادانہ مطالعہ (Free Roam)',
- 'LearnSMC': 'LearnSMC', 'Muhammad Umer Ijaz': 'محمد عمر اعجاز',
+ 'LearnSMC': 'LearnSMC', 'Umer': 'عمر',
  'Abdullah Masood': 'عبداللہ مسعود', 'Michael J. Huddleston': 'مائیکل جے ہڈلسٹن',
 }
 codes = 'ICT SMC PD FVG IFVG OB MSS BOS CHOCH SMT OTE PO3 BSL SSL NFP FOMC CFD CFDs NY ET UTC COT IPDA OHLC VWAP ATR USD XAUUSD NQ ES MNQ MES YMYL SEO GSC HTML RSS SVG PDF API MACD RSI ADR CISD RDRB ATH SL TP BE FX CRT AMD OSOK MMXM RR PNL EQH EQL HRLR LRLR NDOG NWOG NSOG'.split()
 for ambiguous in ['Long', 'Short', 'Order', 'Account', 'Stop', 'Stops']: terms.pop(ambiguous, None)
 terms.update({'Market Order':'مارکیٹ آرڈر (Market Order)', 'Limit Order':'لِمٹ آرڈر (Limit Order)', 'Stop Order':'اسٹاپ آرڈر (Stop Order)', 'Long Position':'لانگ پوزیشن (Long Position)', 'Short Position':'شارٹ پوزیشن (Short Position)', 'Trading Account':'ٹریڈنگ اکاؤنٹ (Trading Account)'})
-protected_terms = ['Execution', 'Entry', 'Leverage', 'Displacement', 'Drawdown', 'Bias', 'LearnSMC', 'Muhammad Umer Ijaz', 'Abdullah Masood']
+protected_terms = ['Execution', 'Entry', 'Leverage', 'Displacement', 'Drawdown', 'Bias', 'LearnSMC', 'Umer', 'Abdullah Masood']
 term_pattern = '|'.join(re.escape(term) for term in sorted(protected_terms, key=len, reverse=True))
 code_pattern = '|'.join(re.escape(code) for code in codes)
 for code in codes: terms[code] = code

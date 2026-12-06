@@ -68,6 +68,11 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
         const mod: LoadedChapterModule = {
           Content: SilverLessonContent,
           dates: silverLessonDates,
+          tocSections: silverLessonDocument.sections.map((sec, i) => ({
+            id: `1064.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: `rr-section-${i}`,
+          })),
           quickAnswer: silverLessonDocument.quickAnswer,
           review: { sources: silverLessonSources, interpretation: silverLessonInterpretation },
           reviewScope: silverLessonScope,
@@ -86,6 +91,11 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
         const mod: LoadedChapterModule = {
           Content: ({ staticOnly }) => BreakDocumentContent({ topic, staticOnly }),
           dates: breakDates,
+          tocSections: breakDocuments[topic].sections.map((sec, i) => ({
+            id: `${chapterId}.toc.${sec.number}`,
+            title: sec.title,
+            stableAnchor: `rr-section-${i}`,
+          })),
           quickAnswer: breakDocuments[topic].quickAnswer,
           review: { sources: breakSources, interpretation: breakInterpretation },
           reviewScope: breakReviewScope,

@@ -22,7 +22,7 @@ for language in ['en','ur']:
  dest=out/f'learnsmc-ict-smc-cheat-sheet-{language}.pdf'
  c=canvas.Canvas(str(dest),pagesize=A4,pageCompression=1)
  c.setTitle('ICT/SMC Glossary & Cheat Sheet - '+('Urdu' if rtl else 'English'))
- c.setAuthor('Muhammad Umer Ijaz / LearnSMC');c.setSubject('Original educational definitions, schematic diagrams and an observation checklist. Not investment advice.')
+ c.setAuthor('Umer / LearnSMC');c.setSubject('Original educational definitions, schematic diagrams and an observation checklist. Not investment advice.')
  def text(en):return ur.get(en,en) if rtl else en
  def shape(s):return get_display(arabic_reshaper.reshape(s),base_dir='R').replace('\u200e','') if rtl else s
  def draw(s,x,y,size=11,width=None,color=INK,bold=False,translate=True):
@@ -49,7 +49,7 @@ for language in ['en','ur']:
   c.setFont('Helvetica-Bold',12);c.setFillColor(GREEN);c.drawString(45,H-46,'LearnSMC')
   c.setFont('Helvetica',9);c.setFillColor(MUTED);c.drawRightString(W-45,H-46,'ICT / SMC  -  FREE REFERENCE')
   c.setStrokeColor(LINE);c.line(45,50,W-45,50)
-  c.setFont('Helvetica',8);c.setFillColor(MUTED);c.drawString(45,33,'Muhammad Umer Ijaz  |  learnsmc.xyz  |  20 Oct 2026')
+  c.setFont('Helvetica',8);c.setFillColor(MUTED);c.drawString(45,33,'Umer  |  learnsmc.xyz  |  20 Oct 2026')
   c.drawRightString(W-45,33,f'{n} / 4')
   draw(title,W-45 if rtl else 45,H-85,21,width=W-90,bold=True)
  def candle(x,y,o,cl,hi,lo,scale=1):

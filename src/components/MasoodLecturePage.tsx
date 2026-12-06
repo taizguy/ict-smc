@@ -26,7 +26,7 @@ export function MasoodLecturePage({ lecture }: { lecture: MasoodLecture }) {
     <header className="space-y-4">
       <h1 className="text-3xl font-semibold text-ink">{lectureTopic(lecture)}</h1>
       <p>{lecture.shortSummary}</p>
-      <p className="text-sm">Written study notes by <a className="underline" href="/about/#author">Muhammad Umer Ijaz</a>. Video source: Trader Abdullah Masood. These notes are independently published by LearnSMC.</p>
+      <p className="text-sm">Written study notes by <a className="underline" href="/about/#author">Umer</a>. Video source: Trader Abdullah Masood. These notes are independently published by LearnSMC.</p>
       <p className="text-sm">Video source: Trader Abdullah Masood on YouTube. Notes are independently written; the source educator is not the author or reviewer of these notes.</p>
     </header>
     <aside aria-label="Independent Student Study Archive" className="rounded-xl border border-ink/10 bg-surface-raised p-4 text-sm space-y-1">

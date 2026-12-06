@@ -300,7 +300,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
         {currentTab === 'about' && (
           <section id="author" className="space-y-6 text-sm leading-relaxed">
             <h2 className="text-2xl font-semibold">About LearnSMC and its author</h2>
-            <p>Muhammad Umer Ijaz writes and maintains the written lessons and study notes on LearnSMC. This is an independent educational project for studying ICT and Smart Money Concepts.</p>
+            <p>Umer writes and maintains the written lessons and study notes on LearnSMC. This is an independent educational project for studying ICT and Smart Money Concepts.</p>
             <ul className="flex flex-wrap gap-x-6 gap-y-2">{lessonAuthor.sameAs.map((url, index) => <li key={url}><a className="underline" href={url} rel="me">{index === 0 ? 'GitHub: taizguy' : 'X: @ChiefAnt_'}</a></li>)}</ul>
             <address className="not-italic break-words">
               <p><a className="underline" href={`mailto:${authorContact.email}`}>{authorContact.email}</a></p>
@@ -355,8 +355,8 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
 
                 <div className="bg-surface-raised border border-ink/[0.08] rounded-xl p-5 space-y-2 text-xs text-ink-secondary">
                   <h4 className="font-bold text-ink text-sm">Publisher contact</h4>
-                  <address className="not-italic"><p>Muhammad Umer Ijaz</p><p><a className="underline" href={`tel:${authorContact.telephone}`}>{authorContact.telephone}</a></p><p>{authorContact.streetAddress}, Daska, Pakistan</p></address>
-                  <p>Muhammad Umer Ijaz maintains this independent project. Responses depend on availability.</p>
+                  <address className="not-italic"><p>Umer</p><p><a className="underline" href={`tel:${authorContact.telephone}`}>{authorContact.telephone}</a></p><p>{authorContact.streetAddress}, Daska, Pakistan</p></address>
+                  <p>Umer maintains this independent project. Responses depend on availability.</p>
                   <p>Inquiries regarding chart interpretations, typo corrections, or technical bug reports are prioritized.</p>
                 </div>
               </div>

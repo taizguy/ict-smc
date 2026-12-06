@@ -17,7 +17,7 @@ export const authorProfileRevision = { iso: '2026-10-24', label: '24 October 202
 export const lessonAuthor = {
   '@type': 'Person',
   '@id': 'https://learnsmc.xyz/about/#author',
-  name: 'Muhammad Umer Ijaz',
+  name: 'Umer',
   url: 'https://learnsmc.xyz/about/',
   // Personal profiles confirmed by the publisher; these do not identify the organization.
   sameAs: ['https://github.com/taizguy', 'https://x.com/ChiefAnt_'],

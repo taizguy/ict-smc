@@ -337,3 +337,69 @@ html[data-theme='dark'] .m22-figure {
     animation: none;
   }
 }
+
+/* iOS Clarity rounded semantic tables for Chapter 69 (ICT 2022 Model) */
+.model-2022-document .fvg-table-scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  margin-block: 1.6rem;
+  border: 1px solid var(--rr-line, #cad5da);
+  border-radius: 12px;
+  background: var(--rr-paper, #ffffff);
+  box-shadow: 0 3px 14px color-mix(in srgb, var(--rr-ink, #1e2d3b) 5%, transparent);
+}
+
+.model-2022-document .fvg-table-scroll:focus-visible {
+  outline: 2px solid var(--rr-accent, #2453ef);
+  outline-offset: 3px;
+}
+
+.model-2022-document .fvg-table-scroll table {
+  width: 100%;
+  min-inline-size: 540px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font: 400 15px/1.75 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.model-2022-document .fvg-table-scroll :is(th, td) {
+  padding: 14px 18px;
+  border: 0;
+  border-bottom: 1px solid var(--rr-line, #cad5da);
+  text-align: start;
+  vertical-align: top;
+  color: var(--rr-ink, #1e2d3b);
+  background: var(--rr-paper, #ffffff);
+}
+
+.model-2022-document .fvg-table-scroll thead th {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--rr-muted, #51616b);
+  background: color-mix(in srgb, var(--rr-accent, #2453ef) 6%, var(--rr-paper, #ffffff));
+}
+
+.model-2022-document .fvg-table-scroll tbody th {
+  font-weight: 600;
+  color: var(--rr-accent, #2453ef);
+}
+
+.model-2022-document .fvg-table-scroll tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.model-2022-document .fvg-table-scroll tbody tr:hover > * {
+  background: color-mix(in srgb, var(--rr-accent, #2453ef) 6%, var(--rr-paper, #ffffff));
+}
+
+@media (max-width: 640px) {
+  .model-2022-document .fvg-table-scroll table {
+    font-size: 14px;
+  }
+  .model-2022-document .fvg-table-scroll :is(th, td) {
+    padding: 12px 14px;
+  }
+}

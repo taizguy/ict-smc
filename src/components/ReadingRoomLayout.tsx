@@ -20,6 +20,20 @@ export function ReadingRoomLayout({children,path:providedPath}:{children:ReactNo
  const drawer=useRef<HTMLElement>(null),opener=useRef<HTMLButtonElement>(null);
  const found=textbookChapters.filter(c=>matchesSearch(query,[c.title,c.part,...c.keyTerms],t));
  useEffect(()=>{setQuery('');setOpen(false);setFocus(false);},[path]);
+ useEffect(()=>{
+  const container=drawer.current;
+  if(!container)return;
+  const raf=requestAnimationFrame(()=>{
+   const active=container.querySelector<HTMLElement>('.rr-index-lesson[aria-current="page"]');
+   if(!active)return;
+   const cRect=container.getBoundingClientRect();
+   const aRect=active.getBoundingClientRect();
+   if(cRect.height===0||aRect.height===0)return;
+   const targetTop=container.scrollTop+(aRect.top-cRect.top)-(cRect.height-aRect.height)/2;
+   container.scrollTop=Math.max(0,targetTop);
+  });
+  return()=>cancelAnimationFrame(raf);
+ },[path,open]);
  useEffect(()=>{try{const saved=JSON.parse(localStorage.getItem('learnsmc_reading_preferences')||'{}');if(Number.isFinite(saved.size))setSize(Math.max(18,Math.min(26,saved.size)));if(typeof saved.wide==='boolean')setWide(saved.wide);}catch{}},[]);
  const saveSettings=(nextSize:number,nextWide:boolean)=>{setSize(nextSize);setWide(nextWide);try{localStorage.setItem('learnsmc_reading_preferences',JSON.stringify({size:nextSize,wide:nextWide}));}catch{}};
  useEffect(()=>{if(!open)return;const old=document.body.style.overflow;document.body.style.overflow='hidden';drawer.current?.querySelector<HTMLButtonElement>('button')?.focus();const keyboard=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false);if(e.key!=='Tab')return;const elements=Array.from(drawer.current?.querySelectorAll<HTMLElement>('a[href],button,input,summary')||[]).filter(el=>el.getClientRects().length>0);const first=elements[0],last=elements[elements.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}};document.addEventListener('keydown',keyboard);return()=>{document.body.style.overflow=old;document.removeEventListener('keydown',keyboard);opener.current?.focus();};},[open]);

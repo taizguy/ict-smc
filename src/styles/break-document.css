@@ -25,3 +25,14 @@
 @keyframes brPulse{0%,100%{opacity:.75;transform:scale(.95)}50%{opacity:1;transform:scale(1.14)}}
 @keyframes brDash{to{stroke-dashoffset:-24}}
 @media(prefers-reduced-motion:reduce){.br-node,.br-reference{animation:none}}
+
+/* iOS Clarity rounded semantic tables for Chapters 12 & 13 (BOS & CHoCH) */
+.break-document .fvg-table-scroll{max-inline-size:100%;overflow-x:auto;overscroll-behavior-inline:contain;margin-block:1.6rem;border:1px solid var(--br-line);border-radius:12px;background:var(--rr-paper);box-shadow:0 3px 14px color-mix(in srgb,var(--rr-ink) 5%,transparent)}
+.break-document .fvg-table-scroll:focus-visible{outline:2px solid var(--br-accent);outline-offset:3px}
+.break-document .fvg-table-scroll table{width:100%;min-inline-size:540px;border-collapse:separate;border-spacing:0;font:400 15px/1.75 var(--font-sans);font-variant-numeric:tabular-nums}
+.break-document .fvg-table-scroll :is(th,td){padding:14px 18px;border:0;border-bottom:1px solid var(--br-line);text-align:start;vertical-align:top;color:var(--rr-ink);background:var(--rr-paper)}
+.break-document .fvg-table-scroll thead th{font-size:13px;font-weight:600;line-height:1.6;color:var(--rr-muted);background:var(--br-wash)}
+.break-document .fvg-table-scroll tbody th{font-weight:600;color:var(--br-accent)}
+.break-document .fvg-table-scroll tbody tr:last-child>*{border-bottom:0}
+.break-document .fvg-table-scroll tbody tr:hover>*{background:color-mix(in srgb,var(--br-accent) 6%,var(--rr-paper))}
+@media(max-width:640px){.break-document .fvg-table-scroll table{font-size:14px}.break-document .fvg-table-scroll :is(th,td){padding:12px 14px}}

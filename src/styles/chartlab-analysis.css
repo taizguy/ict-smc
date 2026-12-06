@@ -1,11 +1,11 @@
-/* Chart Lab only: a chart-led analysis workspace. No other tools inherit this world. */
+/* Chart Lab only: aligned with LearnSMC Chapter Reading Room palette. */
 .wb-suite[data-workbench-tool=chartlab] {
-  --lab-accent: #155fd4;
-  --lab-ink: #202a36;
-  --lab-muted: #536170;
-  --lab-rule: #dce2e8;
-  --lab-soft: #f5f7fa;
-  --lab-selected: #eaf1fc;
+  --lab-accent: #086ac4;
+  --lab-ink: #253033;
+  --lab-muted: #5c6769;
+  --lab-rule: #d9ddd8;
+  --lab-soft: #f7f9fc;
+  --lab-selected: #e7efff;
   --wb-ink: var(--lab-ink);
   --wb-muted: var(--lab-muted);
   --wb-rule: var(--lab-rule);
@@ -23,12 +23,12 @@
   padding-inline: clamp(0px,1.2vw,20px);
 }
 html[data-theme=dark] .wb-suite[data-workbench-tool=chartlab] {
-  --lab-accent: #86baff;
-  --lab-ink: #edf1f6;
-  --lab-muted: #b2bdca;
-  --lab-rule: #373e48;
-  --lab-soft: #1d2229;
-  --lab-selected: #21334b;
+  --lab-accent: #55b7ff;
+  --lab-ink: #eceef2;
+  --lab-muted: #b7bfc9;
+  --lab-rule: #3b4149;
+  --lab-soft: #1d2025;
+  --lab-selected: #253b56;
 }
 .wb-suite[data-workbench-tool=chartlab] ::selection { background: var(--lab-selected); color: var(--lab-ink); }
 .wb-suite[data-workbench-tool=chartlab] .workbench-header {
@@ -425,3 +425,22 @@ html[dir=rtl] .wb-suite[data-workbench-tool=chartlab] :is(.chartlab-hub,.chartla
 .wb-suite[data-workbench-tool=chartlab] .chartlab-study-navigation a[rel=next] { grid-column:2; }
 @media(max-width:680px){.wb-suite[data-workbench-tool=chartlab]>.workbench-header{grid-template-columns:minmax(0,1fr);}.wb-suite[data-workbench-tool=chartlab]>.workbench-header>div{grid-column:1;grid-row:1;justify-content:space-between;}.wb-suite[data-workbench-tool=chartlab]>.workbench-header>h1{grid-column:1;grid-row:2;}.wb-suite[data-workbench-tool=chartlab] .chartlab-study-navigation a[rel=next]{grid-column:1;}}
 html body .wb-suite[data-workbench-tool=chartlab] .chartlab-hub .chartlab-search input#chartlab-search:focus-visible { outline:0!important; border:0!important; box-shadow:none!important; }
+
+/* Interactive Chart-Marking Drills section on Chart Lab Hub */
+.wb-suite[data-workbench-tool=chartlab] .chartlab-drills { display:flex; flex-direction:column; gap:20px; }
+.wb-suite[data-workbench-tool=chartlab] .chartlab-drills-header h2 { font-family:var(--font-editorial); font-size:1.75rem; font-weight:400; letter-spacing:-.02em; margin:0 0 6px; }
+.wb-suite[data-workbench-tool=chartlab] .chartlab-drills-header p { margin:0; color:var(--lab-muted); max-width:72ch; }
+.wb-suite[data-workbench-tool=chartlab] .chartlab-drills-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.wb-suite[data-workbench-tool=chartlab] .chartlab-drill-card { display:flex; flex-direction:column; gap:10px; padding:18px; border:1px solid var(--lab-rule); border-radius:12px; background:var(--lab-soft); text-decoration:none; color:var(--lab-ink); transition:border-color .16s ease,background-color .16s ease,transform .16s ease; }
+.wb-suite[data-workbench-tool=chartlab] .chartlab-drill-card:hover { border-color:var(--lab-accent); background:color-mix(in srgb,var(--lab-selected) 35%,var(--lab-soft)); transform:translateY(-2px); }
+.wb-suite[data-workbench-tool=chartlab] .chartlab-drill-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.wb-suite[data-workbench-tool=chartlab] .chartlab-drill-meta { font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-size:.75rem; color:var(--lab-muted); }
+.wb-suite[data-workbench-tool=chartlab] .chartlab-drill-tag { padding:2px 7px; border-radius:4px; background:var(--lab-selected); color:var(--lab-accent); font-size:.7rem; font-weight:700; white-space:nowrap; }
+.wb-suite[data-workbench-tool=chartlab] .chartlab-drill-card strong { font-size:1.05rem; line-height:1.35; }
+.wb-suite[data-workbench-tool=chartlab] .chartlab-drill-card p { margin:0; font-size:.875rem; line-height:1.55; color:var(--lab-muted); flex:1; }
+.wb-suite[data-workbench-tool=chartlab] .chartlab-drill-modes { font-size:.75rem; color:var(--lab-muted); border-top:1px solid var(--lab-rule); padding-top:8px; }
+.wb-suite[data-workbench-tool=chartlab] .chartlab-drill-cta { display:inline-flex; align-items:center; gap:6px; font-size:.875rem; font-weight:600; color:var(--lab-accent); text-decoration:underline; text-underline-offset:3px; }
+.wb-suite[data-workbench-tool=chartlab] .chartlab-drill-loading { padding:32px; border:1px solid var(--lab-rule); border-radius:8px; text-align:center; }
+@media(prefers-reduced-motion:reduce){ .wb-suite[data-workbench-tool=chartlab] .chartlab-drill-card:hover { transform:none; } }
+@media(max-width:1100px){ .wb-suite[data-workbench-tool=chartlab] .chartlab-drills-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px){ .wb-suite[data-workbench-tool=chartlab] .chartlab-drills-grid { grid-template-columns:minmax(0,1fr); } }

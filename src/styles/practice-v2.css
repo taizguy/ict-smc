@@ -1,0 +1,637 @@
+/* Pro Terminal UI for Practice V2 Chart Lab Drills — aligned with LearnSMC Chapter Palette */
+.pv2-terminal {
+  --pv2-paper: #ffffff;
+  --pv2-wash: #f7f9fc;
+  --pv2-ink: #253033;
+  --pv2-muted: #5c6769;
+  --pv2-line: #d9ddd8;
+  --pv2-accent: #086ac4;
+  --pv2-accent-wash: #e7efff;
+  --pv2-pass: #168767;
+  --pv2-pass-wash: #dbf3e9;
+  --pv2-near: #aa4e12;
+  --pv2-near-wash: #fff3e6;
+  --pv2-wrong: #d4535b;
+  --pv2-wrong-wash: #fdeced;
+  --pv2-tool: #64359a;
+  --pv2-tool-wash: #f0e6fa;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--pv2-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--pv2-paper);
+  color: var(--pv2-ink);
+  font-family: var(--font-sans);
+}
+
+html[data-theme='dark'] .pv2-terminal {
+  --pv2-paper: #151515;
+  --pv2-wash: #1d2025;
+  --pv2-ink: #eceef2;
+  --pv2-muted: #b7bfc9;
+  --pv2-line: #3b4149;
+  --pv2-accent: #55b7ff;
+  --pv2-accent-wash: #253b56;
+  --pv2-pass: #28b891;
+  --pv2-pass-wash: #1c3a31;
+  --pv2-near: #ffc28c;
+  --pv2-near-wash: #3e2a17;
+  --pv2-wrong: #e56b73;
+  --pv2-wrong-wash: #3f1f24;
+  --pv2-tool: #dfc3ff;
+  --pv2-tool-wash: #42304e;
+}
+
+/* Quick Scenario Switcher Strip */
+.pv2-drill-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--pv2-line);
+  background: var(--pv2-paper);
+}
+
+.pv2-switcher-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pv2-muted);
+  margin-inline-end: 4px;
+}
+
+.pv2-switch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--pv2-line);
+  background: transparent;
+  color: var(--pv2-muted);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.pv2-switch-pill:hover {
+  color: var(--pv2-accent);
+  background: var(--pv2-accent-wash);
+  border-color: var(--pv2-accent);
+}
+
+.pv2-switch-pill[aria-current='page'] {
+  color: var(--pv2-accent);
+  background: var(--pv2-accent-wash);
+  border-color: var(--pv2-accent);
+  font-weight: 650;
+}
+
+.pv2-switch-tf {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+/* Compact Top Terminal Bar */
+.pv2-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--pv2-line);
+  background: var(--pv2-wash);
+}
+
+.pv2-top-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  min-width: 0;
+  flex: 1 1 420px;
+}
+
+.pv2-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--pv2-accent-wash);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--pv2-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: filter 0.15s ease;
+}
+
+.pv2-back-link:hover {
+  filter: brightness(0.95);
+}
+
+.pv2-sep {
+  color: var(--pv2-muted);
+  font-size: 0.75rem;
+}
+
+.pv2-symbol-pill {
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--pv2-line);
+  background: var(--pv2-paper);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pv2-kind-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pv2-kind-badge.is-clean {
+  background: var(--pv2-accent-wash);
+  color: var(--pv2-accent);
+}
+
+.pv2-kind-badge.is-nuance {
+  background: var(--pv2-tool-wash);
+  color: var(--pv2-tool);
+}
+
+.pv2-kind-badge.is-trap {
+  background: var(--pv2-near-wash);
+  color: var(--pv2-near);
+}
+
+.pv2-kind-badge.is-selection {
+  background: var(--pv2-pass-wash);
+  color: var(--pv2-pass);
+}
+
+.pv2-kind-badge.is-historical {
+  background: #133b2e;
+  color: #7ee2b8;
+  border: 1px solid rgba(40, 184, 145, 0.45);
+}
+
+html:not([data-theme='dark']) .pv2-kind-badge.is-historical {
+  background: var(--pv2-pass-wash);
+  color: var(--pv2-pass);
+  border: 1px solid rgba(22, 135, 103, 0.35);
+}
+
+.pv2-task-line {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  min-width: 0;
+}
+
+.pv2-top-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pv2-counter {
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--pv2-line);
+  background: var(--pv2-paper);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pv2-board-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pv2-board-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  min-height: 32px !important;
+  padding: 2px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--pv2-line);
+  background: var(--pv2-paper);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem !important;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.wb-suite[data-workbench-tool=chartlab] .pv2-terminal button.pv2-board-pill[aria-current='step'] {
+  background: var(--pv2-accent-wash);
+  border-color: var(--pv2-accent);
+  color: var(--pv2-accent);
+}
+
+.wb-suite[data-workbench-tool=chartlab] .pv2-terminal button.pv2-board-pill.is-passed {
+  border-color: var(--pv2-pass);
+  color: var(--pv2-pass);
+}
+
+.pv2-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px !important;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--pv2-line);
+  background: var(--pv2-paper);
+  font-size: 0.8125rem !important;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.wb-suite[data-workbench-tool=chartlab] .pv2-terminal button.pv2-top-btn.is-nosetup[aria-pressed='true'] {
+  background: var(--pv2-near-wash);
+  border-color: var(--pv2-near);
+  color: var(--pv2-near);
+}
+
+.wb-suite[data-workbench-tool=chartlab] .pv2-terminal button.pv2-check-cta {
+  min-height: 34px !important;
+  padding: 5px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--pv2-accent);
+  background: var(--pv2-accent);
+  color: #ffffff;
+  font-size: 0.8125rem !important;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.15s ease, background-color 0.15s ease;
+}
+
+html[data-theme='dark'] .wb-suite[data-workbench-tool=chartlab] .pv2-terminal button.pv2-check-cta {
+  background: #55b7ff;
+  border-color: #55b7ff;
+  color: #071421;
+}
+
+.wb-suite[data-workbench-tool=chartlab] .pv2-terminal button.pv2-check-cta:hover:not(:disabled) {
+  background: #0559a8;
+  border-color: #0559a8;
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .wb-suite[data-workbench-tool=chartlab] .pv2-terminal button.pv2-check-cta:hover:not(:disabled) {
+  background: #7ac7ff;
+  border-color: #7ac7ff;
+  color: #071421;
+}
+
+.wb-suite[data-workbench-tool=chartlab] .pv2-terminal button.pv2-check-cta:disabled {
+  background: var(--pv2-accent);
+  color: #ffffff;
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+html[data-theme='dark'] .wb-suite[data-workbench-tool=chartlab] .pv2-terminal button.pv2-check-cta:disabled {
+  background: #55b7ff;
+  color: #071421;
+  opacity: 0.45;
+}
+
+/* Terminal Body: Slim Left Rail (~46px) + Full-Width Chart Stage */
+.pv2-stage-row {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: 500px;
+}
+
+.pv2-left-rail {
+  width: 46px;
+  flex: 0 0 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-inline-end: 1px solid var(--pv2-line);
+  background: var(--pv2-wash);
+}
+
+.pv2-rail-btn {
+  width: 36px;
+  height: 36px;
+  min-height: 36px !important;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--pv2-muted);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.wb-suite[data-workbench-tool=chartlab] .pv2-terminal button.pv2-rail-btn:hover:not(:disabled) {
+  background: var(--pv2-accent-wash);
+  color: var(--pv2-accent);
+}
+
+.wb-suite[data-workbench-tool=chartlab] .pv2-terminal button.pv2-rail-btn[aria-pressed='true'] {
+  background: var(--pv2-accent-wash);
+  border-color: var(--pv2-accent);
+  color: var(--pv2-accent);
+}
+
+.pv2-rail-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pv2-rail-sep {
+  width: 24px;
+  height: 1px;
+  background: var(--pv2-line);
+  margin: 4px 0;
+}
+
+/* Main Chart Viewport (~95% width) */
+.pv2-chart-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: clamp(500px, 68vh, 720px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.pv2-chart-host {
+  width: 100%;
+  height: 100%;
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+
+.pv2-chart-viewport[data-tool-mode='point'] .pv2-chart-host,
+.pv2-chart-viewport[data-tool-mode='box'] .pv2-chart-host,
+.pv2-chart-viewport[data-tool-mode='ray'] .pv2-chart-host {
+  cursor: crosshair;
+}
+
+.pv2-chart-viewport[data-tool-mode='pan'] .pv2-chart-host {
+  cursor: grab;
+}
+
+/* Floating Top-Left OHLC Crosshair Legend */
+.pv2-ohlc-legend {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--pv2-paper) 88%, transparent);
+  border: 1px solid var(--pv2-line);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+.pv2-legend-time {
+  color: var(--pv2-muted);
+}
+
+.pv2-magnet-pill {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--pv2-accent-wash);
+  color: var(--pv2-accent);
+  font-weight: 700;
+}
+
+.pv2-scale-actions {
+  position: absolute;
+  top: 10px;
+  right: 76px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pv2-fit-btn {
+  min-height: 26px !important;
+  padding: 2px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--pv2-line);
+  background: color-mix(in srgb, var(--pv2-paper) 92%, transparent);
+  font-size: 0.75rem !important;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Floating Bottom-Right Feedback Toast / Drawer (hidden while drawing) */
+@keyframes pv2-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pv2-feedback-drawer {
+  position: absolute;
+  right: 72px;
+  bottom: 36px;
+  z-index: 20;
+  width: min(390px, calc(100% - 92px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--pv2-line);
+  background: color-mix(in srgb, var(--pv2-paper) 96%, transparent);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  backdrop-filter: blur(8px);
+  animation: pv2-drawer-in 0.18s ease-out;
+}
+
+html[data-theme='dark'] .pv2-feedback-drawer {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+}
+
+.pv2-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pv2-drawer-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.pv2-drawer-close {
+  width: 28px;
+  height: 28px;
+  min-height: 28px !important;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid var(--pv2-line);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pv2-grade-card {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border-inline-start: 4px solid var(--pv2-line);
+}
+
+.pv2-grade-card.is-pass {
+  border-inline-start-color: var(--pv2-pass);
+  background: var(--pv2-pass-wash);
+}
+
+.pv2-grade-card.is-near_miss {
+  border-inline-start-color: var(--pv2-near);
+  background: var(--pv2-near-wash);
+}
+
+.pv2-grade-card.is-wrong {
+  border-inline-start-color: var(--pv2-wrong);
+  background: var(--pv2-wrong-wash);
+}
+
+.pv2-grade-card h3 {
+  margin: 0 0 4px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.pv2-grade-card p {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.pv2-hint-box {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px dashed var(--pv2-line);
+  background: var(--pv2-wash);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.pv2-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pv2-drawer-btn {
+  flex: 1 1 auto;
+  min-height: 34px !important;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--pv2-line);
+  background: var(--pv2-paper);
+  font-size: 0.8125rem !important;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.wb-suite[data-workbench-tool=chartlab] .pv2-terminal button.pv2-drawer-btn.is-primary {
+  background: var(--pv2-accent-wash);
+  border-color: var(--pv2-accent);
+  color: var(--pv2-accent);
+}
+
+.pv2-footer-note {
+  padding: 7px 12px;
+  border-top: 1px solid var(--pv2-line);
+  background: var(--pv2-wash);
+  font-size: 0.75rem;
+  color: var(--pv2-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pv2-loading,
+.pv2-error {
+  padding: 36px;
+  border: 1px solid var(--pv2-line);
+  border-radius: 10px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv2-terminal * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .pv2-chart-viewport {
+    height: 440px;
+  }
+  .pv2-feedback-drawer {
+    left: 54px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+  }
+}

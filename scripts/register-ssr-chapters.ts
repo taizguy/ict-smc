@@ -209,16 +209,36 @@ registerChapterWidgets({
   storyHeadings: chapterStoryHeadings,
 });
 
-registerChapterModule(1064, { Content: SilverLessonContent, dates: silverLessonDates, quickAnswer: silverLessonDocument.quickAnswer, reviewScope: silverLessonScope });
+registerChapterModule(1064, {
+  Content: SilverLessonContent,
+  dates: silverLessonDates,
+  tocSections: silverLessonDocument.sections.map((sec, i) => ({
+    id: `1064.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: `rr-section-${i}`,
+  })),
+  quickAnswer: silverLessonDocument.quickAnswer,
+  reviewScope: silverLessonScope,
+});
 registerChapterModule(9, {
   Content: (props) => createElement(BreakDocumentContent, { topic: 'bos', ...props }),
   dates: breakDates,
+  tocSections: breakDocuments.bos.sections.map((sec, i) => ({
+    id: `9.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: `rr-section-${i}`,
+  })),
   quickAnswer: breakDocuments.bos.quickAnswer,
   reviewScope: breakReviewScope,
 });
 registerChapterModule(10, {
   Content: (props) => createElement(BreakDocumentContent, { topic: 'choch', ...props }),
   dates: breakDates,
+  tocSections: breakDocuments.choch.sections.map((sec, i) => ({
+    id: `10.toc.${sec.number}`,
+    title: sec.title,
+    stableAnchor: `rr-section-${i}`,
+  })),
   quickAnswer: breakDocuments.choch.quickAnswer,
   reviewScope: breakReviewScope,
 });

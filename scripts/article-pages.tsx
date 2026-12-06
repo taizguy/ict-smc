@@ -32,7 +32,7 @@ export function articlePages(projectRoot: string, distDir: string): RouteMeta[] 
   const routes: RouteMeta[] = [{
     url: `${base}/articles/`, canonical: `${base}/articles/`, outputPath: 'articles/index.html',
     title: 'Illustrated Trading Articles: Psychology, Risk & Markets | LearnSMC',
-    description: 'Original illustrated essays about trading psychology, risk, ICT study methods, PD arrays, session timing and market data. Read thoughtful explanations by Muhammad Umer Ijaz.',
+    description: 'Original illustrated essays about trading psychology, risk, ICT study methods, PD arrays, session timing and market data. Read thoughtful explanations by Umer.',
     heading: 'Markets are complicated. Let’s draw them out.', subheading: 'Original illustrated trading essays', badge: 'Articles',
     bodyHtml: renderToStaticMarkup(<ArticlesView staticMode />),
     schemaJson: { '@type': 'CollectionPage', name: 'LearnSMC Articles', url: `${base}/articles/`, publisher, mainEntity: { '@type': 'ItemList', itemListElement: articles.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: base + articlePath(a), name: a.title })) } }

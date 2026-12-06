@@ -14,6 +14,7 @@ function find(c:Control):HTMLElement|undefined{
 export function deferPracticeEnhancement(load:()=>Promise<unknown>):boolean{
  const html=document.documentElement;
  if(html.dataset.deferPractice!=='true'||html.dataset.readingEnhancement!=='true')return false;
+ if(new URLSearchParams(window.location.search).has('drill'))return false;
  html.dataset.practiceEnhancement='waiting';
  let loading=false,pendingClick:Control|undefined,focused:Control|undefined;
  const edited=new Map<string,Control>();

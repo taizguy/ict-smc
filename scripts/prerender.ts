@@ -1999,11 +1999,11 @@ fs.writeFileSync(path.resolve(distDir, 'seo-manifest.json'), JSON.stringify(allR
 })), null, 2));
 
 // Optional AI orientation files, not a substitute for indexing or robots rules.
-const llms = '# LearnSMC\n\n> Independent ICT and Smart Money Concepts study notes by Muhammad Umer Ijaz. Education is not investment advice or proof of future performance.\n\n## Main sections\n\n' +
+const llms = '# LearnSMC\n\n> Independent ICT and Smart Money Concepts study notes by Umer. Education is not investment advice or proof of future performance.\n\n## Main sections\n\n' +
   ['/curriculum/', '/masood/', '/tools/glossary/', '/tools/compare/', '/about/', '/contact/', '/disclaimer/'].map(p => {
     const r = allRoutes.find(r => new URL(r.canonical).pathname === p)!;
     return `- [${r.heading}](${r.canonical}): ${r.description}`;
-  }).join('\n') + '\n\n## Attribution\n\nWritten notes: Muhammad Umer Ijaz. Linked videos retain their original authorship; linking does not imply endorsement or review. Canonical HTML pages are the primary source.\n';
+  }).join('\n') + '\n\n## Attribution\n\nWritten notes: Umer. Linked videos retain their original authorship; linking does not imply endorsement or review. Canonical HTML pages are the primary source.\n';
 fs.writeFileSync(path.join(distDir, 'llms.txt'), llms);
 fs.writeFileSync(path.join(distDir, 'llms-full.txt'), llms + '\n## Published page directory\n\n' + allRoutes.filter(r => !r.isNoindex).map(r => `- [${r.heading}](${r.canonical}): ${r.description}`).join('\n') + '\n');
 

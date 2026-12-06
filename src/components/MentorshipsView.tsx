@@ -113,7 +113,7 @@ export function MentorshipsView({ slug, embedded = false }: { slug?: string; emb
       </section>
       <section><h2>Explore another mentorship</h2><nav className="mentorship-other-paths" aria-label="Other mentorships">{mentorshipTracks.filter(t => t.slug !== track.slug).map(t => <a key={t.slug} href={mentorshipPath(t.slug)}>{t.title} →</a>)}</nav></section>
     </>}
-    <p className="mentorship-small"><span>Independent study guidance by</span>{' '}<a href="/about/#author">Muhammad Umer Ijaz</a>. <span>Catalogue updated 19 October 2026.</span></p>
+    <p className="mentorship-small"><span>Independent study guidance by</span>{' '}<a href="/about/#author">Umer</a>. <span>Catalogue updated 19 October 2026.</span></p>
     <FinancialDisclaimer />
   </div>;
 }

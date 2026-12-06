@@ -269,7 +269,7 @@ export const urdu: Record<string, string> = {
   'A practice example': 'مشق کی ایک مثال',
   'If price moves above a previous high and returns below it, record it as a possible liquidity sweep. Do not assume a reversal follows. Note the timeframe, range and invalidation condition. Compare it with a case where price continues higher. Use historical charts or a demo account.': 'اگر قیمت پچھلی بلند سطح سے اوپر جا کر دوبارہ اس کے نیچے آ جائے تو اسے ممکنہ لیکویڈیٹی سویپ (Liquidity Sweep) کے طور پر لکھیں۔ یہ فرض نہ کریں کہ اب قیمت لازماً پلٹے گی۔ ٹائم فریم، رینج اور وہ شرط لکھیں جس پر آپ کا خیال غلط ثابت ہو گا۔ اس مثال کا موازنہ ایسی صورت سے کریں جہاں قیمت اوپر بڑھتی رہے۔ مشق کے لیے تاریخی چارٹ یا ڈیمو اکاؤنٹ استعمال کریں۔',
   'Written by': 'مصنف:',
-  'Muhammad Umer Ijaz': 'محمد عمر اعجاز',
+  'Umer': 'عمر',
   '. Page updated:': '۔ صفحے کی تازہ کاری:',
   '16 October 2026': '16 اکتوبر 2026',
   '17 October 2026': '17 اکتوبر 2026',

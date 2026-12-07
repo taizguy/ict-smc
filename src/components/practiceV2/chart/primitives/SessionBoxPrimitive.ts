@@ -57,11 +57,26 @@ class SessionBoxRenderer implements IPrimitivePaneRenderer {
         }
 
         if (b.label) {
-          context.font = `600 11px ${font}`;
-          context.fillStyle = b.labelColor || 'rgba(128,136,150,0.9)';
-          context.textBaseline = 'top';
+          context.font = `700 10px ${font}`;
+          context.textBaseline = 'middle';
           context.textAlign = 'left';
-          context.fillText(b.label, Math.max(8, left + 8), 8);
+          const padX = 7;
+          const labelW = context.measureText(b.label).width + padX * 2;
+          const labelH = 18;
+          const chartWidth = Math.max(0, mediaSize.width - 84);
+          const labelX = Math.max(8, Math.min(chartWidth - labelW - 8, left + 8));
+          const labelY = 32;
+          context.fillStyle = b.fill.includes('rgba')
+            ? 'rgba(15, 23, 42, 0.78)'
+            : 'rgba(15, 23, 42, 0.78)';
+          context.beginPath();
+          context.roundRect(labelX, labelY, labelW, labelH, 4);
+          context.fill();
+          context.strokeStyle = b.borderColor || 'rgba(148, 163, 184, 0.45)';
+          context.lineWidth = 1;
+          context.stroke();
+          context.fillStyle = b.labelColor || 'rgba(241, 245, 249, 0.96)';
+          context.fillText(b.label, labelX + padX, labelY + labelH / 2 + 0.5);
         }
       }
 

@@ -734,28 +734,28 @@ export const chapterCatalog = [
     "slug": "risk-management-basics",
     "title": "Risk Management: Risk per Trade, Size and Drawdown",
     "part": "Part VIII - Risk Management",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 1081,
     "slug": "risk-reward-expectancy",
     "title": "Risk-to-Reward and Expectancy: The Math of a Setup",
     "part": "Part VIII - Risk Management",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 1082,
     "slug": "stop-placement-invalidation",
     "title": "Stop Placement and Trade Invalidation",
     "part": "Part VIII - Risk Management",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 1083,
     "slug": "trade-management",
     "title": "Trade Management: Partials, Break-Even, Trailing",
     "part": "Part VIII - Risk Management",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 38,
@@ -2315,7 +2315,7 @@ export const chapterDirectory = [
     "slug": "risk-management-basics",
     "title": "Risk Management: Risk per Trade, Size and Drawdown",
     "part": "Part VIII - Risk Management",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -2324,7 +2324,7 @@ export const chapterDirectory = [
     "slug": "risk-reward-expectancy",
     "title": "Risk-to-Reward and Expectancy: The Math of a Setup",
     "part": "Part VIII - Risk Management",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -2333,7 +2333,7 @@ export const chapterDirectory = [
     "slug": "stop-placement-invalidation",
     "title": "Stop Placement and Trade Invalidation",
     "part": "Part VIII - Risk Management",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -2342,7 +2342,7 @@ export const chapterDirectory = [
     "slug": "trade-management",
     "title": "Trade Management: Partials, Break-Even, Trailing",
     "part": "Part VIII - Risk Management",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -3433,7 +3433,7 @@ export const allChapterMeta = [
     "slug": "risk-management-basics",
     "title": "Risk Management: Risk per Trade, Size and Drawdown",
     "part": "Part VIII - Risk Management",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {
@@ -3441,7 +3441,7 @@ export const allChapterMeta = [
     "slug": "risk-reward-expectancy",
     "title": "Risk-to-Reward and Expectancy: The Math of a Setup",
     "part": "Part VIII - Risk Management",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {
@@ -3449,7 +3449,7 @@ export const allChapterMeta = [
     "slug": "stop-placement-invalidation",
     "title": "Stop Placement and Trade Invalidation",
     "part": "Part VIII - Risk Management",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {
@@ -3457,7 +3457,7 @@ export const allChapterMeta = [
     "slug": "trade-management",
     "title": "Trade Management: Partials, Break-Even, Trailing",
     "part": "Part VIII - Risk Management",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {

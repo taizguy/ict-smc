@@ -25,7 +25,7 @@ export interface LoadedChapterModule {
 }
 
 export const REBUILT_CONTENT_CHAPTER_IDS = new Set([
-  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 19, 20, 21, 22, 24, 25, 26, 27, 33, 36, 39, 40, 41, 42, 45, 48, 49, 50, 53, 54, 55, 56, 57, 59, 60, 61, 66, 67, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1021, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1038, 1039, 1049, 1050, 1052, 1057, 1059, 1063, 1064, 1065, 1066,
+  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 19, 20, 21, 22, 24, 25, 26, 27, 33, 36, 37, 38, 39, 40, 41, 42, 45, 48, 49, 50, 53, 54, 55, 56, 57, 59, 60, 61, 66, 67, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1021, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1038, 1039, 1049, 1050, 1052, 1057, 1059, 1063, 1064, 1065, 1066, 1080, 1081, 1082, 1083,
 ]);
 
 const registry = new Map<number, LoadedChapterModule>();
@@ -1834,6 +1834,174 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             interpretation: 'Unicorn Model overlap conditions combine a Breaker Block and an intersecting Fair Value Gap strictly as defined execution geometry subject to HTF invalidation.',
           },
           quizzes: mapQuiz(unicornModelQuizzes, 'uni-1066-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1080: {
+        const [{ RiskManagementContent, RiskManagementRelatedLinks }, { riskManagementDocument, riskManagementDates, riskManagementSources, riskManagementQuizzes }] =
+          await Promise.all([
+            import('./RiskManagementContent'),
+            import('../data/chapters/riskManagementLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: RiskManagementContent,
+          RelatedLinks: RiskManagementRelatedLinks,
+          dates: riskManagementDates,
+          tocSections: [
+            ...riskManagementDocument.sections.map((sec, i) => ({
+              id: `1080.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1080.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'risk-management-faq' },
+          ],
+          quickAnswer: riskManagementDocument.quickAnswer,
+          review: {
+            sources: riskManagementSources,
+            interpretation: 'Fractional per-trade risk budgets, cross-asset position sizing formulas, and drawdown circuit breakers manage account survival without forecasting future returns.',
+          },
+          quizzes: mapQuiz(riskManagementQuizzes, 'rm-1080-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1081: {
+        const [{ RiskRewardExpectancyContent, RiskRewardExpectancyRelatedLinks }, { riskRewardExpectancyDocument, riskRewardExpectancyDates, riskRewardExpectancySources, riskRewardExpectancyQuizzes }] =
+          await Promise.all([
+            import('./RiskRewardExpectancyContent'),
+            import('../data/chapters/riskRewardExpectancyLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: RiskRewardExpectancyContent,
+          RelatedLinks: RiskRewardExpectancyRelatedLinks,
+          dates: riskRewardExpectancyDates,
+          tocSections: [
+            ...riskRewardExpectancyDocument.sections.map((sec, i) => ({
+              id: `1081.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1081.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'risk-reward-expectancy-faq' },
+          ],
+          quickAnswer: riskRewardExpectancyDocument.quickAnswer,
+          review: {
+            sources: riskRewardExpectancySources,
+            interpretation: 'Break-even formulas, R-multiple expectancy, and profit-factor checks require large rule-compliant samples and explicit spread, commission, and slippage costs.',
+          },
+          quizzes: mapQuiz(riskRewardExpectancyQuizzes, 'rre-1081-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1082: {
+        const [{ StopPlacementContent, StopPlacementRelatedLinks }, { stopPlacementDocument, stopPlacementDates, stopPlacementSources, stopPlacementQuizzes }] =
+          await Promise.all([
+            import('./StopPlacementContent'),
+            import('../data/chapters/stopPlacementLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: StopPlacementContent,
+          RelatedLinks: StopPlacementRelatedLinks,
+          dates: stopPlacementDates,
+          tocSections: [
+            ...stopPlacementDocument.sections.map((sec, i) => ({
+              id: `1082.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1082.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'stop-placement-faq' },
+          ],
+          quickAnswer: stopPlacementDocument.quickAnswer,
+          review: {
+            sources: stopPlacementSources,
+            interpretation: 'Structural stop-loss anchors and spread/ATR buffers define objective setup invalidation without guaranteeing exact stop execution prices during gaps or news spikes.',
+          },
+          quizzes: mapQuiz(stopPlacementQuizzes, 'spi-1082-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1083: {
+        const [{ TradeManagementContent, TradeManagementRelatedLinks }, { tradeManagementDocument, tradeManagementDates, tradeManagementSources, tradeManagementQuizzes }] =
+          await Promise.all([
+            import('./TradeManagementContent'),
+            import('../data/chapters/tradeManagementLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: TradeManagementContent,
+          RelatedLinks: TradeManagementRelatedLinks,
+          dates: tradeManagementDates,
+          tocSections: [
+            ...tradeManagementDocument.sections.map((sec, i) => ({
+              id: `1083.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1083.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'trade-management-faq' },
+          ],
+          quickAnswer: tradeManagementDocument.quickAnswer,
+          review: {
+            sources: tradeManagementSources,
+            interpretation: 'Pre-committed partial exits, break-even timing, and structural or ATR trailing conventions balance open equity variance against peak R payoff.',
+          },
+          quizzes: mapQuiz(tradeManagementQuizzes, 'tm-1083-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 38: {
+        const [{ SmallAccountsContent, SmallAccountsRelatedLinks }, { smallAccountsDocument, smallAccountsDates, smallAccountsSources, smallAccountsQuizzes }] =
+          await Promise.all([
+            import('./SmallAccountsContent'),
+            import('../data/chapters/smallAccountsLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: SmallAccountsContent,
+          RelatedLinks: SmallAccountsRelatedLinks,
+          dates: smallAccountsDates,
+          tocSections: [
+            ...smallAccountsDocument.sections.map((sec, i) => ({
+              id: `38.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '38.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'small-accounts-faq' },
+          ],
+          quickAnswer: smallAccountsDocument.quickAnswer,
+          review: {
+            sources: smallAccountsSources,
+            interpretation: 'Small-account compounding arithmetic, minimum contract/lot floor limits, and drawdown step-downs quantify survival boundaries without projecting guaranteed growth.',
+          },
+          quizzes: mapQuiz(smallAccountsQuizzes, 'sa-38-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 37: {
+        const [{ MarketConditionsContent, MarketConditionsRelatedLinks }, { marketConditionsDocument, marketConditionsDates, marketConditionsSources, marketConditionsQuizzes }] =
+          await Promise.all([
+            import('./MarketConditionsContent'),
+            import('../data/chapters/marketConditionsLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: MarketConditionsContent,
+          RelatedLinks: MarketConditionsRelatedLinks,
+          dates: marketConditionsDates,
+          tocSections: [
+            ...marketConditionsDocument.sections.map((sec, i) => ({
+              id: `37.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '37.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'market-conditions-faq' },
+          ],
+          quickAnswer: marketConditionsDocument.quickAnswer,
+          review: {
+            sources: marketConditionsSources,
+            interpretation: 'Consolidation, Expansion, Retracement, and Reversal labels classify relative range behavior and objective stand-aside filters without claiming hidden participant identity.',
+          },
+          quizzes: mapQuiz(marketConditionsQuizzes, 'mc-37-v1'),
         };
         registry.set(chapterId, mod);
         return mod;

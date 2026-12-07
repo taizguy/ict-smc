@@ -443,13 +443,6 @@ export const DELIVERY_SUITE_MODULES: DeliverySuiteModuleMeta[] = [
     name: 'Asian Range Judas Swing Planner',
     badge: 'Manipulation Matrix',
     description: 'Calculate Asian high/low deviation boundaries, Judas swing raid projections, and London open trade targets.'
-  },
-  {
-    id: 'learning_path',
-    slug: 'learning-path',
-    name: 'Personal study checklist',
-    badge: 'Curriculum Architecture',
-    description: 'Progressive roadmap detailing required milestones from Foundations through IPDA Algorithmic Mastery.'
   }
 ];
 

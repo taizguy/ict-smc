@@ -655,15 +655,26 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
 
       <footer className="pv2-footer-note">
         <span>
-          {board.dataSource === 'historical-nq'
-            ? T(
-                `Historical NQ=F (Nasdaq-100 Futures · ${board.bars.length} bars · NY time) — selected historical example, not a verified trade or live signal.`,
-                `تاریخی NQ=F (نیسڈیک-100 فیوچرز · ${board.bars.length} کینڈلز · نیویارک وقت) — منتخب تاریخی مثال، تصدیق شدہ ٹریڈ یا لائیو سگنل نہیں۔`,
-              )
-            : T(
-                `Synthetic teaching OHLC dataset (${board.bars.length} bars · NY time) — educational drill only, not live market orders or signals.`,
-                `فرضی تدریسی OHLC ڈیٹا (${board.bars.length} کینڈلز · نیویارک وقت) — صرف تعلیمی مشق، لائیو آرڈر یا سگنل نہیں۔`,
+          {board.dataSource === 'historical-nq' ? (
+            <>
+              {T(
+                `Historical NQ=F (Nasdaq-100 Futures · ${board.bars.length} bars · NY time) — selected historical example, not a verified trade or live signal. Data source: `,
+                `تاریخی NQ=F (نیسڈیک-100 فیوچرز · ${board.bars.length} کینڈلز · نیویارک وقت) — منتخب تاریخی مثال، تصدیق شدہ ٹریڈ یا لائیو سگنل نہیں۔ ڈیٹا ماخذ: `,
               )}
+              <a href="https://finance.yahoo.com/quote/NQ%3DF/" target="_blank" rel="noopener noreferrer" translate="no">
+                Yahoo Finance · NQ=F
+              </a>
+              {' · '}
+              <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener noreferrer" translate="no">
+                TradingView Lightweight Charts™
+              </a>
+            </>
+          ) : (
+            T(
+              `Synthetic teaching OHLC dataset (${board.bars.length} bars · NY time) — educational drill only, not live market orders or signals.`,
+              `فرضی تدریسی OHLC ڈیٹا (${board.bars.length} کینڈلز · نیویارک وقت) — صرف تعلیمی مشق، لائیو آرڈر یا سگنل نہیں۔`,
+            )
+          )}
         </span>
         <span>
           {T(

@@ -1,0 +1,170 @@
+{
+  "h1": "Trade Management: Partials, Break-Even, Trailing",
+  "seoTitle": "Trade Management: Partials, Break-Even & Trail",
+  "metaDescription": "Master trade management rules: partial profit math, when to move stops to break-even, structural vs. ATR trailing stops, and session exit timing.",
+  "quickAnswer": "Trade management governs everything you do between entry and final exit: taking partial profits, moving your stop-loss to break-even, trailing stops behind confirmed structure or volatility, and honoring session cutoffs. Every active management choice trades off maximum payoff against smoother variance—so your rules must be pre-written and measured in net expectancy rather than impulsive emotion.",
+  "takeaways": [
+    "Taking partial profits reduces open variance and emotional stress, but mathematically lowers blended R on full winners (closing 50% at +1R and 50% at +3R yields +2.0R instead of +3.0R).",
+    "Never move a stop-loss to break-even impulsively after a few ticks in profit; wait until price breaks an intermediate swing or clears an opposing Fair Value Gap.",
+    "Match trailing methods to market regime: swing-structure trailing fits trending expansions, whereas ATR trails adapt to changing candle volatility.",
+    "Pre-commit all scale-out levels, break-even triggers, and session-close cutoffs before entering so mid-trade fear never overrides your plan."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "sliders",
+      "title": "What Active Trade Management Solves (And What It Costs)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Entering a trade with a valid 1R stop is only half the execution loop. Once price starts moving, traders immediately face conflicting impulses: bank profit early before a pullback erases unrealized gains, move the stop to entry to feel 'safe,' or hold rigidly for a distant liquidity pool while watching a +2.5R winner reverse into a -1R loss."
+        },
+        {
+          "type": "definition",
+          "name": "Rule-Based Trade Management",
+          "kind": "definition",
+          "text": "Trade management is the pre-written protocol for adjusting position size (partial exits) and protective stop levels (break-even or trailing stops) after entry based on objective price milestones rather than live emotional discomfort."
+        },
+        {
+          "type": "callout",
+          "tone": "key",
+          "text": "Core Trade-Off: There is no free lunch in trade management. Every rule that locks in cash early or cuts risk to zero also caps peak winner size or increases break-even scratch exits."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "layers",
+      "title": "Partial Profits: Scaling Out Math vs. Full-Target Holding",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Scaling out—taking partial profits at an intermediate target such as +1R or +1.5R while leaving a runner for +3R or +4R—is popular because it locks in realized cash and lowers psychological tension. However, few tutorials calculate its exact arithmetic impact on average win size."
+        },
+        {
+          "type": "formula",
+          "name": "Blended Partial Exit R-Multiple",
+          "kind": "formula",
+          "text": "Blended Win (R) = (Partial % × Partial Exit R) + (Runner % × Runner Exit R)"
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Exit Approach", "Milestone 1 Action", "Remaining Runner", "Blended R if Full 3R Hits", "Primary Trade-Off"],
+            ["All-or-Nothing Hold", "0% closed early", "100% targets +3.0R", "+3.00R", "Highest payoff, but full reversals book -1.0R"],
+            ["50/50 Milestone Split", "Close 50% at +1.0R", "50% targets +3.0R", "+2.00R", "Pays for half the risk early; cuts top payoff by 33%"],
+            ["70/30 Heavy Trim", "Close 70% at +1.0R", "30% targets +3.0R", "+1.60R", "Smooths cash flow, but runners barely move net equity"],
+            ["50% at +2.0R + Trail", "Close 50% at +2.0R", "50% trails structure", "+2.50R (at 3R exit)", "Preserves upside payoff potential while banking meaningful gain"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Notice that closing 50% at +1.0R and moving the rest to break-even can still lose money long term if most runners scratch at 0R while losing trades always book -1.0R. Test partial splits across 50+ logged trades against an unsplit baseline."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "shield-alert",
+      "title": "Break-Even Timing: Avoiding the Premature Choke",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Moving your stop to your exact entry price—creating a 'break-even' (BE) trade—feels emotionally comforting because it removes principal loss risk (before slippage and commissions). Yet moving to BE too soon is one of the highest-cost habits in intraday trading."
+        },
+        {
+          "type": "paragraph",
+          "text": "Price routinely retests an entry Fair Value Gap, Order Block, or opening range midpoint before launching toward higher-timeframe liquidity. If you drag your stop to entry after a tiny +0.4R or +0.7R bounce, that normal technical retest tags you out at 0R right before the real expansion leaves without you."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Premature BE Trap: Never move to break-even simply because a trade is green. Require a completed Break of Structure in your favor, a new opposing FVG cleared, or a minimum +1.2R–1.5R milestone first."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "trending-up",
+      "title": "Trailing Stops: Structural Swing Pivots vs. ATR & Session Exits",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Once a runner moves deep into profit beyond +2R, trailing stops help protect gains while leaving room for extended delivery. Choose one objective trailing mechanism rather than shifting stops by eye:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Structural Swing Trail: Advance the stop only behind confirmed higher lows (in longs) or lower highs (in shorts) after a fresh Break of Structure prints.",
+            "ATR Volatility Trail: Trail at a fixed multiple (such as 1.5× or 2.0× Average True Range) below recent closes so routine candle noise stays clear.",
+            "Time & Session-Close Exit: Flatten or tighten intraday runners ahead of the 16:00–17:00 NY close, Friday weekend close, or high-impact FOMC/CPI releases."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "Objective Trail Rule: Only advance a structural trailing stop after a candle body closes past the prior protected swing—never trail behind unconfirmed intra-bar wicks."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "activity",
+      "title": "Interactive Partial Exit & Break-Even Expectancy Simulator",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the live simulator and Motion Study below to compare blended R outcomes across different partial percentages, milestone distances, and break-even scratch rates."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "compass",
+      "title": "Writing One Cohesive Pre-Entry Management Plan",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Managing trades effectively requires freezing decisions before entry. When your journal records the exact milestone trigger, partial percentage, break-even condition, and trailing rule beforehand, you can isolate whether losses came from market invalidation or mid-trade tampering."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "alert-triangle",
+      "title": "Three Active-Management Traps & Six Discipline Gates",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Even strong setups bleed edge when traders over-trim winners at +0.5R, choke trades with early break-even moves, or leave intraday runners unmonitored into rollover."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Should I always take partial profits at 1:1 risk-to-reward?",
+      "answer": "Not automatically. Closing 50% at +1R reduces stress and locks in half-risk, but it cuts a +3R full target down to +2.0R blended. Audit 50+ logged trades to verify whether scaling out improves or hurts your net expectancy compared to holding."
+    },
+    {
+      "question": "When is the right time to move my stop-loss to break-even?",
+      "answer": "Wait until price proves the move beyond normal entry-zone retests—such as breaking an intermediate swing high/low with displacement or reaching a pre-defined milestone like +1.2R to +1.5R—rather than dragging to entry immediately."
+    },
+    {
+      "question": "What is the difference between a structural trailing stop and an ATR trailing stop?",
+      "answer": "A structural trail places the stop behind confirmed swing lows/highs after a Break of Structure, adapting to chart pivots; an ATR trail sets stop distance as a multiple of recent candle volatility regardless of swing levels."
+    },
+    {
+      "question": "Can moving to break-even ever lose money?",
+      "answer": "Yes—if a trade suffers negative slippage on the stop fill or carries entry/exit commissions and swap fees, a 'break-even' stop at entry price can still close slightly negative net."
+    },
+    {
+      "question": "How should I manage open intraday trades ahead of high-impact news or weekend close?",
+      "answer": "Either flatten positions before scheduled macro shocks and Friday close, or lock partial profits and verify your remaining stop exposure fits gap/spread risk."
+    },
+    {
+      "question": "Is scaling out 70%–80% early a good habit for beginners?",
+      "answer": "Heavy early trimming (70%–80% at +0.8R or +1R) leaves too little size on runners to offset full -1R losses. Keep partial trims balanced (e.g., 30%–50%) at meaningful structural milestones."
+    }
+  ]
+}

@@ -36,7 +36,7 @@ const tables={sessions:{en:sessionRows('en-GB'),ur:sessionRows('ur-PK')},backtes
 fs.writeFileSync('src/data/practiceReadingTables.generated.json',JSON.stringify(tables,null,2)+'\n');
 const summaryKeys=['id','slug','title','instrument','session','timeframe','glossaryTermIds','curriculumChapterSlug','difficulty','estimatedMinutes','learningGoal','scope','toolStatus'] as const;
 fs.writeFileSync('src/data/practiceCaseSummaries.generated.json',JSON.stringify(practiceCaseFiles.map(c=>Object.fromEntries(summaryKeys.map(k=>[k,c[k]]))),null,2)+'\n');
-const deliveryLabels:Record<string,readonly[string,string]>={'macro-clock':['Macro clock','میکرو گھڑی'],'ote-calculator':['OTE calculator','OTE کیلکولیٹر'],'judas-planner':['Judas planner','جوڈاس پلانر'],'learning-path':['Study checklist','مطالعے کی چیک لسٹ']};
+const deliveryLabels:Record<string,readonly[string,string]>={'macro-clock':['Macro clock','میکرو گھڑی'],'ote-calculator':['OTE calculator','OTE کیلکولیٹر'],'judas-planner':['Judas planner','جوڈاس پلانر']};
 const references={simulator:SIMULATOR_MODELS.map(r=>({slug:r.slug,label:legacyPracticeMetadata['/tools/simulator/'+r.slug+'/'].topic})),backtest:BACKTEST_STRATEGIES.map(r=>({slug:r.slug,label:legacyPracticeMetadata['/tools/backtest/'+r.slug+'/'].topic})),delivery:DELIVERY_SUITE_MODULES.map(r=>({slug:r.slug,label:deliveryLabels[r.slug]}))};
 fs.writeFileSync('src/data/practiceToolReferences.generated.json',JSON.stringify(references,null,2)+'\n');
 const cleanupReview=[...Object.values(legacyPracticeMetadata).flatMap(m=>[m.title,m.h1,m.topic]),...Object.values(deliveryLabels)];

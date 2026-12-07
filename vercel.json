@@ -1365,6 +1365,26 @@
       "permanent": true
     },
     {
+      "source": "/tools/delivery-suite/learning-path",
+      "destination": "/curriculum/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/delivery-suite/learning-path/",
+      "destination": "/curriculum/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/delivery-suite/learning-path",
+      "destination": "/ur/curriculum/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/delivery-suite/learning-path/",
+      "destination": "/ur/curriculum/",
+      "permanent": true
+    },
+    {
       "source": "/masood/lectures",
       "destination": "/masood/",
       "permanent": true

@@ -1,0 +1,200 @@
+{
+  "h1": "Risk Management: Risk per Trade, Size and Drawdown",
+  "seoTitle": "Risk Management: Trade Risk, Size & Drawdown",
+  "metaDescription": "Learn trading risk management: calculate per-trade risk, position size across forex, futures, and stocks, drawdown limits, and recovery math.",
+  "quickAnswer": "Trading risk management caps how much capital any single setup, correlated market theme, or losing day can cost your account. By fixing per-trade risk to a small fraction of equity (typically 0.5% to 1.0%), sizing lots or contracts mathematically from stop-loss distance, and enforcing daily and maximum drawdown circuit breakers, you keep routine losing streaks survivable without catastrophic account damage.",
+  "takeaways": [
+    "Fix per-trade risk as a small percentage of current account equity (commonly 0.5%–1.0%) rather than guessing arbitrary lot sizes.",
+    "Always compute position size from the distance to structural invalidation so a wider stop means a smaller lot or share count—not larger dollar risk.",
+    "Drawdown recovery is asymmetric: a 20% drawdown requires +25% to recover, a 50% drawdown requires +100%, and a 90% loss demands +900%.",
+    "Track correlated theme exposure and enforce daily/weekly drawdown circuit breakers so three simultaneous USD or index trades cannot silently triple your planned risk."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "shield-alert",
+      "title": "Why Risk Management Comes Before Every Entry Setup",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Most beginners spend 90% of their study time searching for higher-probability entry patterns and less than 10% learning how much capital to risk when an entry fails. Yet every valid trading strategy experiences losing streaks, sudden volatility spikes, and false liquidity sweeps."
+        },
+        {
+          "type": "paragraph",
+          "text": "Risk management is the discipline that keeps normal variance from turning into permanent capital destruction. If you lose 1% on a failed setup, you keep 99% of your buying power and emotional clarity for the next clean opportunity. If you risk 20% on a single idea, just four consecutive losses erase nearly 60% of the account."
+        },
+        {
+          "type": "definition",
+          "name": "Risk per Trade (1R Budget)",
+          "kind": "definition",
+          "text": "Risk per trade—often called 1R—is the predetermined maximum dollar amount or percentage of account equity allocated to a single setup's stop-loss before entry. Standard discretionary budgets sit between 0.25% and 1.0% for intraday trading and up to 1.5%–2.0% only on lower-frequency higher-timeframe models."
+        },
+        {
+          "type": "callout",
+          "tone": "key",
+          "text": "Core Principle: No chart pattern—whether a Fair Value Gap, Order Block, or Market Structure Shift—is immune to failure. Sizing for survival comes first; strategy selection comes second."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "sliders",
+      "title": "The Universal Position Sizing Formula Across Assets",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Position sizing converts your dollar risk budget and structural stop distance into the exact number of shares, forex lots, futures contracts, or crypto units to trade. Instead of trading a fixed 1.00 lot regardless of chart volatility, your size expands on tight invalidations and shrinks automatically on wide swings."
+        },
+        {
+          "type": "formula",
+          "name": "Universal Position Size Formula",
+          "kind": "formula",
+          "text": "Position Size = (Account Equity × Risk %) ÷ (Stop Distance × Value per Tick or Pip)"
+        },
+        {
+          "type": "paragraph",
+          "text": "For example, on a $10,000 synthetic account risking 1% ($100) with a 25-pip stop on EUR/USD (where 1 standard lot moves at $10 per pip), divide $100 by (25 × $10) = 0.40 standard lots (4 mini lots). On Micro E-mini S&P 500 futures (MES at $5 per point) with a 10-point stop, divide $100 by (10 × $5) = 2 MES contracts."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Asset Class", "Account & Risk (1R)", "Stop Distance", "Unit Value", "Rounded Position Size"],
+            ["Forex (EUR/USD)", "$10,000 × 1% = $100", "20 pips", "$10 / pip (1.00 lot)", "0.50 lots (50,000 units)"],
+            ["Index Futures (MES)", "$10,000 × 1% = $100", "8.0 points", "$5.00 / point", "2 MES contracts ($80 max planned risk)"],
+            ["Equities (Stocks)", "$10,000 × 1% = $100", "$2.50 / share", "$1.00 / $1 move", "40 shares"],
+            ["Crypto Spot (BTC)", "$10,000 × 1% = $100", "$500 move", "$1.00 / $1 move", "0.200 BTC"]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Rounding Rule: Always round calculated contract or share sizes DOWN—never up. Rounding 2.4 contracts up to 3 increases planned risk from 1.0% to 1.25% and breaks your drawdown ceiling."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "trending-down",
+      "title": "Drawdown Math: Why Recovery Grows Exponentially Harder",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Drawdown measures the percentage decline from an account's prior equity peak to its lowest subsequent trough. Beginners often assume losses and gains are symmetrical—that losing 25% only requires making 25% back. In reality, losses shrink the capital base used to generate the next gain."
+        },
+        {
+          "type": "formula",
+          "name": "Drawdown Recovery Asymmetry",
+          "kind": "formula",
+          "text": "Required Recovery % = [Drawdown ÷ (1 − Drawdown)] × 100"
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Account Drawdown", "Remaining Capital (from $10,000)", "Gain Needed to Recover", "Risk-to-Survival Assessment"],
+            ["5%", "$9,500", "+5.26%", "Normal operational variance"],
+            ["10%", "$9,000", "+11.11%", "Manageable; tighten selectivity and review journal"],
+            ["25%", "$7,500", "+33.33%", "Warning zone; halve per-trade risk immediately"],
+            ["50%", "$5,000", "+100.00%", "Severe damage; trading plan halt and replay audit"],
+            ["90%", "$1,000", "+900.00%", "Near ruin; minimum lot constraints block recovery"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Using fractional risk (1% of current equity rather than 1% of starting equity) creates natural deceleration during a drawdown: each loss slightly reduces dollar exposure, whereas fixed-dollar sizing stays flat and reaches deeper drawdowns faster."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "layers",
+      "title": "Correlated Exposure, Slippage & Hidden Risk Stacking",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Risking 1% per trade only protects your account if each position carries independent risk. Opening long EUR/USD, long GBP/USD, and short USD/CHF at 1% risk each during the New York session places 3% on a single US Dollar directional bet."
+        },
+        {
+          "type": "paragraph",
+          "text": "In addition, a stop-loss order is a trigger—not a guaranteed fill price. Scheduled economic releases, overnight session gaps, and thin liquidity pockets can produce slippage where realized loss exceeds planned 1R. Keep aggregate open theme risk capped (for example, 1.5%–2.0% across correlated pairs) and respect pre-news no-trade windows."
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "Portfolio Rule: Count correlated instruments—such as NQ and ES, or EUR/USD and GBP/USD—as one shared theme budget rather than separate 1% tickets."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "activity",
+      "title": "Interactive Position Size & Drawdown Simulator",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the live calculator and Motion Study below to test how changing per-trade risk percentage, stop distance, and asset unit values affect exact lot/contract sizing and ten-loss drawdown depth."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "compass",
+      "title": "Daily, Weekly & Equity Drawdown Circuit Breakers",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Professional desks and funded trading evaluations rely on automated circuit breakers rather than willpower. When a trader suffers two or three consecutive losses, tilt and revenge trading tempt them to double size right when market conditions are least legible."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Daily Loss Limit (e.g., 2R to 3R max): Shut down the live execution terminal for the day once hit.",
+            "Weekly Throttle (e.g., 4R to 5R drawdown): Cut risk per trade in half (e.g., from 1.0% to 0.5%) until prior equity high is reclaimed.",
+            "Hard Equity Review Halt (e.g., 8% to 10% peak-to-trough): Pause live risk completely and audit replay logs before resuming."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "level",
+          "text": "Step-Down Discipline: Stepping risk down during a drawdown preserves capital; stepping risk up to 'win it back faster' converts normal variance into account blowups."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "alert-triangle",
+      "title": "Three Capital Traps & Six Pre-Trade Risk Gates",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Even strong chart readers blow accounts when they override math with fixed lot habits, stack correlated trades, or ignore slippage around macro news. Run the six-gate audit before submitting any live order."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What percentage of my account should I risk per trade?",
+      "answer": "Most disciplined intraday and swing frameworks cap risk between 0.5% and 1.0% of current account equity per trade (and rarely above 2.0%), so a 6-to-10-trade losing streak remains completely recoverable."
+    },
+    {
+      "question": "Should I use the same lot size on every trade?",
+      "answer": "No. A fixed lot size causes your dollar risk to swing wildly whenever your stop-loss distance changes. Always calculate lots, contracts, or shares dynamically from your fixed risk budget divided by the structural stop distance."
+    },
+    {
+      "question": "Why does a 50% drawdown require a 100% gain to break even?",
+      "answer": "Because losses reduce your remaining capital base. Dropping from $10,000 to $5,000 is a 50% loss, but growing $5,000 back to $10,000 requires earning $5,000 on a $5,000 base—a +100% return."
+    },
+    {
+      "question": "Is a stop-loss order guaranteed to fill at my exact price?",
+      "answer": "No. A stop order becomes a market order once triggered; overnight gaps, scheduled macro news releases, or thin order books can cause slippage so the realized loss exceeds planned 1R."
+    },
+    {
+      "question": "How do correlated currency pairs or indices affect risk per trade?",
+      "answer": "Taking 1% risk simultaneously on EUR/USD, GBP/USD, and AUD/USD—or on NQ and ES futures—concentrates roughly 2% to 3% on one shared macro driver, multiplying drawdown if that driver reverses."
+    },
+    {
+      "question": "What is a daily drawdown circuit breaker?",
+      "answer": "It is a pre-written maximum loss threshold per session (commonly 2R to 3R or 2%–3% of equity) that forces you to stop trading for the day, preventing emotional revenge sizing."
+    }
+  ]
+}

@@ -1292,12 +1292,12 @@
       "رسک مینجمنٹ: فی ٹریڈ رسک، سائز اور ڈرا ڈاؤن"
     ],
     "description": [
-      "Per-trade risk, position size and drawdown in a risk-management plan.",
-      "رسک مینجمنٹ کے منصوبے میں فی ٹریڈ رسک، پوزیشن سائز اور ڈرا ڈاؤن۔"
+      "Learn trading risk management: calculate per-trade risk, position size across forex, futures, and stocks, drawdown limits, and recovery math.",
+      "ٹریڈنگ رسک مینجمنٹ سیکھیں: فی ٹریڈ رسک، فاریکس، فیوچرز اور اسٹاکس میں پوزیشن سائز، ڈرا ڈاؤن حدود اور ریکوری کا حساب لگائیں۔"
     ],
     "primaryKeyword": "trading risk management",
-    "status": "in-progress",
-    "seoTitle": "Risk Management: Trade Risk, Size and Drawdown"
+    "status": "published",
+    "seoTitle": "Risk Management: Trade Risk, Size & Drawdown"
   },
   {
     "id": 1081,
@@ -1309,12 +1309,12 @@
       "رسک ٹو ریوارڈ اور ایکسپیکٹنسی: سیٹ اپ کا حساب"
     ],
     "description": [
-      "Risk-to-reward ratios and expectancy calculations for a stated setup.",
-      "مقررہ سیٹ اپ کے رسک ٹو ریوارڈ تناسب اور ایکسپیکٹنسی کا حساب۔"
+      "Master risk-to-reward ratios, algebraic break-even thresholds, and trading expectancy—never evaluating win rate without costs and variance.",
+      "رسک ٹو ریوارڈ تناسب، بریک ایون ون ریٹ کا حساب، اور ٹریڈنگ ایکسپیکٹنسی فارمولے سیکھیں—بشمول اسپریڈز، اخراجات اور اتار چڑھاؤ کے اثرات۔"
     ],
     "primaryKeyword": "risk reward ratio",
-    "status": "in-progress",
-    "seoTitle": "Risk-to-Reward and Expectancy: Setup Math"
+    "status": "published",
+    "seoTitle": "Risk-to-Reward & Expectancy: Setup Math Guide"
   },
   {
     "id": 1082,
@@ -1326,11 +1326,12 @@
       "اسٹاپ کا مقام اور ٹریڈ کی منسوخی"
     ],
     "description": [
-      "Stop placement and the conditions that invalidate a trading idea.",
-      "اسٹاپ کا مقام اور ٹریڈ کے خیال کو منسوخ کرنے والی شرائط۔"
+      "Learn where to place stop-loss orders using structural trade invalidation, liquidity sweeps, OB/FVG bounds, and spread buffers without stop hunts.",
+      "سیکھیں کہ اسٹاپ لاس آرڈرز کو اسٹرکچرل ابطال، لیکویڈیٹی سویپس، OB/FVG حدود اور اسپریڈ بفر کی مدد سے اسٹاپ ہنٹ سے بچا کر کہاں رکھا جائے۔"
     ],
     "primaryKeyword": "where to place stop loss",
-    "status": "in-progress"
+    "status": "published",
+    "seoTitle": "Stop Placement & Trade Invalidation Rules"
   },
   {
     "id": 1083,
@@ -1342,11 +1343,12 @@
       "ٹریڈ مینجمنٹ: جزوی اخراج، بریک ایون اور ٹریلنگ"
     ],
     "description": [
-      "Partial exits, break-even changes and trailing-stop conventions.",
-      "جزوی اخراج، بریک ایون پر تبدیلی اور ٹریلنگ اسٹاپ کے اصول۔"
+      "Master trade management rules: partial profit math, when to move stops to break-even, structural vs. ATR trailing stops, and session exit timing.",
+      "ٹریڈ مینجمنٹ کے اصول سیکھیں: جزوی منافع کا حساب، اسٹاپ بریک ایون پر کب لائیں، اسٹرکچرل بمقابلہ ATR ٹریلنگ اسٹاپ اور سیشن اخراج کے اوقات۔"
     ],
     "primaryKeyword": "trade management",
-    "status": "in-progress"
+    "status": "published",
+    "seoTitle": "Trade Management: Partials, Break-Even & Trail"
   },
   {
     "id": 38,
@@ -1358,10 +1360,12 @@
       "چھوٹے اکاؤنٹس: رسک کا حساب اور بڑھوتری کی حدود"
     ],
     "description": [
-      "Calculate account-risk examples, compare position increments and drawdown, and examine why a small balance does not justify leverage or promised growth.",
-      "اکاؤنٹ رسک کی مثالوں کا حساب کریں، پوزیشن کی کم از کم مقدار اور ڈرا ڈاؤن سمجھیں اور جانیں کہ چھوٹا بیلنس زیادہ لیوریج یا یقینی بڑھوتری کا جواز کیوں نہیں۔"
+      "Learn small-account risk math: minimum lot and contract floor limits, compounding reality, drawdown step-downs, and anti-FOMO trading plan rules.",
+      "چھوٹے اکاؤنٹ کا رسک حساب سیکھیں: کم از کم لاٹ و کنٹریکٹ حدود، کمپاؤنڈنگ کی حقیقت، ڈرا ڈاؤن اسٹیپ ڈاؤن اور اینٹی FOMO ٹریڈنگ پلان کے اصول۔"
     ],
-    "status": "published"
+    "primaryKeyword": "growing a small trading account risk management",
+    "status": "published",
+    "seoTitle": "Small Accounts: Risk Math & Growth Limits"
   },
   {
     "id": 37,
@@ -1373,10 +1377,12 @@
       "مارکیٹ کے حالات: کب ٹریڈ نہ کریں"
     ],
     "description": [
-      "Compare consolidation, expansion, retracement and reversal studies, define observation limits and recognise when unclear conditions support standing aside.",
-      "کنسالیڈیشن، ایکسپینشن، ریٹریسمنٹ اور ریورسل کا موازنہ کریں، مشاہدے کی حدود لکھیں اور پہچانیں کہ غیر واضح حالات میں الگ رہنا کب مناسب ہے۔"
+      "Compare consolidation, expansion, retracement, and reversal conditions, dealing-range equilibrium math, and objective rules for when not to trade.",
+      "کنسالیڈیشن، ایکسپینشن، ریٹریسمنٹ اور ریورسل کا موازنہ کریں، ڈیلنگ رینج توازن کا حساب اور کب ٹریڈ نہ کریں کے معروضی اصول سیکھیں۔"
     ],
-    "status": "published"
+    "primaryKeyword": "market conditions when not to trade",
+    "status": "published",
+    "seoTitle": "Market Conditions: When Not to Trade Guide"
   },
   {
     "id": 1086,

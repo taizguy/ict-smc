@@ -1,0 +1,183 @@
+{
+  "h1": "Stop Placement and Trade Invalidation",
+  "seoTitle": "Stop Placement & Trade Invalidation Rules",
+  "metaDescription": "Learn where to place stop-loss orders using structural trade invalidation, liquidity sweeps, OB/FVG bounds, and spread buffers without stop hunts.",
+  "quickAnswer": "A stop-loss belongs strictly at the structural price level that proves your trade thesis wrong—never at an arbitrary fixed pip distance or directly inside an obvious retail liquidity pool. Anchor invalidation beyond the swing extreme, liquidity-sweep wick, or Order Block boundary, add a measured spread and volatility buffer, and adjust position size so total risk stays locked at 1R.",
+  "takeaways": [
+    "Trade invalidation is the exact structural point where your directional premise is objectively disproven—not the point where dollar pain feels uncomfortable.",
+    "Never park stops flush on equal highs, equal lows, or obvious support/resistance lines where liquidity sweeps routinely trigger resting orders.",
+    "Match invalidation to your entry model: beyond the sweep wick for liquidity-reclaim setups, beyond the Order Block extreme or 50% threshold for structural continuations, and beyond the opposing FVG edge only when paired with a protected swing.",
+    "Account for bid/ask spread mechanics (short stops trigger on the Ask price) and never widen a stop-loss after entry."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "shield-alert",
+      "title": "Trade Invalidation vs. Arbitrary Dollar or Fixed-Pip Stops",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The single most common mistake beginners make when deciding where to place a stop loss is choosing a random number—such as 'always use a 10-pip stop' or 'risk $50 without looking at structure.' Markets do not know or care about your personal dollar comfort."
+        },
+        {
+          "type": "definition",
+          "name": "Structural Trade Invalidation",
+          "kind": "definition",
+          "text": "Trade invalidation is the exact chart price where the structural premise of your setup fails—such as breaking below the swing low or liquidity-sweep wick that initiated a bullish displacement—forcing an objective exit."
+        },
+        {
+          "type": "paragraph",
+          "text": "When you anchor your stop to structural invalidation first and calculate position size second, every stop distance—whether 8 pips on EUR/USD or 28 points on NQ—carries the exact same 1R account risk."
+        },
+        {
+          "type": "callout",
+          "tone": "key",
+          "text": "Sequence Rule: Structure sets the stop distance; risk management sets the position size. Never invert that order by shrinking a stop artificially just to force larger lots."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "layers",
+      "title": "Why Obvious Stops Get Swept: Liquidity Pools vs. Protected Extremes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Clusters of stop orders tend to accumulate just beyond clean double bottoms, equal highs, Asian session ranges, and obvious horizontal support/resistance lines. When price dips briefly through those clusters to fill resting liquidity and then reclaims the range with displacement, traders parked directly at the obvious line get stopped out right before the real move."
+        },
+        {
+          "type": "paragraph",
+          "text": "Placing your invalidation *beyond* the confirmed sweep wick—after a Market Structure Shift or Fair Value Gap forms—separates protective positioning from retail pool bait. If price still returns and breaks through that sweep extreme, the sweep hypothesis itself has failed."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Trap Warning: Entering blindly while price is still falling through a low without waiting for displacement and reclaim turns your 'protected stop' into pure guesswork."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "compass",
+      "title": "Invalidation Anchors Across SMC & Price-Action Entry Models",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Different entry tools require different structural invalidation anchors. Tightening a stop inside an Order Block or FVG can boost nominal R:R on paper while sharply increasing stop-out frequency during normal wick retests."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Setup / PD Array Type", "Primary Invalidation Anchor", "Tighter Alternative (Higher Stop-Out Risk)", "Required Structural Context"],
+            ["Liquidity Sweep + Reclaim", "Beyond extreme high/low of the sweep wick + buffer", "Beyond secondary displacement candle low/high", "Confirmed displacement & close back inside range"],
+            ["Order Block (OB) Entry", "Beyond the full opposite high/low of the OB candle/run", "Just beyond OB mean threshold (50%) on strong displacement", "Unbroken HTF structure supporting direction"],
+            ["Fair Value Gap (FVG)", "Beyond Candle 1 swing extreme creating the FVG", "Beyond the far wick boundary of the 3-candle gap", "Wait for reaction if entry occurs mid-session"],
+            ["Breaker / Mitigation Block", "Beyond the swing extreme that failed or swept liquidity", "Beyond body close invalidation of the Breaker", "Clean BOS/MSS through intervening swing"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Notice the trade-off: placing a stop behind the full Order Block or swing extreme survives deeper wick retracements at the cost of a slightly smaller R:R multiple, whereas ultra-tight FVG stops offer larger nominal multiples with lower survival during noisy sessions."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "sliders",
+      "title": "Spread Padding, Bid/Ask Mechanics & Volatility Buffers",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Charts usually display Bid prices by default. On a long trade, your stop-loss sells at the Bid, so it aligns visually with the chart low. On a short trade, however, your stop-loss buys back at the **Ask** price—meaning your short stop can trigger while the plotted Bid candle high is still 1 to 3 pips below your line."
+        },
+        {
+          "type": "formula",
+          "name": "Spread & Volatility Stop Buffer",
+          "kind": "formula",
+          "text": "Buffered Stop = Structural Invalidation ± (Session Bid/Ask Spread + 0.15×–0.25× Local ATR Noise Buffer)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Adding a measured buffer accounts for spread expansion (especially around the 17:00 New York rollover or high-volatility macro windows) without dragging your stop arbitrarily far away."
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "Short-Side Check: Always turn on the Ask price line or add current spread plus buffer above swing highs when placing protective stops on short trades."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "activity",
+      "title": "Interactive Stop Buffer & Invalidation Geometry Lab",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the calculator and Motion Study below to test how spread padding and ATR buffers move your protective stop price, adjust total tick distance, and reshape effective R:R while locking 1R dollar risk."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "clock",
+      "title": "Time-Based Invalidation & The Never-Widen-Stops Rule",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Price is not the only invalidation variable—time matters too. If you enter an intraday setup during the London or New York morning Kill Zone expecting displacement toward session liquidity, and price stalls sideways into midday lunch chop, the time premise of the setup has expired even if price never hit your stop."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Time-Based Exit: Close stagnant positions flat or reduce exposure before scheduled high-impact news or session rollovers if expansion fails to materialize.",
+            "Hard-Close vs. Wick Invalidation: Decide before entry whether your rule exits immediately on wick touch (hard broker stop) or on an explicit M15/H1 candle close beyond a zone.",
+            "Never Widen a Stop: Moving a stop further away mid-trade turns a planned -1R loss into -2R or -3R and invalidates your entire position-sizing math."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Non-Negotiable Rule: You may tighten a stop only after structure confirms in your favor—never widen a stop away from price to 'give a losing idea more room.'"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "alert-triangle",
+      "title": "Three Stop-Placement Traps & Six Invalidation Gates",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Trading without a hard invalidation boundary turns small technical errors into account-threatening losses. Verify all six invalidation gates before clicking buy or sell."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Where should I place my stop loss on a liquidity sweep setup?",
+      "answer": "Place your stop loss beyond the extreme high or low of the sweep wick—plus a small spread and volatility buffer—only after price reclaims the level with displacement, so normal retests inside the entry zone do not choke out the trade."
+    },
+    {
+      "question": "Why did my short stop loss trigger even though the chart candle never touched my line?",
+      "answer": "Most charts plot Bid prices by default, whereas short buy-to-cover stop orders trigger on the Ask price. Adding current spread (plus a small buffer) above your structural high prevents premature spread-induced stop-outs."
+    },
+    {
+      "question": "Is a mental stop loss as effective as a hard broker stop?",
+      "answer": "No. Mental stops frequently fail during fast macro spikes or emotional hesitation, allowing a planned -1R loss to turn into a -3R or larger drawdown. Always place a hard protective stop order on the platform."
+    },
+    {
+      "question": "Should my stop go behind the Fair Value Gap or behind the full swing extreme?",
+      "answer": "Behind the full swing extreme offers higher survival during deep wick retests with lower R:R; behind the opposing FVG edge yields tighter stops and higher R:R when backed by strong displacement, but fails more often in choppy sessions."
+    },
+    {
+      "question": "Is it ever acceptable to widen my stop loss after entering a trade?",
+      "answer": "No. Widening a stop after entry breaks your position-sizing math, increases loss size beyond 1R, and signals that your original trade thesis was already invalid."
+    },
+    {
+      "question": "What is time-based trade invalidation?",
+      "answer": "Time-based invalidation closes a trade manually when the expected session or macro expansion window expires without follow-through, avoiding dead capital sitting through low-liquidity chop or rollover spread spikes."
+    }
+  ]
+}

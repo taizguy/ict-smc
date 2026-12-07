@@ -1,0 +1,176 @@
+{
+  "h1": "Market Conditions: When Not to Trade",
+  "seoTitle": "Market Conditions: When Not to Trade Guide",
+  "metaDescription": "Compare consolidation, expansion, retracement, and reversal conditions, dealing-range equilibrium math, and objective rules for when not to trade.",
+  "quickAnswer": "Markets alternate across four descriptive states—Consolidation, Expansion, Retracement, and Reversal—relative to a selected timeframe and dealing range. Knowing when NOT to trade means standing aside during tight mid-range chop, refusing to chase mid-expansion candles, waiting for confirmation before fading retracements, and halting after two range whipsaws or pre-news liquidity freezes.",
+  "takeaways": [
+    "Consolidation, expansion, retracement, and reversal are descriptive categories relative to a chosen chart timeframe—never automatic predictions of the next candle.",
+    "Dealing-range equilibrium is calculated as midpoint = (High + Low) / 2, separating relative Premium above midpoint from relative Discount below it.",
+    "Stand aside during overlapping consolidation chop, mid-range equilibrium, mid-expansion chases, unconfirmed reversals, pre-news freezes, and after two consecutive whipsaw stops.",
+    "Save your original dealing-range boundaries and log failed liquidity runs neutrally rather than redrawing ranges retroactively."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "37.1 Smart Money vs. Uninformed Money: Liquidity Providers vs. Speculators",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ICT uses smart-money language as an explanatory framework for selected price patterns. A claim that one interbank algorithm controls all markets is not established by an OHLC chart or by this curriculum. Exchanges, dealers, hedgers and speculators participate under different market structures."
+        },
+        {
+          "type": "paragraph",
+          "text": "A large participant may use several execution methods; neither market orders nor liquidity provision belongs exclusively to one group. A candle cannot divide all traders into informed institutions and uninformed retail or show who deliberately moved a price."
+        },
+        {
+          "type": "definition",
+          "name": "Market Condition Classification",
+          "kind": "definition",
+          "text": "Market conditions describe observable price behavior—directional impulse, range-bound overlap, pullback, or structural flip—relative to a specified timeframe and boundary convention, without claiming hidden participant identity."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "compass",
+      "title": "37.2 The 4 Interbank Market Conditions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Expansion, retracement, reversal and consolidation are descriptive categories relative to a chosen scale. Expansion is a directional departure; retracement is a counter-move within the selected context; reversal changes that context; consolidation stays within selected bounds."
+        },
+        {
+          "type": "paragraph",
+          "text": "Choose the timeframe, boundaries and confirmation delay. The same price path may consolidate on one chart and expand on another. No category by itself establishes institutional sponsorship, an inevitable FVG or what the next candle must do."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Market Condition", "Observable Chart Signature", "Healthy Study Focus", "When NOT to Trade (Primary Trap)"],
+            ["Consolidation", "Tight overlapping wicks, small bodies, flat boundaries", "Wait for expansion break or extreme sweep-reclaim", "Avoid breakout entries or scalps inside mid-range chop"],
+            ["Expansion", "Strong directional displacement candles leaving FVGs", "Wait for pullback into FVG or OB after impulse", "Never chase mid-expansion candles with wide stops"],
+            ["Retracement", "Orderly counter-move back toward Discount/Premium", "Evaluate continuation setup at defined PD array", "Do not treat routine pullbacks as immediate reversals"],
+            ["Reversal", "Sweep of major pool + verified Market Structure Shift", "Enter only after structural shift completes", "Never catch falling knives on first level touch"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "sliders",
+      "title": "37.3 Equilibrium vs. Discount/Premium & Fair Valuation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Select a high and low to define a dealing range, then calculate midpoint = (high + low) / 2. Above that midpoint is premium and below it is discount relative to this range. A different range can change the classification."
+        },
+        {
+          "type": "paragraph",
+          "text": "Premium and discount are not measurements of fair economic value or proof of distribution and accumulation. A discount-only entry is a chosen model restriction, not a universal law forbidding all purchases above a midpoint."
+        },
+        {
+          "type": "formula",
+          "name": "Dealing Range Midpoint (Equilibrium)",
+          "kind": "formula",
+          "text": "Equilibrium Midpoint = (Dealing Range High + Dealing Range Low) ÷ 2 — Above = Relative Premium; Below = Relative Discount."
+        },
+        {
+          "type": "callout",
+          "tone": "level",
+          "text": "Mid-Range Warning: Price hovering right around the 50% equilibrium midpoint during a flat session typically offers poor risk-to-reward because opposing liquidity sits equally far on both sides."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "activity",
+      "title": "37.4 Liquidity Runs & The Impulse Dealing Range",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A run beyond a selected high or low is observable. Calling it an intentional raid is an interpretation that requires more evidence than the completed candle. Orders can be triggered without a later reversal, and not every stop order becomes a market order."
+        },
+        {
+          "type": "paragraph",
+          "text": "A subsequent impulse can define a new research range if your rule specifies when the swing completes. Save the previous range and do not redraw it retroactively to remove failed examples. Timing and participant identity remain separate questions."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Preservation Rule: Keep failed liquidity runs and invalidated dealing ranges intact in your journal—erasing them creates hindsight bias."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "shield-alert",
+      "title": "Six Objective 'When Not to Trade' Market Filters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Capital preservation often depends more on the trades you refuse to take than the setups you enter. Standing aside is an active risk-management position whenever conditions match any of these six filters:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Overlapping Chop Inside Consolidation: Tiny bodies and long opposing wicks on both sides signal zero directional edge.",
+            "Chasing Mid-Expansion: Entering after a huge displacement leg already traveled 70%–90% of its daily range forces an oversized stop and poor R:R.",
+            "Pre-News Liquidity Freeze: Minutes ahead of CPI, NFP, or FOMC decisions, spreads widen and wicks sweep both directions unpredictably.",
+            "Holiday & Dead-Session Thinness: Bank holidays, late Friday afternoons, or off-session doldrums produce slow, erratic drift.",
+            "Unconfirmed Reversal Catching: Buying or selling strictly because price hit a higher-timeframe line without structural shift confirmation.",
+            "Two-Whipsaw Session Cutoff: Taking two consecutive stop-outs inside the same range signals unreadable conditions—close the terminal for the session."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "sliders",
+      "title": "Interactive Dealing-Range & Stand-Aside Condition Evaluator",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the live evaluator and Motion Study below to compute dealing-range equilibrium, classify Premium/Discount location, and test when standing aside outperforms forcing a setup."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "alert-triangle",
+      "title": "Three Market-Condition Traps & Six Stand-Aside Gates",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Run the six pre-session condition gates before risking capital; if conditions fail clarity checks, standing flat is the highest-discipline decision available."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do I recognize choppy consolidation when I should not trade?",
+      "answer": "Look for narrow ranges with heavily overlapping candle bodies, long wicks poking both above and below recent bars, repeated failed breakouts, and price oscillating near the 50% midpoint."
+    },
+    {
+      "question": "Why is chasing an expansion candle a dangerous habit?",
+      "answer": "Entering halfway through a fast expansion leaves your structural stop far away at the move's origin while target liquidity is already close, shrinking R:R right before a routine retracement begins."
+    },
+    {
+      "question": "Can the same chart be consolidating and expanding at the same time?",
+      "answer": "Yes. Because market conditions are relative to timeframe scale, a clean five-minute expansion leg can still sit entirely inside a multi-day Daily consolidation range."
+    },
+    {
+      "question": "Does Premium or Discount guarantee price must reverse at the 50% midpoint?",
+      "answer": "No. Equilibrium = (High + Low) / 2 is a relative reference inside a chosen dealing range; strong trends routinely push deep through midpoint into new ranges."
+    },
+    {
+      "question": "What is the two-whipsaw rule for knowing when to stop trading?",
+      "answer": "If you get stopped out twice in the same choppy range on back-to-back setups, close your platform for the session rather than fighting unreadable order flow."
+    },
+    {
+      "question": "Why should I stand aside right before major economic announcements?",
+      "answer": "Spreads widen sharply, order books thin out, and rapid two-way spikes around CPI, NFP, or central-bank releases can trigger stops on both sides before a true trend settles."
+    }
+  ]
+}

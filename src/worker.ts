@@ -66,6 +66,7 @@ export default {
       '/tools/mastery-profile/': '/tools/profile/',
       '/tools/ict_suite/': '/tools/delivery-suite/',
       '/tools/ict-suite/': '/tools/delivery-suite/',
+      '/tools/delivery-suite/learning-path/': '/curriculum/',
       '/masood/lectures/': '/masood/',
       '/masood/bias_calc/': '/masood/bias-calculator/',
       '/masood/rules/': '/masood/golden-rules/',

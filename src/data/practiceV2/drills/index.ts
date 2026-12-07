@@ -9,6 +9,8 @@ export interface DrillPackSummary {
   instrument: string;
   boardCount: number;
   estimatedMinutes: number;
+  toolTag?: Pair;
+  modeBadge?: Pair;
 }
 
 export const DRILL_PACK_SUMMARIES: readonly DrillPackSummary[] = [
@@ -23,6 +25,8 @@ export const DRILL_PACK_SUMMARIES: readonly DrillPackSummary[] = [
     instrument: 'EUR/USD · NQ=F',
     boardCount: 6,
     estimatedMinutes: 9,
+    toolTag: ['Pin', 'پن'],
+    modeBadge: ['4 Synthetic + 2 Real NQ=F Boards', '4 فرضی + 2 حقیقی NQ=F بورڈز'],
   },
   {
     slug: 'bos-close',
@@ -35,6 +39,8 @@ export const DRILL_PACK_SUMMARIES: readonly DrillPackSummary[] = [
     instrument: 'EUR/USD · NQ=F',
     boardCount: 6,
     estimatedMinutes: 9,
+    toolTag: ['Pin + Ray', 'پن + رے'],
+    modeBadge: ['4 Synthetic + 2 Real NQ=F Boards', '4 فرضی + 2 حقیقی NQ=F بورڈز'],
   },
   {
     slug: 'mss-vs-cisd',
@@ -47,6 +53,8 @@ export const DRILL_PACK_SUMMARIES: readonly DrillPackSummary[] = [
     instrument: 'XAUUSD · NQ=F',
     boardCount: 6,
     estimatedMinutes: 9,
+    toolTag: ['Pin + Ray', 'پن + رے'],
+    modeBadge: ['4 Synthetic + 2 Real NQ=F Boards', '4 فرضی + 2 حقیقی NQ=F بورڈز'],
   },
   {
     slug: 'fvg-ce',
@@ -59,6 +67,92 @@ export const DRILL_PACK_SUMMARIES: readonly DrillPackSummary[] = [
     instrument: 'NQ · NQ=F',
     boardCount: 6,
     estimatedMinutes: 9,
+    toolTag: ['Box + Ray', 'باکس + رے'],
+    modeBadge: ['4 Synthetic + 2 Real NQ=F Boards', '4 فرضی + 2 حقیقی NQ=F بورڈز'],
+  },
+  {
+    slug: 'bsl-ssl-pools',
+    title: ['BSL & SSL External Liquidity Pools', 'BSL اور SSL بیرونی لیکویڈیٹی پولز'],
+    summary: [
+      'Mark untouched external Buyside and Sellside Liquidity across real NQ=F Asia, London, and NY AM sessions.',
+      'حقیقی NQ=F ایشیا، لندن اور نیویارک AM سیشنز میں غیر چھوئی بیرونی BSL اور SSL نشان زد کریں۔',
+    ],
+    chapterSlug: 'buyside-sellside-liquidity',
+    instrument: 'NQ=F',
+    boardCount: 6,
+    estimatedMinutes: 9,
+    toolTag: ['Pin + Ray', 'پن + رے'],
+    modeBadge: ['6 Real NQ=F Boards (100–140 bars)', '6 حقیقی NQ=F بورڈز (100–140 کینڈلز)'],
+  },
+  {
+    slug: 'eqh-eql',
+    title: ['Equal Highs (EQH) & Equal Lows (EQL)', 'مساوی بلندیاں (EQH) اور پستیاں (EQL)'],
+    summary: [
+      'Draw horizontal rays across clean and relative Equal Highs/Lows while rejecting sloped trend swings on NQ=F.',
+      'NQ=F پر صاف اور نسبتی EQH/EQL پر افقی رے لگائیں اور ڈھلوان سوئنگز مسترد کریں۔',
+    ],
+    chapterSlug: 'equal-highs-equal-lows',
+    instrument: 'NQ=F',
+    boardCount: 6,
+    estimatedMinutes: 9,
+    toolTag: ['Ray', 'رے'],
+    modeBadge: ['6 Real NQ=F Boards (100–140 bars)', '6 حقیقی NQ=F بورڈز (100–140 کینڈلز)'],
+  },
+  {
+    slug: 'sweep-vs-breakout',
+    title: ['Liquidity Sweep vs. Valid Breakout', 'لیکویڈیٹی سویپ بمقابلہ درست بریک آؤٹ'],
+    summary: [
+      'Separate wick-sweep + reclaim closes from decisive body-close continuation breakouts across real NQ=F sessions.',
+      'حقیقی NQ=F سیشنز پر وِک سویپ + ریکلیم کلوز کو مضبوط باڈی کلوز بریک آؤٹ سے الگ کریں۔',
+    ],
+    chapterSlug: 'liquidity-sweep-vs-stop-hunt',
+    instrument: 'NQ=F',
+    boardCount: 6,
+    estimatedMinutes: 9,
+    toolTag: ['Pin + Ray', 'پن + رے'],
+    modeBadge: ['6 Real NQ=F Boards (120–160 bars)', '6 حقیقی NQ=F بورڈز (120–160 کینڈلز)'],
+  },
+  {
+    slug: 'order-block',
+    title: ['Order Blocks: Displacement & Mitigation', 'آرڈر بلاکس: ڈسپلیسمنٹ اور مِٹیگیشن'],
+    summary: [
+      'Box the last opposing candle before FVG + MSS displacement and reject mitigated or chop-only blocks on NQ=F.',
+      'NQ=F پر FVG + MSS ڈسپلیسمنٹ سے پہلے آخری مخالف کینڈل باکس کریں اور مِٹیگیٹڈ یا کمزور بلاکس مسترد کریں۔',
+    ],
+    chapterSlug: 'order-blocks-ob-and-mitigation',
+    instrument: 'NQ=F',
+    boardCount: 6,
+    estimatedMinutes: 10,
+    toolTag: ['Box', 'باکس'],
+    modeBadge: ['6 Real NQ=F Boards (120–160 bars)', '6 حقیقی NQ=F بورڈز (120–160 کینڈلز)'],
+  },
+  {
+    slug: 'ifvg-reversal',
+    title: ['Inverse Fair Value Gaps (IFVG)', 'انورس فیئر ویلیو گیپ (IFVG)'],
+    summary: [
+      'Require a full candle body close through an FVG to invert its role, and reject wick-only tests on NQ=F.',
+      'NQ=F پر FVG کے کردار بدلنے کے لیے مکمل باڈی کلوز کی تصدیق کریں اور صرف وِک ٹیسٹ مسترد کریں۔',
+    ],
+    chapterSlug: 'inverse-fair-value-gaps-ifvg-role-reversal-imbalances',
+    instrument: 'NQ=F',
+    boardCount: 6,
+    estimatedMinutes: 10,
+    toolTag: ['Box + Pin', 'باکس + پن'],
+    modeBadge: ['6 Real NQ=F Boards (120–160 bars)', '6 حقیقی NQ=F بورڈز (120–160 کینڈلز)'],
+  },
+  {
+    slug: 'pd-array-matrix',
+    title: ['PD Array Matrix & Equilibrium', 'PD ایرے میٹرکس اور توازن'],
+    summary: [
+      'Filter competing PD arrays by 50% Equilibrium (Premium vs. Discount) and mitigation status on 140–180 bar NQ=F sessions.',
+      '140–180 کینڈل کے NQ=F سیشنز پر 50% توازن (پریمیم بمقابلہ ڈسکاؤنٹ) اور مِٹیگیشن کے مطابق درست PD ایرے منتخب کریں۔',
+    ],
+    chapterSlug: 'ict-pd-array-selection-price-delivery-continuum',
+    instrument: 'NQ=F',
+    boardCount: 6,
+    estimatedMinutes: 11,
+    toolTag: ['Box', 'باکس'],
+    modeBadge: ['6 Real NQ=F Boards (140–180 bars)', '6 حقیقی NQ=F بورڈز (140–180 کینڈلز)'],
   },
 ];
 

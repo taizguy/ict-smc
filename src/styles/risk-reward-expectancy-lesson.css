@@ -1,0 +1,362 @@
+/* Chapter 81 (ID 1081) — Risk-to-Reward and Expectancy: The Math of a Setup */
+.rre-document {
+  --rre-ink: var(--rr-ink);
+  --rre-muted: var(--rr-muted);
+  --rre-border: var(--rr-line);
+  --rre-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --rre-accent: #4f46e5;
+  --rre-cyan: #0891b2;
+  --rre-emerald: #059669;
+  --rre-crimson: #e11d48;
+  --rre-amber: #d97706;
+}
+
+html[data-theme='dark'] .rre-document {
+  --rre-accent: #818cf8;
+  --rre-cyan: #22d3ee;
+  --rre-emerald: #34d399;
+  --rre-crimson: #fb7185;
+  --rre-amber: #fbbf24;
+}
+
+.rre-document h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .rre-document h2 {
+    font-size: 28px;
+  }
+}
+
+.rre-document h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+html:lang(ur) .rre-document h2,
+html:lang(ur) .rre-document h3 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.rre-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--rre-ink);
+}
+
+.rre-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--rre-accent) 13%, transparent);
+  color: var(--rre-accent);
+  flex-shrink: 0;
+}
+
+.rre-toc {
+  margin: 0 0 28px;
+  border: 1px solid var(--rre-border);
+  border-radius: 10px;
+  background: var(--rre-surface);
+  padding: 12px 16px;
+}
+
+.rre-toc summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--rre-ink);
+}
+
+.rre-toc-list {
+  margin: 12px 0 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.rre-toc-list a {
+  color: var(--rr-accent);
+  text-decoration: none;
+}
+
+.rre-toc-list a:hover {
+  text-decoration: underline;
+}
+
+.rre-table-wrap {
+  margin: 20px 0;
+  overflow-x: auto;
+  border: 1px solid var(--rre-border);
+  border-radius: 10px;
+}
+
+.rre-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+}
+
+.rre-table th,
+.rre-table td {
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--rre-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.rre-table th {
+  background: var(--rre-surface);
+  font-weight: 600;
+}
+
+.rre-card {
+  margin: 22px 0;
+  padding: 16px;
+  border: 1px solid var(--rre-border);
+  border-radius: 12px;
+  background: var(--rr-paper);
+}
+
+.rre-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rre-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--rre-ink);
+}
+
+.rre-badge {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--rre-accent) 12%, transparent);
+  color: var(--rre-accent);
+}
+
+.rre-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rre-svg text {
+  font-family: var(--font-sans);
+}
+
+.rre-svg text.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.rre-caption,
+.rre-stage-note,
+.rre-note {
+  margin-top: 10px;
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: var(--rre-muted);
+}
+
+.rre-stage-note,
+.rre-note {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--rre-surface);
+  color: var(--rre-ink);
+}
+
+.rre-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rre-mode-tabs,
+.rre-playback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rre-btn,
+.rre-icon-btn,
+.rre-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border: 1px solid var(--rre-border);
+  border-radius: 7px;
+  background: var(--rr-paper);
+  color: var(--rre-ink);
+  font-size: 12.8px;
+  cursor: pointer;
+}
+
+.rre-btn.is-active,
+.rre-step-btn.is-active {
+  background: color-mix(in srgb, var(--rre-accent) 14%, transparent);
+  border-color: var(--rre-accent);
+  color: var(--rre-accent);
+  font-weight: 600;
+}
+
+.rre-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.rre-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--rre-muted);
+}
+
+.rre-field input,
+.rre-field select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border: 1px solid var(--rre-border);
+  border-radius: 7px;
+  background: var(--rr-paper);
+  color: var(--rre-ink);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+}
+
+.rre-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.rre-metric {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--rre-border);
+  background: var(--rre-surface);
+  display: grid;
+  gap: 4px;
+}
+
+.rre-metric-label {
+  font-size: 12px;
+  color: var(--rre-muted);
+}
+
+.rre-metric-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--rre-ink);
+}
+
+.rre-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.rre-step-btn {
+  justify-content: center;
+  text-align: center;
+}
+
+.rre-traps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.rre-trap-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--rre-crimson) 32%, transparent);
+  background: color-mix(in srgb, var(--rre-crimson) 6%, transparent);
+}
+
+.rre-trap-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--rre-crimson);
+  margin-bottom: 4px;
+}
+
+.rre-trap-item p {
+  margin: 0;
+  font-size: 13.2px;
+  line-height: 1.5;
+}
+
+.rre-gates {
+  display: grid;
+  gap: 7px;
+}
+
+.rre-gate-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid var(--rre-border);
+  border-radius: 8px;
+  background: var(--rr-paper);
+  color: var(--rre-ink);
+  text-align: start;
+  font-size: 13.2px;
+  cursor: pointer;
+}
+
+.rre-gate-btn.is-checked {
+  border-color: var(--rre-emerald);
+  background: color-mix(in srgb, var(--rre-emerald) 10%, transparent);
+  color: var(--rre-emerald);
+}
+
+html:lang(ur) .rre-document .rre-svg text {
+  font-family: var(--font-urdu);
+}
+
+html:lang(ur) .rre-document .rre-caption,
+html:lang(ur) .rre-document .rre-stage-note,
+html:lang(ur) .rre-document .rre-note {
+  line-height: 1.78;
+}

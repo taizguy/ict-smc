@@ -111,6 +111,12 @@ const ROUTE_CSS_MAP: Record<string, string[]> = {
   'src/components/EntryModelAnatomyContent.tsx': ['/src/styles/entry-model-anatomy-lesson.css'],
   'src/components/JudasSwingContent.tsx': ['/src/styles/judas-swing-lesson.css'],
   'src/components/UnicornModelContent.tsx': ['/src/styles/unicorn-model-lesson.css'],
+  'src/components/RiskManagementContent.tsx': ['/src/styles/risk-management-lesson.css'],
+  'src/components/RiskRewardExpectancyContent.tsx': ['/src/styles/risk-reward-expectancy-lesson.css'],
+  'src/components/StopPlacementContent.tsx': ['/src/styles/stop-placement-lesson.css'],
+  'src/components/TradeManagementContent.tsx': ['/src/styles/trade-management-lesson.css'],
+  'src/components/SmallAccountsContent.tsx': ['/src/styles/small-accounts-lesson.css'],
+  'src/components/MarketConditionsContent.tsx': ['/src/styles/market-conditions-lesson.css'],
 };
 
 function routeCssPlugin() {

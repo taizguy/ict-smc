@@ -32,6 +32,9 @@ import {
   type HorizontalRayItem,
   type PointPinItem,
 } from './primitives/HorizontalRayPrimitive';
+import { OrderLinePrimitive, type OrderLineConfig } from './primitives/OrderLinePrimitive';
+import { SignalMarkerPrimitive, type SignalOverlayConfig } from './primitives/SignalMarkerPrimitive';
+import { PositionBoxPrimitive, type PositionBoxConfig } from './primitives/PositionBoxPrimitive';
 
 export interface LightweightPracticeChartProps {
   boardId: string;
@@ -50,6 +53,12 @@ export interface LightweightPracticeChartProps {
   showSolution: boolean;
   solutionTargets?: readonly DrillTarget[];
   locale: 'en' | 'ur';
+  orderLines?: OrderLineConfig | null;
+  signalOverlay?: SignalOverlayConfig | null;
+  positionBox?: PositionBoxConfig | null;
+  focusRange?: { startBar: number; endBar: number } | null;
+  preserveViewportOnBarsChange?: boolean;
+  onPriceClick?: (click: { time: number; price: number; barIndex: number }) => void;
   onAddMark: (mark: UserMark) => void;
   onUpdateMark: (mark: UserMark) => void;
   onSelectMark: (id: string | null) => void;
@@ -142,6 +151,12 @@ export const LightweightPracticeChart: React.FC<LightweightPracticeChartProps> =
   showSolution,
   solutionTargets,
   locale,
+  orderLines,
+  signalOverlay,
+  positionBox,
+  focusRange,
+  preserveViewportOnBarsChange = false,
+  onPriceClick,
   onAddMark,
   onUpdateMark,
   onSelectMark,
@@ -156,6 +171,10 @@ export const LightweightPracticeChart: React.FC<LightweightPracticeChartProps> =
   const sessionPrimRef = useRef<SessionBoxPrimitive | null>(null);
   const zonePrimRef = useRef<ZoneBoxPrimitive | null>(null);
   const rayPrimRef = useRef<HorizontalRayPrimitive | null>(null);
+  const orderPrimRef = useRef<OrderLinePrimitive | null>(null);
+  const signalPrimRef = useRef<SignalMarkerPrimitive | null>(null);
+  const positionPrimRef = useRef<PositionBoxPrimitive | null>(null);
+  const prevBoardIdRef = useRef<string | null>(null);
 
   const [hoverBar, setHoverBar] = useState<OhlcBar | null>(null);
   const [isDark, setIsDark] = useState(
@@ -202,6 +221,7 @@ export const LightweightPracticeChart: React.FC<LightweightPracticeChartProps> =
     magnetEnabled,
     marks,
     selectedMarkId,
+    onPriceClick,
     onAddMark,
     onUpdateMark,
     onSelectMark,
@@ -213,6 +233,7 @@ export const LightweightPracticeChart: React.FC<LightweightPracticeChartProps> =
     magnetEnabled,
     marks,
     selectedMarkId,
+    onPriceClick,
     onAddMark,
     onUpdateMark,
     onSelectMark,
@@ -242,6 +263,7 @@ export const LightweightPracticeChart: React.FC<LightweightPracticeChartProps> =
         },
         rightPriceScale: {
           borderColor: pal.border,
+          minimumWidth: 82,
         },
         timeScale: {
           borderColor: pal.border,
@@ -313,9 +335,15 @@ export const LightweightPracticeChart: React.FC<LightweightPracticeChartProps> =
     const sessionPrim = new SessionBoxPrimitive();
     const zonePrim = new ZoneBoxPrimitive();
     const rayPrim = new HorizontalRayPrimitive();
+    const orderPrim = new OrderLinePrimitive();
+    const signalPrim = new SignalMarkerPrimitive();
+    const positionPrim = new PositionBoxPrimitive();
     series.attachPrimitive(sessionPrim);
     series.attachPrimitive(zonePrim);
     series.attachPrimitive(rayPrim);
+    series.attachPrimitive(orderPrim);
+    series.attachPrimitive(signalPrim);
+    series.attachPrimitive(positionPrim);
 
     const markersApi = createSeriesMarkers(series, []);
 
@@ -324,6 +352,9 @@ export const LightweightPracticeChart: React.FC<LightweightPracticeChartProps> =
     sessionPrimRef.current = sessionPrim;
     zonePrimRef.current = zonePrim;
     rayPrimRef.current = rayPrim;
+    orderPrimRef.current = orderPrim;
+    signalPrimRef.current = signalPrim;
+    positionPrimRef.current = positionPrim;
     markersApiRef.current = markersApi;
 
     // Non-passive wheel handler on viewport: always lock page scroll and perform horizontal + vertical chart zoom
@@ -413,6 +444,9 @@ export const LightweightPracticeChart: React.FC<LightweightPracticeChartProps> =
       sessionPrimRef.current = null;
       zonePrimRef.current = null;
       rayPrimRef.current = null;
+      orderPrimRef.current = null;
+      signalPrimRef.current = null;
+      positionPrimRef.current = null;
       markersApiRef.current = null;
     };
   }, []);
@@ -430,8 +464,13 @@ export const LightweightPracticeChart: React.FC<LightweightPracticeChartProps> =
         minMove: tickSize > 0 ? tickSize : Math.pow(10, -priceDecimals),
       },
     });
-    series.priceScale().applyOptions({ autoScale: true });
-    setIsAutoScale(true);
+    const boardChanged = prevBoardIdRef.current !== boardId;
+    prevBoardIdRef.current = boardId;
+
+    if (!preserveViewportOnBarsChange || boardChanged) {
+      series.priceScale().applyOptions({ autoScale: true });
+      setIsAutoScale(true);
+    }
 
     series.setData(
       bars.map((b) => ({
@@ -470,13 +509,13 @@ export const LightweightPracticeChart: React.FC<LightweightPracticeChartProps> =
     dragStateRef.current = null;
     setHoverBar(null);
 
-    if (bars.length > 0) {
+    if (bars.length > 0 && (!preserveViewportOnBarsChange || boardChanged)) {
       chart.timeScale().setVisibleLogicalRange({
         from: -2,
         to: bars.length + 3,
       });
     }
-  }, [boardId, bars, priceDecimals, tickSize, contextOverlays, nIdx, isDark]);
+  }, [boardId, bars, priceDecimals, tickSize, contextOverlays, nIdx, isDark, preserveViewportOnBarsChange]);
 
   // Toggle pan vs draw scroll behavior while keeping mouseWheel zoom active
   useEffect(() => {
@@ -499,14 +538,30 @@ export const LightweightPracticeChart: React.FC<LightweightPracticeChartProps> =
     });
   }, [activeTool]);
 
-  // Sync Hint 2 spotlight pan/zoom
+  // Sync Hint 2 spotlight or inspect focusRange pan/zoom
   useEffect(() => {
     const chart = chartRef.current;
-    if (!chart || !spotlightRange || !bars.length) return;
-    const from = Math.max(-2, spotlightRange.startBar - 10);
-    const to = Math.min(bars.length + 2, spotlightRange.endBar + 10);
+    const range = focusRange ?? spotlightRange;
+    if (!chart || !range || !bars.length) return;
+    const padL = focusRange ? 2 : 10;
+    const padR = focusRange ? 3 : 12;
+    const from = Math.max(-2, range.startBar - padL);
+    const to = Math.min(bars.length + 4, range.endBar + padR);
     chart.timeScale().setVisibleLogicalRange({ from, to });
-  }, [spotlightRange, bars.length]);
+  }, [spotlightRange, focusRange, bars.length]);
+
+  // Sync OrderLinePrimitive, SignalMarkerPrimitive, and PositionBoxPrimitive
+  useEffect(() => {
+    orderPrimRef.current?.setData(orderLines ?? null);
+  }, [orderLines, bars, isDark]);
+
+  useEffect(() => {
+    signalPrimRef.current?.setData(bars, signalOverlay ?? null);
+  }, [signalOverlay, bars, isDark]);
+
+  useEffect(() => {
+    positionPrimRef.current?.setData(bars, positionBox ?? null);
+  }, [positionBox, bars, isDark]);
 
   // Sync SessionBoxPrimitive, ZoneBoxPrimitive, HorizontalRayPrimitive, and SeriesMarkers
   useEffect(() => {
@@ -735,7 +790,7 @@ export const LightweightPracticeChart: React.FC<LightweightPracticeChartProps> =
       price = bestPrice;
     }
 
-    return { time: bar.time, price, x, y };
+    return { time: bar.time, price, x, y, barIndex: barIdx };
   };
 
   const findHitBoxCorner = (x: number, y: number) => {
@@ -847,6 +902,14 @@ export const LightweightPracticeChart: React.FC<LightweightPracticeChartProps> =
     if (!anchor) return;
 
     if (activeTool === 'point') {
+      if (latestRef.current.onPriceClick) {
+        latestRef.current.onPriceClick({
+          time: anchor.time,
+          price: anchor.price,
+          barIndex: anchor.barIndex,
+        });
+        return;
+      }
       onAddMark({
         id: makeId('pt'),
         tool: 'point',

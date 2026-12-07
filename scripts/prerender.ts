@@ -373,7 +373,7 @@ function generatePrerenderedHtml(meta: RouteMeta): string {
   const auditedKind = auditedReadingRoute(readingPath);
   const auditedDocument=auditedKind?renderAuditedReading(readingPath,meta.heading):'';
   const isNotFound = meta.outputPath === '404.html';
-  const deferAttr = !isNotFound && ['practice', 'chartlab', 'legacy-practice'].includes(auditedKind || '') ? ' data-defer-practice="true"' : '';
+  const deferAttr = !isNotFound && ['practice', 'chartlab', 'legacy-practice', 'ote', 'delivery-module'].includes(auditedKind || '') ? ' data-defer-practice="true"' : '';
   html = html.replace('<html ', () => `<html data-reading-enhancement="true"${deferAttr} `);
   html = html.replace(/<div id="app-startup"[^>]*>[\s\S]*?<\/div>/, '');
   const siteHeaderHtml = (!auditedDocument && !masterclassDocument && !readingDocument)
@@ -1964,6 +1964,8 @@ redirectsLines.push('/tools/mastery-profile/* /tools/profile/  301');
 redirectsLines.push('/tools/ict_suite    /tools/delivery-suite/ 301');
 redirectsLines.push('/tools/ict_suite/   /tools/delivery-suite/ 301');
 redirectsLines.push('/tools/ict_suite/*  /tools/delivery-suite/ 301');
+redirectsLines.push('/tools/delivery-suite/learning-path   /curriculum/     301');
+redirectsLines.push('/tools/delivery-suite/learning-path/  /curriculum/     301');
 redirectsLines.push('');
 // Missing documents use the generated 404 page. No success-status SPA catch-all.
 for (const [from, to] of Object.entries(canonicalAliases)) {

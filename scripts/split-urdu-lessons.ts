@@ -126,6 +126,18 @@ import {judasSwingDocument,judasSwingSources,judasSwingQuizzes,judasSwingDates} 
 import {judasSwingTranslations} from '../src/data/chapters/judasSwingTranslations';
 import {unicornModelDocument,unicornModelSources,unicornModelQuizzes,unicornModelDates} from '../src/data/chapters/unicornModelLesson';
 import {unicornModelTranslations} from '../src/data/chapters/unicornModelTranslations';
+import {riskManagementDocument,riskManagementSources,riskManagementQuizzes,riskManagementDates} from '../src/data/chapters/riskManagementLesson';
+import {riskManagementTranslations} from '../src/data/chapters/riskManagementTranslations';
+import {riskRewardExpectancyDocument,riskRewardExpectancySources,riskRewardExpectancyQuizzes,riskRewardExpectancyDates} from '../src/data/chapters/riskRewardExpectancyLesson';
+import {riskRewardExpectancyTranslations} from '../src/data/chapters/riskRewardExpectancyTranslations';
+import {stopPlacementDocument,stopPlacementSources,stopPlacementQuizzes,stopPlacementDates} from '../src/data/chapters/stopPlacementLesson';
+import {stopPlacementTranslations} from '../src/data/chapters/stopPlacementTranslations';
+import {tradeManagementDocument,tradeManagementSources,tradeManagementQuizzes,tradeManagementDates} from '../src/data/chapters/tradeManagementLesson';
+import {tradeManagementTranslations} from '../src/data/chapters/tradeManagementTranslations';
+import {smallAccountsDocument,smallAccountsSources,smallAccountsQuizzes,smallAccountsDates} from '../src/data/chapters/smallAccountsLesson';
+import {smallAccountsTranslations} from '../src/data/chapters/smallAccountsTranslations';
+import {marketConditionsDocument,marketConditionsSources,marketConditionsQuizzes,marketConditionsDates} from '../src/data/chapters/marketConditionsLesson';
+import {marketConditionsTranslations} from '../src/data/chapters/marketConditionsTranslations';
 import {priceMovementLesson,priceMovementSources,priceMovementQuizzes,priceMovementDates} from '../src/data/chapters/priceMovementLesson';
 import {orderMatchingDocument,orderMatchingSources,orderMatchingDates} from '../src/data/chapters/orderMatchingLesson';
 import {displacementDocument,displacementSources,displacementDates} from '../src/data/chapters/displacementLesson';
@@ -230,6 +242,12 @@ const CHAPTER_COMPONENT_FILES: Record<number, string[]> = {
   1063: ['src/components/EntryModelAnatomyContent.tsx', 'src/components/EntryModelAnatomyVisual.tsx', 'src/components/EntryModelAnatomyScene.tsx', 'src/utils/entryModelAnatomyMath.ts'],
   1065: ['src/components/JudasSwingContent.tsx', 'src/components/JudasSwingVisual.tsx', 'src/components/JudasSwingScene.tsx', 'src/utils/judasSwingMath.ts'],
   1066: ['src/components/UnicornModelContent.tsx', 'src/components/UnicornModelVisual.tsx', 'src/components/UnicornModelScene.tsx', 'src/utils/unicornModelMath.ts'],
+  1080: ['src/components/RiskManagementContent.tsx', 'src/components/RiskManagementVisual.tsx', 'src/components/RiskManagementScene.tsx', 'src/utils/riskManagementMath.ts'],
+  1081: ['src/components/RiskRewardExpectancyContent.tsx', 'src/components/RiskRewardExpectancyVisual.tsx', 'src/components/RiskRewardExpectancyScene.tsx', 'src/utils/riskRewardExpectancyMath.ts'],
+  1082: ['src/components/StopPlacementContent.tsx', 'src/components/StopPlacementVisual.tsx', 'src/components/StopPlacementScene.tsx', 'src/utils/stopPlacementMath.ts'],
+  1083: ['src/components/TradeManagementContent.tsx', 'src/components/TradeManagementVisual.tsx', 'src/components/TradeManagementScene.tsx', 'src/utils/tradeManagementMath.ts'],
+  38: ['src/components/SmallAccountsContent.tsx', 'src/components/SmallAccountsVisual.tsx', 'src/components/SmallAccountsScene.tsx', 'src/utils/smallAccountsMath.ts'],
+  37: ['src/components/MarketConditionsContent.tsx', 'src/components/MarketConditionsVisual.tsx', 'src/components/MarketConditionsScene.tsx', 'src/utils/marketConditionsMath.ts'],
   1064: ['src/components/SilverLessonContent.tsx', 'src/components/SilverLessonVisual.tsx', 'src/components/SilverLessonScene.tsx', 'src/components/SilverLessonAtlas.tsx', 'src/components/silverSceneRenderer.ts'],
   2: ['src/components/OrderMatchingContent.tsx', 'src/components/OrderMatchingVisual.tsx', 'src/components/OrderMatchingScene.tsx', 'src/utils/orderMatchingMath.ts'],
   5: ['src/components/DisplacementContent.tsx', 'src/components/DisplacementVisual.tsx', 'src/components/DisplacementScene.tsx', 'src/utils/displacementMath.ts'],
@@ -289,6 +307,12 @@ const TRANSLATIONS_BY_CHAPTER: Record<number, Record<string, string>> = {
   1063: entryModelAnatomyTranslations,
   1065: judasSwingTranslations,
   1066: unicornModelTranslations,
+  1080: riskManagementTranslations,
+  1081: riskRewardExpectancyTranslations,
+  1082: stopPlacementTranslations,
+  1083: tradeManagementTranslations,
+  38: smallAccountsTranslations,
+  37: marketConditionsTranslations,
 };
 
 /** Remove only proven lesson-owned copy; unknown/dynamic UI keys remain common. */
@@ -372,6 +396,12 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
   if(chapter.id===1063){visit(entryModelAnatomyDocument);visit(entryModelAnatomySources);visit(entryModelAnatomyQuizzes);visit(entryModelAnatomyDates);}
   if(chapter.id===1065){visit(judasSwingDocument);visit(judasSwingSources);visit(judasSwingQuizzes);visit(judasSwingDates);}
   if(chapter.id===1066){visit(unicornModelDocument);visit(unicornModelSources);visit(unicornModelQuizzes);visit(unicornModelDates);}
+  if(chapter.id===1080){visit(riskManagementDocument);visit(riskManagementSources);visit(riskManagementQuizzes);visit(riskManagementDates);}
+  if(chapter.id===1081){visit(riskRewardExpectancyDocument);visit(riskRewardExpectancySources);visit(riskRewardExpectancyQuizzes);visit(riskRewardExpectancyDates);}
+  if(chapter.id===1082){visit(stopPlacementDocument);visit(stopPlacementSources);visit(stopPlacementQuizzes);visit(stopPlacementDates);}
+  if(chapter.id===1083){visit(tradeManagementDocument);visit(tradeManagementSources);visit(tradeManagementQuizzes);visit(tradeManagementDates);}
+  if(chapter.id===38){visit(smallAccountsDocument);visit(smallAccountsSources);visit(smallAccountsQuizzes);visit(smallAccountsDates);}
+  if(chapter.id===37){visit(marketConditionsDocument);visit(marketConditionsSources);visit(marketConditionsQuizzes);visit(marketConditionsDates);}
   if(chapter.id===7){visit(swingDocument);visit(swingSources);visit(swingQuizzes);visit(swingDates);}
   if(chapter.id===1010){visit(structureDocument);visit(structureSources);visit(structureQuizzes);visit(structureDates);visit(structureReviewScope);visit(structureInterpretation);}
   if(chapter.id===2){visit(orderMatchingDocument);visit(orderMatchingSources);visit(orderMatchingDates);}
@@ -493,6 +523,12 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
  writeDedupedOverrides('entry-model-anatomy', 'entry-model-anatomy-overrides.json', entryModelAnatomyTranslations);
  writeDedupedOverrides('judas-swing', 'judas-swing-overrides.json', judasSwingTranslations);
  writeDedupedOverrides('unicorn-model', 'unicorn-model-overrides.json', unicornModelTranslations);
+ writeDedupedOverrides('risk-management-basics', 'risk-management-overrides.json', riskManagementTranslations);
+ writeDedupedOverrides('risk-reward-expectancy', 'risk-reward-expectancy-overrides.json', riskRewardExpectancyTranslations);
+ writeDedupedOverrides('stop-placement-invalidation', 'stop-placement-overrides.json', stopPlacementTranslations);
+ writeDedupedOverrides('trade-management', 'trade-management-overrides.json', tradeManagementTranslations);
+ writeDedupedOverrides('core-content-month-2-growing-small-accounts', 'small-accounts-overrides.json', smallAccountsTranslations);
+ writeDedupedOverrides('core-content-month-1-elements-of-trade-setup', 'market-conditions-overrides.json', marketConditionsTranslations);
  writeDedupedOverrides('what-is-a-swing-the-atom-of-structure', 'swing-overrides.json', swingTranslations);
  const silverBase=Object.assign({},JSON.parse(fs.readFileSync(path.join(output,'shared.json'),'utf8')),common,lessonParts.find(p=>p.slug==='silver-bullet-model')!.catalog);
  fs.writeFileSync(path.join(output,'silver-lesson-overrides.json'),JSON.stringify(Object.fromEntries(Object.entries(silverLessonTranslations).filter(([key,value])=>silverBase[key]!==value)))+'\n');

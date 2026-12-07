@@ -1,0 +1,187 @@
+{
+  "h1": "Risk-to-Reward and Expectancy: The Math of a Setup",
+  "seoTitle": "Risk-to-Reward & Expectancy: Setup Math Guide",
+  "metaDescription": "Master risk-to-reward ratios, algebraic break-even thresholds, and trading expectancy—never evaluating win rate without costs and variance.",
+  "quickAnswer": "Risk-to-reward (R:R) measures potential gain relative to planned stop-loss risk (1R), while expectancy combines R:R, realized hit rate, and execution costs into the average R-multiple earned per trade over a large sample. Neither a high reward ratio nor a high hit rate works alone—only positive net expectancy after spreads, commissions, and variance produces sustainable edge.",
+  "takeaways": [
+    "Think in R-multiples (units of planned stop risk) rather than raw dollars or pips so every setup is comparable across account sizes and instruments.",
+    "Without transaction friction, the hypothetical break-even win rate identity equals 1 ÷ (1 + R); spreads, commissions, and slippage raise that required threshold upward.",
+    "Expectancy = (Win Rate × Average Win in R) − (Loss Rate × Average Loss in R) − Friction Cost in R, tested over 50–100+ trades.",
+    "Cutting winners early shrinks realized R:R well below planned R:R and can turn a positive backtested model into a losing live habit."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "compass",
+      "title": "Thinking in R-Multiples: Standardizing Risk and Reward",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Raw dollar P&L or pip counts distort trading judgment: +30 pips on a 10-pip stop is a huge +3R winner, while +30 pips on a 60-pip stop is only +0.5R. Expressing every outcome as an R-multiple divides profit or loss by the initial risk unit (1R) defined before entry."
+        },
+        {
+          "type": "definition",
+          "name": "Risk-to-Reward Ratio (R:R)",
+          "kind": "definition",
+          "text": "Risk-to-reward compares your planned target distance to your planned stop-loss distance. A 1:3 R:R setup risks 1R (for example, $100) to target +3R ($300) at a defined liquidity objective, assuming fills occur without extra slippage."
+        },
+        {
+          "type": "callout",
+          "tone": "key",
+          "text": "R-Unit Clarity: Standardizing every journal row in R-multiples reveals whether your edge comes from high accuracy or asymmetric payoffs—without emotional distraction from account dollar size."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "sliders",
+      "title": "The Break-Even Win Rate Curve and Cost Drag",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "You do not need an extraordinary hit rate to finish positive over a large sample if your average winners exceed your average losses. Every symmetric or skewed payoff ratio carries an exact algebraic threshold."
+        },
+        {
+          "type": "formula",
+          "name": "Cost-Qualified Break-Even Identity",
+          "kind": "formula",
+          "text": "Without transaction costs, the hypothetical break-even win rate identity equals 1 ÷ (1 + R) (for example, 1 ÷ (1 + 3) = 25% at 1:3), whereas spreads, commissions, and slippage raise that rate."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Planned R:R Ratio", "Break-Even Hit Rate (Before Costs)", "Approx. Break-Even (With 0.08R Cost)", "Typical Profile Trade-Off"],
+            ["1:1 (1R)", "50.0%", "52.0%", "Requires >52% realized accuracy just to cover friction"],
+            ["1:1.5 (1.5R)", "40.0%", "42.0%", "Balanced intraday targets; sensitive to tight stops"],
+            ["1:2 (2R)", "33.3%", "35.1%", "Popular baseline; still suffers multi-loss streaks"],
+            ["1:3 (3R)", "25.0%", "26.5%", "Low break-even floor, but wider targets hit less often"],
+            ["1:5 (5R)", "16.7%", "17.8%", "High payoff asymmetry; long losing streaks are routine"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Notice how higher R:R targets lower the break-even accuracy threshold mathematically—but wider targets also sit farther away from entry, which naturally lowers how often price reaches them before stopping out."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "activity",
+      "title": "The Expectancy Formula: Putting Accuracy and Payoff Together",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Neither R:R nor accuracy tells you whether a setup makes money on its own. A 70% hit rate loses money if average losses are -3R and average wins are +1R; conversely, a 1:4 setup loses money if realized accuracy is 15%. Expectancy unites both variables into one expected-value number per trade."
+        },
+        {
+          "type": "formula",
+          "name": "Trading Expectancy Formula",
+          "kind": "formula",
+          "text": "Algebraic Expectancy (R) = (Assumed Win Rate × Average Win in R) − (Loss Rate × Average Loss in R) − Average Cost in R"
+        },
+        {
+          "type": "paragraph",
+          "text": "In a purely hypothetical 100-trade sample with a 40% win rate (0.40), a 60% loss rate (0.60), an average win of 2.5R, an average loss of 1.0R, and 0.05R friction cost per trade, net expectancy equals (0.40 × 2.5) − (0.60 × 1.0) − 0.05 = +0.35R per trade. Across 100 trades at $100 per 1R, that hypothetical sample produces +35R ($3,500), though real results vary widely with execution and market regime."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Sample Caution: Expectancy computed from fewer than 30–50 trades is noisy illusion. Report sample size, unresolved trades, and transaction costs alongside any win rate metric."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "layers",
+      "title": "Planned vs. Realized R:R: How Early Exits Erode Edge",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Backtests and spreadsheets usually plug in *planned* 1:3 targets, while live journals often record *realized* wins averaging 1.4R because the trader closed early out of fear during a routine pullback. Meanwhile, losing trades still hit the full -1.0R stop—or worse if widened."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Execution Behavior", "Planned Target", "Realized Avg Win", "Realized Avg Loss", "Net Expectancy at 38% Hit Rate (0.05R Cost)"],
+            ["Disciplined Plan Hold", "3.0R", "3.0R", "1.0R", "+0.47R per trade (healthy positive edge)"],
+            ["Fearful Early Exit", "3.0R", "1.4R", "1.0R", "-0.14R per trade (turns edge negative!)"],
+            ["Widened Stop + Early Exit", "3.0R", "1.4R", "1.5R", "-0.45R per trade (accelerates drawdown)"]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "Journal Discipline: Always log both Planned R:R and Realized R:R on every trade so you catch emotional early-exit drift before it destroys your math."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "sliders",
+      "title": "Interactive Expectancy, Cost Drag & Sample Simulator",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Experiment with the interactive simulator and Motion Study below to see how friction costs, early exits, and random streak variance shape a 50-trade equity path."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "trending-up",
+      "title": "Variance, Profit Factor & Surviving Losing Streaks",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Even a genuinely positive system with a 40% assumed win rate has roughly a 1-in-20 chance of hitting 6 losses in a row within a 50-trade stretch, and over a 200-trade year a 7-to-9-loss streak is mathematically normal. Profit factor—gross winning dollars divided by gross losing dollars—must stay comfortably above 1.4 after costs to cushion those clusters."
+        },
+        {
+          "type": "paragraph",
+          "text": "Separating normal statistical variance from genuine strategy decay requires logging whether each loss followed your written rules (compliant loss) or resulted from chasing, widening stops, or trading off-session chop."
+        },
+        {
+          "type": "callout",
+          "tone": "level",
+          "text": "Variance Reality: A 7-trade losing streak on a 35%–40% model does not automatically mean the model is broken—provided risk stayed capped at 1% or less per trade."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "shield-alert",
+      "title": "Three Expectancy Myths & Six Statistical Hygiene Gates",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "High R:R marketing screenshots hide failed attempts, omit commissions, and cherry-pick outlier runners. Verify every setup through the six statistical hygiene gates below."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does a 1:3 risk-to-reward ratio guarantee profitability?",
+      "answer": "No. A 1:3 ratio lowers your pre-cost break-even threshold to 25%, but if wider targets reduce your realized hit rate to 20% or spreads and early exits compress average wins, net expectancy remains negative."
+    },
+    {
+      "question": "How is trading expectancy calculated in R-multiples?",
+      "answer": "To calculate net expectancy, multiply your assumed decimal win rate by average win in R, subtract (loss rate × average loss in R), and subtract average transaction cost in R. A positive result shows average expected gain per 1R risked over large samples."
+    },
+    {
+      "question": "Why does realized R:R often differ from planned R:R?",
+      "answer": "Manual early exits during pullbacks, partial profits taken too soon, slippage, and stop-widening reduce realized average wins or inflate average losses relative to your original chart plan."
+    },
+    {
+      "question": "How many trades do I need before trusting an expectancy estimate?",
+      "answer": "Collect at least 50 to 100 rule-compliant trades across varying market conditions—never judge a system's expectancy from 5 or 10 cherry-picked outcomes."
+    },
+    {
+      "question": "What is a healthy profit factor after costs?",
+      "answer": "A profit factor above 1.0 breaks even; experienced systematic reviews typically look for 1.4 to 2.2+ across at least 50–100 logged trades after commissions and spread costs."
+    },
+    {
+      "question": "Should I lower my R:R target if I keep missing take-profit by a few ticks?",
+      "answer": "Audit your journal over 30+ trades first: if price repeatedly reverses just ahead of an obvious extreme high/low, anchoring targets slightly inside the liquidity pool—while preserving positive expectancy—can improve realized consistency."
+    }
+  ]
+}

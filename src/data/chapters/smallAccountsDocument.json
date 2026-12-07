@@ -1,0 +1,182 @@
+{
+  "h1": "Small Accounts: Risk Math and Growth Limits",
+  "seoTitle": "Small Accounts: Risk Math & Growth Limits",
+  "metaDescription": "Learn small-account risk math: minimum lot and contract floor limits, compounding reality, drawdown step-downs, and anti-FOMO trading plan rules.",
+  "quickAnswer": "Growing a small trading account safely depends on respecting minimum lot/contract increments, capping risk per trade so drawdowns stay recoverable, and avoiding the leverage trap—never chasing fixed weekly doubling targets. When the smallest tradable contract exceeds your planned risk budget, standing aside protects capital far better than forcing oversized positions.",
+  "takeaways": [
+    "Compounding changes future position-sizing bases—it does not guarantee positive returns or override instrument pip/tick values, spreads, and losses.",
+    "Always verify the minimum tradable increment (0.01 FX micro lot, 1 MES/MNQ micro contract, or fractional shares) against your actual dollar risk budget before clicking buy or sell.",
+    "Reduce planned risk step-by-step during drawdowns rather than doubling exposure to recover quickly.",
+    "Lock session trade limits, anti-FOMO rules after big wins or missed moves, and separate study screenshots from real execution records."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "sliders",
+      "title": "38.1 Compounding Arithmetic Is Not a Return Forecast",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Compounding changes the base used for later position sizing. It does not supply a positive return. A fixed pip objective cannot determine account growth without the instrument’s pip value, position size, realized losses and costs."
+        },
+        {
+          "type": "paragraph",
+          "text": "Remove the assumption that a few weeks of pip targets can double or triple equity without catastrophic drawdown risk. Leverage and concentrated exposure can produce severe losses even when each planned stop looks small. A displayed account run-up is not a representative distribution of outcomes."
+        },
+        {
+          "type": "paragraph",
+          "text": "The 2022 examples are related study material here; they do not authenticate every earlier Month 2 course label or weekly target. Compare flat and changing position sizes using the same recorded sequence rather than projecting a smooth growth curve."
+        },
+        {
+          "type": "definition",
+          "name": "Compounding vs. Return Reality",
+          "kind": "definition",
+          "text": "Compounding is a sizing multiplier applied to realized equity changes—it amplifies both positive expectancy and drawdowns symmetrically once execution costs, spread drag, and variance streaks are included."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "trending-up",
+      "title": "38.2 Asymmetric Risk: Framing 3:1 to 5:1+ Reward-to-Risk",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Reward-to-risk compares a planned target with a planned loss. It does not by itself establish expectancy. In a purely hypothetical ten-trade sequence with four wins of 3R and six losses of 1R, the gross result is +6R before costs. This arithmetic does not establish a 40% win rate or prove that every win realizes its target."
+        },
+        {
+          "type": "paragraph",
+          "text": "Record actual average wins, losses, execution costs and unfilled orders. Tightening a stop changes which trades survive and may increase loss frequency. No minimum ratio makes every trade safe, and the 2022 review does not verify a compulsory 3:1 rule for all models."
+        },
+        {
+          "type": "callout",
+          "tone": "key",
+          "text": "Asymmetry Check: Small accounts benefit from clean asymmetric targets only when stops sit beyond real structural invalidation—shrinking stops to manufacture 5:1 on paper spikes stop-out frequency."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "shield-alert",
+      "title": "38.3 Managing Drawdown as the Operational Cost of Business",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Episode 41 discusses reducing planned risk after losses rather than doubling exposure to recover quickly. Its percentage sequence is an illustrative teaching rule, not a universally safe allocation or a promise that drawdown stays below a fixed amount."
+        },
+        {
+          "type": "paragraph",
+          "text": "Translate a risk budget into the product’s actual contract or lot increment. If the smallest permitted size exceeds the budget, the arithmetic does not justify taking the trade anyway. Gaps, slippage and correlated positions can make realized loss exceed the planned amount."
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep financial losses visible in the journal; calling a loss an operating cost does not make it harmless. Define a stopping condition for emotional trading and review the strategy rather than assuming recovery must follow."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Account Balance", "1% Dollar Budget", "0.01 FX Lot (25-Pip Stop)", "1 MES Futures (10-Pt Stop)", "1 MNQ Futures (25-Pt Stop)"],
+            ["$250", "$2.50", "$2.50 (Fits at 1.0%)", "$50.00 (20% risk — UNFIT!)", "$50.00 (20% risk — UNFIT!)"],
+            ["$500", "$5.00", "$2.50 (Fits at 0.5%)", "$50.00 (10% risk — UNFIT!)", "$50.00 (10% risk — UNFIT!)"],
+            ["$2,500", "$25.00", "$2.50–$25.00 (Flexible)", "$50.00 (2.0% borderline)", "$50.00 (2.0% borderline)"],
+            ["$5,000", "$50.00", "$2.50–$50.00 (Full control)", "$50.00 (Fits at 1.0%)", "$50.00 (Fits at 1.0%)"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "compass",
+      "title": "38.4 The Anti-FOMO Execution Checklist & Trading Plan Discipline",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Episode 11 discusses the urge to trade again after a large win and describes using a paper account instead of immediately risking more live capital. Episode 24 discusses accepting a missed move. Neither establishes one compulsory daily trade count or a guaranteed recovery timetable."
+        },
+        {
+          "type": "paragraph",
+          "text": "For an original LearnSMC exercise, write your session limit, maximum planned exposure and reasons to stop before replay. Keep learning screenshots separate from actual execution records. Episode 27’s retrospective annotation exercise must not turn a hindsight description into a claimed real-time forecast."
+        },
+        {
+          "type": "paragraph",
+          "text": "Record what was known at entry, what was learned afterward and whether the rule was followed. A profitable rule violation is still a violation; a losing compliant example remains part of the evidence."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Small-Account Trap: Treating a $300 or $500 balance as 'throwaway lottery money' by risking 25% per trade guarantees mathematical ruin within a routine 4-loss streak."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "activity",
+      "title": "Interactive Minimum-Increment & Drawdown Step-Down Lab",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Test your balance, planned risk percentage, and chosen instrument increment below to verify whether the smallest contract or micro lot fits safely inside your risk cap."
+        },
+        {
+          "type": "formula",
+          "name": "Minimum Increment Risk Check",
+          "kind": "formula",
+          "text": "Minimum Unit Risk % = [(Smallest Tradable Lot/Contract × Stop Distance × Unit Value) ÷ Account Equity] × 100"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "layers",
+      "title": "Choosing the Right Vehicle for Small Balances",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On accounts under $1,000, granular sizing instruments—such as 0.01 Forex micro lots, fractional stock shares, or fractional crypto spot units—allow strict 0.5%–1.0% risk discipline, whereas single micro futures contracts (MES at $5/point or MNQ at $2/point) often require $2,500–$5,000+ to absorb normal intraday stop distances inside 1% risk."
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "Vehicle Alignment: Match your account size to an instrument whose minimum tick increment keeps planned stop risk at or below 1%–2% without distorting chart structure."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "alert-triangle",
+      "title": "Three Small-Account Traps & Six Anti-FOMO Gates",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before placing a trade on a small balance, verify minimum contract math, session limits, and anti-FOMO discipline through all six gates."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I risk 10%–20% per trade just to grow a $500 account faster?",
+      "answer": "No. Risking 20% per trade means just four consecutive losses—a routine statistical cluster—wipe out nearly 60% of the balance, requiring a +144% return just to return to $500."
+    },
+    {
+      "question": "What if the smallest contract (like 1 MES or 0.01 lot) exceeds my 1% risk budget?",
+      "answer": "Do not force the trade anyway. Either step down to a finer-grained instrument (such as fractional shares or smaller-stop micro FX setups) or preserve capital in simulation while building balance."
+    },
+    {
+      "question": "Does compounding guarantee exponential account growth over 12 weeks?",
+      "answer": "No. Compounding only alters future position-sizing bases; actual equity trajectories depend on realized wins, losses, commissions, spreads, and drawdown streaks."
+    },
+    {
+      "question": "What should I do immediately after a big winning trade or a missed move?",
+      "answer": "Follow your written session cap: avoid jumping into an unplanned revenge or overconfidence trade, accept missed setups calmly, and switch to replay or paper practice if tempted to force entries."
+    },
+    {
+      "question": "How should risk change during a losing streak on a small account?",
+      "answer": "Step planned risk downward (for example, halving from 1.0% to 0.5%) until equity stabilizes and journal reviews confirm disciplined rule adherence."
+    },
+    {
+      "question": "Why must profitable rule violations still be logged as mistakes?",
+      "answer": "Because a reckless oversized or FOMO trade that happens to win reinforces dangerous habits that eventually cause catastrophic drawdowns on larger balances."
+    }
+  ]
+}

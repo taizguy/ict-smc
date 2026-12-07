@@ -169,6 +169,18 @@ import { JudasSwingContent, JudasSwingRelatedLinks } from '../src/components/Jud
 import { judasSwingDates, judasSwingDocument } from '../src/data/chapters/judasSwingLesson';
 import { UnicornModelContent, UnicornModelRelatedLinks } from '../src/components/UnicornModelContent';
 import { unicornModelDates, unicornModelDocument } from '../src/data/chapters/unicornModelLesson';
+import { RiskManagementContent, RiskManagementRelatedLinks } from '../src/components/RiskManagementContent';
+import { riskManagementDates, riskManagementDocument } from '../src/data/chapters/riskManagementLesson';
+import { RiskRewardExpectancyContent, RiskRewardExpectancyRelatedLinks } from '../src/components/RiskRewardExpectancyContent';
+import { riskRewardExpectancyDates, riskRewardExpectancyDocument } from '../src/data/chapters/riskRewardExpectancyLesson';
+import { StopPlacementContent, StopPlacementRelatedLinks } from '../src/components/StopPlacementContent';
+import { stopPlacementDates, stopPlacementDocument } from '../src/data/chapters/stopPlacementLesson';
+import { TradeManagementContent, TradeManagementRelatedLinks } from '../src/components/TradeManagementContent';
+import { tradeManagementDates, tradeManagementDocument } from '../src/data/chapters/tradeManagementLesson';
+import { SmallAccountsContent, SmallAccountsRelatedLinks } from '../src/components/SmallAccountsContent';
+import { smallAccountsDates, smallAccountsDocument } from '../src/data/chapters/smallAccountsLesson';
+import { MarketConditionsContent, MarketConditionsRelatedLinks } from '../src/components/MarketConditionsContent';
+import { marketConditionsDates, marketConditionsDocument } from '../src/data/chapters/marketConditionsLesson';
 
 registerLegacyChapterSupport({
   getChapter: (id) => textbookChapters.find((c) => c.id === id),
@@ -998,4 +1010,94 @@ registerChapterModule(1066, {
     { id: '1066.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'unicorn-model-faq' },
   ],
   quickAnswer: unicornModelDocument.quickAnswer,
+});
+
+registerChapterModule(1080, {
+  Content: RiskManagementContent,
+  RelatedLinks: RiskManagementRelatedLinks,
+  dates: riskManagementDates,
+  tocSections: [
+    ...riskManagementDocument.sections.map((sec, i) => ({
+      id: `1080.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1080.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'risk-management-faq' },
+  ],
+  quickAnswer: riskManagementDocument.quickAnswer,
+});
+
+registerChapterModule(1081, {
+  Content: RiskRewardExpectancyContent,
+  RelatedLinks: RiskRewardExpectancyRelatedLinks,
+  dates: riskRewardExpectancyDates,
+  tocSections: [
+    ...riskRewardExpectancyDocument.sections.map((sec, i) => ({
+      id: `1081.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1081.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'risk-reward-expectancy-faq' },
+  ],
+  quickAnswer: riskRewardExpectancyDocument.quickAnswer,
+});
+
+registerChapterModule(1082, {
+  Content: StopPlacementContent,
+  RelatedLinks: StopPlacementRelatedLinks,
+  dates: stopPlacementDates,
+  tocSections: [
+    ...stopPlacementDocument.sections.map((sec, i) => ({
+      id: `1082.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1082.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'stop-placement-faq' },
+  ],
+  quickAnswer: stopPlacementDocument.quickAnswer,
+});
+
+registerChapterModule(1083, {
+  Content: TradeManagementContent,
+  RelatedLinks: TradeManagementRelatedLinks,
+  dates: tradeManagementDates,
+  tocSections: [
+    ...tradeManagementDocument.sections.map((sec, i) => ({
+      id: `1083.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1083.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'trade-management-faq' },
+  ],
+  quickAnswer: tradeManagementDocument.quickAnswer,
+});
+
+registerChapterModule(38, {
+  Content: SmallAccountsContent,
+  RelatedLinks: SmallAccountsRelatedLinks,
+  dates: smallAccountsDates,
+  tocSections: [
+    ...smallAccountsDocument.sections.map((sec, i) => ({
+      id: `38.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '38.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'small-accounts-faq' },
+  ],
+  quickAnswer: smallAccountsDocument.quickAnswer,
+});
+
+registerChapterModule(37, {
+  Content: MarketConditionsContent,
+  RelatedLinks: MarketConditionsRelatedLinks,
+  dates: marketConditionsDates,
+  tocSections: [
+    ...marketConditionsDocument.sections.map((sec, i) => ({
+      id: `37.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '37.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'market-conditions-faq' },
+  ],
+  quickAnswer: marketConditionsDocument.quickAnswer,
 });

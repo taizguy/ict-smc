@@ -1,0 +1,200 @@
+{
+  "h1": "Trading Psychology: Fear, Greed and FOMO",
+  "seoTitle": "Trading Psychology: Fear, Greed & FOMO",
+  "metaDescription": "Understand fear, greed, FOMO, tilt, and revenge trading in trading psychology. Learn mechanical risk caps, cooldown protocols, and process grading rules.",
+  "quickAnswer": "Trading psychology is the practical discipline of executing written rules under uncertainty without letting fear, greed, FOMO, or tilt distort position size, entry timing, or exits. Emotional impulses hurt performance mechanically—cutting winners early, widening stops, chasing extended candles, or oversizing after a loss—so durable control comes from pre-committed risk caps, daily loss locks, and process grading rather than willpower alone.",
+  "takeaways": [
+    "Fear, greed, FOMO, tilt, and revenge trading damage accounts through concrete mechanical distortions—early exits, late chases, and oversized stops—not vague bad vibes.",
+    "Because human loss aversion weights a loss roughly twice as painfully as an equivalent gain, uncalibrated position sizes trigger fight-or-flight reactions on routine market noise.",
+    "Separating process quality from single-trade outcome prevents outcome bias—especially the trap of treating a rule-breaking profitable trade as a good habit.",
+    "Mechanical guardrails such as a 0.5%–1.0% risk ceiling, pre-set bracket orders, a 2R–3R daily stop lock, and a mandatory 30-minute post-loss cooldown break the tilt loop before it compounds."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "brain",
+      "title": "What trading psychology actually governs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Beginners often assume trading psychology means forcing yourself to feel zero emotion while watching live candlesticks. In reality, human nervous systems react automatically when money and uncertainty interact. Trading psychology governs the gap between what your written trading plan specifies while calm and what your mouse clicks when live price moves fast."
+        },
+        {
+          "type": "definition",
+          "name": "Trading Psychology (Execution Fidelity)",
+          "kind": "definition",
+          "text": "The behavioral discipline of maintaining consistent setup selection, structural stop-loss placement, and pre-planned trade management across wins, losses, and flat sessions without emotional interference."
+        },
+        {
+          "type": "paragraph",
+          "text": "A chart pattern or entry model only captures potential edge if executed cleanly over dozens of independent cases. When emotion hijacks execution—hesitating on valid triggers, widening a stop, or chasing a candle that already left—the realized distribution no longer resembles the tested strategy."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "alert-triangle",
+      "title": "The five emotional traps: fear, greed, FOMO, tilt, and revenge",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Every emotional mistake on a trading desk maps back to five recurring psychological states. Naming the exact trigger and its mechanical distortion makes it possible to interrupt the habit before capital leaves the account."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Emotional State", "Internal Trigger", "Chart & Order Distortion", "Mechanical Fix"],
+            ["Fear", "Dread of taking another -1R loss or giving back open profit", "Hesitating on valid entries; closing winners at +0.3R; widening stops", "Lower risk to 0.5%–1.0%; leave bracket orders untouched"],
+            ["Greed & Hope", "Euphoria on a spike or refusal to accept a wrong thesis", "Deleting profit targets; holding losers past structural invalidation", "Pre-commit partial and final targets before order entry"],
+            ["FOMO", "Watching a fast directional expansion without being filled", "Chasing extended price far from invalidation with bloated stop risk", "Accept missed moves; require price to return to a valid zone"],
+            ["Tilt", "Cognitive fog and frustration after unexpected stops or slippage", "Clicking random timeframes; abandoning session filters", "Enforce a mandatory 30–60 minute screen cooldown"],
+            ["Revenge Trading", "Anger and urgency to erase a red day back to zero immediately", "Doubling lot size immediately after a loss with weak confirmation", "Hard daily drawdown cap (-2R to -3R) that locks the terminal"]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "A single revenge trade sized at 3x normal risk after two routine -1R stops turns a manageable -2% day into a -5% emotional spiral that requires multi-week disciplined execution to repair."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "scale",
+      "title": "Cognitive biases: loss aversion, recency, and outcome bias",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Behavioral economics shows that losses hurt roughly twice as intensely as equal gains feel rewarding—a bias known as loss aversion. Because of this asymmetry, a trader risks acting risk-averse when holding a small winner (closing early to lock relief) and risk-seeking when holding a loser (hoping it bounces back to entry)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Loss aversion: closing valid setups prematurely at +0.4R while letting invalid setups run past -1R destroys positive payoff ratios.",
+            "Recency bias: overweighting the last two or three trades—either becoming overconfident after three wins or freezing after three normal stops.",
+            "Outcome bias: judging a broken-rule chase that accidentally made money as a smart decision instead of a dangerous bad habit.",
+            "Sunk-cost escalation: adding contracts to a losing position to lower the average entry price after structural invalidation has already broken."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "key",
+          "text": "Judge every trade inside a 2x2 Process-vs-Outcome matrix: a rule-compliant -1R loss is a good decision inside normal probability, whereas a rule-breaking profit is a dangerous process failure."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "activity",
+      "title": "The mathematics of emotional expectancy drag",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Emotional habits do not stay psychological—they show up directly in net R-multiples. Consider a trader whose written model has a modest synthetic baseline expectancy of +0.30R per trade across 30 compliant trades (+9.0R gross before costs). Adding four FOMO chases, cutting winners early for 1.5R of lost upside, and taking two oversized revenge trades can completely erase the month."
+        },
+        {
+          "type": "formula",
+          "name": "Net Process-Adjusted Expectancy (Illustrative Accounting)",
+          "kind": "formula",
+          "text": "Realized Net R = (Compliant Trades × Base Expectancy R) − (Impulse Chases + Early-Exit Cost + Revenge Oversize Cost). This accounting identity shows how a few unscripted decisions erase an otherwise positive baseline."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the interactive motion study and expectancy drag simulator below to observe how FOMO entries and tilt spirals compress equity compared with steady 1R execution and cooldown locks."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "shield",
+      "title": "Mechanical guardrails that protect the nervous system",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Professional desks do not rely on heroic self-control during volatile sessions. Instead, they engineer environment constraints that remove discretion at the exact moment cortisol and adrenaline rise."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Size inside your emotional threshold: keep fractional risk at 0.25%–1.0% per trade so a normal four-loss streak feels like routine noise rather than a crisis.",
+            "Bracket every entry immediately: attach both the hard stop-loss and target limit when submitting the ticket so mid-candle panic cannot widen risk.",
+            "Hard daily loss lock: stop placing orders automatically after -2R or -3R in a single day, closing the execution platform until the next scheduled session.",
+            "Mandatory post-loss cooldown: step away from price feeds for 30 minutes after any full stop-loss or emotional frustration spike before evaluating another chart.",
+            "Strict session windows: observe only pre-defined high-liquidity hours and set price alerts rather than staring at low-volume chop for six hours."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "Cold-state rules written before the market opens exist specifically to govern hot-state moments after a sharp stop-out or a missed move."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "compass",
+      "title": "Probabilistic thinking and post-trade process grading",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Any single trade outcome is largely random inside a probabilistic distribution. Even a well-researched edge experiences six-trade losing streaks over large samples. When you expect every individual trade to confirm your intelligence, every stop-loss feels like a personal threat and invites tilt."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Process Grade", "Rule Adherence", "Emotional State", "Review Action"],
+            ["A-Grade", "All context, timing, stop, and size rules followed", "Calm, detached, patient", "Log as valid sample data regardless of win or loss"],
+            ["B-Grade", "Core setup valid, minor hesitation or early trim", "Mild anxiety or impatience", "Note trigger in journal; review why hesitation occurred"],
+            ["C-Grade", "FOMO chase, widened stop, or revenge sizing", "Tilt, urgency, or greed", "Exclude from strategy performance; trigger immediate cooldown"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Separate your trading journal into strategy metrics (A-grade setups only) and behavioral leakage (B/C-grade errors). Almost every struggling learner discovers that their underlying chart model is far healthier than their unscripted C-grade clicks."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "check-square",
+      "title": "Daily mental readiness and post-session reset protocol",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Treat emotional capacity like finite physical energy. Sleep deprivation, external financial stress, or trading with money needed for living expenses amplifies fear and greed before the first candle prints."
+        },
+        {
+          "type": "callout",
+          "tone": "level",
+          "text": "Before clicking buy or sell, verify six pre-session readiness gates: rested mindset, risk capped at <= 1%, daily loss cap intact, no scheduled high-impact news ambush, clear structural invalidation, and zero desire to win back yesterday's loss."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why do beginners struggle with trading psychology even after learning chart patterns?",
+      "answer": "Chart patterns describe conditional price setups, whereas live execution tests how a human reacts to uncertainty, missed entries, and consecutive losses. Without fixed risk caps, cooldown rules, and probabilistic expectations, fear and FOMO override pattern knowledge."
+    },
+    {
+      "question": "How do you stop revenge trading immediately after a stop-loss?",
+      "answer": "Replace willpower with two mechanical rules: take a mandatory 30-to-60-minute screen break after any stop-out, and enforce a hard daily loss cap of -2R or -3R that locks your order ticket until the next day."
+    },
+    {
+      "question": "What causes FOMO in trading and how do you fix it?",
+      "answer": "FOMO happens when a trader watches a strong directional move unfold without an order filled and fears missing profits. Fix it by accepting that missed moves are normal and requiring every entry to meet pre-written location and invalidation criteria."
+    },
+    {
+      "question": "Why is a rule-breaking profitable trade dangerous for trading discipline?",
+      "answer": "Winning on a FOMO chase or widened stop creates intermittent reinforcement—teaching the brain that breaking rules pays off. That habit eventually produces an oversized catastrophic loss during normal market reversal."
+    },
+    {
+      "question": "What position risk percentage helps keep trading emotions calm?",
+      "answer": "Risking 0.25% to 1.0% of account equity per trade keeps routine 4-to-6-trade losing streaks small enough (1%–6% drawdown) that fear and panic do not hijack decision-making."
+    },
+    {
+      "question": "Can you eliminate emotions completely when trading?",
+      "answer": "No. Experienced traders still feel discomfort during drawdowns and excitement during rallies; the goal is not zero emotion, but keeping written rules, brackets, and daily caps between feelings and execution."
+    }
+  ]
+}

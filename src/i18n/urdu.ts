@@ -68,6 +68,13 @@ import {stopPlacementTranslations} from '../data/chapters/stopPlacementTranslati
 import {tradeManagementTranslations} from '../data/chapters/tradeManagementTranslations';
 import {smallAccountsTranslations} from '../data/chapters/smallAccountsTranslations';
 import {marketConditionsTranslations} from '../data/chapters/marketConditionsTranslations';
+import {tradingPsychologyTranslations} from '../data/chapters/tradingPsychologyTranslations';
+import {patienceDisciplineTranslations} from '../data/chapters/patienceDisciplineTranslations';
+import {tradingPlanTranslations} from '../data/chapters/tradingPlanTranslations';
+import {weeklyPrepRoutineTranslations} from '../data/chapters/weeklyPrepRoutineTranslations';
+import {tradeJournalingTranslations} from '../data/chapters/tradeJournalingTranslations';
+import {backtestingStudyTranslations} from '../data/chapters/backtestingStudyTranslations';
+import {beginnerStudyPlanTranslations} from '../data/chapters/beginnerStudyPlanTranslations';
 import {priceMovementTranslations} from '../data/chapters/priceMovementTranslations';
 import {curriculumHubUrdu} from '../data/curriculumHubContent';
 import {curriculumPhase1Urdu} from '../data/curriculumPhase1Urdu';
@@ -488,6 +495,20 @@ Object.assign(urdu,Object.fromEntries(Object.entries(tradeManagementTranslations
 Object.assign(urdu,Object.fromEntries(Object.entries(smallAccountsTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu,Object.fromEntries(Object.entries(marketConditionsTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(tradingPsychologyTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(patienceDisciplineTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(tradingPlanTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(weeklyPrepRoutineTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(tradeJournalingTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(backtestingStudyTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(beginnerStudyPlanTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu, {
   'Order Blocks: Boundaries and Mitigation': 'آرڈر بلاکس: حدود اور مٹیگیشن',

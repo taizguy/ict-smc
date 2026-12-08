@@ -1,0 +1,168 @@
+{
+  "h1": "Beginner Study Plan: A Trading Roadmap",
+  "seoTitle": "ICT 2026 Mentorship: Beginner Study Plan",
+  "metaDescription": "Organise a beginner study routine around foundations, focused replay and review, with prerequisites and no promise of readiness after fixed study period.",
+  "quickAnswer": "A structured beginner trading study plan starts with OHLC candle mechanics, market structure, liquidity pools, and risk limits before studying named entry models. Using a three-chart workspace, America/New_York session clocks, a five-field daily observation log, and clean pause-before-reveal replay sessions separates real-time skill from look-ahead bias—with zero promise of live readiness after any fixed number of days.",
+  "takeaways": [
+    "Master OHLC bars, market structure, and liquidity concepts before collecting advanced named PD arrays.",
+    "Separate your desk into three clean charts: Context (Daily/Weekly), Session Reference (morning window), and Replay Decision chart.",
+    "Log every observation in five fields—Date/Asset, Known Reference, Observed Event, Moment Interpretation, and Later Result—to eliminate look-ahead bias.",
+    "Finish every practice replay by auditing three questions: Did I use future info? Did I alter my reference? Could another learner reproduce my notes?"
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "compass",
+      "title": "How should a beginner start the ICT 2026 mentorship?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The ICT 2026 mentorship combines beginner preparation with advanced index-futures chart studies. A useful starting point is not memorising every named PD array. It is learning to describe one day without borrowing information from its ending. Begin with open, high, low and close, then market structure and liquidity. A fair value gap is a price relationship; a trading plan additionally needs context, timing, an entry rule, risk and a reason to stop."
+        },
+        {
+          "type": "definition",
+          "name": "Study Specification",
+          "kind": "definition",
+          "text": "The instrument, clock, references and decision rules fixed before replay—ensuring beginner practice builds reproducible observation rather than hindsight memorization."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "list",
+      "title": "How to study ICT 2026 preparation step by step",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Choose one instrument, contract and chart session. Set the clock to America/New_York, check the actual event calendar and mark previous daily and weekly highs and lows. Use a separate clean execution chart rather than covering it with every reference. Before revealing the next candles, write the level you are observing, the event you expect, the observation window and the condition that would contradict your idea. A macro specifies when to observe, not which direction to choose."
+        },
+        {
+          "type": "callout",
+          "tone": "key",
+          "text": "A time macro tells you when to pay attention—never whether to buy or sell. Direction still requires observable price structure and invalidation."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "activity",
+      "title": "ICT 2026 preparation: a worked example",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Suppose yesterday’s high is 120 and low is 100. Today opens at 108. At 09:35 it reaches 99 and returns to 103. You can record a break below yesterday’s low and a return above it. You cannot yet record a successful reversal to 120: that price is still in the future. Save the chart at 09:35. Later compare continuation toward 120 with a return below 99, and record which expectation was actually stated before either happened."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Reference", "What is observable", "What remains conditional"],
+            ["Observation", "Price trades below 100 and returns above it.", "A rally has not yet been demonstrated."],
+            ["Interpretation", "You hypothesise rejection of the low.", "Define what would contradict that view."],
+            ["Result", "Later candles resolve or leave the idea unresolved.", "Keep losses and no-trade cases."]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "alert-triangle",
+      "title": "When the ICT 2026 preparation interpretation fails",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The same sweep can be followed by a rally, another decline or hours of balance. Record no-trade observations too. A readable journal separates the observation, your interpretation and the actual result. Choosing a swing, deciding that displacement is sufficient and selecting a daily bias involve judgment. Name those choices so another learner can follow them; a long viewing history or a winning replay does not establish readiness for live leverage."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Worked prices are invented teaching values. They do not reproduce a historical trade or establish a profitable strategy."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "calendar",
+      "title": "Build a weekly preparation routine without predicting every day",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before the week begins, record the prior week’s high, low and midpoint, the relevant daily arrays and the scheduled releases. A weekly profile is a scenario, not a weekday promise: a Monday low need not become the week’s low. Revisit the plan as new completed information arrives and retain its earlier version. Mark holidays and shortened sessions separately, because an ordinary-session study is not automatically comparable with a reduced-hours day. Review the existing weekly profiles lesson for the wider framework rather than forcing every week into a perfect template."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "layout",
+      "title": "A clean workspace: three charts, three jobs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Keep a context chart for dated daily and weekly references, a session chart for the chosen morning interval and a replay chart for the decision itself. The same price level should keep its origin when copied between them. For instance, label 120 as previous-day high rather than simply resistance. Hide references that do not answer the current question. This makes it easier to explain why a level was selected instead of searching a crowded chart for whichever rectangle happens to fit the latest move."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "file-text",
+      "title": "Turn an observation into a useful daily log",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use a small record with five fields: date and instrument; the reference known before the session; the event observed; the interpretation written at that moment; and the later result. An example is: reference 100, break to 99, reclaim to 103, possible rejection of the low, then outcome pending. Add the screenshot before filling the last field. This separates a correct description of a sweep from a successful directional forecast. Review repeated mistakes in identification separately from mistakes in order handling."
+        },
+        {
+          "type": "formula",
+          "name": "Replay Milestone Pace (Planning Heuristic)",
+          "kind": "heuristic",
+          "text": "Estimated Study Weeks ≈ Target Clean Sessions (30) ÷ Weekly 90-Minute Replay Blocks. Completing a target number of hours or sessions measures study consistency only—never readiness for live leverage."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the motion study and Beginner Roadmap Planner below to visualize the 100/120 observation split and track clean replay milestones."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "check-square",
+      "title": "A practice session with a clear finish",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Choose one date and stop the replay at the beginning of your selected window. Mark only information already available. Advance until the first relevant event, write one sentence about it, then save that state. Continue to the end of the window even if the first idea fails. Finish by answering three questions: did I use future information, did I change the reference and could another learner reproduce my description? The exercise succeeds when those answers are clear, even on a day with no simulated order."
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "A practice session succeeds whenever your observation log avoids look-ahead bias and stays reproducible—including on days where zero simulated trades occur."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Where should a beginner start ICT 2026?",
+      "answer": "Start with candle reading, market foundations and one repeatable daily observation routine before advanced named arrays."
+    },
+    {
+      "question": "Does a macro give a trading direction?",
+      "answer": "No. A timing window does not supply a bullish or bearish thesis."
+    },
+    {
+      "question": "Must I trade every study day?",
+      "answer": "No. Observation-only days and rejected ideas belong in the journal."
+    },
+    {
+      "question": "Which timezone should I use?",
+      "answer": "Use America/New_York for these examples and allow its daylight-saving changes."
+    },
+    {
+      "question": "Does completing the course prove an edge?",
+      "answer": "No. Understanding, rule adherence and measured outcomes are different questions."
+    },
+    {
+      "question": "How long does a beginner trading study plan take before live readiness?",
+      "answer": "There is no fixed calendar promise; progress depends on completing foundational structure study, error-free replay logs, risk discipline, and independent out-of-sample evaluation rather than counting days."
+    }
+  ]
+}

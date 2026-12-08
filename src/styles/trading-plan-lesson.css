@@ -1,0 +1,358 @@
+/* Chapter 88 (ID 1088) — Building a Trading Plan */
+.tpl-document {
+  --tpl-ink: var(--rr-ink);
+  --tpl-muted: var(--rr-muted);
+  --tpl-border: var(--rr-line);
+  --tpl-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --tpl-accent: #4f46e5;
+  --tpl-emerald: #059669;
+  --tpl-crimson: #e11d48;
+}
+
+html[data-theme='dark'] .tpl-document {
+  --tpl-accent: #818cf8;
+  --tpl-emerald: #34d399;
+  --tpl-crimson: #fb7185;
+}
+
+.tpl-document h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .tpl-document h2 {
+    font-size: 28px;
+  }
+}
+
+.tpl-document h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+html:lang(ur) .tpl-document h2,
+html:lang(ur) .tpl-document h3 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.tpl-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--tpl-ink);
+}
+
+.tpl-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tpl-accent) 13%, transparent);
+  color: var(--tpl-accent);
+  flex-shrink: 0;
+}
+
+.tpl-toc {
+  margin: 0 0 28px;
+  border: 1px solid var(--tpl-border);
+  border-radius: 10px;
+  background: var(--tpl-surface);
+  padding: 12px 16px;
+}
+
+.tpl-toc summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--tpl-ink);
+}
+
+.tpl-toc-list {
+  margin: 12px 0 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.tpl-toc-list a {
+  color: var(--rr-accent);
+  text-decoration: none;
+}
+
+.tpl-toc-list a:hover {
+  text-decoration: underline;
+}
+
+.tpl-table-wrap {
+  margin: 20px 0;
+  overflow-x: auto;
+  border: 1px solid var(--tpl-border);
+  border-radius: 10px;
+}
+
+.tpl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+}
+
+.tpl-table th,
+.tpl-table td {
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--tpl-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.tpl-table th {
+  background: var(--tpl-surface);
+  font-weight: 600;
+}
+
+.tpl-card {
+  margin: 22px 0;
+  padding: 16px;
+  border: 1px solid var(--tpl-border);
+  border-radius: 12px;
+  background: var(--rr-paper);
+}
+
+.tpl-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tpl-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--tpl-ink);
+}
+
+.tpl-badge {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tpl-accent) 12%, transparent);
+  color: var(--tpl-accent);
+}
+
+.tpl-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tpl-svg text {
+  font-family: var(--font-sans);
+}
+
+.tpl-svg text.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tpl-caption,
+.tpl-stage-note,
+.tpl-note {
+  margin-top: 10px;
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: var(--tpl-muted);
+}
+
+.tpl-stage-note,
+.tpl-note {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--tpl-surface);
+  color: var(--tpl-ink);
+}
+
+.tpl-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tpl-mode-tabs,
+.tpl-playback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tpl-btn,
+.tpl-icon-btn,
+.tpl-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border: 1px solid var(--tpl-border);
+  border-radius: 7px;
+  background: var(--rr-paper);
+  color: var(--tpl-ink);
+  font-size: 12.8px;
+  cursor: pointer;
+}
+
+.tpl-btn.is-active,
+.tpl-step-btn.is-active {
+  background: color-mix(in srgb, var(--tpl-accent) 14%, transparent);
+  border-color: var(--tpl-accent);
+  color: var(--tpl-accent);
+  font-weight: 600;
+}
+
+.tpl-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.tpl-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--tpl-muted);
+}
+
+.tpl-field input,
+.tpl-field select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border: 1px solid var(--tpl-border);
+  border-radius: 7px;
+  background: var(--rr-paper);
+  color: var(--tpl-ink);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+}
+
+.tpl-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.tpl-metric {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--tpl-border);
+  background: var(--tpl-surface);
+  display: grid;
+  gap: 4px;
+}
+
+.tpl-metric-label {
+  font-size: 12px;
+  color: var(--tpl-muted);
+}
+
+.tpl-metric-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--tpl-ink);
+}
+
+.tpl-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.tpl-step-btn {
+  justify-content: center;
+  text-align: center;
+}
+
+.tpl-traps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tpl-trap-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--tpl-crimson) 32%, transparent);
+  background: color-mix(in srgb, var(--tpl-crimson) 6%, transparent);
+}
+
+.tpl-trap-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--tpl-crimson);
+  margin-bottom: 4px;
+}
+
+.tpl-trap-item p {
+  margin: 0;
+  font-size: 13.2px;
+  line-height: 1.5;
+}
+
+.tpl-gates {
+  display: grid;
+  gap: 7px;
+}
+
+.tpl-gate-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid var(--tpl-border);
+  border-radius: 8px;
+  background: var(--rr-paper);
+  color: var(--tpl-ink);
+  text-align: start;
+  font-size: 13.2px;
+  cursor: pointer;
+}
+
+.tpl-gate-btn.is-checked {
+  border-color: var(--tpl-emerald);
+  background: color-mix(in srgb, var(--tpl-emerald) 10%, transparent);
+  color: var(--tpl-emerald);
+}
+
+html:lang(ur) .tpl-document .tpl-svg text {
+  font-family: var(--font-urdu);
+}
+
+html:lang(ur) .tpl-document .tpl-caption,
+html:lang(ur) .tpl-document .tpl-stage-note,
+html:lang(ur) .tpl-document .tpl-note {
+  line-height: 1.78;
+}

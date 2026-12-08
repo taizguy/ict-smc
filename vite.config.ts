@@ -117,6 +117,13 @@ const ROUTE_CSS_MAP: Record<string, string[]> = {
   'src/components/TradeManagementContent.tsx': ['/src/styles/trade-management-lesson.css'],
   'src/components/SmallAccountsContent.tsx': ['/src/styles/small-accounts-lesson.css'],
   'src/components/MarketConditionsContent.tsx': ['/src/styles/market-conditions-lesson.css'],
+  'src/components/TradingPsychologyContent.tsx': ['/src/styles/trading-psychology-lesson.css'],
+  'src/components/PatienceDisciplineContent.tsx': ['/src/styles/patience-discipline-lesson.css'],
+  'src/components/TradingPlanContent.tsx': ['/src/styles/trading-plan-lesson.css'],
+  'src/components/WeeklyPrepRoutineContent.tsx': ['/src/styles/weekly-prep-routine-lesson.css'],
+  'src/components/TradeJournalingContent.tsx': ['/src/styles/trade-journaling-lesson.css'],
+  'src/components/BacktestingStudyContent.tsx': ['/src/styles/backtesting-study-lesson.css'],
+  'src/components/BeginnerStudyPlanContent.tsx': ['/src/styles/beginner-study-plan-lesson.css'],
 };
 
 function routeCssPlugin() {

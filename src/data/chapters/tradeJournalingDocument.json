@@ -1,0 +1,163 @@
+{
+  "h1": "Trade Journaling: Replay and One-Model Review",
+  "seoTitle": "Trade Journaling: Replay & One-Model Review",
+  "metaDescription": "Build an ICT trading journal with chart replay and one-model review. Record rules, screenshots, costs and no-trade decisions before seeing results.",
+  "quickAnswer": "A replay trade journal isolates one instrument, session, and written model, logs your expectation and invalidation screenshot before revealing future candles, classifies unfilled and ambiguous bars separately from completed fills, and deducts consistent execution costs. Recording pre-outcome decisions rather than post-hoc stories eliminates hindsight bias and makes another learner able to audit your log.",
+  "takeaways": [
+    "Isolate one instrument, session, and model variant per study rather than mixing multiple setups into one spreadsheet.",
+    "Pause replay, screenshot the chart, and write your expectation and failure level before revealing later candles.",
+    "Separate no qualifying setup, qualifying but unfilled, completed win, completed loss, and unresolved sequences before summing net R.",
+    "Keep observed chart facts distinct from inferences, deduct explicit costs, and version any rule change rather than retuning the same small sample."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "target",
+      "title": "Turn the framework into a falsifiable study",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Choose one instrument, session, timeframe and model variant. Declare the context filter, recognition event, entry, failure condition, objective and expiry before replay. A first-presented FVG study is not interchangeable with a Venom or lunch-retracement study. The same 2025 lecture collection includes different approaches on different days; forcing every example into one rigid checklist distorts it. Start with a small coherent question, such as whether a candidate leaves a premarked balanced range, rather than collecting every named PD array at once."
+        },
+        {
+          "type": "definition",
+          "name": "One-Model Replay Study",
+          "kind": "definition",
+          "text": "A falsifiable single-variant review where instrument, session window, context filter, entry trigger, stop invalidation, target, and expiry are declared in writing before advancing hidden historical bars."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "eye-off",
+      "title": "Pause, predict privately, then reveal",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hide later candles and save the chart at the moment the reference becomes available. Write what you expect, why, what would contradict it and whether an order could already exist. Reveal the next interval and preserve the original note rather than editing it to match the outcome. Use a second image for the later result. Automatic captions help locate a source explanation but can mishear prices and terms; inspect the chart where a spoken detail matters and record unresolved ambiguity instead of guessing."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Never rewrite your pre-reveal prediction note after advancing replay bars; preserving wrong expectations is how a journal exposes subtle bias."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "layers",
+      "title": "Classify fills before calculating performance",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Separate no qualifying setup, qualifying but unfilled, completed win, completed loss and unresolved sequence. Suppose ten directional ideas include four that never return to entry, three completed +2R outcomes, two −1R outcomes and one ambiguous candle. The resolved filled subset has five trades and net +4R before costs; the four unfilled ideas are not four extra wins. The ambiguous case stays unresolved or follows a conservative predeclared assumption. This tiny invented sample demonstrates accounting, not evidence of a profitable method."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Outcome Bucket", "Synthetic 10-Idea Count", "Accounting Treatment", "Common Reporting Error"],
+            ["No Qualifying Setup", "Recorded separately", "Zero trades; logs pass discipline", "Deleting quiet days from sample"],
+            ["Qualifying but Unfilled", "4 ideas", "Excluded from realized R totals", "Counting missed limits as 4 extra wins"],
+            ["Completed Win", "3 trades (+2R each)", "+6.0R gross before costs", "Omitting spread or commission drag"],
+            ["Completed Loss", "2 trades (-1R each)", "-2.0R gross before costs", "Rounding slippage loss down to -1.0R"],
+            ["Unresolved / Ambiguous", "1 sequence", "Kept separate or conservative stop", "Assuming best-case intrabar bounce"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "shield",
+      "title": "Review costs, variations and source confidence",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deduct the chosen commission and execution-cost model consistently, then inspect how the result changes across sessions, volatility and unseen examples. Record rejected candidates as well as selected ones. A source’s demonstration, an invented teaching sequence and an independently verified execution are different evidence types. The supplied library contains 83 recordings; selected caption passages were available for 75, while eight required visual-only review. That is a documented reading basis, not a claim that every spoken minute or model variation has been independently verified."
+        },
+        {
+          "type": "callout",
+          "tone": "key",
+          "text": "Always tag whether each logged record comes from a third-party chart demonstration, a synthetic teaching example, or an independently verified execution log."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "file-text",
+      "title": "A minimum journal record another learner could audit",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Store the instrument and contract, feed, date, timezone, model version, completed context, candidate boundaries, recognition time, intended order, expiry, failure level and objective. Add screenshots before and after, actual fill evidence or a clearly labelled simulation assumption, costs and the final classification. Keep a separate field for interpretation: for example, likely liquidity is an inference, while a trade above an old high is observed. Version the rule if you change it, then reserve later examples for review rather than repeatedly tuning the same small set."
+        },
+        {
+          "type": "paragraph",
+          "text": "Review the first presented FVG and Venom lessons as separate model variants. Use Backtest Lab to audit one fixed set of assumptions, keeping unresolved outcomes and rejected candidates visible."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "activity",
+      "title": "Hindsight bias, observation vs. inference, and replay math",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Scrolling backward on a finished historical chart creates severe hindsight bias: winning setups look obvious while losing pauses disappear. Stepping through candles one bar at a time with pre-reveal screenshots restores genuine uncertainty and measures real execution decisions."
+        },
+        {
+          "type": "formula",
+          "name": "Clean Replay Net R Accounting",
+          "kind": "formula",
+          "text": "Net Resolved R = (Completed Wins × Avg Win R) − (Completed Losses × 1R) − (Resolved Trades × Cost R). Unfilled limit ideas and ambiguous intrabar candles remain strictly excluded from resolved net R."
+        },
+        {
+          "type": "paragraph",
+          "text": "Test how excluding unfilled orders and deducting per-trade costs changes apparent sample performance in the motion study and Replay Accounting Calculator below."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "check-square",
+      "title": "Pre-replay audit gates and common journaling mistakes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before saving any replay session as clean study evidence, confirm that your log captures rejected candidates, preserves pre-reveal images, separates observed prices from inference notes, and maintains one frozen rule version across the sample."
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "A journal is audit-ready when another student given only your pre-reveal screenshot and written rule version can reproduce your exact classification."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why should a replay journal focus on one model variant at a time?",
+      "answer": "Combining multiple entry models in one log mixes different triggers, stops, and session behaviors, making it impossible to know which rule actually produced the sample results."
+    },
+    {
+      "question": "How does Pause-Predict-Reveal defeat hindsight bias in chart replay?",
+      "answer": "Saving a screenshot and written expectation before revealing later candles captures real-time uncertainty and prevents your memory from editing the story after the move finishes."
+    },
+    {
+      "question": "Should qualifying but unfilled limit ideas count as wins in a replay journal?",
+      "answer": "No. An unfilled limit order is an unexecuted idea; record it in a separate unfilled bucket so it never inflates realized R-multiples."
+    },
+    {
+      "question": "What is the difference between an observed fact and an inference in a trade journal?",
+      "answer": "Price trading above a prior swing high is an observed fact on the feed, whereas calling that move a liquidity sweep or institutional accumulation is an interpretation that belongs in a separate field."
+    },
+    {
+      "question": "Why should rule edits receive a new version number instead of overwriting old entries?",
+      "answer": "Versioning preserves the original rule conditions for completed trades and reserves later unseen candles to evaluate whether the revised rule actually improves out-of-sample consistency."
+    },
+    {
+      "question": "What belongs in the minimum audit-ready replay journal row?",
+      "answer": "Instrument, contract, feed, date, timezone, model version, context boundaries, recognition time, order parameters, expiry, pre/post screenshots, fill assumption, costs, classification bucket, and separated interpretation."
+    }
+  ]
+}

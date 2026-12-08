@@ -1,0 +1,168 @@
+{
+  "h1": "Backtesting: Samples, Hindsight and Management",
+  "seoTitle": "ICT Backtesting & Journaling: Examples",
+  "metaDescription": "Test a written setup across recorded cases, state sample and execution limits and separate hindsight, trade-management choices and later rule revisions.",
+  "quickAnswer": "Backtesting measures how a fully specified trading idea behaved across a recorded historical sample—including missed fills, costs, partial-exit math, and losing streaks—without proving future profitability. Separating training examples from untouched out-of-sample data, logging process adherence alongside profit, and calculating exact weighted partial R prevent hindsight illusions and curve-fitting.",
+  "takeaways": [
+    "Declare context filters, entry order type, invalidation, expiry, and execution costs before stepping through historical bars.",
+    "Partial exits alter total position payoff: exiting half at +1R (106) and half at +2R (110) on a 102/98 trade yields +1.5R weighted, not +2R.",
+    "A stopped-out remainder at entry (102) after taking half at +1R yields +0.5R overall, distinct from a true 0R breakeven.",
+    "Keep training optimization (in-sample) strictly separate from untouched evaluation data (out-of-sample) and forward paper tracking."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "flask",
+      "title": "What does an ICT backtest actually measure?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Backtesting asks how a fully specified idea behaved across a defined sample, including its failures. Replay is also a learning exercise: it can improve observation without establishing an edge. A journal should preserve the original plan, what the chart showed at each decision and what actually happened. Trade management covers changes after entry, such as a partial exit, an invalidation or a time expiry; it must not be reconstructed only after the final chart is visible."
+        },
+        {
+          "type": "definition",
+          "name": "Backtest Integrity",
+          "kind": "definition",
+          "text": "Measuring a fixed, predeclared rule specification over a defined historical sample with explicit spread, commission, slippage, missed-fill, and management assumptions, evaluated on untouched out-of-sample bars."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "layers",
+      "title": "How to study ICT backtesting and journaling step by step",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Choose a single test question, date range and instrument. Write the context filter, entry, invalidation, target, order type and expiry before replay. Log rejected days and no fills, not only completed trades. Separate training examples from a later untouched evaluation sample. Include commissions, spread assumptions and slippage. Discretionary selections need saved screenshots and explicit reasoning; observable rules can be coded, but a script does not automatically capture unstated judgment."
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "Reserve roughly 70% of historical dates for building and refining rules (in-sample) and keep the final 30% completely untouched until rules are frozen (out-of-sample)."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "calculator",
+      "title": "ICT backtesting and journaling: a worked example",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A paper long plans entry 102, stop 98 and target 110: initial risk is 4 points and potential reward is 8, or 2R before costs. If price only reaches 102.25, a 102 limit has not been touched. If filled at 102 and stopped at 97.75, the loss is 4.25 points before costs, not exactly 1R. If half exits at 106 and half at 110, gross average reward is 6 points, or 1.5R. Save the management rule before the outcome."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Reference", "What is observable", "What remains conditional"],
+            ["Missed fill", "Price never reaches the selected limit.", "Do not count a theoretical winner."],
+            ["Process result", "The written rules were followed or broken.", "Profit and adherence are separate."],
+            ["Performance result", "Realised outcome after declared costs.", "Sample uncertainty and future risk remain."]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "alert-triangle",
+      "title": "When the ICT backtesting and journaling interpretation fails",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Compare a rule-following loss with a profitable chase that broke the plan. Profit alone does not distinguish good process from luck. Keep a missed entry missed; a different entry has different risk. Report sample size, unresolved cases, changing rules and costs alongside any win rate. No universal number of trades certifies an edge, and an attractive backtest does not guarantee future results. Link the journal to Backtest Lab for measurement and Trade Simulator for decisions, without treating either as live execution evidence."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Worked prices are invented teaching values. They do not reproduce a historical trade or establish a profitable strategy."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "file-text",
+      "title": "A journal row another learner can audit",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Record the setup date, contract, chart interval, reference-selection time, trigger time, planned entry, actual fill, initial stop, exit and costs. Add a process field for whether the written conditions were followed. Keep screenshots from before and after the decision. A no-fill row can still contain all the reference and trigger information while leaving execution fields empty. This makes it possible to inspect selection quality without quietly removing missed opportunities or treating every visually attractive setup as an executed position."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "sliders",
+      "title": "Calculate a partial exit rather than awarding the full target",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For the 102 entry with 98 initial stop, one risk unit is 4 points. Half the position exiting at 106 earns 4 points on that half; the other half exiting at 110 earns 8 points on its half. Weighted reward is 0.5 × 4 + 0.5 × 8 = 6 points, or 1.5R before costs. If the remaining half instead exits at 102, weighted reward is 2 points, or 0.5R. The label breakeven on the remainder is not the same as breakeven for the entire managed position."
+        },
+        {
+          "type": "formula",
+          "name": "Weighted Partial-Exit R Identity",
+          "kind": "formula",
+          "text": "Weighted R = (Weight₁ × Points₁ + Weight₂ × Points₂) ÷ Initial Risk Points. Always deduct execution costs across all legs before comparing partial scaling against single-target exits."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "activity",
+      "title": "Win rate is one part of the result",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An invented sample with 40% winners averaging +2R and 60% losers averaging −1R has arithmetic expectancy of 0.4 × 2 − 0.6 × 1 = +0.2R before costs. Costs averaging 0.1R would reduce that figure to +0.1R. This illustrates why payoff and costs matter alongside win rate; it does not establish that the same distribution will persist. Report the actual sample, the rules used to select it and the uncertainty. Evaluate later untouched data separately from the examples used to invent or tune the rules."
+        },
+        {
+          "type": "paragraph",
+          "text": "Explore partial-exit weighting, missed-fill exclusion, and cost-adjusted arithmetic interactively in the motion study and Backtest Calculator below."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "check-square",
+      "title": "In-sample tuning versus out-of-sample validation and checklists",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A common quantitative failure is curve-fitting: tweaking filters until an initial 30-trade set looks smooth, then mistaking overfit parameters for real durability. Always verify frozen rules on untouched out-of-sample dates and forward paper tracking before drawing conclusions."
+        },
+        {
+          "type": "callout",
+          "tone": "level",
+          "text": "Before trusting any backtest summary, verify six statistical gates: frozen rule version, 70/30 out-of-sample split, missed fills excluded, slippage and commissions included, exact partial weighting applied, and process adherence audited."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What should an ICT replay journal contain?",
+      "answer": "Context, dated references, predeclared rules, decision-time screenshots, actual fills, costs and rejected cases."
+    },
+    {
+      "question": "What is R in a backtest?",
+      "answer": "The initial declared risk unit; realised outcomes may differ because of execution and management."
+    },
+    {
+      "question": "Can I count an almost-filled entry?",
+      "answer": "No. Use the stated fill rule consistently and record no fill when it is not met."
+    },
+    {
+      "question": "Must all ICT backtesting be manual?",
+      "answer": "No. Explicit observable rules can be automated; discretionary choices need a reproducible annotation process."
+    },
+    {
+      "question": "Does a high win rate prove a strategy?",
+      "answer": "No. Payoffs, costs, sample selection, uncertainty and later evaluation also matter."
+    },
+    {
+      "question": "Why separate in-sample backtesting from out-of-sample validation?",
+      "answer": "Testing parameters on the same dates used to invent them risks curve-fitting past noise; holding back untouched data checks whether rules generalize beyond training cases."
+    }
+  ]
+}

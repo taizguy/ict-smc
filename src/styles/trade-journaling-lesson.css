@@ -1,0 +1,358 @@
+/* Chapter 90 (ID 64) — Trade Journaling: Replay and One-Model Review */
+.tj-document {
+  --tj-ink: var(--rr-ink);
+  --tj-muted: var(--rr-muted);
+  --tj-border: var(--rr-line);
+  --tj-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --tj-accent: #4f46e5;
+  --tj-emerald: #059669;
+  --tj-crimson: #e11d48;
+}
+
+html[data-theme='dark'] .tj-document {
+  --tj-accent: #818cf8;
+  --tj-emerald: #34d399;
+  --tj-crimson: #fb7185;
+}
+
+.tj-document h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .tj-document h2 {
+    font-size: 28px;
+  }
+}
+
+.tj-document h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+html:lang(ur) .tj-document h2,
+html:lang(ur) .tj-document h3 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.tj-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--tj-ink);
+}
+
+.tj-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tj-accent) 13%, transparent);
+  color: var(--tj-accent);
+  flex-shrink: 0;
+}
+
+.tj-toc {
+  margin: 0 0 28px;
+  border: 1px solid var(--tj-border);
+  border-radius: 10px;
+  background: var(--tj-surface);
+  padding: 12px 16px;
+}
+
+.tj-toc summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--tj-ink);
+}
+
+.tj-toc-list {
+  margin: 12px 0 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.tj-toc-list a {
+  color: var(--rr-accent);
+  text-decoration: none;
+}
+
+.tj-toc-list a:hover {
+  text-decoration: underline;
+}
+
+.tj-table-wrap {
+  margin: 20px 0;
+  overflow-x: auto;
+  border: 1px solid var(--tj-border);
+  border-radius: 10px;
+}
+
+.tj-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+}
+
+.tj-table th,
+.tj-table td {
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--tj-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.tj-table th {
+  background: var(--tj-surface);
+  font-weight: 600;
+}
+
+.tj-card {
+  margin: 22px 0;
+  padding: 16px;
+  border: 1px solid var(--tj-border);
+  border-radius: 12px;
+  background: var(--rr-paper);
+}
+
+.tj-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tj-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--tj-ink);
+}
+
+.tj-badge {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tj-accent) 12%, transparent);
+  color: var(--tj-accent);
+}
+
+.tj-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tj-svg text {
+  font-family: var(--font-sans);
+}
+
+.tj-svg text.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tj-caption,
+.tj-stage-note,
+.tj-note {
+  margin-top: 10px;
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: var(--tj-muted);
+}
+
+.tj-stage-note,
+.tj-note {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--tj-surface);
+  color: var(--tj-ink);
+}
+
+.tj-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tj-mode-tabs,
+.tj-playback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tj-btn,
+.tj-icon-btn,
+.tj-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border: 1px solid var(--tj-border);
+  border-radius: 7px;
+  background: var(--rr-paper);
+  color: var(--tj-ink);
+  font-size: 12.8px;
+  cursor: pointer;
+}
+
+.tj-btn.is-active,
+.tj-step-btn.is-active {
+  background: color-mix(in srgb, var(--tj-accent) 14%, transparent);
+  border-color: var(--tj-accent);
+  color: var(--tj-accent);
+  font-weight: 600;
+}
+
+.tj-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.tj-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--tj-muted);
+}
+
+.tj-field input,
+.tj-field select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border: 1px solid var(--tj-border);
+  border-radius: 7px;
+  background: var(--rr-paper);
+  color: var(--tj-ink);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+}
+
+.tj-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.tj-metric {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--tj-border);
+  background: var(--tj-surface);
+  display: grid;
+  gap: 4px;
+}
+
+.tj-metric-label {
+  font-size: 12px;
+  color: var(--tj-muted);
+}
+
+.tj-metric-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--tj-ink);
+}
+
+.tj-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.tj-step-btn {
+  justify-content: center;
+  text-align: center;
+}
+
+.tj-traps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tj-trap-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--tj-crimson) 32%, transparent);
+  background: color-mix(in srgb, var(--tj-crimson) 6%, transparent);
+}
+
+.tj-trap-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--tj-crimson);
+  margin-bottom: 4px;
+}
+
+.tj-trap-item p {
+  margin: 0;
+  font-size: 13.2px;
+  line-height: 1.5;
+}
+
+.tj-gates {
+  display: grid;
+  gap: 7px;
+}
+
+.tj-gate-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid var(--tj-border);
+  border-radius: 8px;
+  background: var(--rr-paper);
+  color: var(--tj-ink);
+  text-align: start;
+  font-size: 13.2px;
+  cursor: pointer;
+}
+
+.tj-gate-btn.is-checked {
+  border-color: var(--tj-emerald);
+  background: color-mix(in srgb, var(--tj-emerald) 10%, transparent);
+  color: var(--tj-emerald);
+}
+
+html:lang(ur) .tj-document .tj-svg text {
+  font-family: var(--font-urdu);
+}
+
+html:lang(ur) .tj-document .tj-caption,
+html:lang(ur) .tj-document .tj-stage-note,
+html:lang(ur) .tj-document .tj-note {
+  line-height: 1.78;
+}

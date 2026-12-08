@@ -776,28 +776,28 @@ export const chapterCatalog = [
     "slug": "trading-psychology",
     "title": "Trading Psychology: Fear, Greed and FOMO",
     "part": "Part IX - Process and Psychology",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 1087,
     "slug": "patience-discipline-rules",
     "title": "Patience, Discipline and Written Rules",
     "part": "Part IX - Process and Psychology",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 1088,
     "slug": "building-a-trading-plan",
     "title": "Building a Trading Plan",
     "part": "Part IX - Process and Psychology",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 1089,
     "slug": "weekly-preparation-routine",
     "title": "Weekly Market Preparation Routine",
     "part": "Part IX - Process and Psychology",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 64,
@@ -2388,7 +2388,7 @@ export const chapterDirectory = [
     "slug": "trading-psychology",
     "title": "Trading Psychology: Fear, Greed and FOMO",
     "part": "Part IX - Process and Psychology",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -2397,7 +2397,7 @@ export const chapterDirectory = [
     "slug": "patience-discipline-rules",
     "title": "Patience, Discipline and Written Rules",
     "part": "Part IX - Process and Psychology",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -2406,7 +2406,7 @@ export const chapterDirectory = [
     "slug": "building-a-trading-plan",
     "title": "Building a Trading Plan",
     "part": "Part IX - Process and Psychology",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -2415,7 +2415,7 @@ export const chapterDirectory = [
     "slug": "weekly-preparation-routine",
     "title": "Weekly Market Preparation Routine",
     "part": "Part IX - Process and Psychology",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -3465,7 +3465,7 @@ export const allChapterMeta = [
     "slug": "trading-psychology",
     "title": "Trading Psychology: Fear, Greed and FOMO",
     "part": "Part IX - Process and Psychology",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {
@@ -3473,7 +3473,7 @@ export const allChapterMeta = [
     "slug": "patience-discipline-rules",
     "title": "Patience, Discipline and Written Rules",
     "part": "Part IX - Process and Psychology",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {
@@ -3481,7 +3481,7 @@ export const allChapterMeta = [
     "slug": "building-a-trading-plan",
     "title": "Building a Trading Plan",
     "part": "Part IX - Process and Psychology",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {
@@ -3489,7 +3489,7 @@ export const allChapterMeta = [
     "slug": "weekly-preparation-routine",
     "title": "Weekly Market Preparation Routine",
     "part": "Part IX - Process and Psychology",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {

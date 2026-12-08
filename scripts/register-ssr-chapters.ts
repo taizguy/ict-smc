@@ -181,6 +181,20 @@ import { SmallAccountsContent, SmallAccountsRelatedLinks } from '../src/componen
 import { smallAccountsDates, smallAccountsDocument } from '../src/data/chapters/smallAccountsLesson';
 import { MarketConditionsContent, MarketConditionsRelatedLinks } from '../src/components/MarketConditionsContent';
 import { marketConditionsDates, marketConditionsDocument } from '../src/data/chapters/marketConditionsLesson';
+import { TradingPsychologyContent, TradingPsychologyRelatedLinks } from '../src/components/TradingPsychologyContent';
+import { tradingPsychologyDates, tradingPsychologyDocument } from '../src/data/chapters/tradingPsychologyLesson';
+import { PatienceDisciplineContent, PatienceDisciplineRelatedLinks } from '../src/components/PatienceDisciplineContent';
+import { patienceDisciplineDates, patienceDisciplineDocument } from '../src/data/chapters/patienceDisciplineLesson';
+import { TradingPlanContent, TradingPlanRelatedLinks } from '../src/components/TradingPlanContent';
+import { tradingPlanDates, tradingPlanDocument } from '../src/data/chapters/tradingPlanLesson';
+import { WeeklyPrepRoutineContent, WeeklyPrepRoutineRelatedLinks } from '../src/components/WeeklyPrepRoutineContent';
+import { weeklyPrepRoutineDates, weeklyPrepRoutineDocument } from '../src/data/chapters/weeklyPrepRoutineLesson';
+import { TradeJournalingContent, TradeJournalingRelatedLinks } from '../src/components/TradeJournalingContent';
+import { tradeJournalingDates, tradeJournalingDocument } from '../src/data/chapters/tradeJournalingLesson';
+import { BacktestingStudyContent, BacktestingStudyRelatedLinks } from '../src/components/BacktestingStudyContent';
+import { backtestingStudyDates, backtestingStudyDocument } from '../src/data/chapters/backtestingStudyLesson';
+import { BeginnerStudyPlanContent, BeginnerStudyPlanRelatedLinks } from '../src/components/BeginnerStudyPlanContent';
+import { beginnerStudyPlanDates, beginnerStudyPlanDocument } from '../src/data/chapters/beginnerStudyPlanLesson';
 
 registerLegacyChapterSupport({
   getChapter: (id) => textbookChapters.find((c) => c.id === id),
@@ -1100,4 +1114,109 @@ registerChapterModule(37, {
     { id: '37.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'market-conditions-faq' },
   ],
   quickAnswer: marketConditionsDocument.quickAnswer,
+});
+
+registerChapterModule(1086, {
+  Content: TradingPsychologyContent,
+  RelatedLinks: TradingPsychologyRelatedLinks,
+  dates: tradingPsychologyDates,
+  tocSections: [
+    ...tradingPsychologyDocument.sections.map((sec, i) => ({
+      id: `1086.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1086.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'trading-psychology-faq' },
+  ],
+  quickAnswer: tradingPsychologyDocument.quickAnswer,
+});
+
+registerChapterModule(1087, {
+  Content: PatienceDisciplineContent,
+  RelatedLinks: PatienceDisciplineRelatedLinks,
+  dates: patienceDisciplineDates,
+  tocSections: [
+    ...patienceDisciplineDocument.sections.map((sec, i) => ({
+      id: `1087.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1087.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'patience-discipline-faq' },
+  ],
+  quickAnswer: patienceDisciplineDocument.quickAnswer,
+});
+
+registerChapterModule(1088, {
+  Content: TradingPlanContent,
+  RelatedLinks: TradingPlanRelatedLinks,
+  dates: tradingPlanDates,
+  tocSections: [
+    ...tradingPlanDocument.sections.map((sec, i) => ({
+      id: `1088.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1088.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'building-a-trading-plan-faq' },
+  ],
+  quickAnswer: tradingPlanDocument.quickAnswer,
+});
+
+registerChapterModule(1089, {
+  Content: WeeklyPrepRoutineContent,
+  RelatedLinks: WeeklyPrepRoutineRelatedLinks,
+  dates: weeklyPrepRoutineDates,
+  tocSections: [
+    ...weeklyPrepRoutineDocument.sections.map((sec, i) => ({
+      id: `1089.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1089.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'weekly-preparation-routine-faq' },
+  ],
+  quickAnswer: weeklyPrepRoutineDocument.quickAnswer,
+});
+
+registerChapterModule(64, {
+  Content: TradeJournalingContent,
+  RelatedLinks: TradeJournalingRelatedLinks,
+  dates: tradeJournalingDates,
+  tocSections: [
+    ...tradeJournalingDocument.sections.map((sec, i) => ({
+      id: `64.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '64.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'trade-journaling-faq' },
+  ],
+  quickAnswer: tradeJournalingDocument.quickAnswer,
+});
+
+registerChapterModule(70, {
+  Content: BacktestingStudyContent,
+  RelatedLinks: BacktestingStudyRelatedLinks,
+  dates: backtestingStudyDates,
+  tocSections: [
+    ...backtestingStudyDocument.sections.map((sec, i) => ({
+      id: `70.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '70.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'backtesting-study-faq' },
+  ],
+  quickAnswer: backtestingStudyDocument.quickAnswer,
+});
+
+registerChapterModule(47, {
+  Content: BeginnerStudyPlanContent,
+  RelatedLinks: BeginnerStudyPlanRelatedLinks,
+  dates: beginnerStudyPlanDates,
+  tocSections: [
+    ...beginnerStudyPlanDocument.sections.map((sec, i) => ({
+      id: `47.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '47.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'beginner-study-plan-faq' },
+  ],
+  quickAnswer: beginnerStudyPlanDocument.quickAnswer,
 });

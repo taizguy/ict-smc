@@ -138,6 +138,20 @@ import {smallAccountsDocument,smallAccountsSources,smallAccountsQuizzes,smallAcc
 import {smallAccountsTranslations} from '../src/data/chapters/smallAccountsTranslations';
 import {marketConditionsDocument,marketConditionsSources,marketConditionsQuizzes,marketConditionsDates} from '../src/data/chapters/marketConditionsLesson';
 import {marketConditionsTranslations} from '../src/data/chapters/marketConditionsTranslations';
+import {tradingPsychologyDocument,tradingPsychologySources,tradingPsychologyQuizzes,tradingPsychologyDates} from '../src/data/chapters/tradingPsychologyLesson';
+import {tradingPsychologyTranslations} from '../src/data/chapters/tradingPsychologyTranslations';
+import {patienceDisciplineDocument,patienceDisciplineSources,patienceDisciplineQuizzes,patienceDisciplineDates} from '../src/data/chapters/patienceDisciplineLesson';
+import {patienceDisciplineTranslations} from '../src/data/chapters/patienceDisciplineTranslations';
+import {tradingPlanDocument,tradingPlanSources,tradingPlanQuizzes,tradingPlanDates} from '../src/data/chapters/tradingPlanLesson';
+import {tradingPlanTranslations} from '../src/data/chapters/tradingPlanTranslations';
+import {weeklyPrepRoutineDocument,weeklyPrepRoutineSources,weeklyPrepRoutineQuizzes,weeklyPrepRoutineDates} from '../src/data/chapters/weeklyPrepRoutineLesson';
+import {weeklyPrepRoutineTranslations} from '../src/data/chapters/weeklyPrepRoutineTranslations';
+import {tradeJournalingDocument,tradeJournalingSources,tradeJournalingQuizzes,tradeJournalingDates} from '../src/data/chapters/tradeJournalingLesson';
+import {tradeJournalingTranslations} from '../src/data/chapters/tradeJournalingTranslations';
+import {backtestingStudyDocument,backtestingStudySources,backtestingStudyQuizzes,backtestingStudyDates} from '../src/data/chapters/backtestingStudyLesson';
+import {backtestingStudyTranslations} from '../src/data/chapters/backtestingStudyTranslations';
+import {beginnerStudyPlanDocument,beginnerStudyPlanSources,beginnerStudyPlanQuizzes,beginnerStudyPlanDates} from '../src/data/chapters/beginnerStudyPlanLesson';
+import {beginnerStudyPlanTranslations} from '../src/data/chapters/beginnerStudyPlanTranslations';
 import {priceMovementLesson,priceMovementSources,priceMovementQuizzes,priceMovementDates} from '../src/data/chapters/priceMovementLesson';
 import {orderMatchingDocument,orderMatchingSources,orderMatchingDates} from '../src/data/chapters/orderMatchingLesson';
 import {displacementDocument,displacementSources,displacementDates} from '../src/data/chapters/displacementLesson';
@@ -248,6 +262,13 @@ const CHAPTER_COMPONENT_FILES: Record<number, string[]> = {
   1083: ['src/components/TradeManagementContent.tsx', 'src/components/TradeManagementVisual.tsx', 'src/components/TradeManagementScene.tsx', 'src/utils/tradeManagementMath.ts'],
   38: ['src/components/SmallAccountsContent.tsx', 'src/components/SmallAccountsVisual.tsx', 'src/components/SmallAccountsScene.tsx', 'src/utils/smallAccountsMath.ts'],
   37: ['src/components/MarketConditionsContent.tsx', 'src/components/MarketConditionsVisual.tsx', 'src/components/MarketConditionsScene.tsx', 'src/utils/marketConditionsMath.ts'],
+  1086: ['src/components/TradingPsychologyContent.tsx', 'src/components/TradingPsychologyVisual.tsx', 'src/components/TradingPsychologyScene.tsx', 'src/utils/tradingPsychologyMath.ts'],
+  1087: ['src/components/PatienceDisciplineContent.tsx', 'src/components/PatienceDisciplineVisual.tsx', 'src/components/PatienceDisciplineScene.tsx', 'src/utils/patienceDisciplineMath.ts'],
+  1088: ['src/components/TradingPlanContent.tsx', 'src/components/TradingPlanVisual.tsx', 'src/components/TradingPlanScene.tsx', 'src/utils/tradingPlanMath.ts'],
+  1089: ['src/components/WeeklyPrepRoutineContent.tsx', 'src/components/WeeklyPrepRoutineVisual.tsx', 'src/components/WeeklyPrepRoutineScene.tsx', 'src/utils/weeklyPrepRoutineMath.ts'],
+  64: ['src/components/TradeJournalingContent.tsx', 'src/components/TradeJournalingVisual.tsx', 'src/components/TradeJournalingScene.tsx', 'src/utils/tradeJournalingMath.ts'],
+  70: ['src/components/BacktestingStudyContent.tsx', 'src/components/BacktestingStudyVisual.tsx', 'src/components/BacktestingStudyScene.tsx', 'src/utils/backtestingStudyMath.ts'],
+  47: ['src/components/BeginnerStudyPlanContent.tsx', 'src/components/BeginnerStudyPlanVisual.tsx', 'src/components/BeginnerStudyPlanScene.tsx', 'src/utils/beginnerStudyPlanMath.ts'],
   1064: ['src/components/SilverLessonContent.tsx', 'src/components/SilverLessonVisual.tsx', 'src/components/SilverLessonScene.tsx', 'src/components/SilverLessonAtlas.tsx', 'src/components/silverSceneRenderer.ts'],
   2: ['src/components/OrderMatchingContent.tsx', 'src/components/OrderMatchingVisual.tsx', 'src/components/OrderMatchingScene.tsx', 'src/utils/orderMatchingMath.ts'],
   5: ['src/components/DisplacementContent.tsx', 'src/components/DisplacementVisual.tsx', 'src/components/DisplacementScene.tsx', 'src/utils/displacementMath.ts'],
@@ -313,6 +334,13 @@ const TRANSLATIONS_BY_CHAPTER: Record<number, Record<string, string>> = {
   1083: tradeManagementTranslations,
   38: smallAccountsTranslations,
   37: marketConditionsTranslations,
+  1086: tradingPsychologyTranslations,
+  1087: patienceDisciplineTranslations,
+  1088: tradingPlanTranslations,
+  1089: weeklyPrepRoutineTranslations,
+  64: tradeJournalingTranslations,
+  70: backtestingStudyTranslations,
+  47: beginnerStudyPlanTranslations,
 };
 
 /** Remove only proven lesson-owned copy; unknown/dynamic UI keys remain common. */
@@ -529,6 +557,13 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
  writeDedupedOverrides('trade-management', 'trade-management-overrides.json', tradeManagementTranslations);
  writeDedupedOverrides('core-content-month-2-growing-small-accounts', 'small-accounts-overrides.json', smallAccountsTranslations);
  writeDedupedOverrides('core-content-month-1-elements-of-trade-setup', 'market-conditions-overrides.json', marketConditionsTranslations);
+ writeDedupedOverrides('trading-psychology', 'trading-psychology-overrides.json', tradingPsychologyTranslations);
+ writeDedupedOverrides('patience-discipline-rules', 'patience-discipline-overrides.json', patienceDisciplineTranslations);
+ writeDedupedOverrides('building-a-trading-plan', 'trading-plan-overrides.json', tradingPlanTranslations);
+ writeDedupedOverrides('weekly-preparation-routine', 'weekly-prep-routine-overrides.json', weeklyPrepRoutineTranslations);
+ writeDedupedOverrides('ict-replay-journaling-one-model-study', 'trade-journaling-overrides.json', tradeJournalingTranslations);
+ writeDedupedOverrides('ict-2026-backtesting-journaling-trade-management', 'backtesting-study-overrides.json', backtestingStudyTranslations);
+ writeDedupedOverrides('2026-onboarding-from-vision-to-execution', 'beginner-study-plan-overrides.json', beginnerStudyPlanTranslations);
  writeDedupedOverrides('what-is-a-swing-the-atom-of-structure', 'swing-overrides.json', swingTranslations);
  const silverBase=Object.assign({},JSON.parse(fs.readFileSync(path.join(output,'shared.json'),'utf8')),common,lessonParts.find(p=>p.slug==='silver-bullet-model')!.catalog);
  fs.writeFileSync(path.join(output,'silver-lesson-overrides.json'),JSON.stringify(Object.fromEntries(Object.entries(silverLessonTranslations).filter(([key,value])=>silverBase[key]!==value)))+'\n');

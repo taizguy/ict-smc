@@ -1,0 +1,180 @@
+{
+  "h1": "Weekly Market Preparation Routine",
+  "seoTitle": "Weekly Market Preparation Routine",
+  "metaDescription": "Follow a step-by-step weekly market preparation routine: audit macro calendars, map HTF levels, draft two-sided If-Then scenarios, and cap watchlists.",
+  "quickAnswer": "A weekly market preparation routine is a focused 45-minute weekend top-down workflow that audits the macro calendar, marks prior week and daily highs/lows, maps higher-timeframe liquidity and imbalance levels, drafts two-sided If-Then scenarios, and narrows attention to 2–4 high-conviction instruments before Monday opens. Its purpose is calm conditional readiness—not predicting every weekday candle.",
+  "takeaways": [
+    "Run weekend preparation in a five-stage funnel: Economic Calendar & Holidays -> Monthly/Weekly Context -> Daily Framing -> 4H/1H Two-Sided Scenarios -> Watchlist Cap (2–4 assets).",
+    "Never force a single-direction prediction; map Scenario A (bullish path), Scenario B (bearish path), and explicit invalidation levels where you stand aside.",
+    "Separate your workspace into three distinct charts—Context (HTF), Session Reference, and Execution—so old rectangles never clutter live decisions.",
+    "Save a timestamped Sunday chart snapshot before the weekly open so mid-week revisions remain honest and measurable."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "calendar",
+      "title": "Why weekend preparation beats Monday morning scrambling",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Opening charts cold five minutes before the Monday New York session forces you to read macro structure, news schedules, and intraday entries all at once. Doing your top-down analysis over the weekend when markets are closed separates calm strategic mapping from live execution."
+        },
+        {
+          "type": "definition",
+          "name": "Weekly Market Preparation Routine",
+          "kind": "definition",
+          "text": "A structured weekend review that audits upcoming economic releases and session holidays, marks dated higher-timeframe levels, builds conditional If-Then maps, and caps the active watchlist before the weekly open."
+        },
+        {
+          "type": "paragraph",
+          "text": "Preparation does not mean forecasting Monday through Friday in advance. It means knowing exactly which price levels and time windows deserve your focus when the session opens."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "globe",
+      "title": "Stage 1: Macro calendar, holidays, and intermarket triage",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before drawing a single trendline or zone, check the macro schedule for the week ahead. High-impact releases and bank holidays alter liquidity, spread behavior, and session timing."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Calendar Item", "What to Check", "Weekly Routine Adjustment", "Common Mistake"],
+            ["Red-Folder Releases", "CPI, FOMC, NFP, GDP, central bank speeches", "Flag 15-min no-order buffers; expect early week compression", "Holding tight stops directly into FOMC"],
+            ["Market Holidays", "US/UK bank holidays or early futures closes", "Mark shortened days as low-conviction / stand-aside", "Comparing holiday drift to normal volume"],
+            ["Intermarket Anchors", "DXY for FX pairs; 10Y yields & VIX for NQ/ES", "Check whether correlated benchmarks align or diverge", "Trading EUR/USD blind to DXY resistance"],
+            ["Contract Rollover", "Quarterly futures front-month volume shift", "Confirm active liquid contract and price feed", "Mapping expired contract levels"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "layers",
+      "title": "Stage 2 & 3: Monthly, Weekly, and Daily context framing",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Move top-down from Monthly and Weekly charts to the Daily timeframe with one specific question: where is current price sitting inside the larger dealing range, and which obvious liquidity pools sit above and below?"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Mark Prior Week High (PWH), Prior Week Low (PWL), and Prior Week Midpoint (50% equilibrium) with clear origin labels.",
+            "Mark Prior Day High (PDH), Prior Day Low (PDL), and any unmitigated Weekly or Daily Fair Value Gaps.",
+            "Note whether Friday ended with an unresolved expansion or swept a major pool late in the session.",
+            "Limit labels to dated structural references—avoid cluttering the chart with minor three-month-old lines."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "key",
+          "text": "Always label every line with its exact origin (such as PWH or Daily FVG) rather than a generic rectangle so you still know why it matters on Wednesday."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "git-branch",
+      "title": "Stage 4: Drafting two-sided If-Then scenarios on 4H and 1H",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The biggest weekend trap is falling in love with one prediction—deciding on Sunday that the market 'must rally all week.' Single-direction bias blinds traders when Monday opens below support. Professional routines map two conditional branches instead."
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "Two-Sided Map Format: Scenario A (Bullish) triggers only if price sweeps PWL or taps Daily discount and shifts 1H structure upward; Scenario B (Bearish) triggers only if price fails below Daily support with displacement toward lower pools."
+        },
+        {
+          "type": "paragraph",
+          "text": "Include a third 'Stand-Aside Condition' for messy mid-range chop so you never force setups when neither Scenario A nor Scenario B develops."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "layout",
+      "title": "Clean three-chart workspace and watchlist capping",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Watching twelve currency pairs and four index contracts splits attention and invites correlated over-exposure. Cap your active weekly watchlist to two to four cleanest instruments and split each into a three-chart workspace."
+        },
+        {
+          "type": "formula",
+          "name": "Watchlist Focus Ratio",
+          "kind": "formula",
+          "text": "Prep Depth per Instrument = Total Weekend Minutes ÷ Watchlist Count. A 45-minute routine across 3 instruments allocates 15 focused minutes per market instead of 3 rushed minutes across 15 pairs."
+        },
+        {
+          "type": "paragraph",
+          "text": "Explore how focused two-sided preparation compares with cluttered 12-pair guessing in the motion study and Weekly Prep Auditor below."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "compass",
+      "title": "Timestamped Sunday snapshot and mid-week revision discipline",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Save a dated screenshot of your Sunday analysis before the Asian/London open. If Tuesday's daily candle breaks an invalidation level and flips context, archive the Sunday image untouched and save a Wednesday Revision snapshot—never silently overwrite your original map."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Erasing Sunday markups mid-week creates hindsight illusions, making every mid-week adjustment look as if you predicted the reversal from the start."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "check-square",
+      "title": "The 45-minute Sunday pre-market checklist",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Keep your weekend routine brisk, repeatable, and time-boxed to 45 minutes so it becomes a lifelong habit rather than an exhausting Sunday chore."
+        },
+        {
+          "type": "callout",
+          "tone": "level",
+          "text": "Sunday Completion Standard: Calendar & holidays flagged, PWH/PWL & Daily pools marked, Scenario A/B written with invalidations, watchlist capped at <= 4, price alerts set, and Sunday snapshot saved."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How long should a weekly market preparation routine take?",
+      "answer": "About 30 to 45 minutes on Saturday or Sunday is ideal when your watchlist is capped at 2 to 4 focus instruments. Spending hours drawing lines across 20 pairs usually produces chart clutter and mid-week fatigue."
+    },
+    {
+      "question": "Should weekly preparation predict where price will close on Friday?",
+      "answer": "No. A sound weekly routine defines higher-timeframe reference levels and two-sided If-Then scenarios—not a fixed forecast of every weekday candle."
+    },
+    {
+      "question": "How many pairs or instruments should be on a weekly watchlist?",
+      "answer": "Keep 2 to 4 clean, liquid instruments that match your strategy and session hours. Expanding beyond four increases correlated overlap and dilutes analysis quality."
+    },
+    {
+      "question": "Which economic events must be marked during weekend prep?",
+      "answer": "Mark high-impact macro releases (CPI, FOMC, NFP, GDP, central bank rate decisions), bank holidays, early futures closes, and quarterly futures contract rollover dates."
+    },
+    {
+      "question": "What should you do if Monday or Tuesday invalidates your Sunday Scenario A?",
+      "answer": "Keep your Sunday snapshot archived for honest review, follow Scenario B or stand aside if price sits in unclear chop, and save a dated mid-week revision note."
+    },
+    {
+      "question": "Why separate context, session, and execution charts?",
+      "answer": "Keeping Weekly/Daily levels on a context chart and using a clean lower-timeframe chart for execution prevents visual clutter and preserves the origin label of every key level."
+    }
+  ]
+}

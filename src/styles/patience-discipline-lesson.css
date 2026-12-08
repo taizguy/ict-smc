@@ -1,0 +1,358 @@
+/* Chapter 87 (ID 1087) — Patience, Discipline and Written Rules */
+.pd-document {
+  --pd-ink: var(--rr-ink);
+  --pd-muted: var(--rr-muted);
+  --pd-border: var(--rr-line);
+  --pd-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --pd-accent: #4f46e5;
+  --pd-emerald: #059669;
+  --pd-crimson: #e11d48;
+}
+
+html[data-theme='dark'] .pd-document {
+  --pd-accent: #818cf8;
+  --pd-emerald: #34d399;
+  --pd-crimson: #fb7185;
+}
+
+.pd-document h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .pd-document h2 {
+    font-size: 28px;
+  }
+}
+
+.pd-document h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+html:lang(ur) .pd-document h2,
+html:lang(ur) .pd-document h3 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.pd-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--pd-ink);
+}
+
+.pd-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--pd-accent) 13%, transparent);
+  color: var(--pd-accent);
+  flex-shrink: 0;
+}
+
+.pd-toc {
+  margin: 0 0 28px;
+  border: 1px solid var(--pd-border);
+  border-radius: 10px;
+  background: var(--pd-surface);
+  padding: 12px 16px;
+}
+
+.pd-toc summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--pd-ink);
+}
+
+.pd-toc-list {
+  margin: 12px 0 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.pd-toc-list a {
+  color: var(--rr-accent);
+  text-decoration: none;
+}
+
+.pd-toc-list a:hover {
+  text-decoration: underline;
+}
+
+.pd-table-wrap {
+  margin: 20px 0;
+  overflow-x: auto;
+  border: 1px solid var(--pd-border);
+  border-radius: 10px;
+}
+
+.pd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+}
+
+.pd-table th,
+.pd-table td {
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--pd-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.pd-table th {
+  background: var(--pd-surface);
+  font-weight: 600;
+}
+
+.pd-card {
+  margin: 22px 0;
+  padding: 16px;
+  border: 1px solid var(--pd-border);
+  border-radius: 12px;
+  background: var(--rr-paper);
+}
+
+.pd-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pd-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--pd-ink);
+}
+
+.pd-badge {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pd-accent) 12%, transparent);
+  color: var(--pd-accent);
+}
+
+.pd-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pd-svg text {
+  font-family: var(--font-sans);
+}
+
+.pd-svg text.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pd-caption,
+.pd-stage-note,
+.pd-note {
+  margin-top: 10px;
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: var(--pd-muted);
+}
+
+.pd-stage-note,
+.pd-note {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--pd-surface);
+  color: var(--pd-ink);
+}
+
+.pd-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pd-mode-tabs,
+.pd-playback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pd-btn,
+.pd-icon-btn,
+.pd-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border: 1px solid var(--pd-border);
+  border-radius: 7px;
+  background: var(--rr-paper);
+  color: var(--pd-ink);
+  font-size: 12.8px;
+  cursor: pointer;
+}
+
+.pd-btn.is-active,
+.pd-step-btn.is-active {
+  background: color-mix(in srgb, var(--pd-accent) 14%, transparent);
+  border-color: var(--pd-accent);
+  color: var(--pd-accent);
+  font-weight: 600;
+}
+
+.pd-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pd-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--pd-muted);
+}
+
+.pd-field input,
+.pd-field select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border: 1px solid var(--pd-border);
+  border-radius: 7px;
+  background: var(--rr-paper);
+  color: var(--pd-ink);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+}
+
+.pd-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.pd-metric {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--pd-border);
+  background: var(--pd-surface);
+  display: grid;
+  gap: 4px;
+}
+
+.pd-metric-label {
+  font-size: 12px;
+  color: var(--pd-muted);
+}
+
+.pd-metric-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--pd-ink);
+}
+
+.pd-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.pd-step-btn {
+  justify-content: center;
+  text-align: center;
+}
+
+.pd-traps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.pd-trap-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--pd-crimson) 32%, transparent);
+  background: color-mix(in srgb, var(--pd-crimson) 6%, transparent);
+}
+
+.pd-trap-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--pd-crimson);
+  margin-bottom: 4px;
+}
+
+.pd-trap-item p {
+  margin: 0;
+  font-size: 13.2px;
+  line-height: 1.5;
+}
+
+.pd-gates {
+  display: grid;
+  gap: 7px;
+}
+
+.pd-gate-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid var(--pd-border);
+  border-radius: 8px;
+  background: var(--rr-paper);
+  color: var(--pd-ink);
+  text-align: start;
+  font-size: 13.2px;
+  cursor: pointer;
+}
+
+.pd-gate-btn.is-checked {
+  border-color: var(--pd-emerald);
+  background: color-mix(in srgb, var(--pd-emerald) 10%, transparent);
+  color: var(--pd-emerald);
+}
+
+html:lang(ur) .pd-document .pd-svg text {
+  font-family: var(--font-urdu);
+}
+
+html:lang(ur) .pd-document .pd-caption,
+html:lang(ur) .pd-document .pd-stage-note,
+html:lang(ur) .pd-document .pd-note {
+  line-height: 1.78;
+}

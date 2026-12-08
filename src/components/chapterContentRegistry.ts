@@ -25,7 +25,7 @@ export interface LoadedChapterModule {
 }
 
 export const REBUILT_CONTENT_CHAPTER_IDS = new Set([
-  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 19, 20, 21, 22, 24, 25, 26, 27, 33, 36, 37, 38, 39, 40, 41, 42, 45, 48, 49, 50, 53, 54, 55, 56, 57, 59, 60, 61, 66, 67, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1021, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1038, 1039, 1049, 1050, 1052, 1057, 1059, 1063, 1064, 1065, 1066, 1080, 1081, 1082, 1083,
+  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 19, 20, 21, 22, 24, 25, 26, 27, 33, 36, 37, 38, 39, 40, 41, 42, 45, 47, 48, 49, 50, 53, 54, 55, 56, 57, 59, 60, 61, 64, 66, 67, 70, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1021, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1038, 1039, 1049, 1050, 1052, 1057, 1059, 1063, 1064, 1065, 1066, 1080, 1081, 1082, 1083, 1086, 1087, 1088, 1089,
 ]);
 
 const registry = new Map<number, LoadedChapterModule>();
@@ -2002,6 +2002,202 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             interpretation: 'Consolidation, Expansion, Retracement, and Reversal labels classify relative range behavior and objective stand-aside filters without claiming hidden participant identity.',
           },
           quizzes: mapQuiz(marketConditionsQuizzes, 'mc-37-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1086: {
+        const [{ TradingPsychologyContent, TradingPsychologyRelatedLinks }, { tradingPsychologyDocument, tradingPsychologyDates, tradingPsychologySources, tradingPsychologyQuizzes }] =
+          await Promise.all([
+            import('./TradingPsychologyContent'),
+            import('../data/chapters/tradingPsychologyLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: TradingPsychologyContent,
+          RelatedLinks: TradingPsychologyRelatedLinks,
+          dates: tradingPsychologyDates,
+          tocSections: [
+            ...tradingPsychologyDocument.sections.map((sec, i) => ({
+              id: `1086.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1086.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'trading-psychology-faq' },
+          ],
+          quickAnswer: tradingPsychologyDocument.quickAnswer,
+          review: {
+            sources: tradingPsychologySources,
+            interpretation: 'Emotional guardrails, post-loss cooldowns, and A/B/C process grading govern execution fidelity under uncertainty without promising emotional immunity or fixed returns.',
+          },
+          quizzes: mapQuiz(tradingPsychologyQuizzes, 'tp-1086-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1087: {
+        const [{ PatienceDisciplineContent, PatienceDisciplineRelatedLinks }, { patienceDisciplineDocument, patienceDisciplineDates, patienceDisciplineSources, patienceDisciplineQuizzes }] =
+          await Promise.all([
+            import('./PatienceDisciplineContent'),
+            import('../data/chapters/patienceDisciplineLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: PatienceDisciplineContent,
+          RelatedLinks: PatienceDisciplineRelatedLinks,
+          dates: patienceDisciplineDates,
+          tocSections: [
+            ...patienceDisciplineDocument.sections.map((sec, i) => ({
+              id: `1087.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1087.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'patience-discipline-faq' },
+          ],
+          quickAnswer: patienceDisciplineDocument.quickAnswer,
+          review: {
+            sources: patienceDisciplineSources,
+            interpretation: 'Cold-state written binary rules, alert-based patience filters, and A-grade adherence rates measure execution discipline separately from single-trade PnL.',
+          },
+          quizzes: mapQuiz(patienceDisciplineQuizzes, 'pd-1087-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1088: {
+        const [{ TradingPlanContent, TradingPlanRelatedLinks }, { tradingPlanDocument, tradingPlanDates, tradingPlanSources, tradingPlanQuizzes }] =
+          await Promise.all([
+            import('./TradingPlanContent'),
+            import('../data/chapters/tradingPlanLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: TradingPlanContent,
+          RelatedLinks: TradingPlanRelatedLinks,
+          dates: tradingPlanDates,
+          tocSections: [
+            ...tradingPlanDocument.sections.map((sec, i) => ({
+              id: `1088.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1088.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'building-a-trading-plan-faq' },
+          ],
+          quickAnswer: tradingPlanDocument.quickAnswer,
+          review: {
+            sources: tradingPlanSources,
+            interpretation: 'Six-pillar written plans, one-page desk cards, If-Then contingencies, and 20-to-30-trade version locks organize operational rules without forecasting market outcomes.',
+          },
+          quizzes: mapQuiz(tradingPlanQuizzes, 'tpl-1088-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1089: {
+        const [{ WeeklyPrepRoutineContent, WeeklyPrepRoutineRelatedLinks }, { weeklyPrepRoutineDocument, weeklyPrepRoutineDates, weeklyPrepRoutineSources, weeklyPrepRoutineQuizzes }] =
+          await Promise.all([
+            import('./WeeklyPrepRoutineContent'),
+            import('../data/chapters/weeklyPrepRoutineLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: WeeklyPrepRoutineContent,
+          RelatedLinks: WeeklyPrepRoutineRelatedLinks,
+          dates: weeklyPrepRoutineDates,
+          tocSections: [
+            ...weeklyPrepRoutineDocument.sections.map((sec, i) => ({
+              id: `1089.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1089.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'weekly-preparation-routine-faq' },
+          ],
+          quickAnswer: weeklyPrepRoutineDocument.quickAnswer,
+          review: {
+            sources: weeklyPrepRoutineSources,
+            interpretation: 'Weekend calendar triage, dated HTF references, two-sided If-Then maps, and 2–4 instrument watchlists prepare conditional readiness rather than weekday forecasts.',
+          },
+          quizzes: mapQuiz(weeklyPrepRoutineQuizzes, 'wpr-1089-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 64: {
+        const [{ TradeJournalingContent, TradeJournalingRelatedLinks }, { tradeJournalingDocument, tradeJournalingDates, tradeJournalingSources, tradeJournalingQuizzes }] =
+          await Promise.all([
+            import('./TradeJournalingContent'),
+            import('../data/chapters/tradeJournalingLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: TradeJournalingContent,
+          RelatedLinks: TradeJournalingRelatedLinks,
+          dates: tradeJournalingDates,
+          tocSections: [
+            ...tradeJournalingDocument.sections.map((sec, i) => ({
+              id: `64.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '64.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'trade-journaling-faq' },
+          ],
+          quickAnswer: tradeJournalingDocument.quickAnswer,
+          review: {
+            sources: tradeJournalingSources,
+            interpretation: 'Pause-predict-reveal replay logs preserve pre-outcome expectations, separate unfilled and ambiguous cases, deduct consistent costs, and keep observed facts distinct from inferences.',
+          },
+          quizzes: mapQuiz(tradeJournalingQuizzes, 'tj-64-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 70: {
+        const [{ BacktestingStudyContent, BacktestingStudyRelatedLinks }, { backtestingStudyDocument, backtestingStudyDates, backtestingStudySources, backtestingStudyQuizzes }] =
+          await Promise.all([
+            import('./BacktestingStudyContent'),
+            import('../data/chapters/backtestingStudyLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: BacktestingStudyContent,
+          RelatedLinks: BacktestingStudyRelatedLinks,
+          dates: backtestingStudyDates,
+          tocSections: [
+            ...backtestingStudyDocument.sections.map((sec, i) => ({
+              id: `70.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '70.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'backtesting-study-faq' },
+          ],
+          quickAnswer: backtestingStudyDocument.quickAnswer,
+          review: {
+            sources: backtestingStudySources,
+            interpretation: 'Backtests measure defined samples with explicit missed-fill, slippage, cost, and weighted partial-exit rules while keeping in-sample discovery separate from untouched evaluation.',
+          },
+          quizzes: mapQuiz(backtestingStudyQuizzes, 'bt-70-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 47: {
+        const [{ BeginnerStudyPlanContent, BeginnerStudyPlanRelatedLinks }, { beginnerStudyPlanDocument, beginnerStudyPlanDates, beginnerStudyPlanSources, beginnerStudyPlanQuizzes }] =
+          await Promise.all([
+            import('./BeginnerStudyPlanContent'),
+            import('../data/chapters/beginnerStudyPlanLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: BeginnerStudyPlanContent,
+          RelatedLinks: BeginnerStudyPlanRelatedLinks,
+          dates: beginnerStudyPlanDates,
+          tocSections: [
+            ...beginnerStudyPlanDocument.sections.map((sec, i) => ({
+              id: `47.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '47.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'beginner-study-plan-faq' },
+          ],
+          quickAnswer: beginnerStudyPlanDocument.quickAnswer,
+          review: {
+            sources: beginnerStudyPlanSources,
+            interpretation: 'Structured beginner onboarding sequences foundations, three-chart workspaces, and five-field look-ahead-free replay logs without promising live trading readiness after fixed days.',
+          },
+          quizzes: mapQuiz(beginnerStudyPlanQuizzes, 'bsp-47-v1'),
         };
         registry.set(chapterId, mod);
         return mod;

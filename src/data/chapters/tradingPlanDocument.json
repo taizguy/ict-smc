@@ -1,0 +1,173 @@
+{
+  "h1": "Building a Trading Plan",
+  "seoTitle": "Building a Trading Plan: Complete Guide",
+  "metaDescription": "Learn how to build a trading plan with six core pillars, one-page desk rules, risk and drawdown caps, If-Then contingencies, and 20-trade version control.",
+  "quickAnswer": "A trading plan is a written operational manual drafted before market hours that defines what you trade, when you participate, how much you risk, what exact setup triggers an order, how trades are managed, and when rules are reviewed. Keeping live execution on a concise one-page desk card with hard daily risk caps, If-Then contingencies, and a 20-to-30-trade version lock turns sporadic guesswork into a repeatable process.",
+  "takeaways": [
+    "A complete trading plan rests on six written pillars: Process Objectives, Scope & Windows, Risk Caps, Setup Specification, Execution & Exits, and Scheduled Review.",
+    "Distill daily execution rules onto a single One-Page Desk Card; a 30-page theory binder is never read during fast price action.",
+    "Every trading plan needs explicit If-Then contingencies for news spikes, gap opens, platform outages, and hitting the daily stop cap.",
+    "Lock plan rules across 20 to 30 trades using explicit version numbers (v1.0 -> v1.1) rather than rewriting rules after two normal stops."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "file-text",
+      "title": "What a trading plan is (and what it replaces)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Without a written trading plan, every candle forces you to invent five decisions on the spot: which market to watch, whether the setup qualifies, how large to size, where to place the stop, and when to exit. Inventing all five under live price ticks creates cognitive overload and invites fear and FOMO."
+        },
+        {
+          "type": "definition",
+          "name": "Trading Plan (Operational Manual)",
+          "kind": "definition",
+          "text": "A versioned written specification that locks instrument scope, session hours, per-trade and daily risk ceilings, entry/exit criteria, contingency actions, and scheduled review cadence before any order ticket opens."
+        },
+        {
+          "type": "paragraph",
+          "text": "A trading plan does not predict future market direction or guarantee profits. Its job is narrower and far more valuable: ensuring every simulated or live trade comes from one consistent, auditable rule set."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "layers",
+      "title": "The six core pillars of a complete trading plan",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Whether you study intraday futures, forex sessions, or multi-day swings, every durable plan addresses six explicit sections."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Pillar", "Core Question Answered", "Concrete Written Fields", "Common Omission"],
+            ["1. Process Objectives", "What defines a successful month?", "Rule adherence >= 85%, full journal logs, sample completion", "Writing dollar income targets instead of process goals"],
+            ["2. Scope & Windows", "What and when will I trade?", "1–2 focus instruments, America/New_York window, holidays excluded", "Watching 12 pairs across 24 hours"],
+            ["3. Risk & Drawdown Caps", "How much can I lose?", "0.5%–1.0% per trade, -2R daily lock, -4R weekly throttle", "Omitting correlated open-trade caps"],
+            ["4. Setup & Context", "What exact pattern qualifies?", "HTF bias filter, liquidity/imbalance POI, binary entry trigger", "Vague descriptions with no stand-aside clause"],
+            ["5. Execution & Exits", "How do orders go in and out?", "Limit vs. market rule, structural stop, partial/BE/target rules", "Moving targets or stops mid-candle"],
+            ["6. Routine & Versioning", "When do rules get audited?", "Weekend prep, post-session screenshot, 20–30 trade v1.0 lock", "Changing rules after two normal stops"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "layout",
+      "title": "The one-page live desk card versus the full playbook",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Many learners write a thirty-page essay explaining market theory, then never open it once the session bell rings. Separate your documentation into two layers: a full Playbook for weekend study and screenshot examples, and a crisp One-Page Execution Card pinned beside your monitor for live sessions."
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "Your One-Page Desk Card needs only five scannable blocks: Allowed Pairs & Clock, Hard Risk Caps, 5-Point Setup Checklist, Order Management Rules, and Daily Stand-Aside Triggers."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "git-branch",
+      "title": "Writing If-Then contingencies for abnormal sessions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Markets regularly produce surprises: spreads widen ahead of CPI, overnight gaps jump past planned levels, or a broker feed freezes. Pre-writing If-Then rules eliminates panic improvisation when conditions deviate from textbook charts."
+        },
+        {
+          "type": "list",
+          "items": [
+            "If high-impact macro news (CPI, FOMC, NFP) releases within 15 minutes: cancel unfilled limits and flatten or stand aside until spreads normalize.",
+            "If price gaps past your planned entry without triggering: treat it as a missed fill—never chase at worse invalidation.",
+            "If realized session loss reaches -2R or -3R: lock the platform immediately and review journal tags before the next session.",
+            "If internet or platform feed disconnects during an open trade: verify protective server-side stop via backup mobile connection or broker desk."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "sliders",
+      "title": "Matching your trading plan to schedule and capital",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Copying someone else's scalping plan when you work full-time during the New York morning guarantees missed triggers and frustration. Design your instrument choice, timeframe, and session window around your actual daily schedule and account contract increments."
+        },
+        {
+          "type": "formula",
+          "name": "Concurrent Exposure & Daily Budget Identity",
+          "kind": "formula",
+          "text": "Worst-Case Open Risk = Risk per Trade % × Max Concurrent Open Positions. Keep combined correlated exposure <= 1.0%–1.5% and daily loss lock at 2R–3R."
+        },
+        {
+          "type": "paragraph",
+          "text": "Test your plan's risk ceilings and sample lock using the motion study and interactive Trading Plan Auditor below."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "refresh-cw",
+      "title": "The 20–30 trade rule lock and version control",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A trading plan cannot be evaluated if its rules change every Tuesday. Whenever you launch a plan, tag it explicitly as Version 1.0 in your journal and commit to executing 20 to 30 qualifying trades without editing entry, stop, or management criteria."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Rewriting stop distances or target multiples mid-drawdown creates 'strategy drift'—leaving you with zero clean data on whether Version 1.0 or Version 1.3 failed."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "check-square",
+      "title": "Pre-launch plan audit and first sample review",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before testing a new plan with even micro capital, run it through replay simulation first. Confirm every rule can be checked objectively, every risk cap holds under a five-loss streak, and every review date is scheduled on your calendar."
+        },
+        {
+          "type": "callout",
+          "tone": "level",
+          "text": "Only promote rule edits into Version 1.1 after auditing 20–30 logged cases, verifying that the proposed adjustment improves untouched out-of-sample cases rather than curve-fitting yesterday's loss."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What are the essential parts of a trading plan?",
+      "answer": "Every complete trading plan defines six parts: process objectives, allowed markets and session hours, per-trade and daily risk caps, binary setup and invalidation rules, execution and management mechanics, and a versioned review schedule."
+    },
+    {
+      "question": "How long should a live trading plan be?",
+      "answer": "Keep detailed chart examples in a separate playbook, and distill your live rules onto a crisp one-page desk card so every condition can be verified in seconds before placing an order."
+    },
+    {
+      "question": "How many trades should I test before changing my trading plan?",
+      "answer": "Lock written rules under an explicit version tag (such as v1.0) across at least 20 to 30 completed trades in replay or simulation before making any parameter edits."
+    },
+    {
+      "question": "Should a trading plan include dollar profit targets per week?",
+      "answer": "No. Markets do not distribute clean setups evenly every week. Focus goals on controllable process metrics such as >= 85% rule adherence, accurate journaling, and respecting daily drawdown locks."
+    },
+    {
+      "question": "What happens if an unexpected news event breaks my setup?",
+      "answer": "Your plan's If-Then contingency rules govern abnormal events beforehand—such as cancelling pending limit orders 15 minutes before CPI/FOMC and standing aside until spreads normalize."
+    },
+    {
+      "question": "Can one trading plan work across stocks, forex, and crypto without edits?",
+      "answer": "No. Each market has distinct session liquidity hours, spread/commission structures, tick values, and gap risks, so scope, contract rounding, and session windows must be tailored per instrument."
+    }
+  ]
+}

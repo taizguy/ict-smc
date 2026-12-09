@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { stopPlacementDocument, type StopPlacementBlock } from '../data/chapters/stopPlacementLesson';
 import { useTranslation } from '../i18n/TranslationProvider';
-import { renderLessonRichText, type LessonHighlightRule, type LessonLinkRule } from '../utils/lessonRichText';
+import { renderLessonRichText, type LessonHighlightRule, type LessonLinkRule, linkClassForUrl } from '../utils/lessonRichText';
 import { LessonExtract } from './LessonExtract';
 import { LessonFaq } from './LessonFaq';
 import {
@@ -159,11 +159,11 @@ export const StopPlacementContent: React.FC<{ staticOnly?: boolean }> = ({ stati
         <ol className="spi-toc-list">
           {stopPlacementDocument.sections.map((s, i) => (
             <li key={s.number}>
-              <a href={`#rr-section-${i}`}>{s.number}. {t(s.title)}</a>
+              <a className="rr-inline-link" href={`#rr-section-${i}`}>{s.number}. {t(s.title)}</a>
             </li>
           ))}
           <li>
-            <a href="#stop-placement-faq">8. {t('Frequently Asked Questions')}</a>
+            <a className="rr-inline-link" href="#stop-placement-faq">8. {t('Frequently Asked Questions')}</a>
           </li>
         </ol>
       </details>
@@ -242,7 +242,7 @@ export const StopPlacementRelatedLinks: React.FC = () => {
       <ul>
         {links.map((item) => (
           <li key={item.path}>
-            <a href={href(item.path)}>
+            <a className={linkClassForUrl(item.path)} href={href(item.path)}>
               <span>{t(item.title)}</span>
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>

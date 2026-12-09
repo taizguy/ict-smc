@@ -41,7 +41,7 @@ export const DisplacementAnatomyDiagram: React.FC = () => {
       <div className="dc-card-head">
         <div className="dc-card-title">
           <Zap size={16} aria-hidden="true" />
-          <span>{t('Wick Crossing vs. Body Close (Episode 3 Nuance)')}</span>
+          <span>{t('Wick Crossing vs. Body Close Nuance')}</span>
         </div>
       </div>
       <svg viewBox="0 0 720 180" className="dc-svg" role="img" aria-label={t('Wick crossing vs body close')}>

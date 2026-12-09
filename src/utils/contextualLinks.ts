@@ -131,7 +131,8 @@ export function contextualFragments(text: string | string[], currentPath = '', m
   for (const { term, url } of [...edition2026Keywords,...mentorshipKeywords, ...deliveryKeywords, ...keywords].sort((a,b) => b.term.length-a.term.length)) {
     if (ranges.length >= maxLinks) break;
     if(currentPath.includes('ict-weekly-options')&&['premium','discount','پریمیم','ڈسکاؤنٹ'].includes(term.toLowerCase()))continue;
-    if (url.split('#')[0] === currentPath || linkedUrls.has(url) || excludedUrls?.has(url)) continue;
+    const baseUrl = url.split('#')[0];
+    if (baseUrl === currentPath || linkedUrls.has(url) || linkedUrls.has(baseUrl) || excludedUrls?.has(url) || excludedUrls?.has(baseUrl)) continue;
     const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const regex = new RegExp(`(?<![\\p{L}\\p{N}_])${escaped}(?![\\p{L}\\p{N}_])`, 'giu');
     let match: RegExpExecArray | null;
@@ -140,6 +141,7 @@ export function contextualFragments(text: string | string[], currentPath = '', m
       if (ranges.some(r => start < r.end && end > r.start)) continue;
       ranges.push({ start, end, href: url });
       linkedUrls.add(url);
+      linkedUrls.add(baseUrl);
       break;
     }
   }

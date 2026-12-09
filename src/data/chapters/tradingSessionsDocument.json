@@ -74,7 +74,7 @@
             ["Session / Study Reference", "Stated NY Window", "Winter PKT (UTC+5)", "Summer PKT (UTC+5)", "Primary Analytical Focus"],
             ["Asian-Range Study", "20:00 – 00:00 ET", "06:00 – 10:00 PKT (+1d)", "05:00 – 09:00 PKT (+1d)", "Overnight consolidation boundaries & thin-range sweep context"],
             ["London-Open Study", "02:00 – 05:00 ET", "12:00 – 15:00 PKT", "11:00 – 14:00 PKT", "European morning participation & early range expansion"],
-            ["Forex NY Study (Ep. 8 & 17)", "07:00 – 10:00 ET", "17:00 – 20:00 PKT", "16:00 – 19:00 PKT", "FX overlap with 08:30 macro economic releases"],
+            ["Forex NY Study (07:00–10:00 ET)", "07:00 – 10:00 ET", "17:00 – 20:00 PKT", "16:00 – 19:00 PKT", "FX overlap with 08:30 macro economic releases"],
             ["NY Morning Study", "08:00 – 11:00 ET", "18:00 – 21:00 PKT", "17:00 – 20:00 PKT", "London–NY overlap, 08:30 news, and 09:30 equity cash open"],
             ["NYSE Core Cash Session (RTH)", "09:30 – 16:00 ET", "19:30 – 02:00 PKT (+1d)", "18:30 – 01:00 PKT (+1d)", "Official U.S. stock & ETF auction opening and closing bell"]
           ]
@@ -123,7 +123,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Episodes 8 and 17 use 07:00–10:00 New York local time for the Forex New York study window. Episode 20 uses 02:00–05:00 for London. Episode 5 discusses index reference swings before 08:30 and an afternoon focus around 13:30. These references serve different products and examples; do not merge them into one universal killzone."
+          "text": "Forex New York studies commonly use 07:00–10:00 New York local time, while London studies use 02:00–05:00. Index futures studies examine reference swings before 08:30 and an afternoon focus around 13:30. These references serve different products and examples; do not merge them into one universal killzone."
         },
         {
           "type": "paragraph",
@@ -262,7 +262,7 @@
     },
     {
       "question": "Why should Forex and Index killzones be kept separate?",
-      "answer": "Different products respond to different regional liquidity catalysts. Episodes 8 and 17 reference 07:00–10:00 NY local time for Forex, Episode 20 uses 02:00–05:00 for London, and Episode 5 examines index swings around 08:30 and 13:30. Merging them into one universal killzone blurs product-specific catalysts like the 09:30 ET equity cash open."
+      "answer": "Different products respond to different regional liquidity catalysts: Forex studies focus on 07:00–10:00 NY local time and 02:00–05:00 for London, whereas index studies examine swings around 08:30 and 13:30. Merging them into one universal killzone blurs product-specific catalysts like the 09:30 ET equity cash open."
     },
     {
       "question": "What should you record in a session-study journal before claiming an edge?",

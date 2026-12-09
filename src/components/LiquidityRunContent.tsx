@@ -28,6 +28,7 @@ import { LessonExtract } from './LessonExtract';
 import { LessonFaq } from './LessonFaq';
 import { LiquidityRunVisual, type LiquidityRunVisualKind } from './LiquidityRunVisual';
 
+import { linkClassForUrl, applyDefaultHighlights } from '../utils/lessonRichText';
 const iconMap: Record<string, React.ComponentType<{ size?: number; 'aria-hidden'?: boolean }>> = {
   compass: Compass,
   'book-open': BookOpen,
@@ -73,11 +74,11 @@ function linkifyText(
   href: (p: string) => string,
   urlCount: Map<string, number>,
   maxLinks = 2,
-): React.ReactNode {
+  usedHighlights?: Set<string>,): React.ReactNode {
   const matches: Array<{ start: number; end: number; url: string; raw: string }> = [];
   for (const [terms, url] of contextTerms) {
     if (url === liquidityRunPath) continue;
-    if ((urlCount.get(url) || 0) >= 2) continue;
+    if ((urlCount.get(url) || 0) >= 1) continue;
     for (const term of terms) {
       const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const rx = new RegExp(`(?<![A-Za-z0-9])${escaped}(?![A-Za-z0-9])`);
@@ -93,36 +94,37 @@ function linkifyText(
   let cursor = 0;
   for (const m of matches) {
     if (picked.length >= maxLinks) break;
-    if (m.start >= cursor && (urlCount.get(m.url) || 0) < 2) {
+    if (m.start >= cursor && (urlCount.get(m.url) || 0) < 1) {
       picked.push(m);
       urlCount.set(m.url, (urlCount.get(m.url) || 0) + 1);
       cursor = m.end;
     }
   }
-  if (!picked.length) return text;
+  if (!picked.length) return usedHighlights ? applyDefaultHighlights(text, usedHighlights) : text;
   const parts: React.ReactNode[] = [];
   let pos = 0;
   picked.forEach((m, i) => {
-    if (m.start > pos) parts.push(text.slice(pos, m.start));
+    if (m.start > pos) parts.push(usedHighlights ? applyDefaultHighlights(text.slice(pos, m.start), usedHighlights) : text.slice(pos, m.start));
     parts.push(
-      <a key={`${m.url}-${i}`} className="fvg-context-link" href={href(m.url)}>
+      <a key={`${m.url}-${i}`} className={`fvg-context-link ${linkClassForUrl(m.url)}`} href={href(m.url)}>
         {m.raw}
       </a>,
     );
     pos = m.end;
   });
-  if (pos < text.length) parts.push(text.slice(pos));
+  if (pos < text.length) parts.push(usedHighlights ? applyDefaultHighlights(text.slice(pos), usedHighlights) : text.slice(pos));
   return <>{parts}</>;
 }
 
 export function LiquidityRunContent({ staticOnly = false }: { staticOnly?: boolean }) {
   const { t, href } = useTranslation();
   const urlCount = new Map<string, number>();
+  const usedHighlights = new Set<string>();
 
   const renderBlock = (block: LiquidityRunBlock, key: string, allowLinks: boolean) => {
     if (block.type === 'paragraph' && block.text) {
       const txt = t(block.text);
-      return <p key={key}>{allowLinks ? linkifyText(txt, href, urlCount, 2) : txt}</p>;
+      return <p key={key}>{allowLinks ? linkifyText(txt, href, urlCount, 2, usedHighlights) : txt}</p>;
     }
     if (block.type === 'list' && block.items) {
       const Tag = block.ordered ? 'ol' : 'ul';
@@ -130,7 +132,7 @@ export function LiquidityRunContent({ staticOnly = false }: { staticOnly?: boole
         <Tag key={key} className="lr-list">
           {block.items.map((item, idx) => {
             const txt = t(item);
-            return <li key={idx}>{allowLinks ? linkifyText(txt, href, urlCount, 1) : txt}</li>;
+            return <li key={idx}>{allowLinks ? linkifyText(txt, href, urlCount, 1, usedHighlights) : txt}</li>;
           })}
         </Tag>
       );
@@ -170,7 +172,7 @@ export function LiquidityRunContent({ staticOnly = false }: { staticOnly?: boole
               <span>{t(block.title)}</span>
             </div>
           )}
-          <p>{allowLinks ? linkifyText(t(block.text), href, urlCount, 1) : t(block.text)}</p>
+          <p>{allowLinks ? linkifyText(t(block.text), href, urlCount, 1, usedHighlights) : t(block.text)}</p>
         </aside>
       );
     }
@@ -186,7 +188,7 @@ export function LiquidityRunContent({ staticOnly = false }: { staticOnly?: boole
         </h2>
         <ul className="lr-list">
           {lesson.takeaways.map((item, idx) => (
-            <li key={idx}>{linkifyText(t(item), href, urlCount, 2)}</li>
+            <li key={idx}>{linkifyText(t(item), href, urlCount, 2, usedHighlights)}</li>
           ))}
         </ul>
       </section>
@@ -210,7 +212,7 @@ export function LiquidityRunContent({ staticOnly = false }: { staticOnly?: boole
           <ol className="lr-toc-list">
             {lesson.sections.map((sec, idx) => (
               <li key={sec.number}>
-                <a href={`#rr-section-${idx}`}>{t(sec.title)}</a>
+                <a className="rr-inline-link" href={`#rr-section-${idx}`}>{t(sec.title)}</a>
               </li>
             ))}
           </ol>
@@ -249,7 +251,7 @@ export function LiquidityRunContent({ staticOnly = false }: { staticOnly?: boole
                     className="fvg-faq-card"
                     question={t(faq.question)}
                   >
-                    <p>{linkifyText(t(faq.answer), href, urlCount, 1)}</p>
+                    <p>{linkifyText(t(faq.answer), href, urlCount, 1, usedHighlights)}</p>
                   </LessonFaq>
                 ))}
                 </div>

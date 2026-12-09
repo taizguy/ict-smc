@@ -28,6 +28,7 @@ import { LessonExtract } from './LessonExtract';
 import { LessonFaq } from './LessonFaq';
 import { TurtleSoupVisual, type TurtleSoupVisualKind } from './TurtleSoupVisual';
 
+import { linkClassForUrl, applyDefaultHighlights } from '../utils/lessonRichText';
 const iconMap: Record<string, React.ComponentType<{ size?: number; 'aria-hidden'?: boolean }>> = {
   compass: Compass,
   'book-open': BookOpen,
@@ -81,11 +82,11 @@ function linkifyText(
   href: (p: string) => string,
   urlCount: Map<string, number>,
   maxLinks = 2,
-): React.ReactNode {
+  usedHighlights?: Set<string>,): React.ReactNode {
   const matches: Array<{ start: number; end: number; url: string; raw: string }> = [];
   for (const [terms, url] of contextTerms) {
     if (url === turtleSoupPath) continue;
-    if ((urlCount.get(url) || 0) >= 2) continue;
+    if ((urlCount.get(url) || 0) >= 1) continue;
     for (const term of terms) {
       const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const regex = new RegExp(`(?<![A-Za-z0-9])${escaped}(?![A-Za-z0-9])`, 'i');
@@ -101,21 +102,21 @@ function linkifyText(
   }
   matches.sort((a, b) => a.start - b.start);
   const selected = matches.slice(0, maxLinks);
-  if (!selected.length) return text;
+  if (!selected.length) return usedHighlights ? applyDefaultHighlights(text, usedHighlights) : text;
 
   const nodes: React.ReactNode[] = [];
   let cursor = 0;
   selected.forEach((m, idx) => {
     urlCount.set(m.url, (urlCount.get(m.url) || 0) + 1);
-    if (m.start > cursor) nodes.push(text.slice(cursor, m.start));
+    if (m.start > cursor) nodes.push(usedHighlights ? applyDefaultHighlights(text.slice(cursor, m.start), usedHighlights) : text.slice(cursor, m.start));
     nodes.push(
-      <a key={`ctx-${idx}-${m.url}`} className="fvg-context-link" href={href(m.url)}>
+      <a key={`ctx-${idx}-${m.url}`} className={`fvg-context-link ${linkClassForUrl(m.url)}`} href={href(m.url)}>
         {m.raw}
       </a>,
     );
     cursor = m.end;
   });
-  if (cursor < text.length) nodes.push(text.slice(cursor));
+  if (cursor < text.length) nodes.push(usedHighlights ? applyDefaultHighlights(text.slice(cursor), usedHighlights) : text.slice(cursor));
   return nodes;
 }
 
@@ -123,11 +124,12 @@ export function TurtleSoupContent({ staticOnly = false }: { staticOnly?: boolean
   const { t, href } = useTranslation();
   const [checked, setChecked] = useState<boolean[]>(interactiveChecklistItems.map(() => false));
   const urlCount = new Map<string, number>();
+  const usedHighlights = new Set<string>();
   const completedCount = checked.filter(Boolean).length;
 
   const renderBlock = (block: TurtleSoupBlock, key: string, preserveVerbatim = false) => {
     if (block.type === 'paragraph' && block.text) {
-      return <p key={key}>{preserveVerbatim ? t(block.text) : linkifyText(t(block.text), href, urlCount)}</p>;
+      return <p key={key}>{preserveVerbatim ? t(block.text) : linkifyText(t(block.text), href, urlCount, 2, usedHighlights)}</p>;
     }
     if (block.type === 'callout' && block.text) {
       return (
@@ -138,7 +140,7 @@ export function TurtleSoupContent({ staticOnly = false }: { staticOnly?: boolean
               <strong>{t(block.title)}</strong>
             </div>
           )}
-          <p>{linkifyText(t(block.text), href, urlCount)}</p>
+          <p>{linkifyText(t(block.text), href, urlCount, 2, usedHighlights)}</p>
         </div>
       );
     }
@@ -179,7 +181,7 @@ export function TurtleSoupContent({ staticOnly = false }: { staticOnly?: boolean
         </h2>
         <ul className="ts-styled-list">
           {lesson.takeaways.map((item, idx) => (
-            <li key={idx}>{linkifyText(t(item), href, urlCount, 2)}</li>
+            <li key={idx}>{linkifyText(t(item), href, urlCount, 2, usedHighlights)}</li>
           ))}
         </ul>
       </section>
@@ -211,7 +213,7 @@ export function TurtleSoupContent({ staticOnly = false }: { staticOnly?: boolean
           <ol>
             {lesson.sections.map((sec, idx) => (
               <li key={sec.number}>
-                <a href={`#rr-section-${idx}`}>{t(sec.title)}</a>
+                <a className="rr-inline-link" href={`#rr-section-${idx}`}>{t(sec.title)}</a>
               </li>
             ))}
           </ol>
@@ -267,7 +269,7 @@ export function TurtleSoupContent({ staticOnly = false }: { staticOnly?: boolean
                     className="fvg-faq-card"
                     question={t(faq.question)}
                   >
-                    <p>{linkifyText(t(faq.answer), href, urlCount, 1)}</p>
+                    <p>{linkifyText(t(faq.answer), href, urlCount, 1, usedHighlights)}</p>
                   </LessonFaq>
                 ))}
               </div>

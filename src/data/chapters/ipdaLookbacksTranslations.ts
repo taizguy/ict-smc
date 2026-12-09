@@ -24,13 +24,13 @@ export const ipdaLookbacksTranslations: Record<string, string> = {
   'Equilibrium (k-day) = Low(k) + 0.50 × [High(k) − Low(k)], for k ∈ {20, 40, 60} completed trading days left of the anchor; cast forward 20/40/60 sessions to track how future price interacts with those boundaries.':
     'توازن (k دن) = Low(k) + 0.50 × [High(k) − Low(k)]، جہاں k ∈ {20, 40, 60} اینکر کے بائیں جانب مکمل تجارتی دن ہیں؛ ان حدود کے ساتھ مستقبل کے ردعمل کو ٹریک کرنے کے لیے 20/40/60 سیشنز آگے بڑھائیں۔',
 
-  'When you stare at a Daily chart with five years of candles, how far back should you look to find meaningful swing highs, swing lows, and Fair Value Gaps? In Core Content Month 5, ICT organizes that lookback into three nested trading-day windows: 20 days (roughly one trading month), 40 days (roughly two months), and 60 days (roughly one full quarter).':
+  'When you stare at a Daily chart with five years of candles, how far back should you look to find meaningful swing highs, swing lows, and Fair Value Gaps? The IPDA lookback framework organizes that scan into three nested trading-day windows: 20 days (roughly one trading month), 40 days (roughly two months), and 60 days (roughly one full quarter).':
     'جب آپ پانچ سال کی کینڈلز والے ڈیلی چارٹ کو دیکھتے ہیں تو بامعنی سوئنگ ہائیز، سوئنگ لوز اور فیئر ویلیو گیپس ڈھونڈنے کے لیے کتنا پیچھے جانا چاہیے؟ کور کنٹینٹ مہینہ 5 میں ICT اس لک بیک کو تین نیسٹڈ تجارتی دنوں کی ونڈوز میں ترتیب دیتا ہے: 20 دن (تقریباً ایک تجارتی مہینہ)، 40 دن (تقریباً دو مہینے) اور 60 دن (تقریباً ایک مکمل سہ ماہی)۔',
   'Feed & Calendar Note: A 5-day-per-week Futures/Equity feed counts ~20 sessions per month, whereas a Spot FX feed that prints tiny Sunday opening candles adds ~4 extra bars per month unless Sunday bars are excluded or merged.':
     'فیڈ اور کیلنڈر نوٹ: ہفتے میں 5 دن چلنے والی فیوچرز/اسٹاکس فیڈ میں مہینے میں ~20 سیشنز ہوتے ہیں، جبکہ اتوار کی مختصر اوپننگ کینڈل دکھانے والی اسپاٹ فاریکس فیڈ میں مہینے میں ~4 اضافی بارز آ جاتی ہیں جب تک اتوار کی بارز الگ نہ کی جائیں۔',
   'Consider a synthetic EUR/USD numerical study (invented levels): anchored on the first trading day of the month, the 20-day range spans 1.0800–1.1000 (EQ 1.0900), the 40-day range spans 1.0760–1.1040 (EQ 1.0900), and the 60-day range spans 1.0720–1.1120 (EQ 1.0920). At 1.0870, price sits in Discount across all three nested horizons—supplying clear spatial context without claiming a guaranteed bounce.':
     'ایک مصنوعی EUR/USD عددی مطالعہ دیکھیں (فرضی سطحیں): مہینے کے پہلے تجارتی دن پر اینکر ہو کر 20 دن کی رینج 1.0800–1.1000 (EQ 1.0900)، 40 دن کی رینج 1.0760–1.1040 (EQ 1.0900) اور 60 دن کی رینج 1.0720–1.1120 (EQ 1.0920) ہے۔ 1.0870 پر قیمت تینوں نیسٹڈ افق میں ڈسکاؤنٹ میں ہے—جو یقینی باؤنس کا دعویٰ کیے بغیر واضح مکانی تناظر دیتا ہے۔',
-  'Inspect the 3D nested 20/40/60-day horizon stage, test the 4-step Anchor-to-Cast-Forward workflow, and calculate nested Equilibrium zones alongside Month 5 sleeve-vs.-whole-account risk math below.':
+  'Inspect the 3D nested 20/40/60-day horizon stage, test the 4-step Anchor-to-Cast-Forward workflow, and calculate nested Equilibrium zones alongside sleeve-vs.-whole-account risk math below.':
     'ذیل میں 3D نیسٹڈ 20/40/60 دن کے افق کا منظر دیکھیں، 4 مرحلوں والا اینکر-تا-کاسٹ-فارورڈ طریقہ آزمائیں، اور مہینہ 5 کے سلیو بمقابلہ پورے اکاؤنٹ کے رسک حساب کے ساتھ نیسٹڈ توازن زونز کا حساب لگائیں۔',
   'Confirm every anchor, calendar, and risk-denominator gate below before logging a multi-week study.':
     'کئی ہفتوں کا مطالعہ درج کرنے سے پہلے نیچے ہر اینکر، کیلنڈر اور رسک ڈینومینیٹر کی شرط کی تصدیق کریں۔',
@@ -111,7 +111,7 @@ export const ipdaLookbacksTranslations: Record<string, string> = {
   'Mark prior extremes from fixed historical data left of the anchor before casting forward—never cherry-pick a rolling window afterward.':
     'آگے پھیلانے سے پہلے اینکر کے بائیں مقررہ تاریخی ڈیٹا سے پچھلی انتہائیں نشان زد کریں—بعد میں بہترین ونڈو ہرگز نہ چنیں۔',
 
-  'Month 5 Denominator Rule: Allocated Sleeve vs. Whole Account': 'مہینہ 5 ڈینومینیٹر اصول: مختص سلیو بمقابلہ پورا اکاؤنٹ',
+  'Allocation Denominator Rule: Allocated Sleeve vs. Whole Account': 'مختص رقم کا ڈینومینیٹر اصول: مختص سلیو بمقابلہ پورا اکاؤنٹ',
   'Risk Arithmetic': 'رسک کا حساب',
   'Comparison of 2 percent risk on a 25 percent sleeve versus 2 percent of total account equity': '25 فیصد سلیو پر 2 فیصد رسک بمقابلہ کل اکاؤنٹ ایکویٹی کے 2 فیصد کا موازنہ',
   'Total Account Equity = $100,000': 'کل اکاؤنٹ ایکویٹی = $100,000',
@@ -216,7 +216,7 @@ export const ipdaLookbacksTranslations: Record<string, string> = {
   'Why does Sunday-candle data affect a 20/40/60-bar lookback on Forex charts?': 'فاریکس چارٹس پر اتوار کی کینڈل 20/40/60 بار لک بیک پر اثر کیوں ڈالتی ہے؟',
   'If a Spot FX broker prints a separate 1–2 hour Sunday candle, counting 20 chart bars actually spans fewer than 20 full trading days. Use consistent trading-session counting across a fixed feed.':
     'اگر اسپاٹ فاریکس بروکر اتوار کی 1–2 گھنٹے کی الگ کینڈل بناتا ہے تو 20 چارٹ بارز گننا دراصل 20 مکمل تجارتی دنوں سے کم پر محیط ہوتا ہے۔ ایک مقررہ فیڈ پر یکساں تجارتی سیشن گنتی استعمال کریں۔',
-  'What is the Month 5 allocation-denominator mistake in position sizing?': 'پوزیشن سائزنگ میں مہینہ 5 کا مختص ڈینومینیٹر والا مغالطہ کیا ہے؟',
+  'What is the allocation-denominator mistake in position sizing?': 'پوزیشن سائزنگ میں مہینہ 5 کا مختص ڈینومینیٹر والا مغالطہ کیا ہے؟',
   'Risking 2% of an allocated 25% sleeve ($500 on a $100,000 account) is only 0.50% of total account equity—not 2% of the whole account. Always state your denominator, include correlated open risk, and allow for overnight gap slippage.':
     '25% مختص سلیو کا 2% رسک لینا ($100,000 اکاؤنٹ پر $500) کل اکاؤنٹ ایکویٹی کا صرف 0.50% ہے—پورے اکاؤنٹ کا 2% نہیں۔ ہمیشہ اپنا ڈینومینیٹر واضح کریں، باہم جڑا اوپن رسک شامل کریں اور رات کے گیپ سلپیج کی گنجائش رکھیں۔',
 
@@ -230,7 +230,7 @@ export const ipdaLookbacksTranslations: Record<string, string> = {
   'With ~20 completed trading sessions per month, 20, 40, and 60 days correspond to roughly 1, 2, and 3 trading months (one quarter).':
     'مہینے میں تقریباً 20 مکمل تجارتی سیشنز کے حساب سے 20، 40 اور 60 دن تقریباً 1، 2 اور 3 تجارتی مہینوں (ایک سہ ماہی) کے برابر ہیں۔',
 
-  'What does the reviewed Month 5 IPDA lesson emphasize about Quarterly Shifts and calendar months?': 'مہینہ 5 کا IPDA سبق سہ ماہی تبدیلیوں اور کیلنڈر مہینوں کے بارے میں کس بات پر زور دیتا ہے؟',
+  'What does the IPDA Quarterly Shift framework emphasize about calendar months?': 'مہینہ 5 کا IPDA سبق سہ ماہی تبدیلیوں اور کیلنڈر مہینوں کے بارے میں کس بات پر زور دیتا ہے؟',
   'Review Section 41.1 carefully.': 'سیکشن 41.1 غور سے دیکھیں۔',
   'Delivery shifts do not always coincide neatly with March, June, September, or December; calendar quarters and rolling windows are distinct references.':
     'ڈیلیوری تبدیلیاں ہمیشہ مارچ، جون، ستمبر یا دسمبر سے ٹھیک میل نہیں کھاتیں؛ کیلنڈر سہ ماہیاں اور رولنگ ونڈوز الگ حوالے ہیں۔',
@@ -253,7 +253,7 @@ export const ipdaLookbacksTranslations: Record<string, string> = {
 
   'If an account holds $100,000 and allocates a 25% sleeve ($25,000) while risking 2% of that sleeve, what is the true cash risk and whole-account percentage?':
     'اگر اکاؤنٹ میں $100,000 ہوں اور 25% سلیو ($25,000) مختص کر کے اس سلیو کا 2% رسک لیا جائے تو حقیقی نقد رسک اور پورے اکاؤنٹ کا فیصد کیا ہوگا؟',
-  'Apply the Month 5 allocation denominator rule (Section 41.4).': 'مہینہ 5 کا مختص ڈینومینیٹر اصول (سیکشن 41.4) لاگو کریں۔',
+  'Apply the sleeve allocation denominator rule (Section 41.4).': 'مہینہ 5 کا مختص ڈینومینیٹر اصول (سیکشن 41.4) لاگو کریں۔',
   '$500 cash risk, which equals 0.50% of the $100,000 whole account.': '$500 نقد رسک، جو $100,000 کے پورے اکاؤنٹ کا 0.50% ہے۔',
   '$2,000 cash risk, which equals 2.00% of the whole account.': '$2,000 نقد رسک، جو پورے اکاؤنٹ کا 2.00% ہے۔',
   '$250 cash risk, which equals 0.25% of the whole account.': '$250 نقد رسک، جو پورے اکاؤنٹ کا 0.25% ہے۔',

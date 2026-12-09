@@ -34,6 +34,7 @@ import { LessonExtract } from './LessonExtract';
 import { LessonFaq } from './LessonFaq';
 import { OteVisual, type OteVisualKind } from './OteVisual';
 
+import { linkClassForUrl } from '../utils/lessonRichText';
 const iconMap: Record<string, React.ComponentType<{ size?: number; 'aria-hidden'?: boolean }>> = {
   users: Users,
   'book-open': BookOpen,
@@ -133,7 +134,7 @@ function markPhrases(text: string): React.ReactNode[] {
       }
       if (idx > 0) next.push(part.slice(0, idx));
       next.push(
-        <mark key={`m-${keyCounter++}`} className="fvg-mark">
+        <mark key={`m-${keyCounter++}`} className="fvg-mark hl-key">
           {part.slice(idx, idx + phrase.length)}
         </mark>,
       );
@@ -153,7 +154,7 @@ function linkifyText(
   const matches: Array<{ start: number; end: number; url: string; raw: string }> = [];
   for (const [terms, url] of contextTerms) {
     if (url === otePath) continue;
-    if ((urlCount.get(url) || 0) >= 2) continue;
+    if ((urlCount.get(url) || 0) >= 1) continue;
     for (const term of terms) {
       const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const regex = new RegExp(`(?<![A-Za-z0-9])${escaped}(?![A-Za-z0-9])`, 'i');
@@ -174,7 +175,7 @@ function linkifyText(
     urlCount.set(m.url, (urlCount.get(m.url) || 0) + 1);
     if (m.start > cursor) nodes.push(...markPhrases(text.slice(cursor, m.start)));
     nodes.push(
-      <a key={`ctx-${idx}-${m.url}`} className="fvg-context-link" href={href(m.url)}>
+      <a key={`ctx-${idx}-${m.url}`} className={`fvg-context-link ${linkClassForUrl(m.url)}`} href={href(m.url)}>
         {m.raw}
       </a>,
     );
@@ -320,7 +321,7 @@ export function OteContent({ staticOnly = false }: { staticOnly?: boolean }) {
           <ol>
             {lesson.sections.map((sec, idx) => (
               <li key={sec.number}>
-                <a href={`#rr-section-${idx}`}>{t(sec.title)}</a>
+                <a className="rr-inline-link" href={`#rr-section-${idx}`}>{t(sec.title)}</a>
               </li>
             ))}
           </ol>
@@ -372,7 +373,7 @@ export function OteContent({ staticOnly = false }: { staticOnly?: boolean }) {
                   <ul>
                     {oteSources.map((src) => (
                       <li key={src.url}>
-                        <a href={src.url} rel="noopener noreferrer" target="_blank">
+                        <a className="rr-inline-link rr-link-ext" href={src.url} rel="noopener noreferrer" target="_blank">
                           {t(src.title)}
                         </a>
                         <span> — {t(src.scope)}</span>

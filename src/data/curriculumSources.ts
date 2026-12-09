@@ -83,13 +83,22 @@ export const curriculumSources = {
   fed: { title: 'Federal Reserve — FOMC Calendars', url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm', scope: 'Primary meeting and release calendar. A decision statement and a press conference are separate events.' },
 };
 
+export function isEpisodeOrVideoSource(source: Pick<CurriculumSource, 'title' | 'url'>): boolean {
+  return (
+    /youtube\.com|youtu\.be|playlist\?list=/i.test(source.url) ||
+    /\b(episode\s+\d+|ep\.?\s*\d+|ict\s+20\d\d|ict\s+core\s+month|month\s+\d+|mentorship|the inner circle trader\s+—)/i.test(
+      source.title,
+    )
+  );
+}
+
 export const curriculumReviewCopy = {
   heading: 'Sources and interpretation',
   date: 'Editorial clarification updated',
-  scope: 'LearnSMC explanations and checklists are original study notes, not quotations from ICT. Each reference states whether descriptions or specific video passages were checked. A complete course review and independent verification of trading performance are not claimed.',
+  scope: 'LearnSMC explanations and checklists are original study notes. Reference links below document official exchange, regulatory, or technical specifications; independent verification of trading performance is not claimed.',
   subjectivity: 'Where judgment is involved',
   exercise: 'Before chart replay, write the instrument, timeframe, session, entry condition, invalidation and costs. Record qualifying failures as well as successes, and keep later data separate from the examples used to choose your rules.',
-  primary: 'Related primary sources',
+  primary: 'Official specifications and reference documentation',
   accounts: 'Official ICT accounts',
   youtube: 'ICT YouTube channel',
   x: 'ICT on X',

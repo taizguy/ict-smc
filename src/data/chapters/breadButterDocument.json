@@ -14,7 +14,7 @@
         "text": "A Bread-and-Butter setup is a standardized intraday price-action sequence built around a pre-marked consolidation range: define the box boundaries before expansion, observe a liquidity sweep or directional displacement out of the range during an active session window, and execute on a disciplined retracement toward a realistic intraday objective rather than chasing mid-range noise or home-run swings."
       },
       "paragraphs": [
-        "Most new chart students start by hunting for dramatic multi-day reversals or once-a-month breakout rockets. In practice, those rare moves are difficult to anticipate and tempt traders into forcing entries during quiet, overlapping sessions. The Bread-and-Butter concept from Core Content Month 9 shifts attention to a calmer habit: recognizing one repeatable range-exit-and-retracement routine that shows up across liquid Forex pairs and index futures throughout the week.",
+        "Most new chart students start by hunting for dramatic multi-day reversals or rare breakout rockets. In practice, those infrequent moves are difficult to anticipate and tempt traders into forcing entries during quiet, overlapping sessions. The Bread-and-Butter framework shifts attention to a calmer habit: recognizing one repeatable range-exit-and-retracement routine that appears across liquid Forex pairs and index futures throughout the week.",
         "Think of a neighborhood bakery that opens at the same hour every morning. The baker does not invent a brand-new recipe every day or chase customers down the street; the baker prepares the dough before sunrise, waits for the morning rush, and serves the same dependable loaf again and again. In market structure terms, the pre-breakout consolidation box is your prep work, the session open is the morning rush, and the retracement entry after a sweep or displacement is the repeatable routine."
       ],
       "bullets": [
@@ -75,7 +75,7 @@
       },
       "paragraphs": [
         "Every clean Bread-and-Butter trade begins by identifying which of the four market states is currently active. Traders blow up accounts when they apply a trend-retracement tool inside a sleepy consolidation, or try to fade a strong expansion leg as if it were still trapped inside a box.",
-        "In Month 9 Core Content, Consolidation is always treated as the neutral origin. Price leaves equilibrium via Expansion, offers disciplined participants a second-chance entry during Retracement, and eventually exhausts into a higher-timeframe liquidity pool where a Reversal or fresh Consolidation begins."
+        "In this framework, Consolidation is always treated as the neutral origin. Price leaves equilibrium via Expansion, offers disciplined participants a second-chance entry during Retracement, and eventually exhausts into a higher-timeframe liquidity pool where a Reversal or fresh Consolidation begins."
       ],
       "numberedPoints": [
         "Stage 1 — Consolidation: price compresses inside a measurable box with overlapping candle bodies and balanced wicks.",
@@ -212,7 +212,7 @@
         "text": "In Forex and futures charts, psychological figure levels ending in .00 (big figures), .50 (mid-figures), and .20 / .80 (institutional reference quarters) frequently cluster with resting stop orders and limit liquidity around consolidation edges. They serve as structural context markers, never as standalone reversal signals."
       },
       "paragraphs": [
-        "Month 9 Core Content highlights four recurring numeric anchors inside every 100-pip handle: the Big Figure (.00), the Mid-Figure (.50), and the .20 and .80 quarter lines. When a pre-breakout consolidation low sits right near 1.0800 and a London sweep dips to 1.0792—stopping short of the 1.0780 quarter line before snapping back above 1.0800—the round number provides clean visual confluence for why liquidity pooled there.",
+        "Intraday pricing studies highlight four recurring numeric anchors inside every 100-pip handle: the Big Figure (.00), the Mid-Figure (.50), and the .20 and .80 quarter lines. When a pre-breakout consolidation low sits right near 1.0800 and a London sweep dips to 1.0792—stopping short of the 1.0780 quarter line before snapping back above 1.0800—the round number provides clean visual confluence for why liquidity pooled there.",
         "However, discipline requires separating a price reference from a directional forecast. Not every old high triggers a reversal, and not every .00 or .80 line holds. Round figures, sentiment gauges, and previous session highs are research inputs that must be confirmed by actual displacement and structure—never blind limit fades based on an unsupported sentiment percentage."
       ],
       "bullets": [
@@ -235,7 +235,7 @@
         "text": "An intraday objective such as 20 pips on EUR/USD is an illustrative teaching target, not a daily income schedule. Every contract has distinct tick sizing, spread, commission, and slippage; converting a Forex pip target mechanically onto Nasdaq (MNQ), S&P 500 (MES), or Gold (XAU/USD) without rescaling destroys risk math."
       },
       "paragraphs": [
-        "One of the most misunderstood lessons in ICT Month 9 is titled '20 Pips Per Day.' Beginners hear that phrase and assume a trader is supposed to extract exactly 20 pips every single business day like clockwork. The lesson itself explicitly rejects that myth: 20 pips is an example of taking a modest, repeatable middle slice out of a 60-to-90-pip daily Forex range rather than greedily trying to catch the exact low and exact high.",
+        "One of the most misunderstood intraday objectives is the '20-pip example.' Beginners hear a fixed pip figure and assume a trader is supposed to extract exactly 20 pips every single business day like clockwork. The framework itself explicitly rejects that myth: 20 pips is an example of taking a modest, repeatable middle slice out of a 60-to-90-pip daily Forex range rather than greedily trying to catch the exact low and exact high.",
         "Equally important, 20 pips on EUR/USD (about 25%–30% of a typical daily range) is completely different from 20 points on MNQ (Micro E-mini Nasdaq-100, which routinely swings 250–400 points a day) or 20 points on MES (Micro E-mini S&P 500). Use the interactive cost-adjusted calculator below to compare how spread, commissions, and stop width transform your true Net R and break-even hit frequency across four liquid markets."
       ],
       "visualId": "pip-vs-futures-calculator",
@@ -258,7 +258,7 @@
       "title": "Session Timing, Killzones & Asian Range ADR Filters",
       "paragraphs": [
         "Consolidations only produce reliable intraday Bread-and-Butter legs when fresh session volume arrives to displace price out of the box. Trading a range breakout at 14:30 New York afternoon drift produces vastly different follow-through than the exact same pattern at 03:10 London Open or 08:40 New York Open.",
-        "Just as crucial is measuring how much of the 5-day Average Daily Range (ADR) the Asian consolidation already consumed. If EUR/USD averages 80 pips per day and the Asian box is a tight 22 pips (27.5% of ADR), plenty of fuel remains for a London or New York expansion. If Asia already whipped 62 pips (77.5% of ADR) on an overnight central-bank surprise, the day's energy is largely spent and the safest call is to skip the session."
+        "Just as crucial is measuring how much of the 5-day Average Daily Range (ADR) the Asian consolidation already consumed. If EUR/USD averages an 80-pip daily range and the Asian box is a tight 22 pips (27.5% of ADR), plenty of fuel remains for a London or New York expansion. If Asia already whipped 62 pips (77.5% of ADR) on an overnight central-bank surprise, the day's energy is largely spent and the safest call is to skip the session."
       ],
       "numberedPoints": [
         "Asian Consolidation Anchor (20:00–00:00 NY): ideal quiet box is typically under 35% of the 5-day ADR.",
@@ -297,7 +297,7 @@
       "title": "Bread-and-Butter vs. Silver Bullet, 2022, Venom & Classic ORB",
       "paragraphs": [
         "Learners studying multiple ICT and price-action frameworks often blend rules together—taking a Silver Bullet time window, slapping a Venom opening box onto it, and calling it a Bread-and-Butter trade. Keeping each model's exact boundaries distinct prevents rule drift and keeps your backtest journal clean.",
-        "Bread-and-Butter is the broad foundational range-expansion workflow taught in Core Content Month 9: it works across Asian/London/New York consolidations and allows both sweep-reclaim and re-accumulation continuations. Silver Bullet, the 2022 Model, Venom, and Classic Opening Range Breakout (ORB) are more specialized siblings with narrower clock windows or stricter entry triggers."
+        "Bread-and-Butter is the broad foundational range-expansion workflow: it works across Asian/London/New York consolidations and allows both sweep-reclaim and re-accumulation continuations. Silver Bullet, the 2022 Model, Venom, and Classic Opening Range Breakout (ORB) are more specialized siblings with narrower clock windows or stricter entry triggers."
       ],
       "visualId": "model-comparison-matrix",
       "table": {
@@ -430,7 +430,7 @@
       "numberedPoints": [
         "Mistake 1 — Trading Inside Dead Equilibrium: entering in the middle 50% of a narrow range where wicks chop both stops.",
         "Mistake 2 — Fading True Breakout Acceptance: shorting a trend breakout after multiple candle bodies close and hold above the range ceiling.",
-        "Mistake 3 — Forcing a Trade on Every Calendar Day: mistaking '20 pips per day' for a daily quota and clicking on exhausted 75%-ADR holiday sessions.",
+        "Mistake 3 — Forcing a Trade on Every Calendar Day: mistaking a sample 20-pip target for a mandatory daily quota and clicking on exhausted 75%-ADR holiday sessions.",
         "Mistake 4 — Sliding the Entry to Chase a Runaway: turning a clean 1.6R limit plan into a 0.4R market chase after missing the pullback.",
         "Mistake 5 — Blindly Mixing Pip Targets Across Instruments: using a 20-pip EUR/USD stop/target template unchanged on volatile MNQ futures or Gold."
       ],
@@ -442,7 +442,7 @@
       "icon": "ShieldCheck",
       "title": "Day-Trade Routine: Trading Selectively vs. Trading Every Day",
       "paragraphs": [
-        "A core lesson inside Core Content Month 9 draws a sharp line between being a day trader and forcing a trade every day. Professional execution looks surprisingly calm: a short pre-session preparation checklist, a defined killzone watch window, a hard stop-time cutoff if no clean sweep or displacement appears, and a five-minute end-of-day log.",
+        "A core principle of intraday routine study draws a sharp line between being a day trader and forcing a trade every day. Professional execution looks surprisingly calm: a short pre-session preparation checklist, a defined killzone watch window, a hard stop-time cutoff if no clean sweep or displacement appears, and a five-minute end-of-day log.",
         "Use the interactive Routine Chronometer below to walk through the four checkpoints of a disciplined Bread-and-Butter session—including the exact moment you close your charts with zero trades taken and count that flat day as a process victory."
       ],
       "numberedPoints": [
@@ -583,7 +583,7 @@
           "code": "45.3",
           "heading": "Twenty pips is an example objective",
           "paragraphs": [
-            "The official lesson titled 20 Pips Per Day explicitly separates its title from a promise to earn that amount every day. It is not a daily income schedule. Another Month 9 routine discussion distinguishes day trading from trading every day, and scalping from acting on every fluctuation.",
+            "A modest 20-pip example objective is explicitly separated from any promise to earn that amount every day; it is not a daily income schedule. A disciplined routine distinguishes day trading from trading every day, and scalping from acting on every minor fluctuation.",
             "A source objective measured in Forex pips is not mechanically interchangeable with Nasdaq handles or futures ticks. State the contract, tick value, spread and costs. Record days without trades, losses, partial exits and unfilled orders. A chosen objective does not establish expectancy."
           ]
         },
@@ -610,7 +610,7 @@
           "a": "It refers to a standardized, repeatable intraday entry built around a pre-marked consolidation range: wait for an active session to sweep a boundary or break cleanly in higher-timeframe direction, enter on a retracement into an FVG, Order Block, or OTE pocket, and aim for a realistic intraday liquidity target rather than chasing rare multi-day swings."
         },
         {
-          "q": "Does the Month 9 '20 Pips Per Day' lesson mean I should make 20 pips every trading day?",
+          "q": "Does a 20-pip intraday example objective mean a trader should target 20 pips every trading day?",
           "a": "No. The official lesson explicitly separates its title from a daily income promise. Twenty pips is an illustrative example of taking a modest slice out of an intraday Forex range on qualified sessions—not a daily quota, and never an excuse to force trades during poor conditions."
         },
         {

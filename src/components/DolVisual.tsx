@@ -115,9 +115,9 @@ export function DolVisual({
           <line x1="80" y1="170" x2="95" y2="202" stroke="var(--dol-ink)" strokeWidth="2.4" />
           <rect x="32" y="52" width="210" height="32" rx="7" fill="var(--dol-surface)" stroke="var(--dol-border)" />
           <text x="42" y="72" fontSize="11" fill="var(--dol-ink)">{t('"Target 1:3? Or FVG? Or PDH?"')}</text>
-          <text x="175" y="114" fontSize="11" fill="var(--dol-crimson)">? 1:3 Fixed TP</text>
-          <text x="175" y="142" fontSize="11" fill="var(--dol-crimson)">? Random Pivot</text>
-          <text x="175" y="170" fontSize="11" fill="var(--dol-crimson)">? 30 Pip Rule</text>
+          <text x="175" y="114" fontSize="11" fill="var(--dol-crimson)">{t('? 1:3 Fixed TP')}</text>
+          <text x="175" y="142" fontSize="11" fill="var(--dol-crimson)">{t('? Random Pivot')}</text>
+          <text x="175" y="170" fontSize="11" fill="var(--dol-crimson)">{t('? 30 Pip Rule')}</text>
 
           {/* Right stick figure with compass pointing to EQH */}
           <circle cx="458" cy="112" r="13" fill="none" stroke="var(--dol-ink)" strokeWidth="2.4" />
@@ -133,7 +133,7 @@ export function DolVisual({
           <rect x="410" y="52" width="225" height="32" rx="7" fill="var(--dol-surface)" stroke="var(--dol-border)" />
           <text x="420" y="72" fontSize="11" fill="var(--dol-ink)">{t('"SSL swept + MSS → Draw is EQH!"')}</text>
           <line x1="540" y1="100" x2="725" y2="100" stroke="var(--dol-emerald)" strokeWidth="2" strokeDasharray="5 4" />
-          <text x="635" y="93" fontSize="10.5" fontWeight="700" fill="var(--dol-emerald)">EQH (DOL)</text>
+          <text x="635" y="93" fontSize="10.5" fontWeight="700" fill="var(--dol-emerald)">{t('EQH (DOL)')}</text>
           <path d="M545 186 L590 198 L640 144 L715 102" fill="none" stroke="var(--dol-emerald)" strokeWidth="2.8" />
           <circle cx="715" cy="102" r="5" fill="var(--dol-emerald)" />
         </svg>
@@ -168,15 +168,15 @@ export function DolVisual({
         <svg viewBox="0 0 720 180" className="dol-svg" role="img" aria-label={t('Interactive DOL Target-Selection Decision Tree')}>
           <rect x="12" y="12" width="696" height="156" rx="10" fill="var(--rr-paper)" stroke="var(--dol-border)" />
           <rect x="36" y="64" width="180" height="52" rx="8" fill="var(--dol-surface)" stroke="var(--dol-accent)" strokeWidth="2" />
-          <text x="50" y="94" fontSize="11.5" fontWeight="700" fill="var(--dol-ink)">{active.label}</text>
+          <text x="50" y="94" fontSize="11.5" fontWeight="700" fill="var(--dol-ink)">{t(active.label)}</text>
           <line x1="216" y1="90" x2="274" y2="90" stroke="var(--dol-accent)" strokeWidth="2.5" />
           <rect x="274" y="54" width="210" height="72" rx="8" fill="color-mix(in srgb, var(--dol-emerald) 10%, var(--rr-paper))" stroke="var(--dol-emerald)" strokeWidth="2" />
-          <text x="288" y="80" fontSize="10.5" fontWeight="700" fill="var(--dol-emerald)">NEXT LOGICAL TARGET</text>
-          <text x="288" y="102" fontSize="11" fontWeight="600" fill="var(--dol-ink)">{active.nextTarget.slice(0, 32)}</text>
+          <text x="288" y="80" fontSize="10.5" fontWeight="700" fill="var(--dol-emerald)">{t('NEXT LOGICAL TARGET')}</text>
+          <text x="288" y="102" fontSize="11" fontWeight="600" fill="var(--dol-ink)">{t(active.nextTarget).slice(0, 38)}</text>
           <line x1="484" y1="90" x2="526" y2="90" stroke="var(--dol-amber)" strokeWidth="2.5" />
           <rect x="526" y="54" width="162" height="72" rx="8" fill="var(--dol-surface)" stroke="var(--dol-amber)" strokeWidth="1.8" />
-          <text x="538" y="80" fontSize="10.5" fontWeight="700" fill="var(--dol-amber)">INVALIDATION</text>
-          <text x="538" y="102" fontSize="10.5" fill="var(--dol-muted)">{active.invalidation.slice(0, 24)}</text>
+          <text x="538" y="80" fontSize="10.5" fontWeight="700" fill="var(--dol-amber)">{t('INVALIDATION')}</text>
+          <text x="538" y="102" fontSize="10.5" fill="var(--dol-muted)">{t(active.invalidation).slice(0, 32)}</text>
         </svg>
         <div className="dol-stat-grid">
           <div className="dol-stat"><small>Condition</small><strong>{active.label}</strong></div>
@@ -218,11 +218,11 @@ export function DolVisual({
         <svg viewBox="0 0 720 220" className="dol-svg" role="img" aria-label={t('Animated Tug-of-War: Nearby IRL FVG vs. Distant ERL High')}>
           <rect x="14" y="14" width="692" height="192" rx="10" fill="var(--rr-paper)" stroke="var(--dol-border)" />
           <line x1="36" y1="46" x2="684" y2="46" stroke="var(--dol-emerald)" strokeWidth="2.2" strokeDasharray="6 4" />
-          <text x="44" y="38" fontSize="11" fontWeight="700" fill="var(--dol-emerald)">External Draw: 4H EQH (ERL)</text>
+          <text x="44" y="38" fontSize="11" fontWeight="700" fill="var(--dol-emerald)">{t('External Draw: 4H EQH (ERL)')}</text>
           <rect x="235" y="108" width="150" height="28" rx="4" fill="color-mix(in srgb, var(--dol-accent) 18%, transparent)" stroke="var(--dol-accent)" />
-          <text x="246" y="126" fontSize="10.5" fontWeight="700" fill="var(--dol-accent)">Internal Draw: 4H FVG</text>
+          <text x="246" y="126" fontSize="10.5" fontWeight="700" fill="var(--dol-accent)">{t('Internal Draw: 4H FVG')}</text>
           <line x1="36" y1="176" x2="684" y2="176" stroke="var(--dol-crimson)" strokeWidth="2" strokeDasharray="6 4" />
-          <text x="44" y="192" fontSize="11" fontWeight="700" fill="var(--dol-crimson)">PDL Swept (SSL)</text>
+          <text x="44" y="192" fontSize="11" fontWeight="700" fill="var(--dol-crimson)">{t('PDL Swept (SSL)')}</text>
           <polyline fill="none" stroke="var(--dol-sky)" strokeWidth="3" points={poly} />
           {visiblePts.map((pt, idx) => (
             <circle key={pt.label} cx={pt.x} cy={pt.y} r={idx === visiblePts.length - 1 ? 6.5 : 4} fill={idx === visiblePts.length - 1 ? 'var(--dol-amber)' : 'var(--dol-sky)'} />
@@ -309,16 +309,16 @@ export function DolVisual({
         <text x="24" y="36" fontSize="11.5" fontWeight="700" fill="var(--dol-crimson)">{t('Trap 1: Moving the Goalpost')}</text>
         <path d="M36 144 L102 82 L170 76 L216 154" fill="none" stroke="var(--dol-crimson)" strokeWidth="2.6" />
         <line x1="28" y1="74" x2="226" y2="74" stroke="var(--dol-emerald)" strokeWidth="1.8" strokeDasharray="4 3" />
-        <text x="28" y="182" fontSize="10.5" fill="var(--dol-muted)">Deleting TP right at EQH</text>
+        <text x="28" y="182" fontSize="10.5" fill="var(--dol-muted)">{t('Deleting TP right at EQH')}</text>
 
         <text x="276" y="36" fontSize="11.5" fontWeight="700" fill="var(--dol-amber)">{t('Trap 2: Ignoring Nearby HTF FVG')}</text>
         <rect x="282" y="88" width="196" height="22" rx="4" fill="color-mix(in srgb, var(--dol-amber) 18%, transparent)" stroke="var(--dol-amber)" />
         <path d="M294 156 L360 98 L446 164" fill="none" stroke="var(--dol-crimson)" strokeWidth="2.6" />
-        <text x="280" y="182" fontSize="10.5" fill="var(--dol-muted)">Aiming past unmitigated 4H FVG</text>
+        <text x="280" y="182" fontSize="10.5" fill="var(--dol-muted)">{t('Aiming past unmitigated 4H FVG')}</text>
 
         <text x="528" y="36" fontSize="11.5" fontWeight="700" fill="var(--dol-accent)">{t('Trap 3: Fighting Displacement')}</text>
         <path d="M540 62 L600 108 L658 148 L718 176" fill="none" stroke="var(--dol-crimson)" strokeWidth="2.8" />
-        <text x="530" y="182" fontSize="10.5" fill="var(--dol-muted)">Longing against bearish displacement</text>
+        <text x="530" y="182" fontSize="10.5" fill="var(--dol-muted)">{t('Longing against bearish displacement')}</text>
       </svg>
       <figcaption className="dol-caption"><em>{t('Synthetic illustration — not live quotes.')}</em></figcaption>
     </figure>

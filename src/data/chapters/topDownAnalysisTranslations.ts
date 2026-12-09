@@ -40,7 +40,7 @@ export const topDownAnalysisTranslations: Record<string, string> = {
     'مرحلہ 2 (LTF شفٹ): 15m/5m چارٹ پر قیمت 20,080.00 سے تیزی سے اوپر جا کر پچھلے معمولی سوئنگ ہائی 20,140.00 کے اوپر بند ہوتی ہے، جو مقامی مارکیٹ اسٹرکچر شفٹ کی تصدیق کرتا ہے۔',
   'Step 3 (Entry Array & Stop): The displacement candle leaves a 5m bullish Fair Value Gap from 20,115.00 to 20,128.00 (Consequent Encroachment 20,121.50). A retracement entry at 20,125.00 places structural invalidation below the sweep low at 20,072.00 (53.00 points risk) targeting 20,320.00 (195.00 points gross reward, 3.68R before costs).':
     'مرحلہ 3 (انٹری ایرے اور اسٹاپ): ڈسپلیسمنٹ کینڈل 20,115.00 سے 20,128.00 تک 5m بلش فیئر ویلیو گیپ چھوڑتی ہے (CE 20,121.50)۔ 20,125.00 پر ریٹریسمنٹ انٹری کا اسٹرکچرل انویلیڈیشن سویپ لو کے نیچے 20,072.00 پر ہوگا (53.00 پوائنٹس رسک) اور ہدف 20,320.00 ہوگا (195.00 پوائنٹس خام منافع، اخراجات سے پہلے 3.68R)۔',
-  'Contrasting Failure Branch: If price only bounces sluggishly to 20,130.00 without breaking 20,140.00 and instead closes below 20,065.00, Discount failed to hold—confirming Episode 22\'s warning that a market in Discount can keep dropping.':
+  'Contrasting Failure Branch: If price only bounces sluggishly to 20,130.00 without breaking 20,140.00 and instead closes below 20,065.00, Discount failed to hold—confirming ٹرینڈ تسلسل کی مثال\'s warning that a market in Discount can keep dropping.':
     'متضاد ناکامی کی شاخ: اگر قیمت 20,140.00 توڑے بغیر سستی سے صرف 20,130.00 تک جائے اور اس کے بجائے 20,065.00 کے نیچے بند ہو جائے تو ڈسکاؤنٹ برقرار نہ رہ سکا—جو قسط 22 کی اس تنبیہ کی تصدیق ہے کہ ڈسکاؤنٹ میں موجود مارکیٹ مزید نیچے گر سکتی ہے۔',
   'Inspect the 3D multi-timeframe geometry below alongside the interactive 4-stage replay simulator and cost-adjusted R:R planner. Notice how changing the dealing range, entry variant, or spread/slippage alters both your range classification and cost-adjusted break-even rate.':
     'ذیل میں 3D ملٹی ٹائم فریم جیومیٹری کے ساتھ انٹرایکٹو 4 مرحلوں والا ری پلے سمیولیٹر اور لاگت کے مطابق R:R پلانر دیکھیں۔ غور کریں کہ ڈیلنگ رینج، انٹری کی قسم، یا اسپریڈ/سلپیج بدلنے سے رینج کی درجہ بندی اور خالص بریک ایون ون ریٹ دونوں کیسے بدلتے ہیں۔',
@@ -119,13 +119,13 @@ export const topDownAnalysisTranslations: Record<string, string> = {
   '50% EQ': '50% توازن',
   'HTF IRL (FVG)': 'HTF IRL (FVG)',
   'LTF MSS confirms Discount bounce toward ERL.': 'LTF MSS، ERL کی طرف ڈسکاؤنٹ باؤنس کی تصدیق کرتا ہے۔',
-  'Case B: Remains in Discount (Ep. 22)': 'صورت B: ڈسکاؤنٹ میں جاری کمی (قسط 22)',
+  'Case B: Remains in Discount (Continuation)': 'صورت B: ڈسکاؤنٹ میں جاری کمی (تسلسل)',
   'Range High': 'رینج ہائی',
   'Broken IRL': 'ٹوٹا ہوا IRL',
   'Discount does NOT force a bounce; price expands lower.': 'ڈسکاؤنٹ باؤنس کو لازمی نہیں بناتا؛ قیمت مزید نیچے جاتی ہے۔',
   'Premium and Discount measure relative range position only. Always wait for local structural confirmation rather than buying blindly below 50%.':
     'پریمیم اور ڈسکاؤنٹ صرف رینج کے اندر نسبتی مقام ناپتے ہیں۔ 50% سے نیچے آنکھ بند کر کے خریدنے کے بجائے ہمیشہ مقامی اسٹرکچرل تصدیق کا انتظار کریں۔',
-  'Entry Variant & Execution Cost Separation (Episode 2 Discipline)': 'انٹری کی قسم اور عملی لاگت کی علیحدگی (قسط 2 کا اصول)',
+  'Entry Variant & Execution Cost Separation (انٹری ویرینٹ Discipline)': 'انٹری کی قسم اور عملی لاگت کی علیحدگی (انٹری ویرینٹ کا اصول)',
   'Variant Audit': 'ویرینٹ آڈٹ',
   'Side-by-side comparison of retracement FVG limit entry vs stop-break entry': 'ریٹریسمنٹ FVG لمٹ انٹری بمقابلہ اسٹاپ بریک انٹری کا موازنہ',
   'Variant A: FVG Retracement Limit': 'قسم A: FVG ریٹریسمنٹ لمٹ',
@@ -165,7 +165,7 @@ export const topDownAnalysisTranslations: Record<string, string> = {
   'Reset 3D camera': '3D کیمرہ ری سیٹ کریں',
   'Interactive 3D nested timeframe stack': 'انٹرایکٹو 3D نیسٹڈ ٹائم فریم اسٹیک',
   '3D Nested Timeframe Stack (HTF Dealing Range → 4H Bridge → 5m Execution Candles)': '3D نیسٹڈ ٹائم فریم اسٹیک (HTF ڈیلنگ رینج → 4H برج → 5m کینڈلز)',
-  'Synthetic 3D geometry comparing an aligned Discount-to-ERL rotation, a failed Discount continuation (Episode 22), and a bounded counter-HTF retracement.':
+  'Synthetic 3D geometry comparing an aligned Discount-to-ERL rotation, a failed Discount continuation (ٹرینڈ تسلسل کی مثال), and a bounded counter-HTF retracement.':
     'ہم آہنگ ڈسکاؤنٹ-تا-ERL گردش، ناکام ڈسکاؤنٹ تسلسل (قسط 22) اور محدود کاؤنٹر HTF ریٹریسمنٹ کا موازنہ کرنے والی مصنوعی 3D جیومیٹری۔',
 
   // Sequence & Calculator & Checklist
@@ -181,7 +181,7 @@ export const topDownAnalysisTranslations: Record<string, string> = {
   'Wait for price to tap your pre-marked HTF zone or sweep a visible prior low/high. Do not click early before a structural shift confirms.':
     'قیمت کے پہلے سے نشان زدہ HTF زون کو چھونے یا پچھلے ہائی/لو کے سویپ کا انتظار کریں۔ اسٹرکچرل شفٹ کی تصدیق سے پہلے جلد بازی نہ کریں۔',
   '3. Verify Displacement & FVG Separately': '3. ڈسپلیسمنٹ اور FVG الگ جانچیں',
-  'Check whether an aggressive candle breaks local structure and leaves a qualifying FVG—noting that Episode 4 includes runs without an FVG and Episode 5 omits Order Blocks when absent.':
+  'Check whether an aggressive candle breaks local structure and leaves a qualifying FVG—noting that بغیر FVG کے توسیع includes runs without an FVG and انڈیکس سیشن مثال omits Order Blocks when absent.':
     'دیکھیں آیا تیز کینڈل مقامی اسٹرکچر توڑ کر موزون FVG چھوڑتی ہے—یاد رہے کہ قسط 4 میں بغیر FVG کی حرکات اور قسط 5 میں آرڈر بلاک کے بغیر مثالیں شامل ہیں۔',
   '4. Execute Variant or Stand Aside': '4. ویرینٹ پر عمل یا الگ رہیں',
   'Apply one pre-committed entry variant, stop, target, and order expiry. Log failed setups, unfilled limit orders, and deliberate no-trade days equally.':
@@ -264,7 +264,7 @@ export const topDownAnalysisTranslations: Record<string, string> = {
   'Higher timeframes frame the wider dealing range and potential liquidity objectives; lower timeframes supply the specific entry trigger and invalidation.':
     'بڑے ٹائم فریمز وسیع ڈیلنگ رینج اور ممکنہ لیکویڈیٹی اہداف طے کرتے ہیں؛ چھوٹے ٹائم فریمز مخصوص انٹری ٹرگر اور انویلیڈیشن فراہم کرتے ہیں۔',
 
-  'What does Episode 22 explicitly warn about Premium and Discount zones?': 'قسط 22 پریمیم اور ڈسکاؤنٹ زونز کے بارے میں واضح طور پر کیا خبردار کرتی ہے؟',
+  'What important warning applies to Premium and Discount range zones?': 'قسط 22 پریمیم اور ڈسکاؤنٹ زونز کے بارے میں واضح طور پر کیا خبردار کرتی ہے؟',
   'Avoid treating relative location as an automatic reversal wall.': 'نسبتی مقام کو خودکار ریورسل دیوار سمجھنے سے گریز کریں۔',
   'A market can remain in a Premium and continue higher, or remain in a Discount and continue lower.': 'مارکیٹ پریمیم میں رہ کر مزید اوپر جا سکتی ہے، یا ڈسکاؤنٹ میں رہ کر مزید نیچے گر سکتی ہے۔',
   'Any touch below 50% equilibrium automatically confirms an institutional buy program.': '50% توازن سے نیچے کوئی بھی ٹچ خود بخود ادارہ جاتی خریداری پروگرام ثابت کرتا ہے۔',
@@ -279,7 +279,7 @@ export const topDownAnalysisTranslations: Record<string, string> = {
     'ریٹریسمنٹ آرڈر کی بہتر فِل قیمت کو اسٹاپ بریک آرڈر کے ہٹ ریٹ یا اسٹاپ سے ملانا غیر حقیقی بیک ٹیسٹ نتائج دیتا ہے۔',
   'Retracement entries have zero slippage and 100% fill rates on every impulse.': 'ریٹریسمنٹ انٹریز میں صفر سلپیج اور ہر حرکت پر 100% فِل ریٹ ہوتا ہے۔',
   'Stop-break orders automatically waive exchange commissions and spreads.': 'اسٹاپ بریک آرڈرز خود بخود ایکسچینج کمیشن اور اسپریڈ معاف کر دیتے ہیں۔',
-  'Episode 2 requires taking both entries simultaneously on every setup.': 'قسط 2 ہر سیٹ اپ پر دونوں انٹریز بیک وقت لینے کا تقاضا کرتی ہے۔',
+  'Every model requires taking both entries simultaneously on every setup.': 'قسط 2 ہر سیٹ اپ پر دونوں انٹریز بیک وقت لینے کا تقاضا کرتی ہے۔',
   'Limit retracement entries get better prices when filled but suffer missed fills; stop entries fill more often at worse prices. Each variant must be logged independently.':
     'لمٹ ریٹریسمنٹ انٹریز فِل ہونے پر بہتر قیمت دیتی ہیں مگر کئی بار چھوٹ جاتی ہیں؛ اسٹاپ انٹریز خراب قیمت پر زیادہ فِل ہوتی ہیں۔ ہر قسم کو الگ درج کرنا چاہیے۔',
 

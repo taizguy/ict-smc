@@ -28,6 +28,7 @@ import {
 } from './CotReportsVisual';
 import { CotReportsScene } from './CotReportsScene';
 
+import { renderLessonRichText, linkClassForUrl } from '../utils/lessonRichText';
 const ICONS: Record<string, React.ComponentType<{ size?: number; 'aria-hidden'?: boolean | 'true' | 'false' }>> = {
   compass: Compass,
   clock: Clock,
@@ -42,35 +43,28 @@ const CONTEXT_LINKS: Array<[string[], string]> = [
   [['contract roll', 'continuous price chart'], '/learn/forex-futures-cfd-chart-differences/'],
 ];
 
-function renderRichText(text: string, href: (p: string) => string) {
-  for (const [terms, url] of CONTEXT_LINKS) {
-    for (const term of terms) {
-      const idx = text.indexOf(term);
-      if (idx >= 0 && idx < text.length - term.length) {
-        const before = text.slice(0, idx);
-        const after = text.slice(idx + term.length);
-        const prevChar = idx > 0 ? text[idx - 1] : ' ';
-        const nextChar = text[idx + term.length] || ' ';
-        if (/[a-zA-Z0-9]/.test(prevChar) || /[a-zA-Z0-9]/.test(nextChar)) continue;
-        return (
-          <>
-            {before}
-            <a href={href(url)}>{term}</a>
-            {after}
-          </>
-        );
-      }
-    }
-  }
-  return text;
+function renderRichText(
+  text: string,
+  href: (p: string) => string,
+  usedUrls: Set<string>,
+  usedHighlights: Set<string>,
+) {
+  return renderLessonRichText(text, {
+    href,
+    usedUrls,
+    usedHighlights,
+    links: CONTEXT_LINKS.map(([terms, url]) => ({ terms, url })),
+  });
 }
 
 export const CotReportsContent: React.FC<{ staticOnly?: boolean }> = ({ staticOnly = false }) => {
   const { t, href, locale } = useTranslation();
+  const usedUrls = new Set<string>();
+  const usedHighlights = new Set<string>();
 
   const renderBlock = (b: CotReportsBlock, idx: number) => {
     if (b.type === 'paragraph' && b.text) {
-      return <p key={idx}>{locale === 'en' ? renderRichText(t(b.text), href) : t(b.text)}</p>;
+      return <p key={idx}>{renderRichText(t(b.text), href, usedUrls, usedHighlights)}</p>;
     }
     if ((b.type === 'definition' || b.type === 'formula') && b.text && b.name) {
       return (
@@ -114,11 +108,11 @@ export const CotReportsContent: React.FC<{ staticOnly?: boolean }> = ({ staticOn
         <ol className="cot-toc-list">
           {cotReportsDocument.sections.map((s, i) => (
             <li key={s.number}>
-              <a href={`#rr-section-${i}`}>{s.number}. {t(s.title)}</a>
+              <a className="rr-inline-link" href={`#rr-section-${i}`}>{s.number}. {t(s.title)}</a>
             </li>
           ))}
           <li>
-            <a href="#cot-reports-faq">6. {t('Frequently Asked Questions')}</a>
+            <a className="rr-inline-link" href="#cot-reports-faq">6. {t('Frequently Asked Questions')}</a>
           </li>
         </ol>
       </details>
@@ -205,7 +199,7 @@ export const CotReportsRelatedLinks: React.FC = () => {
       <ul>
         {links.map((item) => (
           <li key={item.path}>
-            <a href={href(item.path)}>
+            <a className={linkClassForUrl(item.path)} href={href(item.path)}>
               <span>{t(item.title)}</span>
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>

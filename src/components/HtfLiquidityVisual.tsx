@@ -214,7 +214,7 @@ export function HtfLiquidityVisual({
           </text>
 
           <line x1="150" y1="146" x2="348" y2="146" stroke="var(--hlm-crimson)" strokeWidth="2" strokeDasharray="5 4" />
-          <text x="236" y="139" fontSize="10.5" fontWeight="700" fill="var(--hlm-crimson)">PDL (Unmapped SSL)</text>
+          <text x="236" y="139" fontSize="10.5" fontWeight="700" fill="var(--hlm-crimson)">{t('PDL (Unmapped SSL)')}</text>
           <path d="M160 120 L210 144 L255 182 L305 126" fill="none" stroke="var(--hlm-crimson)" strokeWidth="2.5" />
           <circle cx="255" cy="182" r="5" fill="var(--hlm-crimson)" />
           <text x="155" y="212" fontSize="11" fontWeight="600" fill="var(--hlm-crimson)">
@@ -238,9 +238,9 @@ export function HtfLiquidityVisual({
           </text>
 
           <line x1="530" y1="96" x2="730" y2="96" stroke="var(--hlm-indigo)" strokeWidth="2" strokeDasharray="5 4" />
-          <text x="646" y="90" fontSize="10.5" fontWeight="700" fill="var(--hlm-indigo)">PWH (Target)</text>
+          <text x="646" y="90" fontSize="10.5" fontWeight="700" fill="var(--hlm-indigo)">{t('PWH (Target)')}</text>
           <line x1="530" y1="172" x2="730" y2="172" stroke="var(--hlm-amber)" strokeWidth="2" strokeDasharray="5 4" />
-          <text x="650" y="186" fontSize="10.5" fontWeight="700" fill="var(--hlm-amber)">PDL (Swept)</text>
+          <text x="650" y="186" fontSize="10.5" fontWeight="700" fill="var(--hlm-amber)">{t('PDL (Swept)')}</text>
           <path d="M540 144 L590 184 L645 138 L715 98" fill="none" stroke="var(--hlm-emerald)" strokeWidth="2.5" />
           <circle cx="590" cy="184" r="5" fill="var(--hlm-amber)" />
           <circle cx="715" cy="98" r="5" fill="var(--hlm-emerald)" />
@@ -298,7 +298,7 @@ export function HtfLiquidityVisual({
                   fontWeight={isActive ? 700 : 500}
                   fill={isActive ? tier.color : 'var(--hlm-muted)'}
                 >
-                  {tier.name}
+                  {t(tier.name)}
                 </text>
               </g>
             );
@@ -354,14 +354,14 @@ export function HtfLiquidityVisual({
           <rect x="28" y="28" width="664" height="78" fill="color-mix(in srgb, var(--hlm-crimson) 8%, transparent)" />
           <rect x="28" y="106" width="664" height="86" fill="color-mix(in srgb, var(--hlm-emerald) 8%, transparent)" />
           <line x1="28" y1="106" x2="692" y2="106" stroke="var(--hlm-muted)" strokeWidth="1.5" strokeDasharray="5 4" />
-          <text x="40" y="46" fontSize="11.5" fontWeight="700" fill="var(--hlm-crimson)">PREMIUM (&gt; 50%) — PWH / PDH (ERL BSL)</text>
-          <text x="40" y="101" fontSize="11" fontWeight="600" fill="var(--hlm-muted)">50% Dealing Range Equilibrium</text>
-          <text x="40" y="182" fontSize="11.5" fontWeight="700" fill="var(--hlm-emerald)">DISCOUNT (&lt; 50%) — PDL / PWL (ERL SSL)</text>
+          <text x="40" y="46" fontSize="11.5" fontWeight="700" fill="var(--hlm-crimson)">{t('PREMIUM (> 50%) — PWH / PDH (ERL BSL)')}</text>
+          <text x="40" y="101" fontSize="11" fontWeight="600" fill="var(--hlm-muted)">{t('50% Dealing Range Equilibrium')}</text>
+          <text x="40" y="182" fontSize="11.5" fontWeight="700" fill="var(--hlm-emerald)">{t('DISCOUNT (< 50%) — PDL / PWL (ERL SSL)')}</text>
 
           {isBull ? (
             <>
               <rect x="250" y="132" width="130" height="26" rx="4" fill="color-mix(in srgb, var(--hlm-emerald) 24%, transparent)" stroke="var(--hlm-emerald)" />
-              <text x="262" y="149" fontSize="10.5" fontWeight="700" fill="var(--hlm-emerald)">4H Discount FVG (IRL)</text>
+              <text x="262" y="149" fontSize="10.5" fontWeight="700" fill="var(--hlm-emerald)">{t('4H Discount FVG (IRL)')}</text>
               <path d="M85 160 L175 190 L285 144 L445 86 L615 44" fill="none" stroke="var(--hlm-emerald)" strokeWidth="3" />
               <circle cx="175" cy="190" r="5.5" fill="var(--hlm-amber)" />
               <circle cx="615" cy="44" r="5.5" fill="var(--hlm-emerald)" />
@@ -369,7 +369,7 @@ export function HtfLiquidityVisual({
           ) : (
             <>
               <rect x="250" y="54" width="130" height="26" rx="4" fill="color-mix(in srgb, var(--hlm-crimson) 24%, transparent)" stroke="var(--hlm-crimson)" />
-              <text x="262" y="71" fontSize="10.5" fontWeight="700" fill="var(--hlm-crimson)">4H Premium FVG (IRL)</text>
+              <text x="262" y="71" fontSize="10.5" fontWeight="700" fill="var(--hlm-crimson)">{t('4H Premium FVG (IRL)')}</text>
               <path d="M85 58 L175 28 L285 68 L445 128 L615 174" fill="none" stroke="var(--hlm-crimson)" strokeWidth="3" />
               <circle cx="175" cy="28" r="5.5" fill="var(--hlm-amber)" />
               <circle cx="615" cy="174" r="5.5" fill="var(--hlm-crimson)" />
@@ -434,10 +434,10 @@ export function HtfLiquidityVisual({
         <svg viewBox="0 0 720 230" className="hlm-svg" role="img" aria-label={t('Animated Sequence: Sweep Reversal vs. LRLR vs. HRLR')}>
           <rect x="14" y="14" width="692" height="202" rx="10" fill="var(--rr-paper)" stroke="var(--hlm-border)" />
           <line x1="36" y1="44" x2="684" y2="44" stroke="var(--hlm-indigo)" strokeWidth="2" strokeDasharray="6 4" />
-          <text x="44" y="38" fontSize="11" fontWeight="700" fill="var(--hlm-indigo)">PWH (BSL Target)</text>
+          <text x="44" y="38" fontSize="11" fontWeight="700" fill="var(--hlm-indigo)">{t('PWH (BSL Target)')}</text>
           <line x1="36" y1="120" x2="684" y2="120" stroke="var(--hlm-muted)" strokeWidth="1" strokeDasharray="3 4" />
           <line x1="36" y1="192" x2="684" y2="192" stroke="var(--hlm-crimson)" strokeWidth="2" strokeDasharray="6 4" />
-          <text x="44" y="207" fontSize="11" fontWeight="700" fill="var(--hlm-crimson)">PDL (SSL Reference)</text>
+          <text x="44" y="207" fontSize="11" fontWeight="700" fill="var(--hlm-crimson)">{t('PDL (SSL Reference)')}</text>
 
           <polyline fill="none" stroke="var(--hlm-accent)" strokeWidth="3.2" points={polyPoints} />
           {active.points.slice(0, visibleCount).map((pt, i) => (
@@ -561,18 +561,18 @@ export function HtfLiquidityVisual({
         <line x1="58" y1="160" x2="46" y2="188" stroke="var(--hlm-ink)" strokeWidth="2.2" />
         <line x1="58" y1="160" x2="70" y2="188" stroke="var(--hlm-ink)" strokeWidth="2.2" />
         <path d="M104 166 L146 126 L186 88 L224 52" fill="none" stroke="var(--hlm-emerald)" strokeWidth="3" />
-        <text x="102" y="188" fontSize="10.5" fill="var(--hlm-muted)">Shorting strong LRLR</text>
+        <text x="102" y="188" fontSize="10.5" fill="var(--hlm-muted)">{t('Shorting strong LRLR')}</text>
 
         <text x="276" y="36" fontSize="11.5" fontWeight="700" fill="var(--hlm-amber)">{t('Trap 2: Ignoring Stacked PWH+PDH')}</text>
         <line x1="278" y1="74" x2="482" y2="74" stroke="var(--hlm-indigo)" strokeWidth="2.5" />
         <line x1="278" y1="81" x2="482" y2="81" stroke="var(--hlm-amber)" strokeWidth="2" strokeDasharray="4 3" />
         <path d="M292 150 L360 70 L446 158" fill="none" stroke="var(--hlm-crimson)" strokeWidth="2.8" />
-        <text x="278" y="188" fontSize="10.5" fill="var(--hlm-muted)">Buying right into stacked BSL</text>
+        <text x="278" y="188" fontSize="10.5" fill="var(--hlm-muted)">{t('Buying right into stacked BSL')}</text>
 
         <text x="528" y="36" fontSize="11.5" fontWeight="700" fill="var(--hlm-accent)">{t('Trap 3: Mid-Range 50% Chop')}</text>
         <line x1="530" y1="112" x2="734" y2="112" stroke="var(--hlm-muted)" strokeWidth="1.5" strokeDasharray="4 4" />
         <path d="M540 100 L575 128 L610 96 L645 130 L680 98 L715 124" fill="none" stroke="var(--hlm-amber)" strokeWidth="2.5" />
-        <text x="530" y="188" fontSize="10.5" fill="var(--hlm-muted)">Overtrading 45%–55% range</text>
+        <text x="530" y="188" fontSize="10.5" fill="var(--hlm-muted)">{t('Overtrading 45%–55% range')}</text>
       </svg>
       <figcaption className="hlm-caption">
         <em>{t('Synthetic illustration — not live quotes.')}</em>

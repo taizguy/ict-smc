@@ -29,6 +29,7 @@ import {
   type SickSisterDocumentSection,
 } from '../data/chapters/sickSisterLesson';
 import { LessonFaq } from './LessonFaq';
+import { applyDefaultHighlights } from '../utils/lessonRichText';
 import { SickSisterVisual } from './SickSisterVisuals';
 
 interface SickSisterLessonContentProps {
@@ -133,9 +134,9 @@ function renderRichParagraph(
       const after = part.slice(idx + phrase.length);
       if (before) nextParts.push(before);
       nextParts.push(
-        <span key={`hl-${phrase}-${idx}`} className="ss71-inline-highlight">
+        <mark key={`hl-${phrase}-${idx}`} className="ss71-inline-highlight hl-key">
           {phrase}
-        </span>,
+        </mark>,
       );
       if (after) nextParts.push(after);
       highlightedOnce = true;
@@ -143,7 +144,9 @@ function renderRichParagraph(
     parts = nextParts;
   }
 
-  return parts;
+  return parts.map((part, idx) =>
+    typeof part === 'string' ? <React.Fragment key={idx}>{applyDefaultHighlights(part, undefined, true)}</React.Fragment> : part,
+  );
 }
 
 export const SickSisterLessonContent: React.FC<SickSisterLessonContentProps> = ({

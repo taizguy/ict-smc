@@ -25,6 +25,7 @@ import {
 } from './CandlestickBasicsVisual';
 import { CandlestickBasicsScene } from './CandlestickBasicsScene';
 
+import { renderLessonRichText, linkClassForUrl } from '../utils/lessonRichText';
 const ICONS: Record<string, React.ComponentType<{ size?: number; 'aria-hidden'?: boolean | 'true' | 'false' }>> = {
   candlestick: CandlestickChart,
   layers: Layers,
@@ -43,29 +44,27 @@ const CONTEXT_LINKS: Array<[string[], string]> = [
   [['displacement', 'ڈسپلیسمنٹ'], '/learn/why-candles-form-and-how-displacement-arises/'],
 ];
 
-function renderRichText(text: string, href: (p: string) => string) {
-  for (const [terms, url] of CONTEXT_LINKS) {
-    for (const term of terms) {
-      const idx = text.indexOf(term);
-      if (idx > 0 && idx < text.length - term.length) {
-        return (
-          <>
-            {text.slice(0, idx)}
-            <a href={href(url)}>{term}</a>
-            {text.slice(idx + term.length)}
-          </>
-        );
-      }
-    }
-  }
-  return text;
+function renderRichText(
+  text: string,
+  href: (p: string) => string,
+  usedUrls: Set<string>,
+  usedHighlights: Set<string>,
+) {
+  return renderLessonRichText(text, {
+    href,
+    usedUrls,
+    usedHighlights,
+    links: CONTEXT_LINKS.map(([terms, url]) => ({ terms, url })),
+  });
 }
 
 export const CandlestickBasicsContent: React.FC<{ staticOnly?: boolean }> = ({ staticOnly = false }) => {
   const { t, href } = useTranslation();
+  const usedUrls = new Set<string>();
+  const usedHighlights = new Set<string>();
 
   const renderBlock = (b: CandlestickBasicsBlock, idx: number) => {
-    if (b.type === 'paragraph' && b.text) return <p key={idx}>{renderRichText(t(b.text), href)}</p>;
+    if (b.type === 'paragraph' && b.text) return <p key={idx}>{renderRichText(t(b.text), href, usedUrls, usedHighlights)}</p>;
     if (b.type === 'callout' && b.text) return <div key={idx} className="cb-callout">{t(b.text)}</div>;
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
@@ -91,7 +90,7 @@ export const CandlestickBasicsContent: React.FC<{ staticOnly?: boolean }> = ({ s
         <ol className="cb-toc-list">
           {candlestickBasicsDocument.sections.map((s, i) => (
             <li key={s.number}>
-              <a href={`#${s.number === 8 ? 'candlestick-basics-faq' : `rr-section-${i}`}`}>
+              <a className="rr-inline-link" href={`#${s.number === 8 ? 'candlestick-basics-faq' : `rr-section-${i}`}`}>
                 {s.number}. {t(s.title)}
               </a>
             </li>
@@ -157,7 +156,7 @@ export const CandlestickBasicsRelatedLinks: React.FC = () => {
       <ul>
         {links.map((item) => (
           <li key={item.path}>
-            <a href={href(item.path)}>
+            <a className={linkClassForUrl(item.path)} href={href(item.path)}>
               <span>{t(item.title)}</span>
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>

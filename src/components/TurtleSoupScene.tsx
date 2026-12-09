@@ -259,12 +259,12 @@ export function TurtleSoupScene({ staticOnly = false }: { staticOnly?: boolean }
         <svg viewBox="0 0 720 240" className="ts-svg" role="img" aria-label={t('3D Rejection-Wick & Trap Cage')}>
           <rect x="14" y="14" width="692" height="212" rx="10" fill="var(--rr-paper)" stroke="var(--ts-border)" />
           <line x1="40" y1="88" x2="680" y2="88" stroke="#e11d48" strokeWidth="2.2" strokeDasharray="6 4" />
-          <text x="48" y="80" fontSize="11.5" fontWeight="700" fill="#e11d48">110.0 Reference Trap Line</text>
+          <text x="48" y="80" fontSize="11.5" fontWeight="700" fill="#e11d48">{t('110.0 Reference Trap Line')}</text>
           <rect x="230" y="64" width="120" height="24" rx="4" fill="#0ea5e9" opacity="0.2" stroke="#0ea5e9" />
-          <text x="242" y="80" fontSize="10.5" fontWeight="700" fill="#0ea5e9">Body 110–111 (Mid 110.5)</text>
+          <text x="242" y="80" fontSize="10.5" fontWeight="700" fill="#0ea5e9">{t('Body 110–111 (Mid 110.5)')}</text>
           <path d="M80 130 L170 105 L285 38 L370 180 L470 76 L610 190" fill="none" stroke="#e11d48" strokeWidth="3" />
           <circle cx="285" cy="38" r="5.5" fill="#e11d48" />
-          <text x="296" y="42" fontSize="10.5" fontWeight="700" fill="#e11d48">112.0 Wick Sweep</text>
+          <text x="296" y="42" fontSize="10.5" fontWeight="700" fill="#e11d48">{t('112.0 Wick Sweep')}</text>
         </svg>
       ) : (
         <div ref={mountRef} className="ts-canvas-host" />

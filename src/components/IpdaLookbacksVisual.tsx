@@ -159,7 +159,7 @@ export const IpdaAllocationDiagram: React.FC = () => {
       <div className="ipda-card-head">
         <div className="ipda-card-title">
           <BarChart2 size={16} aria-hidden="true" />
-          <span>{t('Month 5 Denominator Rule: Allocated Sleeve vs. Whole Account')}</span>
+          <span>{t('Allocation Denominator Rule: Allocated Sleeve vs. Whole Account')}</span>
         </div>
         <span className="ipda-badge">{t('Risk Arithmetic')}</span>
       </div>

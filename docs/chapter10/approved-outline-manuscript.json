@@ -275,7 +275,7 @@
           },
           {
             "type": "paragraph",
-            "text": "ICT’s Episode 3 discussion around 34:49–35:47 includes short-term highs or lows and imbalances within a retraced leg when discussing internal range liquidity. It should not be reduced to “IRL always means an FVG.” External range liquidity is also relative to the range selected. No compulsory internal-to-external cycle is assumed here."
+            "text": "Internal range liquidity includes both short-term highs or lows and imbalances within a retraced leg, so it should not be reduced to “IRL always means an FVG.” External range liquidity is also relative to the range selected. No compulsory internal-to-external cycle is assumed here."
           },
           {
             "type": "paragraph",
@@ -428,7 +428,7 @@
       },
       {
         "question": "Is internal and external structure the same as IRL and ERL?",
-        "answer": "No. Structure ranks visible swings; liquidity terminology describes inferred order references or imbalances relative to a range. ICT’s Episode 3 discussion includes short-term highs/lows as well as imbalances within the internal-range context. Neither label reveals hidden order quantities."
+        "answer": "No. Structure ranks visible swings; liquidity terminology describes inferred order references or imbalances relative to a range. Internal-range context includes short-term highs/lows as well as imbalances. Neither label reveals hidden order quantities."
       }
     ],
     "terms": [

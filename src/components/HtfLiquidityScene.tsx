@@ -268,11 +268,11 @@ export function HtfLiquidityScene({ staticOnly = false }: { staticOnly?: boolean
         <svg viewBox="0 0 720 260" className="hlm-svg" role="img" aria-label={t('3D Topographic Multi-Timeframe Liquidity Atlas')}>
           <rect x="16" y="16" width="688" height="228" rx="10" fill="var(--hlm-surface)" stroke="var(--hlm-border)" />
           <line x1="48" y1="54" x2="672" y2="54" stroke="#6366f1" strokeWidth="2.5" strokeDasharray="7 5" />
-          <text x="54" y="46" fontSize="11.5" fontWeight="700" fill="#6366f1">PWH / BSL Plane (Tier 2)</text>
+          <text x="54" y="46" fontSize="11.5" fontWeight="700" fill="#6366f1">{t('PWH / BSL Plane (Tier 2)')}</text>
           <line x1="48" y1="130" x2="672" y2="130" stroke="#64748b" strokeWidth="1.5" strokeDasharray="4 4" />
-          <text x="54" y="122" fontSize="11" fill="var(--hlm-muted)">50% Dealing Range Equilibrium</text>
+          <text x="54" y="122" fontSize="11" fill="var(--hlm-muted)">{t('50% Dealing Range Equilibrium')}</text>
           <line x1="48" y1="200" x2="672" y2="200" stroke="#f43f5e" strokeWidth="2.5" strokeDasharray="7 5" />
-          <text x="54" y="218" fontSize="11.5" fontWeight="700" fill="#f43f5e">PDL / SSL Plane (Tier 3)</text>
+          <text x="54" y="218" fontSize="11.5" fontWeight="700" fill="#f43f5e">{t('PDL / SSL Plane (Tier 3)')}</text>
           <path d="M90 110 L170 165 L230 212 L290 155 L370 105 L460 72 L580 50" fill="none" stroke="#0ea5e9" strokeWidth="3" />
           <circle cx="230" cy="212" r="6" fill="#f43f5e" />
           <circle cx="580" cy="50" r="6" fill="#10b981" />

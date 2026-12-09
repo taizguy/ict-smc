@@ -1,11 +1,11 @@
 {
   "h1": "Displacement Candles: How Price Moves",
   "seoTitle": "Displacement Candles: How Price Moves",
-  "metaDescription": "Connect candlestick formation to transactions, distinguish displacement from a lazy swing break or retail momentum candle, and measure body ratio, FVG creation, and Episode 3 close rules.",
+  "metaDescription": "Connect candlestick formation to transactions, distinguish displacement from a lazy swing break or retail momentum candle, and measure body ratio, FVG creation, and close rules.",
   "quickAnswer": "A displacement candle is a relatively strong, one-sided directional expansion—typically featuring a dominant candle body, minimal opposing wicks, and an aggressive range expansion compared to recent candles—that often leaves behind a Fair Value Gap (FVG) and confirms commitment behind a Market Structure Shift (MSS).",
   "takeaways": [
     "A candle records Open, High, Low, and Close for a stated interval and feed—it never proves participant identity or shows the exact intrabar path.",
-    "A wick crossing a level and a body close beyond it are separate observations; ICT 2022 Episode 3 does not require a universal body-close rule for every initial crossing.",
+    "A wick crossing a level and a body close beyond it are separate observations; initial structure crossings do not universally require a candle-body close.",
     "Displacement describes how price moves (energetic one-sided expansion), whereas a swing break describes what price crossed.",
     "True displacement is contextual: it matters most after sweeping liquidity or leaving a key PD array, often leaving an FVG and an MSS."
   ],
@@ -25,7 +25,7 @@
         },
         {
           "type": "paragraph",
-          "text": "A wick crossing a level and a body close beyond it are different observations. Choose the rule required by the particular lesson. The reviewed 2022 Episode 3 discussion does not require a universal body-close rule for every initial structure crossing."
+          "text": "A wick crossing a level and a body close beyond it are different observations. Choose the rule required by the particular study model; initial structure crossings do not universally require a candle-body close."
         },
         {
           "type": "paragraph",

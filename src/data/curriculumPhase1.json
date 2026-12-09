@@ -58,7 +58,7 @@
     ],
     "description": [
       "Liquidity in trading is how easily an order can execute near the current price. Learn spreads, depth and slippage, and how chart liquidity differs.",
-      "ٹریڈنگ میں لیکویڈیٹی آرڈر کی موجودہ قیمت کے قریب تکمیل کی آسانی ہے۔ اسپریڈ، ڈیپتھ، سلپیج اور چارٹ لیکویڈیٹی کا فرق سمجھیں۔"
+      "ٹریڈنگ میں لیکویڈیٹی موجودہ قیمت کے قریب آرڈر کی تکمیل کی آسانی ہے۔ اسپریڈ، آرڈر بک کی گہرائی، سلپیج اور چارٹ لیکویڈیٹی کا فرق سمجھیں۔"
     ],
     "status": "published",
     "seoTitle": "What Is Liquidity in Trading? Definition"
@@ -88,8 +88,8 @@
       "SMC کے لیے کینڈل اسٹک کی بنیادیں: OHLC، وِکس اور ٹائم فریم"
     ],
     "description": [
-      "OHLC, wicks and timeframes for reading candlestick charts in SMC.",
-      "SMC میں کینڈل اسٹک چارٹ پڑھنے کے لیے OHLC، وِکس اور ٹائم فریم۔"
+      "Learn candlestick anatomy for Smart Money Concepts: read OHLC bodies, wicks, range context, and timeframe alignment cleanly on price charts.",
+      "اسمارٹ منی کانسیپٹس کے لیے کینڈل اسٹک کی ساخت سیکھیں: چارٹس پر OHLC باڈیز، وِکس، رینج کا تناظر اور ٹائم فریم کی ہم آہنگی درست پڑھیں۔"
     ],
     "primaryKeyword": "candlestick basics",
     "status": "published",
@@ -105,8 +105,8 @@
       "فاریکس، فیوچرز اور CFD: ایک ہی چارٹ مختلف کیوں ہے"
     ],
     "description": [
-      "Price and chart differences between forex, futures and CFD feeds.",
-      "فاریکس، فیوچرز اور CFD کی فیڈز میں قیمت اور چارٹ کے فرق۔"
+      "Compare forex, futures, and CFD data feeds: learn why spreads, continuous contract rolls, session hours, and tick feeds alter chart price levels.",
+      "فاریکس، فیوچرز اور CFD ڈیٹا فیڈز کا موازنہ کریں: جانیں کہ اسپریڈ، کنٹریکٹ رول اوور، سیشن اوقات اور فیڈز چارٹ کی قیمتوں کو کیسے بدلتے ہیں۔"
     ],
     "primaryKeyword": "futures vs cfd price",
     "status": "published",
@@ -122,8 +122,8 @@
       "چارٹ سیٹ اپ: نیویارک کا وقت، سیشنز اور ڈیٹا فیڈز"
     ],
     "description": [
-      "New York chart time, session settings and the choice of data feed.",
-      "چارٹ پر نیویارک کا وقت، سیشن کی ترتیبات اور ڈیٹا فیڈ کا انتخاب۔"
+      "Configure TradingView for New York time (America/New_York), understand daylight saving shifts, and align data feeds with ICT session windows.",
+      "نیویارک وقت (America/New_York) کے لیے چارٹ ترتیب دیں، ڈے لائٹ سیونگ کی تبدیلی سمجھیں اور ڈیٹا فیڈ کو ICT سیشن ونڈوز سے درست ہم آہنگ کریں۔"
     ],
     "primaryKeyword": "new york time trading chart",
     "status": "published",
@@ -156,7 +156,7 @@
       "اندرونی اور بیرونی مارکیٹ اسٹرکچر"
     ],
     "description": [
-      "Learn internal vs external market structure: mark major and minor swings, distinguish a pullback from a larger break, and practise with annotated examples.",
+      "Learn internal vs external market structure: mark major and minor swings, separate pullbacks from larger breaks, and practice with clear examples.",
       "اندرونی اور بیرونی مارکیٹ اسٹرکچر سیکھیں: بڑے اور چھوٹے سوئنگ نشان لگائیں، پل بیک اور بڑے بریک کا فرق جانیں اور واضح مثالوں سے مشق کریں۔"
     ],
     "primaryKeyword": "internal vs external market structure",
@@ -172,8 +172,8 @@
       "ٹرینڈ، رینج اور ان کے درمیان تبدیلی"
     ],
     "description": [
-      "Trending, ranging and transitional conditions in market structure.",
-      "مارکیٹ اسٹرکچر میں ٹرینڈ، رینج اور عبوری حالات۔"
+      "Identify trending, ranging, and transitional market structure conditions: recognize when directional order flow shifts into consolidation cleanly.",
+      "مارکیٹ اسٹرکچر میں ٹرینڈ، رینج اور عبوری حالات کی شناخت سیکھیں: پہچانیں کہ سمتی قیمت کی حرکت کب کنسالیڈیشن یا تبدیلی میں داخل ہوتی ہے۔"
     ],
     "primaryKeyword": "market phases trend range",
     "status": "published"
@@ -255,8 +255,8 @@
       "ڈیلنگ رینجز: متعلقہ رینج کی نشان دہی"
     ],
     "description": [
-      "Range selection and anchor marking for a declared dealing range.",
-      "مقررہ ڈیلنگ رینج کا انتخاب اور اس کے اینکرز کی نشان دہی۔"
+      "Learn how to mark a dealing range cleanly: select anchored swing highs and lows, measure 50% equilibrium, and define premium and discount zones.",
+      "ڈیلنگ رینج کی درست نشان دہی سیکھیں: معتبر سوئنگ ہائی اور لو کا انتخاب کریں، 50 فیصد ایکویلبریم ناپیں اور پریمیم و ڈسکاؤنٹ زونز طے کریں۔"
     ],
     "primaryKeyword": "dealing range trading",
     "status": "published"
@@ -288,8 +288,8 @@
       "برابر ہائی اور لو: لیکویڈیٹی پولز کی پہچان"
     ],
     "description": [
-      "Equal highs and equal lows as chart-based liquidity references.",
-      "چارٹ پر لیکویڈیٹی کے حوالوں کے طور پر برابر ہائی اور لو۔"
+      "Understand Equal Highs (EQH) and Equal Lows (EQL) as chart liquidity references, how tolerance bands work, and why sweeps do not always reverse.",
+      "چارٹ پر لیکویڈیٹی حوالوں کے طور پر برابر ہائی (EQH) اور برابر لو (EQL) کو سمجھیں، ٹالرینس کی حدود دیکھیں اور جانیں کہ سویپ ہمیشہ ریورس نہیں ہوتا۔"
     ],
     "primaryKeyword": "equal highs equal lows",
     "status": "published"
@@ -304,8 +304,8 @@
       "لیکویڈیٹی سویپ یا اسٹاپ ہنٹ؟ کیا دیکھا جا سکتا ہے"
     ],
     "description": [
-      "Observable price sweeps and the limits of the stop-hunt interpretation.",
-      "قیمت کے نمایاں سویپس اور اسٹاپ ہنٹ کی تشریح کی حدود۔"
+      "Compare observable liquidity sweeps against stop-hunt narratives: study wick excursions, failed breakouts, order-book limits, and confirmation.",
+      "قیمت کے نمایاں لیکویڈیٹی سویپس اور اسٹاپ ہنٹ کی تشریح کا موازنہ کریں: وِک ایکسکرژن، ناکام بریک آؤٹ اور آرڈر بک کی عملی حدود سمجھیں۔"
     ],
     "primaryKeyword": "liquidity sweep vs stop hunt",
     "status": "published",
@@ -337,7 +337,7 @@
     ],
     "description": [
       "Learn inducement (IDM) and false breakouts in SMC: tell valid pullbacks from noise, avoid premature POI traps, confirm MSS reversals, and log failures.",
-      "SMC میں انڈیوسمنٹ (IDM) اور ناکام بریک آؤٹ سیکھیں: درست پُل بیک کو شور سے الگ کریں، جلد بازی کے POI ٹریپس سے بچیں، MSS کی تصدیق کریں اور ناکامیاں درج کریں۔"
+      "SMC میں انڈیوسمنٹ (IDM) اور ناکام بریک آؤٹ سیکھیں: درست پُل بیک کو شور سے الگ کریں، جلد بازی کے POI ٹریپس سے بچیں اور MSS کی تصدیق کریں۔"
     ],
     "primaryKeyword": "inducement trading",
     "status": "published"
@@ -368,7 +368,7 @@
     ],
     "description": [
       "Learn how to identify the Draw on Liquidity (DOL) and choose your next target using ERL vs. IRL, daily bias, displacement, and PD arrays.",
-      "ERL بمقابلہ IRL، ڈیلی بائیس، ڈسپلیسمنٹ اور PD اَرے کے ذریعے Draw on Liquidity (DOL) کی شناخت اور اگلا ہدف منتخب کرنا سیکھیں۔"
+      "ERL بمقابلہ IRL، ڈیلی بائیس، ڈسپلیسمنٹ اور PD اَرے کی مدد سے Draw on Liquidity (DOL) کی شناخت اور اگلے منطقی ہدف کا انتخاب کرنا سیکھیں۔"
     ],
     "primaryKeyword": "draw on liquidity",
     "status": "published"
@@ -416,7 +416,7 @@
     ],
     "description": [
       "Learn what a fair value gap is, how FVGs form, how to use CE and inversion, plus bullish and bearish examples, rules and mistakes.",
-      "فیئر ویلیو گیپ کی تعریف، FVG کی تشکیل، CE اور اِنورژن سمجھیں؛ بلش و بیئرش مثالیں، اصول اور عام غلطیاں بھی دیکھیں۔"
+      "فیئر ویلیو گیپ (FVG) کی تعریف، تین کینڈل تشکیل، 50 فیصد CE اور اِنورژن (IFVG) سمجھیں؛ بلش و بیئرش مثالیں اور عام غلطیاں بھی دیکھیں۔"
     ],
     "status": "published",
     "seoTitle": "Fair Value Gap (FVG): Formation, CE and Examples"
@@ -432,7 +432,7 @@
     ],
     "description": [
       "Compare volume imbalances, liquidity voids, opening gaps (NWOG/NDOG), and suspension blocks with CME vs. spot FX feed caveats.",
-      "والیوم امبیلنس، لیکویڈیٹی ووئڈز، اوپننگ گیپس (NWOG/NDOG) اور سسپنشن بلاکس کا CME بمقابلہ اسپاٹ FX فرق کے ساتھ موازنہ۔"
+      "والیوم امبیلنس، لیکویڈیٹی ووئڈز، اوپننگ گیپس (NWOG/NDOG) اور سسپنشن بلاکس کا CME فیوچرز بمقابلہ اسپاٹ FX فرق کے ساتھ مکمل موازنہ۔"
     ],
     "primaryKeyword": "volume imbalance",
     "status": "published"
@@ -478,7 +478,7 @@
     ],
     "description": [
       "Learn bullish & bearish breaker blocks, A-B-C-D sweep flips, mitigation vs. order blocks, Unicorn FVG overlaps, OHLC rules, and invalidation.",
-      "بُلش اور بیئرش بریکر بلاکس، A-B-C-D سویپ فلپ، مٹیگیشن بمقابلہ آرڈر بلاکس، یونیکارن FVG اوورلیپ، OHLC اصول اور منسوخی سیکھیں۔"
+      "بُلش اور بیئرش بریکر بلاکس، سویپ فلپ، مٹیگیشن بمقابلہ آرڈر بلاکس، یونیکارن FVG اوورلیپ، OHLC اصول اور ساختی منسوخی کی حدود سیکھیں۔"
     ],
     "status": "published"
   },
@@ -493,7 +493,7 @@
     ],
     "description": [
       "Learn what mitigation blocks and rejection blocks are, how they differ from breaker and order blocks, how to mark them, and where each one fails.",
-      "مٹیگیشن اور ریجیکشن بلاکس کی تعریف، بریکر اور آرڈر بلاک سے فرق، زون بنانے کا طریقہ، مثالیں اور ناکامی کی حدود سمجھیں۔"
+      "مٹیگیشن اور ریجیکشن بلاکس کی تعریف، بریکر اور آرڈر بلاک سے فرق، زون بنانے کا طریقہ، چارٹ مثالیں اور ناکامی کی واضح حدود سمجھیں۔"
     ],
     "primaryKeyword": "mitigation block",
     "status": "published",
@@ -511,7 +511,7 @@
     "seoTitle": "Suspension Blocks & Reaper FVG Explained",
     "seoTitleUr": "سسپنشن بلاکس اور ریپر FVG کی مکمل وضاحت",
     "description": [
-      "Master Suspension Blocks (dual body-gap Volume Imbalances) and Reaper FVGs (nested IFVG-Breaker setups) with 3D charts, rules, and futures contract guides.",
+      "Master Suspension Blocks (dual body-gap Volume Imbalances) and Reaper FVGs (nested IFVG-Breaker setups) with 3D charts, rules, and futures guides.",
       "سسپنشن بلاکس (ڈبل باڈی گیپ والیوم امبیلنس) اور ریپر FVG (بریکر کے اندر نیسٹڈ IFVG) کو 3D چارٹس، اصولوں اور فیوچرز کنٹریکٹ گائیڈ کے ساتھ سیکھیں۔"
     ],
     "primaryKeyword": "suspension block",
@@ -545,7 +545,7 @@
       "آپٹیمل ٹریڈ انٹری (OTE): رینج کے اندر فِب زونز"
     ],
     "description": [
-      "Learn Optimal Trade Entry (OTE) Fibonacci zones (0.62, 0.705, 0.79), Premium and Discount anchors, FVG confluence, targets (-0.27, -0.62) and invalidation.",
+      "Learn Optimal Trade Entry (OTE) Fibonacci zones (0.62, 0.705, 0.79), Premium and Discount anchors, FVG confluence, targets, and invalidation.",
       "آپٹیمل ٹریڈ انٹری (OTE) کے فبوناکی زونز (0.62، 0.705، 0.79)، پریمیم اور ڈسکاؤنٹ اینکرز، FVG ہم آہنگی، اہداف (-0.27، -0.62) اور ان ویلیڈیشن سیکھیں۔"
     ],
     "primaryKeyword": "optimal trade entry",
@@ -564,7 +564,7 @@
     ],
     "description": [
       "Learn Balanced Price Range (BPR) overlaps, 50% equilibrium, RDRB second revisits, Enigma FVG measurements, entry triggers, targets and invalidation.",
-      "بیلنسڈ پرائس رینج (BPR) اوورلیپ، 50% وسط، RDRB دوسری واپسی، انیگما FVG پیمائش، انٹری، اہداف اور ان ویلیڈیشن سیکھیں۔"
+      "بیلنسڈ پرائس رینج (BPR) اوورلیپ، 50 فیصد وسط، RDRB دوسری واپسی، انیگما FVG پیمائش، انٹری اصول، اہداف اور ساختی ان ویلیڈیشن سیکھیں۔"
     ],
     "primaryKeyword": "balanced price range",
     "status": "published",
@@ -582,7 +582,7 @@
     ],
     "description": [
       "Compare FVG, Order Block, Breaker, and IFVG rules, Premium/Discount dealing range location, Unicorn overlap math, and market-regime selection.",
-      "FVG، آرڈر بلاک، بریکر اور IFVG کے اصول، پریمیم/ڈسکاؤنٹ ڈیلنگ رینج، یونیکورن اوورلیپ اور مارکیٹ حالت کے انتخاب کا موازنہ۔"
+      "FVG، آرڈر بلاک، بریکر اور IFVG کے اصول، پریمیم و ڈسکاؤنٹ ڈیلنگ رینج، یونیکارن اوورلیپ اور مارکیٹ حالت کے مطابق درست انتخاب کا موازنہ۔"
     ],
     "primaryKeyword": "pd arrays compared",
     "status": "published",
@@ -613,8 +613,8 @@
       "کِل زونز: لندن، نیویارک اور ایشیا کی ونڈوز"
     ],
     "description": [
-      "Compare London, New York, Asia, and Silver Bullet kill zones with America/New_York DST rules and forex vs. index behavior.",
-      "امریکہ/نیویارک DST اصولوں اور فاریکس بمقابلہ انڈیکس فرق کے ساتھ لندن، نیویارک، ایشیا اور سلور بلٹ کِل زونز کا موازنہ کریں۔"
+      "Compare London, New York, Asia, and Silver Bullet kill zones with America/New_York DST clock rules and forex vs. index futures behavior.",
+      "امریکہ/نیویارک DST اوقات کے اصولوں اور فاریکس بمقابلہ انڈیکس فیوچرز فرق کے ساتھ لندن، نیویارک، ایشیا اور سلور بلٹ کِل زونز کا موازنہ کریں۔"
     ],
     "primaryKeyword": "ict kill zones",
     "status": "published"
@@ -629,8 +629,8 @@
       "ایشین رینج اور لندن اوپن"
     ],
     "description": [
-      "Map Asian Range, CBDR, and Flout boundaries, apply the 20–40 pip filter, linear box multiples, and London Open Judas sweeps.",
-      "ایشین رینج، CBDR اور فلاؤٹ حدود، 20–40 پِپ فلٹر، رینج ملٹی پل اور لندن اوپن جوڈاس سویپ کی تصدیق سمجھیں۔"
+      "Map Asian Range, CBDR, and Flout boundaries, apply the 20–40 pip range filter, linear box multiples, and London Open Judas sweep rules.",
+      "ایشین رینج، CBDR اور فلاؤٹ حدود کی نشان دہی، 20–40 پِپ رینج فلٹر، لینیئر باکس ملٹی پل اور لندن اوپن جوڈاس سویپ کی تصدیق کے اصول سمجھیں۔"
     ],
     "primaryKeyword": "asian range london open",
     "status": "published"
@@ -817,7 +817,7 @@
       "ٹاپ ڈاؤن تجزیہ: تناظر سے عمل تک"
     ],
     "description": [
-      "Connect higher-timeframe context with an intraday observation and entry rule, compare conflicting references and keep bias separate from the entry trigger.",
+      "Connect higher-timeframe context with an intraday observation and entry rule, compare conflicting references and keep bias separate from triggers.",
       "بڑے ٹائم فریم کے تناظر کو انٹراڈے مشاہدے اور انٹری کے اصول سے جوڑیں، متضاد حوالے سمجھیں اور بائس اور ٹرگر کے درمیان واضح فرق رکھیں۔"
     ],
     "primaryKeyword": "ict top down analysis",
@@ -913,7 +913,7 @@
     ],
     "description": [
       "Project linear Fibonacci multiples (-1, -2, -2.5, -4) beyond a manipulation leg or CBDR range, verify anchor orientation and log invalidation.",
-      "مینیپولیشن لیگ یا CBDR رینج سے باہر لینیئر فبوناچی پروجیکشنز (-1، -2، -2.5، -4)، اینکر سمت کی تصدیق اور ساختی منسوخی سیکھیں۔"
+      "مینیپولیشن لیگ یا CBDR رینج سے باہر لینیئر فبوناچی پروجیکشنز (-1، -2، -2.5، -4)، اینکر سمت کی تصدیق اور ساختی منسوخی کے اصول سیکھیں۔"
     ],
     "primaryKeyword": "standard deviation targets trading",
     "status": "published",
@@ -964,7 +964,7 @@
     ],
     "description": [
       "Read COT positioning alongside open interest and seasonal context, account for reporting delays and distinguish a research reference from an entry signal.",
-      "COT پوزیشننگ کو اوپن انٹرسٹ اور موسمی تناظر کے ساتھ پڑھیں، رپورٹ کی تاخیر سمجھیں اور تحقیقی حوالے کو انٹری سگنل سے الگ رکھیں۔"
+      "COT پوزیشننگ کو اوپن انٹرسٹ اور موسمی تناظر کے ساتھ پڑھیں، رپورٹ کی تاخیر سمجھیں اور تحقیقی حوالے کو خودکار انٹری سگنل سے الگ رکھیں۔"
     ],
     "status": "published"
   },
@@ -979,7 +979,7 @@
     ],
     "description": [
       "Compare Treasury yields, sovereign spreads, DXY context, and advanced PD arrays (Breakers, Propulsion, Rejection Blocks) without correlation myths.",
-      "ٹریژری ییلڈز، خودمختار اسپریڈز، DXY تناظر اور جدید PD اریز (بریکر، پروپلشن، ریجیکشن بلاکس) کا بغیر مفروضوں کے موازنہ کریں۔"
+      "امریکی ٹریژری ییلڈز، خودمختار اسپریڈز، DXY تناظر اور جدید PD اریز (بریکر، پروپلشن، ریجیکشن بلاکس) کا بغیر کسی مفروضے کے موازنہ کریں۔"
     ],
     "status": "published",
     "seoTitle": "Intermarket Analysis: Yields, Rates & DXY Guide",
@@ -1031,7 +1031,7 @@
     ],
     "description": [
       "Learn the ICT Silver Bullet model: New York time windows, FVG entries, futures tick values, worked examples, failed setups and rules for standing aside.",
-      "ICT سلور بُلٹ کے نیویارک اوقات، FVG انٹری، فیوچرز ٹکس، عملی مثالیں، ناکام سیٹ اپ اور ٹریڈ سے الگ رہنے کے اصول سمجھیں۔"
+      "ICT سلور بُلٹ کے نیویارک اوقات، FVG انٹری اصول، فیوچرز ٹکس، عملی چارٹ مثالیں، ناکام سیٹ اپ اور ٹریڈ سے الگ رہنے کے قواعد سمجھیں۔"
     ],
     "primaryKeyword": "ict silver bullet",
     "status": "published",
@@ -1067,7 +1067,7 @@
     ],
     "description": [
       "Master the ICT Unicorn Model: verify true Breaker Block swing sweeps, compute Breaker × FVG interval overlap and 50% CE, and spot fake OB setups.",
-      "ICT یونیکورن ماڈل سمجھیں: حقیقی بریکر بلاک سویپ، بریکر × FVG اوورلیپ اور 50% CE نکالیں اور جعلی OB سیٹ اپس سے بچیں۔"
+      "ICT یونیکورن ماڈل سمجھیں: حقیقی بریکر بلاک سویپ، بریکر اور FVG اوورلیپ، 50 فیصد CE انٹری اور جعلی آرڈر بلاک سیٹ اپس سے بچاؤ سیکھیں۔"
     ],
     "primaryKeyword": "unicorn model",
     "status": "published",
@@ -1217,7 +1217,7 @@
       "ہفتہ وار رینج: ایکسپینشن اور ریورسل"
     ],
     "description": [
-      "Study weekly expansion and reversal profiles around declared reference levels, compare competing paths and record the assumptions behind entries and exits.",
+      "Study weekly expansion and reversal profiles around declared reference levels, compare competing paths and log the assumptions behind entries.",
       "مقررہ حوالوں کے گرد ہفتہ وار ایکسپینشن اور ریورسل پروفائلز سمجھیں، متبادل راستے دیکھیں اور انٹری و ایگزٹ کے پیچھے مفروضے درج کریں۔"
     ],
     "status": "published"
@@ -1293,7 +1293,7 @@
     ],
     "description": [
       "Learn trading risk management: calculate per-trade risk, position size across forex, futures, and stocks, drawdown limits, and recovery math.",
-      "ٹریڈنگ رسک مینجمنٹ سیکھیں: فی ٹریڈ رسک، فاریکس، فیوچرز اور اسٹاکس میں پوزیشن سائز، ڈرا ڈاؤن حدود اور ریکوری کا حساب لگائیں۔"
+      "ٹریڈنگ رسک مینجمنٹ سیکھیں: فی ٹریڈ رسک حد، فاریکس، فیوچرز اور اسٹاکس میں پوزیشن سائز، ڈرا ڈاؤن کی حدود اور ریکوری کا حساب لگائیں۔"
     ],
     "primaryKeyword": "trading risk management",
     "status": "published",

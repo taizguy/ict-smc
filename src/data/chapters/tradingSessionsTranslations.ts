@@ -69,7 +69,7 @@ export const tradingSessionsTranslations: Record<string, string> = {
   '11:00 – 14:00 PKT': '11:00 – 14:00 PKT',
   'European morning participation & early range expansion':
     'یورپی صبح کی شرکت اور ابتدائی رینج توسیع',
-  'Forex NY Study (Ep. 8 & 17)': 'فاریکس نیویارک مطالعہ (اقساط 8 اور 17)',
+  'Forex NY Study (07:00–10:00 ET)': 'فاریکس نیویارک مطالعہ (اقساط 8 اور 17)',
   '07:00 – 10:00 ET': '07:00 – 10:00 ET',
   '17:00 – 20:00 PKT': '17:00 – 20:00 PKT',
   '16:00 – 19:00 PKT': '16:00 – 19:00 PKT',
@@ -230,7 +230,7 @@ export const tradingSessionsTranslations: Record<string, string> = {
     'نہیں۔ 09:50 سے 10:10 نیویارک وقت جیسی میکرو ونڈو محض ایک مقررہ مشاہداتی وقفہ ہے۔ گھڑی کا وقفہ پہلے سے طے شدہ الگورتھم حرکت ثابت نہیں کرتا اور نہ فوری ہدف یقینی بناتا ہے؛ سیٹ اپ کو ونڈو کے اندر اور باہر یکساں قواعد سے جانچنا ضروری ہے۔',
   'Why should Forex and Index killzones be kept separate?':
     'فاریکس اور انڈیکس کِل زونز کو الگ کیوں رکھنا چاہیے؟',
-  'Different products respond to different regional liquidity catalysts. Episodes 8 and 17 reference 07:00–10:00 NY local time for Forex, Episode 20 uses 02:00–05:00 for London, and Episode 5 examines index swings around 08:30 and 13:30. Merging them into one universal killzone blurs product-specific catalysts like the 09:30 ET equity cash open.':
+  'Different products respond to different regional liquidity catalysts: Forex studies focus on 07:00–10:00 NY local time and 02:00–05:00 for London, whereas index studies examine swings around 08:30 and 13:30. Merging them into one universal killzone blurs product-specific catalysts like the 09:30 ET equity cash open.':
     'مختلف مصنوعات مختلف علاقائی محرکات پر ردعمل دیتی ہیں۔ اقساط 8 اور 17 فاریکس کے لیے 07:00–10:00، قسط 20 لندن کے لیے 02:00–05:00 اور قسط 5 انڈیکس سوئنگز کے لیے 08:30 و 13:30 دیکھتی ہیں۔ انہیں ایک عالمی کِل زون میں ملانا 09:30 ET ایکویٹی کیش اوپن جیسے مخصوص محرکات کو دھندلا دیتا ہے۔',
   'What should you record in a session-study journal before claiming an edge?':
     'کسی برتری کا دعویٰ کرنے سے پہلے سیشن اسٹڈی جرنل میں کیا درج کرنا چاہیے؟',

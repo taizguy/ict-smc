@@ -237,8 +237,8 @@ export function BslSslScene({ staticOnly = false }: { staticOnly?: boolean }) {
           <rect x="14" y="14" width="692" height="202" rx="10" fill="var(--rr-paper)" stroke="var(--bsl-border)" />
           <line x1="48" y1="64" x2="672" y2="64" stroke="#0284c7" strokeWidth="2.4" strokeDasharray="6 4" />
           <line x1="48" y1="168" x2="672" y2="168" stroke="#e11d48" strokeWidth="2.4" strokeDasharray="6 4" />
-          <text x="56" y="54" fontSize="11" fontWeight="700" fill="#0284c7">BSL Shelf (Above Highs)</text>
-          <text x="56" y="186" fontSize="11" fontWeight="700" fill="#e11d48">SSL Shelf (Below Lows)</text>
+          <text x="56" y="54" fontSize="11" fontWeight="700" fill="#0284c7">{t('BSL Shelf (Above Highs)')}</text>
+          <text x="56" y="186" fontSize="11" fontWeight="700" fill="#e11d48">{t('SSL Shelf (Below Lows)')}</text>
           <path d="M80 124 L190 92 L295 44 L420 120 L565 154" fill="none" stroke="#0284c7" strokeWidth="3" />
         </svg>
       ) : (

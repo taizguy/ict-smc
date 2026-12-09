@@ -22,6 +22,7 @@ import { LessonExtract } from './LessonExtract';
 import { LessonFaq } from './LessonFaq';
 import { SweepHuntVisual, type SweepHuntVisualKind } from './SweepHuntVisual';
 
+import { linkClassForUrl, applyDefaultHighlights } from '../utils/lessonRichText';
 const iconMap: Record<string, React.ComponentType<{ size?: number; 'aria-hidden'?: boolean }>> = {
   compass: Compass,
   'book-open': BookOpen,
@@ -63,11 +64,11 @@ function linkifyText(
   href: (p: string) => string,
   urlCount: Map<string, number>,
   maxLinks = 2,
-): React.ReactNode {
+  usedHighlights?: Set<string>,): React.ReactNode {
   const matches: Array<{ start: number; end: number; url: string; raw: string }> = [];
   for (const [terms, url] of contextTerms) {
     if (url === sweepHuntPath) continue;
-    if ((urlCount.get(url) || 0) >= 2) continue;
+    if ((urlCount.get(url) || 0) >= 1) continue;
     for (const term of terms) {
       const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const rx = new RegExp(`(?<![A-Za-z0-9])${escaped}(?![A-Za-z0-9])`);
@@ -83,36 +84,37 @@ function linkifyText(
   let cursor = 0;
   for (const m of matches) {
     if (picked.length >= maxLinks) break;
-    if (m.start >= cursor && (urlCount.get(m.url) || 0) < 2) {
+    if (m.start >= cursor && (urlCount.get(m.url) || 0) < 1) {
       picked.push(m);
       urlCount.set(m.url, (urlCount.get(m.url) || 0) + 1);
       cursor = m.end;
     }
   }
-  if (!picked.length) return text;
+  if (!picked.length) return usedHighlights ? applyDefaultHighlights(text, usedHighlights) : text;
   const parts: React.ReactNode[] = [];
   let pos = 0;
   picked.forEach((m, i) => {
-    if (m.start > pos) parts.push(text.slice(pos, m.start));
+    if (m.start > pos) parts.push(usedHighlights ? applyDefaultHighlights(text.slice(pos, m.start), usedHighlights) : text.slice(pos, m.start));
     parts.push(
-      <a key={`${m.url}-${i}`} className="fvg-context-link" href={href(m.url)}>
+      <a key={`${m.url}-${i}`} className={`fvg-context-link ${linkClassForUrl(m.url)}`} href={href(m.url)}>
         {m.raw}
       </a>,
     );
     pos = m.end;
   });
-  if (pos < text.length) parts.push(text.slice(pos));
+  if (pos < text.length) parts.push(usedHighlights ? applyDefaultHighlights(text.slice(pos), usedHighlights) : text.slice(pos));
   return <>{parts}</>;
 }
 
 export function SweepHuntContent({ staticOnly = false }: { staticOnly?: boolean }) {
   const { t, href } = useTranslation();
   const urlCount = new Map<string, number>();
+  const usedHighlights = new Set<string>();
 
   const renderBlock = (block: SweepHuntBlock, key: string, allowLinks: boolean) => {
     if (block.type === 'paragraph' && block.text) {
       const txt = t(block.text);
-      return <p key={key}>{allowLinks ? linkifyText(txt, href, urlCount, 2) : txt}</p>;
+      return <p key={key}>{allowLinks ? linkifyText(txt, href, urlCount, 2, usedHighlights) : txt}</p>;
     }
     if (block.type === 'table' && block.rows && block.rows.length > 0) {
       const [header, ...body] = block.rows;
@@ -151,7 +153,7 @@ export function SweepHuntContent({ staticOnly = false }: { staticOnly?: boolean 
         </h2>
         <ul className="sh-list">
           {lesson.takeaways.map((item, idx) => (
-            <li key={idx}>{linkifyText(t(item), href, urlCount, 2)}</li>
+            <li key={idx}>{linkifyText(t(item), href, urlCount, 2, usedHighlights)}</li>
           ))}
         </ul>
       </section>
@@ -175,7 +177,7 @@ export function SweepHuntContent({ staticOnly = false }: { staticOnly?: boolean 
           <ol className="sh-toc-list">
             {lesson.sections.map((sec, idx) => (
               <li key={sec.number}>
-                <a href={`#rr-section-${idx}`}>{t(sec.title)}</a>
+                <a className="rr-inline-link" href={`#rr-section-${idx}`}>{t(sec.title)}</a>
               </li>
             ))}
           </ol>
@@ -213,7 +215,7 @@ export function SweepHuntContent({ staticOnly = false }: { staticOnly?: boolean 
                     className="fvg-faq-card"
                     question={t(faq.question)}
                   >
-                    <p>{linkifyText(t(faq.answer), href, urlCount, 1)}</p>
+                    <p>{linkifyText(t(faq.answer), href, urlCount, 1, usedHighlights)}</p>
                   </LessonFaq>
                 ))}
               </div>

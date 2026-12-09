@@ -3,7 +3,7 @@ import type { TextbookChapter } from '../../types';
 export const chapter43: TextbookChapter = {
   id: 43,
   slug: 'core-content-month-7-short-term-trading-and-market-maker-templates',
-  title: 'ICT Core Content Month 7: Short-Term Trading & Market Maker Manipulation Templates',
+  title: 'Short-Term Trading & Market Maker Manipulation Templates',
   part: 'Part XI - ICT Mentorship Core Content Master Curriculum',
   level: 3,
   quote: 'The Market Maker Buy and Sell Models are universal geometric templates. Once you recognize the Smart Money Reversal, every stage of the expansion curve unfolds with mathematical predictability.',

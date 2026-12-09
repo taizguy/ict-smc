@@ -1,7 +1,7 @@
 {
   "/learn/fair-value-gaps-fvg-and-consequent-encroachment/": {
     "en": "Learn bullish and bearish FVGs with animated candle examples. Draw wick boundaries, calculate CE and compare reactions, failures and unfilled entries.",
-    "ur": "متحرک کینڈل مثالوں سے Bullish اور Bearish FVG سیکھیں۔ وِک حدیں، CE، ردعمل، ناکامی اور نامکمل انٹری کا موازنہ کریں۔"
+    "ur": "فیئر ویلیو گیپ (FVG) کی تعریف، تین کینڈل تشکیل، 50 فیصد CE اور اِنورژن (IFVG) سمجھیں؛ بلش و بیئرش مثالیں اور عام غلطیاں بھی دیکھیں۔"
   },
   "/learn/what-actually-moves-price/": {
     "en": "Understand price formation with a worked order-book example. Separate trades, quotes and average fills from claims about institutional intent.",
@@ -17,7 +17,7 @@
   },
   "/learn/liquidity-the-most-misunderstood-word-in-trading/": {
     "en": "Distinguish liquidity in execution from presumed stop pools on a chart. Compare a move beyond prior highs with a continuation counterexample.",
-    "ur": "عمل درآمد کی Liquidity اور چارٹ کے مفروضہ Stop Pools میں فرق کریں۔ پہلے ہائیز سے آگے حرکت اور جاری رہنے والی مخالف مثال کا موازنہ کریں۔"
+    "ur": "ٹریڈنگ میں لیکویڈیٹی موجودہ قیمت کے قریب آرڈر کی تکمیل کی آسانی ہے۔ اسپریڈ، آرڈر بک کی گہرائی، سلپیج اور چارٹ لیکویڈیٹی کا فرق سمجھیں۔"
   },
   "/learn/what-is-a-swing-the-atom-of-structure/": {
     "en": "Identify swing highs and lows using a stated three-candle rule. Compare equal highs and learn when a swing becomes visible without hindsight.",
@@ -493,7 +493,7 @@
   },
   "/learn/breaker-blocks-trading-failed-order-blocks/": {
     "en": "Learn bullish & bearish breaker blocks, A-B-C-D sweep flips, mitigation vs. order blocks, Unicorn FVG overlaps, OHLC rules, and invalidation.",
-    "ur": "بُلش اور بیئرش بریکر بلاکس، A-B-C-D سویپ فلپ، مٹیگیشن بمقابلہ آرڈر بلاکس، یونیکارن FVG اوورلیپ، OHLC اصول اور منسوخی سیکھیں۔"
+    "ur": "بُلش اور بیئرش بریکر بلاکس، سویپ فلپ، مٹیگیشن بمقابلہ آرڈر بلاکس، یونیکارن FVG اوورلیپ، OHLC اصول اور ساختی منسوخی کی حدود سیکھیں۔"
   },
   "/": {
     "en": "Free ICT & Smart Money Concepts course: 90 chapters, interactive chart labs, FVG, order blocks and liquidity. English & Urdu.",

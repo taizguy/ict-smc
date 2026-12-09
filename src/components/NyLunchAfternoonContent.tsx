@@ -34,6 +34,7 @@ import {
 } from './NyLunchAfternoonVisual';
 import { NyLunchAfternoonScene } from './NyLunchAfternoonScene';
 
+import { renderLessonRichText, linkClassForUrl, applyDefaultHighlights } from '../utils/lessonRichText';
 const ICONS: Record<
   string,
   React.ComponentType<{ size?: number; 'aria-hidden'?: boolean | 'true' | 'false' }>
@@ -67,28 +68,15 @@ const CONTEXT_LINKS: Array<[string[], string]> = [
 function renderRichText(
   text: string,
   href: (p: string) => string,
-  linkedUrls: Set<string>,
-): React.ReactNode {
-  for (const [terms, url] of CONTEXT_LINKS) {
-    if (url === nyLunchAfternoonPath || linkedUrls.has(url)) continue;
-    for (const term of terms) {
-      const idx = text.indexOf(term);
-      if (idx >= 0 && idx <= text.length - term.length) {
-        const prevChar = idx > 0 ? text[idx - 1] : ' ';
-        const nextChar = text[idx + term.length] || ' ';
-        if (/[a-zA-Z0-9]/.test(prevChar) || /[a-zA-Z0-9]/.test(nextChar)) continue;
-        linkedUrls.add(url);
-        return (
-          <>
-            {text.slice(0, idx)}
-            <a href={href(url)}>{term}</a>
-            {text.slice(idx + term.length)}
-          </>
-        );
-      }
-    }
-  }
-  return text;
+  usedUrls: Set<string>,
+  usedHighlights: Set<string>,
+) {
+  return renderLessonRichText(text, {
+    href,
+    usedUrls,
+    usedHighlights,
+    links: CONTEXT_LINKS.map(([terms, url]) => ({ terms, url })),
+  });
 }
 
 export const NyLunchAfternoonContent: React.FC<{ staticOnly?: boolean }> = ({
@@ -96,13 +84,14 @@ export const NyLunchAfternoonContent: React.FC<{ staticOnly?: boolean }> = ({
 }) => {
   const { t, href, locale } = useTranslation();
   const linkedUrls = new Set<string>();
+  const usedHighlights = new Set<string>();
 
   const renderBlock = (b: NyLunchAfternoonBlock, idx: number) => {
     if (b.type === 'paragraph' && b.text) {
       const translated = t(b.text);
       return (
         <p key={idx}>
-          {locale === 'en' ? renderRichText(translated, href, linkedUrls) : translated}
+          {locale === 'en' ? renderRichText(translated, href, linkedUrls, usedHighlights) : applyDefaultHighlights(translated, usedHighlights, true)}
         </p>
       );
     }
@@ -164,7 +153,7 @@ export const NyLunchAfternoonContent: React.FC<{ staticOnly?: boolean }> = ({
             const anchorId = s.anchorId || `rr-section-${i}`;
             return (
               <li key={s.number}>
-                <a href={`#${anchorId}`}>
+                <a className="rr-inline-link" href={`#${anchorId}`}>
                   {s.omitNumber ? t(s.title) : `${s.number}. ${t(s.title)}`}
                 </a>
               </li>
@@ -221,6 +210,8 @@ export const NyLunchAfternoonContent: React.FC<{ staticOnly?: boolean }> = ({
 
 export const NyLunchAfternoonRelatedLinks: React.FC = () => {
   const { t, href } = useTranslation();
+  const usedUrls = new Set<string>();
+  const usedHighlights = new Set<string>();
   const links = [
     {
       title: 'Previous: Asian Range and London Open Sessions',
@@ -256,7 +247,7 @@ export const NyLunchAfternoonRelatedLinks: React.FC = () => {
       <ul>
         {links.map((item) => (
           <li key={item.path}>
-            <a href={href(item.path)}>
+            <a className={linkClassForUrl(item.path)} href={href(item.path)}>
               <span>{t(item.title)}</span>
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>

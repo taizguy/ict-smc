@@ -128,7 +128,7 @@ export const breadButterQuizzes: Omit<ChapterQuizQuestion, 'id'>[] = [
   },
   {
     question:
-      'How does the Month 9 "20 Pips Per Day" concept treat a 20-pip objective across trading days and different markets?',
+      'How does a modest 20-pip intraday objective apply across different trading days and markets?',
     options: [
       'As an illustrative modest intraday slice on qualified Forex sessions—not a daily income schedule and not mechanically interchangeable with MNQ or MES futures handles.',
       'As a strict daily quota requiring you to keep trading until you collect 20 pips every calendar day.',

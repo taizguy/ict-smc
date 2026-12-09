@@ -32,6 +32,7 @@ import {
 import { useTranslation } from '../i18n/TranslationProvider';
 import { LessonExtract } from './LessonExtract';
 import { LessonFaq } from './LessonFaq';
+import { applyDefaultHighlights } from '../utils/lessonRichText';
 import { Model2022Visual, type Model2022VisualKind } from './Model2022Visual';
 
 const iconMap: Record<string, React.ComponentType<{ size?: number; 'aria-hidden'?: boolean }>> = {
@@ -138,7 +139,7 @@ export function Model2022Content({ staticOnly = false }: { staticOnly?: boolean 
     const text = t(source);
     const candidates = contextTerms
       .flatMap(([names, url]) => {
-        if (url === model2022Path || (linkedCounts.get(url) ?? 0) >= 2) return [];
+        if (url === model2022Path || (linkedCounts.get(url) ?? 0) >= 1) return [];
         return names.flatMap((name) => {
           const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
           const match = new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'iu').exec(text);
@@ -158,13 +159,13 @@ export function Model2022Content({ staticOnly = false }: { staticOnly?: boolean 
 
     const applyMark = (val: string) => {
       const m = highlightPhrases.find((p) => !marked.has(p) && val.includes(p));
-      if (!m) return val;
+      if (!m) return applyDefaultHighlights(val, marked, true);
       marked.add(m);
       const idx = val.indexOf(m);
       return (
         <>
           {val.slice(0, idx)}
-          <mark className={`fvg-mark fvg-mark-${marked.size % 3}`}>{m}</mark>
+          <mark className={`fvg-mark fvg-mark-${marked.size % 3} hl-key`}>{m}</mark>
           {val.slice(idx + m.length)}
         </>
       );
@@ -301,7 +302,7 @@ export function Model2022Content({ staticOnly = false }: { staticOnly?: boolean 
           <ol>
             {lesson.sections.map((s, idx) => (
               <li key={s.number}>
-                <a href={`#rr-section-${idx}`}>{t(s.title)}</a>
+                <a className="rr-inline-link" href={`#rr-section-${idx}`}>{t(s.title)}</a>
               </li>
             ))}
           </ol>
@@ -401,7 +402,7 @@ export function Model2022Content({ staticOnly = false }: { staticOnly?: boolean 
                 <ul>
                   {model2022Sources.map((src) => (
                     <li key={src.url}>
-                      <a href={src.url} rel="noopener noreferrer" target="_blank">
+                      <a className="rr-inline-link rr-link-ext" href={src.url} rel="noopener noreferrer" target="_blank">
                         {t(src.title)}
                       </a>
                       <span> — {t(src.scope)}</span>

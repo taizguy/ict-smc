@@ -1,6 +1,6 @@
 export const displacementTranslations: Record<string, string> = {
   'Displacement Candles: How Price Moves': 'ڈسپلیسمنٹ کینڈلز: قیمت کی حرکت کیسے بنتی ہے',
-  'Connect candle formation to transactions, distinguish displacement from a lazy swing break or retail momentum candle, and measure body ratio, FVG creation, and Episode 3 close rules.':
+  'Connect candle formation to transactions, distinguish displacement from a lazy swing break or retail momentum candle, and measure body ratio, FVG creation, and ابتدائی کراسنگ اصول close rules.':
     'کینڈل کی تشکیل کو سودوں سے جوڑیں، ڈسپلیسمنٹ اور عام مومینٹم کینڈل یا سست سوئنگ بریک کا فرق سمجھیں، اور باڈی تناسب و FVG کی پیمائش کریں۔',
   'A displacement candle is a relatively strong, one-sided directional expansion—typically featuring a dominant candle body, minimal opposing wicks, and an aggressive range expansion compared to recent candles—that often leaves behind a Fair Value Gap (FVG) and confirms commitment behind a Market Structure Shift (MSS).':
     'ڈسپلیسمنٹ کینڈل ایک مضبوط یک سمتی پھیلاؤ ہے—جس میں عموماً بڑی باڈی، چھوٹی وِکس اور حالیہ کینڈلز کے مقابلے میں تیز رینج توسیع ہوتی ہے—جو اکثر فیئر ویلیو گیپ (FVG) چھوڑتی اور مارکیٹ اسٹرکچر شفٹ (MSS) کی تصدیق کرتی ہے۔',
@@ -12,7 +12,7 @@ export const displacementTranslations: Record<string, string> = {
     'کینڈل کسی متعین وقفے اور فیڈ پر اوپن، ہائی، لو اور کلوز ریکارڈ کرتی ہے۔ اس کی باڈی اوپن سے کلوز تک ہوتی ہے اور وِکس بقیہ انتہا دکھاتی ہیں۔ یہ چار قدریں یہ نہیں دکھاتیں کہ زیادہ والیوم کہاں ٹریڈ ہوا یا کون شریک تھا۔',
   'Check whether the chart uses trades, bids, asks or another price series. Two feeds or session boundaries can produce different candles without either candle proving manipulation.':
     'جانچیں کہ چارٹ ٹریڈز، بِڈز یا آسکس استعمال کرتا ہے۔ دو فیڈز یا سیشن حدود مختلف کینڈلز بنا سکتی ہیں بغیر کسی مینیپولیشن کے۔',
-  'A wick crossing a level and a body close beyond it are different observations. Choose the rule required by the particular lesson. The reviewed 2022 Episode 3 discussion does not require a universal body-close rule for every initial structure crossing.':
+  'A wick crossing a level and a body close beyond it are different observations. Choose the rule required by the particular study model; initial structure crossings do not universally require a candle-body close.':
     'کسی سطح سے وِک کا گزرنا اور باڈی کا اس سے باہر کلوز ہونا دو مختلف مشاہدات ہیں۔ جائزہ شدہ 2022 ایپی سوڈ 3 ہر ابتدائی کراسنگ کے لیے لازمی باڈی کلوز اصول مقرر نہیں کرتا۔',
   'A wick is not automatically a false move, and a body close is not proof of genuine institutional intent. Record the initial crossing and later candle completion separately rather than deciding which one counted after seeing the outcome.':
     'وِک خودکار طور پر جھوٹی حرکت نہیں، اور باڈی کلوز حقیقی ادارہ جاتی نیت کا ثبوت نہیں۔ نتیجہ دیکھنے کے بعد فیصلہ کرنے کے بجائے ابتدائی کراسنگ اور کینڈل کی تکمیل الگ الگ درج کریں۔',
@@ -92,7 +92,7 @@ export const displacementTranslations: Record<string, string> = {
   'Long upper/lower shadows': 'لمبی اوپری/نچلی وِکس',
   'Heavy two-sided rejection': 'دونوں طرف سے شدید ریجیکشن',
   'Weak structural conviction': 'کمزور اسٹرکچرل یقین',
-  'Wick Crossing vs. Body Close (Episode 3 Nuance)': 'وِک کراسنگ بمقابلہ باڈی کلوز (ایپی سوڈ 3)',
+  'Wick Crossing vs. Body Close Nuance': 'وِک کراسنگ بمقابلہ باڈی کلوز کا فرق',
   'Wick crossing vs body close': 'وِک کراسنگ بمقابلہ باڈی کلوز',
   'Prior Swing Reference Level': 'پچھلی سوئنگ حوالہ سطح',
   'Wick-Only Crossing': 'صرف وِک کراسنگ',

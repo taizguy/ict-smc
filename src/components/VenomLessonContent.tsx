@@ -31,6 +31,7 @@ import {
 import { useTranslation } from '../i18n/TranslationProvider';
 import { LessonExtract } from './LessonExtract';
 import { LessonFaq } from './LessonFaq';
+import { applyDefaultHighlights } from '../utils/lessonRichText';
 import { VenomVisual } from './VenomVisual';
 
 const iconMap: Record<
@@ -128,13 +129,13 @@ function renderRichParagraph(
         return (
           <React.Fragment key={idx}>
             {part.slice(0, pIdx)}
-            <mark className="vm-mark">{phrase}</mark>
+            <mark className="vm-mark hl-key">{phrase}</mark>
             {part.slice(pIdx + phrase.length)}
           </React.Fragment>
         );
       }
     }
-    return <React.Fragment key={idx}>{part}</React.Fragment>;
+    return <React.Fragment key={idx}>{applyDefaultHighlights(part, undefined, true)}</React.Fragment>;
   });
 }
 
@@ -156,7 +157,7 @@ export const VenomLessonContent: React.FC<{ staticOnly?: boolean }> = ({ staticO
               const isFaq = Boolean(sec.faqs && sec.faqs.length > 0);
               return (
                 <li key={sec.anchor}>
-                  <a href={isFaq ? '#venom-model-faq' : `#rr-section-${idx}`}>
+                  <a className="rr-inline-link" href={isFaq ? '#venom-model-faq' : `#rr-section-${idx}`}>
                     <span className="vm-toc-index vm-num">{String(sec.number).padStart(2, '0')}</span>
                     <span>{t(sec.title)}</span>
                   </a>

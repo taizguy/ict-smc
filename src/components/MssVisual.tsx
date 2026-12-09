@@ -249,13 +249,13 @@ export function MssVisual({
         <div className="mss-figure-head">
           <span className="mss-head-title">
             <BookOpen size={16} aria-hidden="true" />
-            <span>{t('Episode 6 Close Preference vs. Episode 3 Crossing')}</span>
+            <span>{t('Close Preference vs. Initial Crossing Rule')}</span>
           </span>
         </div>
-        <svg viewBox="0 0 720 150" className="mss-svg" role="img" aria-label={t('Episode 6 Close Preference vs. Episode 3 Crossing')}>
+        <svg viewBox="0 0 720 150" className="mss-svg" role="img" aria-label={t('Close Preference vs. Initial Crossing Rule')}>
           <rect x="12" y="12" width="696" height="126" rx="10" fill="var(--rr-paper)" stroke="var(--mss-border)" />
-          <text x="40" y="64" fontSize="11.5" fontWeight="700" fill="#2563eb">Ep 6: Prefers clear close beyond reference with quick displacement</text>
-          <text x="40" y="102" fontSize="11.5" fontWeight="700" fill="#059669">Ep 3: Initial crossing need not close above; waits for FVG completion</text>
+          <text x="40" y="64" fontSize="11.5" fontWeight="700" fill="#2563eb">{t('Close-preferred rule: clear close beyond reference with quick displacement')}</text>
+          <text x="40" y="102" fontSize="11.5" fontWeight="700" fill="#059669">{t('Crossing-first rule: initial break need not close above; waits for FVG completion')}</text>
         </svg>
       </figure>
     );

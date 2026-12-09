@@ -93,6 +93,7 @@ function RdrbFallbackChart({
   count: number;
   scenario: RdrbCinemaScenario;
 }) {
+  const { t } = useTranslation();
   const isBear = scenario === 'bearish-bpr';
   const lo = isBear ? 1.0808 : scenario === 'bpr-invalidation' ? 20416 : 20414;
   const hi = isBear ? 1.0888 : scenario === 'bpr-invalidation' ? 20476 : 20500;
@@ -130,7 +131,7 @@ function RdrbFallbackChart({
           </text>
           <line x1={230} y1={scaleY(farEdge)} x2={619} y2={scaleY(farEdge)} stroke="var(--rdrb-ask)" strokeWidth={1.4} strokeDasharray="4 3" />
           <text x={626} y={scaleY(farEdge) + 4} fontSize={10} fontWeight={600} fill="var(--rdrb-ask)">
-            Far ({isBear ? '1.0862' : '20,440'})
+            {t('Far Edge')} ({isBear ? '1.0862' : '20,440'})
           </text>
         </>
       )}
@@ -195,12 +196,12 @@ function ComicIntro({ staticOnly }: { staticOnly: boolean }) {
           <rect x={8} y={10} width={362} height={258} rx={10} fill="var(--rdrb-ask-soft)" stroke="var(--rdrb-ask)" strokeOpacity={0.35} />
           <text x={24} y={35} fontSize={12} fontWeight={700} fill="var(--rdrb-ask)">
             {step === 0
-              ? 'Leg 1 Drops: 20,470 -> 20,426 (SIBI 20,440–20,460)'
+              ? t('Leg 1 Drops: 20,470 -> 20,426 (SIBI 20,440–20,460)')
               : step === 1
-                ? 'Trader A Places Blind Sell at 20,450'
+                ? t('Trader A Places Blind Sell at 20,450')
                 : step === 2
-                  ? 'Bullish Counter-Displacement Slices Up'
-                  : 'Single-Gap Seller Stopped Out!'}
+                  ? t('Bullish Counter-Displacement Slices Up')
+                  : t('Single-Gap Seller Stopped Out!')}
           </text>
           <rect x={28} y={76} width={322} height={38} rx={4} fill="var(--rdrb-copper-soft)" stroke="var(--rdrb-copper)" strokeDasharray="3 3" />
           <text x={245} y={99} fontSize={10} fill="var(--rdrb-copper)" fontWeight={600}>SIBI 20,440–20,460</text>
@@ -223,21 +224,21 @@ function ComicIntro({ staticOnly }: { staticOnly: boolean }) {
           </g>
           <rect x={115} y={184} width={235} height={36} rx={8} fill="var(--rdrb-paper)" stroke="var(--rdrb-ask)" />
           <text x={232} y={206} textAnchor="middle" fontSize={11} fontWeight={600} fill="var(--rdrb-ink)">
-            {step <= 1 ? 'Blind Short 20,450!' : 'BPR Flipped Bullish!'}
+            {step <= 1 ? t('Blind Short 20,450!') : t('BPR Flipped Bullish!')}
           </text>
           <text x={115} y={244} fontSize={10.5} fontWeight={600} fill="var(--rdrb-ask)">
-            Ignored SSL sweep &amp; Leg 2 BISI
+            {t('Ignored SSL sweep & Leg 2 BISI')}
           </text>
 
           <rect x={390} y={10} width={362} height={258} rx={10} fill="var(--rdrb-accent-soft)" stroke="var(--rdrb-accent)" strokeOpacity={0.35} />
           <text x={406} y={35} fontSize={12} fontWeight={700} fill="var(--rdrb-accent)">
             {step === 0
-              ? 'Waits After SIBI Forms'
+              ? t('Waits After SIBI Forms')
               : step === 1
-                ? 'Spots SSL Sweep (20,418) + Counter BISI'
+                ? t('Spots SSL Sweep (20,418) + Counter BISI')
                 : step === 2
-                  ? 'Boxes Overlap Core: 20,440–20,454'
-                  : 'Enters 50% Midpoint (20,447) -> 20,489'}
+                  ? t('Boxes Overlap Core: 20,440–20,454')
+                  : t('Enters 50% Midpoint (20,447) -> 20,489')}
           </text>
           <rect x={410} y={76} width={322} height={38} rx={4} fill="var(--rdrb-copper-soft)" stroke="var(--rdrb-copper)" strokeDasharray="3 3" />
           {step >= 2 && (
@@ -268,7 +269,7 @@ function ComicIntro({ staticOnly }: { staticOnly: boolean }) {
           </g>
           <rect x={496} y={184} width={235} height={36} rx={8} fill="var(--rdrb-paper)" stroke="var(--rdrb-accent)" />
           <text x={614} y={206} textAnchor="middle" fontSize={11} fontWeight={600} fill="var(--rdrb-ink)">
-            {step <= 1 ? 'Measure both legs first' : '50% BPR = 20,447'}
+            {step <= 1 ? t('Measure both legs first') : '50% BPR = 20,447'}
           </text>
           <text x={496} y={244} fontSize={10.5} fontWeight={600} fill="var(--rdrb-accent)">
             {t('Calm two-sided plan with fixed far-edge stop')}
@@ -602,7 +603,7 @@ function BprCalculator({ staticOnly }: { staticOnly: boolean }) {
             </>
           ) : (
             <text x={575} y={128} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--rdrb-ask)">
-              {bpr.touchOnly ? 'Touch-Point Kiss: 0.00 Span (No BPR Zone)' : 'No Intersection: Separate Sequential Gaps'}
+              {bpr.touchOnly ? t('Touch-Point Kiss: 0.00 Span (No BPR Zone)') : t('No Intersection: Separate Sequential Gaps')}
             </text>
           )}
         </svg>
@@ -650,7 +651,7 @@ function BprVsIfvgComparison() {
           {/* Panel 1: True BPR */}
           <rect x={10} y={12} width={236} height={224} rx={10} fill="var(--rdrb-fill)" stroke="var(--rdrb-accent)" />
           <text x={128} y={36} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--rdrb-accent)">
-            1. True BPR Overlap
+            {t('1. True BPR Overlap')}
           </text>
           <rect x={40} y={64} width={95} height={74} fill="var(--rdrb-copper-soft)" stroke="var(--rdrb-copper)" strokeDasharray="3 3" />
           <rect x={105} y={96} width={105} height={76} fill="var(--rdrb-cobalt-soft)" stroke="var(--rdrb-cobalt)" strokeDasharray="3 3" />
@@ -660,29 +661,29 @@ function BprVsIfvgComparison() {
             max(L1,L2) &lt; min(H1,H2)
           </text>
           <text x={128} y={218} textAnchor="middle" fontSize={10} fontWeight={600} fill="var(--rdrb-accent)">
-            2 opposing FVGs intersect
+            {t('2 opposing FVGs intersect')}
           </text>
 
           {/* Panel 2: Sequential Rebalance */}
           <rect x={262} y={12} width={236} height={224} rx={10} fill="var(--rdrb-fill)" stroke="var(--rdrb-line)" />
           <text x={380} y={36} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--rdrb-copper)">
-            2. Sequential Non-Overlap
+            {t('2. Sequential Non-Overlap')}
           </text>
           <rect x={288} y={56} width={120} height={48} fill="var(--rdrb-copper-soft)" stroke="var(--rdrb-copper)" />
           <rect x={360} y={128} width={112} height={48} fill="var(--rdrb-cobalt-soft)" stroke="var(--rdrb-cobalt)" />
           <path d="M 380 104 L 380 128" stroke="var(--rdrb-ask)" strokeWidth={1.8} strokeDasharray="3 3" />
-          <text x={380} y={120} textAnchor="middle" fontSize={9.5} fontWeight={700} fill="var(--rdrb-ask)">EMPTY GAP SEPARATION</text>
+          <text x={380} y={120} textAnchor="middle" fontSize={9.5} fontWeight={700} fill="var(--rdrb-ask)">{t('EMPTY GAP SEPARATION')}</text>
           <text x={380} y={200} textAnchor="middle" fontSize={10.5} fill="var(--rdrb-ink)">
             max(L1,L2) &gt; min(H1,H2)
           </text>
           <text x={380} y={218} textAnchor="middle" fontSize={10} fontWeight={600} fill="var(--rdrb-ask)">
-            Zero shared BPR slice
+            {t('Zero shared BPR slice')}
           </text>
 
           {/* Panel 3: Single IFVG */}
           <rect x={514} y={12} width={236} height={224} rx={10} fill="var(--rdrb-fill)" stroke="var(--rdrb-cobalt)" />
           <text x={632} y={36} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--rdrb-cobalt)">
-            3. Single Inverse FVG (IFVG)
+            {t('3. Single Inverse FVG (IFVG)')}
           </text>
           <rect x={540} y={90} width={180} height={54} fill="var(--rdrb-cobalt-soft)" stroke="var(--rdrb-cobalt)" strokeDasharray="4 3" />
           <path d="M 552 152 L 575 128 L 598 112 L 622 96 L 646 70" fill="none" stroke="var(--rdrb-ink)" strokeWidth={2.3} />
@@ -690,10 +691,10 @@ function BprVsIfvgComparison() {
             <rect key={cx} x={cx} y={124 - i * 14} width={11} height={18} rx={2} fill="var(--rdrb-accent)" />
           ))}
           <text x={632} y={200} textAnchor="middle" fontSize={10.5} fill="var(--rdrb-ink)">
-            Slow close across 1 FVG
+            {t('Slow close across 1 FVG')}
           </text>
           <text x={632} y={218} textAnchor="middle" fontSize={10} fontWeight={600} fill="var(--rdrb-cobalt)">
-            Only 1 gap — no opposing FVG
+            {t('Only 1 gap — no opposing FVG')}
           </text>
         </svg>
       </div>
@@ -734,21 +735,21 @@ function RdrbVisitExplorer({ staticOnly }: { staticOnly: boolean }) {
         <svg viewBox="0 0 760 220" className="rdrb-svg" role="img" aria-label={t('RDRB Multi-Visit Redelivery Explorer')}>
           <rect x={44} y={110} width={670} height={46} rx={4} fill="var(--rdrb-accent-soft)" stroke="var(--rdrb-accent)" />
           <line x1={44} y1={133} x2={714} y2={133} stroke="var(--rdrb-accent)" strokeDasharray="4 4" strokeWidth={1.6} />
-          <text x={54} y={126} fontSize={10.5} fontWeight={700} fill="var(--rdrb-accent)">BPR Band (Near Edge 20,454 / 50% = 20,447)</text>
+          <text x={54} y={126} fontSize={10.5} fontWeight={700} fill="var(--rdrb-accent)">{t('BPR Band (Near Edge 20,454 / 50% = 20,447)')}</text>
           <line x1={44} y1={156} x2={714} y2={156} stroke="var(--rdrb-ask)" strokeWidth={1.5} strokeDasharray="5 3" />
-          <text x={54} y={171} fontSize={10} fontWeight={600} fill="var(--rdrb-ask)">Far Edge Invalidation (20,440)</text>
+          <text x={54} y={171} fontSize={10} fontWeight={600} fill="var(--rdrb-ask)">{t('Far Edge Invalidation (20,440)')}</text>
 
           {mode === 'valid-rdrb' && (
             <>
               <path d="M 70 175 L 155 78 L 245 124 L 365 56 L 470 133 L 660 26" fill="none" stroke="var(--rdrb-accent)" strokeWidth={2.8} />
               <circle cx={155} cy={78} r={5} fill="var(--rdrb-cobalt)" />
-              <text x={155} y={66} textAnchor="middle" fontSize={10.5} fontWeight={700}>Visit 0 (BPR Formed)</text>
+              <text x={155} y={66} textAnchor="middle" fontSize={10.5} fontWeight={700}>{t('Visit 0 (BPR Formed)')}</text>
               <circle cx={245} cy={124} r={6} fill="var(--rdrb-copper)" />
-              <text x={245} y={194} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="var(--rdrb-copper)">Visit 1 Initial Reaction</text>
+              <text x={245} y={194} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="var(--rdrb-copper)">{t('Visit 1 Initial Reaction')}</text>
               <circle cx={365} cy={56} r={5.5} fill="var(--rdrb-accent)" />
-              <text x={365} y={42} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="var(--rdrb-accent)">Interim Swing Cleared</text>
+              <text x={365} y={42} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="var(--rdrb-accent)">{t('Interim Swing Cleared')}</text>
               <circle cx={470} cy={133} r={7} fill="var(--rdrb-accent)" />
-              <text x={470} y={194} textAnchor="middle" fontSize={11} fontWeight={700} fill="var(--rdrb-accent)">Visit 2 (RDRB Redelivery)</text>
+              <text x={470} y={194} textAnchor="middle" fontSize={11} fontWeight={700} fill="var(--rdrb-accent)">{t('Visit 2 (RDRB Redelivery)')}</text>
             </>
           )}
 
@@ -756,7 +757,7 @@ function RdrbVisitExplorer({ staticOnly }: { staticOnly: boolean }) {
             <>
               <path d="M 70 175 L 160 78 L 240 128 L 295 118 L 350 138 L 415 116 L 475 135 L 555 122" fill="none" stroke="var(--rdrb-copper)" strokeWidth={2.6} />
               <text x={380} y={56} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--rdrb-copper)">
-                Never cleared an interim swing outside near edge = STILL Visit 1 Chop!
+                {t('Never cleared an interim swing outside near edge = STILL Visit 1 Chop!')}
               </text>
             </>
           )}
@@ -766,7 +767,7 @@ function RdrbVisitExplorer({ staticOnly }: { staticOnly: boolean }) {
               <path d="M 70 175 L 155 78 L 245 124 L 330 88 L 420 144 L 495 186 L 610 202" fill="none" stroke="var(--rdrb-ask)" strokeWidth={2.8} />
               <circle cx={495} cy={186} r={6.5} fill="var(--rdrb-ask)" />
               <text x={505} y={198} fontSize={11} fontWeight={700} fill="var(--rdrb-ask)">
-                Clean body close &lt; 20,440: Record as failed zone in sample!
+                {t('Clean body close < 20,440: Record as failed zone in sample!')}
               </text>
             </>
           )}
@@ -808,22 +809,22 @@ function EnigmaDissectionLab({ staticOnly }: { staticOnly: boolean }) {
           {/* 3-candle Enigma FVG + adjacent VI */}
           <line x1={115} y1={134} x2={115} y2={194} stroke="var(--rdrb-accent)" strokeWidth={2.2} />
           <rect x={101} y={146} width={28} height={36} rx={2} fill="var(--rdrb-accent)" />
-          <text x={115} y={209} textAnchor="middle" fontSize={10}>C1 Wick 104.00</text>
+          <text x={115} y={209} textAnchor="middle" fontSize={10}>{t('C1 Wick 104.00')}</text>
 
           <line x1={195} y1={42} x2={195} y2={166} stroke="var(--rdrb-accent)" strokeWidth={2.2} />
           <rect x={181} y={58} width={28} height={96} rx={2} fill="var(--rdrb-accent)" />
-          <text x={195} y={209} textAnchor="middle" fontSize={10}>C2 Open 100.00</text>
+          <text x={195} y={209} textAnchor="middle" fontSize={10}>{t('C2 Open 100.00')}</text>
 
           <line x1={275} y1={34} x2={275} y2={88} stroke="var(--rdrb-accent)" strokeWidth={2.2} />
           <rect x={261} y={48} width={28} height={32} rx={2} fill="var(--rdrb-accent)" />
-          <text x={275} y={102} textAnchor="middle" fontSize={10}>C3 Body Seam 107.75 vs Wick 108.00</text>
+          <text x={275} y={102} textAnchor="middle" fontSize={10}>{t('C3 Body Seam 107.75 vs Wick 108.00')}</text>
 
           <rect x={140} y={88} width={160} height={46} fill="var(--rdrb-accent-soft)" stroke="var(--rdrb-accent)" strokeDasharray="3 3" />
           <text x={220} y={115} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="var(--rdrb-accent)">FVG 104.00–108.00</text>
 
           {/* Horizontal Projection Lines */}
           <line x1={340} y1={182} x2={720} y2={182} stroke="var(--rdrb-ink)" strokeWidth={1.6} />
-          <text x={350} y={175} fontSize={10.5} fontWeight={600}>Origin Open: 100.00</text>
+          <text x={350} y={175} fontSize={10.5} fontWeight={600}>{t('Origin Open')}: 100.00</text>
 
           <line
             x1={340}
@@ -835,7 +836,7 @@ function EnigmaDissectionLab({ staticOnly }: { staticOnly: boolean }) {
             strokeDasharray="4 3"
           />
           <text x={350} y={anchorMode === 'wick' ? 69 : 98} fontSize={10.5} fontWeight={700} fill="var(--rdrb-copper)">
-            Selected Endpoint: {proj.endpoint.toFixed(2)} (Leg = {proj.legLength.toFixed(2)} pts)
+            {t('Selected Endpoint')}: {proj.endpoint.toFixed(2)} ({t('Leg')} = {proj.legLength.toFixed(2)})
           </text>
 
           <line
@@ -847,7 +848,7 @@ function EnigmaDissectionLab({ staticOnly }: { staticOnly: boolean }) {
             strokeWidth={2.4}
           />
           <text x={350} y={anchorMode === 'wick' ? 24 : 34} fontSize={11.5} fontWeight={700} fill="var(--rdrb-cobalt)">
-            1.25x Projection Target = {proj.target.toFixed(4)} ({anchorMode === 'wick' ? '110.00' : '109.75 tick-rounded'})
+            {t('1.25x Projection Target')} = {proj.target.toFixed(4)}
           </text>
         </svg>
       </div>
@@ -918,7 +919,7 @@ function BprConfluenceEvaluator({ staticOnly }: { staticOnly: boolean }) {
                   stroke={active ? 'var(--rdrb-accent)' : 'var(--rdrb-ask)'}
                 />
                 <text x={x0 + 68} y={44} textAnchor="middle" fontSize={11} fontWeight={700} fill={active ? 'var(--rdrb-accent)' : 'var(--rdrb-ask)'}>
-                  Gate {i + 1}: {active ? 'PASS' : 'FAIL'}
+                  {t('Gate')} {i + 1}: {active ? t('PASS') : t('FAIL')}
                 </text>
                 <text x={x0 + 68} y={66} textAnchor="middle" fontSize={10} fill="var(--rdrb-ink)">
                   {g.key.toUpperCase()}
@@ -974,12 +975,12 @@ function MtfNestedMatrix({ staticOnly }: { staticOnly: boolean }) {
       <div className="rdrb-figure-body">
         <svg viewBox="0 0 760 170" className="rdrb-svg" role="img" aria-label={t('Multi-Timeframe Nested BPR Alignment')}>
           <rect x={14} y={14} width={230} height={140} rx={10} fill="var(--rdrb-fill)" stroke="var(--rdrb-line)" />
-          <text x={129} y={40} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--rdrb-accent)">1. Higher Timeframe (Daily / 4H)</text>
-          <text x={129} y={84} textAnchor="middle" fontSize={11} fontWeight={600} fill="var(--rdrb-ink)">{active.htfBias}</text>
+          <text x={129} y={40} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--rdrb-accent)">{t('1. Higher Timeframe (Daily / 4H)')}</text>
+          <text x={129} y={84} textAnchor="middle" fontSize={11} fontWeight={600} fill="var(--rdrb-ink)">{t(active.htfBias)}</text>
 
           <rect x={265} y={14} width={230} height={140} rx={10} fill="var(--rdrb-fill)" stroke="var(--rdrb-line)" />
-          <text x={380} y={40} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--rdrb-cobalt)">2. Setup Structure (1H / 15M)</text>
-          <text x={380} y={84} textAnchor="middle" fontSize={11} fontWeight={600} fill="var(--rdrb-ink)">{active.mtfZone}</text>
+          <text x={380} y={40} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--rdrb-cobalt)">{t('2. Setup Structure (1H / 15M)')}</text>
+          <text x={380} y={84} textAnchor="middle" fontSize={11} fontWeight={600} fill="var(--rdrb-ink)">{t(active.mtfZone)}</text>
 
           <rect
             x={516}
@@ -991,11 +992,11 @@ function MtfNestedMatrix({ staticOnly }: { staticOnly: boolean }) {
             stroke={isWarn ? 'var(--rdrb-ask)' : 'var(--rdrb-accent)'}
           />
           <text x={631} y={40} textAnchor="middle" fontSize={12} fontWeight={700} fill={isWarn ? 'var(--rdrb-ask)' : 'var(--rdrb-accent)'}>
-            3. Execution Trigger (5M / 1M)
+            {t('3. Execution Trigger (5M / 1M)')}
           </text>
-          <text x={631} y={80} textAnchor="middle" fontSize={10.5} fontWeight={600} fill="var(--rdrb-ink)">{active.ltfTrigger}</text>
+          <text x={631} y={80} textAnchor="middle" fontSize={10.5} fontWeight={600} fill="var(--rdrb-ink)">{t(active.ltfTrigger)}</text>
           <text x={631} y={120} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={isWarn ? 'var(--rdrb-ask)' : 'var(--rdrb-accent)'}>
-            {active.alignmentStatus}
+            {t(active.alignmentStatus)}
           </text>
         </svg>
       </div>
@@ -1048,14 +1049,14 @@ function MistakesGallery() {
               <g key={trap.title}>
                 <rect x={x0} y={10} width={178} height={188} rx={10} fill="var(--rdrb-ask-soft)" stroke="var(--rdrb-ask)" strokeOpacity={0.4} />
                 <text x={x0 + 89} y={34} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="var(--rdrb-ask)">
-                  {trap.title}
+                  {t(trap.title)}
                 </text>
                 <g className="rdrb-char-group">
                   <StickPerson x={x0 + 89} y={108} color="var(--rdrb-ask)" pose={trap.pose} scale={1.08} />
                 </g>
                 <rect x={x0 + 10} y={142} width={158} height={42} rx={6} fill="var(--rdrb-paper)" stroke="var(--rdrb-ask)" strokeOpacity={0.5} />
                 <text x={x0 + 89} y={166} textAnchor="middle" fontSize={9.5} fontWeight={600} fill="var(--rdrb-ink)">
-                  {trap.desc}
+                  {t(trap.desc)}
                 </text>
               </g>
             );

@@ -36,7 +36,7 @@
   "5": {
     "sections": {
       "0": {
-        "content": "A candle records the open, high, low and close over a specified interval and feed. Its body spans open to close; its wicks show the remaining extremes. These four values do not show where most volume traded, the exact intrabar path or participant identity.\n\nCheck whether the chart uses trades, bids, asks or another price series. Two feeds or session boundaries can produce different candles without either candle proving manipulation.\n\nA wick crossing a level and a body close beyond it are different observations. Choose the rule required by the particular lesson. The reviewed 2022 Episode 3 discussion does not require a universal body-close rule for every initial structure crossing.\n\nA wick is not automatically a false move, and a body close is not proof of genuine institutional intent. Record the initial crossing and later candle completion separately rather than deciding which one counted after seeing the outcome.",
+        "content": "A candle records the open, high, low and close over a specified interval and feed. Its body spans open to close; its wicks show the remaining extremes. These four values do not show where most volume traded, the exact intrabar path or participant identity.\n\nCheck whether the chart uses trades, bids, asks or another price series. Two feeds or session boundaries can produce different candles without either candle proving manipulation.\n\nA wick crossing a level and a body close beyond it are different observations. Choose the rule required by the particular study model; initial structure crossings do not universally require a candle-body close.\n\nA wick is not automatically a false move, and a body close is not proof of genuine institutional intent. Record the initial crossing and later candle completion separately rather than deciding which one counted after seeing the outcome.",
         "keyTakeaway": "A candle records the open, high, low and close over a specified interval and feed."
       },
       "1": {
@@ -187,7 +187,7 @@
         "keyTakeaway": "The Model 3 swing study uses broader context and a longer observation horizon than an intraday study."
       },
       "1": {
-        "content": "COT is a delayed positioning report, not a live order book. In replay, distinguish the snapshot date from the later publication time and use only a release already available at the decision point. Select the report family and futures-only or combined basis explicitly.\n\nNet positions are longs minus shorts within a category. A commercial net-long reading does not alone predict an imminent rally or represent all spot-FX participants. The related Month 10 source discusses why the net number alone is insufficient.",
+        "content": "COT is a delayed positioning report, not a live order book. In replay, distinguish the snapshot date from the later publication time and use only a release already available at the decision point. Select the report family and futures-only or combined basis explicitly.\n\nNet positions are longs minus shorts within a category. A commercial net-long reading does not alone predict an imminent rally or represent all spot-FX participants; net figures alone are insufficient without open interest and market context.",
         "keyTakeaway": "COT is a delayed positioning report, not a live order book."
       },
       "2": {
@@ -232,7 +232,7 @@
         "keyTakeaway": "Model 4 is a position-trading study over a wider horizon."
       },
       "1": {
-        "content": "Calendar quarters and rolling lookbacks are different measurements. The reviewed Core Month 5 source explicitly does not require every quarterly shift to coincide with March, June, September or December. A six-month chart window is also not the same as 60 trading days.\n\nSelect the observation window before evaluating a turn. A range extreme near a date is a hypothesis to investigate, not evidence that central banks must reverse price on a fixed schedule.",
+        "content": "Calendar quarters and rolling lookbacks are different measurements. Quarterly delivery shifts do not always coincide with March, June, September or December, and a six-month chart window is not the same as 60 trading days.\n\nSelect the observation window before evaluating a turn. A range extreme near a date is a hypothesis to investigate, not evidence that central banks must reverse price on a fixed schedule.",
         "title": "31.2 Calendar Quarters and Rolling Windows",
         "keyTakeaway": "Calendar quarters and rolling lookbacks are different measurements."
       },
@@ -443,7 +443,7 @@
         "definition": "A previously saved price region that was breached and subsequently recovered under a stated crossing rule; it may fail again."
       }
     ],
-    "title": "ICT Core Content Month 4: PD Array Studies & Rate-Market Comparisons"
+    "title": "PD Array Studies & Rate-Market Comparisons"
   },
   "43": {
     "sections": {
@@ -489,7 +489,7 @@
         "definition": "A possible change in weekly direction during the middle of the week; no fixed Wednesday probability is established here."
       }
     ],
-    "title": "ICT Core Content Month 7: Short-Term Studies & Market Maker Models"
+    "title": "Short-Term Studies & Market Maker Models"
   },
   "44": {
     "sections": {

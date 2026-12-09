@@ -50,6 +50,10 @@ html[data-theme=dark] .reading-room .delivery-figure{--delivery-accent:#bca5ef;-
 .reading-room .delivery-reference a { color:var(--rr-accent); text-decoration:underline; text-underline-offset:.2em; }
 .reading-room .delivery-reference figcaption a { color:var(--rr-muted); }
 .reading-room .delivery-table-scroll { max-width:100%; overflow-x:auto; border:1px solid var(--rr-line); border-radius:12px; }
+.delivery-table-scroll table { width:100%; border-collapse:collapse; font-size:.92rem; }
+.delivery-table-scroll caption { text-align:start; padding:1rem 1.25rem; color:var(--rr-muted); }
+.delivery-table-scroll th,.delivery-table-scroll td { padding:1.1rem 1.25rem; text-align:start; vertical-align:top; border-block-start:1px solid var(--rr-line); min-width:9rem; line-height:1.75; }
+.delivery-table-scroll thead,.delivery-table-scroll tbody th { background:var(--rr-wash); }
 .reading-room .delivery-reference table { width:100%; border-collapse:collapse; font-size:.92rem; }
 .reading-room .delivery-reference caption { text-align:start; padding:1rem 1.25rem; color:var(--rr-muted); }
 .reading-room .delivery-reference th,.reading-room .delivery-reference td { padding:1.1rem 1.25rem; text-align:start; vertical-align:top; border-block-start:1px solid var(--rr-line); min-width:9rem; line-height:1.75; }

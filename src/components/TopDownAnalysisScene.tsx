@@ -212,7 +212,7 @@ export const TopDownAnalysisScene: React.FC<{ staticOnly?: boolean }> = ({ stati
         )}
       </div>
       <figcaption className="tda-caption">
-        {t('Synthetic 3D geometry comparing an aligned Discount-to-ERL rotation, a failed Discount continuation (Episode 22), and a bounded counter-HTF retracement.')}
+        {t('Synthetic 3D geometry comparing an aligned Discount-to-ERL rotation, a failed Discount continuation model, and a bounded counter-HTF retracement.')}
       </figcaption>
     </figure>
   );

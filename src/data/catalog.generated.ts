@@ -2522,7 +2522,7 @@ export const chapterDirectory = [
     "part": "Part X - Markets and Instruments",
     "status": "published",
     "summary": [
-      "Locate the supplied Month 10 lessons on bonds, index futures, commodities and stocks.",
+      "Locate the multi-asset studies on bonds, index futures, commodities, and stocks.",
       "Separate a related-market observation from a directional prediction.",
       "Write a top-down research plan without inventing missing course attribution."
     ],
@@ -2992,7 +2992,7 @@ export const allChapterMeta = [
   {
     "id": 43,
     "slug": "core-content-month-7-short-term-trading-and-market-maker-templates",
-    "title": "ICT Core Content Month 7: Short-Term Studies & Market Maker Models",
+    "title": "Short-Term Studies & Market Maker Models",
     "part": "Part XI - ICT Mentorship Core Content Master Curriculum",
     "summary": [
       "A rolling 20-trading-day window and a proposed weekly profile are separate references."
@@ -3001,7 +3001,7 @@ export const allChapterMeta = [
   {
     "id": 44,
     "slug": "core-content-month-8-daily-range-and-intraday-profiles",
-    "title": "ICT Core Content Month 8: Anatomy of the Daily Range & Intraday Profiles",
+    "title": "Anatomy of the Daily Range & Intraday Profiles",
     "part": "Part XI - ICT Mentorship Core Content Master Curriculum",
     "summary": [
       "A bullish daily candle closes above its open; it does not reveal whether the low or high occurred first."
@@ -3024,7 +3024,7 @@ export const allChapterMeta = [
     "part": "Part X - Markets and Instruments",
     "status": "published",
     "summary": [
-      "Locate the supplied Month 10 lessons on bonds, index futures, commodities and stocks."
+      "Locate the multi-asset studies on bonds, index futures, commodities, and stocks."
     ]
   },
   {

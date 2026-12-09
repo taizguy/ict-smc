@@ -59,6 +59,7 @@ const MentorSpotlight = lazy(() => import('./components/MentorSpotlight').then(m
 const LegalModal = lazy(() => import('./components/LegalModal').then(m => ({ default: m.LegalModal })));
 const LegalPageView = lazy(() => import('./components/LegalPageView').then(m => ({ default: m.LegalPageView })));
 const NotFoundView = lazy(() => import('./components/NotFoundView').then(m => ({ default: m.NotFoundView })));
+const ReturnToSectionBanner = lazy(() => import('./components/ReturnToSectionBanner').then(m => ({ default: m.ReturnToSectionBanner })));
 
 
 
@@ -144,6 +145,14 @@ export const App: React.FC = () => {
   const [isMentorSpotlightOpen, setIsMentorSpotlightOpen] = useState<boolean>(false);
   const [isLegalModalOpen, setIsLegalModalOpen] = useState<boolean>(false);
   const [legalModalTab, setLegalModalTab] = useState<LegalModalTab>('disclaimer');
+  const [hasFromReturn, setHasFromReturn] = useState<boolean>(false);
+
+  useEffect(() => {
+    const sync = () => setHasFromReturn(typeof window !== 'undefined' && window.location.search.includes('from='));
+    sync();
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
+  }, [activeTab]);
 
   // Chapter completion
   const [completedChapterIds, setCompletedChapterIds] = useState<number[]>(() => {
@@ -518,6 +527,11 @@ export const App: React.FC = () => {
 
       {/* Main Educational Application Content */}
       <MainContainer id={contentFirstChapter?undefined:"main-content"} data-home={isShowingWelcome ? "true" : undefined} tabIndex={-1} className={`flex-1 max-w-[1560px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10 space-y-10 sm:space-y-14 ${isReadingRoom?'reading-main':''}`}>
+        {!isReadingRoom && hasFromReturn && (
+          <Suspense fallback={null}>
+            <ReturnToSectionBanner />
+          </Suspense>
+        )}
 
         {/* WELCOME / HOME SCREEN (Clean root experience at /) */}
         {isShowingWelcome && (

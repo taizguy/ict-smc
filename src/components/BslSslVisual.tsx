@@ -89,7 +89,7 @@ export function BslSslVisual({
               <line x1="20" y1="36" x2="190" y2="36" stroke="#0284c7" strokeWidth="2.2" strokeDasharray="5 4" />
               <path d="M24 84 L95 40 L160 80" fill="none" stroke="var(--bsl-ink)" strokeWidth="2.4" />
               <circle cx="95" cy="40" r="4.5" fill="#0284c7" />
-              <text x="26" y="26" fontSize="9.5" fontWeight="700" fill="#0284c7">BSL (Buy-Stops)</text>
+              <text x="26" y="26" fontSize="9.5" fontWeight="700" fill="#0284c7">{t('BSL (Buy-Stops)')}</text>
             </svg>
             <p>{t('Short stop-losses and breakout buy-stops cluster overhead.')}</p>
           </div>
@@ -100,7 +100,7 @@ export function BslSslVisual({
               <line x1="20" y1="76" x2="190" y2="76" stroke="#e11d48" strokeWidth="2.2" strokeDasharray="5 4" />
               <path d="M24 30 L105 72 L180 34" fill="none" stroke="var(--bsl-ink)" strokeWidth="2.4" />
               <circle cx="105" cy="72" r="4.5" fill="#e11d48" />
-              <text x="26" y="94" fontSize="9.5" fontWeight="700" fill="#e11d48">SSL (Sell-Stops)</text>
+              <text x="26" y="94" fontSize="9.5" fontWeight="700" fill="#e11d48">{t('SSL (Sell-Stops)')}</text>
             </svg>
             <p>{t('Long stop-losses and breakdown sell-stops cluster underneath.')}</p>
           </div>
@@ -142,13 +142,13 @@ export function BslSslVisual({
           {anatomySide === 'bsl' ? (
             <>
               <line x1="48" y1="70" x2="672" y2="70" stroke="#0284c7" strokeWidth="2.4" strokeDasharray="6 4" />
-              <text x="56" y="54" fontSize="11.5" fontWeight="700" fill="#0284c7">BSL: Short Stop-Losses (Buy-to-Cover) + Breakout Buy-Stops</text>
+              <text x="56" y="54" fontSize="11.5" fontWeight="700" fill="#0284c7">{t('BSL: Short Stop-Losses (Buy-to-Cover) + Breakout Buy-Stops')}</text>
               <path d="M80 146 L230 74 L380 128 L525 46 L635 122" fill="none" stroke="var(--bsl-ink)" strokeWidth="2.8" />
             </>
           ) : (
             <>
               <line x1="48" y1="126" x2="672" y2="126" stroke="#e11d48" strokeWidth="2.4" strokeDasharray="6 4" />
-              <text x="56" y="152" fontSize="11.5" fontWeight="700" fill="#e11d48">SSL: Long Stop-Losses (Sell-to-Close) + Breakdown Sell-Stops</text>
+              <text x="56" y="152" fontSize="11.5" fontWeight="700" fill="#e11d48">{t('SSL: Long Stop-Losses (Sell-to-Close) + Breakdown Sell-Stops')}</text>
               <path d="M80 50 L230 122 L380 72 L525 148 L635 66" fill="none" stroke="var(--bsl-ink)" strokeWidth="2.8" />
             </>
           )}
@@ -172,12 +172,12 @@ export function BslSslVisual({
         <svg viewBox="0 0 720 190" className="bsl-svg" role="img" aria-label={t('Four-Tier Liquidity Pool Hierarchy')}>
           <rect x="12" y="12" width="696" height="166" rx="10" fill="var(--rr-paper)" stroke="var(--bsl-border)" />
           <rect x="44" y="34" width="632" height="28" rx="6" fill="#0284c7" opacity="0.14" stroke="#0284c7" />
-          <text x="58" y="53" fontSize="11" fontWeight="700" fill="#0284c7">Tier 1 · PMH/PML &amp; PWH/PWL (Macro HTF)</text>
+          <text x="58" y="53" fontSize="11" fontWeight="700" fill="#0284c7">{t('Tier 1 · PMH/PML & PWH/PWL (Macro HTF)')}</text>
           <rect x="74" y="72" width="572" height="28" rx="6" fill="#059669" opacity="0.14" stroke="#059669" />
-          <text x="88" y="91" fontSize="11" fontWeight="700" fill="#059669">Tier 2 · PDH/PDL, Asia &amp; London High/Low</text>
+          <text x="88" y="91" fontSize="11" fontWeight="700" fill="#059669">{t('Tier 2 · PDH/PDL, Asia & London High/Low')}</text>
           <rect x="104" y="110" width="512" height="28" rx="6" fill="#d97706" opacity="0.14" stroke="#d97706" />
-          <text x="118" y="129" fontSize="11" fontWeight="700" fill="#d97706">Tier 3 · Clean 15m–4H EQH / EQL Clusters</text>
-          <text x="148" y="160" fontSize="10.5" fill="var(--bsl-muted)">Tier 4 · Minor 1m–5m internal swings (lowest priority)</text>
+          <text x="118" y="129" fontSize="11" fontWeight="700" fill="#d97706">{t('Tier 3 · Clean 15m–4H EQH / EQL Clusters')}</text>
+          <text x="148" y="160" fontSize="10.5" fill="var(--bsl-muted)">{t('Tier 4 · Minor 1m–5m internal swings (lowest priority)')}</text>
         </svg>
       </figure>
     );
@@ -229,7 +229,7 @@ export function BslSslVisual({
             stroke="#0284c7"
             strokeWidth="3"
           />
-          <text x="56" y="160" fontSize="11.5" fontWeight="700" fill="var(--bsl-ink)">{steps[simStep]}</text>
+          <text x="56" y="160" fontSize="11.5" fontWeight="700" fill="var(--bsl-ink)">{t(steps[simStep])}</text>
         </svg>
       </figure>
     );
@@ -312,12 +312,12 @@ export function BslSslVisual({
           {compareMode === 'reject' ? (
             <>
               <path d="M80 144 L240 100 L360 38 L465 118 L610 152" fill="none" stroke="#e11d48" strokeWidth="3" />
-              <text x="380" y="46" fontSize="11" fontWeight="700" fill="#e11d48">Wick above BSL, body closes inside</text>
+              <text x="380" y="46" fontSize="11" fontWeight="700" fill="#e11d48">{t('Wick above BSL, body closes inside')}</text>
             </>
           ) : (
             <>
               <path d="M80 144 L240 96 L380 58 L510 48 L620 26" fill="none" stroke="#059669" strokeWidth="3" />
-              <text x="395" y="42" fontSize="11" fontWeight="700" fill="#059669">Bodies close and hold above BSL</text>
+              <text x="395" y="42" fontSize="11" fontWeight="700" fill="#059669">{t('Bodies close and hold above BSL')}</text>
             </>
           )}
         </svg>
@@ -337,14 +337,14 @@ export function BslSslVisual({
         <svg viewBox="0 0 720 180" className="bsl-svg" role="img" aria-label={t('24-Hour Session Pool Cycle')}>
           <rect x="12" y="12" width="696" height="156" rx="10" fill="var(--rr-paper)" stroke="var(--bsl-border)" />
           <rect x="38" y="38" width="190" height="104" rx="8" fill="#0284c7" opacity="0.09" stroke="#0284c7" />
-          <text x="52" y="62" fontSize="11" fontWeight="700" fill="#0284c7">Asia Builds Range</text>
-          <text x="52" y="84" fontSize="10" fill="var(--bsl-muted)">Asia High = BSL · Asia Low = SSL</text>
+          <text x="52" y="62" fontSize="11" fontWeight="700" fill="#0284c7">{t('Asia Builds Range')}</text>
+          <text x="52" y="84" fontSize="10" fill="var(--bsl-muted)">{t('Asia High = BSL · Asia Low = SSL')}</text>
           <rect x="264" y="38" width="190" height="104" rx="8" fill="#d97706" opacity="0.09" stroke="#d97706" />
-          <text x="278" y="62" fontSize="11" fontWeight="700" fill="#d97706">London Sweeps One Side</text>
-          <text x="278" y="84" fontSize="10" fill="var(--bsl-muted)">02:00–05:00 ET Raid</text>
+          <text x="278" y="62" fontSize="11" fontWeight="700" fill="#d97706">{t('London Sweeps One Side')}</text>
+          <text x="278" y="84" fontSize="10" fill="var(--bsl-muted)">{t('02:00–05:00 ET Raid')}</text>
           <rect x="490" y="38" width="190" height="104" rx="8" fill="#059669" opacity="0.09" stroke="#059669" />
-          <text x="504" y="62" fontSize="11" fontWeight="700" fill="#059669">NY AM Targets Opposite</text>
-          <text x="504" y="84" fontSize="10" fill="var(--bsl-muted)">08:30–11:00 ET Draw</text>
+          <text x="504" y="62" fontSize="11" fontWeight="700" fill="#059669">{t('NY AM Targets Opposite')}</text>
+          <text x="504" y="84" fontSize="10" fill="var(--bsl-muted)">{t('08:30–11:00 ET Draw')}</text>
         </svg>
       </figure>
     );
@@ -373,13 +373,13 @@ export function BslSslVisual({
             <>
               <line x1="48" y1="54" x2="672" y2="54" stroke="#0284c7" strokeWidth="2" strokeDasharray="6 4" />
               <path d="M80 132 L250 86 L360 36 L475 114 L615 142" fill="none" stroke="#0284c7" strokeWidth="2.8" />
-              <text x="56" y="44" fontSize="11" fontWeight="700" fill="#0284c7">NQ PDH (BSL) Swept at 09:45 ET → Reclaim Inside</text>
+              <text x="56" y="44" fontSize="11" fontWeight="700" fill="#0284c7">{t('NQ PDH (BSL) Swept at 09:45 ET → Reclaim Inside')}</text>
             </>
           ) : (
             <>
               <line x1="48" y1="126" x2="672" y2="126" stroke="#e11d48" strokeWidth="2" strokeDasharray="6 4" />
               <path d="M80 60 L250 102 L360 148 L475 74 L615 44" fill="none" stroke="#059669" strokeWidth="2.8" />
-              <text x="56" y="148" fontSize="11" fontWeight="700" fill="#e11d48">EUR/USD Asia Low (SSL) Swept at 03:15 ET → Shift Higher</text>
+              <text x="56" y="148" fontSize="11" fontWeight="700" fill="#e11d48">{t('EUR/USD Asia Low (SSL) Swept at 03:15 ET → Shift Higher')}</text>
             </>
           )}
         </svg>

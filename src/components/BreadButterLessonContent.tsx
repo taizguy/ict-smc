@@ -28,6 +28,7 @@ import {
 import { useTranslation } from '../i18n/TranslationProvider';
 import { LessonExtract } from './LessonExtract';
 import { LessonFaq } from './LessonFaq';
+import { applyDefaultHighlights, linkClassForUrl } from '../utils/lessonRichText';
 import { BreadButterVisual } from './BreadButterVisual';
 
 const iconMap: Record<
@@ -72,6 +73,7 @@ function renderRichParagraph(
   raw: string,
   linkedUrls: Set<string>,
   href: (path: string) => string,
+  usedHighlights?: Set<string>,
 ): React.ReactNode {
   let parts: Array<string | React.ReactNode> = [raw];
 
@@ -95,7 +97,7 @@ function renderRichParagraph(
         <a
           key={`${targetUrl}-${idx}`}
           href={href(targetUrl)}
-          style={{ color: 'var(--bb70-cerulean)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
+          className={linkClassForUrl(targetUrl)}
         >
           {term}
         </a>,
@@ -107,13 +109,18 @@ function renderRichParagraph(
     parts = nextParts;
   }
 
-  return parts.map((part, idx) => <React.Fragment key={idx}>{part}</React.Fragment>);
+  return parts.map((part, idx) => (
+    <React.Fragment key={idx}>
+      {typeof part === 'string' && usedHighlights ? applyDefaultHighlights(part, usedHighlights) : part}
+    </React.Fragment>
+  ));
 }
 
 export const BreadButterLessonContent: React.FC<{ staticOnly?: boolean }> = ({ staticOnly = false }) => {
   const { t, href } = useTranslation();
   const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>({});
   const linkedUrls = new Set<string>();
+  const usedHighlights = new Set<string>();
 
   return (
     <div className="bb70-document">
@@ -140,7 +147,7 @@ export const BreadButterLessonContent: React.FC<{ staticOnly?: boolean }> = ({ s
                   <span className="bb70-list-marker">{String(sec.number).padStart(2, '0')}.</span>
                   <a
                     href={isFaq ? '#bread-butter-faq' : `#rr-section-${idx}`}
-                    style={{ color: 'var(--bb70-cerulean)', textDecoration: 'none' }}
+                    className="rr-inline-link"
                   >
                     {t(sec.title)}
                   </a>
@@ -192,7 +199,7 @@ export const BreadButterLessonContent: React.FC<{ staticOnly?: boolean }> = ({ s
             <div>
               {sec.paragraphs.map((para, pIdx) => (
                 <p key={pIdx} data-lesson-content="">
-                  {renderRichParagraph(t(para), linkedUrls, href)}
+                  {renderRichParagraph(t(para), linkedUrls, href, usedHighlights)}
                 </p>
               ))}
             </div>
@@ -204,7 +211,7 @@ export const BreadButterLessonContent: React.FC<{ staticOnly?: boolean }> = ({ s
                     <span className="bb70-list-marker" aria-hidden="true">
                       {nIdx + 1}.
                     </span>
-                    <span>{renderRichParagraph(t(point), linkedUrls, href)}</span>
+                    <span>{renderRichParagraph(t(point), linkedUrls, href, usedHighlights)}</span>
                   </li>
                 ))}
               </ol>
@@ -217,7 +224,7 @@ export const BreadButterLessonContent: React.FC<{ staticOnly?: boolean }> = ({ s
                     <span className="bb70-bullet-marker" aria-hidden="true">
                       -
                     </span>
-                    <span>{renderRichParagraph(t(bullet), linkedUrls, href)}</span>
+                    <span>{renderRichParagraph(t(bullet), linkedUrls, href, usedHighlights)}</span>
                   </li>
                 ))}
               </ul>

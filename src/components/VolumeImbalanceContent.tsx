@@ -26,6 +26,7 @@ import {
 } from './VolumeImbalanceVisual';
 import { VolumeImbalanceScene } from './VolumeImbalanceScene';
 
+import { renderLessonRichText, linkClassForUrl } from '../utils/lessonRichText';
 const ICONS: Record<string, React.ComponentType<{ size?: number; 'aria-hidden'?: boolean | 'true' | 'false' }>> = {
   layers: Layers,
   'git-compare': GitCompare,
@@ -48,30 +49,28 @@ const CONTEXT_LINKS: Array<[string[], string]> = [
   [['liquidity', 'لیکویڈیٹی'], '/learn/liquidity-the-most-misunderstood-word-in-trading/'],
 ];
 
-function renderRichText(text: string, href: (p: string) => string) {
-  for (const [terms, url] of CONTEXT_LINKS) {
-    for (const term of terms) {
-      const idx = text.indexOf(term);
-      if (idx > 0 && idx < text.length - term.length) {
-        return (
-          <>
-            {text.slice(0, idx)}
-            <a href={href(url)}>{term}</a>
-            {text.slice(idx + term.length)}
-          </>
-        );
-      }
-    }
-  }
-  return text;
+function renderRichText(
+  text: string,
+  href: (p: string) => string,
+  usedUrls: Set<string>,
+  usedHighlights: Set<string>,
+) {
+  return renderLessonRichText(text, {
+    href,
+    usedUrls,
+    usedHighlights,
+    links: CONTEXT_LINKS.map(([terms, url]) => ({ terms, url })),
+  });
 }
 
 export const VolumeImbalanceContent: React.FC<{ staticOnly?: boolean }> = ({ staticOnly = false }) => {
   const { t, href } = useTranslation();
+  const usedUrls = new Set<string>();
+  const usedHighlights = new Set<string>();
 
   const renderBlock = (b: VolumeImbalanceBlock, idx: number) => {
     if (b.type === 'paragraph' && b.text) {
-      return <p key={idx}>{renderRichText(t(b.text), href)}</p>;
+      return <p key={idx}>{renderRichText(t(b.text), href, usedUrls, usedHighlights)}</p>;
     }
     if (b.type === 'callout' && b.text) {
       return <div key={idx} className="vi-callout">{t(b.text)}</div>;
@@ -79,7 +78,7 @@ export const VolumeImbalanceContent: React.FC<{ staticOnly?: boolean }> = ({ sta
     if (b.type === 'list' && b.items) {
       return (
         <ul key={idx} className="vi-list">
-          {b.items.map((item) => <li key={item}>{renderRichText(t(item), href)}</li>)}
+          {b.items.map((item) => <li key={item}>{renderRichText(t(item), href, usedUrls, usedHighlights)}</li>)}
         </ul>
       );
     }
@@ -113,7 +112,7 @@ export const VolumeImbalanceContent: React.FC<{ staticOnly?: boolean }> = ({ sta
         <ol className="vi-toc-list">
           {volumeImbalanceDocument.sections.map((s, i) => (
             <li key={s.number}>
-              <a href={`#${s.number === 9 ? 'volume-imbalance-faq' : `rr-section-${i}`}`}>
+              <a className="rr-inline-link" href={`#${s.number === 9 ? 'volume-imbalance-faq' : `rr-section-${i}`}`}>
                 {s.number}. {t(s.title)}
               </a>
             </li>
@@ -179,7 +178,7 @@ export const VolumeImbalanceRelatedLinks: React.FC = () => {
       <ul>
         {links.map((item) => (
           <li key={item.path}>
-            <a href={href(item.path)}>
+            <a className={linkClassForUrl(item.path)} href={href(item.path)}>
               <span>{t(item.title)}</span>
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>

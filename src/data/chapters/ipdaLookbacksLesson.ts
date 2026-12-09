@@ -71,7 +71,7 @@ export const ipdaLookbacksQuizzes: Omit<ChapterQuizQuestion, 'id'>[] = [
       'With ~20 completed trading sessions per month, 20, 40, and 60 days correspond to roughly 1, 2, and 3 trading months (one quarter).',
   },
   {
-    question: 'What does the reviewed Month 5 IPDA lesson emphasize about Quarterly Shifts and calendar months?',
+    question: 'What does the IPDA Quarterly Shift framework emphasize about calendar months?',
     context: 'Review Section 41.1 carefully.',
     options: [
       'Delivery shifts do not always coincide neatly with March, June, September, or December; calendar quarters and rolling windows are distinct references.',
@@ -98,7 +98,7 @@ export const ipdaLookbacksQuizzes: Omit<ChapterQuizQuestion, 'id'>[] = [
   },
   {
     question: 'If an account holds $100,000 and allocates a 25% sleeve ($25,000) while risking 2% of that sleeve, what is the true cash risk and whole-account percentage?',
-    context: 'Apply the Month 5 allocation denominator rule (Section 41.4).',
+    context: 'Apply the sleeve allocation denominator rule (Section 41.4).',
     options: [
       '$500 cash risk, which equals 0.50% of the $100,000 whole account.',
       '$2,000 cash risk, which equals 2.00% of the whole account.',

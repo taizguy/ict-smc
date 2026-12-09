@@ -3,7 +3,7 @@
   "seoTitle": "Balanced Price Range (BPR), RDRB & Enigma",
   "seoTitleUr": "بیلنسڈ پرائس رینج (BPR)، RDRB اور انیگما",
   "metaDescription": "Learn Balanced Price Range (BPR) overlaps, 50% equilibrium, RDRB second revisits, Enigma FVG measurements, entry triggers, targets and invalidation.",
-  "metaDescriptionUr": "بیلنسڈ پرائس رینج (BPR) اوورلیپ، 50% وسط، RDRB دوسری واپسی، انیگما FVG پیمائش، انٹری، اہداف اور ان ویلیڈیشن سیکھیں۔",
+  "metaDescriptionUr": "بیلنسڈ پرائس رینج (BPR) اوورلیپ، 50 فیصد وسط، RDRB دوسری واپسی، انیگما FVG پیمائش، انٹری اصول، اہداف اور ساختی ان ویلیڈیشن سیکھیں۔",
   "quickAnswer": "A Balanced Price Range (BPR) is the overlapping price band formed when two opposing three-candle Fair Value Gaps intersect—bounded by max(FVG1_Low, FVG2_Low) and min(FVG1_High, FVG2_High)—with a 50% midpoint. RDRB describes a second revisit after initial separation, while Enigma conventions compare wick edges, body gaps, and 1.25 projections.",
   "takeaways": [
     "A true BPR only exists where two opposing Fair Value Gaps strictly overlap: max(FVG1_Low, FVG2_Low) < min(FVG1_High, FVG2_High).",

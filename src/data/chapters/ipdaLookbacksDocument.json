@@ -1,13 +1,13 @@
 {
   "h1": "IPDA Lookbacks: 20, 40 and 60 Days",
   "seoTitle": "IPDA Data Ranges (20, 40 & 60 Days): Lookbacks, Quarterly Shifts & Open Float",
-  "metaDescription": "Master ICT IPDA 20-, 40-, and 60-day lookback ranges: rolling windows vs. calendar quarters, casting forward Open Float, Month 5 allocation math, and verified risk boundaries.",
+  "metaDescription": "Master ICT IPDA 20-, 40-, and 60-day lookback ranges: rolling windows vs. calendar quarters, casting forward Open Float, sleeve allocation math, and verified risk boundaries.",
   "quickAnswer": "IPDA lookbacks (20, 40, and 60 completed trading days) define nested short-term (~1 month), intermediate (~2 months), and quarterly (~3 months) dealing ranges on the Daily chart. Traders anchor to a stated date—such as the first trading day of a newly closed month—mark the highest high, lowest low, and 50% equilibrium inside each window, and cast those reference boundaries forward while keeping observed prices separate from inferred order pools.",
   "takeaways": [
     "20, 40, and 60 trading-day windows correspond roughly to 1, 2, and 3 trading months—always count completed trading sessions, exclude the incomplete live bar, and state your broker/exchange calendar.",
     "Quarterly shifts do not always fall cleanly on March, June, September, or December calendar boundaries; record candidate shifts before revealing later bars and log delayed or failed examples too.",
     "Open Float describes potential resting liquidity around 20/40/60-day highs and lows—remember that OHLC charts record traded prices, not visible pending order books.",
-    "In Month 5 position sizing, a percentage applied to an allocated sleeve is NOT the same as that percentage of total account equity—always compute cash risk against the true whole-account denominator."
+    "In sleeve-based position sizing, a percentage applied to an allocated sleeve is NOT the same as that percentage of total account equity—always compute cash risk against the true whole-account denominator."
   ],
   "sections": [
     {
@@ -17,7 +17,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "When you stare at a Daily chart with five years of candles, how far back should you look to find meaningful swing highs, swing lows, and Fair Value Gaps? In Core Content Month 5, ICT organizes that lookback into three nested trading-day windows: 20 days (roughly one trading month), 40 days (roughly two months), and 60 days (roughly one full quarter)."
+          "text": "When you stare at a Daily chart with five years of candles, how far back should you look to find meaningful swing highs, swing lows, and Fair Value Gaps? The IPDA lookback framework organizes that scan into three nested trading-day windows: 20 days (roughly one trading month), 40 days (roughly two months), and 60 days (roughly one full quarter)."
         },
         {
           "type": "definition",
@@ -117,7 +117,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Inspect the 3D nested 20/40/60-day horizon stage, test the 4-step Anchor-to-Cast-Forward workflow, and calculate nested Equilibrium zones alongside Month 5 sleeve-vs.-whole-account risk math below."
+          "text": "Inspect the 3D nested 20/40/60-day horizon stage, test the 4-step Anchor-to-Cast-Forward workflow, and calculate nested Equilibrium zones alongside sleeve-vs.-whole-account risk math below."
         }
       ]
     },
@@ -132,7 +132,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The Month 5 money-management example discusses an allocation within capital. A percentage applied to an allocated portion is not the same as that percentage of the whole account. State the denominator, combine simultaneous risk and calculate the potential cash loss before sizing. A stop order does not guarantee the planned exit price."
+          "text": "Sleeve money management distinguishes an allocated portion from total capital. A percentage applied to an allocated portion is not the same as that percentage of the whole account. State the denominator, combine simultaneous risk and calculate the potential cash loss before sizing. A stop order does not guarantee the planned exit price."
         },
         {
           "type": "table",
@@ -179,7 +179,7 @@
       "answer": "If a Spot FX broker prints a separate 1–2 hour Sunday candle, counting 20 chart bars actually spans fewer than 20 full trading days. Use consistent trading-session counting across a fixed feed."
     },
     {
-      "question": "What is the Month 5 allocation-denominator mistake in position sizing?",
+      "question": "What is the allocation-denominator mistake in position sizing?",
       "answer": "Risking 2% of an allocated 25% sleeve ($500 on a $100,000 account) is only 0.50% of total account equity—not 2% of the whole account. Always state your denominator, include correlated open risk, and allow for overnight gap slippage."
     }
   ]

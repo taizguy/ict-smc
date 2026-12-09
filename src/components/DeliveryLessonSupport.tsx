@@ -40,7 +40,7 @@ export function DeliveryLessonSupport({ chapterId, section }: { chapterId: numbe
     <h2>{t(deliverySupportLabels.faq)}</h2>
     {content.faqs.map(item => <details key={item.question}><summary>{t(item.question)}</summary><div><p>{t(item.answer)}</p></div></details>)}
   </section>;
-  return <nav className="delivery-reference delivery-learning-path" aria-label={t(deliverySupportLabels.path)}>
+  return <nav className="rr-related-reading delivery-reference delivery-learning-path" aria-label={t(deliverySupportLabels.path)}>
     <h2>{t(deliverySupportLabels.path)}</h2>
     <a href={currentDocumentHref(is2026?mentorship2026Hub:is2025?'/curriculum/ict-2025-official-mentorship-curriculum/':'/curriculum/price-delivery/')}>{t(is2026?'ICT 2026 learning path':is2025?'ICT 2025 learning path':deliverySupportLabels.hub)}</a>
     <ol>{nextIds.filter(id => id !== chapterId).map(id => {

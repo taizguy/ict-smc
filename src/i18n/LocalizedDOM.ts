@@ -1,7 +1,9 @@
 import { createElement, useContext, Fragment, isValidElement, type ReactNode } from 'react';
 import { LanguageContext } from './context';
 import { localizedHref } from './locale';
-import { t } from './translate';
+import { t, type TranslationCatalog } from './translate';
+
+const EMPTY_CATALOG: TranslationCatalog = {};
 
 function localizedChildren(value: ReactNode, translate: (text: string) => string): ReactNode {
   if (Array.isArray(value)) return value.map(child => localizedChildren(child, translate));
@@ -22,6 +24,35 @@ export function LocalizedDOM({ tag, originalProps, children: _jsxChildren, ...fo
   if (Object.keys(forwardedProps).length) originalProps = { ...originalProps, ...forwardedProps };
   if (language.locale !== 'ur') return createElement(tag, originalProps);
   if (originalProps.translate === 'no') return createElement(LanguageContext.Provider, { value: { ...language, locale: 'en' } }, createElement(tag, originalProps));
+  if ((tag === 'p' || tag === 'li') && language.catalog !== EMPTY_CATALOG) {
+    const leafStrings: string[] = [];
+    let hasInlineElement = false;
+    const collect = (node: ReactNode) => {
+      if (Array.isArray(node)) { node.forEach(collect); return; }
+      if (typeof node === 'string') { leafStrings.push(node); return; }
+      if (isValidElement<{ children?: ReactNode }>(node)) {
+        if (node.type === Fragment || node.type === LocalizedFragment) collect(node.props.children);
+        else hasInlineElement = true;
+      }
+    };
+    collect(originalProps.children);
+    const combined = leafStrings.join('');
+    const substantial = leafStrings
+      .map(s => s.replace(/\s+/g, ' ').trim())
+      .filter(s => s.length >= 8 && /[a-z]{3}/i.test(s));
+    if (
+      hasInlineElement &&
+      !/[\u0600-\u06FF]/.test(combined) &&
+      substantial.some(s => s.length >= 16) &&
+      substantial.every(s => t(s, 'ur', language.catalog) === s)
+    ) {
+      return createElement(
+        LanguageContext.Provider,
+        { value: { ...language, catalog: EMPTY_CATALOG } },
+        createElement(tag, originalProps),
+      );
+    }
+  }
   const translate = (value: unknown) => typeof value === 'string' ? t(value, 'ur', language.catalog) : value;
   const props = { ...originalProps };
   if ((tag === 'textarea' || (tag === 'input' && ['text', 'search', undefined].includes(props.type))) && !props.dir) props.dir = 'auto';

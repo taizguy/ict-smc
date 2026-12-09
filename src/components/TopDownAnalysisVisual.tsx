@@ -89,7 +89,7 @@ export const TopDownErlIrlDiagram: React.FC = () => {
 
         {/* Right panel: Episode 22 warning */}
         <rect x="370" y="30" width="322" height="214" rx="8" fill="var(--tda-surface)" stroke="var(--tda-border)" />
-        <text x="386" y="50" fill="#e11d48" fontSize="11.5" fontWeight="700">{t('Case B: Remains in Discount (Ep. 22)')}</text>
+        <text x="386" y="50" fill="#e11d48" fontSize="11.5" fontWeight="700">{t('Case B: Remains in Discount (Continuation)')}</text>
         <line x1="390" y1="74" x2="674" y2="74" stroke="var(--tda-muted)" strokeDasharray="4 3" />
         <text x="394" y="69" fill="var(--tda-muted)" fontSize="9.5" className="mono">{t('Range High')}</text>
         <line x1="390" y1="128" x2="674" y2="128" stroke="var(--tda-muted)" strokeDasharray="3 3" />
@@ -113,7 +113,7 @@ export const TopDownPairingDiagram: React.FC = () => {
       <div className="tda-card-head">
         <div className="tda-card-title">
           <Activity size={16} aria-hidden="true" />
-          <span>{t('Entry Variant & Execution Cost Separation (Episode 2 Discipline)')}</span>
+          <span>{t('Entry Variant & Execution Cost Separation (Higher-Timeframe Discipline)')}</span>
         </div>
         <span className="tda-badge">{t('Variant Audit')}</span>
       </div>

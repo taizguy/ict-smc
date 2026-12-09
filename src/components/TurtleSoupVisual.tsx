@@ -141,10 +141,10 @@ export function TurtleSoupVisual({
           <rect x="30" y="52" width="215" height="32" rx="7" fill="var(--ts-surface)" stroke="var(--ts-border)" />
           <text x="40" y="72" fontSize="11" fill="var(--ts-ink)">{t('"110 broke! Buying the breakout!"')}</text>
           <line x1="150" y1="144" x2="345" y2="144" stroke="var(--ts-muted)" strokeWidth="2" strokeDasharray="5 4" />
-          <text x="275" y="137" fontSize="10.5" fontWeight="700" fill="var(--ts-muted)">110.0 High</text>
+          <text x="275" y="137" fontSize="10.5" fontWeight="700" fill="var(--ts-muted)">{t('110.0 High')}</text>
           <path d="M160 172 L225 108 L268 188 L330 198" fill="none" stroke="var(--ts-crimson)" strokeWidth="2.8" />
           <circle cx="225" cy="108" r="5" fill="var(--ts-crimson)" />
-          <text x="234" y="110" fontSize="10.5" fontWeight="700" fill="var(--ts-crimson)">112.0 Trap!</text>
+          <text x="234" y="110" fontSize="10.5" fontWeight="700" fill="var(--ts-crimson)">{t('112.0 Trap!')}</text>
 
           {/* Right stick figure */}
           <circle cx="456" cy="112" r="13" fill="none" stroke="var(--ts-ink)" strokeWidth="2.4" />
@@ -160,7 +160,7 @@ export function TurtleSoupVisual({
           <line x1="530" y1="138" x2="725" y2="138" stroke="var(--ts-muted)" strokeWidth="2" strokeDasharray="5 4" />
           <path d="M540 166 L602 104 L654 152 L716 196" fill="none" stroke="var(--ts-emerald)" strokeWidth="2.8" />
           <circle cx="654" cy="152" r="5" fill="var(--ts-emerald)" />
-          <text x="662" y="156" fontSize="10.5" fontWeight="700" fill="var(--ts-emerald)">Reclaim &lt; 110</text>
+          <text x="662" y="156" fontSize="10.5" fontWeight="700" fill="var(--ts-emerald)">{t('Reclaim < 110')}</text>
         </svg>
         <figcaption className="ts-caption"><em>{t('Synthetic illustration — not live quotes.')}</em></figcaption>
       </figure>
@@ -179,17 +179,17 @@ export function TurtleSoupVisual({
         <svg viewBox="0 0 720 170" className="ts-svg" role="img" aria-label={t('Raschke (1995) vs. ICT Rejection Block Architecture')}>
           <rect x="12" y="12" width="332" height="146" rx="10" fill="var(--rr-paper)" stroke="var(--ts-border)" />
           <rect x="376" y="12" width="332" height="146" rx="10" fill="var(--rr-paper)" stroke="var(--ts-accent)" strokeWidth="1.8" />
-          <text x="28" y="38" fontSize="12.5" fontWeight="700" fill="var(--ts-amber)">1995: Raschke &amp; Connors (Street Smarts)</text>
-          <text x="28" y="64" fontSize="11.5" fill="var(--ts-ink)">1. 20-day high/low channel reference</text>
-          <text x="28" y="88" fontSize="11.5" fill="var(--ts-ink)">2. Poke past channel triggers Turtle stops</text>
-          <text x="28" y="112" fontSize="11.5" fill="var(--ts-ink)">3. Reclaim back inside channel = entry</text>
-          <text x="28" y="136" fontSize="11.5" fill="var(--ts-muted)">Stop: 1 tick beyond new excursion</text>
+          <text x="28" y="38" fontSize="12.5" fontWeight="700" fill="var(--ts-amber)">{t('1995: Raschke & Connors (Street Smarts)')}</text>
+          <text x="28" y="64" fontSize="11.5" fill="var(--ts-ink)">{t('1. 20-day high/low channel reference')}</text>
+          <text x="28" y="88" fontSize="11.5" fill="var(--ts-ink)">{t('2. Poke past channel triggers Turtle stops')}</text>
+          <text x="28" y="112" fontSize="11.5" fill="var(--ts-ink)">{t('3. Reclaim back inside channel = entry')}</text>
+          <text x="28" y="136" fontSize="11.5" fill="var(--ts-muted)">{t('Stop: 1 tick beyond new excursion')}</text>
 
-          <text x="392" y="38" fontSize="12.5" fontWeight="700" fill="var(--ts-accent)">Modern ICT: Liquidity + Rejection Block</text>
-          <text x="392" y="64" fontSize="11.5" fill="var(--ts-ink)">1. PDH/PDL, ETH/RTH, or 4H Swing extreme</text>
-          <text x="392" y="88" fontSize="11.5" fill="var(--ts-ink)">2. Killzone sweep leaves Rejection Block wick</text>
-          <text x="392" y="112" fontSize="11.5" fill="var(--ts-ink)">3. Departure + LTF MSS → deferred retest</text>
-          <text x="392" y="136" fontSize="11.5" fill="var(--ts-muted)">Stop: Beyond Rejection Block extreme wick</text>
+          <text x="392" y="38" fontSize="12.5" fontWeight="700" fill="var(--ts-accent)">{t('Modern ICT: Liquidity + Rejection Block')}</text>
+          <text x="392" y="64" fontSize="11.5" fill="var(--ts-ink)">{t('1. PDH/PDL, ETH/RTH, or 4H Swing extreme')}</text>
+          <text x="392" y="88" fontSize="11.5" fill="var(--ts-ink)">{t('2. Killzone sweep leaves Rejection Block wick')}</text>
+          <text x="392" y="112" fontSize="11.5" fill="var(--ts-ink)">{t('3. Departure + LTF MSS → deferred retest')}</text>
+          <text x="392" y="136" fontSize="11.5" fill="var(--ts-muted)">{t('Stop: Beyond Rejection Block extreme wick')}</text>
         </svg>
       </figure>
     );
@@ -230,16 +230,16 @@ export function TurtleSoupVisual({
           <rect x="182" y="106" width="56" height="58" rx="4" fill="var(--ts-crimson)" opacity="0.85" />
           {/* Reference lines */}
           <line x1="120" y1="36" x2="540" y2="36" stroke={anatomyTab === 'stop' ? 'var(--ts-crimson)' : 'var(--ts-border)'} strokeWidth={anatomyTab === 'stop' ? 3 : 1.5} strokeDasharray="5 4" />
-          <text x="550" y="40" fontSize="11.5" fontWeight="700" fill="var(--ts-crimson)">112.0 Wick High (Stop)</text>
+          <text x="550" y="40" fontSize="11.5" fontWeight="700" fill="var(--ts-crimson)">{t('112.0 Wick High (Stop)')}</text>
 
           <line x1="120" y1="106" x2="540" y2="106" stroke={anatomyTab === 'full' ? 'var(--ts-amber)' : 'var(--ts-border)'} strokeWidth={anatomyTab === 'full' ? 3 : 1.5} strokeDasharray="5 4" />
-          <text x="550" y="110" fontSize="11.5" fontWeight="700" fill="var(--ts-amber)">111.0 Full-Wick Midpoint</text>
+          <text x="550" y="110" fontSize="11.5" fontWeight="700" fill="var(--ts-amber)">{t('111.0 Full-Wick Midpoint')}</text>
 
           <line x1="120" y1="135" x2="540" y2="135" stroke={anatomyTab === 'body' ? 'var(--ts-sky)' : 'var(--ts-border)'} strokeWidth={anatomyTab === 'body' ? 3 : 1.5} />
-          <text x="550" y="139" fontSize="11.5" fontWeight="700" fill="var(--ts-sky)">110.5 Body Midpoint</text>
+          <text x="550" y="139" fontSize="11.5" fontWeight="700" fill="var(--ts-sky)">{t('110.5 Body Midpoint')}</text>
 
           <line x1="120" y1="164" x2="540" y2="164" stroke="var(--ts-muted)" strokeWidth="1.5" strokeDasharray="4 4" />
-          <text x="550" y="168" fontSize="11.5" fontWeight="600" fill="var(--ts-muted)">110.0 Old High Reference</text>
+          <text x="550" y="168" fontSize="11.5" fontWeight="600" fill="var(--ts-muted)">{t('110.0 Old High Reference')}</text>
         </svg>
         <figcaption className="ts-caption"><strong>{info.label}:</strong> {info.desc} — <em>{t('Synthetic illustration — not live quotes.')}</em></figcaption>
       </figure>
@@ -278,9 +278,9 @@ export function TurtleSoupVisual({
         <svg viewBox="0 0 720 220" className="ts-svg" role="img" aria-label={t('Animated Sequence: Aggressive Reclaim vs. Deferred Return')}>
           <rect x="14" y="14" width="692" height="192" rx="10" fill="var(--rr-paper)" stroke="var(--ts-border)" />
           <line x1="36" y1="84" x2="684" y2="84" stroke="var(--ts-sky)" strokeWidth="2" strokeDasharray="5 4" />
-          <text x="44" y="76" fontSize="10.5" fontWeight="700" fill="var(--ts-sky)">110.5 Rejection Body Midpoint</text>
+          <text x="44" y="76" fontSize="10.5" fontWeight="700" fill="var(--ts-sky)">{t('110.5 Rejection Body Midpoint')}</text>
           <line x1="36" y1="118" x2="684" y2="118" stroke="var(--ts-muted)" strokeWidth="1.5" strokeDasharray="4 4" />
-          <text x="44" y="132" fontSize="10.5" fill="var(--ts-muted)">110.0 Old High</text>
+          <text x="44" y="132" fontSize="10.5" fill="var(--ts-muted)">{t('110.0 Old High')}</text>
           <polyline fill="none" stroke="var(--ts-accent)" strokeWidth="3" points={poly} />
           {active.points.slice(0, vis).map((pt, i) => (
             <circle key={i} cx={pt[0]} cy={pt[1]} r={i === vis - 1 ? 6 : 4} fill={i === vis - 1 ? 'var(--ts-crimson)' : 'var(--ts-accent)'} />
@@ -356,14 +356,14 @@ export function TurtleSoupVisual({
         <svg viewBox="0 0 720 135" className="ts-svg" role="img" aria-label={t('24-Hour New York Session Killzone & ETH/RTH Map')}>
           <rect x="14" y="14" width="692" height="107" rx="10" fill="var(--rr-paper)" stroke="var(--ts-border)" />
           <rect x="34" y="42" width="170" height="36" rx="6" fill="var(--ts-surface)" stroke="var(--ts-border)" />
-          <text x="46" y="64" fontSize="11" fontWeight="600" fill="var(--ts-muted)">Asian ETH (20:00–00:00)</text>
+          <text x="46" y="64" fontSize="11" fontWeight="600" fill="var(--ts-muted)">{t('Asian ETH (20:00–00:00)')}</text>
           <rect x="216" y="42" width="150" height="36" rx="6" fill="color-mix(in srgb, var(--ts-sky) 18%, transparent)" stroke="var(--ts-sky)" />
-          <text x="228" y="64" fontSize="11" fontWeight="700" fill="var(--ts-sky)">London (02:00–05:00)</text>
+          <text x="228" y="64" fontSize="11" fontWeight="700" fill="var(--ts-sky)">{t('London (02:00–05:00)')}</text>
           <rect x="378" y="42" width="165" height="36" rx="6" fill="color-mix(in srgb, var(--ts-accent) 18%, transparent)" stroke="var(--ts-accent)" />
-          <text x="390" y="64" fontSize="11" fontWeight="700" fill="var(--ts-accent)">NY AM RTH (08:30–11:00)</text>
+          <text x="390" y="64" fontSize="11" fontWeight="700" fill="var(--ts-accent)">{t('NY AM RTH (08:30–11:00)')}</text>
           <rect x="555" y="42" width="130" height="36" rx="6" fill="color-mix(in srgb, var(--ts-amber) 18%, transparent)" stroke="var(--ts-amber)" />
-          <text x="565" y="64" fontSize="11" fontWeight="700" fill="var(--ts-amber)">NY PM (13:30–16:00)</text>
-          <text x="34" y="102" fontSize="10.5" fill="var(--ts-muted)">Always label ETH overnight highs separately from RTH cash-session highs.</text>
+          <text x="565" y="64" fontSize="11" fontWeight="700" fill="var(--ts-amber)">{t('NY PM (13:30–16:00)')}</text>
+          <text x="34" y="102" fontSize="10.5" fill="var(--ts-muted)">{t('Always label ETH overnight highs separately from RTH cash-session highs.')}</text>
         </svg>
       </figure>
     );
@@ -381,11 +381,11 @@ export function TurtleSoupVisual({
         <svg viewBox="0 0 720 175" className="ts-svg" role="img" aria-label={t('LRLR vs. HRLR Return Paths & Gauntlet Boundary')}>
           <rect x="12" y="12" width="336" height="150" rx="10" fill="var(--rr-paper)" stroke="var(--ts-border)" />
           <rect x="372" y="12" width="336" height="150" rx="10" fill="var(--rr-paper)" stroke="var(--ts-border)" />
-          <text x="28" y="36" fontSize="12" fontWeight="700" fill="var(--ts-emerald)">LRLR Return Path (Clear)</text>
+          <text x="28" y="36" fontSize="12" fontWeight="700" fill="var(--ts-emerald)">{t('LRLR Return Path (Clear)')}</text>
           <path d="M40 58 L120 82 L200 112 L310 140" fill="none" stroke="var(--ts-emerald)" strokeWidth="3" />
-          <text x="388" y="36" fontSize="12" fontWeight="700" fill="var(--ts-amber)">HRLR / Gauntlet Boundary</text>
+          <text x="388" y="36" fontSize="12" fontWeight="700" fill="var(--ts-amber)">{t('HRLR / Gauntlet Boundary')}</text>
           <path d="M398 134 L455 82 L505 118 L560 72 L620 108 L680 62" fill="none" stroke="var(--ts-amber)" strokeWidth="2.8" />
-          <text x="388" y="146" fontSize="10.5" fill="var(--ts-muted)">Verify down-leg SIBI &amp; body-gap before labeling Gauntlet.</text>
+          <text x="388" y="146" fontSize="10.5" fill="var(--ts-muted)">{t('Verify down-leg SIBI & body-gap before labeling Gauntlet.')}</text>
         </svg>
       </figure>
     );
@@ -403,10 +403,10 @@ export function TurtleSoupVisual({
         <svg viewBox="0 0 720 185" className="ts-svg" role="img" aria-label={t('Worked Blueprints: Bearish PDH & Bullish PDL Turtle Soup')}>
           <rect x="12" y="12" width="336" height="160" rx="10" fill="var(--rr-paper)" stroke="var(--ts-border)" />
           <rect x="372" y="12" width="336" height="160" rx="10" fill="var(--rr-paper)" stroke="var(--ts-border)" />
-          <text x="28" y="36" fontSize="12" fontWeight="700" fill="var(--ts-crimson)">Bearish PDH Turtle Soup (110→112→107→110.5)</text>
+          <text x="28" y="36" fontSize="12" fontWeight="700" fill="var(--ts-crimson)">{t('Bearish PDH Turtle Soup (110→112→107→110.5)')}</text>
           <line x1="28" y1="68" x2="328" y2="68" stroke="var(--ts-muted)" strokeDasharray="4 4" />
           <path d="M40 100 L110 42 L185 145 L245 74 L315 152" fill="none" stroke="var(--ts-crimson)" strokeWidth="2.8" />
-          <text x="388" y="36" fontSize="12" fontWeight="700" fill="var(--ts-emerald)">Bullish PDL Turtle Soup (Sweep → MSS → Up)</text>
+          <text x="388" y="36" fontSize="12" fontWeight="700" fill="var(--ts-emerald)">{t('Bullish PDL Turtle Soup (Sweep → MSS → Up)')}</text>
           <line x1="388" y1="128" x2="688" y2="128" stroke="var(--ts-muted)" strokeDasharray="4 4" />
           <path d="M400 96 L470 154 L545 64 L605 120 L675 46" fill="none" stroke="var(--ts-emerald)" strokeWidth="2.8" />
         </svg>
@@ -427,20 +427,20 @@ export function TurtleSoupVisual({
           <rect x="10" y="12" width="236" height="190" rx="10" fill="var(--rr-paper)" stroke="var(--ts-border)" />
           <rect x="262" y="12" width="236" height="190" rx="10" fill="var(--rr-paper)" stroke="var(--ts-border)" />
           <rect x="514" y="12" width="236" height="190" rx="10" fill="var(--rr-paper)" stroke="var(--ts-border)" />
-          <text x="24" y="36" fontSize="11.5" fontWeight="700" fill="var(--ts-crimson)">Trap 1: Front-Running 110</text>
+          <text x="24" y="36" fontSize="11.5" fontWeight="700" fill="var(--ts-crimson)">{t('Trap 1: Front-Running 110')}</text>
           <circle cx="58" cy="112" r="11" fill="none" stroke="var(--ts-ink)" strokeWidth="2.2" />
           <line x1="58" y1="123" x2="58" y2="158" stroke="var(--ts-ink)" strokeWidth="2.2" />
           <path d="M96 144 L154 78 L216 56" fill="none" stroke="var(--ts-crimson)" strokeWidth="2.8" />
-          <text x="24" y="182" fontSize="10.5" fill="var(--ts-muted)">Shorting before sweep occurs</text>
+          <text x="24" y="182" fontSize="10.5" fill="var(--ts-muted)">{t('Shorting before sweep occurs')}</text>
 
-          <text x="276" y="36" fontSize="11.5" fontWeight="700" fill="var(--ts-amber)">Trap 2: Fighting Acceptance</text>
+          <text x="276" y="36" fontSize="11.5" fontWeight="700" fill="var(--ts-amber)">{t('Trap 2: Fighting Acceptance')}</text>
           <line x1="278" y1="128" x2="482" y2="128" stroke="var(--ts-muted)" strokeDasharray="4 4" />
           <path d="M292 146 L350 100 L405 78 L465 56" fill="none" stroke="var(--ts-amber)" strokeWidth="2.8" />
-          <text x="278" y="182" fontSize="10.5" fill="var(--ts-muted)">Bodies hold &gt; 110 (not a sweep)</text>
+          <text x="278" y="182" fontSize="10.5" fill="var(--ts-muted)">{t('Bodies hold > 110 (not a sweep)')}</text>
 
-          <text x="528" y="36" fontSize="11.5" fontWeight="700" fill="var(--ts-sky)">Trap 3: Chasing Missed Return</text>
+          <text x="528" y="36" fontSize="11.5" fontWeight="700" fill="var(--ts-sky)">{t('Trap 3: Chasing Missed Return')}</text>
           <path d="M540 66 L604 148 L670 176 L724 172" fill="none" stroke="var(--ts-sky)" strokeWidth="2.8" />
-          <text x="528" y="182" fontSize="10.5" fill="var(--ts-muted)">Forcing entry when 106 hit early</text>
+          <text x="528" y="182" fontSize="10.5" fill="var(--ts-muted)">{t('Forcing entry when 106 hit early')}</text>
         </svg>
       </figure>
     );

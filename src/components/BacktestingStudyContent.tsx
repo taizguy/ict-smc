@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { backtestingStudyDocument, type BacktestingStudyBlock } from '../data/chapters/backtestingStudyLesson';
 import { useTranslation } from '../i18n/TranslationProvider';
-import { renderLessonRichText, type LessonHighlightRule, type LessonLinkRule } from '../utils/lessonRichText';
+import { renderLessonRichText, type LessonHighlightRule, type LessonLinkRule, linkClassForUrl } from '../utils/lessonRichText';
 import { LessonExtract } from './LessonExtract';
 import { LessonFaq } from './LessonFaq';
 import {
@@ -143,11 +143,11 @@ export const BacktestingStudyContent: React.FC<{ staticOnly?: boolean }> = ({ st
         <ol className="bt-toc-list">
           {backtestingStudyDocument.sections.map((s, i) => (
             <li key={s.number}>
-              <a href={`#rr-section-${i}`}>{s.number}. {t(s.title)}</a>
+              <a className="rr-inline-link" href={`#rr-section-${i}`}>{s.number}. {t(s.title)}</a>
             </li>
           ))}
           <li>
-            <a href="#backtesting-study-faq">9. {t('Frequently Asked Questions')}</a>
+            <a className="rr-inline-link" href="#backtesting-study-faq">9. {t('Frequently Asked Questions')}</a>
           </li>
         </ol>
       </details>
@@ -230,7 +230,7 @@ export const BacktestingStudyRelatedLinks: React.FC = () => {
       <ul>
         {links.map((item) => (
           <li key={item.path}>
-            <a href={href(item.path)}>
+            <a className={linkClassForUrl(item.path)} href={href(item.path)}>
               <span>{t(item.title)}</span>
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>

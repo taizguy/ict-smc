@@ -24,6 +24,76 @@ const set = (node: HTML.Element, name: string, value: string) => {
   if (existing) existing.value = value; else node.attrs.push({ name, value });
 };
 
+const linkClassForUrl = (url: string) => {
+  if (/^https?:\/\//i.test(url)) return 'rr-inline-link rr-link-ext';
+  const clean = url.replace(/^\/ur(?=\/)/, '');
+  if (clean.startsWith('/tools/glossary/')) return 'rr-inline-link rr-link-glossary';
+  if (clean.startsWith('/tools/') || clean.startsWith('/practice/')) return 'rr-inline-link rr-link-tool';
+  return 'rr-inline-link';
+};
+
+const URDU_HIGHLIGHT_RULES: ReadonlyArray<[string, 'key' | 'level' | 'confirm' | 'warn']> = [
+  ['فیئر ویلیو گیپ', 'key'],
+  ['آرڈر بلاک', 'key'],
+  ['بریکر بلاک', 'key'],
+  ['مارکیٹ اسٹرکچر شفٹ', 'key'],
+  ['مارکیٹ اسٹرکچر', 'key'],
+  ['لیکویڈیٹی سویپ', 'key'],
+  ['بائی سائیڈ لیکویڈیٹی', 'level'],
+  ['سیل سائیڈ لیکویڈیٹی', 'level'],
+  ['لیکویڈیٹی', 'key'],
+  ['ڈیلنگ رینج', 'key'],
+  ['ایکویلبریم', 'level'],
+  ['اوپننگ رینج', 'level'],
+  ['بریک آف اسٹرکچر', 'confirm'],
+  ['ڈسپلیسمنٹ', 'confirm'],
+  ['تخفیف', 'confirm'],
+  ['کینڈل اسٹک', 'key'],
+  ['ابطال', 'warn'],
+  ['اسٹاپ لاس', 'warn'],
+  ['سلپیج', 'warn'],
+  ['ڈرا ڈاؤن', 'warn'],
+  ['مڈنائٹ اوپن', 'level'],
+  ['نیویارک وقت', 'level'],
+  ['کِل زون', 'key'],
+  ['سوئنگ ہائی', 'level'],
+  ['سوئنگ لو', 'level'],
+  ['آرڈر بک', 'key'],
+  ['اسپریڈ', 'warn'],
+  ['سپریڈ', 'warn'],
+  ['فیوچرز', 'level'],
+  ['رسک مینجمنٹ', 'warn'],
+  ['سیشن', 'level'],
+  ['پریمیم', 'level'],
+  ['ڈسکاؤنٹ', 'level'],
+  ['آرڈر بلاکس', 'key'],
+  ['فیئر ویلیو گیپس', 'key'],
+  ['لمٹ آرڈرز', 'key'],
+  ['Fair Value Gap', 'key'],
+  ['Order Block', 'key'],
+  ['Liquidity', 'key'],
+  ['Displacement', 'confirm'],
+  ['Consolidation', 'level'],
+  ['Model 2', 'key'],
+  ['OSOK', 'key'],
+  ['COT', 'level'],
+  ['FVG', 'key'],
+];
+
+const applyUrduHighlightHtml = (plainEscaped: string, used: Set<string>): string => {
+  for (const [term, tone] of URDU_HIGHLIGHT_RULES) {
+    if (used.has(term)) continue;
+    const idx = plainEscaped.indexOf(term);
+    if (idx < 0) continue;
+    const prev = idx > 0 ? plainEscaped[idx - 1] : ' ';
+    const next = idx + term.length < plainEscaped.length ? plainEscaped[idx + term.length] : ' ';
+    if (/[\p{L}\p{N}]/u.test(prev) || /[\p{L}\p{N}]/u.test(next)) continue;
+    used.add(term);
+    return `${plainEscaped.slice(0, idx)}<mark class="hl-${tone}">${term}</mark>${plainEscaped.slice(idx + term.length)}`;
+  }
+  return plainEscaped;
+};
+
 /** Parse real HTML rather than replacing strings inside scripts, JSON, IDs or attributes. */
 export function localizeHtml(source: string, pathname: string, catalog: TranslationCatalog, options: { preview?: boolean; indexable?: boolean; availablePaths?: ReadonlySet<string>; nativeReadingRoot?: boolean; onMissing?: (text: string) => void } = {}): string {
   const document = parse(ensureHeaderLanguage(source.replace(/<nav\b[^>]*data-language-switcher[^>]*>[\s\S]*?<\/nav>/g, ''),pathname,'ur'));
@@ -33,7 +103,8 @@ export function localizeHtml(source: string, pathname: string, catalog: Translat
     return result;
   };
   const localizedPath = localizedHref(pathname, 'ur');
-  const deliveryLinkedUrls = new Set<string>();
+  const lessonLinkedUrls = new Set<string>();
+  const usedUrduHighlights = new Set<string>();
   const localLink = (href: string) => {
     if (href === '/articles/feed.xml') return '/ur/articles/feed.xml';
     const canonical = curriculumHref(href);
@@ -90,17 +161,48 @@ export function localizeHtml(source: string, pathname: string, catalog: Translat
         defaultTreeAdapter.appendChild(node,defaultTreeAdapter.createTextNode(translated));
         set(node,'translate','no');
       }
+      if (node.tagName === 'div' && (attribute(node, 'class') || '').includes('rr-text-content')) {
+        const walkAnchors = (el: HTML.Node) => {
+          if ('tagName' in el && el.tagName === 'a') {
+            const h = attribute(el, 'href') || '';
+            if (h.startsWith('/')) {
+              const clean = h.split('?')[0].split('#')[0];
+              lessonLinkedUrls.add(clean);
+              lessonLinkedUrls.add(localLink(clean));
+            }
+          }
+          if ('childNodes' in el) el.childNodes.forEach(walkAnchors);
+        };
+        walkAnchors(node);
+      }
       if (node.tagName === 'p' && attribute(node, 'data-lesson-content') !== undefined) {
         const translated = translate(textContent(node));
         const isDelivery = attribute(node, 'data-delivery-content') !== undefined;
         const is2025 = /data-mentorship-2025/.test(source);
-        const parts = contextualFragments(translated, pathname, is2025 ? 4 : isDelivery ? 3 : 4, isDelivery ? deliveryLinkedUrls : undefined);
-        if (isDelivery) parts.forEach(part => { if (part.href) deliveryLinkedUrls.add(part.href); });
-        const fragments = parts.map(fragment => fragment.href ? `<a href="${escaped(fragment.href)}">${escaped(fragment.text)}</a>` : escaped(fragment.text)).join('');
+        const parts = contextualFragments(translated, pathname, is2025 ? 4 : isDelivery ? 3 : 4, lessonLinkedUrls);
+        parts.forEach(part => {
+          if (part.href) {
+            const clean = part.href.split('?')[0].split('#')[0];
+            lessonLinkedUrls.add(clean);
+            lessonLinkedUrls.add(localLink(clean));
+          }
+        });
+        const fragments = parts.map(fragment => fragment.href ? `<a class="${linkClassForUrl(fragment.href)}" href="${escaped(fragment.href)}">${escaped(fragment.text)}</a>` : applyUrduHighlightHtml(escaped(fragment.text), usedUrduHighlights)).join('');
         const replacement = parseFragment(fragments);
         node.childNodes = [];
         for (const child of [...replacement.childNodes]) defaultTreeAdapter.appendChild(node, child);
         set(node, 'translate', 'no');
+      }
+      if (!skip && (node.tagName === 'p' || node.tagName === 'li') && attribute(node, 'data-lesson-content') === undefined && attribute(node, 'translate') !== 'no') {
+        const directTexts = node.childNodes
+          .filter((child): child is HTML.TextNode => child.nodeName === '#text')
+          .map(child => child.value.replace(/\s+/g, ' ').trim())
+          .filter(value => value.length >= 8 && /[a-z]{3}/i.test(value));
+        const hasUrduAlready = /[\u0600-\u06FF]/.test(textContent(node));
+        const hasInlineHighlightOrLink = node.childNodes.some(child => 'tagName' in child && (child.tagName === 'mark' || child.tagName === 'a'));
+        if (!hasUrduAlready && hasInlineHighlightOrLink && directTexts.some(v => v.length >= 16) && directTexts.every(v => translate(v) === v)) {
+          skip = true;
+        }
       }
       if (attribute(node, 'translate') === 'no') skip = true;
       for (const attr of node.attrs) if (!skip && textAttributes.has(attr.name)) attr.value = translate(attr.value);

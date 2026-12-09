@@ -99,3 +99,14 @@ html .reading-room .rr-search input:is(:hover,:focus,:focus-visible) {
 .reading-room .fvg-document .fvg-context-link:hover{background:color-mix(in srgb,var(--rr-accent) 18%,transparent)}
 .reading-room .liquidity-section-sources a{color:var(--rr-accent);text-decoration:underline;text-underline-offset:.2em;font-weight:500}
 
+/* Shared base styling for chapters using .fvg-table-scroll without the FVG stylesheet. */
+.fvg-table-scroll{max-inline-size:100%;overflow-x:auto;overscroll-behavior-inline:contain;margin-block:1.6rem;border:1px solid var(--rr-line);border-radius:10px;background:var(--rr-paper)}
+.fvg-table-scroll:focus-visible{outline:2px solid var(--rr-accent);outline-offset:3px}
+.fvg-table-scroll table{width:100%;min-inline-size:540px;border-collapse:separate;border-spacing:0;font:400 15px/1.75 var(--font-sans);font-variant-numeric:tabular-nums}
+.fvg-table-scroll :is(th,td){padding:13px 16px;border:0;border-bottom:1px solid var(--rr-line);text-align:start;vertical-align:top;color:var(--rr-ink);background:var(--rr-paper)}
+.fvg-table-scroll thead th{font-size:13px;font-weight:600;line-height:1.6;color:var(--rr-muted);background:color-mix(in srgb,var(--rr-ink) 4%,var(--rr-paper))}
+.fvg-table-scroll tbody th{font-weight:600;color:var(--rr-ink)}
+.fvg-table-scroll tbody tr:last-child>*{border-bottom:0}
+.fvg-table-scroll tbody tr:hover>*{background:color-mix(in srgb,var(--rr-accent) 5%,var(--rr-paper))}
+@media(max-width:640px){.fvg-table-scroll table{font-size:14px}.fvg-table-scroll :is(th,td){padding:11px 13px}}
+

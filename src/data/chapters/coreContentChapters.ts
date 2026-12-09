@@ -87,7 +87,7 @@ Once a liquidity run completes and is met with a sharp displacement, an 'Impulse
       {
         id: '38.1',
         title: "38.1 Compounding Arithmetic Is Not a Return Forecast",
-        content: "Compounding changes the base used for later position sizing. It does not supply a positive return. A fixed pip objective cannot determine account growth without the instrument’s pip value, position size, realized losses and costs.\n\nRemove the assumption that a few weeks of pip targets can double or triple equity without catastrophic drawdown risk. Leverage and concentrated exposure can produce severe losses even when each planned stop looks small. A displayed account run-up is not a representative distribution of outcomes.\n\nThe 2022 examples are related study material here; they do not authenticate every earlier Month 2 course label or weekly target. Compare flat and changing position sizes using the same recorded sequence rather than projecting a smooth growth curve."
+        content: "Compounding changes the base used for later position sizing. It does not supply a positive return. A fixed pip objective cannot determine account growth without the instrument’s pip value, position size, realized losses and costs.\n\nRemove the assumption that a few weeks of pip targets can double or triple equity without catastrophic drawdown risk. Leverage and concentrated exposure can produce severe losses even when each planned stop looks small. A displayed account run-up is not a representative distribution of outcomes.\n\nIllustrative compound sequences are study material only; they do not validate fixed weekly return labels or percentage targets. Compare flat and changing position sizes using the same recorded sequence rather than projecting a smooth growth curve."
       },
       {
         id: '38.2',
@@ -97,12 +97,12 @@ Once a liquidity run completes and is met with a sharp displacement, an 'Impulse
       {
         id: '38.3',
         title: '38.3 Managing Drawdown as the Operational Cost of Business',
-        content: "Episode 41 discusses reducing planned risk after losses rather than doubling exposure to recover quickly. Its percentage sequence is an illustrative teaching rule, not a universally safe allocation or a promise that drawdown stays below a fixed amount.\n\nTranslate a risk budget into the product’s actual contract or lot increment. If the smallest permitted size exceeds the budget, the arithmetic does not justify taking the trade anyway. Gaps, slippage and correlated positions can make realized loss exceed the planned amount.\n\nKeep financial losses visible in the journal; calling a loss an operating cost does not make it harmless. Define a stopping condition for emotional trading and review the strategy rather than assuming recovery must follow."
+        content: "Drawdown-control conventions reduce planned risk after losses rather than doubling exposure to recover quickly. Any fixed percentage step-down sequence is an illustrative teaching rule, not a universally safe allocation or a promise that drawdown stays below a fixed amount.\n\nTranslate a risk budget into the product’s actual contract or lot increment. If the smallest permitted size exceeds the budget, the arithmetic does not justify taking the trade anyway. Gaps, slippage and correlated positions can make realized loss exceed the planned amount.\n\nKeep financial losses visible in the journal; calling a loss an operating cost does not make it harmless. Define a stopping condition for emotional trading and review the strategy rather than assuming recovery must follow."
       },
       {
         id: '38.4',
         title: '38.4 The Anti-FOMO Execution Checklist & Trading Plan Discipline',
-        content: "Episode 11 discusses the urge to trade again after a large win and describes using a paper account instead of immediately risking more live capital. Episode 24 discusses accepting a missed move. Neither establishes one compulsory daily trade count or a guaranteed recovery timetable.\n\nFor an original LearnSMC exercise, write your session limit, maximum planned exposure and reasons to stop before replay. Keep learning screenshots separate from actual execution records. Episode 27’s retrospective annotation exercise must not turn a hindsight description into a claimed real-time forecast.\n\nRecord what was known at entry, what was learned afterward and whether the rule was followed. A profitable rule violation is still a violation; a losing compliant example remains part of the evidence."
+        content: "Disciplined study routines address the urge to trade again after a large win—such as stepping back to a paper account instead of risking more live capital—and accepting a missed move. Neither establishes one compulsory daily trade count or a guaranteed recovery timetable.\n\nFor an original LearnSMC exercise, write your session limit, maximum planned exposure and reasons to stop before replay. Keep learning screenshots separate from actual execution records, and ensure retrospective annotation exercises never turn a hindsight description into a claimed real-time forecast.\n\nRecord what was known at entry, what was learned afterward and whether the rule was followed. A profitable rule violation is still a violation; a losing compliant example remains part of the evidence."
       }
     ]
   },
@@ -258,7 +258,7 @@ When US 10-Year Yields rise relative to German Bunds, capital flows into the US 
     },
     {
       "term": "Allocation denominator",
-      "definition": "The Month 5 money-management example discusses an allocation within capital. A percentage applied to an allocated portion is not the same as that percentage of the whole account. State the denominator, combine simultaneous risk and calculate the potential cash loss before sizing. A stop order does not guarantee the planned exit price."
+      "definition": "Sleeve money management distinguishes an allocated portion from total capital. A percentage applied to an allocated portion is not the same as that percentage of the whole account. State the denominator, combine simultaneous risk and calculate the potential cash loss before sizing. A stop order does not guarantee the planned exit price."
     }
   ],
   "practiceQuestions": [
@@ -284,7 +284,7 @@ When US 10-Year Yields rise relative to German Bunds, capital flows into the US 
     {
       "id": "41.4",
       "title": "41.4 Allocation, position sizing and exit uncertainty",
-      "content": "Match the invalidation and holding period to the chosen research model. A one-tick buffer outside a monthly swing is not a universal stop rule. Wider stops, correlated positions, contract increments, gaps and financing costs change exposure.\n\nThe Month 5 money-management example discusses an allocation within capital. A percentage applied to an allocated portion is not the same as that percentage of the whole account. State the denominator, combine simultaneous risk and calculate the potential cash loss before sizing. A stop order does not guarantee the planned exit price."
+      "content": "Match the invalidation and holding period to the chosen research model. A one-tick buffer outside a monthly swing is not a universal stop rule. Wider stops, correlated positions, contract increments, gaps and financing costs change exposure.\n\nSleeve money management distinguishes an allocated portion from total capital. A percentage applied to an allocated portion is not the same as that percentage of the whole account. State the denominator, combine simultaneous risk and calculate the potential cash loss before sizing. A stop order does not guarantee the planned exit price."
     }
   ]
 },
@@ -346,7 +346,7 @@ When US 10-Year Yields rise relative to German Bunds, capital flows into the US 
   {
     id: 44,
     slug: 'core-content-month-8-daily-range-and-intraday-profiles',
-    title: 'ICT Core Content Month 8: Anatomy of the Daily Range & Intraday Profiles',
+    title: 'Anatomy of the Daily Range & Intraday Profiles',
     part: 'Part XI - ICT Mentorship Core Content Master Curriculum',
     level: 3,
     quote: 'The daily candlestick has a heartbeat. The opening price is the anchor. If you know whether the daily bias is bullish, you look for the low of the day to form below the open between 02:00 and 05:00 AM EST.',
@@ -371,7 +371,7 @@ When US 10-Year Yields rise relative to German Bunds, capital flows into the US 
       {
         id: '44.1',
         title: '44.1 The Anatomical Daily Candle: Classic OHLC Dynamics',
-        content: `ICT Core Content Month 8 breaks down the daily candle into an exact algorithmic science:
+        content: `Daily Range Anatomy breaks down the daily candle into a structured intraday delivery sequence:
 
 In a Bullish Day (Open - Low - High - Close / OLHC):
 1. Open: The day opens at 00:00 EST.
@@ -455,7 +455,7 @@ If you are bullish, you NEVER buy above the daily open. You wait for price to dr
     {
       "id": "45.3",
       "title": "45.3 Twenty pips is an example objective",
-      "content": "The official lesson titled 20 Pips Per Day explicitly separates its title from a promise to earn that amount every day. It is not a daily income schedule. Another Month 9 routine discussion distinguishes day trading from trading every day, and scalping from acting on every fluctuation.\n\nA source objective measured in Forex pips is not mechanically interchangeable with Nasdaq handles or futures ticks. State the contract, tick value, spread and costs. Record days without trades, losses, partial exits and unfilled orders. A chosen objective does not establish expectancy."
+      "content": "A modest 20-pip example objective is explicitly separated from any promise to earn that amount every day; it is not a daily income schedule. A disciplined routine distinguishes day trading from trading every day, and scalping from acting on every minor fluctuation.\n\nA source objective measured in Forex pips is not mechanically interchangeable with Nasdaq handles or futures ticks. State the contract, tick value, spread and costs. Record days without trades, losses, partial exits and unfilled orders. A chosen objective does not establish expectancy."
     },
     {
       "id": "45.4",
@@ -472,7 +472,7 @@ If you are bullish, you NEVER buy above the daily open. You wait for price to dr
   "level": 3,
   "quote": "Compare markets with a question and a defined observation period; correlation is not a promise about the next move.",
   "summary": [
-    "Locate the supplied Month 10 lessons on bonds, index futures, commodities and stocks.",
+    "Locate the multi-asset studies on bonds, index futures, commodities, and stocks.",
     "Separate a related-market observation from a directional prediction.",
     "Write a top-down research plan without inventing missing course attribution."
   ],
@@ -487,15 +487,15 @@ If you are bullish, you NEVER buy above the daily open. You wait for price to dr
     }
   ],
   "practiceQuestions": [
-    "Which Month 10 original lesson supports the claim you are investigating?",
+    "Which multi-asset instrument specification supports the relationship you are investigating?",
     "Are your instruments aligned by date, trading session and contract?",
     "What evidence would contradict your proposed relationship?"
   ],
   "sections": [
     {
       "id": "46.1",
-      "title": "46.1 What the supplied Month 10 collection contains",
-      "content": "The supplied catalogue contains 19 Month 10 recordings. Their original titles cover bond opening ranges, consolidation and trending days, split sessions, index-futures AM and PM trends, projected ranges, commodity seasonals, Commitment of Traders, open interest, relative strength and stock watchlists. Use the original-recording directory to choose a specific lesson. A catalogue title establishes the topic, not that every rule in the recording has been independently verified."
+      "title": "46.1 Multi-Asset Study Topics and Scope",
+      "content": "Multi-asset curriculum studies cover bond opening ranges, consolidation and trending days, split sessions, index-futures AM and PM trends, projected ranges, commodity seasonals, Commitment of Traders, open interest, relative strength, and stock watchlists. A topic label establishes the subject area, not that every analytical rule has been independently verified."
     },
     {
       "id": "46.2",

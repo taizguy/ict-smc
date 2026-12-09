@@ -57,7 +57,7 @@
       "icon": "Layers",
       "title": "Single Candle vs. Consecutive Candle Run: Freezing Your Selection Rule",
       "paragraphs": [
-        "One of the biggest sources of confusion between YouTube tutorials and ICT source lessons is candle selection. Many beginner guides teach a one-line shortcut: \"mark the single last down candle before the up move.\" However, ICT 2022 Episode 3 frequently groups consecutive same-direction close candles into one continuous delivery run.",
+        "One of the biggest sources of confusion in order block mapping is candle selection. Many beginner guides teach a one-line shortcut: \"mark the single last down candle before the up move.\" However, formal order-block study frequently groups consecutive same-direction close candles into one continuous delivery run.",
         "In our canonical bullish example, three consecutive down-close candles print back-to-back: Candle A (Open 106, Close 104, High 107), Candle B (Open 104, Close 102), and Candle C (Open 102, Close 101, Low 99). Choosing only Candle C versus grouping A + B + C produces completely different entry levels and midpoints."
       ],
       "bullets": [

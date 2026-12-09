@@ -77,7 +77,7 @@ export const topDownAnalysisQuizzes: Omit<ChapterQuizQuestion, 'id'>[] = [
       'Higher timeframes frame the wider dealing range and potential liquidity objectives; lower timeframes supply the specific entry trigger and invalidation.',
   },
   {
-    question: 'What does Episode 22 explicitly warn about Premium and Discount zones?',
+    question: 'What important warning applies to Premium and Discount range zones?',
     context: 'Avoid treating relative location as an automatic reversal wall.',
     options: [
       'A market can remain in a Premium and continue higher, or remain in a Discount and continue lower.',
@@ -96,7 +96,7 @@ export const topDownAnalysisQuizzes: Omit<ChapterQuizQuestion, 'id'>[] = [
       'Combining the tighter fill of a retracement order with the hit rate or stop of a stop-break order produces unrealistic backtest results.',
       'Retracement entries have zero slippage and 100% fill rates on every impulse.',
       'Stop-break orders automatically waive exchange commissions and spreads.',
-      'Episode 2 requires taking both entries simultaneously on every setup.',
+      'Every model requires taking both entries simultaneously on every setup.',
     ],
     correctIndex: 0,
     explanation:

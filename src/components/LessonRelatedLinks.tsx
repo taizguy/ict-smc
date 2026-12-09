@@ -1,11 +1,26 @@
+import { useTranslation } from '../i18n/TranslationProvider';
 import { relatedChapters } from '../utils/contextualLinks';
 
 export function LessonRelatedLinks({ chapterId }: { chapterId: number }) {
-  return <nav aria-label="Related lessons" className="my-8 rounded-xl border border-ink/10 p-5">
-    <h2 className="font-semibold mb-3">Continue learning</h2>
-    <ul className="space-y-2">{relatedChapters(chapterId).map(c => <li key={c.id}>
-      <a className="underline text-teal" href={`/learn/${c.slug}/`}>{c.title}</a>
-    </li>)}</ul>
-    <a className="inline-block underline mt-4" href="/curriculum/">Browse all topic clusters</a>
-  </nav>;
+  const { t, href } = useTranslation();
+  const chapters = relatedChapters(chapterId);
+  if (chapters.length === 0) return null;
+
+  return (
+    <nav className="rr-related-reading" aria-label={t('Continue Studying Related Chapters')}>
+      <h2>{t('Continue Studying Related Chapters')}</h2>
+      <ul>
+        {chapters.map((c) => (
+          <li key={c.id}>
+            <a href={href(`/learn/${c.slug}/`)} className="rr-inline-link">
+              {t(c.title)}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a href={href('/curriculum/')} className="rr-inline-link">
+        {t('Browse all topic clusters')}
+      </a>
+    </nav>
+  );
 }

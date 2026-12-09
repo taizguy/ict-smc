@@ -98,6 +98,7 @@ function OteFallbackChart({
   count: number;
   bear?: boolean;
 }) {
+  const { t } = useTranslation();
   const lo = bear ? 1.073 : 20380;
   const hi = bear ? 1.0915 : 20572;
   const scaleY = (p: number) => 255 - ((p - lo) / (hi - lo)) * 225;
@@ -211,8 +212,8 @@ function ComicIntro({ staticOnly }: { staticOnly: boolean }) {
       <div className="ote-figure-body">
         <svg viewBox="0 0 760 278" className="ote-svg" role="img" aria-label={t('Retail Chaser vs. Patient OTE Planner')}>
           <rect x={8} y={10} width={362} height={258} rx={10} fill="var(--ote-ask-soft)" stroke="var(--ote-ask)" strokeOpacity={0.35} />
-          <text x={24} y={35} fontSize={12.5} fontWeight={700} fill="var(--ote-ask)">
-            {step === 0 ? 'Impulse: 20,400 -> 20,500' : step === 1 ? 'Buys Peak 20,500 (0.0)' : step === 2 ? 'Drawn Back Down to 0.705' : 'Tiny 0.26R or Panicked Cut'}
+            <text x={24} y={35} fontSize={12.5} fontWeight={700} fill="var(--ote-ask)">
+            {step === 0 ? t('Impulse: 20,400 -> 20,500') : step === 1 ? t('Buys Peak 20,500 (0.0)') : step === 2 ? t('Drawn Back Down to 0.705') : t('Tiny 0.26R or Panicked Cut')}
           </text>
           <path d="M 30 162 L 100 162 L 170 68 L 245 138 L 330 148" fill="none" stroke="var(--ote-ask)" strokeWidth={2.5} />
           <line x1={26} y1={68} x2={346} y2={68} stroke="var(--ote-ask)" strokeDasharray="4 4" strokeOpacity={0.7} />
@@ -227,11 +228,11 @@ function ComicIntro({ staticOnly }: { staticOnly: boolean }) {
             {step <= 1 ? t('Buy 0.0! FOMO!') : t('Ouch! Stopped!')}
           </text>
           <rect x={115} y={232} width={45} height={14} rx={4} fill="var(--ote-ask)" />
-          <text x={170} y={243} fontSize={11} fontWeight={700} fill="var(--ote-ask)">0.26R (105 pts risk)</text>
+          <text x={170} y={243} fontSize={11} fontWeight={700} fill="var(--ote-ask)">{t('0.26R (105 pts risk)')}</text>
 
           <rect x={390} y={10} width={362} height={258} rx={10} fill="var(--ote-bid-soft)" stroke="var(--ote-bid)" strokeOpacity={0.35} />
           <text x={406} y={35} fontSize={12.5} fontWeight={700} fill="var(--ote-bid)">
-            {step === 0 ? 'Marks 1.0 (20,400) -> 0.0 (20,500)' : step === 1 ? 'Skips 0.50 Premium (20,450)' : step === 2 ? 'Fills Inside 0.705 + FVG' : 'Targets -0.27 (20,527) = 2.83R'}
+            {step === 0 ? t('Marks 1.0 (20,400) -> 0.0 (20,500)') : step === 1 ? t('Skips 0.50 Premium (20,450)') : step === 2 ? t('Fills Inside 0.705 + FVG') : t('Targets -0.27 (20,527) = 2.83R')}
           </text>
           <rect x={410} y={118} width={322} height={36} rx={4} fill="var(--ote-bid)" fillOpacity={0.18} stroke="var(--ote-bid)" strokeDasharray="3 3" />
           <text x={630} y={140} fontSize={10.5} fontWeight={600} fill="var(--ote-bid)">0.62–0.79 OTE</text>
@@ -544,27 +545,27 @@ function CalculatorSandbox({ staticOnly }: { staticOnly: boolean }) {
           {/* Horizontal Fib Lines + Right-Axis Labels */}
           <line x1={40} y1={y0} x2={550} y2={y0} stroke="var(--ote-accent)" strokeWidth={1.6} />
           <text x={562} y={y0 + 4} fontSize={11.5} fontWeight={700} fill="var(--ote-accent)">
-            0.00 Extreme ({levels.anchorEnd.toFixed(decimals)})
+            {t('0.00 Extreme')} ({levels.anchorEnd.toFixed(decimals)})
           </text>
 
           <line x1={40} y1={y50} x2={550} y2={y50} stroke="var(--ote-amber)" strokeWidth={1.6} strokeDasharray="5 4" />
           <text x={562} y={y50 + 4} fontSize={11.5} fontWeight={700} fill="var(--ote-amber)">
-            0.50 Eq ({levels.equilibrium50.toFixed(decimals)})
+            {t('0.50 Eq')} ({levels.equilibrium50.toFixed(decimals)})
           </text>
 
           <line x1={40} y1={y705} x2={550} y2={y705} stroke="var(--ote-bid)" strokeWidth={2} />
           <text x={562} y={y705 + 4} fontSize={11.5} fontWeight={700} fill="var(--ote-bid)">
-            0.705 OTE ({levels.ote705.toFixed(decimals)})
+            {t('0.705 OTE')} ({levels.ote705.toFixed(decimals)})
           </text>
 
           <line x1={40} y1={y100} x2={550} y2={y100} stroke="var(--ote-ask)" strokeWidth={1.8} />
           <text x={562} y={y100 + 4} fontSize={11.5} fontWeight={700} fill="var(--ote-ask)">
-            1.00 Origin ({levels.anchorOrigin.toFixed(decimals)})
+            {t('1.00 Origin')} ({levels.anchorOrigin.toFixed(decimals)})
           </text>
 
           <line x1={40} y1={yStop} x2={550} y2={yStop} stroke="var(--ote-ask)" strokeWidth={1.2} strokeDasharray="2 3" />
           <text x={562} y={yStop + 4} fontSize={10.5} fontWeight={600} fill="var(--ote-ask)">
-            5% Buffer Stop ({levels.stopPrice.toFixed(decimals)})
+            {t('5% Buffer Stop')} ({levels.stopPrice.toFixed(decimals)})
           </text>
 
           {/* Left Impulse Leg Candlesticks */}
@@ -683,9 +684,9 @@ function PdConfluenceInspector({ staticOnly }: { staticOnly: boolean }) {
         <svg viewBox="0 0 760 220" className="ote-svg" role="img" aria-label={t('OTE + PD Array Confluence Inspector')}>
           <rect x={16} y={14} width={185} height={192} rx={10} fill="var(--ote-accent)" />
           <text x={32} y={70} fontSize={44} fontWeight={700} fill="#ffffff">{verdict.score}/4</text>
-          <text x={32} y={98} fontSize={13} fontWeight={600} fill="#dbe4ff">CONFLUENCE STACK</text>
-          <text x={32} y={146} fontSize={12} fill="#eef1ff">{inKillzone ? '09:30–10:30 NY Active' : 'Low-Volume Window'}</text>
-          <text x={32} y={172} fontSize={11.5} fill="#eef1ff">0.62–0.79 Zone</text>
+          <text x={32} y={98} fontSize={13} fontWeight={600} fill="#dbe4ff">{t('CONFLUENCE STACK')}</text>
+          <text x={32} y={146} fontSize={12} fill="#eef1ff">{t(inKillzone ? '09:30–10:30 NY Active' : 'Low-Volume Window')}</text>
+          <text x={32} y={172} fontSize={11.5} fill="#eef1ff">{t('0.62–0.79 Zone')}</text>
 
           <rect x={214} y={14} width={530} height={192} rx={10} fill="var(--ote-paper)" stroke="var(--ote-line)" />
           <rect
@@ -715,7 +716,7 @@ function PdConfluenceInspector({ staticOnly }: { staticOnly: boolean }) {
             <>
               <rect x={390} y={122} width={210} height={20} rx={4} fill="var(--ote-wash)" stroke="var(--ote-amber)" />
               <text x={495} y={136} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="var(--ote-amber)">
-                Order Block (20,424 – 20,430)
+                {t('Order Block (20,424 – 20,430)')}
               </text>
             </>
           )}
@@ -778,9 +779,9 @@ function AnchorComparison({ staticOnly }: { staticOnly: boolean }) {
           {mode === 'wick' && (
             <>
               <line x1={76} y1={174} x2={710} y2={174} stroke="var(--ote-ask)" strokeWidth={2} />
-              <text x={550} y={166} fontSize={11} fontWeight={700} fill="var(--ote-ask)">1.0 Wick Low (20,400.00)</text>
+              <text x={550} y={166} fontSize={11} fontWeight={700} fill="var(--ote-ask)">{t('1.0 Wick Low (20,400.00)')}</text>
               <line x1={76} y1={34} x2={710} y2={34} stroke="var(--ote-accent)" strokeWidth={2} />
-              <text x={550} y={50} fontSize={11} fontWeight={700} fill="var(--ote-accent)">0.0 Wick High (20,500.00)</text>
+              <text x={550} y={50} fontSize={11} fontWeight={700} fill="var(--ote-accent)">{t('0.0 Wick High (20,500.00)')}</text>
               <rect x={355} y={118} width={335} height={28} fill="var(--ote-bid-soft)" stroke="var(--ote-bid)" />
               <text x={522} y={136} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="var(--ote-bid)">
                 0.62–0.79 OTE (20,438 – 20,421)
@@ -791,12 +792,12 @@ function AnchorComparison({ staticOnly }: { staticOnly: boolean }) {
           {mode === 'body' && (
             <>
               <line x1={76} y1={162} x2={710} y2={162} stroke="var(--ote-amber)" strokeWidth={2} />
-              <text x={540} y={154} fontSize={11} fontWeight={700} fill="var(--ote-amber)">1.0 Open/Close Body (20,408)</text>
+              <text x={540} y={154} fontSize={11} fontWeight={700} fill="var(--ote-amber)">{t('1.0 Open/Close Body (20,408)')}</text>
               <line x1={76} y1={46} x2={710} y2={46} stroke="var(--ote-accent)" strokeWidth={2} />
-              <text x={540} y={62} fontSize={11} fontWeight={700} fill="var(--ote-accent)">0.0 Close Body (20,492)</text>
+              <text x={540} y={62} fontSize={11} fontWeight={700} fill="var(--ote-accent)">{t('0.0 Close Body (20,492)')}</text>
               <rect x={355} y={114} width={335} height={24} fill="var(--ote-wash)" stroke="var(--ote-amber)" />
               <text x={522} y={130} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="var(--ote-amber)">
-                Body OTE (20,440 – 20,425.6)
+                {t('Body OTE (20,440 – 20,425.6)')}
               </text>
             </>
           )}
@@ -807,7 +808,7 @@ function AnchorComparison({ staticOnly }: { staticOnly: boolean }) {
               <line x1={260} y1={46} x2={700} y2={46} stroke="var(--ote-ask)" strokeDasharray="4 4" strokeWidth={2} />
               <rect x={355} y={66} width={335} height={22} fill="var(--ote-ask-soft)" stroke="var(--ote-ask)" />
               <text x={522} y={81} textAnchor="middle" fontSize={11} fontWeight={700} fill="var(--ote-ask)">
-                Micro Trap (20,470 — Still in Premium!)
+                {t('Micro Trap (20,470 — Still in Premium!)')}
               </text>
             </>
           )}
@@ -982,7 +983,7 @@ function ExtensionTargets({ staticOnly }: { staticOnly: boolean }) {
           <text x={66} y={142} fontSize={11} fontWeight={600} fill="var(--ote-accent)">0.0 (20,500.00)</text>
 
           <line x1={54} y1={194} x2={704} y2={194} stroke="var(--ote-bid)" strokeWidth={1.8} />
-          <text x={66} y={188} fontSize={11} fontWeight={700} fill="var(--ote-bid)">0.705 Entry (20,429.50)</text>
+          <text x={66} y={188} fontSize={11} fontWeight={700} fill="var(--ote-bid)">{t('0.705 Entry (20,429.50)')}</text>
 
           <path d={`M 96 208 L 176 148 L 260 194 L 505 ${activeInfo.y}`} fill="none" stroke="var(--ote-bid)" strokeWidth={2.8} />
           <circle cx={260} cy={194} r={6} fill="var(--ote-bid)" />
@@ -1047,7 +1048,7 @@ function MtfAlignment({ staticOnly }: { staticOnly: boolean }) {
             strokeWidth={selected === 'htf' ? 2.4 : 1.3}
           />
           <text x={38} y={38} fontSize={12} fontWeight={700} fill="var(--ote-ink)">
-            HTF (Daily / 4H) · 0.62–0.79 Macro Discount
+            {t('HTF (Daily / 4H) · 0.62–0.79 Macro Discount')}
           </text>
 
           <rect
@@ -1061,7 +1062,7 @@ function MtfAlignment({ staticOnly }: { staticOnly: boolean }) {
             strokeWidth={selected === 'mtf' ? 2.4 : 1.3}
           />
           <text x={125} y={80} fontSize={11.5} fontWeight={700} fill="var(--ote-accent)">
-            MTF (1H / 15M) · Session OTE + FVG Overlap
+            {t('MTF (1H / 15M) · Session OTE + FVG Overlap')}
           </text>
 
           <rect
@@ -1075,7 +1076,7 @@ function MtfAlignment({ staticOnly }: { staticOnly: boolean }) {
             strokeWidth={selected === 'ltf' ? 2.4 : 1.3}
           />
           <text x={380} y={128} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="var(--ote-bid)">
-            LTF (5M / 1M) · Micro-MSS + Tight Trigger
+            {t('LTF (5M / 1M) · Micro-MSS + Tight Trigger')}
           </text>
         </svg>
       </div>

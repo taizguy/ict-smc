@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Box, Pause, Play, RotateCcw } from 'lucide-react';
+import { Box, Pause, Play, RotateCcw, SkipForward } from 'lucide-react';
 import { useTranslation } from '../i18n/TranslationProvider';
 
 type SessionRegime = 'london-ny-overlap' | 'asian-range' | 'cme-break';
@@ -178,6 +178,19 @@ export const TradingSessionsScene: React.FC<{ staticOnly?: boolean }> = ({ stati
             <button type="button" className="sess-btn" onClick={() => setPlaying((p) => !p)}>
               {playing ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
               <span>{t(playing ? 'Pause' : 'Play')}</span>
+            </button>
+            <button
+              type="button"
+              className="sess-btn"
+              onClick={() => {
+                setPlaying(false);
+                setRegime((r) =>
+                  r === 'london-ny-overlap' ? 'asian-range' : r === 'asian-range' ? 'cme-break' : 'london-ny-overlap',
+                );
+              }}
+            >
+              <SkipForward size={13} aria-hidden="true" />
+              <span>{t('Step')}</span>
             </button>
             <button type="button" className="sess-btn" onClick={() => setResetTick((v) => v + 1)}>
               <RotateCcw size={13} aria-hidden="true" />

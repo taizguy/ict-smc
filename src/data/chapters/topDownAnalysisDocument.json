@@ -43,7 +43,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use higher-timeframe context to select the range and possible objective, then inspect smaller-timeframe structure for the particular model being studied. Episode 5 uses a 15-minute chart for reference highs, lows and imbalances. Episode 16 shows several possible setups within a wider context; it does not require taking all of them."
+          "text": "Use higher-timeframe context to select the range and possible objective, then inspect smaller-timeframe structure for the particular model being studied—such as a 15-minute chart for reference highs, lows and imbalances. Multiple setups may appear within a wider context without requiring you to take all of them."
         },
         {
           "type": "paragraph",
@@ -51,7 +51,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Premium and discount describe location relative to selected boundaries. They do not measure fundamental value or force a reversal. Episode 22 explicitly discusses how a market can remain in a premium and go higher, or remain in a discount and go lower."
+          "text": "Premium and discount describe location relative to selected boundaries. They do not measure fundamental value or force a reversal. A strong trending market can remain in a premium and go higher, or remain in a discount and go lower."
         },
         {
           "type": "formula",
@@ -104,7 +104,7 @@
             "Step 1 (HTF Context): 4H structure is bullish; 20,065–20,105 sits deep in Discount (20% of the 400-point range), with External Buy-Side Liquidity resting above 20,320.00–20,400.00.",
             "Step 2 (LTF Shift): On the 15m/5m chart, price rallies sharply off 20,080.00 and closes above the prior minor swing high at 20,140.00, confirming a local Market Structure Shift.",
             "Step 3 (Entry Array & Stop): The displacement candle leaves a 5m bullish Fair Value Gap from 20,115.00 to 20,128.00 (Consequent Encroachment 20,121.50). A retracement entry at 20,125.00 places structural invalidation below the sweep low at 20,072.00 (53.00 points risk) targeting 20,320.00 (195.00 points gross reward, 3.68R before costs).",
-            "Contrasting Failure Branch: If price only bounces sluggishly to 20,130.00 without breaking 20,140.00 and instead closes below 20,065.00, Discount failed to hold—confirming Episode 22's warning that a market in Discount can keep dropping."
+            "Contrasting Failure Branch: If price only bounces sluggishly to 20,130.00 without breaking 20,140.00 and instead closes below 20,065.00, Discount failed to hold—confirming the higher-timeframe warning that a market in Discount can keep dropping."
           ]
         }
       ]
@@ -131,11 +131,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Observe the initial reference crossing, displacement and later FVG completion separately. Episode 4 includes moves without a qualifying FVG; Episode 5 explains that order blocks are not essential to every model. Neither a universal candle-body close nor waiting until 09:45 should be imposed on every 2022 example."
+          "text": "Observe the initial reference crossing, displacement and later FVG completion separately. Some trend legs expand without a qualifying FVG, and order blocks are not essential to every setup. Neither a universal candle-body close nor waiting until 09:45 should be imposed on every example."
         },
         {
           "type": "paragraph",
-          "text": "Specify the entry variant, invalidation, target and order expiry before entry. Episode 2 mentions both retracement and sell-stop entry approaches. Do not combine the best fill from one variant with the stop and outcome of another. No fixed risk percentage or mandatory partial-profit fraction is established by this checklist."
+          "text": "Specify the entry variant, invalidation, target and order expiry before entry, keeping retracement limit entries distinct from stop-entry approaches. Do not combine the best fill from one variant with the stop and outcome of another. No fixed risk percentage or mandatory partial-profit fraction is established by this checklist."
         },
         {
           "type": "paragraph",

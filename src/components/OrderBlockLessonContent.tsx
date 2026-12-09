@@ -31,6 +31,7 @@ import {
 import { useTranslation } from '../i18n/TranslationProvider';
 import { LessonExtract } from './LessonExtract';
 import { LessonFaq } from './LessonFaq';
+import { applyDefaultHighlights } from '../utils/lessonRichText';
 import { OrderBlockVisual } from './OrderBlockVisual';
 
 const iconMap: Record<string, React.ComponentType<{ size?: number; 'aria-hidden'?: boolean | 'true' | 'false' }>> = {
@@ -123,13 +124,13 @@ function renderRichParagraph(
         return (
           <React.Fragment key={idx}>
             {part.slice(0, pIdx)}
-            <mark className="ob-mark">{phrase}</mark>
+            <mark className="ob-mark hl-key">{phrase}</mark>
             {part.slice(pIdx + phrase.length)}
           </React.Fragment>
         );
       }
     }
-    return <React.Fragment key={idx}>{part}</React.Fragment>;
+    return <React.Fragment key={idx}>{applyDefaultHighlights(part, undefined, true)}</React.Fragment>;
   });
 }
 
@@ -151,7 +152,7 @@ export const OrderBlockLessonContent: React.FC<{ staticOnly?: boolean }> = ({ st
               const isFaq = Boolean(sec.faqs && sec.faqs.length > 0);
               return (
                 <li key={sec.anchor}>
-                  <a href={isFaq ? '#order-block-faq' : `#rr-section-${idx}`}>
+                  <a className="rr-inline-link" href={isFaq ? '#order-block-faq' : `#rr-section-${idx}`}>
                     <span className="ob-toc-index ob-num">{String(sec.number).padStart(2, '0')}</span>
                     <span>{t(sec.title)}</span>
                   </a>

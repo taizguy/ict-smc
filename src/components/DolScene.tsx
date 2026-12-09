@@ -243,9 +243,9 @@ export function DolScene({ staticOnly = false }: { staticOnly?: boolean }) {
           <rect x="14" y="14" width="692" height="222" rx="10" fill="var(--dol-surface)" stroke="var(--dol-border)" />
           <circle cx="360" cy="125" r="78" fill="none" stroke="var(--dol-border)" strokeWidth="2" strokeDasharray="6 4" />
           <circle cx="170" cy="155" r="18" fill="#8b5cf6" opacity="0.25" stroke="#8b5cf6" strokeWidth="2" />
-          <text x="118" y="192" fontSize="11.5" fontWeight="700" fill="#8b5cf6">IRL Target (4H FVG)</text>
+          <text x="118" y="192" fontSize="11.5" fontWeight="700" fill="#8b5cf6">{t('IRL Target (4H FVG)')}</text>
           <circle cx="550" cy="82" r="22" fill="#10b981" opacity="0.25" stroke="#10b981" strokeWidth="2" />
-          <text x="492" y="50" fontSize="11.5" fontWeight="700" fill="#10b981">ERL Target (EQH / PDH)</text>
+          <text x="492" y="50" fontSize="11.5" fontWeight="700" fill="#10b981">{t('ERL Target (EQH / PDH)')}</text>
           <line x1="360" y1="125" x2="526" y2="88" stroke="#0ea5e9" strokeWidth="4" />
           <circle cx="360" cy="125" r="8" fill="#f59e0b" />
         </svg>

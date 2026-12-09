@@ -195,6 +195,16 @@ import { BacktestingStudyContent, BacktestingStudyRelatedLinks } from '../src/co
 import { backtestingStudyDates, backtestingStudyDocument } from '../src/data/chapters/backtestingStudyLesson';
 import { BeginnerStudyPlanContent, BeginnerStudyPlanRelatedLinks } from '../src/components/BeginnerStudyPlanContent';
 import { beginnerStudyPlanDates, beginnerStudyPlanDocument } from '../src/data/chapters/beginnerStudyPlanLesson';
+import { GoldTradingContent, GoldTradingRelatedLinks } from '../src/components/GoldTradingContent';
+import { goldTradingDates, goldTradingDocument } from '../src/data/chapters/goldTradingLesson';
+import { NqEsPlaybookContent, NqEsPlaybookRelatedLinks } from '../src/components/NqEsPlaybookContent';
+import { nqEsPlaybookDates, nqEsPlaybookDocument } from '../src/data/chapters/nqEsPlaybookLesson';
+import { ForexPairsStudyContent, ForexPairsStudyRelatedLinks } from '../src/components/ForexPairsStudyContent';
+import { forexPairsStudyDates, forexPairsStudyDocument } from '../src/data/chapters/forexPairsStudyLesson';
+import { CryptoBtcApplicationContent, CryptoBtcApplicationRelatedLinks } from '../src/components/CryptoBtcApplicationContent';
+import { cryptoBtcApplicationDates, cryptoBtcApplicationDocument } from '../src/data/chapters/cryptoBtcApplicationLesson';
+import { MultiAssetAnalysisContent, MultiAssetAnalysisRelatedLinks } from '../src/components/MultiAssetAnalysisContent';
+import { multiAssetAnalysisDates, multiAssetAnalysisDocument } from '../src/data/chapters/multiAssetAnalysisLesson';
 
 registerLegacyChapterSupport({
   getChapter: (id) => textbookChapters.find((c) => c.id === id),
@@ -1219,4 +1229,79 @@ registerChapterModule(47, {
     { id: '47.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'beginner-study-plan-faq' },
   ],
   quickAnswer: beginnerStudyPlanDocument.quickAnswer,
+});
+
+registerChapterModule(23, {
+  Content: GoldTradingContent,
+  RelatedLinks: GoldTradingRelatedLinks,
+  dates: goldTradingDates,
+  tocSections: [
+    ...goldTradingDocument.sections.map((sec, i) => ({
+      id: `23.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '23.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'gold-trading-faq' },
+  ],
+  quickAnswer: goldTradingDocument.quickAnswer,
+});
+
+registerChapterModule(1094, {
+  Content: NqEsPlaybookContent,
+  RelatedLinks: NqEsPlaybookRelatedLinks,
+  dates: nqEsPlaybookDates,
+  tocSections: [
+    ...nqEsPlaybookDocument.sections.map((sec, i) => ({
+      id: `1094.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1094.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'nq-es-playbook-faq' },
+  ],
+  quickAnswer: nqEsPlaybookDocument.quickAnswer,
+});
+
+registerChapterModule(1095, {
+  Content: ForexPairsStudyContent,
+  RelatedLinks: ForexPairsStudyRelatedLinks,
+  dates: forexPairsStudyDates,
+  tocSections: [
+    ...forexPairsStudyDocument.sections.map((sec, i) => ({
+      id: `1095.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1095.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'forex-pairs-study-faq' },
+  ],
+  quickAnswer: forexPairsStudyDocument.quickAnswer,
+});
+
+registerChapterModule(1096, {
+  Content: CryptoBtcApplicationContent,
+  RelatedLinks: CryptoBtcApplicationRelatedLinks,
+  dates: cryptoBtcApplicationDates,
+  tocSections: [
+    ...cryptoBtcApplicationDocument.sections.map((sec, i) => ({
+      id: `1096.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '1096.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'crypto-btc-application-faq' },
+  ],
+  quickAnswer: cryptoBtcApplicationDocument.quickAnswer,
+});
+
+registerChapterModule(46, {
+  Content: MultiAssetAnalysisContent,
+  RelatedLinks: MultiAssetAnalysisRelatedLinks,
+  dates: multiAssetAnalysisDates,
+  tocSections: [
+    ...multiAssetAnalysisDocument.sections.map((sec, i) => ({
+      id: `46.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '46.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'multi-asset-analysis-faq' },
+  ],
+  quickAnswer: multiAssetAnalysisDocument.quickAnswer,
 });

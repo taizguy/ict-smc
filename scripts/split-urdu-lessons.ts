@@ -152,6 +152,16 @@ import {backtestingStudyDocument,backtestingStudySources,backtestingStudyQuizzes
 import {backtestingStudyTranslations} from '../src/data/chapters/backtestingStudyTranslations';
 import {beginnerStudyPlanDocument,beginnerStudyPlanSources,beginnerStudyPlanQuizzes,beginnerStudyPlanDates} from '../src/data/chapters/beginnerStudyPlanLesson';
 import {beginnerStudyPlanTranslations} from '../src/data/chapters/beginnerStudyPlanTranslations';
+import {goldTradingDocument,goldTradingSources,goldTradingQuizzes,goldTradingDates} from '../src/data/chapters/goldTradingLesson';
+import {goldTradingTranslations} from '../src/data/chapters/goldTradingTranslations';
+import {nqEsPlaybookDocument,nqEsPlaybookSources,nqEsPlaybookQuizzes,nqEsPlaybookDates} from '../src/data/chapters/nqEsPlaybookLesson';
+import {nqEsPlaybookTranslations} from '../src/data/chapters/nqEsPlaybookTranslations';
+import {forexPairsStudyDocument,forexPairsStudySources,forexPairsStudyQuizzes,forexPairsStudyDates} from '../src/data/chapters/forexPairsStudyLesson';
+import {forexPairsStudyTranslations} from '../src/data/chapters/forexPairsStudyTranslations';
+import {cryptoBtcApplicationDocument,cryptoBtcApplicationSources,cryptoBtcApplicationQuizzes,cryptoBtcApplicationDates} from '../src/data/chapters/cryptoBtcApplicationLesson';
+import {cryptoBtcApplicationTranslations} from '../src/data/chapters/cryptoBtcApplicationTranslations';
+import {multiAssetAnalysisDocument,multiAssetAnalysisSources,multiAssetAnalysisQuizzes,multiAssetAnalysisDates} from '../src/data/chapters/multiAssetAnalysisLesson';
+import {multiAssetAnalysisTranslations} from '../src/data/chapters/multiAssetAnalysisTranslations';
 import {priceMovementLesson,priceMovementSources,priceMovementQuizzes,priceMovementDates} from '../src/data/chapters/priceMovementLesson';
 import {orderMatchingDocument,orderMatchingSources,orderMatchingDates} from '../src/data/chapters/orderMatchingLesson';
 import {displacementDocument,displacementSources,displacementDates} from '../src/data/chapters/displacementLesson';
@@ -269,6 +279,11 @@ const CHAPTER_COMPONENT_FILES: Record<number, string[]> = {
   64: ['src/components/TradeJournalingContent.tsx', 'src/components/TradeJournalingVisual.tsx', 'src/components/TradeJournalingScene.tsx', 'src/utils/tradeJournalingMath.ts'],
   70: ['src/components/BacktestingStudyContent.tsx', 'src/components/BacktestingStudyVisual.tsx', 'src/components/BacktestingStudyScene.tsx', 'src/utils/backtestingStudyMath.ts'],
   47: ['src/components/BeginnerStudyPlanContent.tsx', 'src/components/BeginnerStudyPlanVisual.tsx', 'src/components/BeginnerStudyPlanScene.tsx', 'src/utils/beginnerStudyPlanMath.ts'],
+  23: ['src/components/GoldTradingContent.tsx', 'src/components/GoldTradingVisual.tsx', 'src/components/GoldTradingScene.tsx', 'src/utils/goldTradingMath.ts'],
+  1094: ['src/components/NqEsPlaybookContent.tsx', 'src/components/NqEsPlaybookVisual.tsx', 'src/components/NqEsPlaybookScene.tsx', 'src/utils/nqEsPlaybookMath.ts'],
+  1095: ['src/components/ForexPairsStudyContent.tsx', 'src/components/ForexPairsStudyVisual.tsx', 'src/components/ForexPairsStudyScene.tsx', 'src/utils/forexPairsStudyMath.ts'],
+  1096: ['src/components/CryptoBtcApplicationContent.tsx', 'src/components/CryptoBtcApplicationVisual.tsx', 'src/components/CryptoBtcApplicationScene.tsx', 'src/utils/cryptoBtcApplicationMath.ts'],
+  46: ['src/components/MultiAssetAnalysisContent.tsx', 'src/components/MultiAssetAnalysisVisual.tsx', 'src/components/MultiAssetAnalysisScene.tsx', 'src/utils/multiAssetAnalysisMath.ts'],
   1064: ['src/components/SilverLessonContent.tsx', 'src/components/SilverLessonVisual.tsx', 'src/components/SilverLessonScene.tsx', 'src/components/SilverLessonAtlas.tsx', 'src/components/silverSceneRenderer.ts'],
   2: ['src/components/OrderMatchingContent.tsx', 'src/components/OrderMatchingVisual.tsx', 'src/components/OrderMatchingScene.tsx', 'src/utils/orderMatchingMath.ts'],
   5: ['src/components/DisplacementContent.tsx', 'src/components/DisplacementVisual.tsx', 'src/components/DisplacementScene.tsx', 'src/utils/displacementMath.ts'],
@@ -564,6 +579,11 @@ export function splitUrduLessons(output:string,uiKeys:ReadonlySet<string>) {
  writeDedupedOverrides('ict-replay-journaling-one-model-study', 'trade-journaling-overrides.json', tradeJournalingTranslations);
  writeDedupedOverrides('ict-2026-backtesting-journaling-trade-management', 'backtesting-study-overrides.json', backtestingStudyTranslations);
  writeDedupedOverrides('2026-onboarding-from-vision-to-execution', 'beginner-study-plan-overrides.json', beginnerStudyPlanTranslations);
+ writeDedupedOverrides('trader-abdullah-masood-masterclass', 'gold-trading-overrides.json', goldTradingTranslations);
+ writeDedupedOverrides('nq-es-session-playbook', 'nq-es-playbook-overrides.json', nqEsPlaybookTranslations);
+ writeDedupedOverrides('forex-pairs-study', 'forex-pairs-study-overrides.json', forexPairsStudyTranslations);
+ writeDedupedOverrides('crypto-btc-application', 'crypto-btc-application-overrides.json', cryptoBtcApplicationTranslations);
+ writeDedupedOverrides('core-content-months-10-11-12-multi-asset-mega-trades-top-down', 'multi-asset-analysis-overrides.json', multiAssetAnalysisTranslations);
  writeDedupedOverrides('what-is-a-swing-the-atom-of-structure', 'swing-overrides.json', swingTranslations);
  const silverBase=Object.assign({},JSON.parse(fs.readFileSync(path.join(output,'shared.json'),'utf8')),common,lessonParts.find(p=>p.slug==='silver-bullet-model')!.catalog);
  fs.writeFileSync(path.join(output,'silver-lesson-overrides.json'),JSON.stringify(Object.fromEntries(Object.entries(silverLessonTranslations).filter(([key,value])=>silverBase[key]!==value)))+'\n');

@@ -1,0 +1,205 @@
+{
+  "h1": "Gold Trading: Daily Bias and Sessions",
+  "seoTitle": "Gold Trading: Daily Bias, XAUUSD Specs & Sessions",
+  "metaDescription": "Study gold context through daily bias and session references, connect the chart with instrument-specific risk and keep examples separate from advice.",
+  "quickAnswer": "Gold trading (XAUUSD spot/CFD and COMEX GC/MGC futures) combines a structured daily directional hypothesis with America/New_York session liquidity windows (Asian Range 20:00–02:00, London Killzone 02:00–05:00, New York Killzone 07:00–10:00), product-exact tick sizing, and falsifiable invalidation—keeping independent chart-study observations separate from personal financial advice or unverified performance claims.",
+  "takeaways": [
+    "Organize gold daily bias around four explicit study questions: directional hypothesis, liquidity reference, observation window, and entry/invalidation rule.",
+    "Always record the exact gold instrument (XAUUSD CFD vs COMEX GC vs MGC), quote increment, contract multiplier, and news spread widening before calculating position size.",
+    "Separate the 00:00 America/New_York Midnight Open time-price reference from a named range's 50% equilibrium midpoint—they measure different things.",
+    "Treat Inducement (IDM) and SMT divergence as testable hypotheses rather than rules guaranteeing that the first order block fails or that correlation always holds."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "compass",
+      "title": "Independent Study Scope and Four Daily Bias Questions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This chapter is LearnSMC’s independent study guide to the linked Abdullah Masood material, not a verified biography, endorsement or record of his trading performance. Keep his video attribution separate from LearnSMC authorship."
+        },
+        {
+          "type": "paragraph",
+          "text": "Organize an example by directional hypothesis, selected liquidity reference, observation time and entry condition. These are study questions, not proof of a mechanical four-pillar system with a guaranteed daily result. Use the linked lesson to check a particular teaching claim."
+        },
+        {
+          "type": "definition",
+          "name": "Directional Hypothesis",
+          "kind": "definition",
+          "text": "A provisional bullish, bearish, or neutral working thesis built from higher-timeframe liquidity draws, prior day high/low references, and an explicit invalidation level—never a fixed prediction of the next daily candle."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "scale",
+      "title": "XAUUSD CFD vs. COMEX Gold Futures (GC & MGC) Specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For a gold example, first record the exact symbol, broker or exchange, quote increment and value per unit. A pip label is not a universal dollar move, and gold CFD specifications are not automatically futures specifications."
+        },
+        {
+          "type": "paragraph",
+          "text": "An FVG midpoint or an order-block reference can define a research entry, but neither establishes exceptional profitability. A news waiting period is a chosen restriction, not proof that spreads or fills become safe afterward. Record costs, invalidation and unfilled orders."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Instrument", "Contract Unit", "Typical Quote Step", "Dollar Move per $1.00 Price Change", "Notes for Sizing"],
+            ["XAUUSD (1.00 Standard Lot CFD)", "100 troy oz", "$0.01 (broker pip varies)", "$100.00 per $1.00 move", "Verify whether broker defines 1 pip as $0.01 or $0.10"],
+            ["XAUUSD (0.10 Mini Lot CFD)", "10 troy oz", "$0.01", "$10.00 per $1.00 move", "Check overnight swap and news spread widening"],
+            ["COMEX GC (Standard Futures)", "100 troy oz", "$0.10 tick", "$100.00 per $1.00 ($10/tick)", "Centralized exchange order book and fixed expiry months"],
+            ["COMEX MGC (Micro Futures)", "10 troy oz", "$0.10 tick", "$10.00 per $1.00 ($1/tick)", "Allows granular 1–2% risk scaling on smaller accounts"]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Never transfer a fixed '20-pip stop' from EUR/USD or from one broker's XAUUSD feed to another without verifying dollar-per-unit exposure and spread width."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "clock",
+      "title": "Gold Session Windows and Liquidity Rhythm (New York Time)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Because gold responds heavily to London bullion fixing flows and US Treasury yield expectations, its intraday volatility clusters cleanly when charted in America/New_York time. Rather than trading randomly across 24 hours, map the Asian consolidation range first, watch how London challenges one side, and evaluate whether New York continues or reverses that move."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Session Window (NY Time)", "Typical Behavior on Gold", "Primary Study Focus", "Common Trap"],
+            ["Asian Session (20:00–02:00)", "Narrower consolidation building dual-sided highs/lows", "Mark Asian High & Asian Low without forcing entries", "Chasing tiny mid-range breakouts in thin liquidity"],
+            ["London Killzone (02:00–05:00)", "Sharp expansion often sweeping Asian High/Low or PDH/PDL", "Observe sweep + 5m/15m Market Structure Shift", "Fading the sweep before displacement confirms"],
+            ["New York Killzone (07:00–10:00)", "US macro releases (08:30) and heavy COMEX overlap", "Post-news FVG / OB alignment with higher-timeframe draw", "Holding open market orders directly across 08:30 CPI/NFP"],
+            ["London Close / PM (10:30–12:00)", "Intraday profit-taking or secondary range balancing", "Log session outcome and avoid overtrading late chops", "Forcing fresh swing setups after daily range exhaustion"]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "key",
+          "text": "Waiting 10 to 15 minutes after high-impact 08:30 NY releases is an optional risk filter—not a guarantee that spreads have normalized or limit orders will fill without slippage."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "layers",
+      "title": "Inducement (IDM) vs. Deeper Structural Points of Interest",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Inducement is an interpretation that a selected nearer swing could attract orders before price reaches another reference. Mark the nearer and farther references before the move; a chart does not reveal who placed orders or deliberately trapped another trader."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not turn the label into a rule that the first order block must fail. Compare first reactions, later reactions, continuations and no-return examples under the same entry and expiry rules."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Outcome Branch", "What Happened on Chart", "How to Log Without Bias"],
+            ["First-POI Reaction", "Price holds the nearer pullback/FVG and expands directly", "Log as missed-deep-entry or first-POI continuation under fixed rules"],
+            ["Nearer Sweep -> Farther POI", "Price breaches nearer IDM swing, reaches deeper OB/FVG, then reverses", "Verify both zones were marked before the pullback began"],
+            ["Full Continuation", "Price breaks both nearer and farther POIs against the thesis", "Record invalidation cleanly; do not shift zones afterward"],
+            ["No-Return Range", "Price drifts sideways without tagging either reference before window expiry", "Archive as a no-trade observation day"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "activity",
+      "title": "NASDAQ 09:30 Open, SMT Comparison & Midnight Open vs. Equilibrium",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "SMT compares corresponding highs or lows in specified related markets over aligned times. A divergence may be visible and later disappear; correlation varies and does not establish immediate institutional intent."
+        },
+        {
+          "type": "paragraph",
+          "text": "Define the market condition and selected price reference before considering a trade. The midnight opening price is a time-and-price reference, while premium or discount is measured against the midpoint of a named range. They are not interchangeable definitions. Keep uncertainty visible even when several labels agree."
+        },
+        {
+          "type": "formula",
+          "name": "Named Range Midpoint vs. Midnight Open",
+          "kind": "formula",
+          "text": "Range Equilibrium = Range Low + 0.5 × (Range High − Range Low). Compare current price to this midpoint to classify Premium (> 50%) or Discount (< 50%), while keeping the 00:00 America/New_York Midnight Open recorded separately as a fixed time-price anchor."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "sliders",
+      "title": "Synthetic Worked Gold Study & Interactive Session Motion",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Consider a synthetic teaching example on XAUUSD (100 oz standard contract = $100 per $1.00 move): suppose Previous Day Low is $2,640.00 and Midnight Open (00:00 NY) is $2,648.00. During London Killzone (03:15 NY), price sweeps down to $2,637.50, shifts structure upward on the 5-minute chart, and prints a bullish FVG from $2,641.00 to $2,645.00 (50% CE = $2,643.00). With invalidation below $2,637.00 ($6.00 stop distance), trading 0.10 lots ($10 per $1.00 move) keeps nominal risk at $60 before spread and slippage—whereas trading 1.00 lot would risk $600."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the Motion Study and Gold Risk & Contract Calculator below to compare clean session sweeps, first-POI continuations, and 08:30 news spread expansion, and verify exact dollar risk before entering any order."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "shield",
+      "title": "Managing Gold Volatility, News Slippage & Unfilled Limits",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Gold wicks frequently overshoot tight round-number stops during CPI, NFP, FOMC, and unexpected geopolitical headlines. If your study uses a 50% FVG midpoint limit order, track unfilled pullbacks separately from stopped-out entries—cherry-picking only filled winners distorts your sample."
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "Explicitly labeling synthetic teaching prices ($2,640 / $2,643 / $2,637) keeps educational geometry separate from live broker quotes and verified historical trade logs."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "check-square",
+      "title": "Pre-Session Gold Study Routine & Execution Checklist",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before every gold study session, lock four non-negotiable parameters in writing: exact product symbol and dollar-per-point multiplier, America/New_York session boundaries and scheduled macro releases, pre-marked PDH/PDL and Asian range boundaries, and the exact price level that invalidates your directional hypothesis."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the best timeframe for gold (XAUUSD) daily bias?",
+      "answer": "Start on the Daily and 4-Hour charts to identify unpurged weekly/daily highs, lows, and imbalances, then step down to the 15-minute and 5-minute charts during London or New York Killzones to evaluate session sweeps and structural shifts."
+    },
+    {
+      "question": "Is 1 pip on XAUUSD always equal to the same dollar move across brokers?",
+      "answer": "No. Some CFD brokers quote a gold pip as $0.01 while others define it as $0.10, and COMEX GC/MGC futures use $0.10 ticks. Always verify the exact symbol, contract unit (100 oz vs 10 oz), and dollar value per $1.00 price move before sizing."
+    },
+    {
+      "question": "Are the 00:00 NY Midnight Open and the 50% range midpoint the same concept?",
+      "answer": "No. The Midnight Open is a specific time-and-price opening reference at 00:00 America/New_York, whereas Premium and Discount are calculated from the 50% midpoint of a defined high-to-low range."
+    },
+    {
+      "question": "Does Inducement (IDM) mean the first order block always fails on gold?",
+      "answer": "No. Inducement is an analytical hypothesis that a nearer swing could attract liquidity before a farther zone. Sometimes gold reacts and trends directly from the first FVG or Order Block, so log first reactions, deeper sweeps, and failures under identical rules."
+    },
+    {
+      "question": "Why should beginners avoid holding open gold trades across 08:30 NY CPI or NFP?",
+      "answer": "High-impact US rate and inflation releases routinely widen bid-ask spreads and cause sharp bidirectional spikes or stop slippage, turning tight intraday stops into larger realized losses."
+    },
+    {
+      "question": "Which gold sessions offer the clearest liquidity sweeps?",
+      "answer": "In America/New_York time, the London Killzone (02:00–05:00) frequently tests Asian Range highs or lows (20:00–02:00), while the New York Killzone (07:00–10:00) brings heavy COMEX and US macro volume for continuation or reversal studies."
+    }
+  ]
+}

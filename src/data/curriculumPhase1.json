@@ -1518,11 +1518,11 @@
       "انڈیکس فیوچرز: NQ اور ES کے سیشن کا مطالعہ"
     ],
     "description": [
-      "NQ and ES index-futures references across trading sessions.",
-      "ٹریڈنگ سیشنز میں NQ اور ES انڈیکس فیوچرز کے حوالے۔"
+      "Compare NQ, MNQ, ES, and MES session windows, 09:30 NY opening ranges, SMT divergence, and tick-scaled futures risk with clear invalidation rules.",
+      "ٹریڈنگ سیشنز میں NQ، MNQ، ES اور MES انڈیکس فیوچرز کی ونڈوز، 09:30 NY اوپننگ رینج، SMT ڈائیورجنس اور ٹِک پر مبنی رسک کا واضح موازنہ کریں۔"
     ],
     "primaryKeyword": "nq es trading",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 1095,
@@ -1534,11 +1534,11 @@
       "فاریکس پیئرز: EUR/USD اور GBP/USD کا مطالعہ"
     ],
     "description": [
-      "Market and session references for EUR/USD and GBP/USD study.",
-      "EUR/USD اور GBP/USD کے مطالعے کے لیے مارکیٹ اور سیشن کے حوالے۔"
+      "Study EUR/USD and GBP/USD through DXY inverse context, EUR/GBP strength filtering, London and NY overlap sessions, and exact forex pip sizing math.",
+      "DXY کے الٹ تناظر، EUR/GBP اسٹرینتھ فلٹر، لندن و نیویارک اوورلیپ سیشنز اور درست پِپ سائزنگ حساب کے ساتھ EUR/USD اور GBP/USD کا مطالعہ کریں۔"
     ],
     "primaryKeyword": "eurusd smc",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 1096,
@@ -1550,11 +1550,11 @@
       "کرپٹو: بٹ کوائن پر ان تصورات کا اطلاق"
     ],
     "description": [
-      "Bitcoin market context for applying ICT and SMC chart-study ideas.",
-      "ICT اور SMC کے چارٹ تصورات کے اطلاق کے لیے بٹ کوائن کا مارکیٹ تناظر۔"
+      "Apply market structure, liquidity sweeps, and FVGs to 24/7 Bitcoin markets using NY/ETF volume windows, spot vs perpetual feeds, and CME gap context.",
+      "24/7 بٹ کوائن مارکیٹ پر NY/ETF والیوم ونڈوز، اسپاٹ بمقابلہ پرپیچوئل فیڈز اور CME گیپ تناظر کے ساتھ مارکیٹ اسٹرکچر، لیکویڈیٹی سویپ اور FVG لاگو کریں۔"
     ],
     "primaryKeyword": "bitcoin smc trading",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 46,

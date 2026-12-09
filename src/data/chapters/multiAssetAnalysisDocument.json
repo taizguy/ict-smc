@@ -1,0 +1,178 @@
+{
+  "h1": "Multi-Asset Analysis: Top-Down Planning",
+  "seoTitle": "Multi-Asset Top-Down Analysis & Planning Guide",
+  "metaDescription": "Compare top-down studies across instruments, declare feed, timeframe and contract assumptions and avoid transferring one market's price rules unchanged.",
+  "quickAnswer": "Multi-asset top-down planning connects Treasury yields and bonds, the US Dollar (DXY), equity indices (ES/NQ), commodities (Gold/Oil), and major forex pairs into one structured research workflow—declaring exact data feeds, contract months, timezones, and observation windows upfront, testing falsifiable cross-market questions without assuming rigid mechanical correlations, and preventing hidden correlated-risk stacking across instruments.",
+  "takeaways": [
+    "Examine global rates and bonds, the US Dollar, equities, and commodities as an interconnected context map rather than assuming yields mechanically force immediate opposite moves in stocks.",
+    "Preserve honest source scope: verify what an archive or syllabus genuinely contains instead of relying on withdrawn or unverified claims.",
+    "Declare feed source, contract month, timezone, and observation interval before comparing highs, lows, or SMT divergences across two markets.",
+    "Convert top-down context into a written study specification with HTF reference, LTF observable trigger, invalidation, time expiry, out-of-sample separation, and a combined correlation risk budget."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "compass",
+      "title": "The Four-Pillar Intermarket Map: Bonds, Dollar, Equities & Commodities",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Markets do not trade in sealed compartments. Institutional capital rotates continuously across sovereign bonds (such as 10-Year US Treasury yields and ZB futures), the US Dollar Index (DXY), equity benchmarks (ES and NQ), commodities (Gold, Crude Oil, Copper), and major currencies. Studying these four pillars together prevents tunnel vision when an intraday setup sits directly in front of a major macro shift."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Asset Class", "Primary Benchmark", "Core Macro Signal", "Key Nuance / Limit"],
+            ["Bonds & Yields", "US10Y / ZB Futures", "Cost of capital and rate expectations", "Bond prices and yields move inversely; inflationary vs recessionary shocks flip equity correlation"],
+            ["US Dollar", "DXY Index", "Global USD liquidity and safe-haven demand", "Often moves inversely to EUR/USD and Gold, yet decouples on local central-bank surprises"],
+            ["Equities", "ES / NQ Futures", "Growth appetite and earnings multiples", "Sharp yield spikes pressure high-beta tech (NQ) faster than defensive sectors"],
+            ["Commodities", "Gold (XAUUSD/GC), Oil, Copper", "Inflation pulse and industrial demand", "Supply shocks or geopolitical spikes can drive oil and gold independently of equity direction"]
+          ]
+        },
+        {
+          "type": "definition",
+          "name": "Top-Down Study Plan",
+          "kind": "definition",
+          "text": "An explicit sequence from broader cross-market and higher-timeframe context to a narrower lower-timeframe observation—a structured research method rather than proof that higher timeframes automatically predict lower ones."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "file-text",
+      "title": "Source Archive Scope & Honest Attribution Boundaries",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The supplied catalogue contains 19 Month 10 recordings. Their original titles cover bond opening ranges, consolidation and trending days, split sessions, index-futures AM and PM trends, projected ranges, commodity seasonals, Commitment of Traders, open interest, relative strength and stock watchlists. Use the original-recording directory to choose a specific lesson. A catalogue title establishes the topic, not that every rule in the recording has been independently verified."
+        },
+        {
+          "type": "paragraph",
+          "text": "The supplied core files cover month groups 1–10. We have not established Months 11–12 from this collection. Earlier wording attributed mega-trade targets and a mandatory four-tier protocol to those missing months; that attribution has been withdrawn. This does not establish whether those recordings exist elsewhere. The existing page address remains available so saved links continue to work."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Never build a trading plan around unverified external rules or missing archive claims—base every study strictly on mechanisms you can observe, measure, and audit directly on your charts."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "layers",
+      "title": "Aligning Feeds, Contracts, Timezones & Rules Across Markets",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A common mistake when moving from a single market to multi-asset analysis is copying price-action rules unchanged across instruments with different trading hours, tick values, and rollover mechanics. Comparing a Regular Trading Hours (RTH 09:30–16:00 NY) equity futures chart against a 24-hour spot CFD or an unadjusted continuous futures chart around quarterly contract rollovers produces phantom divergences."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["Alignment Parameter", "Why It Matters Across Assets", "Minimum Study Standard"],
+            ["Data Feed Type", "Exchange futures, broker CFDs, and spot crypto print different wicks", "Record exact exchange/broker feed on every screenshot"],
+            ["Contract Month & Roll", "Front-month ES/ZB contracts expire quarterly and roll at different spreads", "Specify active contract month or back-adjustment rule"],
+            ["Timezone Convention", "London/NY/UTC daylight shifts misalign session highs and lows", "Lock all compared charts to America/New_York (or explicit UTC)"],
+            ["Volatility & Cost Scale", "A 10-pip EUR/USD stop is not comparable to a 10-point NQ or $10 BTC stop", "Normalize every market via dollar risk, spread %, and ATR"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "activity",
+      "title": "A Repeatable Multi-Asset Research Exercise",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Choose one question, such as whether corresponding highs in two specified contracts diverge during the same session. Record the data feed, contract month, timezone, observation interval and rule for selecting each high. Keep a separate column for what happened afterward. Include cases where the divergence disappears or the expected move fails. Bonds do not mechanically force an immediate opposite move in equities, and a seasonal tendency does not establish this year’s outcome."
+        },
+        {
+          "type": "callout",
+          "tone": "key",
+          "text": "Logging cases where cross-market divergences vanish mid-session protects your research from survivorship bias and prevents over-confidence when multiple indicators appear to agree."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "sliders",
+      "title": "Turning Multi-Asset Context Into a Written Study Specification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Write the higher-timeframe reference, the lower-timeframe event you will observe, the invalidation condition and the point at which the idea expires. Distinguish a source rule from your own research variation. A narrower stop can increase sensitivity to noise and execution costs; several overlapping labels do not establish a higher win rate. Compare variants with the same assumptions and keep later data separate from the examples used to choose the rules."
+        },
+        {
+          "type": "formula",
+          "name": "Multi-Asset Study Specification Equation",
+          "kind": "heuristic",
+          "text": "Valid Multi-Asset Thesis = Declared Feed & Clock + HTF Intermarket Context + LTF Trigger Event + Price Invalidation + Time Expiry + Out-of-Sample Split. Removing time expiry or out-of-sample testing turns research into hindsight fitting."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "scale",
+      "title": "Synthetic Worked Multi-Asset Workflow & Correlated Risk Budgeting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Consider a synthetic $20,000 multi-asset study portfolio capping total correlated macro exposure at 2.0% ($400) across any single USD or rate shock. Suppose a trader opens 1.0% risk long NQ, 1.0% risk long EUR/USD, and 1.0% risk long Gold simultaneously because all three react positively when US yields and DXY fall. Even though each chart looks separate, all three positions share the same underlying macro factor—pushing effective shock exposure to 3.0% ($600) instead of 1.0%."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the Motion Study and Cross-Asset Correlation & Spec Completeness Calculator below to inspect how aligned divergences resolve, how disappearing divergences invalidate, and how factor-aware position sizing keeps portfolio risk bounded."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "shield",
+      "title": "Overfitting, Factor Stacking & Regime Shifts",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Adding five correlated confirmation layers—yields, DXY, ES/NQ SMT, seasonal bias, and COT—creates an illusion of certainty while shrinking sample size and hiding regime shifts. During inflation shocks, bond yields and equities can sell off together; during growth scares, bonds rally while equities drop. Keep out-of-sample validation data strictly untouched until rules are frozen."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "check-square",
+      "title": "Multi-Asset Top-Down Planning Checklist & Final Curriculum Audit",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before executing any cross-market plan, verify that all instruments share declared feeds, contract months, and New York timestamps; confirm your written specification states HTF reference, LTF trigger, price invalidation, and expiry time; separate personal rule adjustments from source conventions; and verify combined exposure across correlated positions stays inside your macro portfolio cap."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is multi-asset top-down analysis in trading?",
+      "answer": "It is a structured workflow that reads macro context across bonds/yields, the US Dollar (DXY), equities, and commodities on higher timeframes before selecting an aligned instrument and lower-timeframe execution setup."
+    },
+    {
+      "question": "Do falling bond yields or a rising bond market always force equities higher?",
+      "answer": "No. The bond-equity relationship shifts across macro regimes: during inflation-driven tightening, rising yields often pressure stocks lower, whereas during severe recession fears, falling yields (rising bonds) can coincide with falling stocks."
+    },
+    {
+      "question": "Why must you declare data feed, contract month, and timezone before comparing two assets?",
+      "answer": "Differences between RTH-only vs 24-hour ETH feeds, unadjusted futures roll dates, or Daylight Saving offsets can manufacture fake divergences that never occurred simultaneously in real trading."
+    },
+    {
+      "question": "What belongs inside a written multi-asset study specification?",
+      "answer": "Every specification should name the higher-timeframe reference, lower-timeframe observable event, explicit price invalidation level, time expiry point, transaction cost assumptions, and an untouched out-of-sample test split."
+    },
+    {
+      "question": "How do correlated trades create hidden portfolio risk?",
+      "answer": "Opening 1% risk long on NQ, EUR/USD, and Gold at the same time often bets three times on the same US Dollar or Treasury-yield move—concentrating 3% portfolio risk into a single macro release."
+    },
+    {
+      "question": "Can you apply exact stop sizes and session timings unchanged from forex to futures or crypto?",
+      "answer": "No. Each market has distinct tick increments, contract multipliers, session liquidity hours, spread/rollover widening, and average volatility—requiring instrument-specific sizing and rules."
+    }
+  ]
+}

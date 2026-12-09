@@ -1,0 +1,360 @@
+/* Chapter 96 (ID 1096) — Crypto: Applying These Ideas to Bitcoin */
+.btc-document {
+  --btc-ink: var(--rr-ink);
+  --btc-muted: var(--rr-muted);
+  --btc-border: var(--rr-line);
+  --btc-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --btc-accent: #d97706;
+  --btc-emerald: #059669;
+  --btc-crimson: #e11d48;
+  --btc-indigo: #4f46e5;
+}
+
+html[data-theme='dark'] .btc-document {
+  --btc-accent: #f59e0b;
+  --btc-emerald: #34d399;
+  --btc-crimson: #fb7185;
+  --btc-indigo: #818cf8;
+}
+
+.btc-document h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .btc-document h2 {
+    font-size: 28px;
+  }
+}
+
+.btc-document h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+html:lang(ur) .btc-document h2,
+html:lang(ur) .btc-document h3 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.btc-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 110px;
+  color: var(--btc-ink);
+}
+
+.btc-sec-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--btc-accent) 13%, transparent);
+  color: var(--btc-accent);
+  flex-shrink: 0;
+}
+
+.btc-toc {
+  margin: 0 0 28px;
+  border: 1px solid var(--btc-border);
+  border-radius: 10px;
+  background: var(--btc-surface);
+  padding: 12px 16px;
+}
+
+.btc-toc summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--btc-ink);
+}
+
+.btc-toc-list {
+  margin: 12px 0 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.btc-toc-list a {
+  color: var(--rr-accent);
+  text-decoration: none;
+}
+
+.btc-toc-list a:hover {
+  text-decoration: underline;
+}
+
+.btc-table-wrap {
+  margin: 20px 0;
+  overflow-x: auto;
+  border: 1px solid var(--btc-border);
+  border-radius: 10px;
+}
+
+.btc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+}
+
+.btc-table th,
+.btc-table td {
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--btc-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.btc-table th {
+  background: var(--btc-surface);
+  font-weight: 600;
+}
+
+.btc-card {
+  margin: 22px 0;
+  padding: 16px;
+  border: 1px solid var(--btc-border);
+  border-radius: 12px;
+  background: var(--rr-paper);
+}
+
+.btc-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.btc-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--btc-ink);
+}
+
+.btc-badge {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--btc-accent) 12%, transparent);
+  color: var(--btc-accent);
+}
+
+.btc-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.btc-svg text {
+  font-family: var(--font-sans);
+}
+
+.btc-svg text.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.btc-caption,
+.btc-stage-note,
+.btc-note {
+  margin-top: 10px;
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: var(--btc-muted);
+}
+
+.btc-stage-note,
+.btc-note {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--btc-surface);
+  color: var(--btc-ink);
+}
+
+.btc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.btc-mode-tabs,
+.btc-playback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btc-btn,
+.btc-icon-btn,
+.btc-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border: 1px solid var(--btc-border);
+  border-radius: 7px;
+  background: var(--rr-paper);
+  color: var(--btc-ink);
+  font-size: 12.8px;
+  cursor: pointer;
+}
+
+.btc-btn.is-active,
+.btc-step-btn.is-active {
+  background: color-mix(in srgb, var(--btc-accent) 14%, transparent);
+  border-color: var(--btc-accent);
+  color: var(--btc-accent);
+  font-weight: 600;
+}
+
+.btc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.btc-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--btc-muted);
+}
+
+.btc-field input,
+.btc-field select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border: 1px solid var(--btc-border);
+  border-radius: 7px;
+  background: var(--rr-paper);
+  color: var(--btc-ink);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+}
+
+.btc-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+}
+
+.btc-metric {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--btc-border);
+  background: var(--btc-surface);
+  display: grid;
+  gap: 4px;
+}
+
+.btc-metric-label {
+  font-size: 12px;
+  color: var(--btc-muted);
+}
+
+.btc-metric-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--btc-ink);
+}
+
+.btc-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.btc-step-btn {
+  justify-content: center;
+  text-align: center;
+}
+
+.btc-traps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.btc-trap-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--btc-crimson) 32%, transparent);
+  background: color-mix(in srgb, var(--btc-crimson) 6%, transparent);
+}
+
+.btc-trap-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--btc-crimson);
+  margin-bottom: 4px;
+}
+
+.btc-trap-item p {
+  margin: 0;
+  font-size: 13.2px;
+  line-height: 1.5;
+}
+
+.btc-gates {
+  display: grid;
+  gap: 7px;
+}
+
+.btc-gate-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid var(--btc-border);
+  border-radius: 8px;
+  background: var(--rr-paper);
+  color: var(--btc-ink);
+  text-align: start;
+  font-size: 13.2px;
+  cursor: pointer;
+}
+
+.btc-gate-btn.is-checked {
+  border-color: var(--btc-emerald);
+  background: color-mix(in srgb, var(--btc-emerald) 10%, transparent);
+  color: var(--btc-emerald);
+}
+
+html:lang(ur) .btc-document .btc-svg text {
+  font-family: var(--font-urdu);
+}
+
+html:lang(ur) .btc-document .btc-caption,
+html:lang(ur) .btc-document .btc-stage-note,
+html:lang(ur) .btc-document .btc-note {
+  line-height: 1.78;
+}

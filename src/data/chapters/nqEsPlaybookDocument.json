@@ -1,0 +1,193 @@
+{
+  "h1": "Index Futures: NQ and ES Session Playbook",
+  "seoTitle": "Index Futures: NQ & ES Session Playbook Guide",
+  "metaDescription": "Compare NQ, MNQ, ES, and MES session windows, 09:30 NY opening ranges, SMT divergence, and tick-scaled futures risk with clear invalidation rules.",
+  "quickAnswer": "An NQ and ES session playbook organizes Nasdaq-100 (NQ/MNQ) and S&P 500 (ES/MES) index futures around America/New_York liquidity windows—Overnight Globex (18:00–07:00), Pre-Market (07:00–09:30), the 09:30 Equity Opening Bell, AM Silver Bullet (10:00–11:00), NY Lunch (12:00–13:30), and PM Session (13:30–16:00)—pairing NQ-vs-ES SMT divergence and Opening Range MSS/FVG pullbacks with exact tick-scaled micro contract sizing.",
+  "takeaways": [
+    "Both NQ and ES tick in 0.25 index points, but NQ moves $20/point ($5/tick) while ES moves $50/point ($12.50/tick)—with MNQ ($2/pt) and MES ($5/pt) giving 1/10th micro precision.",
+    "Distinguish 23-hour Electronic Trading Hours (ETH Globex) from Regular Trading Hours (RTH 09:30–16:00 NY) so overnight moves are not misread as missing price prints.",
+    "Use NQ-vs-ES SMT divergence at aligned pre-market or opening-range highs/lows as contextual evidence paired with a Market Structure Shift, never as a standalone blind fade.",
+    "Size futures positions by dollar risk divided by (stop points × point value) rather than trading a fixed number of contracts across low-volatility and high-ATR sessions."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "compass",
+      "title": "Why NQ and ES Move Together Yet Behave Differently",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "E-mini Nasdaq-100 (NQ) and E-mini S&P 500 (ES) futures are the two flagship CME equity index contracts. Because mega-cap technology companies carry heavy weight in both benchmarks, NQ and ES share high intraday directional correlation—yet their order-book depth, sector mix, and average true range (ATR) differ sharply."
+        },
+        {
+          "type": "paragraph",
+          "text": "ES distributes risk across 500 large-cap stocks with thicker resting limit depth per tick, producing steadier incremental rotations. NQ concentrates on 100 growth and semiconductor names with thinner book depth relative to point range, resulting in faster liquidity sweeps, wider Fair Value Gaps, and larger point stops."
+        },
+        {
+          "type": "definition",
+          "name": "Index Beta & Book-Depth Contrast",
+          "kind": "definition",
+          "text": "NQ typically exhibits higher intraday percentage and point volatility than ES on thinner resting book depth, meaning identical stop-point distances carry very different statistical noise on the two contracts."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "scale",
+      "title": "CME Contract Specifications: NQ, MNQ, ES, and MES",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before comparing chart setups across Nasdaq and S&P futures, lock down the exact CME contract multiplier. Both standard and micro contracts share a 0.25-point minimum tick increment, but dollar risk per point differs by 2.5× between NQ and ES and by 10× between E-mini and Micro E-mini tiers."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["CME Symbol", "Index Tracked", "Minimum Tick", "Dollar per Tick", "Dollar per 1.00 Point", "Best Study Role"],
+            ["NQ (E-mini Nasdaq-100)", "Nasdaq-100", "0.25 pts", "$5.00", "$20.00", "Standard-size accounts with wide drawdown capacity"],
+            ["MNQ (Micro Nasdaq-100)", "Nasdaq-100", "0.25 pts", "$0.50", "$2.00", "Granular risk scaling on volatile 20–40 pt stops"],
+            ["ES (E-mini S&P 500)", "S&P 500", "0.25 pts", "$12.50", "$50.00", "Deep-book institutional benchmark execution"],
+            ["MES (Micro S&P 500)", "S&P 500", "0.25 pts", "$1.25", "$5.00", "Beginner-friendly sizing and multi-tranche partials"]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Trading 1 NQ with a 25-point stop risks $500 before commissions—whereas trading 2 MNQ on the exact same 25-point stop risks $100, keeping small accounts within a 1% drawdown limit."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "clock",
+      "title": "Full America/New_York Session Map: ETH Globex vs. RTH",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "CME equity futures trade nearly 23 hours a day from 18:00 to 17:00 America/New_York (ETH Globex), while underlying NYSE and Nasdaq cash equities trade during Regular Trading Hours (RTH) from 09:30 to 16:00 NY. Always declare whether your chart displays ETH or RTH—an RTH-only chart hides overnight Globex delivery as a visual gap at 09:30."
+        },
+        {
+          "type": "table",
+          "rows": [
+            ["NY Window", "Session Phase", "Typical Liquidity Character", "Playbook Action"],
+            ["18:00–07:00 NY", "Overnight Globex (Asia/London)", "Moderate volume; builds overnight high/low and Midnight Open", "Mark ONH, ONL, and 00:00 Midnight Open—avoid over-sizing thin Asia chop"],
+            ["07:00–09:30 NY", "Pre-Market & 08:30 Macro", "CPI, NFP, PPI, and GDP drops at 08:30 reprice yields and futures", "Record Pre-Market range; stand aside across 08:30 spike"],
+            ["09:30–10:00 NY", "Cash Opening Bell & ORB", "Sudden equity order flow sweeps overnight or pre-market extremes", "Wait for initial 5–15 min noise or mark 09:30–10:00 Opening Range"],
+            ["10:00–11:00 NY", "AM Trend / Silver Bullet", "London-NY overlap unwinds; clean MSS + FVG continuations appear", "Primary high-volume execution window with defined invalidation"],
+            ["12:00–13:30 NY", "New York Lunch", "Lower desk participation and overlapping mean-reversion wicks", "Reduce frequency or stand aside to protect AM gains"],
+            ["13:30–16:00 NY", "PM Session & MOC Close", "Institutional rebalancing and Market-on-Close flows near 15:50", "Observe lunch-extreme sweeps toward daily draw; flatten before 16:00 settlement"]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "activity",
+      "title": "NQ vs. ES SMT Divergence at Key Session Extremes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Smart Money Technique (SMT) divergence compares whether NQ and ES confirm or disagree at a corresponding session high or low over identical timestamps. For example, if ES sweeps above the Pre-Market High at 09:36 NY while NQ prints a lower high—or NQ breaks below Midnight Open/ONL while ES holds a higher low—one index shows relative strength or weakness."
+        },
+        {
+          "type": "paragraph",
+          "text": "However, SMT divergence is contextual evidence, never a standalone trigger. A divergence visible at 09:38 NY can disappear by 09:45 NY if the lagging index catches up and breaks the extreme. Always require a lower-timeframe Market Structure Shift and FVG/Order Block confirmation before committing risk."
+        },
+        {
+          "type": "callout",
+          "tone": "key",
+          "text": "When ES and NQ diverge at a liquidity pool, trade the stronger index on bullish shifts and the weaker index on bearish shifts—only after structural displacement confirms."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "layers",
+      "title": "The 09:30 Opening Range & MSS/FVG Pullback Playbook",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "At 09:30:00 NY, cash stock components open simultaneously, unleashing opening auction imbalances and retail market orders. Rather than chasing the first 1-minute candle, allow the opening 5 to 15 minutes (or the full 09:30–10:00 Opening Range) to sweep a clear Pre-Market or Overnight extreme."
+        },
+        {
+          "type": "paragraph",
+          "text": "Once one side of liquidity is purged, look for an opposing displacement wave that breaks an internal swing (MSS) and leaves a clean 1-minute or 5-minute Fair Value Gap. Place structural invalidation beyond the swing extreme that created the displacement—not at an arbitrary tight point count that normal NQ noise routinely clips."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "sliders",
+      "title": "Synthetic Worked NQ/MNQ vs. ES/MES Sizing Example",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Suppose a synthetic $10,000 study account caps per-trade risk at 1.0% ($100.00). At 09:42 NY, NQ sweeps Pre-Market Low at 21,400.00 and shifts higher, printing an entry FVG at 21,425.00 with structural invalidation below 21,400.00 (25.00 points = 100 ticks). Meanwhile, ES offers an aligned setup with an 8.00-point (32-tick) structural stop."
+        },
+        {
+          "type": "formula",
+          "name": "Futures Contract Sizing Identity",
+          "kind": "formula",
+          "text": "Contracts = Floor(Account Risk $ ÷ (Stop Points × Point Value)). On a $100 risk budget: 25.00 NQ pts × $2/pt (MNQ) = $50/contract -> 2 MNQ ($100 risk). On ES: 8.00 ES pts × $5/pt (MES) = $40/contract -> 2 MES ($80 risk)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Explore the Motion Study and live NQ/MNQ/ES/MES Futures Risk Calculator below to test how stop width and micro contracts keep risk constant across volatile opening bells."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "shield",
+      "title": "When the NQ/ES Session Playbook Fails or Calls to Stand Aside",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Index futures playbooks degrade rapidly in three environments: pre-FOMC rate-decision days where price compresses into an untradable afternoon wait; post-08:30 news spikes that exhaust the full daily ATR before 09:30 even opens; and NY Lunch (12:00–13:30) mean-reversion chop. Logging no-trade sessions preserves capital and keeps sample statistics honest."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "Synthetic price examples (21,400–21,475) illustrate risk arithmetic and session timing only—they do not represent live CME quotes or guaranteed fills during fast 09:30 markets."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "check-square",
+      "title": "Pre-Bell Index Futures Execution Checklist",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Complete your pre-bell check before 09:15 NY: confirm ETH vs RTH chart setting, plot Overnight High/Low and 00:00 Midnight Open, verify the 08:30 and 10:00 macro calendar, wait out the opening 09:30 spike unless your rule specifies exact ORB confirmation, and compute exact MNQ/MES contract count from structural stop width."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Should beginners trade NQ or ES futures first?",
+      "answer": "Most beginners find MES (Micro S&P 500) or ES calmer to read because its deeper order book moves more steadily than NQ, though MNQ allows very small $2/point sizing if you prefer Nasdaq volatility."
+    },
+    {
+      "question": "What is the difference between ETH Globex and RTH charts on NQ and ES?",
+      "answer": "ETH Globex plots nearly 23 hours of electronic trading (18:00–17:00 NY), whereas RTH plots only Regular Trading Hours (09:30–16:00 NY), hiding overnight moves as an opening gap at 09:30."
+    },
+    {
+      "question": "How do you trade NQ and ES SMT divergence safely?",
+      "answer": "Use SMT divergence only at pre-marked session highs or lows across identical timestamps, then wait for a lower-timeframe Market Structure Shift and FVG/OB confirmation rather than fading blindly."
+    },
+    {
+      "question": "Why wait 5 to 15 minutes after the 09:30 NY opening bell?",
+      "answer": "Cash equity auctions and market-on-open orders trigger sudden liquidity spikes in the first minutes after 09:30; waiting lets the initial sweep and structural shift reveal cleaner invalidation."
+    },
+    {
+      "question": "What are the tick and point values for NQ, MNQ, ES, and MES?",
+      "answer": "All four tick in 0.25-point increments: NQ is $5/tick ($20/pt), MNQ is $0.50/tick ($2/pt), ES is $12.50/tick ($50/pt), and MES is $1.25/tick ($5/pt)."
+    },
+    {
+      "question": "Which NY hours are typically best avoided on index futures?",
+      "answer": "NY Lunch (12:00–13:30 NY) and pre-FOMC morning consolidation frequently produce overlapping range wicks where breakout and pullback setups experience higher false triggers."
+    }
+  ]
+}

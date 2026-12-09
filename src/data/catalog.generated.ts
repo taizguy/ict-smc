@@ -832,21 +832,21 @@ export const chapterCatalog = [
     "slug": "nq-es-session-playbook",
     "title": "Index Futures: NQ and ES Session Playbook",
     "part": "Part X - Markets and Instruments",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 1095,
     "slug": "forex-pairs-study",
     "title": "Forex Pairs: EUR/USD and GBP/USD Study",
     "part": "Part X - Markets and Instruments",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 1096,
     "slug": "crypto-btc-application",
     "title": "Crypto: Applying These Ideas to Bitcoin",
     "part": "Part X - Markets and Instruments",
-    "status": "in-progress"
+    "status": "published"
   },
   {
     "id": 46,
@@ -2493,7 +2493,7 @@ export const chapterDirectory = [
     "slug": "nq-es-session-playbook",
     "title": "Index Futures: NQ and ES Session Playbook",
     "part": "Part X - Markets and Instruments",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -2502,7 +2502,7 @@ export const chapterDirectory = [
     "slug": "forex-pairs-study",
     "title": "Forex Pairs: EUR/USD and GBP/USD Study",
     "part": "Part X - Markets and Instruments",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -2511,7 +2511,7 @@ export const chapterDirectory = [
     "slug": "crypto-btc-application",
     "title": "Crypto: Applying These Ideas to Bitcoin",
     "part": "Part X - Markets and Instruments",
-    "status": "in-progress",
+    "status": "published",
     "summary": [],
     "keyTerms": []
   },
@@ -3497,7 +3497,7 @@ export const allChapterMeta = [
     "slug": "nq-es-session-playbook",
     "title": "Index Futures: NQ and ES Session Playbook",
     "part": "Part X - Markets and Instruments",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {
@@ -3505,7 +3505,7 @@ export const allChapterMeta = [
     "slug": "forex-pairs-study",
     "title": "Forex Pairs: EUR/USD and GBP/USD Study",
     "part": "Part X - Markets and Instruments",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   },
   {
@@ -3513,7 +3513,7 @@ export const allChapterMeta = [
     "slug": "crypto-btc-application",
     "title": "Crypto: Applying These Ideas to Bitcoin",
     "part": "Part X - Markets and Instruments",
-    "status": "in-progress",
+    "status": "published",
     "summary": []
   }
 ];

@@ -25,7 +25,7 @@ export interface LoadedChapterModule {
 }
 
 export const REBUILT_CONTENT_CHAPTER_IDS = new Set([
-  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 19, 20, 21, 22, 24, 25, 26, 27, 33, 36, 37, 38, 39, 40, 41, 42, 45, 47, 48, 49, 50, 53, 54, 55, 56, 57, 59, 60, 61, 64, 66, 67, 70, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1021, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1038, 1039, 1049, 1050, 1052, 1057, 1059, 1063, 1064, 1065, 1066, 1080, 1081, 1082, 1083, 1086, 1087, 1088, 1089,
+  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 33, 36, 37, 38, 39, 40, 41, 42, 45, 46, 47, 48, 49, 50, 53, 54, 55, 56, 57, 59, 60, 61, 64, 66, 67, 70, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1021, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1038, 1039, 1049, 1050, 1052, 1057, 1059, 1063, 1064, 1065, 1066, 1080, 1081, 1082, 1083, 1086, 1087, 1088, 1089, 1094, 1095, 1096,
 ]);
 
 const registry = new Map<number, LoadedChapterModule>();
@@ -2198,6 +2198,146 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             interpretation: 'Structured beginner onboarding sequences foundations, three-chart workspaces, and five-field look-ahead-free replay logs without promising live trading readiness after fixed days.',
           },
           quizzes: mapQuiz(beginnerStudyPlanQuizzes, 'bsp-47-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 23: {
+        const [{ GoldTradingContent, GoldTradingRelatedLinks }, { goldTradingDocument, goldTradingDates, goldTradingSources, goldTradingQuizzes }] =
+          await Promise.all([
+            import('./GoldTradingContent'),
+            import('../data/chapters/goldTradingLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: GoldTradingContent,
+          RelatedLinks: GoldTradingRelatedLinks,
+          dates: goldTradingDates,
+          tocSections: [
+            ...goldTradingDocument.sections.map((sec, i) => ({
+              id: `23.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '23.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'gold-trading-faq' },
+          ],
+          quickAnswer: goldTradingDocument.quickAnswer,
+          review: {
+            sources: goldTradingSources,
+            interpretation: 'Independent study guide for XAUUSD and COMEX GC/MGC gold sessions, explicit contract specifications, testable IDM branches, and Midnight Open separation.',
+          },
+          quizzes: mapQuiz(goldTradingQuizzes, 'gt-23-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1094: {
+        const [{ NqEsPlaybookContent, NqEsPlaybookRelatedLinks }, { nqEsPlaybookDocument, nqEsPlaybookDates, nqEsPlaybookSources, nqEsPlaybookQuizzes }] =
+          await Promise.all([
+            import('./NqEsPlaybookContent'),
+            import('../data/chapters/nqEsPlaybookLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: NqEsPlaybookContent,
+          RelatedLinks: NqEsPlaybookRelatedLinks,
+          dates: nqEsPlaybookDates,
+          tocSections: [
+            ...nqEsPlaybookDocument.sections.map((sec, i) => ({
+              id: `1094.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1094.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'nq-es-playbook-faq' },
+          ],
+          quickAnswer: nqEsPlaybookDocument.quickAnswer,
+          review: {
+            sources: nqEsPlaybookSources,
+            interpretation: 'CME NQ/MNQ/ES/MES session playbook separating ETH Globex vs RTH feeds, aligned SMT context, 09:30 sweeps, and tick-scaled micro risk.',
+          },
+          quizzes: mapQuiz(nqEsPlaybookQuizzes, 'nq-1094-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1095: {
+        const [{ ForexPairsStudyContent, ForexPairsStudyRelatedLinks }, { forexPairsStudyDocument, forexPairsStudyDates, forexPairsStudySources, forexPairsStudyQuizzes }] =
+          await Promise.all([
+            import('./ForexPairsStudyContent'),
+            import('../data/chapters/forexPairsStudyLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: ForexPairsStudyContent,
+          RelatedLinks: ForexPairsStudyRelatedLinks,
+          dates: forexPairsStudyDates,
+          tocSections: [
+            ...forexPairsStudyDocument.sections.map((sec, i) => ({
+              id: `1095.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1095.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'forex-pairs-study-faq' },
+          ],
+          quickAnswer: forexPairsStudyDocument.quickAnswer,
+          review: {
+            sources: forexPairsStudySources,
+            interpretation: 'EUR/USD and GBP/USD study connecting DXY inverse context, EUR/GBP filtering, London/NY overlap sessions, and 17:00 NY rollover spread protection.',
+          },
+          quizzes: mapQuiz(forexPairsStudyQuizzes, 'fx-1095-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 1096: {
+        const [{ CryptoBtcApplicationContent, CryptoBtcApplicationRelatedLinks }, { cryptoBtcApplicationDocument, cryptoBtcApplicationDates, cryptoBtcApplicationSources, cryptoBtcApplicationQuizzes }] =
+          await Promise.all([
+            import('./CryptoBtcApplicationContent'),
+            import('../data/chapters/cryptoBtcApplicationLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: CryptoBtcApplicationContent,
+          RelatedLinks: CryptoBtcApplicationRelatedLinks,
+          dates: cryptoBtcApplicationDates,
+          tocSections: [
+            ...cryptoBtcApplicationDocument.sections.map((sec, i) => ({
+              id: `1096.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '1096.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'crypto-btc-application-faq' },
+          ],
+          quickAnswer: cryptoBtcApplicationDocument.quickAnswer,
+          review: {
+            sources: cryptoBtcApplicationSources,
+            interpretation: '24/7 Bitcoin SMC application covering NY/ETF volume windows, spot vs perpetual funding feeds, continuous CME futures evolution, and dollar-risk sizing.',
+          },
+          quizzes: mapQuiz(cryptoBtcApplicationQuizzes, 'btc-1096-v1'),
+        };
+        registry.set(chapterId, mod);
+        return mod;
+      }
+      case 46: {
+        const [{ MultiAssetAnalysisContent, MultiAssetAnalysisRelatedLinks }, { multiAssetAnalysisDocument, multiAssetAnalysisDates, multiAssetAnalysisSources, multiAssetAnalysisQuizzes }] =
+          await Promise.all([
+            import('./MultiAssetAnalysisContent'),
+            import('../data/chapters/multiAssetAnalysisLesson'),
+          ]);
+        const mod: LoadedChapterModule = {
+          Content: MultiAssetAnalysisContent,
+          RelatedLinks: MultiAssetAnalysisRelatedLinks,
+          dates: multiAssetAnalysisDates,
+          tocSections: [
+            ...multiAssetAnalysisDocument.sections.map((sec, i) => ({
+              id: `46.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '46.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'multi-asset-analysis-faq' },
+          ],
+          quickAnswer: multiAssetAnalysisDocument.quickAnswer,
+          review: {
+            sources: multiAssetAnalysisSources,
+            interpretation: 'Multi-asset top-down planning aligning feeds, contracts, and timezones across bonds, USD, equities, commodities, and FX with correlation risk budgeting.',
+          },
+          quizzes: mapQuiz(multiAssetAnalysisQuizzes, 'mat-46-v1'),
         };
         registry.set(chapterId, mod);
         return mod;

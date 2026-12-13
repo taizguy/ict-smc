@@ -6,6 +6,7 @@ import {
   CHART_LAB_DRILLS,
   detectPatternsForDrill,
   evaluateDrawingOnChart,
+  resolveDrillSlug,
 } from '../src/utils/studioChart/smcRuleEngine';
 
 function loadRealBars(filePath: string): OhlcvBar[] {
@@ -60,6 +61,11 @@ const report: Array<{
 }> = [];
 
 for (const drill of CHART_LAB_DRILLS) {
+  assert.equal(
+    resolveDrillSlug(drill.slug),
+    drill.slug,
+    `${drill.slug}: resolveDrillSlug fell back to ${resolveDrillSlug(drill.slug)}`,
+  );
   const fullPool = BY_TF[drill.recommendedTf];
   const tfMin = TF_MINS[drill.recommendedTf];
   assert.ok(fullPool.length > 0, `${drill.slug}: full dataset empty`);
@@ -150,6 +156,47 @@ for (const drill of CHART_LAB_DRILLS) {
     'EXACT_MATCH',
     `${drill.slug}: recommendedTool (${recTool}) mark failed (${engineFb.status}: ${engineFb.reason})`,
   );
+
+  // Verify H-Line (Alt+H) passes by price anywhere in visibleRange on bos-close, eqh-eql, sweep-vs-breakout
+  if (drill.slug === 'bos-close' || drill.slug === 'eqh-eql' || drill.slug === 'sweep-vs-breakout') {
+    const startIndex = Math.max(0, target.startIndex - 20);
+    const endIndex = Math.min(fullPool.length - 1, target.endIndex + 20);
+    const unrelatedIdx = Math.min(fullPool.length - 1, startIndex + 2);
+    const hlineMark: DrawingObject = {
+      ...engineShapeMark,
+      id: 'test_hline_viewport',
+      tool: 'hline',
+      points: [{ epoch: fullPool[unrelatedIdx].time, price: target.price }],
+    };
+    const hlineFb = evaluateDrawingOnChart(drill.slug, hlineMark, fullPool, tfMin, {
+      startIndex,
+      endIndex,
+    });
+    assert.equal(
+      hlineFb.status,
+      'EXACT_MATCH',
+      `${drill.slug}: hline at unrelated horizontal bar failed (${hlineFb.status}: ${hlineFb.reason})`,
+    );
+  }
+
+  // Verify Fib (Alt+F) passes in both Low->High and High->Low drag directions
+  if (drill.slug === 'pd-array-matrix' || drill.slug === 'ote-retracement') {
+    const revFibMark: DrawingObject = {
+      ...engineShapeMark,
+      id: 'test_fib_rev',
+      tool: 'fib',
+      points: [
+        { epoch: target.startEpoch, price: target.low },
+        { epoch: target.endEpoch, price: target.high },
+      ],
+    };
+    const revFb = evaluateDrawingOnChart(drill.slug, revFibMark, fullPool, tfMin);
+    assert.equal(
+      revFb.status,
+      'EXACT_MATCH',
+      `${drill.slug}: reversed Low->High Fib failed (${revFb.status}: ${revFb.reason})`,
+    );
+  }
 
   // Anti-false-positive: same-price line clicked 30 bars away from target MUST fail for swing-high-low
   if (drill.slug === 'swing-high-low') {

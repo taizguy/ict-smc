@@ -25,15 +25,14 @@ export function ChartLabHub(){const {locale,href}=useTranslation(),ur=locale==='
  useEffect(()=>{setMounted(true);},[]);
  useEffect(()=>{const sync=()=>setActiveDrillSlug(readDrillParam());window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync);},[]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!(e.target instanceof HTMLElement&&e.target.closest('input,textarea,select,[contenteditable=true]'))){e.preventDefault();input.current?.focus();}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[]);
- const activeDrill = activeDrillSlug ? DRILL_PACK_SUMMARIES.find(d => d.slug === activeDrillSlug) : undefined;
  const seoTag = <SEO exactMetadata title={P(chartLabHubMeta.title)} description={P(chartLabHubMeta.description)} canonicalPath={(ur?'/ur':'')+CHARTLAB_HUB_PATH} schema={chartLabHubSchema(ur?'ur':'en')} image={{url:`https://learnsmc.xyz/images/social/chartlab-hub-${ur?'ur':'en'}.png`,alt:P(chartLabHubMeta.h1)}}/>;
- if(activeDrill){
+ if(activeDrillSlug){
   return <div className="chartlab-hub">
    {seoTag}
    <div id="practice-workspace">
     <Suspense fallback={<div className="chartlab-drill-loading">{T('Loading interactive chart drill…','انٹرایکٹو چارٹ ڈرل لوڈ ہو رہی ہے…')}</div>}>
      <ChartLabWorkspace
-      slug={activeDrill.slug}
+      slug={activeDrillSlug}
       onBackToHub={() => {
        window.history.pushState({}, '', href(CHARTLAB_HUB_PATH));
        setActiveDrillSlug(null);

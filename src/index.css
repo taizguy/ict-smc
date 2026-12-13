@@ -446,5 +446,6 @@ textarea:focus-visible {
 .predikt-workbench-body .text-xs { font-size: .875rem; }
 .predikt-workbench-body button, nav[aria-label="Switch tool"] a { min-height: 44px; }
 [aria-current="page"], [aria-current="step"], [aria-pressed="true"] { border-color: #2453ef; }
+.language-switcher a[lang="ur"], .language-toggle a[lang="ur"] { font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', 'Segoe UI', Tahoma, Arial, sans-serif !important; letter-spacing: 0 !important; }
 button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #2453ef; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }

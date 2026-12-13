@@ -282,18 +282,26 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     activeSlug,
     tf,
     visibleBars,
+    visibleRange,
     goalCount: drill.goalCount,
   });
   liveEvalRef.current = {
     activeSlug,
     tf,
     visibleBars,
+    visibleRange,
     goalCount: drill.goalCount,
   };
 
   const evaluateDrawing = useCallback((d: DrawingObject) => {
     const snap = liveEvalRef.current;
-    const fb = evaluateDrawingOnChart(snap.activeSlug, d, snap.visibleBars, tfMinutes(snap.tf));
+    const fb = evaluateDrawingOnChart(
+      snap.activeSlug,
+      d,
+      snap.visibleBars,
+      tfMinutes(snap.tf),
+      snap.visibleRange,
+    );
     setLastFeedback({ drawingId: d.id, feedback: fb });
     if (fb.status === 'EXACT_MATCH') {
       setDrawings((prev) =>
@@ -766,10 +774,10 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
             role="status"
             style={{
               position: 'absolute',
-              bottom: 44,
+              top: 132,
               left: '50%',
               transform: 'translateX(-50%)',
-              zIndex: 45,
+              zIndex: 40,
               display: 'flex',
               alignItems: 'center',
               gap: 8,

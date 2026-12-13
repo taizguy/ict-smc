@@ -211,6 +211,7 @@ export class CanvasChartEngine {
     this.dpr = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2.5) : 1;
     this.canvas.width = Math.floor(this.width * this.dpr);
     this.canvas.height = Math.floor(this.height * this.dpr);
+    if (this.priceAutoFit) this.computeVisiblePriceRange();
   }
 
   private get plotWidth(): number {
@@ -408,6 +409,7 @@ export class CanvasChartEngine {
     this.barSpacing = clamp(this.plotWidth / (visibleCount + this.rightOffsetBars), 4, 24);
     this.rightEdgeFloatIndex = this.bars.length - 1 + this.rightOffsetBars;
     this.priceAutoFit = true;
+    this.computeVisiblePriceRange();
     this.scheduleRender();
   }
 
@@ -416,6 +418,8 @@ export class CanvasChartEngine {
     const idx = this.epochToFloatIndex(epochSec);
     const barsOnScreen = this.plotWidth / this.barSpacing;
     this.rightEdgeFloatIndex = idx + barsOnScreen * 0.5;
+    this.priceAutoFit = true;
+    this.computeVisiblePriceRange();
     this.scheduleRender();
   }
 
@@ -858,6 +862,8 @@ export class CanvasChartEngine {
   }
 
   private drawExternalOverlays(ctx: CanvasRenderingContext2D, pw: number, _ph: number) {
+    const drawnHlineYs: number[] = [];
+    const drawnBoxLabels: Array<{ x: number; y: number }> = [];
     for (const ov of this.overlays) {
       ctx.save();
       if (ov.opacity !== undefined) ctx.globalAlpha = ov.opacity;
@@ -886,9 +892,14 @@ export class CanvasChartEngine {
           ctx.restore();
         }
         if (ov.label) {
-          ctx.fillStyle = ov.color;
-          ctx.font = `600 10px ${this.fontSans}`;
-          ctx.fillText(ov.label, bx + 4, by - 4);
+          const lx = clamp(bx + 4, 4, Math.max(4, pw - 90));
+          const ly = Math.max(12, by - 4);
+          if (!drawnBoxLabels.some((p) => Math.abs(p.y - ly) < 16 && Math.abs(p.x - lx) < 60)) {
+            drawnBoxLabels.push({ x: lx, y: ly });
+            ctx.fillStyle = ov.color;
+            ctx.font = `600 10px ${this.fontSans}`;
+            ctx.fillText(ov.label, lx, ly);
+          }
         }
       } else if (ov.kind === 'hline' && ov.price !== undefined) {
         const y = this.priceToY(ov.price);
@@ -899,10 +910,11 @@ export class CanvasChartEngine {
         ctx.moveTo(0, y);
         ctx.lineTo(pw, y);
         ctx.stroke();
-        if (ov.label) {
+        if (ov.label && !drawnHlineYs.some((py) => Math.abs(py - y) < 16)) {
+          drawnHlineYs.push(y);
           ctx.fillStyle = ov.color;
           ctx.font = `600 10px ${this.fontSans}`;
-          ctx.fillText(ov.label, 8, y - 4);
+          ctx.fillText(ov.label, 8, Math.max(12, y - 4));
         }
       } else if (ov.kind === 'marker' && ov.epoch !== undefined && ov.price !== undefined) {
         const x = this.epochToX(ov.epoch);
@@ -1063,14 +1075,18 @@ export class CanvasChartEngine {
     ctx.textAlign = 'center';
 
     const hiBar = this.bars[hiIdx];
+    const hiTxt = `H ${hiBar.high.toFixed(2)}`;
+    const hiW = ctx.measureText(hiTxt).width;
     ctx.fillStyle = DARK_TEXT;
     ctx.textBaseline = 'bottom';
-    ctx.fillText(`H ${hiBar.high.toFixed(2)}`, this.indexToX(hiIdx), this.priceToY(hiBar.high) - 4);
+    ctx.fillText(hiTxt, clamp(this.indexToX(hiIdx), hiW / 2 + 8, this.plotWidth - hiW / 2 - 8), this.priceToY(hiBar.high) - 4);
 
     const loBar = this.bars[loIdx];
+    const loTxt = `L ${loBar.low.toFixed(2)}`;
+    const loW = ctx.measureText(loTxt).width;
     ctx.fillStyle = DARK_TEXT;
     ctx.textBaseline = 'top';
-    ctx.fillText(`L ${loBar.low.toFixed(2)}`, this.indexToX(loIdx), this.priceToY(loBar.low) + 4);
+    ctx.fillText(loTxt, clamp(this.indexToX(loIdx), loW / 2 + 8, this.plotWidth - loW / 2 - 8), this.priceToY(loBar.low) + 4);
     ctx.restore();
   }
 
@@ -1122,13 +1138,14 @@ export class CanvasChartEngine {
 
   private drawPriceAxis(ctx: CanvasRenderingContext2D, pw: number, ph: number) {
     const span = this.viewPriceMax - this.viewPriceMin;
-    if (span <= 0) return;
+    if (!Number.isFinite(span) || span <= 0) return;
     const targetTicks = Math.max(4, Math.floor(ph / 55));
     const rawStep = span / targetTicks;
     const pow10 = Math.pow(10, Math.floor(Math.log10(rawStep)));
     const norm = rawStep / pow10;
     const niceNorm = norm < 1.5 ? 1 : norm < 3 ? 2 : norm < 7 ? 5 : 10;
     const step = niceNorm * pow10;
+    if (!Number.isFinite(step) || step <= 0) return;
 
     const first = Math.ceil(this.viewPriceMin / step) * step;
     ctx.save();
@@ -1136,10 +1153,11 @@ export class CanvasChartEngine {
     ctx.font = `400 11px ${this.fontMono}`;
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
-    for (let p = first; p <= this.viewPriceMax; p += step) {
+    let count = 0;
+    for (let p = first; p <= this.viewPriceMax && count < 40; p += step, count++) {
       const y = this.priceToY(p);
       if (y < 10 || y > ph - 10) continue;
-      ctx.fillText(p.toFixed(2), pw + RIGHT_GUTTER - 6, y);
+      ctx.fillText(p >= 1000 && step >= 100 ? p.toFixed(0) : p.toFixed(2), pw + RIGHT_GUTTER - 6, y);
     }
     ctx.restore();
   }
@@ -1149,38 +1167,61 @@ export class CanvasChartEngine {
     const leftIdx = Math.max(0, Math.floor(this.xToFloatIndex(0)));
     const rightIdx = Math.min(this.bars.length - 1, Math.ceil(this.xToFloatIndex(pw)));
 
-    const minLabelPx = 88;
-    const stepBars = Math.max(1, Math.ceil(minLabelPx / this.barSpacing));
-    let lastDate = '';
+    const minLabelPx = 58;
+    const stepBars = Math.max(1, Math.ceil(Math.max(88, minLabelPx) / this.barSpacing));
+    const drawnXs: number[] = [];
+    const canDrawAt = (x: number) => x >= 30 && x <= pw - 30 && drawnXs.every((dx) => Math.abs(dx - x) >= minLabelPx);
 
     ctx.save();
-    ctx.font = `400 11px ${this.fontSans}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
+    if (this.timeframe === '1d') {
+      const MONTHS = 'JanFebMarAprMayJunJulAugSepOctNovDec';
+      let lastYear = '';
+      for (let i = leftIdx; i <= rightIdx; i++) {
+        const d = getNyDateIso(this.bars[i].time);
+        const yr = d.slice(0, 4);
+        const isYear = lastYear !== '' && yr !== lastYear;
+        lastYear = yr;
+        if (!isYear && i % stepBars !== 0) continue;
+        const x = this.indexToX(i);
+        if (!canDrawAt(x)) continue;
+        drawnXs.push(x);
+        const mIdx = Math.max(0, Number(d.slice(5, 7)) - 1) * 3;
+        const mo = MONTHS.slice(mIdx, mIdx + 3) || d.slice(5, 7);
+        ctx.fillStyle = isYear ? DARK_TEXT : MUTED_TEXT;
+        ctx.font = `${isYear ? 700 : 400} 11px ${this.fontMono}`;
+        ctx.fillText(isYear ? yr : `${mo} ${yr.slice(2)}`, x, ph + BOTTOM_GUTTER / 2);
+      }
+      ctx.restore();
+      return;
+    }
+
+    // Pass 1: draw date boundaries first so adjacent HH:MM labels never collide with them
+    let lastDate = '';
     for (let i = leftIdx; i <= rightIdx; i++) {
-      const b = this.bars[i];
-      const nyDate = getNyDateIso(b.time);
+      const nyDate = getNyDateIso(this.bars[i].time);
       const isDateBoundary = lastDate !== '' && nyDate !== lastDate;
       lastDate = nyDate;
-
-      if (!isDateBoundary && i % stepBars !== 0) continue;
+      if (!isDateBoundary) continue;
       const x = this.indexToX(i);
-      if (x < 30 || x > pw - 30) continue;
+      if (!canDrawAt(x)) continue;
+      drawnXs.push(x);
+      ctx.fillStyle = DARK_TEXT;
+      ctx.font = `700 11px ${this.fontSans}`;
+      ctx.fillText(nyDate.slice(5), x, ph + BOTTOM_GUTTER / 2);
+    }
 
-      if (this.timeframe === '1d') {
-        ctx.fillStyle = MUTED_TEXT;
-        ctx.font = `400 11px ${this.fontMono}`;
-        ctx.fillText(nyDate.slice(5), x, ph + BOTTOM_GUTTER / 2);
-      } else if (isDateBoundary) {
-        ctx.fillStyle = DARK_TEXT;
-        ctx.font = `700 11px ${this.fontSans}`;
-        ctx.fillText(nyDate.slice(5), x, ph + BOTTOM_GUTTER / 2);
-      } else {
-        ctx.fillStyle = MUTED_TEXT;
-        ctx.font = `400 11px ${this.fontMono}`;
-        ctx.fillText(formatEpochInTz(b.time, this.settings.tz, false), x, ph + BOTTOM_GUTTER / 2);
-      }
+    // Pass 2: draw intraday HH:MM ticks respecting >= 58px spacing
+    ctx.fillStyle = MUTED_TEXT;
+    ctx.font = `400 11px ${this.fontMono}`;
+    for (let i = leftIdx; i <= rightIdx; i++) {
+      if (i % stepBars !== 0) continue;
+      const x = this.indexToX(i);
+      if (!canDrawAt(x)) continue;
+      drawnXs.push(x);
+      ctx.fillText(formatEpochInTz(this.bars[i].time, this.settings.tz, false), x, ph + BOTTOM_GUTTER / 2);
     }
     ctx.restore();
   }

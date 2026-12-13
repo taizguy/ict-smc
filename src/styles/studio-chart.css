@@ -185,10 +185,16 @@
   color: #0f172a;
 }
 
-.studio-shell .studio-mode-tab[aria-pressed='true'] {
-  background: #ffffff;
-  color: #0f172a;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+.studio-shell .studio-mode-tab[aria-pressed='true'],
+.studio-shell .studio-mode-tab.active,
+.studio-shell .studio-mode-tab[aria-current='page'],
+.studio-shell .studio-mode-tab[aria-pressed='true']:hover,
+.studio-shell .studio-mode-tab.active:hover,
+.studio-shell .studio-mode-tab[aria-current='page']:hover {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2);
 }
 
 .studio-saved-badge {

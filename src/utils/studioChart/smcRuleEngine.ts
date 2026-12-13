@@ -553,9 +553,19 @@ export const CHART_LAB_DRILLS: readonly ChartLabDrillMeta[] = [
 
 const DRILL_ALIASES: Record<string, DrillSlug> = {
   'mss-vs-cisd': 'mss-choch',
+  'cisd': 'cisd-delivery',
   'bsl-ssl-pools': 'eqh-eql',
+  'liquidity-sweep': 'sweep-vs-breakout',
+  'fvg-sibi': 'bearish-fvg-ce',
+  'ifvg': 'ifvg-reversal',
+  'nwog-ndog': 'opening-gap',
+  'premium-discount': 'pd-array-matrix',
+  'ote-zone': 'ote-retracement',
+  'power-of-three-amd': 'po3-amd',
   '2022-model': 'model-2022',
   'silver-bullet': 'am-silver-bullet',
+  'silver-bullet-am': 'am-silver-bullet',
+  'unicorn-model': 'ict-unicorn',
 };
 
 export function resolveDrillSlug(raw?: string | null): DrillSlug {
@@ -569,6 +579,94 @@ export function resolveDrillSlug(raw?: string | null): DrillSlug {
 export function getDrillMeta(slug?: string | null): ChartLabDrillMeta {
   const resolved = resolveDrillSlug(slug);
   return CHART_LAB_DRILLS.find((d) => d.slug === resolved) ?? CHART_LAB_DRILLS[0];
+}
+
+function fvgAnchorLeg(
+  f: { idx: number; dir: 'bull' | 'bear' },
+  highs: ReadonlyArray<{ idx: number; price: number; time: number }>,
+  lows: ReadonlyArray<{ idx: number; price: number; time: number }>,
+  maxBack: number,
+  maxFwd: number,
+  maxIdx: number,
+) {
+  const isBull = f.dir === 'bull';
+  const a = [...(isBull ? lows : highs)].reverse().find((x) => x.idx <= f.idx && x.idx >= Math.max(0, f.idx - maxBack));
+  const b = (isBull ? highs : lows).find((x) => x.idx > f.idx && x.idx <= Math.min(maxIdx, f.idx + maxFwd));
+  if (!a || !b) return null;
+  const lo = isBull ? a.price : b.price;
+  const hi = isBull ? b.price : a.price;
+  return hi > lo ? { isBull, a, b, lo, hi } : null;
+}
+
+function rangeHiLo(bars: readonly OhlcvBar[], start = 0, end = bars.length) {
+  let hi = -Infinity;
+  let lo = Infinity;
+  let hiIdx = start;
+  let loIdx = start;
+  for (let i = start; i < end; i++) {
+    if (bars[i].high > hi) { hi = bars[i].high; hiIdx = i; }
+    if (bars[i].low < lo) { lo = bars[i].low; loIdx = i; }
+  }
+  return { hi, lo, hiIdx, loIdx };
+}
+
+function groupSessionBoxes(
+  bars: readonly OhlcvBar[],
+  drillSlug: DrillSlug,
+  label: string,
+  prefix: string,
+  winDesc: string,
+  matchMin: (m: number) => boolean,
+): DetectedPattern[] {
+  const byDay = new Map<string, Array<{ b: OhlcvBar; idx: number }>>();
+  for (let idx = 0; idx < bars.length; idx++) {
+    const b = bars[idx];
+    if (!matchMin(getNyMinutesOfDay(b.time))) continue;
+    const d = getNyDateIso(b.time);
+    const arr = byDay.get(d) ?? [];
+    arr.push({ b, idx });
+    byDay.set(d, arr);
+  }
+  const out: DetectedPattern[] = [];
+  for (const [d, arr] of byDay.entries()) {
+    if (arr.length < 2) continue;
+    let hi = -Infinity;
+    let lo = Infinity;
+    for (const { b } of arr) {
+      if (b.high > hi) hi = b.high;
+      if (b.low < lo) lo = b.low;
+    }
+    out.push({
+      id: `${prefix}_${d}`,
+      drillSlug,
+      kind: 'box',
+      direction: 'neutral',
+      startEpoch: arr[0].b.time,
+      endEpoch: arr[arr.length - 1].b.time,
+      high: hi,
+      low: lo,
+      price: (hi + lo) / 2,
+      barIndex: arr[0].idx,
+      startIndex: arr[0].idx,
+      endIndex: arr[arr.length - 1].idx,
+      label,
+      detail: `${winDesc} (${lo.toFixed(2)}-${hi.toFixed(2)})`,
+    });
+  }
+  return out;
+}
+
+function boxOverlaps(
+  minP: number,
+  maxP: number,
+  minE: number,
+  maxE: number,
+  p: { high: number; low: number; startEpoch: number; endEpoch: number },
+  tolSec = 1200,
+): boolean {
+  const ov = Math.max(0, Math.min(maxP, p.high) - Math.max(minP, p.low));
+  const union = Math.max(0.25, Math.max(maxP, p.high) - Math.min(minP, p.low));
+  return ov / union >= 0.45 && minE <= p.endEpoch + tolSec && maxE >= p.startEpoch - tolSec;
 }
 
 function computeAtr14(bars: readonly OhlcvBar[]): number {
@@ -615,8 +713,9 @@ function findFvgs(bars: readonly OhlcvBar[]) {
   }> = [];
   for (let i = 2; i < bars.length; i++) {
     const c1 = bars[i - 2];
+    const c2 = bars[i - 1];
     const c3 = bars[i];
-    if (c3.low > c1.high) {
+    if (c2.close > c2.open && c3.low > c1.high) {
       const low = c1.high;
       const high = c3.low;
       let invertedIdx = -1;
@@ -627,7 +726,7 @@ function findFvgs(bars: readonly OhlcvBar[]) {
         }
       }
       fvgs.push({ idx: i - 1, dir: 'bull', high, low, ce: (high + low) / 2, startEpoch: c1.time, endEpoch: c3.time, invertedIdx });
-    } else if (c3.high < c1.low) {
+    } else if (c2.close < c2.open && c3.high < c1.low) {
       const high = c1.low;
       const low = c3.high;
       let invertedIdx = -1;
@@ -643,8 +742,132 @@ function findFvgs(bars: readonly OhlcvBar[]) {
   return fvgs;
 }
 
+const LONDON_WINDOW = INDICES_SESSION_WINDOWS.find((w) => w.id === 'london')!;
+const NY_AM_WINDOW = INDICES_SESSION_WINDOWS.find((w) => w.id === 'ny-am')!;
 const SB_AM_WINDOW = INDICES_SESSION_WINDOWS.find((w) => w.id === 'ny-sb-am')!;
+const SB_PM_WINDOW = INDICES_SESSION_WINDOWS.find((w) => w.id === 'ny-sb-pm')!;
 const ASIA_WINDOW = INDICES_SESSION_WINDOWS.find((w) => w.id === 'asia')!;
+
+function isInAnySilverBullet(minEt: number): boolean {
+  return (
+    isMinuteInRange(minEt, SB_AM_WINDOW.startMin, SB_AM_WINDOW.endMin) ||
+    isMinuteInRange(minEt, 3 * 60, 4 * 60) ||
+    isMinuteInRange(minEt, SB_PM_WINDOW.startMin, SB_PM_WINDOW.endMin)
+  );
+}
+
+function isInLondonOrNyAm(minEt: number): boolean {
+  return (
+    isMinuteInRange(minEt, LONDON_WINDOW.startMin, LONDON_WINDOW.endMin) ||
+    isMinuteInRange(minEt, NY_AM_WINDOW.startMin, NY_AM_WINDOW.endMin)
+  );
+}
+
+function findSweeps(
+  bars: readonly OhlcvBar[],
+  highs: ReadonlyArray<{ idx: number; price: number; time: number }>,
+  lows: ReadonlyArray<{ idx: number; price: number; time: number }>,
+) {
+  const sweeps: Array<{ dir: 'bull' | 'bear'; sweepIdx: number; swingIdx: number; level: number; time: number }> = [];
+  const scan = (pivots: typeof highs, isHigh: boolean) => {
+    for (const p of pivots) {
+      for (let j = p.idx + 1; j < bars.length; j++) {
+        const pierced = isHigh ? bars[j].high > p.price : bars[j].low < p.price;
+        if (!pierced) continue;
+        const closedIn = (idx: number) => (isHigh ? bars[idx].close <= p.price : bars[idx].close >= p.price);
+        if (closedIn(j)) sweeps.push({ dir: isHigh ? 'bear' : 'bull', sweepIdx: j, swingIdx: p.idx, level: p.price, time: bars[j].time });
+        else if (j + 1 < bars.length && closedIn(j + 1)) sweeps.push({ dir: isHigh ? 'bear' : 'bull', sweepIdx: j + 1, swingIdx: p.idx, level: p.price, time: bars[j + 1].time });
+        break;
+      }
+    }
+  };
+  scan(highs, true);
+  scan(lows, false);
+  return sweeps;
+}
+
+function findCisdEvents(bars: readonly OhlcvBar[]) {
+  const events: Array<{ idx: number; breakIdx: number; dir: 'bull' | 'bear'; price: number; startEpoch: number; endEpoch: number }> = [];
+  let i = 1;
+  while (i < bars.length - 1) {
+    const isDown = bars[i].close < bars[i].open;
+    const isUp = bars[i].close > bars[i].open;
+    if (!isDown && !isUp) {
+      i += 1;
+      continue;
+    }
+    const runStart = i;
+    let runEnd = i;
+    while (
+      runEnd + 1 < bars.length - 1 &&
+      (isDown ? bars[runEnd + 1].close < bars[runEnd + 1].open : bars[runEnd + 1].close > bars[runEnd + 1].open)
+    ) {
+      runEnd += 1;
+    }
+    // Require the delivery run to reach a local 3-bar extreme (swing low for bull CISD, swing high for bear CISD)
+    const extremeBar = bars[runEnd];
+    const isLocalExtreme = isDown
+      ? extremeBar.low <= bars[Math.max(0, runEnd - 1)].low && extremeBar.low <= bars[Math.min(bars.length - 1, runEnd + 1)].low
+      : extremeBar.high >= bars[Math.max(0, runEnd - 1)].high && extremeBar.high >= bars[Math.min(bars.length - 1, runEnd + 1)].high;
+    if (isLocalExtreme) {
+      const anchorOpen = bars[runStart].open;
+      const limit = Math.min(bars.length, runEnd + 6);
+      for (let j = runEnd + 1; j < limit; j++) {
+        if (isDown && bars[j].close > anchorOpen) {
+          events.push({ idx: runStart, breakIdx: j, dir: 'bull', price: anchorOpen, startEpoch: bars[runStart].time, endEpoch: bars[j].time });
+          break;
+        }
+        if (isUp && bars[j].close < anchorOpen) {
+          events.push({ idx: runStart, breakIdx: j, dir: 'bear', price: anchorOpen, startEpoch: bars[runStart].time, endEpoch: bars[j].time });
+          break;
+        }
+      }
+    }
+    i = runEnd + 1;
+  }
+  return events;
+}
+
+function findBreakersAndMitigations(
+  bars: readonly OhlcvBar[],
+  highs: ReadonlyArray<{ idx: number; price: number; time: number }>,
+  lows: ReadonlyArray<{ idx: number; price: number; time: number }>,
+) {
+  type Item = { dir: 'bull' | 'bear'; obIdx: number; breakIdx: number; high: number; low: number; startEpoch: number; endEpoch: number };
+  const breakers: Item[] = [];
+  const mitigations: Item[] = [];
+
+  const scan = (pivots: typeof highs, opp: typeof highs, dir: 'bull' | 'bear') => {
+    for (const p of pivots) {
+      const prevOpp = [...opp].reverse().find((x) => x.idx < p.idx);
+      const nextOpp = opp.find((x) => x.idx > p.idx);
+      if (!prevOpp || !nextOpp) continue;
+      let breakIdx = -1;
+      for (let j = nextOpp.idx + 1; j < Math.min(bars.length, nextOpp.idx + 32); j++) {
+        if (dir === 'bull' ? bars[j].close > p.price : bars[j].close < p.price) {
+          breakIdx = j;
+          break;
+        }
+      }
+      if (breakIdx < 0) continue;
+      const obIdx =
+        dir === 'bull'
+          ? bars[p.idx].close >= bars[p.idx].open
+            ? p.idx
+            : Math.max(0, p.idx - 1)
+          : bars[p.idx].close <= bars[p.idx].open
+            ? p.idx
+            : Math.max(0, p.idx - 1);
+      const b = bars[obIdx];
+      const item: Item = { dir, obIdx, breakIdx, high: b.high, low: b.low, startEpoch: b.time, endEpoch: bars[breakIdx].time };
+      const swept = dir === 'bull' ? nextOpp.price < prevOpp.price : nextOpp.price > prevOpp.price;
+      (swept ? breakers : mitigations).push(item);
+    }
+  };
+  scan(highs, lows, 'bull');
+  scan(lows, highs, 'bear');
+  return { breakers, mitigations };
+}
 
 export function detectPatternsForDrill(
   rawSlug: string,
@@ -653,161 +876,175 @@ export function detectPatternsForDrill(
 ): DetectedPattern[] {
   const drillSlug = resolveDrillSlug(rawSlug);
   if (bars.length < 5) return [];
+  const atr = computeAtr14(bars);
   const { highs, lows } = findSwings(bars);
   const fvgs = findFvgs(bars);
+  const sweeps = findSweeps(bars, highs, lows);
+  const cisds = findCisdEvents(bars);
+  const { breakers, mitigations } = findBreakersAndMitigations(bars, highs, lows);
   const out: DetectedPattern[] = [];
+  const add = (
+    id: string,
+    kind: DetectedPattern['kind'],
+    direction: DetectedPattern['direction'],
+    sIdx: number,
+    eIdx: number,
+    high: number,
+    low: number,
+    price: number,
+    label: string,
+    detail: string,
+    barIdx = eIdx,
+  ) => {
+    out.push({
+      id,
+      drillSlug,
+      kind,
+      direction,
+      startEpoch: bars[sIdx].time,
+      endEpoch: bars[eIdx].time,
+      high,
+      low,
+      price,
+      barIndex: barIdx,
+      startIndex: sIdx,
+      endIndex: eIdx,
+      label,
+      detail,
+    });
+  };
 
   switch (drillSlug) {
     case 'swing-high-low': {
-      for (const sh of highs) {
-        out.push({ id: `sh_${sh.idx}`, drillSlug, kind: 'level', direction: 'bear', startEpoch: sh.time, endEpoch: sh.time, high: sh.price, low: sh.price, price: sh.price, barIndex: sh.idx, startIndex: sh.idx, endIndex: sh.idx, label: 'Swing High', detail: `3-bar Swing High at ${sh.price.toFixed(2)}` });
-      }
-      for (const sl of lows) {
-        out.push({ id: `sl_${sl.idx}`, drillSlug, kind: 'level', direction: 'bull', startEpoch: sl.time, endEpoch: sl.time, high: sl.price, low: sl.price, price: sl.price, barIndex: sl.idx, startIndex: sl.idx, endIndex: sl.idx, label: 'Swing Low', detail: `3-bar Swing Low at ${sl.price.toFixed(2)}` });
-      }
+      for (const sh of highs) add(`sh_${sh.idx}`, 'level', 'bear', sh.idx, sh.idx, sh.price, sh.price, sh.price, 'Swing High', `3-bar Swing High at ${sh.price.toFixed(2)}`);
+      for (const sl of lows) add(`sl_${sl.idx}`, 'level', 'bull', sl.idx, sl.idx, sl.price, sl.price, sl.price, 'Swing Low', `3-bar Swing Low at ${sl.price.toFixed(2)}`);
       break;
     }
 
     case 'bos-close': {
-      for (const sh of highs) {
-        for (let j = sh.idx + 1; j < bars.length; j++) {
-          if (bars[j].close > sh.price) {
-            out.push({ id: `bos_h_${sh.idx}`, drillSlug, kind: 'level', direction: 'bull', startEpoch: sh.time, endEpoch: bars[j].time, high: sh.price, low: sh.price, price: sh.price, barIndex: sh.idx, startIndex: sh.idx, endIndex: j, label: 'Bull BOS', detail: `Body close ${bars[j].close.toFixed(2)} > Swing High ${sh.price.toFixed(2)}` });
-            break;
+      const cands: Array<{ dir: 'bull' | 'bear'; sIdx: number; bIdx: number; price: number; sEp: number; eEp: number; close: number }> = [];
+      const addBreaks = (pivots: typeof highs, dir: 'bull' | 'bear') => {
+        for (const p of pivots) {
+          for (let j = p.idx + 1; j < bars.length; j++) {
+            if (dir === 'bull' ? bars[j].close > p.price : bars[j].close < p.price) {
+              cands.push({ dir, sIdx: p.idx, bIdx: j, price: p.price, sEp: p.time, eEp: bars[j].time, close: bars[j].close });
+              break;
+            }
           }
         }
-      }
-      for (const sl of lows) {
-        for (let j = sl.idx + 1; j < bars.length; j++) {
-          if (bars[j].close < sl.price) {
-            out.push({ id: `bos_l_${sl.idx}`, drillSlug, kind: 'level', direction: 'bear', startEpoch: sl.time, endEpoch: bars[j].time, high: sl.price, low: sl.price, price: sl.price, barIndex: sl.idx, startIndex: sl.idx, endIndex: j, label: 'Bear BOS', detail: `Body close ${bars[j].close.toFixed(2)} < Swing Low ${sl.price.toFixed(2)}` });
-            break;
-          }
+      };
+      addBreaks(highs, 'bull');
+      addBreaks(lows, 'bear');
+      cands.sort((a, b) => a.bIdx - b.bIdx);
+      let trend: 'bull' | 'bear' | 'neutral' = 'neutral';
+      for (const c of cands) {
+        if (trend === c.dir || trend === 'neutral') {
+          out.push({
+            id: `bos_${c.dir[0]}_${c.sIdx}`, drillSlug, kind: 'level', direction: c.dir, startEpoch: c.sEp, endEpoch: c.eEp,
+            high: c.price, low: c.price, price: c.price, barIndex: c.sIdx, startIndex: c.sIdx, endIndex: c.bIdx,
+            label: c.dir === 'bull' ? 'Bull BOS' : 'Bear BOS',
+            detail: `Body close ${c.close.toFixed(2)} ${c.dir === 'bull' ? '>' : '<'} Swing ${c.dir === 'bull' ? 'High' : 'Low'} ${c.price.toFixed(2)}`,
+          });
         }
+        trend = c.dir;
       }
       break;
     }
 
-    case 'mss-choch':
-    case 'model-2022':
-    case 'judas-swing':
-    case 'mmxm-smr': {
-      for (const sh of highs) {
-        for (let j = sh.idx + 2; j < Math.min(bars.length, sh.idx + 24); j++) {
-          const body = Math.abs(bars[j].close - bars[j].open);
-          const range = Math.max(0.25, bars[j].high - bars[j].low);
-          if (bars[j].close > sh.price && body / range >= 0.45) {
-            if (drillSlug === 'model-2022') {
-              const postFvg = fvgs.find((f) => f.dir === 'bull' && f.idx >= sh.idx && f.idx <= j + 2);
-              if (postFvg) {
-                out.push({ id: `m22_${postFvg.idx}`, drillSlug, kind: 'box', direction: 'bull', startEpoch: postFvg.startEpoch, endEpoch: postFvg.endEpoch, high: postFvg.high, low: postFvg.low, price: postFvg.ce, barIndex: postFvg.idx, startIndex: postFvg.idx - 1, endIndex: postFvg.idx + 1, label: '2022 Bull FVG', detail: `Post-MSS BISI FVG ${postFvg.low.toFixed(2)}-${postFvg.high.toFixed(2)}` });
-              }
-            } else if (drillSlug === 'judas-swing' || drillSlug === 'mmxm-smr') {
-              const piv = bars[sh.idx];
-              out.push({ id: `piv_${sh.idx}`, drillSlug, kind: 'box', direction: 'bull', startEpoch: piv.time, endEpoch: bars[j].time, high: piv.high, low: piv.low, price: (piv.high + piv.low) / 2, barIndex: sh.idx, startIndex: sh.idx, endIndex: j, label: drillSlug === 'judas-swing' ? 'Judas Reversal' : 'SMR Pivot', detail: `Reversal pivot ${piv.low.toFixed(2)}-${piv.high.toFixed(2)}` });
-            } else {
-              out.push({ id: `mss_h_${sh.idx}`, drillSlug, kind: 'level', direction: 'bull', startEpoch: sh.time, endEpoch: bars[j].time, high: sh.price, low: sh.price, price: sh.price, barIndex: j, startIndex: sh.idx, endIndex: j, label: 'Bullish MSS', detail: `Displacement close above ${sh.price.toFixed(2)}` });
+    case 'mss-choch': {
+      const scanMss = (pivots: typeof highs, opp: typeof highs, dir: 'bull' | 'bear') => {
+        for (const p of pivots) {
+          const hadSweep = sweeps.some((s) => s.dir === dir && s.sweepIdx <= p.idx + 16 && s.sweepIdx >= Math.max(0, p.idx - 16));
+          for (let j = p.idx + 2; j < Math.min(bars.length, p.idx + 24); j++) {
+            const body = Math.abs(bars[j].close - bars[j].open);
+            const range = Math.max(0.25, bars[j].high - bars[j].low);
+            const broke = dir === 'bull' ? bars[j].close > p.price : bars[j].close < p.price;
+            if (broke && body / range >= 0.45 && (hadSweep || opp.some((o) => o.idx > p.idx && o.idx < j))) {
+              out.push({ id: `mss_${dir[0]}_${p.idx}`, drillSlug, kind: 'level', direction: dir, startEpoch: p.time, endEpoch: bars[j].time, high: p.price, low: p.price, price: p.price, barIndex: j, startIndex: p.idx, endIndex: j, label: dir === 'bull' ? 'Bullish MSS' : 'Bearish MSS', detail: `Displacement close ${dir === 'bull' ? 'above' : 'below'} ${p.price.toFixed(2)}` });
+              break;
             }
-            break;
           }
         }
-      }
-      for (const sl of lows) {
-        for (let j = sl.idx + 2; j < Math.min(bars.length, sl.idx + 24); j++) {
-          const body = Math.abs(bars[j].close - bars[j].open);
-          const range = Math.max(0.25, bars[j].high - bars[j].low);
-          if (bars[j].close < sl.price && body / range >= 0.45) {
-            if (drillSlug === 'model-2022') {
-              const postFvg = fvgs.find((f) => f.dir === 'bear' && f.idx >= sl.idx && f.idx <= j + 2);
-              if (postFvg) {
-                out.push({ id: `m22_b_${postFvg.idx}`, drillSlug, kind: 'box', direction: 'bear', startEpoch: postFvg.startEpoch, endEpoch: postFvg.endEpoch, high: postFvg.high, low: postFvg.low, price: postFvg.ce, barIndex: postFvg.idx, startIndex: postFvg.idx - 1, endIndex: postFvg.idx + 1, label: '2022 Bear FVG', detail: `Post-MSS SIBI FVG ${postFvg.low.toFixed(2)}-${postFvg.high.toFixed(2)}` });
-              }
-            } else if (drillSlug === 'judas-swing' || drillSlug === 'mmxm-smr') {
-              const piv = bars[sl.idx];
-              out.push({ id: `piv_l_${sl.idx}`, drillSlug, kind: 'box', direction: 'bear', startEpoch: piv.time, endEpoch: bars[j].time, high: piv.high, low: piv.low, price: (piv.high + piv.low) / 2, barIndex: sl.idx, startIndex: sl.idx, endIndex: j, label: drillSlug === 'judas-swing' ? 'Judas Reversal' : 'SMR Pivot', detail: `Reversal pivot ${piv.low.toFixed(2)}-${piv.high.toFixed(2)}` });
-            } else {
-              out.push({ id: `mss_l_${sl.idx}`, drillSlug, kind: 'level', direction: 'bear', startEpoch: sl.time, endEpoch: bars[j].time, high: sl.price, low: sl.price, price: sl.price, barIndex: j, startIndex: sl.idx, endIndex: j, label: 'Bearish MSS', detail: `Displacement close below ${sl.price.toFixed(2)}` });
-            }
-            break;
-          }
-        }
-      }
+      };
+      scanMss(highs, lows, 'bull');
+      scanMss(lows, highs, 'bear');
       break;
     }
 
     case 'cisd-delivery': {
-      for (let i = 2; i < bars.length - 1; i++) {
-        const b = bars[i];
-        const next = bars[i + 1];
-        if (b.close < b.open && next.close > b.open) {
-          out.push({ id: `cisd_b_${i}`, drillSlug, kind: 'level', direction: 'bull', startEpoch: b.time, endEpoch: next.time, high: b.open, low: b.open, price: b.open, barIndex: i, startIndex: i, endIndex: i + 1, label: 'Bull CISD', detail: `Close ${next.close.toFixed(2)} > down-candle open ${b.open.toFixed(2)}` });
-        } else if (b.close > b.open && next.close < b.open) {
-          out.push({ id: `cisd_s_${i}`, drillSlug, kind: 'level', direction: 'bear', startEpoch: b.time, endEpoch: next.time, high: b.open, low: b.open, price: b.open, barIndex: i, startIndex: i, endIndex: i + 1, label: 'Bear CISD', detail: `Close ${next.close.toFixed(2)} < up-candle open ${b.open.toFixed(2)}` });
-        }
+      for (const ev of cisds) {
+        out.push({
+          id: `cisd_${ev.dir}_${ev.idx}`,
+          drillSlug,
+          kind: 'level',
+          direction: ev.dir,
+          startEpoch: ev.startEpoch,
+          endEpoch: ev.endEpoch,
+          high: ev.price,
+          low: ev.price,
+          price: ev.price,
+          barIndex: ev.idx,
+          startIndex: ev.idx,
+          endIndex: ev.breakIdx,
+          label: ev.dir === 'bull' ? 'Bull CISD' : 'Bear CISD',
+          detail: `Series open ${ev.price.toFixed(2)} closed through at bar ${ev.breakIdx}`,
+        });
       }
       break;
     }
 
     case 'eqh-eql': {
-      for (let i = 0; i < highs.length; i++) {
-        for (let j = i + 1; j < highs.length; j++) {
-          if (highs[j].idx - highs[i].idx < 2) continue;
-          const tol = Math.max(5, highs[i].price * 0.0012);
-          if (Math.abs(highs[j].price - highs[i].price) <= tol) {
-            const avg = (highs[i].price + highs[j].price) / 2;
-            out.push({ id: `eqh_${highs[i].idx}_${highs[j].idx}`, drillSlug, kind: 'level', direction: 'bear', startEpoch: highs[i].time, endEpoch: highs[j].time, high: Math.max(highs[i].price, highs[j].price), low: Math.min(highs[i].price, highs[j].price), price: avg, barIndex: highs[j].idx, startIndex: highs[i].idx, endIndex: highs[j].idx, label: 'EQH', detail: `Equal Highs ~${avg.toFixed(2)}` });
+      const tol = Math.max(1.5, atr * 0.25);
+      const scanEq = (pivots: typeof highs, isHigh: boolean) => {
+        for (let i = 0; i < pivots.length; i++) {
+          for (let j = i + 1; j < pivots.length; j++) {
+            const sep = pivots[j].idx - pivots[i].idx;
+            if (sep < 3) continue;
+            if (sep > 60) break;
+            if (Math.abs(pivots[j].price - pivots[i].price) > tol) continue;
+            const hi = Math.max(pivots[i].price, pivots[j].price);
+            const lo = Math.min(pivots[i].price, pivots[j].price);
+            const swept = bars.slice(pivots[i].idx + 1, pivots[j].idx).some((b) => (isHigh ? b.high > hi + tol * 0.5 : b.low < lo - tol * 0.5));
+            if (swept) continue;
+            const avg = (hi + lo) / 2;
+            out.push({ id: `${isHigh ? 'eqh' : 'eql'}_${pivots[i].idx}_${pivots[j].idx}`, drillSlug, kind: 'level', direction: isHigh ? 'bear' : 'bull', startEpoch: pivots[i].time, endEpoch: pivots[j].time, high: hi, low: lo, price: avg, barIndex: pivots[j].idx, startIndex: pivots[i].idx, endIndex: pivots[j].idx, label: isHigh ? 'EQH' : 'EQL', detail: `${isHigh ? 'Equal Highs' : 'Equal Lows'} ~${avg.toFixed(2)}` });
             break;
           }
         }
-      }
-      for (let i = 0; i < lows.length; i++) {
-        for (let j = i + 1; j < lows.length; j++) {
-          if (lows[j].idx - lows[i].idx < 2) continue;
-          const tol = Math.max(5, lows[i].price * 0.0012);
-          if (Math.abs(lows[j].price - lows[i].price) <= tol) {
-            const avg = (lows[i].price + lows[j].price) / 2;
-            out.push({ id: `eql_${lows[i].idx}_${lows[j].idx}`, drillSlug, kind: 'level', direction: 'bull', startEpoch: lows[i].time, endEpoch: lows[j].time, high: Math.max(lows[i].price, lows[j].price), low: Math.min(lows[i].price, lows[j].price), price: avg, barIndex: lows[j].idx, startIndex: lows[i].idx, endIndex: lows[j].idx, label: 'EQL', detail: `Equal Lows ~${avg.toFixed(2)}` });
-            break;
-          }
-        }
-      }
+      };
+      scanEq(highs, true);
+      scanEq(lows, false);
       break;
     }
 
     case 'sweep-vs-breakout': {
-      for (const sh of highs) {
-        for (let j = sh.idx + 1; j < bars.length; j++) {
-          if (bars[j].high > sh.price && bars[j].close <= sh.price) {
-            out.push({ id: `swp_h_${sh.idx}`, drillSlug, kind: 'level', direction: 'bear', startEpoch: sh.time, endEpoch: bars[j].time, high: sh.price, low: sh.price, price: sh.price, barIndex: j, startIndex: sh.idx, endIndex: j, label: 'BSL Sweep', detail: `Wick above ${sh.price.toFixed(2)} closed back inside` });
-            break;
-          }
-          if (bars[j].close > sh.price) break;
-        }
-      }
-      for (const sl of lows) {
-        for (let j = sl.idx + 1; j < bars.length; j++) {
-          if (bars[j].low < sl.price && bars[j].close >= sl.price) {
-            out.push({ id: `swp_l_${sl.idx}`, drillSlug, kind: 'level', direction: 'bull', startEpoch: sl.time, endEpoch: bars[j].time, high: sl.price, low: sl.price, price: sl.price, barIndex: j, startIndex: sl.idx, endIndex: j, label: 'SSL Sweep', detail: `Wick below ${sl.price.toFixed(2)} closed back inside` });
-            break;
-          }
-          if (bars[j].close < sl.price) break;
-        }
-      }
-      break;
-    }
-
-    case 'fvg-ce': {
-      for (const f of fvgs) {
-        if (f.dir !== 'bull' || f.high - f.low < 0.5) continue;
-        out.push({ id: `bfvg_${f.idx}`, drillSlug, kind: 'box', direction: 'bull', startEpoch: f.startEpoch, endEpoch: f.endEpoch, high: f.high, low: f.low, price: f.ce, barIndex: f.idx, startIndex: f.idx - 1, endIndex: f.idx + 1, label: 'Bullish FVG', detail: `BISI ${f.low.toFixed(2)}-${f.high.toFixed(2)} (CE ${f.ce.toFixed(2)})` });
+      for (const s of sweeps) {
+        out.push({
+          id: `swp_${s.dir}_${s.swingIdx}`,
+          drillSlug,
+          kind: 'level',
+          direction: s.dir,
+          startEpoch: bars[s.swingIdx].time,
+          endEpoch: s.time,
+          high: s.level,
+          low: s.level,
+          price: s.level,
+          barIndex: s.sweepIdx,
+          startIndex: s.swingIdx,
+          endIndex: s.sweepIdx,
+          label: s.dir === 'bear' ? 'BSL Sweep' : 'SSL Sweep',
+          detail: `Wick pierced ${s.level.toFixed(2)} and body closed back inside`,
+        });
       }
       break;
     }
 
+    case 'fvg-ce':
     case 'bearish-fvg-ce': {
+      const want = drillSlug === 'fvg-ce' ? 'bull' : 'bear';
       for (const f of fvgs) {
-        if (f.dir !== 'bear' || f.high - f.low < 0.5) continue;
-        out.push({ id: `sfvg_${f.idx}`, drillSlug, kind: 'box', direction: 'bear', startEpoch: f.startEpoch, endEpoch: f.endEpoch, high: f.high, low: f.low, price: f.ce, barIndex: f.idx, startIndex: f.idx - 1, endIndex: f.idx + 1, label: 'Bearish FVG', detail: `SIBI ${f.low.toFixed(2)}-${f.high.toFixed(2)} (CE ${f.ce.toFixed(2)})` });
+        if (f.dir !== want || f.high - f.low < 0.25) continue;
+        add(`${want[0]}fvg_${f.idx}`, 'box', want, f.idx - 1, f.idx + 1, f.high, f.low, f.ce, want === 'bull' ? 'Bullish FVG' : 'Bearish FVG', `${want === 'bull' ? 'BISI' : 'SIBI'} ${f.low.toFixed(2)}-${f.high.toFixed(2)} (CE ${f.ce.toFixed(2)})`, f.idx);
       }
       break;
     }
@@ -815,279 +1052,212 @@ export function detectPatternsForDrill(
     case 'ifvg-reversal': {
       for (const f of fvgs) {
         if (f.invertedIdx === -1) continue;
-        out.push({ id: `ifvg_${f.idx}`, drillSlug, kind: 'box', direction: f.dir === 'bull' ? 'bear' : 'bull', startEpoch: f.startEpoch, endEpoch: bars[f.invertedIdx].time, high: f.high, low: f.low, price: f.ce, barIndex: f.invertedIdx, startIndex: f.idx - 1, endIndex: f.invertedIdx, label: 'Inverse FVG', detail: `Inverted at bar close ${bars[f.invertedIdx].close.toFixed(2)}` });
+        add(`ifvg_${f.idx}`, 'box', f.dir === 'bull' ? 'bear' : 'bull', f.idx - 1, f.invertedIdx, f.high, f.low, f.ce, 'Inverse FVG', `Inverted at body close ${bars[f.invertedIdx].close.toFixed(2)}`);
       }
       break;
     }
 
     case 'order-block': {
       for (const f of fvgs) {
+        const disp = bars[f.idx];
+        const dispBody = Math.abs(disp.close - disp.open);
+        const dispRange = Math.max(0.25, disp.high - disp.low);
+        if (dispBody / dispRange < 0.45) continue;
         const obIdx = f.idx - 1;
         if (obIdx < 0) continue;
         const ob = bars[obIdx];
         const isBull = f.dir === 'bull' && ob.close < ob.open;
         const isBear = f.dir === 'bear' && ob.close > ob.open;
         if (!isBull && !isBear) continue;
-        out.push({ id: `ob_${obIdx}`, drillSlug, kind: 'box', direction: f.dir, startEpoch: ob.time, endEpoch: bars[Math.min(bars.length - 1, obIdx + 5)].time, high: ob.high, low: ob.low, price: (ob.high + ob.low) / 2, barIndex: obIdx, startIndex: obIdx, endIndex: Math.min(bars.length - 1, obIdx + 5), label: `${f.dir === 'bull' ? 'Bull' : 'Bear'} OB`, detail: `Opposing candle ${ob.low.toFixed(2)}-${ob.high.toFixed(2)}` });
+        let firstOb = obIdx;
+        while (firstOb > 0) {
+          const prev = bars[firstOb - 1];
+          const sameSide = isBull ? prev.close < prev.open : prev.close > prev.open;
+          if (!sameSide || obIdx - firstOb >= 2) break;
+          firstOb -= 1;
+        }
+        let hi = -Infinity;
+        let lo = Infinity;
+        for (let k = firstOb; k <= obIdx; k++) {
+          if (bars[k].high > hi) hi = bars[k].high;
+          if (bars[k].low < lo) lo = bars[k].low;
+        }
+        out.push({ id: `ob_${obIdx}`, drillSlug, kind: 'box', direction: f.dir, startEpoch: bars[firstOb].time, endEpoch: bars[Math.min(bars.length - 1, obIdx + 5)].time, high: hi, low: lo, price: (hi + lo) / 2, barIndex: obIdx, startIndex: firstOb, endIndex: Math.min(bars.length - 1, obIdx + 5), label: `${f.dir === 'bull' ? 'Bull' : 'Bear'} OB`, detail: `Opposing series ${lo.toFixed(2)}-${hi.toFixed(2)}` });
       }
       break;
     }
 
     case 'breaker-block': {
-      for (const sh of highs) {
-        const b = bars[sh.idx];
-        const closeThrough = bars.slice(sh.idx + 1).findIndex((x) => x.close > b.high);
-        if (closeThrough >= 0) {
-          const endI = sh.idx + 1 + closeThrough;
-          out.push({ id: `brk_h_${sh.idx}`, drillSlug, kind: 'box', direction: 'bull', startEpoch: b.time, endEpoch: bars[endI].time, high: b.high, low: b.low, price: (b.high + b.low) / 2, barIndex: sh.idx, startIndex: sh.idx, endIndex: endI, label: 'Bull Breaker', detail: `Failed OB ${b.low.toFixed(2)}-${b.high.toFixed(2)} broken higher` });
-        }
-      }
-      for (const sl of lows) {
-        const b = bars[sl.idx];
-        const closeThrough = bars.slice(sl.idx + 1).findIndex((x) => x.close < b.low);
-        if (closeThrough >= 0) {
-          const endI = sl.idx + 1 + closeThrough;
-          out.push({ id: `brk_l_${sl.idx}`, drillSlug, kind: 'box', direction: 'bear', startEpoch: b.time, endEpoch: bars[endI].time, high: b.high, low: b.low, price: (b.high + b.low) / 2, barIndex: sl.idx, startIndex: sl.idx, endIndex: endI, label: 'Bear Breaker', detail: `Failed OB ${b.low.toFixed(2)}-${b.high.toFixed(2)} broken lower` });
-        }
+      for (const br of breakers) {
+        add(`brk_${br.dir}_${br.obIdx}`, 'box', br.dir, br.obIdx, br.breakIdx, br.high, br.low, (br.high + br.low) / 2, `${br.dir === 'bull' ? 'Bull' : 'Bear'} Breaker`, `Swept liquidity + closed through OB ${br.low.toFixed(2)}-${br.high.toFixed(2)}`, br.obIdx);
       }
       break;
     }
 
     case 'mitigation-block': {
-      for (let i = 1; i < highs.length; i++) {
-        if (highs[i].price < highs[i - 1].price) {
-          const b = bars[highs[i].idx];
-          const brk = bars.slice(highs[i].idx + 1).findIndex((x) => x.close > b.high);
-          if (brk >= 0) {
-            out.push({ id: `mit_h_${highs[i].idx}`, drillSlug, kind: 'box', direction: 'bull', startEpoch: b.time, endEpoch: bars[highs[i].idx + 1 + brk].time, high: b.high, low: b.low, price: (b.high + b.low) / 2, barIndex: highs[i].idx, startIndex: highs[i].idx, endIndex: highs[i].idx + 1 + brk, label: 'Mitigation Block', detail: `Failed lower-high candle ${b.low.toFixed(2)}-${b.high.toFixed(2)}` });
-          }
-        }
+      for (const mt of mitigations) {
+        add(`mit_${mt.dir}_${mt.obIdx}`, 'box', mt.dir, mt.obIdx, mt.breakIdx, mt.high, mt.low, (mt.high + mt.low) / 2, 'Mitigation Block', `Failed swing (no sweep) ${mt.low.toFixed(2)}-${mt.high.toFixed(2)}`, mt.obIdx);
       }
       break;
     }
 
     case 'opening-gap': {
       for (let i = 1; i < bars.length; i++) {
+        const dt = bars[i].time - bars[i - 1].time;
+        const prevMin = getNyMinutesOfDay(bars[i - 1].time);
+        const curMin = getNyMinutesOfDay(bars[i].time);
+        const isSettlement = (prevMin >= 16 * 60 + 45 && prevMin <= 17 * 60 + 15 && curMin >= 17 * 60 + 55 && curMin <= 18 * 60 + 15) || dt >= 2700;
         const gap = Math.abs(bars[i].open - bars[i - 1].close);
-        if (gap >= 3 || bars[i].time - bars[i - 1].time >= 3600) {
+        if (isSettlement && gap >= 0.5) {
           const hi = Math.max(bars[i].open, bars[i - 1].close);
           const lo = Math.min(bars[i].open, bars[i - 1].close);
-          if (hi - lo >= 0.5) {
-            out.push({ id: `og_${i}`, drillSlug, kind: 'box', direction: bars[i].open >= bars[i - 1].close ? 'bull' : 'bear', startEpoch: bars[i - 1].time, endEpoch: bars[i].time, high: hi, low: lo, price: (hi + lo) / 2, barIndex: i, startIndex: i - 1, endIndex: i, label: 'Opening Gap', detail: `Gap ${lo.toFixed(2)}-${hi.toFixed(2)}` });
-          }
+          const isWeekend = dt >= 40 * 3600;
+          out.push({
+            id: `og_${i}`,
+            drillSlug,
+            kind: 'box',
+            direction: bars[i].open >= bars[i - 1].close ? 'bull' : 'bear',
+            startEpoch: bars[i - 1].time,
+            endEpoch: bars[i].time,
+            high: hi,
+            low: lo,
+            price: (hi + lo) / 2,
+            barIndex: i,
+            startIndex: i - 1,
+            endIndex: i,
+            label: isWeekend ? 'NWOG' : 'NDOG',
+            detail: `${isWeekend ? 'NWOG' : 'NDOG'} ${lo.toFixed(2)}-${hi.toFixed(2)} (CE ${((hi + lo) / 2).toFixed(2)})`,
+          });
         }
       }
       break;
     }
 
-    case 'pd-array-matrix':
-    case 'ote-retracement': {
-      let hi = -Infinity;
-      let lo = Infinity;
-      let hiIdx = 0;
-      let loIdx = 0;
-      for (let i = 0; i < bars.length; i++) {
-        if (bars[i].high > hi) { hi = bars[i].high; hiIdx = i; }
-        if (bars[i].low < lo) { lo = bars[i].low; loIdx = i; }
+    case 'pd-array-matrix': {
+      for (const f of fvgs) {
+        const leg = fvgAnchorLeg(f, highs, lows, 15, 25, bars.length - 1);
+        if (!leg) continue;
+        add(`dr_${f.dir[0]}_${leg.a.idx}`, 'fib', f.dir, leg.a.idx, leg.b.idx, leg.hi, leg.lo, (leg.hi + leg.lo) / 2, 'Dealing Range 50%', `Swing ${leg.lo.toFixed(2)}-${leg.hi.toFixed(2)} (50% EQ ${((leg.hi + leg.lo) / 2).toFixed(2)})`);
       }
-      out.push({
-        id: drillSlug === 'ote-retracement' ? 'ote_leg' : 'dealing_range',
-        drillSlug,
-        kind: 'fib',
-        direction: hiIdx >= loIdx ? 'bull' : 'bear',
-        startEpoch: bars[Math.min(loIdx, hiIdx)].time,
-        endEpoch: bars[Math.max(loIdx, hiIdx)].time,
-        high: hi,
-        low: lo,
-        price: (hi + lo) / 2,
-        barIndex: Math.max(loIdx, hiIdx),
-        startIndex: Math.min(loIdx, hiIdx),
-        endIndex: Math.max(loIdx, hiIdx),
-        label: drillSlug === 'ote-retracement' ? 'OTE Range' : 'Dealing Range 50%',
-        detail: `Swing ${lo.toFixed(2)}-${hi.toFixed(2)} (50% ${((hi + lo) / 2).toFixed(2)})`,
-      });
+      if (!out.length) {
+        const { hi, lo, hiIdx, loIdx } = rangeHiLo(bars);
+        add('dealing_range', 'fib', hiIdx >= loIdx ? 'bull' : 'bear', Math.min(loIdx, hiIdx), Math.max(loIdx, hiIdx), hi, lo, (hi + lo) / 2, 'Dealing Range 50%', `Swing ${lo.toFixed(2)}-${hi.toFixed(2)} (50% EQ ${((hi + lo) / 2).toFixed(2)})`);
+      }
+      break;
+    }
+
+    case 'ote-retracement': {
+      for (const f of fvgs) {
+        const leg = fvgAnchorLeg(f, highs, lows, 10, 12, bars.length - 1);
+        if (!leg) continue;
+        const { isBull, a, b, lo, hi } = leg;
+        const span = hi - lo;
+        const ote62 = isBull ? hi - span * 0.62 : lo + span * 0.62;
+        const ote79 = isBull ? hi - span * 0.79 : lo + span * 0.79;
+        if (bars.slice(b.idx + 1, Math.min(bars.length, b.idx + 24)).some((bar) => (isBull ? bar.low <= ote62 && bar.close >= lo : bar.high >= ote62 && bar.close <= hi))) {
+          add(`ote_${f.dir[0]}_${a.idx}`, 'fib', f.dir, a.idx, b.idx, hi, lo, isBull ? hi - span * 0.705 : lo + span * 0.705, isBull ? 'Bull OTE 0.705' : 'Bear OTE 0.705', `OTE 0.62–0.79 (${Math.min(ote62, ote79).toFixed(2)}–${Math.max(ote62, ote79).toFixed(2)})`);
+        }
+      }
+      if (!out.length) {
+        const { hi, lo, hiIdx, loIdx } = rangeHiLo(bars);
+        add('ote_leg', 'fib', hiIdx >= loIdx ? 'bull' : 'bear', Math.min(loIdx, hiIdx), Math.max(loIdx, hiIdx), hi, lo, (hi + lo) / 2, 'OTE Range', `Swing ${lo.toFixed(2)}-${hi.toFixed(2)}`);
+      }
       break;
     }
 
     case 'asia-range': {
-      const asiaBars = bars
-        .map((b, idx) => ({ b, idx }))
-        .filter(({ b }) => isMinuteInRange(getNyMinutesOfDay(b.time), ASIA_WINDOW.startMin, ASIA_WINDOW.endMin));
-      if (asiaBars.length >= 2) {
-        let hi = -Infinity;
-        let lo = Infinity;
-        for (const { b } of asiaBars) {
-          if (b.high > hi) hi = b.high;
-          if (b.low < lo) lo = b.low;
-        }
-        out.push({ id: 'asia_box', drillSlug, kind: 'box', direction: 'neutral', startEpoch: asiaBars[0].b.time, endEpoch: asiaBars[asiaBars.length - 1].b.time, high: hi, low: lo, price: (hi + lo) / 2, barIndex: asiaBars[0].idx, startIndex: asiaBars[0].idx, endIndex: asiaBars[asiaBars.length - 1].idx, label: 'Asia Range', detail: `20:00-00:00 ET (${lo.toFixed(2)}-${hi.toFixed(2)})` });
-      }
+      out.push(...groupSessionBoxes(bars, drillSlug, 'Asia Range', 'asia', '20:00-00:00 ET', (m) => isMinuteInRange(m, ASIA_WINDOW.startMin, ASIA_WINDOW.endMin)));
       break;
     }
 
     case 'opening-range': {
-      const orBars = bars
-        .map((b, idx) => ({ b, idx }))
-        .filter(({ b }) => {
-          const m = getNyMinutesOfDay(b.time);
-          return m >= 9 * 60 + 30 && m < 10 * 60;
-        });
-      if (orBars.length >= 2) {
-        let hi = -Infinity;
-        let lo = Infinity;
-        for (const { b } of orBars) {
-          if (b.high > hi) hi = b.high;
-          if (b.low < lo) lo = b.low;
-        }
-        out.push({ id: 'or_box', drillSlug, kind: 'box', direction: 'neutral', startEpoch: orBars[0].b.time, endEpoch: orBars[orBars.length - 1].b.time, high: hi, low: lo, price: (hi + lo) / 2, barIndex: orBars[0].idx, startIndex: orBars[0].idx, endIndex: orBars[orBars.length - 1].idx, label: 'Opening Range', detail: `09:30-10:00 ET (${lo.toFixed(2)}-${hi.toFixed(2)})` });
-      }
+      out.push(...groupSessionBoxes(bars, drillSlug, 'Opening Range', 'or', '09:30-10:00 ET', (m) => m >= 9 * 60 + 30 && m < 10 * 60));
       break;
     }
 
     case 'po3-amd': {
-      const baseSlice = bars.slice(0, Math.max(10, Math.floor(bars.length * 0.4)));
-      let hi = -Infinity;
-      let lo = Infinity;
-      for (const b of baseSlice) {
-        if (b.high > hi) hi = b.high;
-        if (b.low < lo) lo = b.low;
+      const seenDays = new Set<string>();
+      for (let i = 4; i < bars.length - 4; i++) {
+        const min = getNyMinutesOfDay(bars[i].time);
+        if (min < 0 || min > 30) continue;
+        const d = getNyDateIso(bars[i].time);
+        if (seenDays.has(d)) continue;
+        seenDays.add(d);
+        const start = Math.max(0, i - 4);
+        const end = Math.min(bars.length - 1, i + 12);
+        const { hi, lo } = rangeHiLo(bars, start, end + 1);
+        out.push({ id: `amd_${d}`, drillSlug, kind: 'box', direction: 'neutral', startEpoch: bars[start].time, endEpoch: bars[end].time, high: hi, low: lo, price: bars[i].open, barIndex: i, startIndex: start, endIndex: end, label: 'PO3 AMD', detail: `Midnight Open ${bars[i].open.toFixed(2)} (${lo.toFixed(2)}-${hi.toFixed(2)})` });
       }
-      out.push({ id: 'amd_base', drillSlug, kind: 'box', direction: 'neutral', startEpoch: baseSlice[0].time, endEpoch: baseSlice[baseSlice.length - 1].time, high: hi, low: lo, price: (hi + lo) / 2, barIndex: 0, startIndex: 0, endIndex: baseSlice.length - 1, label: 'AMD Base', detail: `Accumulation base ${lo.toFixed(2)}-${hi.toFixed(2)}` });
+      if (!out.length) {
+        const end = Math.max(10, Math.floor(bars.length * 0.4));
+        const { hi, lo } = rangeHiLo(bars, 0, end);
+        out.push({ id: 'amd_base', drillSlug, kind: 'box', direction: 'neutral', startEpoch: bars[0].time, endEpoch: bars[end - 1].time, high: hi, low: lo, price: (hi + lo) / 2, barIndex: 0, startIndex: 0, endIndex: end - 1, label: 'AMD Base', detail: `Accumulation base ${lo.toFixed(2)}-${hi.toFixed(2)}` });
+      }
+      break;
+    }
+
+    case 'model-2022': {
+      for (const f of fvgs) {
+        if (!isInLondonOrNyAm(getNyMinutesOfDay(bars[f.idx].time))) continue;
+        const hasSweep = sweeps.some((s) => s.dir === f.dir && s.sweepIdx <= f.idx && s.sweepIdx >= Math.max(0, f.idx - 25));
+        const hasShift = cisds.some((c) => c.dir === f.dir && c.breakIdx <= f.idx + 3 && c.breakIdx >= Math.max(0, f.idx - 12));
+        if (hasSweep && hasShift) add(`m22_${f.dir}_${f.idx}`, 'box', f.dir, f.idx - 1, f.idx + 1, f.high, f.low, f.ce, `2022 ${f.dir === 'bull' ? 'Bull' : 'Bear'} FVG`, `Sweep + MSS FVG ${f.low.toFixed(2)}-${f.high.toFixed(2)}`, f.idx);
+      }
       break;
     }
 
     case 'am-silver-bullet': {
       for (const f of fvgs) {
-        const min = getNyMinutesOfDay(bars[f.idx].time);
-        if (isMinuteInRange(min, SB_AM_WINDOW.startMin, SB_AM_WINDOW.endMin) && f.high - f.low >= 0.5) {
-          out.push({ id: `sb_${f.idx}`, drillSlug, kind: 'box', direction: f.dir, startEpoch: f.startEpoch, endEpoch: f.endEpoch, high: f.high, low: f.low, price: f.ce, barIndex: f.idx, startIndex: f.idx - 1, endIndex: f.idx + 1, label: 'Silver Bullet FVG', detail: `10:00-11:00 ET FVG ${f.low.toFixed(2)}-${f.high.toFixed(2)}` });
+        if (!isInAnySilverBullet(getNyMinutesOfDay(bars[f.idx].time)) || f.high - f.low < 0.25) continue;
+        if (sweeps.some((s) => s.dir === f.dir && s.sweepIdx <= f.idx && s.sweepIdx >= Math.max(0, f.idx - 30))) {
+          add(`sb_${f.idx}`, 'box', f.dir, f.idx - 1, f.idx + 1, f.high, f.low, f.ce, 'Silver Bullet FVG', `Silver Bullet FVG ${f.low.toFixed(2)}-${f.high.toFixed(2)}`, f.idx);
         }
       }
       break;
     }
 
     case 'ict-unicorn': {
-      for (const f of fvgs) {
-        const overlapOb = bars.findIndex((b, idx) => idx < f.idx && idx >= Math.max(0, f.idx - 18) && Math.min(b.high, f.high) > Math.max(b.low, f.low));
-        if (overlapOb >= 0) {
-          const b = bars[overlapOb];
-          const hi = Math.min(b.high, f.high);
-          const lo = Math.max(b.low, f.low);
-          if (hi > lo) {
-            out.push({ id: `uni_${f.idx}`, drillSlug, kind: 'box', direction: f.dir, startEpoch: b.time, endEpoch: f.endEpoch, high: hi, low: lo, price: (hi + lo) / 2, barIndex: f.idx, startIndex: overlapOb, endIndex: f.idx + 1, label: 'Unicorn Overlap', detail: `Breaker + FVG overlap ${lo.toFixed(2)}-${hi.toFixed(2)}` });
-          }
+      for (const br of breakers) {
+        const matchFvg = fvgs.find((f) => f.dir === br.dir && f.idx >= br.obIdx && f.idx <= br.breakIdx + 6 && Math.min(br.high, f.high) > Math.max(br.low, f.low));
+        if (matchFvg) {
+          const hi = Math.min(br.high, matchFvg.high);
+          const lo = Math.max(br.low, matchFvg.low);
+          add(`uni_${matchFvg.idx}`, 'box', matchFvg.dir, br.obIdx, matchFvg.idx + 1, hi, lo, (hi + lo) / 2, 'Unicorn Overlap', `Breaker + FVG overlap ${lo.toFixed(2)}-${hi.toFixed(2)}`, matchFvg.idx);
+        }
+      }
+      break;
+    }
+
+    case 'judas-swing': {
+      for (const s of sweeps) {
+        if (!isInLondonOrNyAm(getNyMinutesOfDay(s.time))) continue;
+        const oppCisd = cisds.find((c) => c.dir === s.dir && c.breakIdx >= s.sweepIdx && c.breakIdx <= s.sweepIdx + 14);
+        if (oppCisd) {
+          const piv = bars[s.sweepIdx];
+          add(`judas_${s.sweepIdx}`, 'box', s.dir, s.sweepIdx, oppCisd.breakIdx, piv.high, piv.low, (piv.high + piv.low) / 2, 'Judas Reversal', `Judas sweep + CISD ${piv.low.toFixed(2)}-${piv.high.toFixed(2)}`, s.sweepIdx);
+        }
+      }
+      break;
+    }
+
+    case 'mmxm-smr': {
+      for (const s of sweeps) {
+        const oppCisd = cisds.find((c) => c.dir === s.dir && c.breakIdx >= s.sweepIdx && c.breakIdx <= s.sweepIdx + 14);
+        const oppFvg = fvgs.find((f) => f.dir === s.dir && f.idx >= s.sweepIdx && f.idx <= s.sweepIdx + 16);
+        if (oppCisd && oppFvg) {
+          const piv = bars[s.sweepIdx];
+          add(`mmxm_${s.sweepIdx}`, 'box', s.dir, s.sweepIdx, oppFvg.idx + 1, piv.high, piv.low, (piv.high + piv.low) / 2, 'SMR Pivot', `SMR pivot ${piv.low.toFixed(2)}-${piv.high.toFixed(2)}`, s.sweepIdx);
         }
       }
       break;
     }
 
     case 'no-trade-trap': {
-      // No valid targets in a trap drill by design
       break;
     }
   }
 
   return out;
-}
-
-export interface VerifiedWindowResult {
-  bars: OhlcvBar[];
-  detected: DetectedPattern[];
-  dateIso: string;
-  isNoTradeSession: boolean;
-}
-
-/**
- * Scan real NQ bars to locate a verified slice with >= 2 targets (or >= 1 if sparse),
- * or a low-range consolidation slice for the No-Trade Trap drill.
- */
-export function findVerifiedAnchorWindow(
-  rawSlug: string,
-  allBars: readonly OhlcvBar[],
-  windowSize = 110,
-  randomPickIndex?: number,
-): VerifiedWindowResult {
-  const drillSlug = resolveDrillSlug(rawSlug);
-  const meta = getDrillMeta(drillSlug);
-  if (!allBars.length) {
-    return { bars: [], detected: [], dateIso: '', isNoTradeSession: false };
-  }
-  if (allBars.length <= windowSize) {
-    const det = detectPatternsForDrill(drillSlug, allBars);
-    return {
-      bars: allBars.slice(),
-      detected: det,
-      dateIso: getNyDateIso(allBars[allBars.length - 1].time),
-      isNoTradeSession: meta.isTrapDrill === true,
-    };
-  }
-
-  const step = Math.max(12, Math.floor(windowSize / 3));
-  const candidates: Array<{ start: number; end: number; det: DetectedPattern[]; range: number }> = [];
-
-  for (let start = 0; start + windowSize <= allBars.length; start += step) {
-    const slice = allBars.slice(start, start + windowSize);
-    if (meta.isTrapDrill) {
-      const m22 = detectPatternsForDrill('model-2022', slice);
-      let hi = -Infinity;
-      let lo = Infinity;
-      for (const b of slice) {
-        if (b.high > hi) hi = b.high;
-        if (b.low < lo) lo = b.low;
-      }
-      if (m22.length === 0) {
-        candidates.push({ start, end: start + windowSize, det: [], range: hi - lo });
-      }
-    } else {
-      const det = detectPatternsForDrill(drillSlug, slice);
-      if (det.length >= Math.min(2, meta.goalCount)) {
-        candidates.push({ start, end: start + windowSize, det, range: det.length });
-      }
-    }
-  }
-
-  if (meta.isTrapDrill) {
-    const picked = candidates.length
-      ? candidates[(randomPickIndex ?? 0) % candidates.length]
-      : { start: 0, end: windowSize, det: [], range: 0 };
-    const slice = allBars.slice(picked.start, picked.end);
-    return {
-      bars: slice,
-      detected: [],
-      dateIso: getNyDateIso(slice[slice.length - 1].time),
-      isNoTradeSession: true,
-    };
-  }
-
-  if (candidates.length > 0) {
-    const picked = candidates[(randomPickIndex ?? 0) % candidates.length];
-    const slice = allBars.slice(picked.start, picked.end);
-    return {
-      bars: slice,
-      detected: picked.det,
-      dateIso: getNyDateIso(slice[slice.length - 1].time),
-      isNoTradeSession: false,
-    };
-  }
-
-  // Fallback: pick slice with maximum targets (>= 1)
-  let bestStart = 0;
-  let bestDet: DetectedPattern[] = [];
-  for (let start = 0; start + windowSize <= allBars.length; start += step) {
-    const slice = allBars.slice(start, start + windowSize);
-    const det = detectPatternsForDrill(drillSlug, slice);
-    if (det.length > bestDet.length) {
-      bestDet = det;
-      bestStart = start;
-    }
-  }
-  const fallbackSlice = allBars.slice(bestStart, bestStart + windowSize);
-  return {
-    bars: fallbackSlice,
-    detected: bestDet,
-    dateIso: getNyDateIso(fallbackSlice[fallbackSlice.length - 1].time),
-    isNoTradeSession: false,
-  };
 }
 
 export function gradeUserDrawing(
@@ -1120,33 +1290,68 @@ export function gradeUserDrawing(
   const userMinE = Math.min(...pts.map((p) => p.epoch));
   const userMaxE = Math.max(...pts.map((p) => p.epoch));
 
-  // Silver Bullet time-window guard
-  if (drillSlug === 'am-silver-bullet') {
-    const startMin = getNyMinutesOfDay(userMinE);
-    if (!isMinuteInRange(startMin, SB_AM_WINDOW.startMin, SB_AM_WINDOW.endMin)) {
+  // Time-window guards
+  const startMin = getNyMinutesOfDay(userMinE);
+  const winErr =
+    drillSlug === 'am-silver-bullet' && !isInAnySilverBullet(startMin)
+      ? 'Silver Bullet requires 10:00–11:00 ET (or 03:00–04:00 / 14:00–15:00 ET).'
+      : drillSlug === 'asia-range' && !isMinuteInRange(startMin, ASIA_WINDOW.startMin, ASIA_WINDOW.endMin)
+        ? 'Asia Range spans 20:00–00:00 ET.'
+        : drillSlug === 'opening-range' && (startMin < 9 * 60 + 25 || startMin > 10 * 60 + 5)
+          ? 'Opening Range spans 09:30–10:00 ET.'
+          : drillSlug === 'model-2022' && !isInLondonOrNyAm(startMin)
+            ? 'ICT 2022 Model requires London (02:00–05:00) or NY AM (08:30–11:00 ET).'
+            : '';
+  if (winErr) return { status: 'OUTSIDE_WINDOW', reason: `Placed at ${formatEpochInTz(userMinE, 'ET')} ET — ${winErr}` };
+
+  // Opposite-direction FVG diagnostic
+  if (drillSlug === 'fvg-ce' || drillSlug === 'bearish-fvg-ce') {
+    const oppTargets = detectPatternsForDrill(drillSlug === 'fvg-ce' ? 'bearish-fvg-ce' : 'fvg-ce', bars);
+    if (oppTargets.some((op) => boxOverlaps(userMinP, userMaxP, userMinE, userMaxE, op, 600))) {
       return {
-        status: 'OUTSIDE_WINDOW',
-        reason: `Placed at ${formatEpochInTz(userMinE, 'ET')} ET — AM Silver Bullet requires 10:00-11:00 ET.`,
+        status: 'WRONG_DIRECTION',
+        reason:
+          drillSlug === 'fvg-ce'
+            ? 'You boxed a Bearish FVG (SIBI), but this drill requires a Bullish FVG (BISI: Candle 3 Low > Candle 1 High).'
+            : 'You boxed a Bullish FVG (BISI), but this drill requires a Bearish FVG (SIBI: Candle 3 High < Candle 1 Low).',
       };
     }
   }
 
-  // Opposite-direction FVG diagnostic
-  if (drillSlug === 'fvg-ce' || drillSlug === 'bearish-fvg-ce') {
-    const oppSlug = drillSlug === 'fvg-ce' ? 'bearish-fvg-ce' : 'fvg-ce';
-    const oppTargets = detectPatternsForDrill(oppSlug, bars);
-    for (const op of oppTargets) {
-      const ov = Math.max(0, Math.min(userMaxP, op.high) - Math.max(userMinP, op.low));
-      const union = Math.max(0.25, Math.max(userMaxP, op.high) - Math.min(userMinP, op.low));
-      if (ov / union >= 0.45 && userMinE <= op.endEpoch + 600 && userMaxE >= op.startEpoch - 600) {
-        return {
-          status: 'WRONG_DIRECTION',
-          reason:
-            drillSlug === 'fvg-ce'
-              ? 'You boxed a Bearish FVG (SIBI), but this drill requires a Bullish FVG (BISI: Candle 3 Low > Candle 1 High).'
-              : 'You boxed a Bullish FVG (BISI), but this drill requires a Bearish FVG (SIBI: Candle 3 High < Candle 1 Low).',
-        };
-      }
+  // Rule-specific diagnostics for Breaker vs Mitigation, BOS vs Sweep, and IFVG
+  const matchesValidBox = detected.some(
+    (d) => d.kind === 'box' && boxOverlaps(userMinP, userMaxP, userMinE, userMaxE, d),
+  );
+
+  if (drillSlug === 'breaker-block' && !matchesValidBox) {
+    if (detectPatternsForDrill('mitigation-block', bars).some((mt) => boxOverlaps(userMinP, userMaxP, userMinE, userMaxE, mt))) {
+      return { status: 'MISSING_PREREQUISITE', reason: "No sweep before reversal—that's a Mitigation Block, not a Breaker Block." };
+    }
+  }
+  if (drillSlug === 'mitigation-block' && !matchesValidBox) {
+    if (detectPatternsForDrill('breaker-block', bars).some((br) => boxOverlaps(userMinP, userMaxP, userMinE, userMaxE, br))) {
+      return { status: 'MISSING_PREREQUISITE', reason: "Swept prior extreme—that's a Breaker Block, not a Mitigation Block." };
+    }
+  }
+  const lvlTol = Math.max(2, computeAtr14(bars) * 0.15);
+  const matchesValidLvl = detected.some((d) => Math.abs(userMidP - d.price) <= lvlTol);
+  if (drillSlug === 'bos-close' && !matchesValidLvl) {
+    if (detectPatternsForDrill('sweep-vs-breakout', bars).some((sw) => Math.abs(userMidP - sw.price) <= lvlTol)) {
+      return { status: 'MISSING_PREREQUISITE', reason: "Wick-only pierce without body close—that's a sweep, not a BOS." };
+    }
+    if (detectPatternsForDrill('mss-choch', bars).some((ms) => Math.abs(userMidP - ms.price) <= lvlTol)) {
+      return { status: 'WRONG_DIRECTION', reason: "Against-trend break—that's an MSS, not a with-trend BOS." };
+    }
+  }
+  if (drillSlug === 'sweep-vs-breakout' && !matchesValidLvl) {
+    if (detectPatternsForDrill('bos-close', bars).some((bs) => Math.abs(userMidP - bs.price) <= lvlTol)) {
+      return { status: 'MISSING_PREREQUISITE', reason: "Body closed outside—that's a BOS, not a sweep." };
+    }
+  }
+  if (drillSlug === 'ifvg-reversal' && !matchesValidBox) {
+    const allFvgs = [...detectPatternsForDrill('fvg-ce', bars), ...detectPatternsForDrill('bearish-fvg-ce', bars)];
+    if (allFvgs.some((f) => boxOverlaps(userMinP, userMaxP, userMinE, userMaxE, f, 1e9) && !detected.some((d) => Math.abs(d.price - f.price) < 1))) {
+      return { status: 'MISSING_PREREQUISITE', reason: 'Wick-only touch or unmitigated FVG—an Inversion FVG requires a candle body close through the far boundary.' };
     }
   }
 
@@ -1158,19 +1363,20 @@ export function gradeUserDrawing(
   }
 
   const atr = computeAtr14(bars);
-  let visHi = -Infinity;
-  let visLo = Infinity;
-  for (const b of bars) {
-    if (b.high > visHi) visHi = b.high;
-    if (b.low < visLo) visLo = b.low;
-  }
-  const visibleRange = Math.max(10, visHi - visLo);
   const tfSec = bars.length >= 2 ? Math.max(60, bars[1].time - bars[0].time) : 300;
-  const barAnchorTolSec = tfSec * 3; // +-2 to 3 candles tolerance
+  const barAnchorTolSec = tfSec * 3;
+  const exactTol = Math.max(0.15 * atr, 0.75);
+  const closeTol = Math.max(0.35 * atr, 2.0);
 
   let best: { pat: DetectedPattern; score: number; iou: number; dist: number; overshoot: number } | null = null;
 
   for (const pat of detected) {
+    const timeOk =
+      drillSlug === 'swing-high-low'
+        ? Math.abs(userMinE - pat.startEpoch) <= tfSec * 2.5
+        : userMinE <= pat.endEpoch + barAnchorTolSec && userMaxE >= pat.startEpoch - barAnchorTolSec;
+    if (!timeOk) continue;
+
     if (pat.kind === 'box') {
       const ovLow = Math.max(userMinP, pat.low);
       const ovHigh = Math.min(userMaxP, pat.high);
@@ -1180,44 +1386,43 @@ export function gradeUserDrawing(
       const targetHeight = Math.max(0.25, pat.high - pat.low);
       const userHeight = Math.max(0.25, userMaxP - userMinP);
       const overshoot = Math.max(0, (userHeight - targetHeight) / targetHeight);
-
-      // Unrestricted rightward extension: userMaxE >= pat.startEpoch - tol, userMinE <= pat.endEpoch + tol
-      const timeOk =
-        drawing.tool === 'hline' ||
-        (userMinE <= pat.endEpoch + barAnchorTolSec && userMaxE >= pat.startEpoch - barAnchorTolSec);
       const dist = Math.abs(userMidP - pat.price);
-      const score = (timeOk ? 50 : 0) + iou * 100 - dist * 0.05;
-
-      if (!best || score > best.score) {
-        best = { pat, score, iou, dist, overshoot };
-      }
+      const score = iou * 100 - dist * 0.05;
+      if (!best || score > best.score) best = { pat, score, iou, dist, overshoot };
+    } else if (pat.kind === 'fib') {
+      const errHi = Math.abs(userMaxP - pat.high);
+      const errLo = Math.abs(userMinP - pat.low);
+      const dist = Math.max(errHi, errLo);
+      const score = -dist;
+      if (!best || score > best.score) best = { pat, score, iou: 0, dist, overshoot: 0 };
     } else {
       const dist = Math.abs(userMidP - pat.price);
       const score = -dist;
-      if (!best || score > best.score) {
-        best = { pat, score, iou: 0, dist, overshoot: 0 };
-      }
+      if (!best || score > best.score) best = { pat, score, iou: 0, dist, overshoot: 0 };
     }
   }
 
   if (!best) {
     return {
       status: 'MISSING_PREREQUISITE',
-      reason: `Does not align with any ${meta.title} target on the visible candles.`,
+      reason:
+        drillSlug === 'swing-high-low'
+          ? 'No 3-bar Swing High/Low at that candle — center wick must be strictly higher than both neighbors (High) or lower than both neighbors (Low).'
+          : `No qualifying ${meta.title} at that candle/price. Use "1 Example" or X-Ray [X] to inspect.`,
     };
   }
 
   const { pat, iou, dist, overshoot } = best;
 
   if (pat.kind === 'box') {
-    if ((iou >= 0.65 && overshoot <= 0.15) || dist <= Math.max(0.15 * atr, 2)) {
+    if (iou >= 0.65 && overshoot <= 0.2) {
       return {
         status: 'EXACT_MATCH',
         matchedId: pat.id,
-        reason: `Exact match: ${pat.detail}`,
+        reason: `✓ Valid ${meta.title} · ${pat.detail} (${formatEpochInTz(pat.startEpoch, 'ET')} ET)`,
       };
     }
-    if (iou >= 0.2 || dist <= Math.max(0.5 * atr, visibleRange * 0.08)) {
+    if (iou >= 0.25) {
       const edgeHint =
         userMaxP > pat.high + 0.5 && userMinP < pat.low - 0.5
           ? 'Tighten both top and bottom edges to the exact inner wicks.'
@@ -1228,23 +1433,15 @@ export function gradeUserDrawing(
         status: 'CLOSE_EDGES',
         matchedId: pat.id,
         reason: edgeHint,
-        snapTarget: {
-          startEpoch: pat.startEpoch,
-          endEpoch: pat.endEpoch,
-          high: pat.high,
-          low: pat.low,
-          price: pat.price,
-        },
+        snapTarget: { startEpoch: pat.startEpoch, endEpoch: pat.endEpoch, high: pat.high, low: pat.low, price: pat.price },
       };
     }
   } else {
-    const exactTol = Math.max(0.15 * atr, visibleRange * 0.025);
-    const closeTol = Math.max(0.35 * atr, visibleRange * 0.08);
     if (dist <= exactTol) {
       return {
         status: 'EXACT_MATCH',
         matchedId: pat.id,
-        reason: `Exact match: ${pat.detail}`,
+        reason: `✓ Valid ${meta.title} · ${pat.detail} (${formatEpochInTz(pat.startEpoch, 'ET')} ET)`,
       };
     }
     if (dist <= closeTol) {
@@ -1252,13 +1449,7 @@ export function gradeUserDrawing(
         status: 'CLOSE_EDGES',
         matchedId: pat.id,
         reason: `Close to ${pat.label} — snap to ${pat.price.toFixed(2)}.`,
-        snapTarget: {
-          startEpoch: pat.startEpoch,
-          endEpoch: pat.endEpoch,
-          high: pat.high,
-          low: pat.low,
-          price: pat.price,
-        },
+        snapTarget: { startEpoch: pat.startEpoch, endEpoch: pat.endEpoch, high: pat.high, low: pat.low, price: pat.price },
       };
     }
   }
@@ -1267,6 +1458,60 @@ export function gradeUserDrawing(
     status: 'MISSING_PREREQUISITE',
     reason: `No qualifying ${meta.title} target at that price. Use "Show 1 Example" or check the Lesson Guide.`,
   };
+}
+
+function lowerBoundEpoch(bars: readonly OhlcvBar[], epoch: number): number {
+  let lo = 0;
+  let hi = bars.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (bars[mid].time < epoch) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+/**
+ * Universal whole-chart on-the-fly grading: extracts the local context window
+ * `[startBarIdx - 50 .. endBarIdx + 15]` around the user's drawing timestamps from
+ * the full continuous chart bars, runs the active concept's detector, and grades immediately.
+ */
+export function evaluateDrawingOnChart(
+  rawSlug: string,
+  drawing: DrawingObject,
+  fullBars: readonly OhlcvBar[],
+  tfMins = 5,
+): GradeFeedback {
+  const drillSlug = resolveDrillSlug(rawSlug);
+  const meta = getDrillMeta(drillSlug);
+
+  if (!fullBars.length) {
+    return {
+      status: 'MISSING_PREREQUISITE',
+      reason: 'Chart candles are still loading.',
+    };
+  }
+  if (!drawing.points.length) {
+    return {
+      status: 'MISSING_PREREQUISITE',
+      reason: 'Place a drawing on the chart to grade against the drill rules.',
+    };
+  }
+
+  const minE = Math.min(...drawing.points.map((p) => p.epoch));
+  const maxE = Math.max(...drawing.points.map((p) => p.epoch));
+  const startBarIdx = lowerBoundEpoch(fullBars, minE);
+  const endBarIdx = lowerBoundEpoch(fullBars, maxE);
+  const sliceStart = Math.max(0, startBarIdx - 120);
+  const sliceEnd = Math.min(fullBars.length, endBarIdx + 120);
+  const localBars = fullBars.slice(sliceStart, sliceEnd);
+
+  if (meta.isTrapDrill) {
+    return gradeUserDrawing(drillSlug, drawing, [], localBars);
+  }
+
+  const localDetected = detectPatternsForDrill(drillSlug, localBars, tfMins);
+  return gradeUserDrawing(drillSlug, drawing, localDetected, localBars);
 }
 
 export function buildXrayOverlays(

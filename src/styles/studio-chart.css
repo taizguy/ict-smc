@@ -1,4 +1,17 @@
 /* Scoped Alltra-grade Studio Chart Shell (pure light theme, zero global bleed) */
+#practice-workspace,
+.chartlab-hub {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.chartlab-hub:has(#practice-workspace) .chartlab-hub-hero {
+  display: none !important;
+}
+
 .studio-shell {
   position: relative;
   display: flex;
@@ -46,12 +59,27 @@
   font-family: inherit;
 }
 
-.studio-shell button {
-  color: #334155;
+.studio-shell,
+.studio-shell button,
+.studio-shell input,
+.studio-shell select,
+.studio-shell textarea,
+.studio-shell svg,
+.studio-portal-popover,
+.studio-portal-popover button,
+.studio-portal-popover input,
+.studio-portal-popover select,
+.studio-portal-popover svg {
+  color: #0f172a !important;
+}
+
+.studio-shell input::placeholder,
+.studio-shell textarea::placeholder {
+  color: #64748b !important;
 }
 
 .studio-shell button:hover:not(:disabled) {
-  color: #0f172a;
+  color: #0f172a !important;
 }
 
 .studio-shell select,
@@ -62,15 +90,15 @@
 .studio-portal-popover input[type='text'],
 .studio-portal-popover input[type='number'],
 .studio-portal-popover input[type='date'] {
-  background: #ffffff;
-  color: #0f172a;
+  background: #ffffff !important;
+  color: #0f172a !important;
   border: 1px solid #cbd5e1;
 }
 
 .studio-shell option,
 .studio-portal-popover option {
-  background: #ffffff;
-  color: #0f172a;
+  background: #ffffff !important;
+  color: #0f172a !important;
 }
 
 .studio-shell a {
@@ -79,7 +107,6 @@
 
 .studio-shell svg,
 .studio-portal-popover svg {
-  color: currentColor;
   flex-shrink: 0;
 }
 
@@ -88,21 +115,20 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Tier 1 Header (46px) */
+/* Tier 1 Header (46px, wraps cleanly on <= 1280px) */
 .studio-header {
-  height: 46px;
-  flex: 0 0 46px;
+  min-height: 46px;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 0 10px;
+  gap: 6px;
+  padding: 4px 10px;
   min-width: 0;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   background: #ffffff;
   border-bottom: 1px solid #e2e8f0;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: hidden;
 }
 
 .studio-header-left,
@@ -210,10 +236,34 @@
 }
 
 .studio-shell .studio-btn.is-active,
-.studio-portal-popover .studio-btn.is-active {
-  background: #eff6ff;
-  color: #2563eb;
-  border-color: #bfdbfe;
+.studio-portal-popover .studio-btn.is-active,
+.studio-shell .studio-btn-primary {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-color: #2563eb !important;
+}
+
+.studio-shell .studio-btn.is-active svg,
+.studio-portal-popover .studio-btn.is-active svg,
+.studio-shell .studio-btn-primary svg {
+  color: #ffffff !important;
+}
+
+.studio-shell .studio-btn-buy {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  border-color: #16a34a !important;
+}
+
+.studio-shell .studio-btn-sell {
+  background: #111827 !important;
+  color: #ffffff !important;
+  border-color: #111827 !important;
+}
+
+.studio-shell .studio-btn-buy svg,
+.studio-shell .studio-btn-sell svg {
+  color: #ffffff !important;
 }
 
 /* Tier 2 Chart Toolbar (42px) */
@@ -287,8 +337,8 @@
 
 .studio-shell .studio-tf-btn[aria-pressed='true'],
 .studio-portal-popover .studio-tf-btn[aria-pressed='true'] {
-  background: #0f172a;
-  color: #ffffff;
+  background: #2563eb !important;
+  color: #ffffff !important;
 }
 
 .studio-shell .studio-icon-btn,

@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Check, CheckCircle2, Clock, Copy, Layers, Play, RotateCcw, ShieldAlert, Sparkles } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { BookOpen, Check, Clock, Copy, Layers, Play, RotateCcw, ShieldAlert, Sparkles } from 'lucide-react';
 import { useTranslation } from '../../i18n/TranslationProvider';
 import {
   loadNdxManifest,
@@ -12,6 +12,7 @@ import {
   formatEpochInTz,
   getActiveMacro,
   getActiveSessions,
+  getNyDateIso,
   getNyMinutesOfDay,
   ICT_MACRO_WINDOWS,
   INDICES_SESSION_WINDOWS,
@@ -46,6 +47,21 @@ const CONTRACT_SPECS = {
   MNQ: { label: 'MNQ ($2/pt · $1.20 RT)', pointValue: 2, roundTurnFee: 1.2 },
 } as const;
 
+type KillzoneJumpId = 'asia' | 'london' | 'ny-am' | 'ny-sb-am';
+
+const KILLZONE_JUMP_WINDOWS: readonly {
+  id: KillzoneJumpId;
+  label: string;
+  startMin: number;
+  endMin: number;
+  color: string;
+}[] = [
+  { id: 'asia', label: 'Asia 20:00–00:00', startMin: 20 * 60, endMin: 24 * 60, color: '#7c3aed' },
+  { id: 'london', label: 'London 02:00–05:00', startMin: 2 * 60, endMin: 5 * 60, color: '#2563eb' },
+  { id: 'ny-am', label: 'NY AM 08:30–11:00', startMin: 8 * 60 + 30, endMin: 11 * 60, color: '#0891b2' },
+  { id: 'ny-sb-am', label: 'Silver Bullet 10:00–11:00', startMin: 10 * 60, endMin: 11 * 60, color: '#16a34a' },
+];
+
 export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
   initialTab = 'ote-calculator',
   selectedCaseId,
@@ -62,12 +78,14 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
   const [revealed, setRevealed] = useState(false);
   const [orPlotted, setOrPlotted] = useState(false);
   const [oteProjected, setOteProjected] = useState(false);
-  const [dolEdited, setDolEdited] = useState(false);
-  const [activeStep, setActiveStep] = useState<1 | 2 | 3 | 4>(1);
+  const [sdProjected, setSdProjected] = useState(false);
+  const [activeKillzoneId, setActiveKillzoneId] = useState<KillzoneJumpId | null>(null);
   const [drawings, setDrawings] = useState<DrawingObject[]>([]);
   const [projectedOverlays, setProjectedOverlays] = useState<ChartOverlay[]>([]);
   const [nowEpoch, setNowEpoch] = useState<number>(() => Math.floor(Date.now() / 1000));
   const [copiedPlan, setCopiedPlan] = useState(false);
+  const activeModRef = useRef<DeliveryModuleId>(activeMod);
+  activeModRef.current = activeMod;
 
   // OTE & Risk state
   const [oteDir, setOteDir] = useState<'bull' | 'bear'>('bull');
@@ -85,6 +103,23 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
   useEffect(() => {
     setActiveMod(resolveDeliveryModuleId(initialTab));
   }, [initialTab]);
+
+  // Auto-configure chart timeframe and reset transient overlays on module switch
+  useEffect(() => {
+    setProjectedOverlays([]);
+    setActiveKillzoneId(null);
+    setRevealed(false);
+    setOrPlotted(false);
+    setOteProjected(false);
+    setSdProjected(false);
+    if (activeMod === 'bias-profiles') {
+      setTf('1d');
+    } else if (activeMod === 'opening-range-gaps' || activeMod === 'ote-calculator') {
+      setTf('5m');
+    } else {
+      setTf((cur) => (cur === '1h' || cur === '4h' || cur === '1d' ? '5m' : cur));
+    }
+  }, [activeMod]);
 
   // Live NY ET / PKT clock ticker
   useEffect(() => {
@@ -129,9 +164,15 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
     let alive = true;
     setRevealed(false);
     setOrPlotted(false);
+    setOteProjected(false);
+    setSdProjected(false);
     loadNdxSession(sessionDate, tf)
       .then((loaded) => {
         if (!alive) return;
+        if (activeModRef.current === 'bias-profiles' && tf === '1d' && loaded.length < 5) {
+          setTf('4h');
+          return;
+        }
         setAllBars(loaded);
         if (loaded.length) {
           let hi = -Infinity;
@@ -154,10 +195,17 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
   const planCutoffIdx = useMemo(() => {
     if (!allBars.length) return 0;
     if (!isIntraday) return allBars.length;
-    const at1000 = allBars.findIndex((b) => getNyMinutesOfDay(b.time) >= 10 * 60);
+    const at1000 = allBars.findIndex(
+      (b) => getNyDateIso(b.time) === sessionDate && getNyMinutesOfDay(b.time) >= 10 * 60,
+    );
     if (at1000 >= 12) return at1000;
-    return Math.min(allBars.length, Math.max(15, Math.floor(allBars.length * 0.55)));
-  }, [allBars, isIntraday]);
+    const intraday1000 = allBars.findIndex((b) => {
+      const m = getNyMinutesOfDay(b.time);
+      return m >= 10 * 60 && m < 16 * 60;
+    });
+    if (intraday1000 >= 12) return intraday1000;
+    return Math.min(allBars.length, Math.max(15, Math.floor(allBars.length * 0.72)));
+  }, [allBars, isIntraday, sessionDate]);
 
   const revealLimitIdx = useMemo(() => {
     if (!allBars.length) return 0;
@@ -169,8 +217,34 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
   const bars = useMemo(() => {
     if (!allBars.length) return [];
     if (!isIntraday) return allBars;
+    if (activeMod === 'killzones-clock' && activeKillzoneId) {
+      const kz = KILLZONE_JUMP_WINDOWS.find((w) => w.id === activeKillzoneId);
+      if (kz) {
+        const matchIndices: number[] = [];
+        for (let i = 0; i < allBars.length; i++) {
+          const b = allBars[i];
+          const m = getNyMinutesOfDay(b.time);
+          if (kz.id === 'asia') {
+            if (m >= kz.startMin && m < kz.endMin) matchIndices.push(i);
+          } else if (getNyDateIso(b.time) === sessionDate && m >= kz.startMin && m < kz.endMin) {
+            matchIndices.push(i);
+          }
+        }
+        if (!matchIndices.length && kz.id !== 'asia') {
+          for (let i = 0; i < allBars.length; i++) {
+            const m = getNyMinutesOfDay(allBars[i].time);
+            if (m >= kz.startMin && m < kz.endMin) matchIndices.push(i);
+          }
+        }
+        if (matchIndices.length) {
+          const firstIdx = matchIndices[0];
+          const lastIdx = matchIndices[matchIndices.length - 1];
+          return allBars.slice(Math.max(0, firstIdx - 8), Math.min(allBars.length, lastIdx + 12));
+        }
+      }
+    }
     return allBars.slice(0, revealed ? revealLimitIdx : planCutoffIdx);
-  }, [allBars, isIntraday, revealed, revealLimitIdx, planCutoffIdx]);
+  }, [allBars, isIntraday, activeMod, activeKillzoneId, sessionDate, revealed, revealLimitIdx, planCutoffIdx]);
 
   // Auto-sync OTE anchors to latest Fib drawing on canvas
   useEffect(() => {
@@ -334,6 +408,7 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
 
   const projectSdRays = (dir: 'bull' | 'bear') => {
     if (!judasRange) return;
+    setSdProjected(true);
     const mults = [1.0, 1.5, 2.0, 2.5, 4.0];
     setProjectedOverlays(
       mults.map((m) => {
@@ -354,9 +429,132 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
   const hasRect = drawings.some((d) => d.tool === 'rect' || d.tool === 'pdarray');
   const hasFib = drawings.some((d) => d.tool === 'fib');
 
-  const step1Done = htfBias !== 'Neutral' && (hasHline || dolEdited);
-  const step2Done = orPlotted || hasRect;
-  const step3Done = hasFib || hasRect || oteProjected;
+  const moduleOverlays = useMemo<ChartOverlay[]>(() => {
+    if (!bars.length) return [];
+    if (activeMod === 'killzones-clock' && activeKillzoneId) {
+      const kz = KILLZONE_JUMP_WINDOWS.find((w) => w.id === activeKillzoneId);
+      if (!kz) return [];
+      const kzBars = bars.filter((b) => {
+        const m = getNyMinutesOfDay(b.time);
+        if (kz.id === 'asia') return m >= kz.startMin && m < kz.endMin;
+        return (getNyDateIso(b.time) === sessionDate || bars.length < 100) && m >= kz.startMin && m < kz.endMin;
+      });
+      if (!kzBars.length) return [];
+      let hi = -Infinity;
+      let lo = Infinity;
+      for (const b of kzBars) {
+        if (b.high > hi) hi = b.high;
+        if (b.low < lo) lo = b.low;
+      }
+      return [
+        {
+          id: `kz_box_${kz.id}`,
+          kind: 'box',
+          startEpoch: kzBars[0].time,
+          endEpoch: kzBars[kzBars.length - 1].time,
+          high: hi,
+          low: lo,
+          color: kz.color,
+          dashed: true,
+          opacity: 0.9,
+          label: kz.label,
+        },
+      ];
+    }
+    if (activeMod === 'judas-planner') {
+      const asiaBars = bars.filter((b) => getNyMinutesOfDay(b.time) >= 20 * 60);
+      const sample = asiaBars.length >= 4 ? asiaBars : bars.slice(0, Math.min(30, bars.length));
+      if (!sample.length) return [];
+      let hi = -Infinity;
+      let lo = Infinity;
+      for (const b of sample) {
+        if (b.high > hi) hi = b.high;
+        if (b.low < lo) lo = b.low;
+      }
+      return [
+        {
+          id: 'judas_asia_range',
+          kind: 'box',
+          startEpoch: sample[0].time,
+          endEpoch: sample[sample.length - 1].time,
+          high: hi,
+          low: lo,
+          color: '#7c3aed',
+          dashed: true,
+          showMidline: true,
+          label: asiaBars.length >= 4 ? 'Asia Range (20:00–00:00 ET)' : 'Initial Session Range',
+        },
+      ];
+    }
+    if (activeMod === 'pd-dealing-range' && pdClassification) {
+      return [
+        {
+          id: 'pd_dr_high',
+          kind: 'hline',
+          price: pdClassification.high,
+          label: `Dealing Range High (${pdClassification.high.toFixed(2)})`,
+          color: '#dc2626',
+          dashed: false,
+        },
+        {
+          id: 'pd_dr_eq',
+          kind: 'hline',
+          price: pdClassification.eq,
+          label: `50% Equilibrium (${pdClassification.eq.toFixed(2)})`,
+          color: '#64748b',
+          dashed: true,
+        },
+        {
+          id: 'pd_dr_low',
+          kind: 'hline',
+          price: pdClassification.low,
+          label: `Dealing Range Low (${pdClassification.low.toFixed(2)})`,
+          color: '#16a34a',
+          dashed: false,
+        },
+      ];
+    }
+    return [];
+  }, [activeMod, activeKillzoneId, bars, sessionDate, pdClassification]);
+
+  const combinedOverlays = useMemo(
+    () => [...moduleOverlays, ...projectedOverlays],
+    [moduleOverlays, projectedOverlays],
+  );
+
+  const taskDone = useMemo(() => {
+    switch (activeMod) {
+      case 'bias-profiles':
+        return hasHline;
+      case 'killzones-clock':
+        return activeKillzoneId !== null && hasHline;
+      case 'opening-range-gaps':
+        return (orPlotted || hasRect) && revealed;
+      case 'ote-calculator':
+        return hasFib || oteProjected;
+      case 'judas-planner':
+        return sdProjected || hasRect;
+      case 'pd-dealing-range':
+        return hasRect;
+    }
+  }, [activeMod, hasHline, activeKillzoneId, orPlotted, hasRect, revealed, hasFib, oteProjected, sdProjected]);
+
+  const taskInstruction = useMemo(() => {
+    switch (activeMod) {
+      case 'bias-profiles':
+        return 'Pick Bullish/Bearish Bias in the dock, then press [Alt+H] to mark your Draw on Liquidity (PDH/PDL) on the chart.';
+      case 'killzones-clock':
+        return 'Click a Killzone window to jump there, then press [Alt+H] to mark its High & Low.';
+      case 'opening-range-gaps':
+        return 'Click Plot 09:30–10:00 OR (or draw Box [R]) to project High / 50% / Low, then click Reveal Next 2 Hours.';
+      case 'ote-calculator':
+        return 'Press [F] and drag from Swing Low to Swing High to live-sync 0.62 / 0.705 / 0.79 OTE & MNQ contracts—or click Plot Example OTE.';
+      case 'judas-planner':
+        return 'Click Project Bull SD or Project Bear SD (or draw your own Judas Box [R]) to plot -1.0× to -4.0× targets on the candles.';
+      case 'pd-dealing-range':
+        return 'Draw a Box [R] on a Discount PD Array (below 50% EQ) — the dock immediately grades Discount vs. Premium.';
+    }
+  }, [activeMod]);
 
   const revealOutcome = useMemo(() => {
     if (!revealed || !isIntraday || revealLimitIdx <= planCutoffIdx) return null;
@@ -378,73 +576,98 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
         alignItems: 'center',
         justifyContent: 'space-between',
         gap: 8,
-        padding: '5px 12px',
+        padding: '6px 12px',
         background: '#f8fafc',
         borderBottom: '1px solid #e2e8f0',
-        fontSize: 11.5,
+        fontSize: 12,
         color: '#0f172a',
         flexWrap: 'wrap',
+        width: '100%',
+        maxWidth: '100%',
+        boxSizing: 'border-box',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-        <button
-          type="button"
-          className={`studio-btn${activeStep === 1 ? ' is-active' : ''}`}
-          style={{ height: 26, fontSize: 11, gap: 4 }}
-          onClick={() => {
-            setActiveStep(1);
-            setActiveMod('bias-profiles');
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', minWidth: 0, flex: 1 }}>
+        <span
+          style={{
+            fontSize: 11,
+            fontWeight: 700,
+            padding: '2px 7px',
+            borderRadius: 5,
+            background: '#eff6ff',
+            color: '#1d4ed8',
+            whiteSpace: 'nowrap',
           }}
         >
-          {step1Done && <CheckCircle2 size={12} color="#16a34a" />}
-          <span>1. Bias &amp; DOL ({htfBias})</span>
-        </button>
+          {activeGuide.shortLabel}
+        </span>
+        <span style={{ fontWeight: 500, color: '#0f172a', minWidth: 0 }}>{taskInstruction}</span>
 
-        <button
-          type="button"
-          className={`studio-btn${activeStep === 2 ? ' is-active' : ''}`}
-          style={{ height: 26, fontSize: 11, gap: 4 }}
-          onClick={() => {
-            setActiveStep(2);
-            setActiveMod('opening-range-gaps');
-            if (!isIntraday) setTf('5m');
-          }}
-        >
-          {step2Done && <CheckCircle2 size={12} color="#16a34a" />}
-          <span>2. Session &amp; OR</span>
-        </button>
+        {activeMod === 'killzones-clock' && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
+            {KILLZONE_JUMP_WINDOWS.map((kz) => (
+              <button
+                key={kz.id}
+                type="button"
+                className={`studio-btn studio-num${activeKillzoneId === kz.id ? ' is-active' : ''}`}
+                style={{ height: 24, fontSize: 11, padding: '0 7px' }}
+                onClick={() => {
+                  setActiveKillzoneId(kz.id);
+                  if (!isIntraday) setTf('5m');
+                }}
+              >
+                {kz.label}
+              </button>
+            ))}
+          </div>
+        )}
 
-        {openingRange && (
+        {activeMod === 'opening-range-gaps' && openingRange && (
           <button
             type="button"
-            className="studio-btn"
-            style={{ height: 26, fontSize: 11 }}
-            onClick={() => {
-              setActiveStep(2);
-              projectOrRays();
-            }}
+            className={`studio-btn${orPlotted ? ' is-active' : ''}`}
+            style={{ height: 24, fontSize: 11 }}
+            onClick={projectOrRays}
           >
-            Auto-Plot 09:30 OR
+            Plot 09:30–10:00 OR
           </button>
         )}
 
-        <button
-          type="button"
-          className={`studio-btn${activeStep === 3 ? ' is-active' : ''}`}
-          style={{ height: 26, fontSize: 11, gap: 4 }}
-          onClick={() => {
-            setActiveStep(3);
-            setActiveMod('ote-calculator');
-          }}
-        >
-          {step3Done && <CheckCircle2 size={12} color="#16a34a" />}
-          <span className="studio-num">
-            3. OTE {oteCalc.ote705.toFixed(0)} · {oteCalc.contracts} {contractSym}
-          </span>
-        </button>
+        {activeMod === 'ote-calculator' && (
+          <button
+            type="button"
+            className={`studio-btn${oteProjected ? ' is-active' : ''}`}
+            style={{ height: 24, fontSize: 11 }}
+            onClick={projectOteRays}
+          >
+            <Sparkles size={11} />
+            Plot Example OTE
+          </button>
+        )}
+
+        {activeMod === 'judas-planner' && judasRange && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="studio-btn is-active"
+              style={{ height: 24, fontSize: 11 }}
+              onClick={() => projectSdRays('bull')}
+            >
+              Project Bull SD
+            </button>
+            <button
+              type="button"
+              className="studio-btn"
+              style={{ height: 24, fontSize: 11 }}
+              onClick={() => projectSdRays('bear')}
+            >
+              Project Bear SD
+            </button>
+          </div>
+        )}
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', flexShrink: 0 }}>
         {revealOutcome && (
           <span
             className="studio-num"
@@ -461,19 +684,34 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
             {revealOutcome.dolReached ? `${revealOutcome.targetLabel} Reached` : `${revealOutcome.targetLabel} Unreached`}
           </span>
         )}
-        {isIntraday && allBars.length > planCutoffIdx && (
+        {isIntraday && allBars.length > planCutoffIdx && activeMod !== 'killzones-clock' && (
           <button
             type="button"
             className={`studio-btn${revealed ? '' : ' is-active'}`}
-            style={{ height: 26, fontSize: 11 }}
-            onClick={() => {
-              setActiveStep(4);
-              setRevealed((v) => !v);
-            }}
+            style={{ height: 24, fontSize: 11 }}
+            onClick={() => setRevealed((v) => !v)}
           >
-            {revealed ? <RotateCcw size={12} /> : <Play size={12} />}
+            {revealed ? <RotateCcw size={11} /> : <Play size={11} />}
             {revealed ? 'Reset Plan View' : 'Reveal Next 2 Hours'}
           </button>
+        )}
+        {taskDone && (
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 3,
+              padding: '2px 8px',
+              borderRadius: 999,
+              fontSize: 11,
+              fontWeight: 700,
+              background: '#dcfce7',
+              color: '#15803d',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            ✓ Done
+          </span>
         )}
       </div>
     </div>
@@ -611,12 +849,32 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
       {activeMod === 'killzones-clock' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <div style={{ fontWeight: 600 }}>Indices Sessions (NDX100 / NQ)</div>
-          {INDICES_SESSION_WINDOWS.map((w) => (
-            <div key={w.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 6px', background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 5 }}>
-              <span>{w.label}</span>
-              <span className="studio-num" style={{ fontWeight: 600 }}>{w.startEt}–{w.endEt} ET</span>
-            </div>
-          ))}
+          {INDICES_SESSION_WINDOWS.map((w) => {
+            const jumpMatch = KILLZONE_JUMP_WINDOWS.find((k) => k.id === w.id);
+            if (jumpMatch) {
+              return (
+                <button
+                  key={w.id}
+                  type="button"
+                  className={`studio-btn${activeKillzoneId === jumpMatch.id ? ' is-active' : ''}`}
+                  style={{ display: 'flex', justifyContent: 'space-between', width: '100%', padding: '4px 8px', fontSize: 11.5 }}
+                  onClick={() => {
+                    setActiveKillzoneId(jumpMatch.id);
+                    if (!isIntraday) setTf('5m');
+                  }}
+                >
+                  <span>{w.label}</span>
+                  <span className="studio-num" style={{ fontWeight: 600 }}>{w.startEt}–{w.endEt} ET</span>
+                </button>
+              );
+            }
+            return (
+              <div key={w.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 6px', background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 5 }}>
+                <span>{w.label}</span>
+                <span className="studio-num" style={{ fontWeight: 600 }}>{w.startEt}–{w.endEt} ET</span>
+              </div>
+            );
+          })}
           <div style={{ fontWeight: 600, marginTop: 4 }}>20-Min ICT Macro Windows</div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
             {ICT_MACRO_WINDOWS.map((m) => (
@@ -660,7 +918,7 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
             <span>1R / 2R / 3R</span><span>{oteCalc.tp1.toFixed(0)} / {oteCalc.tp2.toFixed(0)} / {oteCalc.tp3.toFixed(0)}</span>
           </div>
           <button type="button" className="studio-btn is-active" style={{ justifyContent: 'center' }} onClick={projectOteRays}>
-            <Sparkles size={13} /> Project OTE Levels on Chart
+            <Sparkles size={13} /> Plot Example OTE
           </button>
         </div>
       )}
@@ -724,10 +982,7 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
             <input
               type="text"
               value={dolTarget}
-              onChange={(e) => {
-                setDolTarget(e.target.value);
-                setDolEdited(true);
-              }}
+              onChange={(e) => setDolTarget(e.target.value)}
               style={{ width: '100%', padding: 5, border: '1px solid #cbd5e1', borderRadius: 5, background: '#ffffff' }}
             />
           </label>
@@ -809,7 +1064,7 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
       sessionDateIso={sessionDate}
       onSessionDateChange={setSessionDate}
       bars={bars}
-      overlays={projectedOverlays}
+      overlays={combinedOverlays}
       drawings={drawings}
       onDrawingCreated={(d) => setDrawings((prev) => [...prev, d])}
       onDrawingUpdated={(d) => setDrawings((prev) => prev.map((x) => (x.id === d.id ? d : x)))}

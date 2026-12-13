@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -26,7 +26,7 @@ import {
   type NdxTimeframe,
   type OhlcvBar,
 } from '../../data/marketData/ndx100Store';
-import { getNyMinutesOfDay } from '../../data/marketData/sessionWindows';
+import { getNyDateIso, getNyMinutesOfDay } from '../../data/marketData/sessionWindows';
 import {
   BACKTEST_PLAYBOOKS,
   getPlaybookGuide,
@@ -109,6 +109,21 @@ function loadSavedJournal(): ClosedTrade[] {
   }
 }
 
+function findReplayIndexForEtMinutes(
+  bars: OhlcvBar[],
+  sessionDate: string,
+  targetMinEt: number,
+): number {
+  if (!bars.length) return 15;
+  const onDate = bars.findIndex(
+    (b) => getNyDateIso(b.time) === sessionDate && getNyMinutesOfDay(b.time) >= targetMinEt,
+  );
+  if (onDate >= 0) return Math.min(bars.length, Math.max(10, onDate + 1));
+  const anyDay = bars.findIndex((b) => getNyMinutesOfDay(b.time) >= targetMinEt);
+  if (anyDay >= 0) return Math.min(bars.length, Math.max(10, anyDay + 1));
+  return Math.min(bars.length, Math.max(20, Math.floor(bars.length * 0.35)));
+}
+
 const EVAL_START_BALANCE = 50000;
 const EVAL_TRAIL_OFFSET = 2000;
 const CONTRACT_SPECS = {
@@ -121,10 +136,9 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 }) => {
   const { href } = useTranslation();
 
-  const [playbookId, setPlaybookId] = useState<BacktestPlaybookId>(() =>
-    resolvePlaybookId(initialPresetSlug),
-  );
-  const [tf, setTf] = useState<NdxTimeframe>('5m');
+  const initialPlaybookId = resolvePlaybookId(initialPresetSlug);
+  const [playbookId, setPlaybookId] = useState<BacktestPlaybookId>(initialPlaybookId);
+  const [tf, setTf] = useState<NdxTimeframe>(() => getPlaybookGuide(initialPlaybookId).defaultTf);
   const [sessionDate, setSessionDate] = useState<string>('');
   const [manifest, setManifest] = useState<NdxManifest | null>(null);
   const [allBars, setAllBars] = useState<OhlcvBar[]>([]);
@@ -143,7 +157,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   const [replayMode, setReplayMode] = useState<'free' | 'prop'>('prop');
   const [oneTradePerSession, setOneTradePerSession] = useState<boolean>(false);
   const [sessionOutcome, setSessionOutcome] = useState<{ kind: 'win' | 'loss'; pnl: number } | null>(null);
-  const [checklistOpen, setChecklistOpen] = useState<boolean>(false);
+  const [checklistOpen, setChecklistOpen] = useState<boolean>(true);
   const [checklistState, setChecklistState] = useState<boolean[]>([false, false, false]);
   const [pendingOrder, setPendingOrder] = useState<PendingOrder | null>(null);
   const [openTrade, setOpenTrade] = useState<OpenTrade | null>(null);
@@ -151,9 +165,34 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   const [peakBalance, setPeakBalance] = useState<number>(EVAL_START_BALANCE);
   const [drawings, setDrawings] = useState<DrawingObject[]>([]);
 
+  const activeGuide = useMemo(() => getPlaybookGuide(playbookId), [playbookId]);
+  const startMinEtRef = useRef<number>(activeGuide.startMinEt);
+  startMinEtRef.current = activeGuide.startMinEt;
+
+  const handleSelectPlaybook = useCallback(
+    (nextId: BacktestPlaybookId) => {
+      const nextGuide = getPlaybookGuide(nextId);
+      setPlaybookId(nextId);
+      setChecklistState([false, false, false]);
+      setIsPlaying(false);
+      startMinEtRef.current = nextGuide.startMinEt;
+      if (nextGuide.defaultTf !== tf) {
+        setTf(nextGuide.defaultTf);
+      } else if (allBars.length > 0) {
+        setReplayIdx(findReplayIndexForEtMinutes(allBars, sessionDate, nextGuide.startMinEt));
+      }
+    },
+    [tf, allBars, sessionDate],
+  );
+
   useEffect(() => {
-    setPlaybookId(resolvePlaybookId(initialPresetSlug));
+    const resolved = resolvePlaybookId(initialPresetSlug);
+    const guide = getPlaybookGuide(resolved);
+    setPlaybookId(resolved);
     setChecklistState([false, false, false]);
+    setIsPlaying(false);
+    startMinEtRef.current = guide.startMinEt;
+    setTf(guide.defaultTf);
   }, [initialPresetSlug]);
 
   useEffect(() => {
@@ -192,8 +231,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       .then((bars) => {
         if (!alive) return;
         setAllBars(bars);
-        const startAt = Math.min(bars.length, Math.max(20, Math.floor(bars.length * 0.35)));
-        setReplayIdx(startAt);
+        setReplayIdx(findReplayIndexForEtMinutes(bars, sessionDate, startMinEtRef.current));
       })
       .catch(() => {});
     return () => {
@@ -636,14 +674,34 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     );
   };
 
-  const activeGuide = useMemo(() => getPlaybookGuide(playbookId), [playbookId]);
+  const topBannerSlot = (
+    <div
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 8,
+        padding: '6px 12px',
+        background: '#f8fafc',
+        borderBottom: '1px solid #e2e8f0',
+        fontSize: 12,
+        color: '#0f172a',
+        width: '100%',
+        maxWidth: '100%',
+        boxSizing: 'border-box',
+      }}
+    >
+      <span style={{ fontWeight: 600, minWidth: 0 }}>{activeGuide.missionBarText}</span>
+    </div>
+  );
 
   const headerMetricsSlot = (
     <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'nowrap' }}>
       <select
         aria-label="Select Execution Playbook"
         value={playbookId}
-        onChange={(e) => setPlaybookId(e.target.value as BacktestPlaybookId)}
+        onChange={(e) => handleSelectPlaybook(e.target.value as BacktestPlaybookId)}
         style={{
           height: 28,
           fontSize: 12,
@@ -662,6 +720,22 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           </option>
         ))}
       </select>
+
+      <a
+        href={href(`/tools/chartlab/?storyboard=${activeGuide.storyboardId}`)}
+        className="studio-btn"
+        style={{
+          height: 28,
+          fontSize: 11.5,
+          textDecoration: 'none',
+          color: '#2563eb',
+          whiteSpace: 'nowrap',
+          flexShrink: 0,
+        }}
+        title={`Watch a 5-step ${activeGuide.shortLabel} example in Chart Lab`}
+      >
+        Watch 1 Example →
+      </a>
 
       <span className="studio-num" style={{ fontSize: 11.5, padding: '2px 7px', borderRadius: 5, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
         BAL <strong>${balance.toFixed(0)}</strong>
@@ -895,18 +969,18 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           <div style={{ display: 'flex', gap: 6 }}>
             <button
               type="button"
-              className="studio-btn"
+              className="studio-btn studio-btn-buy"
               disabled={!currentBar || wholeContracts <= 0 || sessionLocked}
-              style={{ flex: 1, justifyContent: 'center', background: '#16a34a', color: '#ffffff', borderColor: '#16a34a' }}
+              style={{ flex: 1, justifyContent: 'center' }}
               onClick={() => openMarketOrder('LONG')}
             >
               <ArrowUpRight size={14} /> Buy Market
             </button>
             <button
               type="button"
-              className="studio-btn"
+              className="studio-btn studio-btn-sell"
               disabled={!currentBar || wholeContracts <= 0 || sessionLocked}
-              style={{ flex: 1, justifyContent: 'center', background: '#111827', color: '#ffffff', borderColor: '#111827' }}
+              style={{ flex: 1, justifyContent: 'center' }}
               onClick={() => openMarketOrder('SHORT')}
             >
               <ArrowDownRight size={14} /> Sell Market
@@ -1189,6 +1263,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       }}
       guideTitle="Playbook Guide"
       guideContent={guideContent}
+      topBannerSlot={topBannerSlot}
       headerMetricsSlot={headerMetricsSlot}
       headerActionSlot={headerActionSlot}
       replayControlsSlot={replayControlsSlot}

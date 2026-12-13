@@ -94,7 +94,7 @@ const TOOL_GROUPS: readonly ToolGroup[] = [
       { id: 'trend', label: 'Trend Line', icon: TrendingUp, shortcut: 'Alt+T' },
       { id: 'arrow', label: 'Arrow', icon: ArrowUpRight },
       { id: 'extline', label: 'Extended Line', icon: MoveRight },
-      { id: 'ray', label: 'Ray', icon: GitCommitHorizontal },
+      { id: 'ray', label: 'Horizontal Ray', icon: GitCommitHorizontal },
       { id: 'hline', label: 'Horizontal Line', icon: Minus, shortcut: 'Alt+H' },
       { id: 'vline', label: 'Vertical Line', icon: SlidersHorizontal, shortcut: 'Alt+V' },
       { id: 'crossline', label: 'Cross Line', icon: Plus },
@@ -183,11 +183,28 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   defaultHideDrawings = false,
   onBracketUpdated,
   canvasContextMenuItems,
+  onVisibleRangeChange,
+  focusEpoch,
 }) => {
   const stageRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<CanvasChartEngine | null>(null);
-  const onBracketUpdatedRef = useRef(onBracketUpdated);
-  onBracketUpdatedRef.current = onBracketUpdated;
+  const prevBarsMetaRef = useRef<{ length: number; lastTime: number }>({ length: 0, lastTime: 0 });
+  const callbacksRef = useRef({
+    onDrawingCreated,
+    onDrawingUpdated,
+    onDrawingDeleted,
+    onSelectBarCut,
+    onBracketUpdated,
+    onVisibleRangeChange,
+  });
+  callbacksRef.current = {
+    onDrawingCreated,
+    onDrawingUpdated,
+    onDrawingDeleted,
+    onSelectBarCut,
+    onBracketUpdated,
+    onVisibleRangeChange,
+  };
 
   const [tf, setTf] = useState<NdxTimeframe>(controlledTf ?? '5m');
   const [sessionDate, setSessionDate] = useState<string>(controlledDate ?? '');
@@ -228,6 +245,8 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   const [objPos, setObjPos] = useState({ left: 120, top: 46 });
 
   const [drawings, setDrawings] = useState<DrawingObject[]>(controlledDrawings ?? []);
+  const drawingsRef = useRef<DrawingObject[]>(drawings);
+  drawingsRef.current = drawings;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [canUndo, setCanUndo] = useState(false);
   const [canRedo, setCanRedo] = useState(false);
@@ -291,22 +310,22 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
     const engine = new CanvasChartEngine(stageRef.current, {
       onHoverBar: (b) => setHoverBar(b),
       onDrawingsChange: (next) => {
-        setDrawings((prev) => {
-          const prevIds = new Set(prev.map((d) => d.id));
-          const nextIds = new Set(next.map((d) => d.id));
-          for (const d of next) {
-            if (!prevIds.has(d.id)) onDrawingCreated?.(d);
-            else {
-              const old = prev.find((p) => p.id === d.id);
-              if (old && old !== d) onDrawingUpdated?.(d);
-            }
-          }
-          for (const old of prev) {
-            if (!nextIds.has(old.id)) onDrawingDeleted?.(old.id);
-          }
-          return next;
-        });
+        const prev = drawingsRef.current;
+        const prevIds = new Set(prev.map((d) => d.id));
+        const nextIds = new Set(next.map((d) => d.id));
+        drawingsRef.current = next;
+        setDrawings(next);
         setSavedLabel('Saved');
+        for (const d of next) {
+          if (!prevIds.has(d.id)) callbacksRef.current.onDrawingCreated?.(d);
+          else {
+            const old = prev.find((p) => p.id === d.id);
+            if (old && old !== d) callbacksRef.current.onDrawingUpdated?.(d);
+          }
+        }
+        for (const old of prev) {
+          if (!nextIds.has(old.id)) callbacksRef.current.onDrawingDeleted?.(old.id);
+        }
       },
       onSelectionChange: (id) => setSelectedId(id),
       onToolChange: (t) => setActiveTool(t),
@@ -320,8 +339,9 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
         setEditingLabelId(d.id);
         setLabelDraft(d.label || '');
       },
-      onBarCutClick: (bar, index) => onSelectBarCut?.(bar, index),
-      onBracketUpdated: (id, patch) => onBracketUpdatedRef.current?.(id, patch),
+      onBarCutClick: (bar, index) => callbacksRef.current.onSelectBarCut?.(bar, index),
+      onBracketUpdated: (id, patch) => callbacksRef.current.onBracketUpdated?.(id, patch),
+      onVisibleRangeChange: (range) => callbacksRef.current.onVisibleRangeChange?.(range),
     });
     engineRef.current = engine;
     return () => {
@@ -331,8 +351,21 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   }, []);
 
   useEffect(() => {
-    engineRef.current?.setBars(activeBars, true);
+    const prev = prevBarsMetaRef.current;
+    const nextLastTime = activeBars.length ? activeBars[activeBars.length - 1].time : 0;
+    const isPrepend =
+      prev.length > 0 &&
+      activeBars.length > prev.length &&
+      nextLastTime === prev.lastTime;
+    prevBarsMetaRef.current = { length: activeBars.length, lastTime: nextLastTime };
+    engineRef.current?.setBars(activeBars, !isPrepend);
   }, [activeBars]);
+
+  useEffect(() => {
+    if (focusEpoch) {
+      engineRef.current?.scrollToEpoch(focusEpoch.epoch);
+    }
+  }, [focusEpoch]);
 
   useEffect(() => {
     engineRef.current?.setTimeframe(tf);

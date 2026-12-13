@@ -87,6 +87,7 @@ function parseArgs(argv: string[]) {
     concurrency: 3,
     seedMonths: 2,
     force: false,
+    fetchDaily: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -97,6 +98,7 @@ function parseArgs(argv: string[]) {
     else if (arg.startsWith('--concurrency=')) opts.concurrency = Math.max(1, Math.min(16, Number(arg.slice(14)) || 6));
     else if (arg.startsWith('--seed-months=')) opts.seedMonths = Math.max(1, Number(arg.slice(14)) || 2);
     else if (arg === '--force') opts.force = true;
+    else if (arg === '--fetch-daily') opts.fetchDaily = true;
   }
   return opts;
 }
@@ -466,8 +468,107 @@ function writeJson(filePath: string, data: unknown) {
   fs.writeFileSync(filePath, JSON.stringify(data));
 }
 
+async function fetchDaily4yDataset(fromIso: string, toIso: string): Promise<void> {
+  const p1 = Math.floor(Date.parse(`${fromIso}T00:00:00Z`) / 1000);
+  const p2 = Math.floor(Date.parse(`${toIso}T23:59:59Z`) / 1000);
+  let rawTuples: OhlcvTuple[] = [];
+  let source = '';
+
+  // Primary: Yahoo Finance v8 chart API (^NDX 1d)
+  try {
+    const url = `https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?period1=${p1}&period2=${p2}&interval=1d`;
+    const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 LearnSMC-DataBuilder/1.0' } });
+    if (res.ok) {
+      const json = (await res.json()) as {
+        chart?: {
+          result?: Array<{
+            timestamp?: number[];
+            indicators?: {
+              quote?: Array<{
+                open?: Array<number | null>;
+                high?: Array<number | null>;
+                low?: Array<number | null>;
+                close?: Array<number | null>;
+                volume?: Array<number | null>;
+              }>;
+            };
+          }>;
+        };
+      };
+      const r0 = json.chart?.result?.[0];
+      const ts = r0?.timestamp ?? [];
+      const q = r0?.indicators?.quote?.[0];
+      if (ts.length && q) {
+        for (let i = 0; i < ts.length; i++) {
+          const o = roundPrice(Number(q.open?.[i]));
+          const h = roundPrice(Number(q.high?.[i]));
+          const l = roundPrice(Number(q.low?.[i]));
+          const c = roundPrice(Number(q.close?.[i]));
+          const v = roundVol(Number(q.volume?.[i] ?? 0));
+          if (Number.isFinite(ts[i]) && Number.isFinite(o) && Number.isFinite(h) && Number.isFinite(l) && Number.isFinite(c)) {
+            rawTuples.push([ts[i], o, h, l, c, Number.isFinite(v) ? v : 0]);
+          }
+        }
+        source = 'Yahoo Finance ^NDX 1D (2022-2025)';
+      }
+    }
+  } catch {
+    // Fall through to Stooq
+  }
+
+  // Fallback: Stooq ^ndq daily CSV
+  if (!rawTuples.length) {
+    const d1 = fromIso.replace(/-/g, '');
+    const d2 = toIso.replace(/-/g, '');
+    const stooqUrl = `https://stooq.com/q/d/l/?s=%5Endq&d1=${d1}&d2=${d2}&i=d`;
+    const res = await fetch(stooqUrl, { headers: { 'User-Agent': 'LearnSMC-DataBuilder/1.0' } });
+    if (res.ok) {
+      const csv = await res.text();
+      const lines = csv.trim().split(/\r?\n/);
+      for (let i = 1; i < lines.length; i++) {
+        const [dt, oS, hS, lS, cS, vS] = lines[i].split(',');
+        const t = parseCsvTimestamp(`${dt} 14:30:00`);
+        const o = roundPrice(Number(oS));
+        const h = roundPrice(Number(hS));
+        const l = roundPrice(Number(lS));
+        const c = roundPrice(Number(cS));
+        const v = roundVol(Number(vS ?? 0));
+        if (Number.isFinite(t) && Number.isFinite(o) && Number.isFinite(h) && Number.isFinite(l) && Number.isFinite(c)) {
+          rawTuples.push([t, o, h, l, c, Number.isFinite(v) ? v : 0]);
+        }
+      }
+      source = 'Stooq ^NDQ 1D (2022-2025)';
+    }
+  }
+
+  const { bars: clean, rejected } = validateAndCleanBars(rawTuples);
+  if (!clean.length) {
+    throw new Error('Failed to fetch 4-year daily Nasdaq-100 dataset from Yahoo/Stooq.');
+  }
+  const outPath = path.resolve('public/data/practice-v2/datasets/nq-1d-4y.json');
+  writeJson(outPath, {
+    symbol: 'NDX100',
+    source,
+    bars: clean.map(([time, open, high, low, close, volume]) => ({
+      time,
+      open,
+      high,
+      low,
+      close,
+      volume,
+    })),
+  });
+  console.log(`Wrote ${clean.length} daily bars (${fromIso}..${toIso}, ${rejected} rejected) to ${outPath}`);
+}
+
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
+  if (opts.fetchDaily) {
+    const fromIso = opts.from === '2023-01-01' ? '2022-01-01' : opts.from;
+    const toIso = opts.to > '2025-12-31' ? '2025-12-31' : opts.to;
+    await fetchDaily4yDataset(fromIso, toIso);
+    return;
+  }
   let all1mRaw: OhlcvTuple[] = [];
   let sourceLabel = '';
 

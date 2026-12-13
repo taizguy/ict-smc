@@ -4,8 +4,8 @@ import { aggregate1mBars, type NdxTimeframe, type OhlcvBar } from '../src/data/m
 import type { DrawingObject } from '../src/components/studioChart/types';
 import {
   CHART_LAB_DRILLS,
-  findVerifiedAnchorWindow,
-  gradeUserDrawing,
+  detectPatternsForDrill,
+  evaluateDrawingOnChart,
 } from '../src/utils/studioChart/smcRuleEngine';
 
 function loadRealBars(filePath: string): OhlcvBar[] {
@@ -29,13 +29,26 @@ const bars5m = loadRealBars('public/data/practice-v2/datasets/nq-5m-60d.json');
 const bars15m = loadRealBars('public/data/practice-v2/datasets/nq-15m-60d.json');
 const bars1h = aggregate1mBars(bars15m, 60);
 
+const bars1d4y = fs.existsSync('public/data/practice-v2/datasets/nq-1d-4y.json')
+  ? loadRealBars('public/data/practice-v2/datasets/nq-1d-4y.json')
+  : aggregate1mBars(bars15m, 1440);
+
 const BY_TF: Record<NdxTimeframe, OhlcvBar[]> = {
   '1m': bars1m,
   '5m': bars5m,
   '15m': bars15m,
   '1h': bars1h,
   '4h': aggregate1mBars(bars15m, 240),
-  '1d': aggregate1mBars(bars15m, 1440),
+  '1d': bars1d4y,
+};
+
+const TF_MINS: Record<NdxTimeframe, number> = {
+  '1m': 1,
+  '5m': 5,
+  '15m': 15,
+  '1h': 60,
+  '4h': 240,
+  '1d': 1440,
 };
 
 const report: Array<{
@@ -47,18 +60,18 @@ const report: Array<{
 }> = [];
 
 for (const drill of CHART_LAB_DRILLS) {
-  const pool = BY_TF[drill.recommendedTf];
-  const win = findVerifiedAnchorWindow(drill.slug, pool, 110, 0);
-  assert.ok(win.bars.length > 0, `${drill.slug}: window bars empty`);
+  const fullPool = BY_TF[drill.recommendedTf];
+  const tfMin = TF_MINS[drill.recommendedTf];
+  assert.ok(fullPool.length > 0, `${drill.slug}: full dataset empty`);
 
   if (drill.isTrapDrill) {
-    assert.equal(win.isNoTradeSession, true, `${drill.slug}: expected verified No-Trade slice`);
+    const midIdx = Math.floor(fullPool.length / 2);
     const badMark: DrawingObject = {
       id: 'test_bad',
       tool: 'rect',
       points: [
-        { epoch: win.bars[10].time, price: win.bars[10].high },
-        { epoch: win.bars[20].time, price: win.bars[20].low },
+        { epoch: fullPool[midIdx].time, price: fullPool[midIdx].high },
+        { epoch: fullPool[midIdx + 5].time, price: fullPool[midIdx + 5].low },
       ],
       fillColor: '#2563eb',
       fillOpacity: 0.14,
@@ -66,7 +79,7 @@ for (const drill of CHART_LAB_DRILLS) {
       lineWidth: 1,
       lineStyle: 'solid',
     };
-    const fb = gradeUserDrawing(drill.slug, badMark, win.detected, win.bars);
+    const fb = evaluateDrawingOnChart(drill.slug, badMark, fullPool, tfMin);
     assert.notEqual(fb.status, 'EXACT_MATCH', `${drill.slug}: trap drill must not accept drawing`);
     assert.ok(fb.reason.length > 0, `${drill.slug}: missing diagnostic reason`);
     report.push({
@@ -79,8 +92,11 @@ for (const drill of CHART_LAB_DRILLS) {
     continue;
   }
 
-  assert.ok(win.detected.length >= 1, `${drill.slug}: found 0 targets on real ${drill.recommendedTf} data`);
-  const target = win.detected[0];
+  const allTargets = detectPatternsForDrill(drill.slug, fullPool, tfMin);
+  assert.ok(allTargets.length >= 1, `${drill.slug}: found 0 targets on full continuous ${drill.recommendedTf} data`);
+
+  // Pick a target from the middle of the continuous history to verify arbitrary-coordinate evaluation
+  const target = allTargets[Math.floor(allTargets.length / 2)];
   const spanP = Math.max(1, target.high - target.low);
 
   // Simulated human-jittered mark: extended rightward + slight edge offset (within tolerance)
@@ -100,30 +116,75 @@ for (const drill of CHART_LAB_DRILLS) {
     lineWidth: 1,
     lineStyle: 'solid',
   };
-  const humanFb = gradeUserDrawing(drill.slug, jitterMark, win.detected, win.bars);
+  const humanFb = evaluateDrawingOnChart(drill.slug, jitterMark, fullPool, tfMin);
   assert.ok(
     humanFb.status === 'EXACT_MATCH' || humanFb.status === 'CLOSE_EDGES',
     `${drill.slug}: human-jittered mark failed (${humanFb.status}: ${humanFb.reason})`,
   );
 
-  // Deliberate off-target mark (+500 pts away)
+  // Realistic CanvasChartEngine drawing using the drill's recommendedTool directly
+  const recTool: DrawingObject['tool'] =
+    drill.recommendedTool === 'cursor' || drill.recommendedTool === 'measure'
+      ? 'rect'
+      : drill.recommendedTool;
+  const isOnePointTool =
+    recTool === 'hline' || recTool === 'ray' || recTool === 'vline' || recTool === 'crossline' || recTool === 'text' || recTool === 'pricelabel';
+  const engineShapeMark: DrawingObject = {
+    id: 'test_engine_shape',
+    tool: recTool,
+    points: isOnePointTool
+      ? [{ epoch: target.startEpoch, price: target.price }]
+      : [
+          { epoch: target.startEpoch, price: target.kind === 'level' ? target.price : target.high },
+          { epoch: target.endEpoch, price: target.kind === 'level' ? target.price : target.low },
+        ],
+    fillColor: '#2563eb',
+    fillOpacity: 0.14,
+    borderColor: '#2563eb',
+    lineWidth: 1,
+    lineStyle: 'solid',
+  };
+  const engineFb = evaluateDrawingOnChart(drill.slug, engineShapeMark, fullPool, tfMin);
+  assert.equal(
+    engineFb.status,
+    'EXACT_MATCH',
+    `${drill.slug}: recommendedTool (${recTool}) mark failed (${engineFb.status}: ${engineFb.reason})`,
+  );
+
+  // Anti-false-positive: same-price line clicked 30 bars away from target MUST fail for swing-high-low
+  if (drill.slug === 'swing-high-low') {
+    const farEpoch = target.startEpoch + 30 * tfMin * 60;
+    const farSamePriceMark: DrawingObject = {
+      ...engineShapeMark,
+      id: 'test_far_same_price',
+      points: [{ epoch: farEpoch, price: target.price }],
+    };
+    const farFb = evaluateDrawingOnChart(drill.slug, farSamePriceMark, fullPool, tfMin);
+    assert.notEqual(
+      farFb.status,
+      'EXACT_MATCH',
+      'swing-high-low: same-price mark 30 bars away unexpectedly passed',
+    );
+  }
+
+  // Deliberate off-target / rule-violating mark (+500 pts away)
   const offMark: DrawingObject = {
     ...jitterMark,
     id: 'test_off',
     points: jitterMark.points.map((p) => ({ ...p, price: p.price + 500 })),
   };
-  const offFb = gradeUserDrawing(drill.slug, offMark, win.detected, win.bars);
+  const offFb = evaluateDrawingOnChart(drill.slug, offMark, fullPool, tfMin);
   assert.notEqual(offFb.status, 'EXACT_MATCH', `${drill.slug}: off-target mark unexpectedly passed`);
   assert.ok(offFb.reason.length > 0, `${drill.slug}: off-target missing diagnostic reason`);
 
   report.push({
     slug: drill.slug,
     tf: drill.recommendedTf,
-    targets: win.detected.length,
+    targets: allTargets.length,
     humanStatus: humanFb.status,
     offTargetStatus: offFb.status,
   });
 }
 
 console.table(report);
-console.log(`All ${report.length} Chart Lab drills verified against real NQ=F datasets.`);
+console.log(`All ${report.length} Chart Lab drills verified on full continuous NQ=F datasets.`);

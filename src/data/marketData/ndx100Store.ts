@@ -333,15 +333,16 @@ async function buildFallbackManifest(): Promise<NdxManifest> {
     }
   };
 
-  const [bars1m, bars5m, bars15m] = await Promise.all([
+  const [bars1m, bars5m, bars15m, bars1d4y] = await Promise.all([
     fetchDataset('/data/practice-v2/datasets/nq-1m-7d.json'),
     fetchDataset('/data/practice-v2/datasets/nq-5m-60d.json'),
     fetchDataset('/data/practice-v2/datasets/nq-15m-60d.json'),
+    fetchDataset('/data/practice-v2/datasets/nq-1d-4y.json'),
   ]);
 
   const bars1h = aggregate1mBars(bars15m, 60);
   const bars4h = aggregate1mBars(bars15m, 240);
-  const bars1d = aggregate1mBars(bars15m, 1440);
+  const bars1d = bars1d4y.length ? bars1d4y : aggregate1mBars(bars15m, 1440);
 
   fallbackDatasets['1m'] = bars1m;
   fallbackDatasets['5m'] = bars5m;
@@ -439,6 +440,77 @@ export async function loadNdxBars(
   }
   filtered.sort((a, b) => a[0] - b[0]);
   return unpackTuples(filtered);
+}
+
+export async function loadContinuousNdxHistory(tf: NdxTimeframe): Promise<{
+  bars: OhlcvBar[];
+  earliestLoadedEpoch: number;
+  hasMoreEarlier: boolean;
+  manifest: NdxManifest;
+}> {
+  const manifest = await loadNdxManifest();
+  if (usingFallback) {
+    const list = (fallbackDatasets[tf] ?? []).slice();
+    return { bars: list, earliestLoadedEpoch: list[0]?.time ?? 0, hasMoreEarlier: false, manifest };
+  }
+
+  let chunkPaths: string[] = [];
+  let hasMoreEarlier = false;
+  if (tf === '1h' || tf === '4h' || tf === '1d') {
+    chunkPaths = [`${tf}/all.json`];
+  } else {
+    const list =
+      tf === '1m'
+        ? manifest.months.map((m) => `1m/${m.month}.json`)
+        : tf === '5m'
+          ? (manifest.quarters ?? []).map((q) => `5m/${q.quarter}.json`)
+          : (manifest.years ?? []).map((y) => `15m/${y.year}.json`);
+    chunkPaths = list.slice(-2);
+    hasMoreEarlier = list.length > chunkPaths.length;
+  }
+
+  const chunkLists = await Promise.all(
+    chunkPaths.map((p) => fetchJsonCached<OhlcvTuple[]>(p, true).catch(() => [] as OhlcvTuple[])),
+  );
+  const merged = chunkLists.flat().sort((a, b) => a[0] - b[0]);
+  const deduped: OhlcvTuple[] = [];
+  let lastT = -1;
+  for (const t of merged) {
+    if (t[0] > lastT) {
+      deduped.push(t);
+      lastT = t[0];
+    }
+  }
+  const bars = unpackTuples(deduped);
+  return { bars, earliestLoadedEpoch: bars[0]?.time ?? 0, hasMoreEarlier, manifest };
+}
+
+/** Lazy-load the next earlier R2 shard prior to `beforeEpoch` when panning left. */
+export async function loadEarlierNdxChunk(
+  tf: NdxTimeframe,
+  beforeEpoch: number,
+): Promise<{ bars: OhlcvBar[]; hasMoreEarlier: boolean }> {
+  const manifest = await loadNdxManifest();
+  if (usingFallback || tf === '1h' || tf === '4h' || tf === '1d') {
+    return { bars: [], hasMoreEarlier: false };
+  }
+  const items =
+    tf === '1m'
+      ? manifest.months.map((m) => ({ path: `1m/${m.month}.json`, firstEpoch: m.firstEpoch }))
+      : tf === '5m'
+        ? (manifest.quarters ?? []).map((q) => ({ path: `5m/${q.quarter}.json`, firstEpoch: q.firstEpoch }))
+        : (manifest.years ?? []).map((y) => ({ path: `15m/${y.year}.json`, firstEpoch: y.firstEpoch }));
+  const earlier = items.filter((x) => x.firstEpoch < beforeEpoch).sort((a, b) => a.firstEpoch - b.firstEpoch);
+  if (!earlier.length) return { bars: [], hasMoreEarlier: false };
+  try {
+    const tuples = await fetchJsonCached<OhlcvTuple[]>(earlier[earlier.length - 1].path, true);
+    return {
+      bars: unpackTuples(tuples.filter((t) => t[0] < beforeEpoch).sort((a, b) => a[0] - b[0])),
+      hasMoreEarlier: earlier.length > 1,
+    };
+  } catch {
+    return { bars: [], hasMoreEarlier: false };
+  }
 }
 
 function shiftUtcDateIso(dateIso: string, deltaDays: number): string {

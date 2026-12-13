@@ -95,12 +95,12 @@ export function ChartLabHub(){const {locale,href}=useTranslation(),ur=locale==='
      }}
     >
      <div className="chartlab-drill-top">
-      <span className="chartlab-drill-meta">{d.instrument} · {d.boardCount} {T('boards','بورڈز')}</span>
-      <span className="chartlab-drill-tag">{d.toolTag ? d.toolTag[n] : (idx === 3 ? T('Box + Ray','باکس + رے') : idx === 0 ? T('Pin','پن') : T('Pin + Ray','پن + رے'))}</span>
+      <span className="chartlab-drill-meta" style={ur ? { fontFamily: 'var(--font-urdu, "Noto Naskh Arabic", Tahoma, sans-serif)' } : undefined}><span dir="ltr" style={{ fontFamily: 'var(--font-mono)' }}>{d.instrument}</span> · {d.boardCount} {T('boards','بورڈز')}</span>
+      <span className="chartlab-drill-tag" style={ur ? { fontFamily: 'var(--font-urdu, "Noto Naskh Arabic", Tahoma, sans-serif)' } : undefined}>{d.toolTag ? d.toolTag[n] : (idx === 3 ? T('Box + Ray','باکس + رے') : idx === 0 ? T('Pin','پن') : T('Pin + Ray','پن + رے'))}</span>
      </div>
      <strong>{d.title[n]}</strong>
      <p>{d.summary[n]}</p>
-     <span className="chartlab-drill-modes">{d.modeBadge ? d.modeBadge[n] : T('4 Synthetic + 2 Real NQ=F Boards','4 فرضی + 2 حقیقی NQ=F بورڈز')}</span>
+     <span className="chartlab-drill-modes" style={ur ? { fontFamily: 'var(--font-urdu, "Noto Naskh Arabic", Tahoma, sans-serif)' } : undefined}>{d.modeBadge ? d.modeBadge[n] : T('4 Synthetic + 2 Real NQ=F Boards','4 فرضی + 2 حقیقی NQ=F بورڈز')}</span>
      <span className="chartlab-drill-cta">{T('Launch interactive terminal','انٹرایکٹو ٹرمینل کھولیں')}<ArrowRight size={15} aria-hidden="true"/></span>
     </a>
    ))}

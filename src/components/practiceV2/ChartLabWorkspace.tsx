@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ChevronLeft,
@@ -16,21 +16,21 @@ import {
 } from 'lucide-react';
 import { useTranslation } from '../../i18n/TranslationProvider';
 import {
-  loadNdxBars,
-  loadNdxManifest,
+  loadContinuousNdxHistory,
+  loadEarlierNdxChunk,
   type NdxTimeframe,
   type OhlcvBar,
 } from '../../data/marketData/ndx100Store';
+import { getNyDateIso } from '../../data/marketData/sessionWindows';
 import { AlltraChartShell } from '../studioChart/AlltraChartShell';
-import type { ChartOverlay, DrawingObject, StudioMode } from '../studioChart/types';
+import type { ChartOverlay, DrawingObject, StudioMode, VisibleChartRange } from '../studioChart/types';
 import {
   buildGhostExampleOverlay,
   buildXrayOverlays,
   CHART_LAB_DRILLS,
   detectPatternsForDrill,
-  findVerifiedAnchorWindow,
+  evaluateDrawingOnChart,
   getDrillMeta,
-  gradeUserDrawing,
   type DrillSlug,
   type GradeFeedback,
 } from '../../utils/studioChart/smcRuleEngine';
@@ -109,6 +109,13 @@ const TRACK_GROUPS = [
   { track: 4, label: 'Track 4 · Entry Models & Traps' },
 ] as const;
 
+function readInitialStoryboardParam(): StoryboardModelId | null {
+  if (typeof window === 'undefined') return null;
+  const raw = new URLSearchParams(window.location.search).get('storyboard');
+  if (!raw) return null;
+  return ENTRY_MODEL_STORYBOARDS.some((m) => m.id === raw) ? (raw as StoryboardModelId) : null;
+}
+
 export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
   slug,
   onSelectDrill,
@@ -121,6 +128,10 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
   const [sessionDate, setSessionDate] = useState<string>('');
   const [windowPickIdx, setWindowPickIdx] = useState<number>(0);
   const [allBars, setAllBars] = useState<OhlcvBar[]>([]);
+  const [hasMoreEarlier, setHasMoreEarlier] = useState<boolean>(false);
+  const loadingEarlierRef = useRef<boolean>(false);
+  const [visibleRange, setVisibleRange] = useState<VisibleChartRange | null>(null);
+  const [focusEpoch, setFocusEpoch] = useState<{ epoch: number; nonce: number } | null>(null);
   const [isNoTradeSession, setIsNoTradeSession] = useState<boolean>(false);
 
   const [blindMode, setBlindMode] = useState(false);
@@ -137,14 +148,20 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
   const [mastery, setMastery] = useState<MasteryState>(() => readMastery());
 
   // Watch Example (Storyboard) mode
-  const [watchExampleMode, setWatchExampleMode] = useState(false);
-  const [sbModelId, setSbModelId] = useState<StoryboardModelId>(drill.storyboardId ?? 'ict-2022');
+  const initialSb = useMemo(() => readInitialStoryboardParam(), []);
+  const [watchExampleMode, setWatchExampleMode] = useState(Boolean(initialSb));
+  const [sbModelId, setSbModelId] = useState<StoryboardModelId>(
+    initialSb ?? drill.storyboardId ?? 'ict-2022',
+  );
   const [sbVariant, setSbVariant] = useState<StoryboardVariant>('A');
   const [sbStep, setSbStep] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [sbOutcomeBars, setSbOutcomeBars] = useState<number>(0);
+  const prevSlugRef = useRef<string>(activeSlug);
 
-  // Sync recommended TF & storyboard when drill changes
+  // Sync recommended TF & storyboard when drill changes after mount
   useEffect(() => {
+    if (prevSlugRef.current === activeSlug) return;
+    prevSlugRef.current = activeSlug;
     setTf(drill.recommendedTf);
     if (drill.storyboardId) setSbModelId(drill.storyboardId);
     setDrawings([]);
@@ -154,30 +171,62 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     setWindowPickIdx(0);
   }, [activeSlug, drill.recommendedTf, drill.storyboardId]);
 
-  // Load verified real NQ anchor window for active drill & timeframe
+  // Load continuous multi-year / full available history for active timeframe (no trapped mini-slices)
   useEffect(() => {
     if (watchExampleMode) return;
     let alive = true;
-    loadNdxManifest()
-      .then(async (m) => {
-        if (!alive) return;
-        const firstMonth = m.months[0];
-        const lastMonth = m.months[m.months.length - 1];
-        const startEp = firstMonth?.firstEpoch ?? 0;
-        const endEp = lastMonth?.lastEpoch ?? Math.floor(Date.now() / 1000);
-        const rawBars = await loadNdxBars(tf, startEp, endEp);
-        if (!alive || !rawBars.length) return;
-        const verified = findVerifiedAnchorWindow(activeSlug, rawBars, 110, windowPickIdx);
-        setAllBars(verified.bars);
-        setSessionDate(verified.dateIso);
-        setIsNoTradeSession(verified.isNoTradeSession);
-        setBlindCount(Math.max(25, Math.floor(verified.bars.length * 0.65)));
+    loadContinuousNdxHistory(tf)
+      .then((res) => {
+        if (!alive || !res.bars.length) return;
+        setAllBars(res.bars);
+        setHasMoreEarlier(res.hasMoreEarlier);
+        setSessionDate(getNyDateIso(res.bars[res.bars.length - 1].time));
+        setBlindCount(Math.max(25, Math.floor(res.bars.length * 0.85)));
       })
       .catch(() => {});
     return () => {
       alive = false;
     };
-  }, [activeSlug, tf, windowPickIdx, watchExampleMode]);
+  }, [tf, watchExampleMode]);
+
+  // Pan viewport to a verified instance when drill or Random Date changes
+  useEffect(() => {
+    if (watchExampleMode || !allBars.length) return;
+    if (drill.isTrapDrill) {
+      setIsNoTradeSession(true);
+      return;
+    }
+    const allDet = detectPatternsForDrill(activeSlug, allBars, tfMinutes(tf));
+    if (allDet.length > 0) {
+      const pick = allDet[(allDet.length - 1 - (windowPickIdx % allDet.length) + allDet.length) % allDet.length];
+      setFocusEpoch({ epoch: pick.startEpoch, nonce: Date.now() });
+      setIsNoTradeSession(false);
+    } else {
+      setIsNoTradeSession(false);
+    }
+  }, [activeSlug, allBars, tf, windowPickIdx, watchExampleMode, drill.isTrapDrill]);
+
+  const handleVisibleRangeChange = useCallback(
+    (range: VisibleChartRange) => {
+      setVisibleRange(range);
+      if (range.startIndex < 40 && hasMoreEarlier && !loadingEarlierRef.current && allBars.length > 0) {
+        loadingEarlierRef.current = true;
+        const earliest = allBars[0].time;
+        loadEarlierNdxChunk(tf, earliest)
+          .then((res) => {
+            if (res.bars.length > 0) {
+              setAllBars((prev) => [...res.bars, ...prev]);
+            }
+            setHasMoreEarlier(res.hasMoreEarlier);
+          })
+          .catch(() => {})
+          .finally(() => {
+            loadingEarlierRef.current = false;
+          });
+      }
+    },
+    [hasMoreEarlier, allBars, tf],
+  );
 
   // X shortcut for X-Ray
   useEffect(() => {
@@ -196,44 +245,76 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     return allBars.slice(0, Math.max(15, Math.min(allBars.length, blindCount)));
   }, [allBars, blindMode, blindCount]);
 
+  const viewportBars = useMemo(() => {
+    if (!visibleBars.length) return [];
+    if (!visibleRange) {
+      return visibleBars.slice(Math.max(0, visibleBars.length - 140));
+    }
+    const start = Math.max(0, visibleRange.startIndex - 30);
+    const end = Math.min(visibleBars.length, visibleRange.endIndex + 15);
+    return visibleBars.slice(start, end);
+  }, [visibleBars, visibleRange]);
+
   const detected = useMemo(
-    () => detectPatternsForDrill(activeSlug, visibleBars, tfMinutes(tf)),
-    [activeSlug, visibleBars, tf],
+    () => detectPatternsForDrill(activeSlug, viewportBars, tfMinutes(tf)),
+    [activeSlug, viewportBars, tf],
   );
 
   const xrayResult = useMemo(() => {
-    if (!xrayOn || !visibleBars.length) return { overlays: [], caught: 0, total: detected.length };
+    if (!xrayOn || !viewportBars.length) return { overlays: [], caught: 0, total: detected.length };
+    const startEp = visibleRange?.startEpoch ?? viewportBars[0].time;
+    const endEp = visibleRange?.endEpoch ?? viewportBars[viewportBars.length - 1].time;
     return buildXrayOverlays(
       activeSlug,
       detected,
       caughtIds,
-      visibleBars[0].time,
-      visibleBars[visibleBars.length - 1].time,
+      startEp,
+      endEp,
     );
-  }, [xrayOn, activeSlug, detected, caughtIds, visibleBars]);
+  }, [xrayOn, activeSlug, detected, caughtIds, viewportBars, visibleRange]);
 
   const storyboardVisuals = useMemo(() => {
     if (!watchExampleMode) return null;
     return buildStoryboardVisuals(sbModelId, sbVariant, sbStep, sbOutcomeBars);
   }, [watchExampleMode, sbModelId, sbVariant, sbStep, sbOutcomeBars]);
 
-  const evaluateDrawing = useCallback(
-    (d: DrawingObject) => {
-      const fb = gradeUserDrawing(activeSlug, d, detected, visibleBars);
-      setLastFeedback({ drawingId: d.id, feedback: fb });
-      if (fb.status === 'EXACT_MATCH' && fb.matchedId) {
+  const liveEvalRef = useRef({
+    activeSlug,
+    tf,
+    visibleBars,
+    goalCount: drill.goalCount,
+  });
+  liveEvalRef.current = {
+    activeSlug,
+    tf,
+    visibleBars,
+    goalCount: drill.goalCount,
+  };
+
+  const evaluateDrawing = useCallback((d: DrawingObject) => {
+    const snap = liveEvalRef.current;
+    const fb = evaluateDrawingOnChart(snap.activeSlug, d, snap.visibleBars, tfMinutes(snap.tf));
+    setLastFeedback({ drawingId: d.id, feedback: fb });
+    if (fb.status === 'EXACT_MATCH') {
+      setDrawings((prev) =>
+        prev.map((x) =>
+          x.id === d.id
+            ? { ...x, borderColor: '#16a34a', fillColor: '#16a34a' }
+            : x,
+        ),
+      );
+      if (fb.matchedId) {
         setCaughtIds((prev) => {
           const next = new Set(prev);
           next.add(fb.matchedId!);
-          if (next.size >= drill.goalCount) {
-            setMastery(recordMasteredDrill(activeSlug));
+          if (next.size >= snap.goalCount) {
+            setMastery(recordMasteredDrill(snap.activeSlug));
           }
           return next;
         });
       }
-    },
-    [activeSlug, detected, visibleBars, drill.goalCount],
-  );
+    }
+  }, []);
 
   const handleDrawingCreated = useCallback(
     (d: DrawingObject) => {
@@ -278,8 +359,18 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
   };
 
   const handleShowOneExample = () => {
-    const ex = buildGhostExampleOverlay(detected, caughtIds);
+    let pool = detected;
+    if (!pool.length && visibleBars.length) {
+      pool = detectPatternsForDrill(activeSlug, visibleBars, tfMinutes(tf));
+    }
+    const ex = buildGhostExampleOverlay(pool, caughtIds);
     setGhostExample(ex);
+    if (ex.overlay) {
+      const targetEpoch = ex.overlay.startEpoch ?? ex.overlay.epoch;
+      if (targetEpoch !== undefined) {
+        setFocusEpoch({ epoch: targetEpoch, nonce: Date.now() });
+      }
+    }
     if (ex.note) {
       setLastFeedback({
         drawingId: 'ghost',
@@ -358,7 +449,8 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
           background: '#ffffff',
           color: '#0f172a',
           unicodeBidi: 'isolate',
-          maxWidth: 195,
+          maxWidth: 210,
+          textOverflow: 'ellipsis',
         }}
       >
         {TRACK_GROUPS.map((grp) => (
@@ -409,78 +501,6 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
         <Trophy size={11} />
         {mastery.masteredDrillIds.length} / {CHART_LAB_DRILLS.length}
       </span>
-
-      <button
-        type="button"
-        className={`studio-btn${watchExampleMode ? ' is-active' : ''}`}
-        onClick={() => {
-          setWatchExampleMode((v) => !v);
-          setSbStep(1);
-          setSbOutcomeBars(0);
-        }}
-        title="Watch 5-step annotated entry model storyboard"
-      >
-        <Play size={12} />
-        Watch Example
-      </button>
-
-      {!watchExampleMode && (
-        <>
-          <button
-            type="button"
-            className={`studio-btn${ghostExample ? ' is-active' : ''}`}
-            onClick={handleShowOneExample}
-            title="Show 1 dashed reference example on canvas"
-          >
-            <Lightbulb size={12} />
-            1 Example
-          </button>
-
-          {(drill.track === 4 || drill.isTrapDrill) && (
-            <button
-              type="button"
-              className="studio-btn"
-              onClick={handleNoTradeDecision}
-              title="Identify session with no valid sweep + displacement"
-            >
-              <Hand size={12} />
-              No Trade
-            </button>
-          )}
-
-          <button
-            type="button"
-            className={`studio-btn${xrayOn ? ' is-active' : ''}`}
-            onClick={() => setXrayOn((v) => !v)}
-            title="Toggle X-Ray pattern overlay (X)"
-          >
-            <Sparkles size={12} />
-            X-Ray [X]
-          </button>
-
-          <button
-            type="button"
-            className={`studio-btn${blindMode ? ' is-active' : ''}`}
-            onClick={() => setBlindMode((v) => !v)}
-            title="Clip future bars to practice without hindsight"
-          >
-            {blindMode ? <EyeOff size={12} /> : <Eye size={12} />}
-            Blind
-          </button>
-
-          {blindMode && (
-            <button
-              type="button"
-              className="studio-btn"
-              onClick={() => setBlindCount((c) => Math.min(allBars.length, c + 5))}
-              title="Reveal next 5 candles"
-            >
-              <StepForward size={12} />
-              +5
-            </button>
-          )}
-        </>
-      )}
     </div>
   );
 
@@ -564,7 +584,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
   };
 
   return (
-    <div style={{ position: 'relative' }}>
+    <div style={{ position: 'relative', width: '100%', maxWidth: '100%', minWidth: 0, overflowX: 'clip' }}>
       {/* Pinned 1-Line Mission Bar OR Storyboard Stepper Bar above canvas */}
       {watchExampleMode && storyboardVisuals ? (
         <div
@@ -651,6 +671,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
         <div
           style={{
             display: 'flex',
+            flexWrap: 'wrap',
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: 8,
@@ -661,12 +682,80 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
             borderRadius: 8,
             fontSize: 12,
             color: '#0f172a',
+            width: '100%',
+            maxWidth: '100%',
+            boxSizing: 'border-box',
           }}
         >
-          <span style={{ fontWeight: 600 }}>{drill.missionBarText}</span>
-          <span className="studio-num" style={{ color: '#64748b', fontSize: 11, whiteSpace: 'nowrap' }}>
-            {detected.length} target(s) in window
-          </span>
+          <span style={{ fontWeight: 600, minWidth: 0 }}>{drill.missionBarText}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
+            <span className="studio-num" style={{ color: '#64748b', fontSize: 11, whiteSpace: 'nowrap', marginRight: 4 }}>
+              {detected.length} target(s) in window
+            </span>
+            <button
+              type="button"
+              className={`studio-btn${watchExampleMode ? ' is-active' : ''}`}
+              onClick={() => {
+                setWatchExampleMode((v) => !v);
+                setSbStep(1);
+                setSbOutcomeBars(0);
+              }}
+              style={{ height: 25, fontSize: 11, padding: '0 8px', borderRadius: 5, border: '1px solid #cbd5e1', background: '#ffffff', color: '#0f172a', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+              title="Watch 5-step annotated entry model storyboard"
+            >
+              <Play size={11} />
+              Watch Example
+            </button>
+            <button
+              type="button"
+              onClick={handleShowOneExample}
+              style={{ height: 25, fontSize: 11, padding: '0 8px', borderRadius: 5, border: '1px solid #cbd5e1', background: ghostExample ? '#eff6ff' : '#ffffff', color: ghostExample ? '#2563eb' : '#0f172a', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+              title="Show 1 dashed reference example on canvas"
+            >
+              <Lightbulb size={11} />
+              1 Example
+            </button>
+            {(drill.track === 4 || drill.isTrapDrill) && (
+              <button
+                type="button"
+                onClick={handleNoTradeDecision}
+                style={{ height: 25, fontSize: 11, padding: '0 8px', borderRadius: 5, border: '1px solid #cbd5e1', background: '#ffffff', color: '#0f172a', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                title="Identify session with no valid sweep + displacement"
+              >
+                <Hand size={11} />
+                No Trade
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setXrayOn((v) => !v)}
+              style={{ height: 25, fontSize: 11, padding: '0 8px', borderRadius: 5, border: '1px solid #cbd5e1', background: xrayOn ? '#eff6ff' : '#ffffff', color: xrayOn ? '#2563eb' : '#0f172a', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+              title="Toggle X-Ray pattern overlay (X)"
+            >
+              <Sparkles size={11} />
+              X-Ray [X]
+            </button>
+            <button
+              type="button"
+              onClick={() => setBlindMode((v) => !v)}
+              style={{ height: 25, fontSize: 11, padding: '0 8px', borderRadius: 5, border: '1px solid #cbd5e1', background: blindMode ? '#eff6ff' : '#ffffff', color: blindMode ? '#2563eb' : '#0f172a', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+              title="Clip future bars to practice without hindsight"
+            >
+              {blindMode ? <EyeOff size={11} /> : <Eye size={11} />}
+              Blind
+            </button>
+            {blindMode && (
+              <button
+                type="button"
+                onClick={() => setBlindCount((c) => Math.min(allBars.length, c + 5))}
+                style={{ height: 25, fontSize: 11, padding: '0 8px', borderRadius: 5, border: '1px solid #cbd5e1', background: '#ffffff', color: '#0f172a', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                title="Reveal next 5 candles"
+              >
+                <StepForward size={11} />
+                +5
+              </button>
+            )}
+          </div>
         </div>
       )}
 
@@ -742,6 +831,8 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
         overlays={combinedOverlays}
         brackets={storyboardVisuals ? storyboardVisuals.brackets : []}
         drawings={watchExampleMode ? [] : drawings}
+        onVisibleRangeChange={handleVisibleRangeChange}
+        focusEpoch={focusEpoch}
         onDrawingCreated={handleDrawingCreated}
         onDrawingUpdated={handleDrawingUpdated}
         onDrawingDeleted={handleDrawingDeleted}

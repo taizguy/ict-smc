@@ -189,6 +189,13 @@ export const SMC_PRESETS: readonly SmcPreset[] = [
   },
 ];
 
+export interface VisibleChartRange {
+  startIndex: number;
+  endIndex: number;
+  startEpoch: number;
+  endEpoch: number;
+}
+
 export interface AlltraChartShellProps {
   mode: StudioMode;
   onModeChange?: (mode: StudioMode) => void;
@@ -216,4 +223,6 @@ export interface AlltraChartShellProps {
   defaultHideDrawings?: boolean;
   onBracketUpdated?: (id: string, patch: { entryPrice?: number; stopPrice?: number; targetPrice?: number }) => void;
   canvasContextMenuItems?: (payload: CanvasContextMenuPayload, close: () => void) => ReactNode;
+  onVisibleRangeChange?: (range: VisibleChartRange) => void;
+  focusEpoch?: { epoch: number; nonce: number } | null;
 }

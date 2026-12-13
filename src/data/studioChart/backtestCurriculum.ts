@@ -1,3 +1,6 @@
+import type { NdxTimeframe } from '../marketData/ndx100Store';
+import type { StoryboardModelId } from './entryModelStoryboards';
+
 export type BacktestPlaybookId =
   | 'ict-2022-model'
   | 'silver-bullet'
@@ -17,6 +20,10 @@ export interface BacktestPlaybookGuide {
   shortLabel: string;
   title: string;
   subtitle: string;
+  defaultTf: NdxTimeframe;
+  startMinEt: number;
+  storyboardId: StoryboardModelId;
+  missionBarText: string;
   mechanism: string;
   entryProtocol: string[];
   riskAndManagement: string[];
@@ -30,6 +37,11 @@ export const BACKTEST_PLAYBOOKS: readonly BacktestPlaybookGuide[] = [
     shortLabel: '2022 Model',
     title: 'ICT 2022 Model (Sweep → MSS → FVG)',
     subtitle: 'Liquidity purge followed by energetic Market Structure Shift and 3-candle FVG retracement',
+    defaultTf: '5m',
+    startMinEt: 8 * 60 + 25,
+    storyboardId: 'ict-2022',
+    missionBarText:
+      '2022 MODEL (08:30–11:00 ET) · Press Play ▶ or +1 → Wait for Liquidity Sweep + MSS + FVG → Right-click chart or draw [Alt+L]/[Alt+S] to execute.',
     mechanism:
       'The ICT 2022 Model pairs higher-timeframe liquidity targeting with lower-timeframe structural confirmation. Rather than predicting a reversal before a sweep occurs, the model waits for an external Buyside or Sellside liquidity pool (session high/low or PDH/PDL) to be pierced inside an active Killzone, followed by an energetic displacement leg that closes through a prior opposing swing (MSS) and leaves an unmitigated Fair Value Gap.',
     entryProtocol: [
@@ -64,6 +76,11 @@ export const BACKTEST_PLAYBOOKS: readonly BacktestPlaybookGuide[] = [
     shortLabel: 'Silver Bullet',
     title: 'Silver Bullet Execution (10:00–11:00 & 14:00–15:00 ET)',
     subtitle: 'Time-windowed 1-hour algorithmic FVG entries aligned with the nearest liquidity draw',
+    defaultTf: '1m',
+    startMinEt: 9 * 60 + 55,
+    storyboardId: 'silver-bullet',
+    missionBarText:
+      'SILVER BULLET (10:00–11:00 ET) · Press Play ▶ or +1 → Wait for 9 AM H/L sweep + FVG → Right-click chart or draw [Alt+L]/[Alt+S] to execute.',
     mechanism:
       'The Silver Bullet is a strict time-windowed execution framework operating during three 60-minute New York windows: London (03:00–04:00 ET), NY AM (10:00–11:00 ET), and NY PM (14:00–15:00 ET). Because the 09:30 ET cash open frequently sweeps pre-market or Opening Range liquidity first, the 10:00–11:00 ET window captures the cleaner secondary displacement leg and FVG delivery toward the morning draw on liquidity.',
     entryProtocol: [
@@ -95,6 +112,11 @@ export const BACKTEST_PLAYBOOKS: readonly BacktestPlaybookGuide[] = [
     shortLabel: 'Breaker & Unicorn',
     title: 'Breaker Block & Unicorn Model',
     subtitle: 'Failed Order Blocks that invert role, reinforced by overlapping Fair Value Gaps',
+    defaultTf: '5m',
+    startMinEt: 8 * 60 + 25,
+    storyboardId: 'unicorn',
+    missionBarText:
+      'BREAKER & UNICORN (08:30–11:00 ET) · Press Play ▶ or +1 → Wait for failed OB + overlapping FVG → Right-click chart or draw [Alt+L]/[Alt+S] to execute.',
     mechanism:
       'When an Order Block fails to hold price and is decisively closed through by an opposing displacement leg, it flips polarity into a Breaker Block—turning trapped buyers into overhead supply or trapped sellers into underlying support. When a Fair Value Gap overlaps directly with that failed Order Block (the Unicorn Model), the confluence zone provides a high-clarity reference for retest execution.',
     entryProtocol: [
@@ -127,6 +149,11 @@ export const BACKTEST_PLAYBOOKS: readonly BacktestPlaybookGuide[] = [
     shortLabel: 'Judas & MMXM',
     title: 'Judas Swing, Venom & Market Maker Models',
     subtitle: 'Two-sided liquidity purges, Opening Range sweeps, and full MMBM/MMSM curves',
+    defaultTf: '5m',
+    startMinEt: 8 * 60 + 25,
+    storyboardId: 'judas-swing',
+    missionBarText:
+      'JUDAS & MMXM (08:30–11:00 ET) · Press Play ▶ or +1 → Wait for Asia/OR sweep + MSS reversal → Right-click chart or draw [Alt+L]/[Alt+S] to execute.',
     mechanism:
       'Market Maker Buy and Sell Models (MMBM / MMSM) describe complete price curves from initial consolidation through a stop-run manipulation leg (Judas Swing or Venom sweep) into Smart Money Reversal, followed by low-risk re-accumulation/re-distribution toward the original consolidation high/low. Double-purge and Turtle Soup setups capture failed breakouts where both sides of a short-term range are cleared before expansion.',
     entryProtocol: [
@@ -159,6 +186,11 @@ export const BACKTEST_PLAYBOOKS: readonly BacktestPlaybookGuide[] = [
     shortLabel: 'OSOK & Expansion',
     title: 'Precision Entries, OSOK & Range Expansion',
     subtitle: 'One Shot One Kill weekly swings, Balanced Price Ranges, and advanced PD arrays',
+    defaultTf: '15m',
+    startMinEt: 8 * 60,
+    storyboardId: 'ote-continuation',
+    missionBarText:
+      'OSOK & EXPANSION (15m · 08:00 ET) · Press Play ▶ or +1 → Wait for HTF liquidity sweep + BPR/FVG → Right-click chart or draw [Alt+L]/[Alt+S] to execute.',
     mechanism:
       'Higher-objective frameworks such as One Shot One Kill (OSOK), Weekly Range Expansion, and Balanced Price Range (BPR) / Suspension Block setups focus on fewer, higher-conviction trades aligned with the weekly profile. Instead of scalping every 1m fluctuation, the trader waits for a weekly or multi-day liquidity pool to be swept and enters at overlapping imbalances (BPR, RDRB, Suspension Blocks) to ride a larger expansion leg.',
     entryProtocol: [
@@ -194,6 +226,11 @@ export const BACKTEST_PLAYBOOKS: readonly BacktestPlaybookGuide[] = [
     shortLabel: 'Prop Risk & Log',
     title: 'Prop-Firm Risk, Trade Management & Journaling',
     subtitle: 'Evaluation drawdown survival (MLL), fee-aware sizing, psychology, and replay review',
+    defaultTf: '5m',
+    startMinEt: 8 * 60 + 25,
+    storyboardId: 'ict-2022',
+    missionBarText:
+      'PROP RISK & LOG ($50k MLL) · Check risk cap ($250) → Press Play ▶ or +1 → Execute A+ setup with [Alt+L]/[Alt+S] & tag in Journal.',
     mechanism:
       'Passing and keeping a prop-firm evaluation depends more on drawdown math and behavioral discipline than on entry accuracy. A $50,000 evaluation with a $2,000 trailing Max Loss Limit (MLL) fails if a trader risks $500–$1,000 per trade and hits a routine 3-loss streak. Keeping risk per trade at 0.5%–1.0% ($250–$500 max, or $100–$250 conservatively), deducting round-turn fees, and logging every decision in a structured journal builds verifiable expectancy.',
     entryProtocol: [

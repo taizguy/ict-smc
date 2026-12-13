@@ -17,6 +17,7 @@ import type {
   LineStyle,
   MagnetMode,
   PositionBracket,
+  VisibleChartRange,
 } from './types';
 
 export interface EngineCallbacks {
@@ -36,6 +37,7 @@ export interface EngineCallbacks {
   onDoubleClickDrawing?: (drawing: DrawingObject, clientX: number, clientY: number) => void;
   onBarCutClick?: (bar: OhlcvBar, index: number) => void;
   onBracketUpdated?: (id: string, patch: { entryPrice?: number; stopPrice?: number; targetPrice?: number }) => void;
+  onVisibleRangeChange?: (range: VisibleChartRange) => void;
 }
 
 type HandleId = 'tl' | 'tm' | 'tr' | 'ml' | 'mr' | 'bl' | 'bm' | 'br' | 'p0' | 'p1' | 'entry' | 'tp' | 'sl' | 'body';
@@ -112,6 +114,7 @@ export class CanvasChartEngine {
   private rightOffsetBars = 4; // empty space to right of last bar
   private rightEdgeFloatIndex = 0;
   private priceAutoFit = true;
+  private lastEmittedRangeKey = '';
   private manualPriceMin = 0;
   private manualPriceMax = 100;
   private viewPriceMin = 0;
@@ -138,11 +141,18 @@ export class CanvasChartEngine {
 
   private isPanning = false;
   private isScalingY = false;
+  private isScalingX = false;
   private panStartX = 0;
+  private panStartY = 0;
   private panStartRightEdge = 0;
+  private panStartPriceMin = 0;
+  private panStartPriceMax = 0;
   private scaleYStartY = 0;
   private scaleYStartMin = 0;
   private scaleYStartMax = 0;
+  private scaleXStartX = 0;
+  private scaleXStartSpacing = 9;
+  private scaleXAnchorRightEdge = 0;
 
   // Drawing creation & editing
   private draftDrawing: DrawingObject | null = null;
@@ -214,7 +224,17 @@ export class CanvasChartEngine {
   // --- Public API ---
 
   public setBars(bars: OhlcvBar[], fit = true) {
+    const prevBars = this.bars;
     this.bars = bars;
+    this.lastEmittedRangeKey = '';
+    if (
+      !fit &&
+      prevBars.length > 0 &&
+      bars.length > prevBars.length &&
+      bars[bars.length - 1]?.time === prevBars[prevBars.length - 1]?.time
+    ) {
+      this.rightEdgeFloatIndex += bars.length - prevBars.length;
+    }
     if (fit) this.fitContent();
     else this.scheduleRender();
   }
@@ -591,6 +611,23 @@ export class CanvasChartEngine {
     ctx.fillRect(0, 0, this.width, this.height);
 
     this.computeVisiblePriceRange();
+
+    if (this.bars.length > 0 && this.callbacks.onVisibleRangeChange) {
+      const startIndex = Math.max(0, Math.floor(this.xToFloatIndex(0)));
+      const endIndex = Math.min(this.bars.length - 1, Math.ceil(this.xToFloatIndex(this.plotWidth)));
+      if (endIndex >= startIndex) {
+        const key = `${startIndex}:${endIndex}:${this.bars.length}`;
+        if (key !== this.lastEmittedRangeKey) {
+          this.lastEmittedRangeKey = key;
+          this.callbacks.onVisibleRangeChange({
+            startIndex,
+            endIndex,
+            startEpoch: this.bars[startIndex].time,
+            endEpoch: this.bars[endIndex].time,
+          });
+        }
+      }
+    }
 
     const pw = this.plotWidth;
     const ph = this.plotHeight;
@@ -1199,8 +1236,7 @@ export class CanvasChartEngine {
     switch (d.tool) {
       case 'trend':
       case 'arrow':
-      case 'extline':
-      case 'ray': {
+      case 'extline': {
         if (pts.length < 2) break;
         const [p0, p1] = pts;
         let x1 = p0.x;
@@ -1209,11 +1245,7 @@ export class CanvasChartEngine {
         let y2 = p1.y;
         const dx = x2 - x1;
         const dy = y2 - y1;
-        if (d.tool === 'ray' && (dx !== 0 || dy !== 0)) {
-          const scale = 4000 / Math.max(1, Math.hypot(dx, dy));
-          x2 = x1 + dx * scale;
-          y2 = y1 + dy * scale;
-        } else if (d.tool === 'extline' && (dx !== 0 || dy !== 0)) {
+        if (d.tool === 'extline' && (dx !== 0 || dy !== 0)) {
           const scale = 4000 / Math.max(1, Math.hypot(dx, dy));
           x1 = p0.x - dx * scale;
           y1 = p0.y - dy * scale;
@@ -1239,6 +1271,23 @@ export class CanvasChartEngine {
           ctx.fillStyle = d.borderColor;
           ctx.font = `600 11px ${this.fontSans}`;
           ctx.fillText(d.label, (p0.x + p1.x) / 2, Math.min(p0.y, p1.y) - 6);
+        }
+        break;
+      }
+
+      case 'ray': {
+        const { x, y } = pts[0];
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(pw, y);
+        ctx.stroke();
+        ctx.fillStyle = d.borderColor;
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fill();
+        if (d.label) {
+          ctx.font = `600 11px ${this.fontSans}`;
+          ctx.fillText(`${d.label} (${d.points[0].price.toFixed(2)})`, Math.max(10, x + 6), y - 5);
         }
         break;
       }
@@ -1541,6 +1590,7 @@ export class CanvasChartEngine {
       if (!pts.length) continue;
 
       if (d.tool === 'hline' && Math.abs(y - pts[0].y) <= 6) return d;
+      if (d.tool === 'ray' && x >= pts[0].x - 6 && Math.abs(y - pts[0].y) <= 7) return d;
       if (d.tool === 'vline' && Math.abs(x - pts[0].x) <= 6) return d;
       if (d.tool === 'crossline' && (Math.abs(y - pts[0].y) <= 6 || Math.abs(x - pts[0].x) <= 6)) return d;
       if ((d.tool === 'text' || d.tool === 'pricelabel') && Math.abs(x - pts[0].x) <= 60 && Math.abs(y - pts[0].y) <= 18) return d;
@@ -1588,12 +1638,22 @@ export class CanvasChartEngine {
     if (e.button === 2) return; // contextmenu handles right click
 
     // Y-axis gutter drag scaling
-    if (x > this.plotWidth) {
+    if (x > this.plotWidth && y < this.plotHeight) {
       this.isScalingY = true;
       this.scaleYStartY = y;
       this.scaleYStartMin = this.viewPriceMin;
       this.scaleYStartMax = this.viewPriceMax;
       this.priceAutoFit = false;
+      return;
+    }
+
+    // Bottom time-axis horizontal scaling (TradingView-exact)
+    if (y >= this.plotHeight && x < this.plotWidth) {
+      this.isScalingX = true;
+      this.scaleXStartX = x;
+      this.scaleXStartSpacing = this.barSpacing;
+      this.scaleXAnchorRightEdge = this.rightEdgeFloatIndex;
+      this.canvas.style.cursor = 'ew-resize';
       return;
     }
 
@@ -1608,7 +1668,10 @@ export class CanvasChartEngine {
     if (this.spaceHeld || e.button === 1) {
       this.isPanning = true;
       this.panStartX = x;
+      this.panStartY = y;
       this.panStartRightEdge = this.rightEdgeFloatIndex;
+      this.panStartPriceMin = this.viewPriceMin;
+      this.panStartPriceMax = this.viewPriceMax;
       this.canvas.style.cursor = 'grabbing';
       return;
     }
@@ -1657,14 +1720,17 @@ export class CanvasChartEngine {
       }
       this.isPanning = true;
       this.panStartX = x;
+      this.panStartY = y;
       this.panStartRightEdge = this.rightEdgeFloatIndex;
+      this.panStartPriceMin = this.viewPriceMin;
+      this.panStartPriceMax = this.viewPriceMax;
       this.canvas.style.cursor = 'grabbing';
       this.scheduleRender();
       return;
     }
 
     // Drawing placement
-    if (this.activeTool === 'hline' || this.activeTool === 'vline' || this.activeTool === 'crossline' || this.activeTool === 'text' || this.activeTool === 'pricelabel') {
+    if (this.activeTool === 'hline' || this.activeTool === 'ray' || this.activeTool === 'vline' || this.activeTool === 'crossline' || this.activeTool === 'text' || this.activeTool === 'pricelabel') {
       const obj = this.createDrawingObject(this.activeTool, [pt]);
       this.commitDrawing(obj);
       return;
@@ -1718,9 +1784,25 @@ export class CanvasChartEngine {
       return;
     }
 
+    if (this.isScalingX) {
+      const dx = x - this.scaleXStartX;
+      const factor = Math.exp(dx * 0.006);
+      this.barSpacing = clamp(this.scaleXStartSpacing * factor, 2, 48);
+      this.rightEdgeFloatIndex = this.scaleXAnchorRightEdge;
+      this.scheduleRender();
+      return;
+    }
+
     if (this.isPanning) {
       const dx = x - this.panStartX;
+      const dy = y - this.panStartY;
       this.rightEdgeFloatIndex = this.panStartRightEdge - dx / this.barSpacing;
+      if (!this.priceAutoFit || Math.abs(dy) >= 6) {
+        this.priceAutoFit = false;
+        const dp = (dy / Math.max(1, this.plotHeight)) * (this.panStartPriceMax - this.panStartPriceMin);
+        this.manualPriceMin = this.panStartPriceMin + dp;
+        this.manualPriceMax = this.panStartPriceMax + dp;
+      }
       this.scheduleRender();
       return;
     }
@@ -1784,11 +1866,25 @@ export class CanvasChartEngine {
     }
 
     this.scheduleRender();
+    if (!this.isPanning && !this.activeHandle && !this.activeBracketDrag && !this.draftDrawing) {
+      if (y >= this.plotHeight && x < this.plotWidth) {
+        this.canvas.style.cursor = 'ew-resize';
+      } else if (x > this.plotWidth && y < this.plotHeight) {
+        this.canvas.style.cursor = 'ns-resize';
+      } else {
+        this.canvas.style.cursor = this.selectBarCutMode ? 'col-resize' : this.spaceHeld ? 'grab' : 'crosshair';
+      }
+    }
   };
 
   private onMouseUp = (e: MouseEvent) => {
     if (this.isScalingY) {
       this.isScalingY = false;
+      return;
+    }
+    if (this.isScalingX) {
+      this.isScalingX = false;
+      this.canvas.style.cursor = this.selectBarCutMode ? 'col-resize' : 'crosshair';
       return;
     }
     if (this.isPanning) {
@@ -1836,6 +1932,11 @@ export class CanvasChartEngine {
     if (x > this.plotWidth) {
       this.priceAutoFit = true;
       this.scheduleRender();
+      return;
+    }
+
+    if (y >= this.plotHeight && x < this.plotWidth) {
+      this.fitContent();
       return;
     }
 
@@ -1888,14 +1989,23 @@ export class CanvasChartEngine {
 
   private onWheel = (e: WheelEvent) => {
     e.preventDefault();
+    e.stopPropagation();
     const rect = this.canvas.getBoundingClientRect();
     const x = clamp(e.clientX - rect.left, 0, this.plotWidth);
     const anchorFloatIdx = this.xToFloatIndex(x);
     const zoomFactor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
-    const nextSpacing = clamp(this.barSpacing * zoomFactor, 2.5, 48);
+    const nextSpacing = clamp(this.barSpacing * zoomFactor, 2, 48);
     this.barSpacing = nextSpacing;
     this.rightEdgeFloatIndex = anchorFloatIdx + (this.plotWidth - x) / this.barSpacing;
     this.scheduleRender();
+  };
+
+  private onContainerWheel = (e: WheelEvent) => {
+    if (!e.defaultPrevented) {
+      this.onWheel(e);
+    } else {
+      e.stopPropagation();
+    }
   };
 
   private onMouseLeave = () => {
@@ -2023,6 +2133,7 @@ export class CanvasChartEngine {
     this.canvas.addEventListener('dblclick', this.onDblClick);
     this.canvas.addEventListener('contextmenu', this.onContextMenu);
     this.canvas.addEventListener('wheel', this.onWheel, { passive: false });
+    this.container.addEventListener('wheel', this.onContainerWheel, { passive: false });
     this.canvas.addEventListener('mouseleave', this.onMouseLeave);
     window.addEventListener('keydown', this.onKeyDown);
     window.addEventListener('keyup', this.onKeyUp);
@@ -2035,6 +2146,7 @@ export class CanvasChartEngine {
     this.canvas.removeEventListener('dblclick', this.onDblClick);
     this.canvas.removeEventListener('contextmenu', this.onContextMenu);
     this.canvas.removeEventListener('wheel', this.onWheel);
+    this.container.removeEventListener('wheel', this.onContainerWheel);
     this.canvas.removeEventListener('mouseleave', this.onMouseLeave);
     window.removeEventListener('keydown', this.onKeyDown);
     window.removeEventListener('keyup', this.onKeyUp);

@@ -6,7 +6,18 @@ import { localeFromPath, localizedHref, withoutLocale } from './i18n/locale';
 import { URDU_PUBLISHED } from './i18n/release';
 import { mentorshipTracks } from './data/mentorshipTracks';
 
-interface Env { ASSETS: { fetch: (request: Request) => Promise<Response> } }
+interface R2ObjectBodyLike {
+  body: ReadableStream | null;
+}
+
+interface R2BucketLike {
+  get: (key: string) => Promise<R2ObjectBodyLike | null>;
+}
+
+interface Env {
+  ASSETS: { fetch: (request: Request) => Promise<Response> };
+  MARKET_DATA?: R2BucketLike;
+}
 
 async function fetchStatic404(
   assetPath: '/404' | '/ur/404',
@@ -42,6 +53,23 @@ export default {
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return needsHostRedirect ? Response.redirect(url.href, 301) : env.ASSETS.fetch(request);
+    }
+    if (url.pathname.startsWith('/data/ndx100/') && env.MARKET_DATA) {
+      const key = url.pathname.replace(/^\/+/, '');
+      const obj = await env.MARKET_DATA.get(key);
+      if (obj) {
+        const isManifest = key.endsWith('/manifest.json');
+        return new Response(request.method === 'HEAD' ? null : obj.body, {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Access-Control-Allow-Origin': '*',
+            'Cache-Control': isManifest
+              ? 'public, max-age=300'
+              : 'public, max-age=31536000, immutable',
+          },
+        });
+      }
     }
     const original = url.pathname;
     const lowerOriginal = original.toLowerCase();

@@ -1,0 +1,1919 @@
+import type { OhlcvBar, NdxTimeframe } from '../../data/marketData/ndx100Store';
+import {
+  formatEpochInTz,
+  getNyDateIso,
+  getNyMinutesOfDay,
+  INDICES_SESSION_WINDOWS,
+  isMinuteInRange,
+} from '../../data/marketData/sessionWindows';
+import type {
+  ChartOverlay,
+  ChartSettings,
+  ChartStyle,
+  DrawingObject,
+  DrawingPoint,
+  DrawingToolId,
+  IndicatorState,
+  LineStyle,
+  MagnetMode,
+  PositionBracket,
+} from './types';
+
+export interface EngineCallbacks {
+  onHoverBar?: (bar: OhlcvBar | null, index: number) => void;
+  onDrawingsChange?: (drawings: DrawingObject[]) => void;
+  onSelectionChange?: (id: string | null) => void;
+  onToolChange?: (tool: DrawingToolId) => void;
+  onHistoryChange?: (canUndo: boolean, canRedo: boolean) => void;
+  onContextMenu?: (clientX: number, clientY: number, drawingId: string | null) => void;
+  onDoubleClickDrawing?: (drawing: DrawingObject, clientX: number, clientY: number) => void;
+  onBarCutClick?: (bar: OhlcvBar, index: number) => void;
+}
+
+type HandleId = 'tl' | 'tm' | 'tr' | 'ml' | 'mr' | 'bl' | 'bm' | 'br' | 'p0' | 'p1' | 'entry' | 'tp' | 'sl' | 'body';
+
+const RIGHT_GUTTER = 68;
+const BOTTOM_GUTTER = 26;
+const BULL_COLOR = '#16a34a';
+const BEAR_COLOR = '#111827';
+const MUTED_TEXT = '#64748b';
+const DARK_TEXT = '#0f172a';
+const SNAP_BLUE = '#2563eb';
+const FIB_RATIOS = [0, 0.236, 0.382, 0.5, 0.618, 0.705, 0.786, 1] as const;
+
+const NY_AM_WINDOW = INDICES_SESSION_WINDOWS.find((w) => w.id === 'ny-am')!;
+
+function clamp(v: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, v));
+}
+
+function hexToRgba(hex: string, alpha: number): string {
+  const clean = hex.replace('#', '');
+  if (clean.length !== 6) return `rgba(37, 99, 235, ${alpha})`;
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+function tfToSeconds(tf: NdxTimeframe): number {
+  switch (tf) {
+    case '1m': return 60;
+    case '5m': return 300;
+    case '15m': return 900;
+    case '1h': return 3600;
+    case '4h': return 14400;
+    case '1d': return 86400;
+  }
+}
+
+function distToSegment(px: number, py: number, x1: number, y1: number, x2: number, y2: number): number {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const lenSq = dx * dx + dy * dy;
+  if (lenSq === 0) return Math.hypot(px - x1, py - y1);
+  const t = clamp(((px - x1) * dx + (py - y1) * dy) / lenSq, 0, 1);
+  return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+}
+
+export class CanvasChartEngine {
+  private container: HTMLElement;
+  private canvas: HTMLCanvasElement;
+  private ctx: CanvasRenderingContext2D;
+  private ro: ResizeObserver;
+  private callbacks: EngineCallbacks;
+  private rafId = 0;
+  private countdownTimer = 0;
+
+  private width = 800;
+  private height = 500;
+  private dpr = 1;
+  private fontSans = 'sans-serif';
+  private fontMono = 'monospace';
+
+  private bars: OhlcvBar[] = [];
+  private timeframe: NdxTimeframe = '5m';
+  private chartStyle: ChartStyle = 'candles';
+  private indicators: IndicatorState = { volume: true, killzones: true, pdhl: false, swings: false };
+  private settings: ChartSettings = { watermark: true, countdown: true, hiloTags: true, tz: 'ET' };
+  private overlays: ChartOverlay[] = [];
+  private brackets: PositionBracket[] = [];
+
+  // Viewport: fractional bar index at right edge of plot, and pixels per bar
+  private barSpacing = 9;
+  private rightOffsetBars = 4; // empty space to right of last bar
+  private rightEdgeFloatIndex = 0;
+  private priceAutoFit = true;
+  private manualPriceMin = 0;
+  private manualPriceMax = 100;
+  private viewPriceMin = 0;
+  private viewPriceMax = 100;
+
+  // Interaction state
+  private activeTool: DrawingToolId = 'cursor';
+  private magnetMode: MagnetMode = 'off';
+  private keepDrawing = false;
+  private hideAllDrawings = false;
+  private lockAllDrawings = false;
+  private selectBarCutMode = false;
+
+  private drawings: DrawingObject[] = [];
+  private selectedId: string | null = null;
+  private undoStack: DrawingObject[][] = [];
+  private redoStack: DrawingObject[][] = [];
+
+  private mouseX = -1;
+  private mouseY = -1;
+  private shiftHeld = false;
+  private spaceHeld = false;
+  private snappedPoint: { x: number; y: number; epoch: number; price: number } | null = null;
+
+  private isPanning = false;
+  private isScalingY = false;
+  private panStartX = 0;
+  private panStartRightEdge = 0;
+  private scaleYStartY = 0;
+  private scaleYStartMin = 0;
+  private scaleYStartMax = 0;
+
+  // Drawing creation & editing
+  private draftDrawing: DrawingObject | null = null;
+  private draftDragMoved = false;
+  private dragStartClientX = 0;
+  private dragStartClientY = 0;
+  private measureStart: DrawingPoint | null = null;
+  private measureEnd: DrawingPoint | null = null;
+
+  private activeHandle: { id: string; handle: HandleId; startPt: DrawingPoint; orig: DrawingObject } | null = null;
+
+  constructor(container: HTMLElement, callbacks: EngineCallbacks = {}) {
+    this.container = container;
+    this.callbacks = callbacks;
+    this.canvas = document.createElement('canvas');
+    this.canvas.style.display = 'block';
+    this.canvas.style.width = '100%';
+    this.canvas.style.height = '100%';
+    this.canvas.style.cursor = 'crosshair';
+    this.container.appendChild(this.canvas);
+
+    const ctx = this.canvas.getContext('2d');
+    if (!ctx) throw new Error('2D Canvas context unavailable');
+    this.ctx = ctx;
+
+    this.resolveFonts();
+    this.resize();
+
+    this.ro = new ResizeObserver(() => {
+      this.resize();
+      this.scheduleRender();
+    });
+    this.ro.observe(this.container);
+
+    this.bindEvents();
+    this.countdownTimer = window.setInterval(() => {
+      if (this.settings.countdown && this.bars.length) this.scheduleRender();
+    }, 1000);
+  }
+
+  private resolveFonts() {
+    if (typeof window === 'undefined') return;
+    const cs = getComputedStyle(document.documentElement);
+    const bodyFont = cs.fontFamily;
+    if (bodyFont) this.fontSans = bodyFont;
+    const monoVar = cs.getPropertyValue('--font-mono').trim() || cs.getPropertyValue('--md-ref-typeface-mono').trim();
+    if (monoVar) this.fontMono = monoVar;
+    else if (bodyFont) this.fontMono = bodyFont;
+  }
+
+  private resize() {
+    const rect = this.container.getBoundingClientRect();
+    this.width = Math.max(200, Math.floor(rect.width));
+    this.height = Math.max(160, Math.floor(rect.height));
+    this.dpr = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2.5) : 1;
+    this.canvas.width = Math.floor(this.width * this.dpr);
+    this.canvas.height = Math.floor(this.height * this.dpr);
+  }
+
+  private get plotWidth(): number {
+    return Math.max(40, this.width - RIGHT_GUTTER);
+  }
+
+  private get plotHeight(): number {
+    return Math.max(40, this.height - BOTTOM_GUTTER);
+  }
+
+  // --- Public API ---
+
+  public setBars(bars: OhlcvBar[], fit = true) {
+    this.bars = bars;
+    if (fit) this.fitContent();
+    else this.scheduleRender();
+  }
+
+  public setTimeframe(tf: NdxTimeframe) {
+    this.timeframe = tf;
+    this.scheduleRender();
+  }
+
+  public setChartStyle(style: ChartStyle) {
+    this.chartStyle = style;
+    this.scheduleRender();
+  }
+
+  public setIndicators(ind: IndicatorState) {
+    this.indicators = { ...ind };
+    this.scheduleRender();
+  }
+
+  public setSettings(settings: ChartSettings) {
+    this.settings = { ...settings };
+    this.scheduleRender();
+  }
+
+  public setOverlays(overlays: ChartOverlay[]) {
+    this.overlays = overlays;
+    this.scheduleRender();
+  }
+
+  public setBrackets(brackets: PositionBracket[]) {
+    this.brackets = brackets;
+    this.scheduleRender();
+  }
+
+  public setTool(tool: DrawingToolId) {
+    this.activeTool = tool;
+    this.draftDrawing = null;
+    if (tool !== 'measure') {
+      this.measureStart = null;
+      this.measureEnd = null;
+    }
+    this.canvas.style.cursor = tool === 'cursor' ? 'crosshair' : 'crosshair';
+    this.callbacks.onToolChange?.(tool);
+    this.scheduleRender();
+  }
+
+  public setMagnet(mode: MagnetMode) {
+    this.magnetMode = mode;
+    this.scheduleRender();
+  }
+
+  public setKeepDrawing(keep: boolean) {
+    this.keepDrawing = keep;
+  }
+
+  public setHideAllDrawings(hide: boolean) {
+    this.hideAllDrawings = hide;
+    this.scheduleRender();
+  }
+
+  public setLockAllDrawings(lock: boolean) {
+    this.lockAllDrawings = lock;
+  }
+
+  public setSelectBarCutMode(active: boolean) {
+    this.selectBarCutMode = active;
+    this.canvas.style.cursor = active ? 'col-resize' : 'crosshair';
+    this.scheduleRender();
+  }
+
+  public setDrawings(drawings: DrawingObject[], recordHistory = false) {
+    if (recordHistory) this.pushUndo();
+    this.drawings = drawings.map((d) => ({ ...d, points: d.points.map((p) => ({ ...p })) }));
+    if (this.selectedId && !this.drawings.some((d) => d.id === this.selectedId)) {
+      this.selectedId = null;
+      this.callbacks.onSelectionChange?.(null);
+    }
+    this.scheduleRender();
+  }
+
+  public getDrawings(): DrawingObject[] {
+    return this.drawings;
+  }
+
+  public selectDrawing(id: string | null) {
+    this.selectedId = id;
+    this.callbacks.onSelectionChange?.(id);
+    this.scheduleRender();
+  }
+
+  public updateDrawing(id: string, patch: Partial<DrawingObject>, recordHistory = true) {
+    const idx = this.drawings.findIndex((d) => d.id === id);
+    if (idx === -1) return;
+    if (recordHistory) this.pushUndo();
+    const updated = { ...this.drawings[idx], ...patch };
+    this.drawings = this.drawings.map((d, i) => (i === idx ? updated : d));
+    this.callbacks.onDrawingsChange?.(this.drawings);
+    this.scheduleRender();
+  }
+
+  public deleteDrawing(id: string) {
+    if (!this.drawings.some((d) => d.id === id)) return;
+    this.pushUndo();
+    this.drawings = this.drawings.filter((d) => d.id !== id);
+    if (this.selectedId === id) {
+      this.selectedId = null;
+      this.callbacks.onSelectionChange?.(null);
+    }
+    this.callbacks.onDrawingsChange?.(this.drawings);
+    this.scheduleRender();
+  }
+
+  public cloneDrawing(id: string) {
+    const orig = this.drawings.find((d) => d.id === id);
+    if (!orig) return;
+    this.pushUndo();
+    const offsetEpoch = tfToSeconds(this.timeframe) * 3;
+    const priceSpan = (this.viewPriceMax - this.viewPriceMin) * 0.03;
+    const clone: DrawingObject = {
+      ...orig,
+      id: `drw_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      points: orig.points.map((p) => ({ epoch: p.epoch + offsetEpoch, price: p.price - priceSpan })),
+      tpPrice: orig.tpPrice !== undefined ? orig.tpPrice - priceSpan : undefined,
+      slPrice: orig.slPrice !== undefined ? orig.slPrice - priceSpan : undefined,
+    };
+    this.drawings = [...this.drawings, clone];
+    this.selectedId = clone.id;
+    this.callbacks.onDrawingsChange?.(this.drawings);
+    this.callbacks.onSelectionChange?.(clone.id);
+    this.scheduleRender();
+  }
+
+  public clearDrawings() {
+    if (!this.drawings.length) return;
+    this.pushUndo();
+    this.drawings = [];
+    this.selectedId = null;
+    this.callbacks.onSelectionChange?.(null);
+    this.callbacks.onDrawingsChange?.(this.drawings);
+    this.scheduleRender();
+  }
+
+  public undo() {
+    if (!this.undoStack.length) return;
+    this.redoStack.push(this.cloneList(this.drawings));
+    this.drawings = this.undoStack.pop()!;
+    this.selectedId = null;
+    this.callbacks.onSelectionChange?.(null);
+    this.callbacks.onDrawingsChange?.(this.drawings);
+    this.emitHistory();
+    this.scheduleRender();
+  }
+
+  public redo() {
+    if (!this.redoStack.length) return;
+    this.undoStack.push(this.cloneList(this.drawings));
+    this.drawings = this.redoStack.pop()!;
+    this.selectedId = null;
+    this.callbacks.onSelectionChange?.(null);
+    this.callbacks.onDrawingsChange?.(this.drawings);
+    this.emitHistory();
+    this.scheduleRender();
+  }
+
+  public fitContent() {
+    if (!this.bars.length) {
+      this.scheduleRender();
+      return;
+    }
+    const visibleCount = Math.min(this.bars.length, 130);
+    this.barSpacing = clamp(this.plotWidth / (visibleCount + this.rightOffsetBars), 4, 24);
+    this.rightEdgeFloatIndex = this.bars.length - 1 + this.rightOffsetBars;
+    this.priceAutoFit = true;
+    this.scheduleRender();
+  }
+
+  public scrollToEpoch(epochSec: number) {
+    if (!this.bars.length) return;
+    const idx = this.epochToFloatIndex(epochSec);
+    const barsOnScreen = this.plotWidth / this.barSpacing;
+    this.rightEdgeFloatIndex = idx + barsOnScreen * 0.5;
+    this.scheduleRender();
+  }
+
+  public exportPng(): string {
+    this.render();
+    return this.canvas.toDataURL('image/png');
+  }
+
+  public destroy() {
+    if (this.rafId) cancelAnimationFrame(this.rafId);
+    if (this.countdownTimer) clearInterval(this.countdownTimer);
+    this.ro.disconnect();
+    this.unbindEvents();
+    this.canvas.remove();
+  }
+
+  // --- History ---
+
+  private cloneList(list: readonly DrawingObject[]): DrawingObject[] {
+    return list.map((d) => ({ ...d, points: d.points.map((p) => ({ ...p })) }));
+  }
+
+  private pushUndo() {
+    this.undoStack.push(this.cloneList(this.drawings));
+    if (this.undoStack.length > 50) this.undoStack.shift();
+    this.redoStack = [];
+    this.emitHistory();
+  }
+
+  private emitHistory() {
+    this.callbacks.onHistoryChange?.(this.undoStack.length > 0, this.redoStack.length > 0);
+  }
+
+  // --- Coordinate Mapping ---
+
+  private indexToX(idx: number): number {
+    return this.plotWidth - (this.rightEdgeFloatIndex - idx) * this.barSpacing;
+  }
+
+  private xToFloatIndex(x: number): number {
+    return this.rightEdgeFloatIndex - (this.plotWidth - x) / this.barSpacing;
+  }
+
+  private epochToFloatIndex(epoch: number): number {
+    const n = this.bars.length;
+    if (n === 0) return 0;
+    const tfSec = tfToSeconds(this.timeframe);
+    if (epoch <= this.bars[0].time) {
+      return (epoch - this.bars[0].time) / tfSec;
+    }
+    if (epoch >= this.bars[n - 1].time) {
+      return n - 1 + (epoch - this.bars[n - 1].time) / tfSec;
+    }
+    let lo = 0;
+    let hi = n - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (this.bars[mid].time === epoch) return mid;
+      if (this.bars[mid].time < epoch) lo = mid + 1;
+      else hi = mid - 1;
+    }
+    const i0 = Math.max(0, hi);
+    const i1 = Math.min(n - 1, lo);
+    const t0 = this.bars[i0].time;
+    const t1 = this.bars[i1].time;
+    if (t1 === t0) return i0;
+    return i0 + (epoch - t0) / (t1 - t0);
+  }
+
+  private floatIndexToEpoch(idx: number): number {
+    const n = this.bars.length;
+    if (n === 0) return Math.floor(Date.now() / 1000);
+    const tfSec = tfToSeconds(this.timeframe);
+    if (idx <= 0) return Math.round(this.bars[0].time + idx * tfSec);
+    if (idx >= n - 1) return Math.round(this.bars[n - 1].time + (idx - (n - 1)) * tfSec);
+    const i0 = Math.floor(idx);
+    const frac = idx - i0;
+    const t0 = this.bars[i0].time;
+    const t1 = this.bars[Math.min(n - 1, i0 + 1)].time;
+    return Math.round(t0 + frac * (t1 - t0));
+  }
+
+  private epochToX(epoch: number): number {
+    return this.indexToX(this.epochToFloatIndex(epoch));
+  }
+
+  private priceToY(price: number): number {
+    const span = this.viewPriceMax - this.viewPriceMin || 1;
+    return this.plotHeight * (1 - (price - this.viewPriceMin) / span);
+  }
+
+  private yToPrice(y: number): number {
+    const span = this.viewPriceMax - this.viewPriceMin || 1;
+    return this.viewPriceMin + (1 - y / this.plotHeight) * span;
+  }
+
+  private pointToXY(pt: DrawingPoint): { x: number; y: number } {
+    return { x: this.epochToX(pt.epoch), y: this.priceToY(pt.price) };
+  }
+
+  private computeSnapPoint(x: number, y: number): { x: number; y: number; epoch: number; price: number; snapped: boolean } {
+    const rawIdx = this.xToFloatIndex(x);
+    const rawEpoch = this.floatIndexToEpoch(rawIdx);
+    const rawPrice = this.yToPrice(y);
+
+    const effectiveMode: MagnetMode = this.shiftHeld
+      ? (this.magnetMode === 'off' ? 'weak' : 'off')
+      : this.magnetMode;
+
+    if (effectiveMode === 'off' || !this.bars.length) {
+      return { x, y, epoch: rawEpoch, price: rawPrice, snapped: false };
+    }
+
+    const barIdx = clamp(Math.round(rawIdx), 0, this.bars.length - 1);
+    const bar = this.bars[barIdx];
+    const barX = this.indexToX(barIdx);
+    const candidates = [bar.open, bar.high, bar.low, bar.close];
+
+    let bestPrice = rawPrice;
+    let bestDist = Infinity;
+    for (const p of candidates) {
+      const py = this.priceToY(p);
+      const d = Math.hypot(x - barX, y - py);
+      if (d < bestDist) {
+        bestDist = d;
+        bestPrice = p;
+      }
+    }
+
+    if (effectiveMode === 'weak' && bestDist > 18) {
+      return { x, y, epoch: rawEpoch, price: rawPrice, snapped: false };
+    }
+
+    return {
+      x: barX,
+      y: this.priceToY(bestPrice),
+      epoch: bar.time,
+      price: bestPrice,
+      snapped: true,
+    };
+  }
+
+  // --- Rendering ---
+
+  private scheduleRender() {
+    if (this.rafId) return;
+    this.rafId = requestAnimationFrame(() => {
+      this.rafId = 0;
+      this.render();
+    });
+  }
+
+  private computeVisiblePriceRange() {
+    if (!this.priceAutoFit) {
+      this.viewPriceMin = this.manualPriceMin;
+      this.viewPriceMax = this.manualPriceMax;
+      return;
+    }
+    if (!this.bars.length) {
+      this.viewPriceMin = 20000;
+      this.viewPriceMax = 21000;
+      return;
+    }
+    const leftIdx = Math.max(0, Math.floor(this.xToFloatIndex(0)));
+    const rightIdx = Math.min(this.bars.length - 1, Math.ceil(this.xToFloatIndex(this.plotWidth)));
+    let lo = Infinity;
+    let hi = -Infinity;
+    for (let i = leftIdx; i <= rightIdx; i++) {
+      const b = this.bars[i];
+      if (b.low < lo) lo = b.low;
+      if (b.high > hi) hi = b.high;
+    }
+    if (!Number.isFinite(lo) || !Number.isFinite(hi)) {
+      lo = this.bars[0].low;
+      hi = this.bars[0].high;
+    }
+    if (hi === lo) {
+      hi += 10;
+      lo -= 10;
+    }
+    const pad = (hi - lo) * 0.1;
+    this.viewPriceMin = lo - pad;
+    this.viewPriceMax = hi + pad;
+  }
+
+  public render() {
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.scale(this.dpr, this.dpr);
+
+    // Pure white single light theme canvas
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, this.width, this.height);
+
+    this.computeVisiblePriceRange();
+
+    const pw = this.plotWidth;
+    const ph = this.plotHeight;
+
+    // Plot clip region
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, pw, ph);
+    ctx.clip();
+
+    if (this.settings.watermark) {
+      this.drawWatermark(ctx, pw, ph);
+    }
+
+    if (this.indicators.killzones) {
+      this.drawKillzones(ctx, ph);
+    }
+
+    if (this.indicators.volume) {
+      this.drawVolume(ctx, ph);
+    }
+
+    if (this.indicators.pdhl) {
+      this.drawPdhl(ctx, pw);
+    }
+
+    this.drawExternalOverlays(ctx, pw, ph);
+    this.drawPriceSeries(ctx);
+    this.drawBrackets(ctx, pw);
+
+    if (this.indicators.swings) {
+      this.drawSwings(ctx);
+    }
+
+    if (this.settings.hiloTags) {
+      this.drawVisibleHiLoTags(ctx);
+    }
+
+    this.drawLastPriceLine(ctx, pw);
+
+    if (!this.hideAllDrawings) {
+      for (const d of this.drawings) {
+        if (!d.hidden) this.drawObject(ctx, d, d.id === this.selectedId);
+      }
+      if (this.draftDrawing) {
+        this.drawObject(ctx, this.draftDrawing, false);
+      }
+    }
+
+    if (this.measureStart && this.measureEnd) {
+      this.drawMeasureBox(ctx, this.measureStart, this.measureEnd);
+    }
+
+    // Crosshair & magnetic snap ring
+    if (this.mouseX >= 0 && this.mouseX <= pw && this.mouseY >= 0 && this.mouseY <= ph) {
+      const cx = this.snappedPoint ? this.snappedPoint.x : this.mouseX;
+      const cy = this.snappedPoint ? this.snappedPoint.y : this.mouseY;
+      ctx.save();
+      ctx.strokeStyle = this.selectBarCutMode ? '#2563eb' : 'rgba(100, 116, 139, 0.45)';
+      ctx.lineWidth = this.selectBarCutMode ? 1.5 : 1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(cx, 0);
+      ctx.lineTo(cx, ph);
+      if (!this.selectBarCutMode) {
+        ctx.moveTo(0, cy);
+        ctx.lineTo(pw, cy);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      if (this.snappedPoint) {
+        ctx.save();
+        ctx.strokeStyle = SNAP_BLUE;
+        ctx.lineWidth = 1.75;
+        ctx.beginPath();
+        ctx.arc(this.snappedPoint.x, this.snappedPoint.y, 4.5, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    ctx.restore(); // end plot clip
+
+    // Axes labels (zero axis lines, zero gridlines)
+    this.drawPriceAxis(ctx, pw, ph);
+    this.drawTimeAxis(ctx, pw, ph);
+    this.drawLastPricePill(ctx, pw);
+    this.drawCrosshairPills(ctx, pw, ph);
+
+    ctx.restore();
+  }
+
+  private drawWatermark(ctx: CanvasRenderingContext2D, pw: number, ph: number) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.045)';
+    ctx.font = `700 42px ${this.fontSans}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`NDX100 · ${this.timeframe.toUpperCase()}`, pw / 2, ph / 2);
+    ctx.restore();
+  }
+
+  private drawKillzones(ctx: CanvasRenderingContext2D, ph: number) {
+    if (!this.bars.length) return;
+    const leftIdx = Math.max(0, Math.floor(this.xToFloatIndex(0)));
+    const rightIdx = Math.min(this.bars.length - 1, Math.ceil(this.xToFloatIndex(this.plotWidth)));
+
+    let runStart = -1;
+    const flushRun = (endIdx: number) => {
+      if (runStart < 0) return;
+      const x1 = this.indexToX(runStart) - this.barSpacing * 0.5;
+      const x2 = this.indexToX(endIdx) + this.barSpacing * 0.5;
+      ctx.save();
+      ctx.fillStyle = 'rgba(37, 99, 235, 0.06)';
+      ctx.fillRect(x1, 0, Math.max(2, x2 - x1), ph);
+      ctx.fillStyle = 'rgba(37, 99, 235, 0.65)';
+      ctx.font = `600 10px ${this.fontSans}`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText('NY AM KZ', x1 + 4, 34);
+      ctx.restore();
+      runStart = -1;
+    };
+
+    for (let i = leftIdx; i <= rightIdx; i++) {
+      const min = getNyMinutesOfDay(this.bars[i].time);
+      const inKz = isMinuteInRange(min, NY_AM_WINDOW.startMin, NY_AM_WINDOW.endMin);
+      if (inKz && runStart < 0) runStart = i;
+      else if (!inKz && runStart >= 0) flushRun(i - 1);
+    }
+    flushRun(rightIdx);
+  }
+
+  private drawVolume(ctx: CanvasRenderingContext2D, ph: number) {
+    if (!this.bars.length) return;
+    const leftIdx = Math.max(0, Math.floor(this.xToFloatIndex(0)));
+    const rightIdx = Math.min(this.bars.length - 1, Math.ceil(this.xToFloatIndex(this.plotWidth)));
+    let maxVol = 0;
+    for (let i = leftIdx; i <= rightIdx; i++) {
+      if (this.bars[i].volume > maxVol) maxVol = this.bars[i].volume;
+    }
+    if (maxVol <= 0) return;
+    const volMaxH = ph * 0.14;
+    const bw = Math.max(1, this.barSpacing * 0.7);
+    ctx.save();
+    for (let i = leftIdx; i <= rightIdx; i++) {
+      const b = this.bars[i];
+      const h = (b.volume / maxVol) * volMaxH;
+      const x = this.indexToX(i) - bw / 2;
+      ctx.fillStyle = b.close >= b.open ? 'rgba(22, 163, 74, 0.18)' : 'rgba(17, 24, 39, 0.14)';
+      ctx.fillRect(x, ph - h, bw, h);
+    }
+    ctx.restore();
+  }
+
+  private drawPdhl(ctx: CanvasRenderingContext2D, pw: number) {
+    if (!this.bars.length) return;
+    const leftIdx = Math.max(0, Math.floor(this.xToFloatIndex(0)));
+    const rightIdx = Math.min(this.bars.length - 1, Math.ceil(this.xToFloatIndex(this.plotWidth)));
+    const curDate = getNyDateIso(this.bars[rightIdx].time);
+    let prevDate = '';
+    let pdh = -Infinity;
+    let pdl = Infinity;
+    for (let i = rightIdx; i >= Math.max(0, leftIdx - 400); i--) {
+      const d = getNyDateIso(this.bars[i].time);
+      if (d === curDate) continue;
+      if (!prevDate) prevDate = d;
+      if (d !== prevDate) break;
+      if (this.bars[i].high > pdh) pdh = this.bars[i].high;
+      if (this.bars[i].low < pdl) pdl = this.bars[i].low;
+    }
+    if (!Number.isFinite(pdh) || !Number.isFinite(pdl)) return;
+
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.lineWidth = 1;
+    ctx.font = `600 10px ${this.fontSans}`;
+    ctx.textBaseline = 'bottom';
+    ctx.textAlign = 'right';
+
+    const yH = this.priceToY(pdh);
+    ctx.strokeStyle = '#0284c7';
+    ctx.beginPath();
+    ctx.moveTo(0, yH);
+    ctx.lineTo(pw, yH);
+    ctx.stroke();
+    ctx.fillStyle = '#0284c7';
+    ctx.fillText(`PDH ${pdh.toFixed(2)}`, pw - 8, yH - 3);
+
+    const yL = this.priceToY(pdl);
+    ctx.strokeStyle = '#d97706';
+    ctx.beginPath();
+    ctx.moveTo(0, yL);
+    ctx.lineTo(pw, yL);
+    ctx.stroke();
+    ctx.fillStyle = '#d97706';
+    ctx.fillText(`PDL ${pdl.toFixed(2)}`, pw - 8, yL - 3);
+    ctx.restore();
+  }
+
+  private drawSwings(ctx: CanvasRenderingContext2D) {
+    if (this.bars.length < 3) return;
+    const leftIdx = Math.max(1, Math.floor(this.xToFloatIndex(0)));
+    const rightIdx = Math.min(this.bars.length - 2, Math.ceil(this.xToFloatIndex(this.plotWidth)));
+    ctx.save();
+    ctx.font = `600 10px ${this.fontSans}`;
+    ctx.textAlign = 'center';
+    for (let i = leftIdx; i <= rightIdx; i++) {
+      const prev = this.bars[i - 1];
+      const cur = this.bars[i];
+      const next = this.bars[i + 1];
+      const x = this.indexToX(i);
+      if (cur.high > prev.high && cur.high > next.high) {
+        const y = this.priceToY(cur.high) - 6;
+        ctx.fillStyle = '#dc2626';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('SH', x, y);
+      }
+      if (cur.low < prev.low && cur.low < next.low) {
+        const y = this.priceToY(cur.low) + 6;
+        ctx.fillStyle = '#16a34a';
+        ctx.textBaseline = 'top';
+        ctx.fillText('SL', x, y);
+      }
+    }
+    ctx.restore();
+  }
+
+  private drawExternalOverlays(ctx: CanvasRenderingContext2D, pw: number, _ph: number) {
+    for (const ov of this.overlays) {
+      ctx.save();
+      if (ov.kind === 'box' && ov.startEpoch !== undefined && ov.endEpoch !== undefined && ov.high !== undefined && ov.low !== undefined) {
+        const x1 = this.epochToX(ov.startEpoch);
+        const x2 = this.epochToX(ov.endEpoch);
+        const y1 = this.priceToY(ov.high);
+        const y2 = this.priceToY(ov.low);
+        ctx.fillStyle = ov.fill || hexToRgba(ov.color, 0.14);
+        ctx.fillRect(Math.min(x1, x2), Math.min(y1, y2), Math.max(2, Math.abs(x2 - x1)), Math.max(2, Math.abs(y2 - y1)));
+        ctx.strokeStyle = ov.color;
+        ctx.lineWidth = 1;
+        if (ov.dashed) ctx.setLineDash([4, 4]);
+        ctx.strokeRect(Math.min(x1, x2), Math.min(y1, y2), Math.max(2, Math.abs(x2 - x1)), Math.max(2, Math.abs(y2 - y1)));
+        if (ov.label) {
+          ctx.fillStyle = ov.color;
+          ctx.font = `600 10px ${this.fontSans}`;
+          ctx.fillText(ov.label, Math.min(x1, x2) + 4, Math.min(y1, y2) - 4);
+        }
+      } else if (ov.kind === 'hline' && ov.price !== undefined) {
+        const y = this.priceToY(ov.price);
+        ctx.strokeStyle = ov.color;
+        ctx.lineWidth = 1.25;
+        if (ov.dashed) ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(pw, y);
+        ctx.stroke();
+        if (ov.label) {
+          ctx.fillStyle = ov.color;
+          ctx.font = `600 10px ${this.fontSans}`;
+          ctx.fillText(ov.label, 8, y - 4);
+        }
+      } else if (ov.kind === 'marker' && ov.epoch !== undefined && ov.price !== undefined) {
+        const x = this.epochToX(ov.epoch);
+        const y = this.priceToY(ov.price);
+        ctx.fillStyle = ov.color;
+        ctx.beginPath();
+        ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        if (ov.label) {
+          ctx.font = `600 10px ${this.fontSans}`;
+          ctx.fillText(ov.label, x + 7, y + 3);
+        }
+      }
+      ctx.restore();
+    }
+  }
+
+  private drawBrackets(ctx: CanvasRenderingContext2D, pw: number) {
+    for (const br of this.brackets) {
+      const xStart = br.entryEpoch !== undefined ? Math.max(0, this.epochToX(br.entryEpoch)) : 0;
+      const yEntry = this.priceToY(br.entryPrice);
+      const yStop = this.priceToY(br.stopPrice);
+      const yTarget = this.priceToY(br.targetPrice);
+
+      ctx.save();
+      // Target zone
+      ctx.fillStyle = 'rgba(22, 163, 74, 0.10)';
+      ctx.fillRect(xStart, Math.min(yEntry, yTarget), pw - xStart, Math.abs(yTarget - yEntry));
+      // Stop zone
+      ctx.fillStyle = 'rgba(220, 38, 38, 0.10)';
+      ctx.fillRect(xStart, Math.min(yEntry, yStop), pw - xStart, Math.abs(yStop - yEntry));
+
+      const drawLevel = (y: number, color: string, text: string) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(xStart, y);
+        ctx.lineTo(pw, y);
+        ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.font = `600 10px ${this.fontMono}`;
+        ctx.fillText(text, xStart + 6, y - 4);
+      };
+
+      drawLevel(yEntry, '#2563eb', `${br.label || br.direction} Entry ${br.entryPrice.toFixed(2)}`);
+      drawLevel(yTarget, '#16a34a', `TP ${br.targetPrice.toFixed(2)}`);
+      drawLevel(yStop, '#dc2626', `SL ${br.stopPrice.toFixed(2)}`);
+      ctx.restore();
+    }
+  }
+
+  private drawPriceSeries(ctx: CanvasRenderingContext2D) {
+    if (!this.bars.length) return;
+    const leftIdx = Math.max(0, Math.floor(this.xToFloatIndex(0)) - 1);
+    const rightIdx = Math.min(this.bars.length - 1, Math.ceil(this.xToFloatIndex(this.plotWidth)) + 1);
+
+    if (this.chartStyle === 'line') {
+      ctx.save();
+      ctx.strokeStyle = BEAR_COLOR;
+      ctx.lineWidth = 1.75;
+      ctx.beginPath();
+      for (let i = leftIdx; i <= rightIdx; i++) {
+        const x = this.indexToX(i);
+        const y = this.priceToY(this.bars[i].close);
+        if (i === leftIdx) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
+
+    const bodyW = Math.max(1.5, Math.floor(this.barSpacing * 0.68));
+    const halfW = bodyW / 2;
+
+    for (let i = leftIdx; i <= rightIdx; i++) {
+      const b = this.bars[i];
+      const x = Math.round(this.indexToX(i)) + 0.5;
+      const isBull = b.close >= b.open;
+      const color = isBull ? BULL_COLOR : BEAR_COLOR;
+
+      const yHigh = this.priceToY(b.high);
+      const yLow = this.priceToY(b.low);
+      const yOpen = this.priceToY(b.open);
+      const yClose = this.priceToY(b.close);
+
+      // 1px sharp wick
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, yHigh);
+      ctx.lineTo(x, yLow);
+      ctx.stroke();
+
+      // 0px radius body
+      const top = Math.min(yOpen, yClose);
+      const height = Math.max(1, Math.abs(yClose - yOpen));
+      const left = Math.round(x - halfW);
+
+      if (this.chartStyle === 'hollow' && isBull) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(left, top, bodyW, height);
+        ctx.strokeStyle = BULL_COLOR;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(left + 0.5, top + 0.5, Math.max(1, bodyW - 1), Math.max(1, height - 1));
+      } else {
+        ctx.fillStyle = color;
+        ctx.fillRect(left, top, bodyW, height);
+      }
+    }
+  }
+
+  private drawVisibleHiLoTags(ctx: CanvasRenderingContext2D) {
+    if (!this.bars.length) return;
+    const leftIdx = Math.max(0, Math.floor(this.xToFloatIndex(0)));
+    const rightIdx = Math.min(this.bars.length - 1, Math.ceil(this.xToFloatIndex(this.plotWidth)));
+    let hiIdx = leftIdx;
+    let loIdx = leftIdx;
+    for (let i = leftIdx + 1; i <= rightIdx; i++) {
+      if (this.bars[i].high > this.bars[hiIdx].high) hiIdx = i;
+      if (this.bars[i].low < this.bars[loIdx].low) loIdx = i;
+    }
+    ctx.save();
+    ctx.font = `600 10px ${this.fontMono}`;
+    ctx.textAlign = 'center';
+
+    const hiBar = this.bars[hiIdx];
+    ctx.fillStyle = DARK_TEXT;
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(`H ${hiBar.high.toFixed(2)}`, this.indexToX(hiIdx), this.priceToY(hiBar.high) - 4);
+
+    const loBar = this.bars[loIdx];
+    ctx.fillStyle = DARK_TEXT;
+    ctx.textBaseline = 'top';
+    ctx.fillText(`L ${loBar.low.toFixed(2)}`, this.indexToX(loIdx), this.priceToY(loBar.low) + 4);
+    ctx.restore();
+  }
+
+  private drawLastPriceLine(ctx: CanvasRenderingContext2D, pw: number) {
+    if (!this.bars.length) return;
+    const last = this.bars[this.bars.length - 1];
+    const y = this.priceToY(last.close);
+    ctx.save();
+    ctx.strokeStyle = last.close >= last.open ? BULL_COLOR : BEAR_COLOR;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([2, 3]);
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(pw, y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  private drawLastPricePill(ctx: CanvasRenderingContext2D, pw: number) {
+    if (!this.bars.length) return;
+    const last = this.bars[this.bars.length - 1];
+    const y = clamp(this.priceToY(last.close), 12, this.plotHeight - 12);
+    const isBull = last.close >= last.open;
+    const bg = isBull ? BULL_COLOR : BEAR_COLOR;
+
+    const pillH = this.settings.countdown ? 28 : 18;
+    ctx.save();
+    ctx.fillStyle = bg;
+    ctx.fillRect(pw + 2, y - pillH / 2, RIGHT_GUTTER - 4, pillH);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `600 10.5px ${this.fontMono}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(last.close.toFixed(2), pw + RIGHT_GUTTER / 2, this.settings.countdown ? y - 5 : y);
+
+    if (this.settings.countdown) {
+      const tfSec = tfToSeconds(this.timeframe);
+      const nowSec = Math.floor(Date.now() / 1000);
+      const rem = tfSec - (nowSec % tfSec);
+      const mm = String(Math.floor(rem / 60)).padStart(2, '0');
+      const ss = String(rem % 60).padStart(2, '0');
+      ctx.font = `500 9.5px ${this.fontMono}`;
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.fillText(`${mm}:${ss}`, pw + RIGHT_GUTTER / 2, y + 7);
+    }
+    ctx.restore();
+  }
+
+  private drawPriceAxis(ctx: CanvasRenderingContext2D, pw: number, ph: number) {
+    const span = this.viewPriceMax - this.viewPriceMin;
+    if (span <= 0) return;
+    const targetTicks = Math.max(4, Math.floor(ph / 55));
+    const rawStep = span / targetTicks;
+    const pow10 = Math.pow(10, Math.floor(Math.log10(rawStep)));
+    const norm = rawStep / pow10;
+    const niceNorm = norm < 1.5 ? 1 : norm < 3 ? 2 : norm < 7 ? 5 : 10;
+    const step = niceNorm * pow10;
+
+    const first = Math.ceil(this.viewPriceMin / step) * step;
+    ctx.save();
+    ctx.fillStyle = MUTED_TEXT;
+    ctx.font = `400 11px ${this.fontMono}`;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    for (let p = first; p <= this.viewPriceMax; p += step) {
+      const y = this.priceToY(p);
+      if (y < 10 || y > ph - 10) continue;
+      ctx.fillText(p.toFixed(2), pw + RIGHT_GUTTER - 6, y);
+    }
+    ctx.restore();
+  }
+
+  private drawTimeAxis(ctx: CanvasRenderingContext2D, pw: number, ph: number) {
+    if (!this.bars.length) return;
+    const leftIdx = Math.max(0, Math.floor(this.xToFloatIndex(0)));
+    const rightIdx = Math.min(this.bars.length - 1, Math.ceil(this.xToFloatIndex(pw)));
+
+    const minLabelPx = 88;
+    const stepBars = Math.max(1, Math.ceil(minLabelPx / this.barSpacing));
+    let lastDate = '';
+
+    ctx.save();
+    ctx.font = `400 11px ${this.fontSans}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    for (let i = leftIdx; i <= rightIdx; i++) {
+      const b = this.bars[i];
+      const nyDate = getNyDateIso(b.time);
+      const isDateBoundary = lastDate !== '' && nyDate !== lastDate;
+      lastDate = nyDate;
+
+      if (!isDateBoundary && i % stepBars !== 0) continue;
+      const x = this.indexToX(i);
+      if (x < 30 || x > pw - 30) continue;
+
+      if (isDateBoundary) {
+        ctx.fillStyle = DARK_TEXT;
+        ctx.font = `700 11px ${this.fontSans}`;
+        ctx.fillText(nyDate.slice(5), x, ph + BOTTOM_GUTTER / 2);
+      } else {
+        ctx.fillStyle = MUTED_TEXT;
+        ctx.font = `400 11px ${this.fontMono}`;
+        ctx.fillText(formatEpochInTz(b.time, this.settings.tz, false), x, ph + BOTTOM_GUTTER / 2);
+      }
+    }
+    ctx.restore();
+  }
+
+  private drawCrosshairPills(ctx: CanvasRenderingContext2D, pw: number, ph: number) {
+    if (this.mouseX < 0 || this.mouseX > pw || this.mouseY < 0 || this.mouseY > ph) return;
+    const cx = this.snappedPoint ? this.snappedPoint.x : this.mouseX;
+    const cy = this.snappedPoint ? this.snappedPoint.y : this.mouseY;
+    const price = this.snappedPoint ? this.snappedPoint.price : this.yToPrice(cy);
+    const epoch = this.snappedPoint ? this.snappedPoint.epoch : this.floatIndexToEpoch(this.xToFloatIndex(cx));
+
+    ctx.save();
+    // Price pill
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(pw + 2, cy - 9, RIGHT_GUTTER - 4, 18);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `600 10.5px ${this.fontMono}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(price.toFixed(2), pw + RIGHT_GUTTER / 2, cy);
+
+    // Time pill
+    const label = formatEpochInTz(epoch, this.settings.tz, true);
+    const boxW = 108;
+    const bx = clamp(cx - boxW / 2, 2, pw - boxW - 2);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(bx, ph + 3, boxW, 20);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `600 10.5px ${this.fontMono}`;
+    ctx.fillText(label, bx + boxW / 2, ph + 13);
+    ctx.restore();
+  }
+
+  // --- Drawing Rendering ---
+
+  private applyStrokeStyle(ctx: CanvasRenderingContext2D, d: DrawingObject) {
+    ctx.strokeStyle = d.borderColor;
+    ctx.lineWidth = d.lineWidth;
+    if (d.lineStyle === 'dashed') ctx.setLineDash([6, 4]);
+    else if (d.lineStyle === 'dotted') ctx.setLineDash([2, 3]);
+    else ctx.setLineDash([]);
+  }
+
+  private drawObject(ctx: CanvasRenderingContext2D, d: DrawingObject, isSelected: boolean) {
+    if (!d.points.length) return;
+    ctx.save();
+    this.applyStrokeStyle(ctx, d);
+
+    const pts = d.points.map((p) => this.pointToXY(p));
+    const pw = this.plotWidth;
+    const ph = this.plotHeight;
+
+    switch (d.tool) {
+      case 'trend':
+      case 'arrow':
+      case 'extline':
+      case 'ray': {
+        if (pts.length < 2) break;
+        const [p0, p1] = pts;
+        let x1 = p0.x;
+        let y1 = p0.y;
+        let x2 = p1.x;
+        let y2 = p1.y;
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        if (d.tool === 'ray' && (dx !== 0 || dy !== 0)) {
+          const scale = 4000 / Math.max(1, Math.hypot(dx, dy));
+          x2 = x1 + dx * scale;
+          y2 = y1 + dy * scale;
+        } else if (d.tool === 'extline' && (dx !== 0 || dy !== 0)) {
+          const scale = 4000 / Math.max(1, Math.hypot(dx, dy));
+          x1 = p0.x - dx * scale;
+          y1 = p0.y - dy * scale;
+          x2 = p0.x + dx * scale;
+          y2 = p0.y + dy * scale;
+        }
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        if (d.tool === 'arrow') {
+          const ang = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+          const head = 9;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p1.x - head * Math.cos(ang - Math.PI / 6), p1.y - head * Math.sin(ang - Math.PI / 6));
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p1.x - head * Math.cos(ang + Math.PI / 6), p1.y - head * Math.sin(ang + Math.PI / 6));
+          ctx.stroke();
+        }
+        if (d.label) {
+          ctx.fillStyle = d.borderColor;
+          ctx.font = `600 11px ${this.fontSans}`;
+          ctx.fillText(d.label, (p0.x + p1.x) / 2, Math.min(p0.y, p1.y) - 6);
+        }
+        break;
+      }
+
+      case 'hline': {
+        const y = pts[0].y;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(pw, y);
+        ctx.stroke();
+        if (d.label) {
+          ctx.fillStyle = d.borderColor;
+          ctx.font = `600 11px ${this.fontSans}`;
+          ctx.fillText(`${d.label} (${d.points[0].price.toFixed(2)})`, 10, y - 5);
+        }
+        break;
+      }
+
+      case 'vline': {
+        const x = pts[0].x;
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, ph);
+        ctx.stroke();
+        if (d.label) {
+          ctx.fillStyle = d.borderColor;
+          ctx.font = `600 11px ${this.fontSans}`;
+          ctx.fillText(d.label, x + 5, 16);
+        }
+        break;
+      }
+
+      case 'crossline': {
+        const { x, y } = pts[0];
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(pw, y);
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, ph);
+        ctx.stroke();
+        break;
+      }
+
+      case 'rect':
+      case 'pdarray': {
+        if (pts.length < 2) break;
+        const x = Math.min(pts[0].x, pts[1].x);
+        const y = Math.min(pts[0].y, pts[1].y);
+        const w = Math.abs(pts[1].x - pts[0].x);
+        const h = Math.abs(pts[1].y - pts[0].y);
+        ctx.fillStyle = hexToRgba(d.fillColor, d.fillOpacity);
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeRect(x, y, w, h);
+        if (d.showMidline) {
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(x, y + h / 2);
+          ctx.lineTo(x + w, y + h / 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        if (d.label) {
+          ctx.fillStyle = d.borderColor;
+          ctx.font = `600 11px ${this.fontSans}`;
+          ctx.fillText(d.label, x + 5, y + 14);
+        }
+        break;
+      }
+
+      case 'circle': {
+        if (pts.length < 2) break;
+        const cx = (pts[0].x + pts[1].x) / 2;
+        const cy = (pts[0].y + pts[1].y) / 2;
+        const rx = Math.max(2, Math.abs(pts[1].x - pts[0].x) / 2);
+        const ry = Math.max(2, Math.abs(pts[1].y - pts[0].y) / 2);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fillStyle = hexToRgba(d.fillColor, d.fillOpacity);
+        ctx.fill();
+        ctx.stroke();
+        break;
+      }
+
+      case 'fib': {
+        if (pts.length < 2) break;
+        const x1 = Math.min(pts[0].x, pts[1].x);
+        const x2 = Math.max(pts[0].x, pts[1].x);
+        const pStart = d.points[0].price;
+        const pEnd = d.points[1].price;
+        ctx.font = `600 10px ${this.fontMono}`;
+        for (const r of FIB_RATIOS) {
+          const price = pStart + (pEnd - pStart) * r;
+          const y = this.priceToY(price);
+          const isOte = r === 0.618 || r === 0.705 || r === 0.786;
+          ctx.strokeStyle = isOte ? '#2563eb' : d.borderColor;
+          ctx.lineWidth = isOte ? 1.5 : 1;
+          ctx.setLineDash(r === 0.5 ? [4, 4] : []);
+          ctx.beginPath();
+          ctx.moveTo(x1, y);
+          ctx.lineTo(x2, y);
+          ctx.stroke();
+          ctx.fillStyle = isOte ? '#2563eb' : d.borderColor;
+          ctx.fillText(`${(r * 100).toFixed(1)}% (${price.toFixed(2)})`, x1 + 4, y - 3);
+        }
+        break;
+      }
+
+      case 'longpos':
+      case 'shortpos': {
+        if (pts.length < 2) break;
+        const x1 = Math.min(pts[0].x, pts[1].x);
+        const x2 = Math.max(pts[0].x, pts[1].x);
+        const w = Math.max(40, x2 - x1);
+        const entryP = d.points[0].price;
+        const isLong = d.tool === 'longpos';
+        const tpP = d.tpPrice ?? (isLong ? entryP + Math.abs(entryP - d.points[1].price) * 2 : entryP - Math.abs(entryP - d.points[1].price) * 2);
+        const slP = d.slPrice ?? d.points[1].price;
+
+        const yEntry = this.priceToY(entryP);
+        const yTp = this.priceToY(tpP);
+        const ySl = this.priceToY(slP);
+
+        ctx.fillStyle = 'rgba(22, 163, 74, 0.16)';
+        ctx.fillRect(x1, Math.min(yEntry, yTp), w, Math.abs(yTp - yEntry));
+        ctx.fillStyle = 'rgba(220, 38, 38, 0.16)';
+        ctx.fillRect(x1, Math.min(yEntry, ySl), w, Math.abs(ySl - yEntry));
+
+        ctx.strokeStyle = '#16a34a';
+        ctx.strokeRect(x1, Math.min(yEntry, yTp), w, Math.abs(yTp - yEntry));
+        ctx.strokeStyle = '#dc2626';
+        ctx.strokeRect(x1, Math.min(yEntry, ySl), w, Math.abs(ySl - yEntry));
+
+        const riskPts = Math.abs(entryP - slP);
+        const rewardPts = Math.abs(tpP - entryP);
+        const rr = riskPts > 0 ? rewardPts / riskPts : 0;
+
+        ctx.fillStyle = DARK_TEXT;
+        ctx.font = `600 10.5px ${this.fontMono}`;
+        ctx.fillText(`R:R ${rr.toFixed(2)} · TP +${rewardPts.toFixed(1)} · SL -${riskPts.toFixed(1)}`, x1 + 6, yEntry - 6);
+        break;
+      }
+
+      case 'brush':
+      case 'highlighter':
+      case 'path': {
+        if (pts.length < 2) break;
+        ctx.save();
+        if (d.tool === 'highlighter') {
+          ctx.globalAlpha = 0.35;
+          ctx.lineWidth = Math.max(8, d.lineWidth * 4);
+        }
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.stroke();
+        ctx.restore();
+        break;
+      }
+
+      case 'text': {
+        const { x, y } = pts[0];
+        ctx.fillStyle = d.borderColor;
+        ctx.font = `600 13px ${this.fontSans}`;
+        ctx.fillText(d.label || 'Note', x, y);
+        break;
+      }
+
+      case 'pricelabel': {
+        const { x, y } = pts[0];
+        const txt = `${d.label ? d.label + ' ' : ''}${d.points[0].price.toFixed(2)}`;
+        ctx.font = `600 11px ${this.fontMono}`;
+        const tw = ctx.measureText(txt).width + 12;
+        ctx.fillStyle = d.borderColor;
+        ctx.fillRect(x, y - 10, tw, 20);
+        ctx.fillStyle = '#ffffff';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(txt, x + 6, y);
+        break;
+      }
+    }
+
+    if (isSelected) {
+      this.drawSelectionHandles(ctx, d, pts);
+    }
+    ctx.restore();
+  }
+
+  private getHandles(d: DrawingObject, pts: Array<{ x: number; y: number }>): Array<{ id: HandleId; x: number; y: number }> {
+    if (d.tool === 'longpos' || d.tool === 'shortpos') {
+      if (pts.length < 2) return [];
+      const cx = (pts[0].x + pts[1].x) / 2;
+      const entryP = d.points[0].price;
+      const isLong = d.tool === 'longpos';
+      const tpP = d.tpPrice ?? (isLong ? entryP + Math.abs(entryP - d.points[1].price) * 2 : entryP - Math.abs(entryP - d.points[1].price) * 2);
+      const slP = d.slPrice ?? d.points[1].price;
+      return [
+        { id: 'entry', x: cx, y: this.priceToY(entryP) },
+        { id: 'tp', x: cx, y: this.priceToY(tpP) },
+        { id: 'sl', x: cx, y: this.priceToY(slP) },
+      ];
+    }
+
+    if (d.tool === 'rect' || d.tool === 'pdarray' || d.tool === 'circle' || d.tool === 'fib') {
+      if (pts.length < 2) return [];
+      const x1 = Math.min(pts[0].x, pts[1].x);
+      const x2 = Math.max(pts[0].x, pts[1].x);
+      const y1 = Math.min(pts[0].y, pts[1].y);
+      const y2 = Math.max(pts[0].y, pts[1].y);
+      const xm = (x1 + x2) / 2;
+      const ym = (y1 + y2) / 2;
+      return [
+        { id: 'tl', x: x1, y: y1 },
+        { id: 'tm', x: xm, y: y1 },
+        { id: 'tr', x: x2, y: y1 },
+        { id: 'ml', x: x1, y: ym },
+        { id: 'mr', x: x2, y: ym },
+        { id: 'bl', x: x1, y: y2 },
+        { id: 'bm', x: xm, y: y2 },
+        { id: 'br', x: x2, y: y2 },
+      ];
+    }
+
+    if (pts.length >= 2) {
+      return [
+        { id: 'p0', x: pts[0].x, y: pts[0].y },
+        { id: 'p1', x: pts[1].x, y: pts[1].y },
+      ];
+    }
+    return [{ id: 'p0', x: pts[0].x, y: pts[0].y }];
+  }
+
+  private drawSelectionHandles(ctx: CanvasRenderingContext2D, d: DrawingObject, pts: Array<{ x: number; y: number }>) {
+    const handles = this.getHandles(d, pts);
+    ctx.save();
+    ctx.setLineDash([]);
+    for (const h of handles) {
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = h.id === 'tp' ? '#16a34a' : h.id === 'sl' ? '#dc2626' : SNAP_BLUE;
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(h.x - 4, h.y - 4, 8, 8);
+      ctx.strokeRect(h.x - 4, h.y - 4, 8, 8);
+    }
+    ctx.restore();
+  }
+
+  private drawMeasureBox(ctx: CanvasRenderingContext2D, a: DrawingPoint, b: DrawingPoint) {
+    const pa = this.pointToXY(a);
+    const pb = this.pointToXY(b);
+    const x = Math.min(pa.x, pb.x);
+    const y = Math.min(pa.y, pb.y);
+    const w = Math.abs(pb.x - pa.x);
+    const h = Math.abs(pb.y - pa.y);
+    const diff = b.price - a.price;
+    const pct = a.price !== 0 ? (diff / a.price) * 100 : 0;
+    const barsCount = Math.abs(Math.round(this.epochToFloatIndex(b.epoch) - this.epochToFloatIndex(a.epoch)));
+
+    ctx.save();
+    ctx.fillStyle = diff >= 0 ? 'rgba(22, 163, 74, 0.14)' : 'rgba(220, 38, 38, 0.14)';
+    ctx.strokeStyle = diff >= 0 ? '#16a34a' : '#dc2626';
+    ctx.lineWidth = 1;
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeRect(x, y, w, h);
+
+    const txt = `${diff >= 0 ? '+' : ''}${diff.toFixed(2)} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%) · ${barsCount} bars`;
+    ctx.font = `600 11px ${this.fontMono}`;
+    const tw = ctx.measureText(txt).width + 14;
+    const lx = x + w / 2 - tw / 2;
+    const ly = diff >= 0 ? y - 24 : y + h + 6;
+    ctx.fillStyle = diff >= 0 ? '#16a34a' : '#dc2626';
+    ctx.fillRect(lx, ly, tw, 20);
+    ctx.fillStyle = '#ffffff';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    ctx.fillText(txt, x + w / 2, ly + 10);
+    ctx.restore();
+  }
+
+  // --- Hit Testing ---
+
+  private hitTestHandle(x: number, y: number): { id: string; handle: HandleId } | null {
+    if (!this.selectedId || this.hideAllDrawings) return null;
+    const d = this.drawings.find((item) => item.id === this.selectedId);
+    if (!d || d.hidden || d.locked || this.lockAllDrawings) return null;
+    const pts = d.points.map((p) => this.pointToXY(p));
+    for (const h of this.getHandles(d, pts)) {
+      if (Math.hypot(x - h.x, y - h.y) <= 8) {
+        return { id: d.id, handle: h.id };
+      }
+    }
+    return null;
+  }
+
+  private hitTestDrawing(x: number, y: number): DrawingObject | null {
+    if (this.hideAllDrawings) return null;
+    for (let i = this.drawings.length - 1; i >= 0; i--) {
+      const d = this.drawings[i];
+      if (d.hidden) continue;
+      const pts = d.points.map((p) => this.pointToXY(p));
+      if (!pts.length) continue;
+
+      if (d.tool === 'hline' && Math.abs(y - pts[0].y) <= 6) return d;
+      if (d.tool === 'vline' && Math.abs(x - pts[0].x) <= 6) return d;
+      if (d.tool === 'crossline' && (Math.abs(y - pts[0].y) <= 6 || Math.abs(x - pts[0].x) <= 6)) return d;
+      if ((d.tool === 'text' || d.tool === 'pricelabel') && Math.abs(x - pts[0].x) <= 60 && Math.abs(y - pts[0].y) <= 18) return d;
+
+      if ((d.tool === 'rect' || d.tool === 'pdarray' || d.tool === 'circle' || d.tool === 'fib') && pts.length >= 2) {
+        const x1 = Math.min(pts[0].x, pts[1].x) - 4;
+        const x2 = Math.max(pts[0].x, pts[1].x) + 4;
+        const y1 = Math.min(pts[0].y, pts[1].y) - 4;
+        const y2 = Math.max(pts[0].y, pts[1].y) + 4;
+        if (x >= x1 && x <= x2 && y >= y1 && y <= y2) return d;
+      }
+
+      if ((d.tool === 'longpos' || d.tool === 'shortpos') && pts.length >= 2) {
+        const x1 = Math.min(pts[0].x, pts[1].x);
+        const x2 = Math.max(pts[0].x, pts[1].x);
+        const entryP = d.points[0].price;
+        const isLong = d.tool === 'longpos';
+        const tpP = d.tpPrice ?? (isLong ? entryP + Math.abs(entryP - d.points[1].price) * 2 : entryP - Math.abs(entryP - d.points[1].price) * 2);
+        const slP = d.slPrice ?? d.points[1].price;
+        const yTop = Math.min(this.priceToY(tpP), this.priceToY(slP), this.priceToY(entryP)) - 4;
+        const yBot = Math.max(this.priceToY(tpP), this.priceToY(slP), this.priceToY(entryP)) + 4;
+        if (x >= x1 && x <= Math.max(x2, x1 + 40) && y >= yTop && y <= yBot) return d;
+      }
+
+      if (pts.length >= 2) {
+        for (let k = 0; k < pts.length - 1; k++) {
+          if (distToSegment(x, y, pts[k].x, pts[k].y, pts[k + 1].x, pts[k + 1].y) <= 6) {
+            return d;
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  // --- Events ---
+
+  private onMouseDown = (e: MouseEvent) => {
+    const rect = this.canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    this.mouseX = x;
+    this.mouseY = y;
+
+    if (e.button === 2) return; // contextmenu handles right click
+
+    // Y-axis gutter drag scaling
+    if (x > this.plotWidth) {
+      this.isScalingY = true;
+      this.scaleYStartY = y;
+      this.scaleYStartMin = this.viewPriceMin;
+      this.scaleYStartMax = this.viewPriceMax;
+      this.priceAutoFit = false;
+      return;
+    }
+
+    // Backtest bar-cut selection mode
+    if (this.selectBarCutMode && this.bars.length) {
+      const idx = clamp(Math.round(this.xToFloatIndex(x)), 0, this.bars.length - 1);
+      this.callbacks.onBarCutClick?.(this.bars[idx], idx);
+      return;
+    }
+
+    // Spacebar temporary pan
+    if (this.spaceHeld || e.button === 1) {
+      this.isPanning = true;
+      this.panStartX = x;
+      this.panStartRightEdge = this.rightEdgeFloatIndex;
+      this.canvas.style.cursor = 'grabbing';
+      return;
+    }
+
+    const snap = this.computeSnapPoint(x, y);
+    const pt: DrawingPoint = { epoch: snap.epoch, price: snap.price };
+
+    if (this.activeTool === 'measure') {
+      this.measureStart = pt;
+      this.measureEnd = pt;
+      this.scheduleRender();
+      return;
+    }
+
+    if (this.activeTool === 'cursor') {
+      const handleHit = this.hitTestHandle(x, y);
+      if (handleHit) {
+        const orig = this.drawings.find((d) => d.id === handleHit.id)!;
+        this.pushUndo();
+        this.activeHandle = { id: handleHit.id, handle: handleHit.handle, startPt: pt, orig: { ...orig, points: orig.points.map((p) => ({ ...p })) } };
+        return;
+      }
+
+      const hit = this.hitTestDrawing(x, y);
+      if (hit) {
+        this.selectedId = hit.id;
+        this.callbacks.onSelectionChange?.(hit.id);
+        if (!hit.locked && !this.lockAllDrawings) {
+          this.pushUndo();
+          this.activeHandle = { id: hit.id, handle: 'body', startPt: pt, orig: { ...hit, points: hit.points.map((p) => ({ ...p })) } };
+        }
+        this.scheduleRender();
+        return;
+      }
+
+      if (this.selectedId) {
+        this.selectedId = null;
+        this.callbacks.onSelectionChange?.(null);
+      }
+      this.isPanning = true;
+      this.panStartX = x;
+      this.panStartRightEdge = this.rightEdgeFloatIndex;
+      this.canvas.style.cursor = 'grabbing';
+      this.scheduleRender();
+      return;
+    }
+
+    // Drawing placement
+    if (this.activeTool === 'hline' || this.activeTool === 'vline' || this.activeTool === 'crossline' || this.activeTool === 'text' || this.activeTool === 'pricelabel') {
+      const obj = this.createDrawingObject(this.activeTool, [pt]);
+      this.commitDrawing(obj);
+      return;
+    }
+
+    if (this.activeTool === 'path') {
+      if (!this.draftDrawing) {
+        this.draftDrawing = this.createDrawingObject('path', [pt, pt]);
+      } else {
+        this.draftDrawing.points = [...this.draftDrawing.points.slice(0, -1), pt, pt];
+      }
+      this.scheduleRender();
+      return;
+    }
+
+    if (this.activeTool === 'brush' || this.activeTool === 'highlighter') {
+      this.draftDrawing = this.createDrawingObject(this.activeTool, [pt]);
+      this.scheduleRender();
+      return;
+    }
+
+    // 2-point tools (2-click OR click-and-drag)
+    if (!this.draftDrawing) {
+      this.draftDrawing = this.createDrawingObject(this.activeTool, [pt, pt]);
+      this.draftDragMoved = false;
+      this.dragStartClientX = e.clientX;
+      this.dragStartClientY = e.clientY;
+      this.scheduleRender();
+    } else {
+      const finished = { ...this.draftDrawing, points: [this.draftDrawing.points[0], pt] };
+      this.draftDrawing = null;
+      this.commitDrawing(finished);
+    }
+  };
+
+  private onMouseMove = (e: MouseEvent) => {
+    const rect = this.canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    this.mouseX = x;
+    this.mouseY = y;
+
+    if (this.isScalingY) {
+      const dy = y - this.scaleYStartY;
+      const factor = Math.exp(dy * 0.005);
+      const mid = (this.scaleYStartMin + this.scaleYStartMax) / 2;
+      const half = ((this.scaleYStartMax - this.scaleYStartMin) / 2) * factor;
+      this.manualPriceMin = mid - half;
+      this.manualPriceMax = mid + half;
+      this.scheduleRender();
+      return;
+    }
+
+    if (this.isPanning) {
+      const dx = x - this.panStartX;
+      this.rightEdgeFloatIndex = this.panStartRightEdge - dx / this.barSpacing;
+      this.scheduleRender();
+      return;
+    }
+
+    const snap = this.computeSnapPoint(x, y);
+    this.snappedPoint = snap.snapped ? { x: snap.x, y: snap.y, epoch: snap.epoch, price: snap.price } : null;
+    const pt: DrawingPoint = { epoch: snap.epoch, price: snap.price };
+
+    if (this.bars.length && x <= this.plotWidth) {
+      const bIdx = clamp(Math.round(this.xToFloatIndex(x)), 0, this.bars.length - 1);
+      this.callbacks.onHoverBar?.(this.bars[bIdx], bIdx);
+    } else {
+      this.callbacks.onHoverBar?.(null, -1);
+    }
+
+    if (this.activeTool === 'measure' && this.measureStart && (e.buttons & 1)) {
+      this.measureEnd = pt;
+      this.scheduleRender();
+      return;
+    }
+
+    if (this.activeHandle) {
+      this.applyHandleDrag(pt);
+      return;
+    }
+
+    if (this.draftDrawing) {
+      if (this.draftDrawing.tool === 'brush' || this.draftDrawing.tool === 'highlighter') {
+        this.draftDrawing.points = [...this.draftDrawing.points, pt];
+      } else {
+        if (Math.hypot(e.clientX - this.dragStartClientX, e.clientY - this.dragStartClientY) > 6) {
+          this.draftDragMoved = true;
+        }
+        this.draftDrawing.points = [...this.draftDrawing.points.slice(0, -1), pt];
+      }
+    }
+
+    this.scheduleRender();
+  };
+
+  private onMouseUp = (e: MouseEvent) => {
+    if (this.isScalingY) {
+      this.isScalingY = false;
+      return;
+    }
+    if (this.isPanning) {
+      this.isPanning = false;
+      this.canvas.style.cursor = this.selectBarCutMode ? 'col-resize' : 'crosshair';
+      return;
+    }
+    if (this.activeHandle) {
+      this.activeHandle = null;
+      this.callbacks.onDrawingsChange?.(this.drawings);
+      return;
+    }
+    if (this.draftDrawing) {
+      if (this.draftDrawing.tool === 'brush' || this.draftDrawing.tool === 'highlighter') {
+        const finished = this.draftDrawing;
+        this.draftDrawing = null;
+        if (finished.points.length >= 2) this.commitDrawing(finished);
+        return;
+      }
+      if (this.draftDrawing.tool !== 'path' && this.draftDragMoved && e.button === 0) {
+        const finished = this.draftDrawing;
+        this.draftDrawing = null;
+        this.commitDrawing(finished);
+      }
+    }
+  };
+
+  private onDblClick = (e: MouseEvent) => {
+    const rect = this.canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    if (x > this.plotWidth) {
+      this.priceAutoFit = true;
+      this.scheduleRender();
+      return;
+    }
+
+    if (this.draftDrawing && this.draftDrawing.tool === 'path') {
+      const pts = this.draftDrawing.points.slice(0, -1);
+      const finished = { ...this.draftDrawing, points: pts };
+      this.draftDrawing = null;
+      if (pts.length >= 2) this.commitDrawing(finished);
+      return;
+    }
+
+    const hit = this.hitTestDrawing(x, y);
+    if (hit) {
+      this.callbacks.onDoubleClickDrawing?.(hit, e.clientX, e.clientY);
+    }
+  };
+
+  private onContextMenu = (e: MouseEvent) => {
+    e.preventDefault();
+    const rect = this.canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const hit = this.hitTestDrawing(x, y);
+    if (hit) {
+      this.selectedId = hit.id;
+      this.callbacks.onSelectionChange?.(hit.id);
+      this.scheduleRender();
+    }
+    this.callbacks.onContextMenu?.(e.clientX, e.clientY, hit?.id ?? null);
+  };
+
+  private onWheel = (e: WheelEvent) => {
+    e.preventDefault();
+    const rect = this.canvas.getBoundingClientRect();
+    const x = clamp(e.clientX - rect.left, 0, this.plotWidth);
+    const anchorFloatIdx = this.xToFloatIndex(x);
+    const zoomFactor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+    const nextSpacing = clamp(this.barSpacing * zoomFactor, 2.5, 48);
+    this.barSpacing = nextSpacing;
+    this.rightEdgeFloatIndex = anchorFloatIdx + (this.plotWidth - x) / this.barSpacing;
+    this.scheduleRender();
+  };
+
+  private onMouseLeave = () => {
+    this.mouseX = -1;
+    this.mouseY = -1;
+    this.snappedPoint = null;
+    this.callbacks.onHoverBar?.(null, -1);
+    this.scheduleRender();
+  };
+
+  private onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Shift') {
+      this.shiftHeld = true;
+      this.scheduleRender();
+    } else if (e.code === 'Space' && !(e.target instanceof HTMLElement && e.target.closest('input,textarea,select'))) {
+      this.spaceHeld = true;
+      this.canvas.style.cursor = 'grab';
+    } else if (e.key === 'Escape') {
+      this.draftDrawing = null;
+      this.measureStart = null;
+      this.measureEnd = null;
+      if (this.activeTool !== 'cursor') this.setTool('cursor');
+      else this.selectDrawing(null);
+    } else if (e.key === 'Enter' && this.draftDrawing?.tool === 'path') {
+      const pts = this.draftDrawing.points.slice(0, -1);
+      const finished = { ...this.draftDrawing, points: pts };
+      this.draftDrawing = null;
+      if (pts.length >= 2) this.commitDrawing(finished);
+    }
+  };
+
+  private onKeyUp = (e: KeyboardEvent) => {
+    if (e.key === 'Shift') {
+      this.shiftHeld = false;
+      this.scheduleRender();
+    } else if (e.code === 'Space') {
+      this.spaceHeld = false;
+      this.canvas.style.cursor = this.selectBarCutMode ? 'col-resize' : 'crosshair';
+    }
+  };
+
+  private applyHandleDrag(pt: DrawingPoint) {
+    if (!this.activeHandle) return;
+    const { id, handle, startPt, orig } = this.activeHandle;
+    const dEpoch = pt.epoch - startPt.epoch;
+    const dPrice = pt.price - startPt.price;
+
+    let next: DrawingObject = { ...orig, points: orig.points.map((p) => ({ ...p })) };
+
+    if (handle === 'body') {
+      next.points = orig.points.map((p) => ({ epoch: p.epoch + dEpoch, price: p.price + dPrice }));
+      if (orig.tpPrice !== undefined) next.tpPrice = orig.tpPrice + dPrice;
+      if (orig.slPrice !== undefined) next.slPrice = orig.slPrice + dPrice;
+    } else if (handle === 'p0') {
+      next.points[0] = pt;
+    } else if (handle === 'p1') {
+      next.points[1] = pt;
+    } else if (handle === 'entry') {
+      next.points[0] = { ...next.points[0], price: pt.price };
+    } else if (handle === 'tp') {
+      next.tpPrice = pt.price;
+    } else if (handle === 'sl') {
+      next.slPrice = pt.price;
+      next.points[1] = { ...next.points[1], price: pt.price };
+    } else if (orig.points.length >= 2) {
+      // 8-handle box resize
+      const p0 = { ...orig.points[0] };
+      const p1 = { ...orig.points[1] };
+      const minE = Math.min(p0.epoch, p1.epoch);
+      const maxE = Math.max(p0.epoch, p1.epoch);
+      const minP = Math.min(p0.price, p1.price);
+      const maxP = Math.max(p0.price, p1.price);
+      let nMinE = minE, nMaxE = maxE, nMinP = minP, nMaxP = maxP;
+      if (handle.includes('l')) nMinE = pt.epoch;
+      if (handle.includes('r')) nMaxE = pt.epoch;
+      if (handle.includes('t')) nMaxP = pt.price;
+      if (handle.includes('b')) nMinP = pt.price;
+      next.points = [{ epoch: nMinE, price: nMaxP }, { epoch: nMaxE, price: nMinP }];
+    }
+
+    this.drawings = this.drawings.map((d) => (d.id === id ? next : d));
+    this.scheduleRender();
+  }
+
+  private createDrawingObject(tool: Exclude<DrawingToolId, 'cursor' | 'measure'>, points: DrawingPoint[]): DrawingObject {
+    const isBull = tool === 'longpos';
+    const isBear = tool === 'shortpos';
+    const defaultColor = isBull ? '#16a34a' : isBear ? '#dc2626' : '#2563eb';
+    const base: DrawingObject = {
+      id: `drw_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      tool,
+      points,
+      fillColor: defaultColor,
+      fillOpacity: tool === 'pdarray' || tool === 'rect' || tool === 'circle' ? 0.14 : 0.12,
+      borderColor: defaultColor,
+      lineWidth: 1,
+      lineStyle: 'solid',
+      showMidline: tool === 'pdarray',
+    };
+    if ((isBull || isBear) && points.length >= 1) {
+      const span = Math.max(10, (this.viewPriceMax - this.viewPriceMin) * 0.08);
+      base.slPrice = isBull ? points[0].price - span : points[0].price + span;
+      base.tpPrice = isBull ? points[0].price + span * 2 : points[0].price - span * 2;
+    }
+    return base;
+  }
+
+  private commitDrawing(obj: DrawingObject) {
+    this.pushUndo();
+    this.drawings = [...this.drawings, obj];
+    this.selectedId = obj.id;
+    this.callbacks.onDrawingsChange?.(this.drawings);
+    this.callbacks.onSelectionChange?.(obj.id);
+    if (!this.keepDrawing) {
+      this.setTool('cursor');
+    } else {
+      this.scheduleRender();
+    }
+  }
+
+  private bindEvents() {
+    this.canvas.addEventListener('mousedown', this.onMouseDown);
+    window.addEventListener('mousemove', this.onMouseMove);
+    window.addEventListener('mouseup', this.onMouseUp);
+    this.canvas.addEventListener('dblclick', this.onDblClick);
+    this.canvas.addEventListener('contextmenu', this.onContextMenu);
+    this.canvas.addEventListener('wheel', this.onWheel, { passive: false });
+    this.canvas.addEventListener('mouseleave', this.onMouseLeave);
+    window.addEventListener('keydown', this.onKeyDown);
+    window.addEventListener('keyup', this.onKeyUp);
+  }
+
+  private unbindEvents() {
+    this.canvas.removeEventListener('mousedown', this.onMouseDown);
+    window.removeEventListener('mousemove', this.onMouseMove);
+    window.removeEventListener('mouseup', this.onMouseUp);
+    this.canvas.removeEventListener('dblclick', this.onDblClick);
+    this.canvas.removeEventListener('contextmenu', this.onContextMenu);
+    this.canvas.removeEventListener('wheel', this.onWheel);
+    this.canvas.removeEventListener('mouseleave', this.onMouseLeave);
+    window.removeEventListener('keydown', this.onKeyDown);
+    window.removeEventListener('keyup', this.onKeyUp);
+  }
+}

@@ -21,6 +21,8 @@ function readDrillParam(): string | null {
 export function ChartLabHub(){const {locale,href}=useTranslation(),ur=locale==='ur',n=ur?1:0,T=(en:string,u:string)=>ur?u:en,P=(v:Pair)=>v[n];
  const [query,setQuery]=useState(''),[group,setGroup]=useState('all'),[view,setView]=useState<'grid'|'list'>('grid'),[playing,setPlaying]=useState(false),input=useRef<HTMLInputElement>(null);
  const [activeDrillSlug,setActiveDrillSlug]=useState<string|null>(readDrillParam);
+ const [mounted,setMounted]=useState(false);
+ useEffect(()=>{setMounted(true);},[]);
  useEffect(()=>{const sync=()=>setActiveDrillSlug(readDrillParam());window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync);},[]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!(e.target instanceof HTMLElement&&e.target.closest('input,textarea,select,[contenteditable=true]'))){e.preventDefault();input.current?.focus();}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[]);
  const activeDrill = activeDrillSlug ? DRILL_PACK_SUMMARIES.find(d => d.slug === activeDrillSlug) : undefined;
@@ -51,6 +53,20 @@ export function ChartLabHub(){const {locale,href}=useTranslation(),ur=locale==='
  return <div className="chartlab-hub">
  {seoTag}
  <nav className="breaker-breadcrumbs" aria-label={T('Breadcrumbs','رہنمائی کا راستہ')}><a href={href('/')}>{T('Home','ابتدا')}</a> / <a href={href('/tools/')}>{T('Practice Lab','پریکٹس لیب')}</a> / <span>{T('Chart Lab','چارٹ لیب')}</span></nav>
+ {mounted && (
+  <div id="practice-workspace" style={{ marginBottom: 24 }}>
+   <Suspense fallback={<div className="chartlab-drill-loading">{T('Loading interactive chart drill…','انٹرایکٹو چارٹ ڈرل لوڈ ہو رہی ہے…')}</div>}>
+    <ChartLabWorkspace
+     slug="fvg-ce"
+     onSelectDrill={(nextSlug) => {
+      window.history.pushState({}, '', href(`${CHARTLAB_HUB_PATH}?drill=${nextSlug}`));
+      setActiveDrillSlug(nextSlug);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+     }}
+    />
+   </Suspense>
+  </div>
+ )}
  <section className="chartlab-hub-hero"><div><h2>{T('Read the chart. Explain the decision.','چارٹ پڑھیں۔ فیصلے کی وجہ سمجھیں۔')}</h2>{hubIntro.map((v,i)=><p key={i}><ChartStudyLinks text={P(v)}/></p>)}<a className="chartlab-hub-primary" href="#chartlab-studies">{T('Choose a chart study','چارٹ مطالعہ منتخب کریں')}<ArrowRight size={18} aria-hidden="true"/></a><p className="chartlab-hub-byline">{T('By','تحریر:')} <a href={href('/about/#author')}>Umer</a> · {T('Reviewed 4 November 2026','نظرِ ثانی: 4 نومبر 2026')} · <a href="#chartlab-hub-sources">{T('Sources','ذرائع')}</a> · <a href={href('/contact/')}>{T('Report a correction','تصحیح کی اطلاع دیں')}</a></p></div>
  <figure className="chartlab-feature"><div className="chartlab-feature-toolbar"><span>{T('Synthetic XAUUSD · M5','فرضی XAUUSD · M5')}</span><button onClick={()=>setPlaying(v=>!v)} aria-pressed={playing} aria-label={T(playing?'Pause candle emphasis':'Play candle emphasis',playing?'کینڈل کی حرکت روکیں':'کینڈل کی حرکت چلائیں')}>{playing?<Pause size={16}/>:<Play size={16}/>}<span>{T(playing?'Pause':'Play',playing?'روکیں':'چلائیں')}</span></button></div><HubChart study={featured} ur={ur} playing={playing}/><figcaption><h3>{T('Follow the wick. Check the close.','وِک دیکھیں۔ بندش جانچیں۔')}</h3><p>{T('A wick crosses the midpoint. The candle closes above it. Does that break the chosen rule?','وِک وسط سے نیچے جاتی ہے، مگر کینڈل اوپر بند ہے۔ کیا منتخب شرط ٹوٹی؟')}</p><a href={href(CHARTLAB_HUB_PATH+featured.slug+'/')}>{T('Start the Gold midpoint study','گولڈ کے وسط کی مشق شروع کریں')}<ArrowRight size={16} aria-hidden="true"/></a></figcaption></figure></section>
  <aside className="chartlab-beginner"><div><h2>{T('New to these concepts? Build the foundations first.','یہ تصورات نئے ہیں؟ پہلے بنیادیں سمجھیں۔')}</h2><p>{T('Learn candle prices, FVG boundaries and the difference between observing a sweep and predicting a reversal.','کینڈل کی قیمتیں، FVG کی حدیں اور سویپ دیکھنے اور ریورسل کی پیش گوئی کرنے کا فرق سمجھیں۔')}</p></div><a href={href('/curriculum/market-foundations/')}>{T('Open Market Foundations','مارکیٹ کی بنیادیں پڑھیں')}<ArrowRight size={17} aria-hidden="true"/></a></aside>

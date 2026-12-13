@@ -1,0 +1,1416 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Activity,
+  ArrowUpRight,
+  BookOpen,
+  Calendar,
+  Camera,
+  Check,
+  ChevronRight,
+  Circle,
+  Copy,
+  Crosshair,
+  Eye,
+  EyeOff,
+  GitCommitHorizontal,
+  GripVertical,
+  HelpCircle,
+  Highlighter,
+  Layers,
+  Lock,
+  Magnet,
+  Maximize2,
+  Minimize2,
+  Minus,
+  MousePointer,
+  MoveRight,
+  Pencil,
+  Play,
+  Plus,
+  Redo2,
+  Ruler,
+  Settings,
+  SlidersHorizontal,
+  Square,
+  Star,
+  Trash2,
+  TrendingDown,
+  TrendingUp,
+  Type,
+  Undo2,
+  Unlock,
+  X,
+} from 'lucide-react';
+import '../../styles/studio-chart.css';
+import {
+  loadNdxManifest,
+  loadNdxSession,
+  type NdxManifest,
+  type NdxTimeframe,
+  type OhlcvBar,
+} from '../../data/marketData/ndx100Store';
+import type { DisplayTimezone } from '../../data/marketData/sessionWindows';
+import { CanvasChartEngine } from './CanvasChartEngine';
+import {
+  SMC_PRESETS,
+  type AlltraChartShellProps,
+  type ChartSettings,
+  type ChartStyle,
+  type DrawingObject,
+  type DrawingToolId,
+  type IndicatorState,
+  type LineStyle,
+  type MagnetMode,
+  type StudioMode,
+} from './types';
+
+interface ToolDef {
+  id: DrawingToolId;
+  label: string;
+  icon: React.ComponentType<{ size?: number }>;
+  shortcut?: string;
+}
+
+interface ToolGroup {
+  id: string;
+  label: string;
+  tools: ToolDef[];
+}
+
+const TOOL_GROUPS: readonly ToolGroup[] = [
+  {
+    id: 'lines',
+    label: 'Lines',
+    tools: [
+      { id: 'trend', label: 'Trend Line', icon: TrendingUp, shortcut: 'Alt+T' },
+      { id: 'arrow', label: 'Arrow', icon: ArrowUpRight },
+      { id: 'extline', label: 'Extended Line', icon: MoveRight },
+      { id: 'ray', label: 'Ray', icon: GitCommitHorizontal },
+      { id: 'hline', label: 'Horizontal Line', icon: Minus, shortcut: 'Alt+H' },
+      { id: 'vline', label: 'Vertical Line', icon: SlidersHorizontal, shortcut: 'Alt+V' },
+      { id: 'crossline', label: 'Cross Line', icon: Plus },
+    ],
+  },
+  {
+    id: 'shapes',
+    label: 'Shapes',
+    tools: [
+      { id: 'rect', label: 'Rectangle', icon: Square, shortcut: 'Alt+R' },
+      { id: 'brush', label: 'Brush', icon: Pencil },
+      { id: 'highlighter', label: 'Highlighter', icon: Highlighter },
+      { id: 'circle', label: 'Circle / Ellipse', icon: Circle },
+      { id: 'path', label: 'Path (Multi-point)', icon: Activity },
+    ],
+  },
+  {
+    id: 'fib',
+    label: 'Fib & PD Arrays',
+    tools: [
+      { id: 'fib', label: 'Fib Retracement (OTE)', icon: Layers, shortcut: 'Alt+F' },
+      { id: 'pdarray', label: 'PD Array / FVG Box', icon: Square },
+    ],
+  },
+  {
+    id: 'forecast',
+    label: 'Forecasting',
+    tools: [
+      { id: 'longpos', label: 'Long Position', icon: TrendingUp },
+      { id: 'shortpos', label: 'Short Position', icon: TrendingDown },
+    ],
+  },
+  {
+    id: 'text',
+    label: 'Annotation',
+    tools: [
+      { id: 'text', label: 'Text Note', icon: Type },
+      { id: 'pricelabel', label: 'Price Label', icon: Type },
+    ],
+  },
+];
+
+const ALL_TOOLS_MAP = new Map<DrawingToolId, ToolDef>(
+  [
+    { id: 'cursor' as const, label: 'Cursor / Select', icon: MousePointer, shortcut: 'Esc' },
+    { id: 'measure' as const, label: 'Measure', icon: Ruler },
+    ...TOOL_GROUPS.flatMap((g) => g.tools),
+  ].map((t) => [t.id, t]),
+);
+
+const TIMEFRAMES: readonly NdxTimeframe[] = ['1m', '5m', '15m', '1h', '4h'];
+const TZ_CYCLE: readonly DisplayTimezone[] = ['ET', 'PKT', 'UTC'];
+
+export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
+  mode,
+  onModeChange,
+  timeframe: controlledTf,
+  onTimeframeChange,
+  sessionDateIso: controlledDate,
+  onSessionDateChange,
+  bars: controlledBars,
+  overlays = [],
+  brackets = [],
+  drawings: controlledDrawings,
+  onDrawingCreated,
+  onDrawingUpdated,
+  onDrawingDeleted,
+  onExecutePosition,
+  selectBarCutMode = false,
+  onSelectBarCut,
+  guideTitle = 'Lesson Guide',
+  guideContent,
+  headerMetricsSlot,
+  headerActionSlot,
+  replayControlsSlot,
+  rightDockSlot,
+  defaultHideDrawings = false,
+}) => {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const engineRef = useRef<CanvasChartEngine | null>(null);
+
+  const [tf, setTf] = useState<NdxTimeframe>(controlledTf ?? '5m');
+  const [sessionDate, setSessionDate] = useState<string>(controlledDate ?? '');
+  const [manifest, setManifest] = useState<NdxManifest | null>(null);
+  const [internalBars, setInternalBars] = useState<OhlcvBar[]>([]);
+
+  const [chartStyle, setChartStyle] = useState<ChartStyle>('candles');
+  const [indicators, setIndicators] = useState<IndicatorState>({
+    volume: true,
+    killzones: true,
+    pdhl: false,
+    swings: false,
+  });
+  const [settings, setSettings] = useState<ChartSettings>({
+    watermark: true,
+    countdown: true,
+    hiloTags: true,
+    tz: 'ET',
+  });
+
+  const [activeTool, setActiveTool] = useState<DrawingToolId>('cursor');
+  const [groupLastTool, setGroupLastTool] = useState<Record<string, DrawingToolId>>({
+    lines: 'trend',
+    shapes: 'rect',
+    fib: 'fib',
+    forecast: 'longpos',
+    text: 'text',
+  });
+  const [openFlyout, setOpenFlyout] = useState<string | null>(null);
+  const [magnet, setMagnet] = useState<MagnetMode>('off');
+  const [keepDrawing, setKeepDrawing] = useState(false);
+  const [hideDrawings, setHideDrawings] = useState(defaultHideDrawings);
+  const [lockDrawings, setLockDrawings] = useState(false);
+
+  const [favorites, setFavorites] = useState<DrawingToolId[]>(['trend', 'hline', 'rect', 'fib', 'longpos']);
+  const [showFavoritesBar, setShowFavoritesBar] = useState(true);
+  const [favPos, setFavPos] = useState({ left: 14, bottom: 34 });
+  const [objPos, setObjPos] = useState({ left: 120, top: 46 });
+
+  const [drawings, setDrawings] = useState<DrawingObject[]>(controlledDrawings ?? []);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [canUndo, setCanUndo] = useState(false);
+  const [canRedo, setCanRedo] = useState(false);
+  const [hoverBar, setHoverBar] = useState<OhlcvBar | null>(null);
+  const [savedLabel, setSavedLabel] = useState('Saved');
+
+  // Popovers & Drawers
+  const [openMenu, setOpenMenu] = useState<'style' | 'ind' | 'tree' | 'settings' | 'date' | 'preset' | null>(null);
+  const [showGuide, setShowGuide] = useState(false);
+  const [showShortcuts, setShowShortcuts] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [contextMenu, setContextMenu] = useState<{ x: number; y: number; drawingId: string | null } | null>(null);
+  const [editingLabelId, setEditingLabelId] = useState<string | null>(null);
+  const [labelDraft, setLabelDraft] = useState('');
+
+  const activeBars = controlledBars ?? internalBars;
+
+  // Sync controlled props
+  useEffect(() => {
+    if (controlledTf) setTf(controlledTf);
+  }, [controlledTf]);
+
+  useEffect(() => {
+    if (controlledDate !== undefined) setSessionDate(controlledDate);
+  }, [controlledDate]);
+
+  // Load manifest and default session if bars not provided externally
+  useEffect(() => {
+    let alive = true;
+    loadNdxManifest()
+      .then((m) => {
+        if (!alive) return;
+        setManifest(m);
+        if (!sessionDate && !controlledBars) {
+          const fallbackDate = m.bookmarks[0]?.dateIso || m.dateRange.to;
+          if (fallbackDate) setSessionDate(fallbackDate);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (controlledBars || !sessionDate) return;
+    let alive = true;
+    loadNdxSession(sessionDate, tf)
+      .then((loaded) => {
+        if (alive && loaded.length) setInternalBars(loaded);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [controlledBars, sessionDate, tf]);
+
+  // Mount CanvasChartEngine once
+  useEffect(() => {
+    if (!stageRef.current) return;
+    const engine = new CanvasChartEngine(stageRef.current, {
+      onHoverBar: (b) => setHoverBar(b),
+      onDrawingsChange: (next) => {
+        setDrawings((prev) => {
+          const prevIds = new Set(prev.map((d) => d.id));
+          const nextIds = new Set(next.map((d) => d.id));
+          for (const d of next) {
+            if (!prevIds.has(d.id)) onDrawingCreated?.(d);
+            else {
+              const old = prev.find((p) => p.id === d.id);
+              if (old && old !== d) onDrawingUpdated?.(d);
+            }
+          }
+          for (const old of prev) {
+            if (!nextIds.has(old.id)) onDrawingDeleted?.(old.id);
+          }
+          return next;
+        });
+        setSavedLabel('Saved');
+      },
+      onSelectionChange: (id) => setSelectedId(id),
+      onToolChange: (t) => setActiveTool(t),
+      onHistoryChange: (u, r) => {
+        setCanUndo(u);
+        setCanRedo(r);
+      },
+      onContextMenu: (x, y, drawingId) => setContextMenu({ x, y, drawingId }),
+      onDoubleClickDrawing: (d) => {
+        setEditingLabelId(d.id);
+        setLabelDraft(d.label || '');
+      },
+      onBarCutClick: (bar, index) => onSelectBarCut?.(bar, index),
+    });
+    engineRef.current = engine;
+    return () => {
+      engine.destroy();
+      engineRef.current = null;
+    };
+  }, []);
+
+  // Push reactive state to engine
+  useEffect(() => {
+    engineRef.current?.setBars(activeBars, true);
+  }, [activeBars]);
+
+  useEffect(() => {
+    engineRef.current?.setTimeframe(tf);
+  }, [tf]);
+
+  useEffect(() => {
+    engineRef.current?.setChartStyle(chartStyle);
+  }, [chartStyle]);
+
+  useEffect(() => {
+    engineRef.current?.setIndicators(indicators);
+  }, [indicators]);
+
+  useEffect(() => {
+    engineRef.current?.setSettings(settings);
+  }, [settings]);
+
+  useEffect(() => {
+    engineRef.current?.setOverlays(overlays);
+  }, [overlays]);
+
+  useEffect(() => {
+    engineRef.current?.setBrackets(brackets);
+  }, [brackets]);
+
+  useEffect(() => {
+    engineRef.current?.setMagnet(magnet);
+  }, [magnet]);
+
+  useEffect(() => {
+    engineRef.current?.setKeepDrawing(keepDrawing);
+  }, [keepDrawing]);
+
+  useEffect(() => {
+    engineRef.current?.setHideAllDrawings(hideDrawings);
+  }, [hideDrawings]);
+
+  useEffect(() => {
+    engineRef.current?.setLockAllDrawings(lockDrawings);
+  }, [lockDrawings]);
+
+  useEffect(() => {
+    engineRef.current?.setSelectBarCutMode(selectBarCutMode);
+  }, [selectBarCutMode]);
+
+  useEffect(() => {
+    if (controlledDrawings) {
+      setDrawings(controlledDrawings);
+      engineRef.current?.setDrawings(controlledDrawings, false);
+    }
+  }, [controlledDrawings]);
+
+  // Global keyboard shortcuts
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLElement && e.target.closest('input,textarea,select')) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) engineRef.current?.redo();
+        else engineRef.current?.undo();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd' && selectedId) {
+        e.preventDefault();
+        engineRef.current?.cloneDrawing(selectedId);
+      } else if ((e.key === 'Delete' || e.key === 'Backspace') && selectedId) {
+        e.preventDefault();
+        engineRef.current?.deleteDrawing(selectedId);
+      } else if (e.key === '?') {
+        setShowShortcuts((v) => !v);
+      } else if (e.altKey && e.key === 'Enter') {
+        e.preventDefault();
+        setIsFullscreen((v) => !v);
+      } else if (e.key.toLowerCase() === 'k' && !e.ctrlKey && !e.metaKey) {
+        setKeepDrawing((v) => !v);
+      } else if (e.key.toLowerCase() === 'e' && !e.ctrlKey && !e.metaKey) {
+        setHideDrawings((v) => !v);
+      } else if (e.altKey && e.key.toLowerCase() === 't') {
+        selectTool('trend', 'lines');
+      } else if (e.altKey && e.key.toLowerCase() === 'h') {
+        selectTool('hline', 'lines');
+      } else if (e.altKey && e.key.toLowerCase() === 'r') {
+        selectTool('rect', 'shapes');
+      } else if (e.altKey && e.key.toLowerCase() === 'f') {
+        selectTool('fib', 'fib');
+      } else if (e.altKey && e.key.toLowerCase() === 'l') {
+        e.preventDefault();
+        selectTool('longpos', 'forecast');
+      } else if (e.altKey && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        selectTool('shortpos', 'forecast');
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedId]);
+
+  const selectTool = useCallback((toolId: DrawingToolId, groupId?: string) => {
+    setActiveTool(toolId);
+    if (groupId) {
+      setGroupLastTool((prev) => ({ ...prev, [groupId]: toolId }));
+    }
+    setOpenFlyout(null);
+    engineRef.current?.setTool(toolId);
+  }, []);
+
+  const toggleFavorite = (toolId: DrawingToolId) => {
+    setFavorites((prev) => (prev.includes(toolId) ? prev.filter((t) => t !== toolId) : [...prev, toolId]));
+  };
+
+  const handleTfClick = (nextTf: NdxTimeframe) => {
+    setTf(nextTf);
+    onTimeframeChange?.(nextTf);
+  };
+
+  const handleDateSelect = (nextDate: string) => {
+    setSessionDate(nextDate);
+    setOpenMenu(null);
+    onSessionDateChange?.(nextDate);
+  };
+
+  const cycleMagnet = () => {
+    setMagnet((m) => (m === 'off' ? 'weak' : m === 'weak' ? 'strong' : 'off'));
+  };
+
+  const cycleTz = () => {
+    setSettings((s) => {
+      const idx = TZ_CYCLE.indexOf(s.tz);
+      return { ...s, tz: TZ_CYCLE[(idx + 1) % TZ_CYCLE.length] };
+    });
+  };
+
+  const handleSnapshot = () => {
+    if (!engineRef.current) return;
+    const url = engineRef.current.exportPng();
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `ndx100-${tf}-${sessionDate || 'chart'}.png`;
+    a.click();
+  };
+
+  const startDragPos = (
+    e: React.MouseEvent,
+    kind: 'fav' | 'obj',
+  ) => {
+    e.preventDefault();
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const origFav = { ...favPos };
+    const origObj = { ...objPos };
+    const onMove = (ev: MouseEvent) => {
+      const dx = ev.clientX - startX;
+      const dy = ev.clientY - startY;
+      if (kind === 'fav') {
+        setFavPos({ left: Math.max(8, origFav.left + dx), bottom: Math.max(8, origFav.bottom - dy) });
+      } else {
+        setObjPos({ left: Math.max(8, origObj.left + dx), top: Math.max(8, origObj.top + dy) });
+      }
+    };
+    const onUp = () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+  };
+
+  const selectedDrawing = useMemo(
+    () => drawings.find((d) => d.id === selectedId) ?? null,
+    [drawings, selectedId],
+  );
+
+  const statusBar = hoverBar ?? activeBars[activeBars.length - 1] ?? null;
+  const changePts = statusBar ? statusBar.close - statusBar.open : 0;
+  const changePct = statusBar && statusBar.open ? (changePts / statusBar.open) * 100 : 0;
+
+  return (
+    <div
+      className={`studio-shell${isFullscreen ? ' is-fullscreen' : ''}`}
+      onClick={() => {
+        if (contextMenu) setContextMenu(null);
+      }}
+    >
+      {/* Tier 1 Studio Header (46px) */}
+      <header className="studio-header">
+        <div className="studio-header-left">
+          <span className="studio-brand">
+            <span className="studio-brand-dot" aria-hidden="true" />
+            LearnSMC Studio
+          </span>
+          <div className="studio-mode-tabs" role="group" aria-label="Studio workspace mode">
+            {(
+              [
+                ['chartlab', 'Chart Lab'],
+                ['delivery', 'ICT Delivery Suite'],
+                ['backtest', 'Backtest Lab'],
+              ] as Array<[StudioMode, string]>
+            ).map(([mId, label]) => (
+              <button
+                key={mId}
+                type="button"
+                className="studio-mode-tab"
+                aria-pressed={mode === mId}
+                onClick={() => onModeChange?.(mId)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          {headerMetricsSlot}
+        </div>
+
+        <div className="studio-header-right">
+          <span className="studio-saved-badge">
+            <Check size={12} aria-hidden="true" />
+            {savedLabel}
+          </span>
+          {guideContent && (
+            <button
+              type="button"
+              className={`studio-btn${showGuide ? ' is-active' : ''}`}
+              onClick={() => setShowGuide((v) => !v)}
+            >
+              <BookOpen size={14} aria-hidden="true" />
+              {guideTitle}
+            </button>
+          )}
+          {headerActionSlot}
+        </div>
+      </header>
+
+      {/* Tier 2 Chart Toolbar (42px) */}
+      <div className="chart-toolbar">
+        <div className="chart-toolbar-group">
+          <span className="studio-symbol-pill studio-num">NDX100</span>
+          <span className="chart-toolbar-sep" />
+          {TIMEFRAMES.map((item) => (
+            <button
+              key={item}
+              type="button"
+              className="studio-tf-btn studio-num"
+              aria-pressed={tf === item}
+              onClick={() => handleTfClick(item)}
+            >
+              {item}
+            </button>
+          ))}
+          <span className="chart-toolbar-sep" />
+
+          {/* Chart Style */}
+          <div style={{ position: 'relative' }}>
+            <button
+              type="button"
+              className="studio-icon-btn"
+              onClick={() => setOpenMenu((m) => (m === 'style' ? null : 'style'))}
+              title="Chart Style"
+            >
+              Candles
+            </button>
+            {openMenu === 'style' && (
+              <div className="studio-popover-anchor">
+                {(
+                  [
+                    ['candles', 'Solid Candles'],
+                    ['hollow', 'Hollow Candles'],
+                    ['line', 'Line'],
+                  ] as Array<[ChartStyle, string]>
+                ).map(([s, lbl]) => (
+                  <button
+                    key={s}
+                    type="button"
+                    className="studio-menu-item"
+                    onClick={() => {
+                      setChartStyle(s);
+                      setOpenMenu(null);
+                    }}
+                  >
+                    <span>{lbl}</span>
+                    {chartStyle === s && <Check size={13} />}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Indicators */}
+          <div style={{ position: 'relative' }}>
+            <button
+              type="button"
+              className="studio-icon-btn"
+              onClick={() => setOpenMenu((m) => (m === 'ind' ? null : 'ind'))}
+            >
+              <Activity size={14} aria-hidden="true" />
+              Indicators
+            </button>
+            {openMenu === 'ind' && (
+              <div className="studio-popover-anchor">
+                {(
+                  [
+                    ['volume', 'Volume Histogram'],
+                    ['killzones', 'NY AM Killzone (08:30–11:00 ET)'],
+                    ['pdhl', 'Session PDH / PDL'],
+                    ['swings', 'Swing High / Low (SH / SL)'],
+                  ] as Array<[keyof IndicatorState, string]>
+                ).map(([k, lbl]) => (
+                  <button
+                    key={k}
+                    type="button"
+                    className="studio-menu-item"
+                    onClick={() => setIndicators((prev) => ({ ...prev, [k]: !prev[k] }))}
+                  >
+                    <span>{lbl}</span>
+                    {indicators[k] && <Check size={13} />}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <span className="chart-toolbar-sep" />
+          <button
+            type="button"
+            className="studio-icon-btn"
+            disabled={!canUndo}
+            onClick={() => engineRef.current?.undo()}
+            title="Undo (Ctrl+Z)"
+          >
+            <Undo2 size={14} />
+          </button>
+          <button
+            type="button"
+            className="studio-icon-btn"
+            disabled={!canRedo}
+            onClick={() => engineRef.current?.redo()}
+            title="Redo (Ctrl+Shift+Z)"
+          >
+            <Redo2 size={14} />
+          </button>
+        </div>
+
+        <div className="chart-toolbar-group">
+          {/* Object Tree */}
+          <div style={{ position: 'relative' }}>
+            <button
+              type="button"
+              className={`studio-icon-btn${openMenu === 'tree' ? ' is-active' : ''}`}
+              onClick={() => setOpenMenu((m) => (m === 'tree' ? null : 'tree'))}
+              title="Object Tree"
+            >
+              <Layers size={14} />
+              <span className="studio-num">{drawings.length}</span>
+            </button>
+            {openMenu === 'tree' && (
+              <div className="studio-popover-anchor" style={{ left: 'auto', right: 0, minWidth: 250 }}>
+                <div style={{ fontWeight: 700, marginBottom: 6 }}>Object Tree ({drawings.length})</div>
+                {drawings.length === 0 && (
+                  <div style={{ color: '#64748b', padding: '6px 0' }}>No drawings on chart.</div>
+                )}
+                {drawings.map((d) => (
+                  <div
+                    key={d.id}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 6,
+                      padding: '4px 6px',
+                      borderRadius: 5,
+                      background: d.id === selectedId ? '#eff6ff' : 'transparent',
+                    }}
+                  >
+                    <button
+                      type="button"
+                      style={{ border: 0, background: 'transparent', textAlign: 'left', flex: 1, cursor: 'pointer', fontSize: 12 }}
+                      onClick={() => engineRef.current?.selectDrawing(d.id)}
+                    >
+                      {d.label || d.tool}
+                    </button>
+                    <button
+                      type="button"
+                      className="studio-icon-btn"
+                      onClick={() => engineRef.current?.updateDrawing(d.id, { hidden: !d.hidden }, false)}
+                    >
+                      {d.hidden ? <EyeOff size={12} /> : <Eye size={12} />}
+                    </button>
+                    <button
+                      type="button"
+                      className="studio-icon-btn"
+                      onClick={() => engineRef.current?.updateDrawing(d.id, { locked: !d.locked }, false)}
+                    >
+                      {d.locked ? <Lock size={12} /> : <Unlock size={12} />}
+                    </button>
+                    <button
+                      type="button"
+                      className="studio-icon-btn"
+                      onClick={() => engineRef.current?.deleteDrawing(d.id)}
+                    >
+                      <Trash2 size={12} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Chart Settings */}
+          <div style={{ position: 'relative' }}>
+            <button
+              type="button"
+              className={`studio-icon-btn${openMenu === 'settings' ? ' is-active' : ''}`}
+              onClick={() => setOpenMenu((m) => (m === 'settings' ? null : 'settings'))}
+              title="Chart Settings"
+            >
+              <Settings size={14} />
+            </button>
+            {openMenu === 'settings' && (
+              <div className="studio-popover-anchor" style={{ left: 'auto', right: 0 }}>
+                {(
+                  [
+                    ['watermark', 'Symbol Watermark'],
+                    ['countdown', 'Bar Countdown'],
+                    ['hiloTags', 'Visible H / L Tags'],
+                  ] as Array<['watermark' | 'countdown' | 'hiloTags', string]>
+                ).map(([k, lbl]) => (
+                  <button
+                    key={k}
+                    type="button"
+                    className="studio-menu-item"
+                    onClick={() => setSettings((s) => ({ ...s, [k]: !s[k] }))}
+                  >
+                    <span>{lbl}</span>
+                    {settings[k] && <Check size={13} />}
+                  </button>
+                ))}
+                <div style={{ borderTop: '1px solid #e2e8f0', margin: '6px 0', paddingTop: 6 }}>
+                  <div style={{ fontSize: 11, color: '#64748b', marginBottom: 4 }}>Timezone</div>
+                  <div style={{ display: 'flex', gap: 4 }}>
+                    {TZ_CYCLE.map((tzOpt) => (
+                      <button
+                        key={tzOpt}
+                        type="button"
+                        className="studio-tf-btn"
+                        aria-pressed={settings.tz === tzOpt}
+                        onClick={() => setSettings((s) => ({ ...s, tz: tzOpt }))}
+                      >
+                        {tzOpt}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <button type="button" className="studio-icon-btn" onClick={handleSnapshot} title="Export PNG Snapshot">
+            <Camera size={14} />
+          </button>
+          <button type="button" className="studio-icon-btn" onClick={() => setShowShortcuts(true)} title="Keyboard Shortcuts (?)">
+            <HelpCircle size={14} />
+          </button>
+          <button
+            type="button"
+            className="studio-icon-btn"
+            onClick={() => setIsFullscreen((v) => !v)}
+            title="Fullscreen (Alt+Enter)"
+          >
+            {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+          </button>
+          <button type="button" className="studio-btn" onClick={() => engineRef.current?.fitContent()}>
+            Fit
+          </button>
+        </div>
+      </div>
+
+      {/* Main Workspace Body */}
+      <div className="studio-body">
+        {/* Left Drawing Rail (50px) */}
+        <aside className="tool-rail" aria-label="Chart drawing tools">
+          <div className="tool-rail-item">
+            <button
+              type="button"
+              className="tool-rail-btn"
+              aria-pressed={activeTool === 'cursor'}
+              data-tip="Cursor / Select (Esc)"
+              onClick={() => selectTool('cursor')}
+            >
+              <MousePointer size={16} />
+            </button>
+          </div>
+
+          {TOOL_GROUPS.map((group) => {
+            const currentId = groupLastTool[group.id] || group.tools[0].id;
+            const currentDef = ALL_TOOLS_MAP.get(currentId) ?? group.tools[0];
+            const IconComp = currentDef.icon;
+            const isGroupActive = group.tools.some((t) => t.id === activeTool);
+            return (
+              <div
+                key={group.id}
+                className="tool-rail-item"
+                onMouseEnter={() => setOpenFlyout(group.id)}
+                onMouseLeave={() => setOpenFlyout((cur) => (cur === group.id ? null : cur))}
+              >
+                <button
+                  type="button"
+                  className="tool-rail-btn"
+                  aria-pressed={isGroupActive}
+                  data-tip={`${currentDef.label}${currentDef.shortcut ? ` (${currentDef.shortcut})` : ''}`}
+                  onClick={() => selectTool(currentId, group.id)}
+                >
+                  <IconComp size={16} />
+                  <ChevronRight size={9} className="tool-rail-caret" />
+                </button>
+                {openFlyout === group.id && (
+                  <div className="tool-flyout">
+                    {group.tools.map((t) => {
+                      const TIcon = t.icon;
+                      const isFav = favorites.includes(t.id);
+                      return (
+                        <div
+                          key={t.id}
+                          className={`tool-flyout-row${activeTool === t.id ? ' is-active' : ''}`}
+                          onClick={() => selectTool(t.id, group.id)}
+                        >
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                            <TIcon size={14} />
+                            <span>{t.label}</span>
+                          </span>
+                          <button
+                            type="button"
+                            className={`tool-flyout-star${isFav ? ' is-fav' : ''}`}
+                            title="Toggle favorite"
+                            onClick={(ev) => {
+                              ev.stopPropagation();
+                              toggleFavorite(t.id);
+                            }}
+                          >
+                            <Star size={12} fill={isFav ? 'currentColor' : 'none'} />
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+
+          <div className="tool-rail-sep" />
+
+          <div className="tool-rail-item">
+            <button
+              type="button"
+              className="tool-rail-btn"
+              aria-pressed={activeTool === 'measure'}
+              data-tip="Measure"
+              onClick={() => selectTool('measure')}
+            >
+              <Ruler size={16} />
+            </button>
+          </div>
+
+          <div className="tool-rail-item">
+            <button
+              type="button"
+              className="tool-rail-btn"
+              aria-pressed={magnet !== 'off'}
+              data-tip={`Magnet: ${magnet.toUpperCase()} (Hold Shift)`}
+              onClick={cycleMagnet}
+            >
+              <Magnet size={16} />
+              {magnet !== 'off' && (
+                <span className="tool-rail-badge">{magnet === 'weak' ? 'W' : 'S'}</span>
+              )}
+            </button>
+          </div>
+
+          <div className="tool-rail-item">
+            <button
+              type="button"
+              className="tool-rail-btn"
+              aria-pressed={keepDrawing}
+              data-tip="Keep Drawing (K)"
+              onClick={() => setKeepDrawing((v) => !v)}
+            >
+              <Pencil size={15} />
+            </button>
+          </div>
+
+          <div className="tool-rail-item">
+            <button
+              type="button"
+              className="tool-rail-btn"
+              aria-pressed={hideDrawings}
+              data-tip="Hide All Drawings (E)"
+              onClick={() => setHideDrawings((v) => !v)}
+            >
+              {hideDrawings ? <EyeOff size={16} /> : <Eye size={16} />}
+            </button>
+          </div>
+
+          <div className="tool-rail-item">
+            <button
+              type="button"
+              className="tool-rail-btn"
+              aria-pressed={lockDrawings}
+              data-tip="Lock All Drawings"
+              onClick={() => setLockDrawings((v) => !v)}
+            >
+              {lockDrawings ? <Lock size={15} /> : <Unlock size={15} />}
+            </button>
+          </div>
+
+          <div className="tool-rail-item">
+            <button
+              type="button"
+              className="tool-rail-btn"
+              data-tip="Clear All Drawings"
+              onClick={() => engineRef.current?.clearDrawings()}
+            >
+              <Trash2 size={15} />
+            </button>
+          </div>
+
+          <div className="tool-rail-item">
+            <button
+              type="button"
+              className="tool-rail-btn"
+              aria-pressed={showFavoritesBar}
+              data-tip="Toggle Favorites Bar"
+              onClick={() => setShowFavoritesBar((v) => !v)}
+            >
+              <Star size={15} fill={showFavoritesBar ? 'currentColor' : 'none'} />
+            </button>
+          </div>
+        </aside>
+
+        {/* HTML5 Canvas Stage */}
+        <div className="studio-canvas-stage" ref={stageRef}>
+          {/* Status Line */}
+          <div className="studio-status-line studio-num">
+            <strong>NDX100 · {tf.toUpperCase()}</strong>
+            {statusBar && (
+              <>
+                <span>O {statusBar.open.toFixed(2)}</span>
+                <span>H {statusBar.high.toFixed(2)}</span>
+                <span>L {statusBar.low.toFixed(2)}</span>
+                <span>C {statusBar.close.toFixed(2)}</span>
+                <span style={{ color: changePts >= 0 ? '#16a34a' : '#dc2626' }}>
+                  {changePts >= 0 ? '+' : ''}
+                  {changePts.toFixed(2)} ({changePct >= 0 ? '+' : ''}
+                  {changePct.toFixed(2)}%)
+                </span>
+                {statusBar.volume > 0 && <span>Vol {statusBar.volume.toFixed(2)}</span>}
+              </>
+            )}
+            {indicators.killzones && (
+              <button
+                type="button"
+                className="studio-ind-pill"
+                onClick={() => setIndicators((p) => ({ ...p, killzones: false }))}
+              >
+                NY AM KZ ×
+              </button>
+            )}
+            {indicators.pdhl && (
+              <button
+                type="button"
+                className="studio-ind-pill"
+                onClick={() => setIndicators((p) => ({ ...p, pdhl: false }))}
+              >
+                PDH/PDL ×
+              </button>
+            )}
+            {indicators.swings && (
+              <button
+                type="button"
+                className="studio-ind-pill"
+                onClick={() => setIndicators((p) => ({ ...p, swings: false }))}
+              >
+                Swings ×
+              </button>
+            )}
+          </div>
+
+          {/* Draggable Floating Favorites Toolbar */}
+          {showFavoritesBar && favorites.length > 0 && (
+            <div
+              className="fav-toolbar"
+              style={{ left: favPos.left, bottom: favPos.bottom }}
+            >
+              <span
+                className="drag-grip"
+                title="Drag favorites bar"
+                onMouseDown={(e) => startDragPos(e, 'fav')}
+              >
+                <GripVertical size={13} />
+              </span>
+              {favorites.map((toolId) => {
+                const def = ALL_TOOLS_MAP.get(toolId);
+                if (!def) return null;
+                const Icon = def.icon;
+                return (
+                  <button
+                    key={toolId}
+                    type="button"
+                    className={`studio-icon-btn${activeTool === toolId ? ' is-active' : ''}`}
+                    title={def.label}
+                    onClick={() => selectTool(toolId)}
+                  >
+                    <Icon size={14} />
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Draggable Floating Object Toolbar */}
+          {selectedDrawing && (
+            <div className="obj-toolbar" style={{ left: objPos.left, top: objPos.top }}>
+              <span
+                className="drag-grip"
+                title="Drag object toolbar"
+                onMouseDown={(e) => startDragPos(e, 'obj')}
+              >
+                <GripVertical size={13} />
+              </span>
+
+              {/* SMC Preset Dropdown */}
+              <div style={{ position: 'relative' }}>
+                <button
+                  type="button"
+                  className="studio-btn"
+                  onClick={() => setOpenMenu((m) => (m === 'preset' ? null : 'preset'))}
+                >
+                  Preset ▾
+                </button>
+                {openMenu === 'preset' && (
+                  <div className="studio-popover-anchor">
+                    {SMC_PRESETS.map((p) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        className="studio-menu-item"
+                        onClick={() => {
+                          engineRef.current?.updateDrawing(selectedDrawing.id, {
+                            fillColor: p.fillColor,
+                            fillOpacity: p.fillOpacity,
+                            borderColor: p.borderColor,
+                            lineWidth: p.lineWidth,
+                            lineStyle: p.lineStyle,
+                            showMidline: p.showMidline,
+                            label: p.label,
+                          });
+                          setOpenMenu(null);
+                        }}
+                      >
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                          <span style={{ width: 10, height: 10, borderRadius: 2, background: p.fillColor }} />
+                          {p.name}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <input
+                type="color"
+                value={selectedDrawing.borderColor}
+                title="Border color"
+                style={{ width: 24, height: 24, border: 0, padding: 0, background: 'transparent', cursor: 'pointer' }}
+                onChange={(e) =>
+                  engineRef.current?.updateDrawing(selectedDrawing.id, { borderColor: e.target.value })
+                }
+              />
+              <input
+                type="color"
+                value={selectedDrawing.fillColor}
+                title="Fill color"
+                style={{ width: 24, height: 24, border: 0, padding: 0, background: 'transparent', cursor: 'pointer' }}
+                onChange={(e) =>
+                  engineRef.current?.updateDrawing(selectedDrawing.id, { fillColor: e.target.value })
+                }
+              />
+              <input
+                type="range"
+                min={0.05}
+                max={0.6}
+                step={0.05}
+                value={selectedDrawing.fillOpacity}
+                title="Fill opacity"
+                style={{ width: 52 }}
+                onChange={(e) =>
+                  engineRef.current?.updateDrawing(selectedDrawing.id, { fillOpacity: Number(e.target.value) })
+                }
+              />
+
+              {([1, 2, 3] as const).map((w) => (
+                <button
+                  key={w}
+                  type="button"
+                  className={`studio-icon-btn studio-num${selectedDrawing.lineWidth === w ? ' is-active' : ''}`}
+                  onClick={() => engineRef.current?.updateDrawing(selectedDrawing.id, { lineWidth: w })}
+                >
+                  {w}px
+                </button>
+              ))}
+
+              <select
+                value={selectedDrawing.lineStyle}
+                aria-label="Line style"
+                style={{ height: 24, fontSize: 11, border: '1px solid #e2e8f0', borderRadius: 4 }}
+                onChange={(e) =>
+                  engineRef.current?.updateDrawing(selectedDrawing.id, { lineStyle: e.target.value as LineStyle })
+                }
+              >
+                <option value="solid">Solid</option>
+                <option value="dashed">Dashed</option>
+                <option value="dotted">Dotted</option>
+              </select>
+
+              {(selectedDrawing.tool === 'rect' || selectedDrawing.tool === 'pdarray') && (
+                <button
+                  type="button"
+                  className={`studio-icon-btn studio-num${selectedDrawing.showMidline ? ' is-active' : ''}`}
+                  title="Toggle 50% CE Midline"
+                  onClick={() =>
+                    engineRef.current?.updateDrawing(selectedDrawing.id, {
+                      showMidline: !selectedDrawing.showMidline,
+                    })
+                  }
+                >
+                  50%
+                </button>
+              )}
+
+              <button
+                type="button"
+                className="studio-icon-btn"
+                title="Edit label"
+                onClick={() => {
+                  setEditingLabelId(selectedDrawing.id);
+                  setLabelDraft(selectedDrawing.label || '');
+                }}
+              >
+                <Type size={13} />
+              </button>
+
+              {mode === 'backtest' &&
+                (selectedDrawing.tool === 'longpos' || selectedDrawing.tool === 'shortpos') &&
+                onExecutePosition && (
+                  <button
+                    type="button"
+                    className="studio-btn is-active"
+                    onClick={() => onExecutePosition(selectedDrawing)}
+                  >
+                    <Play size={12} />
+                    Execute
+                  </button>
+                )}
+
+              <button
+                type="button"
+                className={`studio-icon-btn${selectedDrawing.locked ? ' is-active' : ''}`}
+                title="Lock drawing"
+                onClick={() =>
+                  engineRef.current?.updateDrawing(selectedDrawing.id, { locked: !selectedDrawing.locked })
+                }
+              >
+                {selectedDrawing.locked ? <Lock size={13} /> : <Unlock size={13} />}
+              </button>
+              <button
+                type="button"
+                className="studio-icon-btn"
+                title="Clone (Ctrl+D)"
+                onClick={() => engineRef.current?.cloneDrawing(selectedDrawing.id)}
+              >
+                <Copy size={13} />
+              </button>
+              <button
+                type="button"
+                className="studio-icon-btn"
+                title="Delete (Del)"
+                onClick={() => engineRef.current?.deleteDrawing(selectedDrawing.id)}
+              >
+                <Trash2 size={13} />
+              </button>
+            </div>
+          )}
+
+          {/* Slide-over Lesson Guide Drawer */}
+          {showGuide && guideContent && (
+            <aside className="studio-guide-drawer" aria-label={guideTitle}>
+              <div className="studio-guide-head">
+                <span>{guideTitle}</span>
+                <button type="button" className="studio-icon-btn" onClick={() => setShowGuide(false)}>
+                  <X size={15} />
+                </button>
+              </div>
+              <div className="studio-guide-body">{guideContent}</div>
+            </aside>
+          )}
+        </div>
+
+        {/* Optional Right Dock (for Delivery Suite & Backtest Lab) */}
+        {rightDockSlot && <aside className="studio-right-dock">{rightDockSlot}</aside>}
+      </div>
+
+      {/* Alltra Bottom Bar (38px) */}
+      <footer className="studio-bottom-bar">
+        <div className="studio-bottom-left">
+          <div style={{ position: 'relative' }}>
+            <button
+              type="button"
+              className="studio-btn studio-num"
+              onClick={() => setOpenMenu((m) => (m === 'date' ? null : 'date'))}
+            >
+              <Calendar size={13} />
+              {sessionDate || 'Select Session'}
+            </button>
+            {openMenu === 'date' && (
+              <div className="studio-popover-anchor" style={{ top: 'auto', bottom: 34, minWidth: 260 }}>
+                <div style={{ fontWeight: 700, marginBottom: 6 }}>Session Date</div>
+                <input
+                  type="date"
+                  value={sessionDate}
+                  min={manifest?.dateRange.from}
+                  max={manifest?.dateRange.to}
+                  style={{ width: '100%', padding: '4px 6px', border: '1px solid #cbd5e1', borderRadius: 5, marginBottom: 8 }}
+                  onChange={(e) => {
+                    if (e.target.value) handleDateSelect(e.target.value);
+                  }}
+                />
+                {manifest && manifest.bookmarks.length > 0 && (
+                  <>
+                    <div style={{ fontSize: 11, color: '#64748b', marginBottom: 4 }}>High-Volatility NY Sessions</div>
+                    {manifest.bookmarks.slice(0, 6).map((b) => (
+                      <button
+                        key={b.dateIso}
+                        type="button"
+                        className="studio-menu-item studio-num"
+                        onClick={() => handleDateSelect(b.dateIso)}
+                      >
+                        <span>{b.label}</span>
+                      </button>
+                    ))}
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+          {replayControlsSlot}
+        </div>
+
+        <div className="studio-bottom-right">
+          <span className="studio-eth-badge">ETH</span>
+          <button
+            type="button"
+            className="studio-btn studio-num"
+            title="Cycle display timezone (ET / PKT / UTC)"
+            onClick={cycleTz}
+          >
+            {settings.tz}
+          </button>
+        </div>
+      </footer>
+
+      {/* Right-Click Context Menu */}
+      {contextMenu && (
+        <div
+          className="studio-popover"
+          style={{ left: contextMenu.x, top: contextMenu.y, minWidth: 170 }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          {contextMenu.drawingId ? (
+            <>
+              <button
+                type="button"
+                className="studio-menu-item"
+                onClick={() => {
+                  const d = drawings.find((x) => x.id === contextMenu.drawingId);
+                  if (d) {
+                    setEditingLabelId(d.id);
+                    setLabelDraft(d.label || '');
+                  }
+                  setContextMenu(null);
+                }}
+              >
+                Edit Label
+              </button>
+              <button
+                type="button"
+                className="studio-menu-item"
+                onClick={() => {
+                  engineRef.current?.cloneDrawing(contextMenu.drawingId!);
+                  setContextMenu(null);
+                }}
+              >
+                Clone (Ctrl+D)
+              </button>
+              <button
+                type="button"
+                className="studio-menu-item"
+                onClick={() => {
+                  engineRef.current?.deleteDrawing(contextMenu.drawingId!);
+                  setContextMenu(null);
+                }}
+              >
+                Delete (Del)
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                className="studio-menu-item"
+                onClick={() => {
+                  engineRef.current?.fitContent();
+                  setContextMenu(null);
+                }}
+              >
+                Reset Chart Fit
+              </button>
+              <button
+                type="button"
+                className="studio-menu-item"
+                onClick={() => {
+                  handleSnapshot();
+                  setContextMenu(null);
+                }}
+              >
+                Save PNG Snapshot
+              </button>
+            </>
+          )}
+        </div>
+      )}
+
+      {/* Inline Label Editor Modal */}
+      {editingLabelId && (
+        <div className="studio-modal-backdrop" onClick={() => setEditingLabelId(null)}>
+          <div className="studio-modal" onClick={(e) => e.stopPropagation()}>
+            <div style={{ fontWeight: 700, marginBottom: 8 }}>Drawing Label</div>
+            <input
+              type="text"
+              autoFocus
+              value={labelDraft}
+              placeholder="e.g. 5M BISI FVG / SSL Sweep"
+              style={{ width: '100%', padding: '7px 10px', border: '1px solid #cbd5e1', borderRadius: 6, marginBottom: 12 }}
+              onChange={(e) => setLabelDraft(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  engineRef.current?.updateDrawing(editingLabelId, { label: labelDraft });
+                  setEditingLabelId(null);
+                }
+              }}
+            />
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+              <button type="button" className="studio-btn" onClick={() => setEditingLabelId(null)}>
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="studio-btn is-active"
+                onClick={() => {
+                  engineRef.current?.updateDrawing(editingLabelId, { label: labelDraft });
+                  setEditingLabelId(null);
+                }}
+              >
+                Save Label
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Keyboard Shortcuts Modal */}
+      {showShortcuts && (
+        <div className="studio-modal-backdrop" onClick={() => setShowShortcuts(false)}>
+          <div className="studio-modal" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+              <strong>Keyboard Shortcuts</strong>
+              <button type="button" className="studio-icon-btn" onClick={() => setShowShortcuts(false)}>
+                <X size={15} />
+              </button>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '6px 12px', fontSize: 12.5 }}>
+              <span>Cursor / Cancel Drawing</span><kbd className="studio-num">Esc</kbd>
+              <span>Trend Line / Horizontal Line</span><kbd className="studio-num">Alt+T / Alt+H</kbd>
+              <span>Rectangle / Fib Retracement</span><kbd className="studio-num">Alt+R / Alt+F</kbd>
+              <span>Temporary Magnet Snap</span><kbd className="studio-num">Hold Shift</kbd>
+              <span>Temporary Pan</span><kbd className="studio-num">Hold Space</kbd>
+              <span>Keep Drawing Mode</span><kbd className="studio-num">K</kbd>
+              <span>Hide / Show All Drawings</span><kbd className="studio-num">E</kbd>
+              <span>Undo / Redo</span><kbd className="studio-num">Ctrl+Z / Ctrl+Shift+Z</kbd>
+              <span>Clone / Delete Selected</span><kbd className="studio-num">Ctrl+D / Del</kbd>
+              <span>Fullscreen Studio</span><kbd className="studio-num">Alt+Enter</kbd>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default AlltraChartShell;

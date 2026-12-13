@@ -1,68 +1,24 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Eye,
-  HelpCircle,
-  Magnet,
-  MapPin,
-  Minus,
-  MousePointer,
-  RotateCcw,
-  ShieldAlert,
-  Square,
-  Trash2,
-  Undo2,
-  X,
-} from 'lucide-react';
-import '../../styles/practice-v2.css';
+import { Eye, EyeOff, Shuffle, Sparkles, StepForward, X } from 'lucide-react';
 import { useTranslation } from '../../i18n/TranslationProvider';
-import { DRILL_PACK_SUMMARIES, loadDrillPack } from '../../data/practiceV2/drills';
-import type {
-  ChartDrillPack,
-  DrawTool,
-  GradeResult,
-  ToolMode,
-  UserMark,
-} from '../../types/practiceV2';
-import { gradeDrillBoard } from '../../utils/practiceV2/drillGrader';
-import { LightweightPracticeChart } from './chart/LightweightPracticeChart';
-
-const PROGRESS_KEY = 'learnsmc:practiceV2:drills:v2';
-
-interface StoredProgress {
-  [drillSlug: string]: {
-    passedBoardIds: string[];
-    lastBoardIndex?: number;
-  };
-}
-
-function readProgress(): StoredProgress {
-  if (typeof window === 'undefined') return {};
-  try {
-    const raw = window.localStorage.getItem(PROGRESS_KEY);
-    return raw ? (JSON.parse(raw) as StoredProgress) : {};
-  } catch {
-    return {};
-  }
-}
-
-function writeProgress(slug: string, boardId: string, boardIndex: number) {
-  if (typeof window === 'undefined') return;
-  try {
-    const prev = readProgress();
-    const entry = prev[slug] ?? { passedBoardIds: [] };
-    const passedSet = new Set(entry.passedBoardIds);
-    if (boardId) passedSet.add(boardId);
-    prev[slug] = {
-      passedBoardIds: [...passedSet],
-      lastBoardIndex: boardIndex,
-    };
-    window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(prev));
-  } catch {
-    // Ignore storage quota / private-mode errors
-  }
-}
+import {
+  loadNdxManifest,
+  loadNdxSession,
+  pickRandomNdxSession,
+  type NdxTimeframe,
+  type OhlcvBar,
+} from '../../data/marketData/ndx100Store';
+import { AlltraChartShell } from '../studioChart/AlltraChartShell';
+import type { DrawingObject, StudioMode } from '../studioChart/types';
+import {
+  buildXrayOverlays,
+  CHART_LAB_DRILLS,
+  detectPatternsForDrill,
+  getDrillMeta,
+  gradeUserDrawing,
+  type DrillSlug,
+  type GradeFeedback,
+} from '../../utils/studioChart/smcRuleEngine';
 
 export interface ChartLabWorkspaceProps {
   slug: string;
@@ -70,620 +26,410 @@ export interface ChartLabWorkspaceProps {
   onSelectDrill?: (nextSlug: string) => void;
 }
 
+function tfMinutes(tf: NdxTimeframe): number {
+  switch (tf) {
+    case '1m': return 1;
+    case '5m': return 5;
+    case '15m': return 15;
+    case '1h': return 60;
+    case '4h': return 240;
+    case '1d': return 1440;
+  }
+}
+
 export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
   slug,
-  onBackToHub,
   onSelectDrill,
 }) => {
-  const { locale, href } = useTranslation();
-  const ur = locale === 'ur';
-  const nIdx = ur ? 1 : 0;
-  const T = (en: string, u: string) => (ur ? u : en);
+  const { href } = useTranslation();
+  const drill = useMemo(() => getDrillMeta(slug), [slug]);
+  const activeSlug = drill.slug as DrillSlug;
 
-  const [pack, setPack] = useState<ChartDrillPack | null>(null);
-  const [loadError, setLoadError] = useState(false);
-  const [boardIndex, setBoardIndex] = useState(0);
-  const [passedIds, setPassedIds] = useState<string[]>([]);
+  const [tf, setTf] = useState<NdxTimeframe>('5m');
+  const [sessionDate, setSessionDate] = useState<string>('');
+  const [allBars, setAllBars] = useState<OhlcvBar[]>([]);
+  const [blindMode, setBlindMode] = useState(false);
+  const [blindCount, setBlindCount] = useState(0);
 
-  // Default strictly to Crosshair/Pan so user intentionally selects the drawing tool
-  const [activeTool, setActiveTool] = useState<ToolMode>('pan');
-  // Magnet is OFF by default so learners place freehand price/time coordinates
-  const [magnetEnabled, setMagnetEnabled] = useState(false);
-  const [marks, setMarks] = useState<UserMark[]>([]);
-  const [selectedMarkId, setSelectedMarkId] = useState<string | null>(null);
-  const [claimedNoSetup, setClaimedNoSetup] = useState(false);
+  const [xrayOn, setXrayOn] = useState(false);
+  const [drawings, setDrawings] = useState<DrawingObject[]>([]);
+  const [caughtIds, setCaughtIds] = useState<Set<string>>(() => new Set());
+  const [lastFeedback, setLastFeedback] = useState<{
+    drawingId: string;
+    feedback: GradeFeedback;
+  } | null>(null);
 
-  const [gradeResult, setGradeResult] = useState<GradeResult | null>(null);
-  const [hintLevel, setHintLevel] = useState<0 | 1 | 2>(0);
-  const [showSolution, setShowSolution] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
-
+  // Initial manifest & session load
   useEffect(() => {
-    const abort = new AbortController();
-    setLoadError(false);
-    setPack(null);
-    loadDrillPack(slug, abort.signal)
-      .then((loaded) => {
-        if (!loaded) {
-          setLoadError(true);
-          return;
-        }
-        setPack(loaded);
-        const saved = readProgress()[slug];
-        setPassedIds(saved?.passedBoardIds ?? []);
-        const startIdx =
-          saved?.lastBoardIndex != null &&
-          saved.lastBoardIndex >= 0 &&
-          saved.lastBoardIndex < loaded.boards.length
-            ? saved.lastBoardIndex
-            : 0;
-        setBoardIndex(startIdx);
+    let alive = true;
+    loadNdxManifest()
+      .then((m) => {
+        if (!alive) return;
+        const initialDate = m.bookmarks[0]?.dateIso || m.dateRange.to;
+        if (initialDate) setSessionDate(initialDate);
       })
-      .catch((err) => {
-        if (err?.name !== 'AbortError') setLoadError(true);
-      });
-    return () => abort.abort();
-  }, [slug]);
-
-  const board = pack?.boards[boardIndex];
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useEffect(() => {
-    if (!board) return;
-    setActiveTool('pan');
-    setMarks([]);
-    setSelectedMarkId(null);
-    setClaimedNoSetup(false);
-    setGradeResult(null);
-    setHintLevel(0);
-    setShowSolution(false);
-    setDrawerOpen(false);
-  }, [board?.id]);
+    if (!sessionDate) return;
+    let alive = true;
+    loadNdxSession(sessionDate, tf)
+      .then((bars) => {
+        if (!alive) return;
+        setAllBars(bars);
+        setBlindCount(Math.max(20, Math.floor(bars.length * 0.6)));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [sessionDate, tf]);
 
-  const handleAddMark = useCallback((mark: UserMark) => {
-    setClaimedNoSetup(false);
-    setGradeResult(null);
-    setDrawerOpen(false);
-    setMarks((prev) => [...prev, mark]);
-    setSelectedMarkId(mark.id);
-  }, []);
-
-  const handleUpdateMark = useCallback((updated: UserMark) => {
-    setGradeResult(null);
-    setMarks((prev) => prev.map((m) => (m.id === updated.id ? updated : m)));
-  }, []);
-
-  const handleUndo = useCallback(() => {
-    setGradeResult(null);
-    setMarks((prev) => {
-      const next = prev.slice(0, -1);
-      setSelectedMarkId(next[next.length - 1]?.id ?? null);
-      return next;
-    });
-  }, []);
-
-  const handleDeleteSelected = useCallback(() => {
-    setGradeResult(null);
-    setMarks((prev) => {
-      if (!selectedMarkId) return prev.slice(0, -1);
-      const next = prev.filter((m) => m.id !== selectedMarkId);
-      setSelectedMarkId(null);
-      return next;
-    });
-  }, [selectedMarkId]);
-
-  const handleReset = useCallback(() => {
-    setMarks([]);
-    setSelectedMarkId(null);
-    setClaimedNoSetup(false);
-    setGradeResult(null);
-    setShowSolution(false);
-    setDrawerOpen(false);
-  }, []);
-
-  // Keyboard shortcuts: Esc, 1, 2, 3, M, Del/Backspace, Ctrl+Z
+  // Reset drill progress when switching drill or session date
   useEffect(() => {
-    if (!board) return;
-    const isAllowed = (tool: DrawTool) => board.allowedTools.includes(tool);
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target && target.closest('input,textarea,select,[contenteditable=true]')) {
-        return;
-      }
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
-        e.preventDefault();
-        handleUndo();
-        return;
-      }
-      if (e.key === 'Escape') {
-        setActiveTool('pan');
-        return;
-      }
-      if (e.key === '1' && isAllowed('point')) {
-        setActiveTool('point');
-        return;
-      }
-      if (e.key === '2' && isAllowed('box')) {
-        setActiveTool('box');
-        return;
-      }
-      if (e.key === '3' && isAllowed('ray')) {
-        setActiveTool('ray');
-        return;
-      }
-      if (e.key.toLowerCase() === 'm') {
-        setMagnetEnabled((v) => !v);
-        return;
-      }
-      if (e.key === 'Delete' || e.key === 'Backspace') {
-        if (selectedMarkId || marks.length > 0) {
-          e.preventDefault();
-          handleDeleteSelected();
-        }
+    setDrawings([]);
+    setCaughtIds(new Set());
+    setLastFeedback(null);
+  }, [activeSlug, sessionDate]);
+
+  // X shortcut for X-Ray
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLElement && e.target.closest('input,textarea,select')) return;
+      if (e.key.toLowerCase() === 'x' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        setXrayOn((v) => !v);
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [board, selectedMarkId, marks.length, handleUndo, handleDeleteSelected]);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
-  const handleToggleNoSetup = () => {
-    setGradeResult(null);
-    setClaimedNoSetup((prev) => {
-      const next = !prev;
-      if (next) {
-        setMarks([]);
-        setSelectedMarkId(null);
-      }
-      return next;
-    });
-  };
+  const visibleBars = useMemo(() => {
+    if (!blindMode || !allBars.length) return allBars;
+    return allBars.slice(0, Math.max(15, Math.min(allBars.length, blindCount)));
+  }, [allBars, blindMode, blindCount]);
 
-  const handleCheck = () => {
-    if (!board) return;
-    const res = gradeDrillBoard(board, marks, claimedNoSetup);
-    setGradeResult(res);
-    setDrawerOpen(true);
-    if (res.tier === 'pass') {
-      setPassedIds((prev) => (prev.includes(board.id) ? prev : [...prev, board.id]));
-      writeProgress(slug, board.id, boardIndex);
-    }
-  };
+  const detected = useMemo(
+    () => detectPatternsForDrill(activeSlug, visibleBars, tfMinutes(tf)),
+    [activeSlug, visibleBars, tf],
+  );
 
-  const handleOpenHint = () => {
-    setHintLevel((prev) => (prev === 0 ? 1 : prev === 1 ? 2 : 2));
-    setDrawerOpen(true);
-  };
-
-  const handleHubLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (
-      onBackToHub &&
-      !e.defaultPrevented &&
-      e.button === 0 &&
-      !e.metaKey &&
-      !e.ctrlKey &&
-      !e.shiftKey &&
-      !e.altKey
-    ) {
-      e.preventDefault();
-      onBackToHub();
-    }
-  };
-
-  const counterText = useMemo(() => {
-    if (!board) return '';
-    if (board.targets.length === 0) {
-      return claimedNoSetup
-        ? T('No Setup', 'کوئی سیٹ اپ نہیں')
-        : T(`Marks: ${marks.length}`, `نشانات: ${marks.length}`);
-    }
-    return T(
-      `Marked: ${marks.length} / ${board.targets.length}`,
-      `نشان زد: ${marks.length} / ${board.targets.length}`,
+  const xrayResult = useMemo(() => {
+    if (!xrayOn || !visibleBars.length) return { overlays: [], caught: 0, total: detected.length };
+    return buildXrayOverlays(
+      activeSlug,
+      detected,
+      caughtIds,
+      visibleBars[0].time,
+      visibleBars[visibleBars.length - 1].time,
     );
-  }, [board, claimedNoSetup, marks.length, ur]);
+  }, [xrayOn, activeSlug, detected, caughtIds, visibleBars]);
 
-  if (loadError) {
-    return (
-      <div className="pv2-error">
-        <p>{T('Drill pack could not be loaded.', 'ڈرل پیک لوڈ نہیں ہو سکا۔')}</p>
-        <a
-          className="pv2-back-link"
-          href={href('/tools/chartlab/')}
-          onClick={handleHubLinkClick}
+  const evaluateDrawing = useCallback(
+    (d: DrawingObject) => {
+      const fb = gradeUserDrawing(activeSlug, d, detected, visibleBars);
+      setLastFeedback({ drawingId: d.id, feedback: fb });
+      if (fb.status === 'valid' && fb.matchedId) {
+        setCaughtIds((prev) => {
+          const next = new Set(prev);
+          next.add(fb.matchedId!);
+          return next;
+        });
+      }
+    },
+    [activeSlug, detected, visibleBars],
+  );
+
+  const handleDrawingCreated = useCallback(
+    (d: DrawingObject) => {
+      setDrawings((prev) => [...prev, d]);
+      evaluateDrawing(d);
+    },
+    [evaluateDrawing],
+  );
+
+  const handleDrawingUpdated = useCallback(
+    (d: DrawingObject) => {
+      setDrawings((prev) => prev.map((x) => (x.id === d.id ? d : x)));
+      evaluateDrawing(d);
+    },
+    [evaluateDrawing],
+  );
+
+  const handleDrawingDeleted = useCallback((id: string) => {
+    setDrawings((prev) => prev.filter((x) => x.id !== id));
+    setLastFeedback((cur) => (cur?.drawingId === id ? null : cur));
+  }, []);
+
+  const handleSnapExact = () => {
+    if (!lastFeedback?.feedback.snapTarget) return;
+    const snap = lastFeedback.feedback.snapTarget;
+    const id = lastFeedback.drawingId;
+    setDrawings((prev) =>
+      prev.map((d) => {
+        if (d.id !== id) return d;
+        const nextPoints =
+          d.tool === 'hline'
+            ? [{ epoch: snap.startEpoch, price: snap.price }]
+            : [
+                { epoch: snap.startEpoch, price: snap.high },
+                { epoch: snap.endEpoch, price: snap.low },
+              ];
+        const updated = { ...d, points: nextPoints };
+        evaluateDrawing(updated);
+        return updated;
+      }),
+    );
+  };
+
+  const handleRandomDate = async () => {
+    const picked = await pickRandomNdxSession(tf, sessionDate);
+    if (picked.dateIso) {
+      setSessionDate(picked.dateIso);
+    }
+  };
+
+  const handleModeChange = (nextMode: StudioMode) => {
+    if (nextMode === 'chartlab') return;
+    const target =
+      nextMode === 'delivery' ? href('/tools/delivery-suite/') : href('/tools/backtest/');
+    window.location.assign(target);
+  };
+
+  const headerMetricsSlot = (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'nowrap' }}>
+      <select
+        aria-label="Select Chart Lab drill"
+        value={activeSlug}
+        onChange={(e) => {
+          const next = e.target.value;
+          if (onSelectDrill) onSelectDrill(next);
+          else {
+            const url = new URL(window.location.href);
+            url.searchParams.set('drill', next);
+            window.history.pushState({}, '', url.toString());
+          }
+        }}
+        style={{
+          height: 28,
+          fontSize: 12,
+          fontWeight: 600,
+          border: '1px solid #e2e8f0',
+          borderRadius: 6,
+          padding: '0 8px',
+          background: '#f8fafc',
+          color: '#0f172a',
+          maxWidth: 210,
+        }}
+      >
+        {CHART_LAB_DRILLS.map((d) => (
+          <option key={d.slug} value={d.slug}>
+            {d.title}
+          </option>
+        ))}
+      </select>
+
+      <span
+        className="studio-num"
+        style={{
+          fontSize: 11.5,
+          fontWeight: 700,
+          padding: '3px 8px',
+          borderRadius: 999,
+          background: caughtIds.size >= drill.goalCount ? '#dcfce7' : '#f1f5f9',
+          color: caughtIds.size >= drill.goalCount ? '#15803d' : '#0f172a',
+        }}
+        title={drill.missionPrompt}
+      >
+        {caughtIds.size} / {drill.goalCount}
+      </span>
+
+      <button
+        type="button"
+        className={`studio-btn${xrayOn ? ' is-active' : ''}`}
+        onClick={() => setXrayOn((v) => !v)}
+        title="Toggle X-Ray pattern overlay (X)"
+      >
+        <Sparkles size={13} />
+        X-Ray [X]
+      </button>
+
+      <button
+        type="button"
+        className={`studio-btn${blindMode ? ' is-active' : ''}`}
+        onClick={() => setBlindMode((v) => !v)}
+        title="Clip future bars to practice without hindsight"
+      >
+        {blindMode ? <EyeOff size={13} /> : <Eye size={13} />}
+        Blind
+      </button>
+
+      {blindMode && (
+        <button
+          type="button"
+          className="studio-btn"
+          onClick={() => setBlindCount((c) => Math.min(allBars.length, c + 5))}
+          title="Reveal next 5 candles"
         >
-          <ArrowLeft size={15} aria-hidden="true" />
-          {T('Back to Chart Lab Hub', 'چارٹ لیب ہب پر واپس جائیں')}
+          <StepForward size={13} />
+          +5
+        </button>
+      )}
+    </div>
+  );
+
+  const headerActionSlot = (
+    <button
+      type="button"
+      className="studio-btn"
+      onClick={() => void handleRandomDate()}
+      title="Load a random real NY session"
+    >
+      <Shuffle size={13} />
+      Random Date
+    </button>
+  );
+
+  const guideContent = (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div>
+        <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#64748b' }}>
+          Mission
+        </div>
+        <p style={{ margin: '4px 0 0', fontWeight: 600, color: '#0f172a' }}>{drill.missionPrompt}</p>
+      </div>
+      <div>
+        <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#64748b' }}>
+          Definition
+        </div>
+        <p style={{ margin: '4px 0 0' }}>{drill.guide.definition}</p>
+      </div>
+      <div>
+        <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#64748b' }}>
+          Rule Checklist
+        </div>
+        <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>
+          {drill.guide.checklist.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#64748b' }}>
+          Common Traps
+        </div>
+        <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>
+          {drill.guide.commonTraps.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
+      <div style={{ paddingTop: 6, borderTop: '1px solid #e2e8f0' }}>
+        <a
+          href={href(drill.guide.chapterUrl)}
+          style={{ color: '#2563eb', fontWeight: 600, textDecoration: 'underline' }}
+        >
+          Open full curriculum chapter →
         </a>
       </div>
-    );
-  }
-
-  if (!pack || !board) {
-    return (
-      <div className="pv2-loading">
-        {T('Loading terminal chart drill…', 'ٹرمینل چارٹ ڈرل لوڈ ہو رہی ہے…')}
-      </div>
-    );
-  }
-
-  const hasNext = boardIndex < pack.boards.length - 1;
-  const canCheck = marks.length > 0 || claimedNoSetup;
-  const isToolAllowed = (tool: DrawTool) => board.allowedTools.includes(tool);
-  const kindLabel =
-    board.kind === 'clean'
-      ? T('Clean Setup', 'واضح مثال')
-      : board.kind === 'nuance'
-        ? T('Nuance', 'باریکی')
-        : board.kind === 'trap'
-          ? T('Trap Check', 'جال کی جانچ')
-          : board.kind === 'historical'
-            ? T('Real NQ=F', 'حقیقی NQ=F')
-            : T('Multi-Case', 'انتخابی مشق');
+    </div>
+  );
 
   return (
-    <section className="pv2-terminal" aria-label={pack.title[nIdx]}>
-      {/* Quick Scenario Switcher Strip */}
-      <nav className="pv2-drill-switcher" aria-label={T('Chart Lab scenarios', 'چارٹ لیب کی مشقیں')}>
-        <span className="pv2-switcher-label">{T('Drills:', 'مشقیں:')}</span>
-        {DRILL_PACK_SUMMARIES.map((d) => (
-          <a
-            key={d.slug}
-            href={href(`/tools/chartlab/?drill=${d.slug}`)}
-            aria-current={d.slug === slug ? 'page' : undefined}
-            className="pv2-switch-pill"
-            onClick={(e) => {
-              if (
-                onSelectDrill &&
-                !e.defaultPrevented &&
-                e.button === 0 &&
-                !e.metaKey &&
-                !e.ctrlKey &&
-                !e.shiftKey &&
-                !e.altKey
-              ) {
-                e.preventDefault();
-                onSelectDrill(d.slug);
-              }
-            }}
-          >
-            <span>{d.title[nIdx]}</span>
-            <span className="pv2-switch-tf">{d.instrument}</span>
-          </a>
-        ))}
-      </nav>
-
-      {/* Compact Top Terminal Bar */}
-      <header className="pv2-topbar">
-        <div className="pv2-top-left">
-          <a
-            className="pv2-back-link"
-            href={href('/tools/chartlab/')}
-            onClick={handleHubLinkClick}
-            title={T('All Chart Lab Studies', 'چارٹ لیب کے تمام مطالعات')}
-          >
-            <ArrowLeft size={14} aria-hidden="true" />
-            <span>{T('Hub', 'ہب')}</span>
-          </a>
-          <span className="pv2-sep" aria-hidden="true">/</span>
-          <a
-            className="pv2-back-link"
-            href={href(`/learn/${pack.chapterSlug}/`)}
-          >
-            <span>{T('Back to chapter', 'سبق پر واپس')}</span>
-          </a>
-          <span className="pv2-symbol-pill" dir="ltr">
-            {board.instrument} · {board.timeframe}
+    <div style={{ position: 'relative' }}>
+      {lastFeedback && (
+        <div
+          role="status"
+          style={{
+            position: 'absolute',
+            top: 96,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            zIndex: 45,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+            padding: '5px 12px',
+            borderRadius: 999,
+            fontSize: 12,
+            fontWeight: 600,
+            background:
+              lastFeedback.feedback.status === 'valid'
+                ? '#dcfce7'
+                : lastFeedback.feedback.status === 'close'
+                  ? '#fef3c7'
+                  : '#fee2e2',
+            color:
+              lastFeedback.feedback.status === 'valid'
+                ? '#15803d'
+                : lastFeedback.feedback.status === 'close'
+                  ? '#92400e'
+                  : '#b91c1c',
+            border: '1px solid rgba(15, 23, 42, 0.12)',
+            boxShadow: '0 4px 12px rgba(15, 23, 42, 0.12)',
+            maxWidth: '90vw',
+          }}
+        >
+          <span>
+            {lastFeedback.feedback.status === 'valid'
+              ? 'VALID ✓'
+              : lastFeedback.feedback.status === 'close'
+                ? 'REFINE EDGES'
+                : 'NO MATCH ✕'}
           </span>
-          <span className={`pv2-kind-badge is-${board.kind}`}>{kindLabel}</span>
-          <p className="pv2-task-line">{board.prompt[nIdx]}</p>
-        </div>
-
-        <div className="pv2-top-right">
-          <span className="pv2-counter">{counterText}</span>
-
-          <div
-            className="pv2-board-pills"
-            role="tablist"
-            aria-label={T('Drill boards', 'مشقی بورڈز')}
-          >
-            {pack.boards.map((b, idx) => (
-              <button
-                key={b.id}
-                type="button"
-                role="tab"
-                aria-selected={idx === boardIndex}
-                aria-current={idx === boardIndex ? 'step' : undefined}
-                className={`pv2-board-pill${passedIds.includes(b.id) ? ' is-passed' : ''}`}
-                onClick={() => setBoardIndex(idx)}
-                title={b.title[nIdx]}
-              >
-                {idx + 1}
-              </button>
-            ))}
-          </div>
-
-          {board.allowNoSetup && (
+          <span style={{ fontWeight: 500 }}>{lastFeedback.feedback.reason}</span>
+          {lastFeedback.feedback.status === 'close' && lastFeedback.feedback.snapTarget && (
             <button
               type="button"
-              className="pv2-top-btn is-nosetup"
-              aria-pressed={claimedNoSetup}
-              onClick={handleToggleNoSetup}
+              onClick={handleSnapExact}
+              style={{
+                border: '1px solid #92400e',
+                background: '#ffffff',
+                color: '#92400e',
+                borderRadius: 5,
+                padding: '2px 7px',
+                fontSize: 11,
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
             >
-              <ShieldAlert size={14} aria-hidden="true" />
-              <span>{T('No Valid Setup', 'کوئی موزوں سیٹ اپ نہیں')}</span>
+              Snap Exact
             </button>
           )}
-
           <button
             type="button"
-            className="pv2-top-btn"
-            onClick={handleOpenHint}
+            aria-label="Dismiss feedback"
+            onClick={() => setLastFeedback(null)}
+            style={{ border: 0, background: 'transparent', cursor: 'pointer', padding: 2 }}
           >
-            <HelpCircle size={14} aria-hidden="true" />
-            <span>
-              {hintLevel === 0
-                ? T('Hint', 'اشارہ')
-                : hintLevel === 1
-                  ? T('Hint 2', 'اشارہ 2')
-                  : T('Hints', 'اشارے')}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            className="pv2-check-cta"
-            disabled={!canCheck}
-            onClick={handleCheck}
-          >
-            {T('Check Answer', 'جواب جانچیں')}
+            <X size={13} />
           </button>
         </div>
-      </header>
+      )}
 
-      {/* Slim Left Drawing Rail (~46px) + Main Lightweight-Charts Stage */}
-      <div className="pv2-stage-row">
-        <div
-          className="pv2-left-rail"
-          role="toolbar"
-          aria-label={T('Chart drawing tools', 'چارٹ ڈرائنگ ٹولز')}
-        >
-          <button
-            type="button"
-            className="pv2-rail-btn"
-            aria-pressed={activeTool === 'pan'}
-            title={T('Crosshair / Pan & Select [Esc]', 'کراس ہیئر / پین اور انتخاب [Esc]')}
-            aria-label={T('Crosshair / Pan & Select [Esc]', 'کراس ہیئر / پین اور انتخاب [Esc]')}
-            onClick={() => setActiveTool('pan')}
-          >
-            <MousePointer size={17} aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            className="pv2-rail-btn"
-            disabled={!isToolAllowed('point')}
-            aria-pressed={activeTool === 'point'}
-            title={T('Marker Pin [1]', 'مارکر پن [1]')}
-            aria-label={T('Marker Pin [1]', 'مارکر پن [1]')}
-            onClick={() => setActiveTool('point')}
-          >
-            <MapPin size={17} aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            className="pv2-rail-btn"
-            disabled={!isToolAllowed('box')}
-            aria-pressed={activeTool === 'box'}
-            title={T('Zone Box [2]', 'زون باکس [2]')}
-            aria-label={T('Zone Box [2]', 'زون باکس [2]')}
-            onClick={() => setActiveTool('box')}
-          >
-            <Square size={17} aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            className="pv2-rail-btn"
-            disabled={!isToolAllowed('ray')}
-            aria-pressed={activeTool === 'ray'}
-            title={T('Horizontal Ray [3]', 'افقی رے [3]')}
-            aria-label={T('Horizontal Ray [3]', 'افقی رے [3]')}
-            onClick={() => setActiveTool('ray')}
-          >
-            <Minus size={17} aria-hidden="true" />
-          </button>
-
-          <div className="pv2-rail-sep" aria-hidden="true" />
-
-          <button
-            type="button"
-            className="pv2-rail-btn"
-            aria-pressed={magnetEnabled}
-            title={T('OHLC Magnet [M] (Off by default)', 'OHLC میگنیٹ [M]')}
-            aria-label={T('OHLC Magnet [M]', 'OHLC میگنیٹ [M]')}
-            onClick={() => setMagnetEnabled((v) => !v)}
-          >
-            <Magnet size={17} aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            className="pv2-rail-btn"
-            disabled={marks.length === 0}
-            title={T('Undo [Ctrl+Z]', 'واپس [Ctrl+Z]')}
-            aria-label={T('Undo [Ctrl+Z]', 'واپس [Ctrl+Z]')}
-            onClick={handleUndo}
-          >
-            <Undo2 size={17} aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            className="pv2-rail-btn"
-            disabled={marks.length === 0}
-            title={T('Delete Selected [Del]', 'منتخب نشان ہٹائیں [Del]')}
-            aria-label={T('Delete Selected [Del]', 'منتخب نشان ہٹائیں [Del]')}
-            onClick={handleDeleteSelected}
-          >
-            <Trash2 size={17} aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            className="pv2-rail-btn"
-            disabled={marks.length === 0 && !claimedNoSetup && !showSolution}
-            title={T('Reset Board', 'بورڈ ری سیٹ')}
-            aria-label={T('Reset Board', 'بورڈ ری سیٹ')}
-            onClick={handleReset}
-          >
-            <RotateCcw size={17} aria-hidden="true" />
-          </button>
-        </div>
-
-        <LightweightPracticeChart
-          boardId={board.id}
-          bars={board.bars}
-          priceDecimals={board.priceDecimals}
-          tickSize={board.tickSize}
-          instrument={board.instrument}
-          timeframe={board.timeframe}
-          contextOverlays={board.contextOverlays}
-          spotlightRange={hintLevel >= 2 ? board.spotlightRange : undefined}
-          activeTool={activeTool}
-          magnetEnabled={magnetEnabled}
-          marks={marks}
-          selectedMarkId={selectedMarkId}
-          gradeResult={gradeResult}
-          showSolution={showSolution}
-          solutionTargets={board.targets}
-          locale={locale}
-          onAddMark={handleAddMark}
-          onUpdateMark={handleUpdateMark}
-          onSelectMark={setSelectedMarkId}
-        />
-
-        {/* Floating Feedback Toast / Drawer (hidden while drawing) */}
-        {drawerOpen && (
-          <aside
-            className="pv2-feedback-drawer"
-            role="status"
-            aria-live="polite"
-          >
-            <div className="pv2-drawer-head">
-              <p className="pv2-drawer-title">
-                {board.title[nIdx]}
-              </p>
-              <button
-                type="button"
-                className="pv2-drawer-close"
-                aria-label={T('Close feedback', 'فیڈبیک بند کریں')}
-                onClick={() => setDrawerOpen(false)}
-              >
-                <X size={15} aria-hidden="true" />
-              </button>
-            </div>
-
-            {gradeResult && (
-              <div className={`pv2-grade-card is-${gradeResult.tier}`}>
-                <h3>{gradeResult.headline[nIdx]}</h3>
-                <p>{gradeResult.detail[nIdx]}</p>
-              </div>
-            )}
-
-            {hintLevel >= 1 && (
-              <div className="pv2-hint-box">
-                <strong>{T('Hint 1:', 'اشارہ 1:')}</strong> {board.hint1[nIdx]}
-              </div>
-            )}
-
-            {hintLevel >= 2 && (
-              <div className="pv2-hint-box">
-                <strong>{T('Hint 2:', 'اشارہ 2:')}</strong> {board.hint2[nIdx]}
-              </div>
-            )}
-
-            {showSolution && (
-              <div className="pv2-hint-box">
-                <strong>{T('Reference:', 'حوالہ:')}</strong> {board.solutionSummary[nIdx]}
-              </div>
-            )}
-
-            <div className="pv2-drawer-actions">
-              {hintLevel < 2 && (
-                <button
-                  type="button"
-                  className="pv2-drawer-btn"
-                  onClick={() => setHintLevel((l) => (l === 0 ? 1 : 2))}
-                >
-                  <HelpCircle size={14} aria-hidden="true" />
-                  <span>
-                    {hintLevel === 0
-                      ? T('Show Hint 1', 'اشارہ 1 دیکھیں')
-                      : T('Hint 2 (Zoom)', 'اشارہ 2 (زوم)')}
-                  </span>
-                </button>
-              )}
-
-              <button
-                type="button"
-                className="pv2-drawer-btn"
-                aria-pressed={showSolution}
-                onClick={() => setShowSolution((v) => !v)}
-              >
-                <Eye size={14} aria-hidden="true" />
-                <span>
-                  {showSolution
-                    ? T('Hide Solution', 'حل چھپائیں')
-                    : T('Show Solution', 'حل دیکھیں')}
-                </span>
-              </button>
-
-              {gradeResult?.tier === 'pass' && hasNext && (
-                <button
-                  type="button"
-                  className="pv2-drawer-btn is-primary"
-                  onClick={() => setBoardIndex((i) => i + 1)}
-                >
-                  <span>{T('Next Board', 'اگلا بورڈ')}</span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </button>
-              )}
-            </div>
-          </aside>
-        )}
-      </div>
-
-      <footer className="pv2-footer-note">
-        <span>
-          {board.dataSource === 'historical-nq' ? (
-            <>
-              {T(
-                `Historical NQ=F (Nasdaq-100 Futures · ${board.bars.length} bars · NY time) — selected historical example, not a verified trade or live signal. Data source: `,
-                `تاریخی NQ=F (نیسڈیک-100 فیوچرز · ${board.bars.length} کینڈلز · نیویارک وقت) — منتخب تاریخی مثال، تصدیق شدہ ٹریڈ یا لائیو سگنل نہیں۔ ڈیٹا ماخذ: `,
-              )}
-              <a href="https://finance.yahoo.com/quote/NQ%3DF/" target="_blank" rel="noopener noreferrer" translate="no">
-                Yahoo Finance · NQ=F
-              </a>
-              {' · '}
-              <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener noreferrer" translate="no">
-                TradingView Lightweight Charts™
-              </a>
-            </>
-          ) : (
-            T(
-              `Synthetic teaching OHLC dataset (${board.bars.length} bars · NY time) — educational drill only, not live market orders or signals.`,
-              `فرضی تدریسی OHLC ڈیٹا (${board.bars.length} کینڈلز · نیویارک وقت) — صرف تعلیمی مشق، لائیو آرڈر یا سگنل نہیں۔`,
-            )
-          )}
-        </span>
-        <span>
-          {T(
-            'Wheel: zoom H+V · Shift+Wheel / Price Axis: zoom vertical · Esc: pan/select · M: magnet',
-            'اسکرول: افقی+عمودی زوم · Shift+اسکرول: عمودی زوم · Esc: پین · M: میگنیٹ',
-          )}
-        </span>
-      </footer>
-    </section>
+      <AlltraChartShell
+        mode="chartlab"
+        onModeChange={handleModeChange}
+        timeframe={tf}
+        onTimeframeChange={setTf}
+        sessionDateIso={sessionDate}
+        onSessionDateChange={setSessionDate}
+        bars={visibleBars}
+        overlays={xrayResult.overlays}
+        drawings={drawings}
+        onDrawingCreated={handleDrawingCreated}
+        onDrawingUpdated={handleDrawingUpdated}
+        onDrawingDeleted={handleDrawingDeleted}
+        guideTitle="Lesson Guide"
+        guideContent={guideContent}
+        headerMetricsSlot={headerMetricsSlot}
+        headerActionSlot={headerActionSlot}
+      />
+    </div>
   );
 };
 

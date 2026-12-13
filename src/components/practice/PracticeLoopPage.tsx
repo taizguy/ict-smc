@@ -98,7 +98,7 @@ export function PracticeLoopPage({ tool }: { tool: Exclude<PracticeTool, 'chartl
             </div>
           }
         >
-          <DeliverySuiteWorkspace initialTab="ote-calculator" />
+          <DeliverySuiteWorkspace initialTab="ote-calculator" selectedCaseId={selected} />
         </Suspense>
       );
     }

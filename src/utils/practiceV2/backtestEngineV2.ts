@@ -1,4 +1,5 @@
 import type { Pair } from '../../data/bilingual';
+import { INDICES_SESSION_WINDOWS, isMinuteInRange } from '../../data/marketData/sessionWindows';
 import type { OhlcBar } from '../../types/practiceV2';
 
 export type BtSessionFilter = 'all' | 'london' | 'ny-am' | 'silver-bullet';
@@ -231,11 +232,15 @@ function nyDateAndMin(tsSeconds: number): { day: string; min: number } {
   };
 }
 
+const LONDON_WIN = INDICES_SESSION_WINDOWS.find((w) => w.id === 'london')!;
+const NY_AM_WIN = INDICES_SESSION_WINDOWS.find((w) => w.id === 'ny-am')!;
+const SB_AM_WIN = INDICES_SESSION_WINDOWS.find((w) => w.id === 'ny-sb-am')!;
+
 function inSession(min: number, filter: BtSessionFilter): boolean {
   if (filter === 'all') return true;
-  if (filter === 'london') return min >= 120 && min < 300;
-  if (filter === 'ny-am') return min >= 480 && min < 660;
-  return min >= 600 && min < 660; // silver-bullet 10:00-11:00 ET
+  if (filter === 'london') return isMinuteInRange(min, LONDON_WIN.startMin, LONDON_WIN.endMin);
+  if (filter === 'ny-am') return isMinuteInRange(min, NY_AM_WIN.startMin, NY_AM_WIN.endMin);
+  return isMinuteInRange(min, SB_AM_WIN.startMin, SB_AM_WIN.endMin);
 }
 
 function computeMetrics(trades: readonly BacktestTrade[], unfilledLimits: number): BacktestMetrics {

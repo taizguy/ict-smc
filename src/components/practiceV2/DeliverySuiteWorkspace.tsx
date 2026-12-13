@@ -1,1315 +1,657 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  CandlestickSeries,
-  ColorType,
-  createChart,
-  TickMarkType,
-  type IChartApi,
-  type ISeriesApi,
-  type Time,
-  type UTCTimestamp,
-} from 'lightweight-charts';
-import {
-  Clock,
-  Crosshair,
-  Magnet,
-  Maximize2,
-  MousePointer,
-  RotateCcw,
-  Ruler,
-  TrendingUp,
-} from 'lucide-react';
-import '../../styles/practice-v2.css';
+import React, { useEffect, useMemo, useState } from 'react';
+import { BookOpen, Check, Clock, Copy, Layers, ShieldAlert, Sparkles } from 'lucide-react';
 import { useTranslation } from '../../i18n/TranslationProvider';
-import type { OhlcBar } from '../../types/practiceV2';
 import {
-  calculateOte,
-  finite,
-  instrumentSpecs,
-  newYorkParts,
-  tickPrice,
-  type ToolInstrument,
-} from '../../utils/toolMath';
-import { newYorkInstant } from '../../utils/practiceSessionTime';
-import { getDocumentFontFamily } from './chart/primitives/primitiveUtils';
+  loadNdxManifest,
+  loadNdxSession,
+  type NdxManifest,
+  type NdxTimeframe,
+  type OhlcvBar,
+} from '../../data/marketData/ndx100Store';
 import {
-  SessionBoxPrimitive,
-  type SessionBandItem,
-} from './chart/primitives/SessionBoxPrimitive';
-import { FibExtensionPrimitive } from './chart/primitives/FibExtensionPrimitive';
+  formatEpochInTz,
+  getActiveMacro,
+  getActiveSessions,
+  getNyMinutesOfDay,
+  ICT_MACRO_WINDOWS,
+  INDICES_SESSION_WINDOWS,
+} from '../../data/marketData/sessionWindows';
+import {
+  DELIVERY_MODULES,
+  getDeliveryModuleGuide,
+  resolveDeliveryModuleId,
+  type DeliveryModuleId,
+} from '../../data/studioChart/deliveryCurriculum';
+import { AlltraChartShell } from '../studioChart/AlltraChartShell';
+import type { ChartOverlay, DrawingObject, StudioMode } from '../studioChart/types';
 
-export type DeliverySuiteTab = 'ote-calculator' | 'judas-planner' | 'macro-clock';
+export type DeliverySuiteTab = DeliveryModuleId | 'macro-clock';
 
 export interface DeliverySuiteWorkspaceProps {
   initialTab?: DeliverySuiteTab;
+  selectedCaseId?: string;
 }
 
-interface DeliverySession {
-  id: string;
-  timeframe: 'M1' | 'M5';
-  sessionType: string;
-  label: [string, string];
-  startNy: string;
-  endNy: string;
-  barCount: number;
-  bars: OhlcBar[];
-}
+const CASE_TO_MODULE: Record<string, { mod: DeliveryModuleId; bookmarkIdx: number }> = {
+  a: { mod: 'ote-calculator', bookmarkIdx: 0 },
+  b: { mod: 'killzones-clock', bookmarkIdx: 1 },
+  c: { mod: 'judas-planner', bookmarkIdx: 2 },
+  d: { mod: 'pd-dealing-range', bookmarkIdx: 3 },
+  e: { mod: 'opening-range-gaps', bookmarkIdx: 4 },
+  f: { mod: 'bias-profiles', bookmarkIdx: 5 },
+};
 
-interface DeliverySessionsPayload {
-  fetchedAt: string;
-  source: string;
-  sourceUrl: string;
-  symbol: string;
-  tickSize: number;
-  sessions: DeliverySession[];
-}
-
-const DELIVERY_INSTRUMENTS: readonly ToolInstrument[] = [
-  'NQ',
-  'ES',
-  'MNQ',
-  'MES',
-  'XAUUSD',
-  'EURUSD',
-];
-
-const MACRO_WINDOWS: ReadonlyArray<{
-  start: string;
-  end: string;
-  label: [string, string];
-}> = [
-  { start: '02:33', end: '03:00', label: ['Early London Macro', 'ابتدائی لندن میکرو'] },
-  { start: '08:50', end: '09:10', label: ['Pre-Open Macro', 'اوپن سے قبل میکرو'] },
-  { start: '09:50', end: '10:10', label: ['Morning Macro', 'صبح کا میکرو'] },
-  { start: '10:50', end: '11:10', label: ['Late Morning Macro', 'تاخیرِ صبح میکرو'] },
-  { start: '11:50', end: '12:10', label: ['Midday Macro', 'دوپہر کا میکرو'] },
-  { start: '13:10', end: '13:40', label: ['Afternoon Macro', 'سہ پہر کا میکرو'] },
-  { start: '14:50', end: '15:10', label: ['Late Afternoon Macro', 'آخری سیشن میکرو'] },
-  { start: '15:50', end: '16:00', label: ['Pre-Close Macro', 'بندش سے قبل میکرو'] },
-];
-
-const SESSION_BLOCKS: ReadonlyArray<{
-  id: string;
-  start: string;
-  end: string;
-  tone: 'asia' | 'london' | 'ny' | 'silver' | 'pm';
-  label: [string, string];
-}> = [
-  { id: 'london', start: '02:00', end: '05:00', tone: 'london', label: ['London Killzone', 'لندن کل زون'] },
-  { id: 'ny-am', start: '07:00', end: '10:00', tone: 'ny', label: ['NY AM Killzone', 'نیویارک AM کل زون'] },
-  { id: 'silver', start: '10:00', end: '11:00', tone: 'silver', label: ['Silver Bullet (10–11)', 'سلور بُلٹ (10–11)'] },
-  { id: 'ny-pm', start: '13:30', end: '16:00', tone: 'pm', label: ['NY PM Session', 'نیویارک PM سیشن'] },
-  { id: 'asia', start: '20:00', end: '24:00', tone: 'asia', label: ['Asia Range', 'ایشیا رینج'] },
-];
-
-function toMin(hhmm: string): number {
-  const [h, m] = hhmm.split(':').map(Number);
-  return h * 60 + m;
-}
-
-function nyClock(tsSeconds: number): string {
-  return new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/New_York',
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  }).format(new Date(tsSeconds * 1000));
-}
-
-function nyDateStr(tsSeconds: number): string {
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/New_York',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(new Date(tsSeconds * 1000));
-  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
-  return `${get('year')}-${get('month')}-${get('day')}`;
-}
-
-function nyMinutesOfDay(tsSeconds: number): number {
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/New_York',
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  }).formatToParts(new Date(tsSeconds * 1000));
-  const h = Number(parts.find((p) => p.type === 'hour')?.value ?? 0);
-  const m = Number(parts.find((p) => p.type === 'minute')?.value ?? 0);
-  return h * 60 + m;
-}
-
-function formatNyWindowInLocalTz(
-  nyYmd: string,
-  startHhmm: string,
-  endHhmm: string,
-  localTz: string,
-): string {
-  try {
-    const startDate = newYorkInstant(nyYmd, startHhmm);
-    const endDate =
-      endHhmm === '24:00'
-        ? new Date(newYorkInstant(nyYmd, '00:00').getTime() + 86400_000)
-        : newYorkInstant(nyYmd, endHhmm);
-    const fmt = new Intl.DateTimeFormat('en-GB', {
-      timeZone: localTz,
-      hour: '2-digit',
-      minute: '2-digit',
-      hourCycle: 'h23',
-    });
-    return `${fmt.format(startDate)}–${fmt.format(endDate)}`;
-  } catch {
-    return `${startHhmm}–${endHhmm}`;
-  }
-}
-
-function deriveDefaultSwing(bars: readonly OhlcBar[], bullish: boolean) {
-  if (!bars.length) return { high: 20500, low: 20400, startTime: 0, endTime: 0 };
-  let hiIdx = 0;
-  let loIdx = 0;
-  for (let i = 1; i < bars.length; i++) {
-    if (bars[i].high > bars[hiIdx].high) hiIdx = i;
-    if (bars[i].low < bars[loIdx].low) loIdx = i;
-  }
-  const startIdx = bullish ? Math.min(loIdx, hiIdx) : Math.min(hiIdx, loIdx);
-  const endIdx = Math.max(loIdx, hiIdx, startIdx + 1);
-  return {
-    high: bars[hiIdx].high,
-    low: bars[loIdx].low,
-    startTime: bars[Math.max(0, startIdx)].time,
-    endTime: bars[Math.min(bars.length - 1, endIdx)].time,
-  };
-}
-
-function deriveKillzoneBands(
-  bars: readonly OhlcBar[],
-  ur: boolean,
-  isDark: boolean,
-): SessionBandItem[] {
-  const ranges: Record<'london' | 'ny', { start?: number; end?: number }> = {
-    london: {},
-    ny: {},
-  };
-  for (const b of bars) {
-    const m = nyMinutesOfDay(b.time);
-    if (m >= 120 && m < 300) {
-      ranges.london.start ??= b.time;
-      ranges.london.end = b.time;
-    } else if (m >= 510 && m < 660) {
-      ranges.ny.start ??= b.time;
-      ranges.ny.end = b.time;
-    }
-  }
-  const bands: SessionBandItem[] = [];
-  if (ranges.london.start && ranges.london.end && ranges.london.end > ranges.london.start) {
-    bands.push({
-      id: 'kz-london',
-      startTime: ranges.london.start,
-      endTime: ranges.london.end,
-      label: ur ? 'لندن کل زون (02–05 NY)' : 'London Killzone (02:00–05:00 NY)',
-      fill: isDark ? 'rgba(255, 194, 140, 0.08)' : 'rgba(170, 78, 18, 0.06)',
-      labelColor: isDark ? '#ffc28c' : '#aa4e12',
-      borderColor: isDark ? 'rgba(255, 194, 140, 0.30)' : 'rgba(170, 78, 18, 0.25)',
-    });
-  }
-  if (ranges.ny.start && ranges.ny.end && ranges.ny.end > ranges.ny.start) {
-    bands.push({
-      id: 'kz-ny',
-      startTime: ranges.ny.start,
-      endTime: ranges.ny.end,
-      label: ur ? 'نیویارک AM کل زون (08:30–11 NY)' : 'NY AM Killzone (08:30–11:00 NY)',
-      fill: isDark ? 'rgba(85, 183, 255, 0.08)' : 'rgba(8, 106, 196, 0.06)',
-      labelColor: isDark ? '#55b7ff' : '#086ac4',
-      borderColor: isDark ? 'rgba(85, 183, 255, 0.30)' : 'rgba(8, 106, 196, 0.25)',
-    });
-  }
-  return bands;
-}
-
-function chartPalette(dark: boolean) {
-  return dark
-    ? {
-        bg: '#151515',
-        ink: '#eceef2',
-        grid: 'rgba(236, 238, 242, 0.06)',
-        border: '#3b4149',
-        up: '#28b891',
-        down: '#e56b73',
-      }
-    : {
-        bg: '#ffffff',
-        ink: '#253033',
-        grid: 'rgba(37, 48, 51, 0.07)',
-        border: '#d9ddd8',
-        up: '#168767',
-        down: '#d4535b',
-      };
-}
+const CONTRACT_SPECS = {
+  NQ: { label: 'NQ ($20/pt · $4.00 RT)', pointValue: 20, roundTurnFee: 4.0 },
+  MNQ: { label: 'MNQ ($2/pt · $1.20 RT)', pointValue: 2, roundTurnFee: 1.2 },
+} as const;
 
 export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
   initialTab = 'ote-calculator',
+  selectedCaseId,
 }) => {
-  const { locale } = useTranslation();
-  const ur = locale === 'ur';
-  const nIdx = ur ? 1 : 0;
-  const T = (en: string, u: string) => (ur ? u : en);
+  const { href } = useTranslation();
 
-  const [tab, setTab] = useState<DeliverySuiteTab>(initialTab);
+  const [activeMod, setActiveMod] = useState<DeliveryModuleId>(() =>
+    resolveDeliveryModuleId(initialTab),
+  );
+  const [tf, setTf] = useState<NdxTimeframe>('5m');
+  const [sessionDate, setSessionDate] = useState<string>('');
+  const [manifest, setManifest] = useState<NdxManifest | null>(null);
+  const [bars, setBars] = useState<OhlcvBar[]>([]);
+  const [drawings, setDrawings] = useState<DrawingObject[]>([]);
+  const [projectedOverlays, setProjectedOverlays] = useState<ChartOverlay[]>([]);
+  const [nowEpoch, setNowEpoch] = useState<number>(() => Math.floor(Date.now() / 1000));
+  const [copiedPlan, setCopiedPlan] = useState(false);
+
+  // OTE & Risk state
+  const [oteDir, setOteDir] = useState<'bull' | 'bear'>('bull');
+  const [oteAnchorA, setOteAnchorA] = useState<number>(20000);
+  const [oteAnchorB, setOteAnchorB] = useState<number>(20120);
+  const [contractSym, setContractSym] = useState<'NQ' | 'MNQ'>('MNQ');
+  const [riskBudget, setRiskBudget] = useState<number>(250);
+
+  // Bias & Profiles state
+  const [htfBias, setHtfBias] = useState<'Bullish' | 'Bearish' | 'Neutral'>('Bullish');
+  const [dolTarget, setDolTarget] = useState<string>('Prior Day High / ERL');
+  const [weeklyProfile, setWeeklyProfile] = useState<string>('Classic Expansion');
+  const [newsRisk, setNewsRisk] = useState<'Clear' | 'CPI/NFP/FOMC Caution'>('Clear');
+
   useEffect(() => {
-    setTab(initialTab);
+    setActiveMod(resolveDeliveryModuleId(initialTab));
   }, [initialTab]);
 
-  // Fresh Yahoo Finance NQ=F sessions
-  const [payload, setPayload] = useState<DeliverySessionsPayload | null>(null);
-  const [sessionIndex, setSessionIndex] = useState(0);
-  const [fetchError, setFetchError] = useState(false);
-
+  // Live NY ET / PKT clock ticker
   useEffect(() => {
-    const abort = new AbortController();
-    fetch('/data/practice-v2/delivery-sessions.json', { signal: abort.signal })
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to load NQ=F sessions');
-        return res.json() as Promise<DeliverySessionsPayload>;
-      })
-      .then((data) => {
-        setPayload(data);
-        setSessionIndex(0);
-      })
-      .catch((err) => {
-        if (err?.name !== 'AbortError') setFetchError(true);
-      });
-    return () => abort.abort();
-  }, []);
-
-  const activeSession = payload?.sessions[sessionIndex] ?? null;
-  const bars = activeSession?.bars ?? [];
-
-  // OTE & Position Sizer state
-  const [asset, setAsset] = useState<ToolInstrument>('NQ');
-  const [bullish, setBullish] = useState(true);
-  const [balance, setBalance] = useState(25000);
-  const [riskPct, setRiskPct] = useState(1);
-  const [swingHigh, setSwingHigh] = useState(20500);
-  const [swingLow, setSwingLow] = useState(20400);
-  const [oteAnchorTimes, setOteAnchorTimes] = useState<{ start: number; end: number }>({
-    start: 0,
-    end: 0,
-  });
-
-  // Judas & Range Extension state
-  const [rangeHigh, setRangeHigh] = useState(20450);
-  const [rangeLow, setRangeLow] = useState(20400);
-  const [judasAnchorTimes, setJudasAnchorTimes] = useState<{ start: number; end: number }>({
-    start: 0,
-    end: 0,
-  });
-
-  // Chart interaction state: Crosshair/Pan default, Magnet OFF by default
-  const [chartTool, setChartTool] = useState<'pan' | 'anchor'>('pan');
-  const [magnetEnabled, setMagnetEnabled] = useState(false);
-  const [pendingClick, setPendingClick] = useState<{ time: number; price: number } | null>(null);
-  const [hoverBar, setHoverBar] = useState<OhlcBar | null>(null);
-  const [isDark, setIsDark] = useState(
-    () =>
-      typeof document !== 'undefined' &&
-      document.documentElement.dataset.theme === 'dark',
-  );
-
-  // Sync default NQ=F anchors when session loads or changes
-  const resetChartAnchors = useCallback(
-    (sessionBars: readonly OhlcBar[], isBull: boolean) => {
-      if (!sessionBars.length) return;
-      const sw = deriveDefaultSwing(sessionBars, isBull);
-      if (asset === 'NQ' || asset === 'MNQ') {
-        setSwingHigh(sw.high);
-        setSwingLow(sw.low);
-      }
-      setOteAnchorTimes({ start: sw.startTime, end: sw.endTime });
-
-      // Default Judas range from first ~30% of session
-      const sliceEnd = Math.min(sessionBars.length - 1, Math.max(12, Math.floor(sessionBars.length * 0.3)));
-      const early = sessionBars.slice(0, sliceEnd + 1);
-      const rHi = Math.max(...early.map((b) => b.high));
-      const rLo = Math.min(...early.map((b) => b.low));
-      setRangeHigh(rHi);
-      setRangeLow(rLo);
-      setJudasAnchorTimes({ start: early[0].time, end: early[early.length - 1].time });
-      setPendingClick(null);
-    },
-    [asset],
-  );
-
-  useEffect(() => {
-    if (bars.length) {
-      resetChartAnchors(bars, bullish);
-    }
-  }, [activeSession?.id]);
-
-  // Live NY clock state (updates every second)
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(new Date()), 1000);
+    const id = window.setInterval(() => setNowEpoch(Math.floor(Date.now() / 1000)), 1000);
     return () => window.clearInterval(id);
   }, []);
 
-  const ny = newYorkParts(now);
-  const nyMinutes = ny.hour * 60 + ny.minute;
-  const nyToday = useMemo(() => nyDateStr(Math.floor(now.getTime() / 1000)), [ny.hour, ny.zone]);
-  const localTz = useMemo(() => {
-    try {
-      return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-    } catch {
-      return 'UTC';
-    }
+  // Load manifest
+  useEffect(() => {
+    let alive = true;
+    loadNdxManifest()
+      .then((m) => {
+        if (!alive) return;
+        setManifest(m);
+        if (!sessionDate) {
+          const initial = m.bookmarks[0]?.dateIso || m.dateRange.to;
+          if (initial) setSessionDate(initial);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
   }, []);
 
-  const activeMacro = MACRO_WINDOWS.find(
-    (w) => nyMinutes >= toMin(w.start) && nyMinutes < toMin(w.end),
-  );
-  const nextMacro =
-    MACRO_WINDOWS.find((w) => toMin(w.start) > nyMinutes) ?? MACRO_WINDOWS[0];
-  const minsUntilNext = (toMin(nextMacro.start) - nyMinutes + 1440) % 1440;
-
-  // Derived OTE & Judas calculations
-  const spec = instrumentSpecs[asset];
-  const oteResult = calculateOte(asset, swingHigh, swingLow, balance, riskPct, bullish);
-  const validJudasRange = finite(rangeHigh, rangeLow) && rangeHigh > rangeLow && rangeLow > 0;
-  const judasSpan = validJudasRange ? rangeHigh - rangeLow : 0;
-  const judasMid = validJudasRange ? (rangeHigh + rangeLow) / 2 : 0;
-
-  // Lightweight Charts refs & setup
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const hostRef = useRef<HTMLDivElement>(null);
-  const chartRef = useRef<IChartApi | null>(null);
-  const seriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null);
-  const sessionPrimRef = useRef<SessionBoxPrimitive | null>(null);
-  const fibPrimRef = useRef<FibExtensionPrimitive | null>(null);
-
-  const latestRef = useRef({
-    bars,
-    tab,
-    chartTool,
-    magnetEnabled,
-    pendingClick,
-    asset,
-  });
-  latestRef.current = {
-    bars,
-    tab,
-    chartTool,
-    magnetEnabled,
-    pendingClick,
-    asset,
-  };
-
+  // Wire Case A–F selection from PracticeLoopPage
   useEffect(() => {
-    const host = hostRef.current;
-    const viewport = viewportRef.current;
-    if (!host || !viewport || tab === 'macro-clock') return;
-
-    const getTheme = () => {
-      const dark = document.documentElement.dataset.theme === 'dark';
-      const pal = chartPalette(dark);
-      return {
-        dark,
-        pal,
-        layout: {
-          background: { type: ColorType.Solid, color: pal.bg },
-          textColor: pal.ink,
-          fontFamily: getDocumentFontFamily(),
-          fontSize: 12,
-          attributionLogo: false,
-        },
-        grid: {
-          vertLines: { color: pal.grid },
-          horzLines: { color: pal.grid },
-        },
-        rightPriceScale: { borderColor: pal.border },
-        timeScale: {
-          borderColor: pal.border,
-          timeVisible: true,
-          secondsVisible: false,
-          rightOffset: 8,
-          tickMarkFormatter: (time: Time, tickType: TickMarkType) => {
-            if (typeof time !== 'number') return String(time);
-            if (
-              tickType === TickMarkType.DayOfMonth ||
-              tickType === TickMarkType.Month ||
-              tickType === TickMarkType.Year
-            ) {
-              return new Intl.DateTimeFormat('en-US', {
-                timeZone: 'America/New_York',
-                month: 'short',
-                day: '2-digit',
-              }).format(new Date(time * 1000));
-            }
-            return nyClock(time);
-          },
-        },
-        localization: {
-          timeFormatter: (time: Time) =>
-            typeof time === 'number' ? `${nyDateStr(time)} ${nyClock(time)} NY` : String(time),
-        },
-      };
-    };
-
-    const t0 = getTheme();
-    const chart = createChart(host, {
-      layout: t0.layout,
-      grid: t0.grid,
-      rightPriceScale: t0.rightPriceScale,
-      timeScale: t0.timeScale,
-      localization: t0.localization,
-      autoSize: true,
-      crosshair: { mode: 0 },
-      handleScale: {
-        mouseWheel: true,
-        pinch: true,
-        axisPressedMouseMove: { time: true, price: true },
-        axisDoubleClickReset: { time: true, price: true },
-      },
-      handleScroll: {
-        mouseWheel: true,
-        pressedMouseMove: true,
-        horzTouchDrag: true,
-        vertTouchDrag: true,
-      },
-    });
-
-    const series = chart.addSeries(CandlestickSeries, {
-      upColor: t0.pal.up,
-      downColor: t0.pal.down,
-      wickUpColor: t0.pal.up,
-      wickDownColor: t0.pal.down,
-      borderVisible: false,
-      priceFormat: {
-        type: 'price',
-        precision: 2,
-        minMove: 0.25,
-      },
-    });
-
-    const sessionPrim = new SessionBoxPrimitive();
-    const fibPrim = new FibExtensionPrimitive();
-    series.attachPrimitive(sessionPrim);
-    series.attachPrimitive(fibPrim);
-
-    chartRef.current = chart;
-    seriesRef.current = series;
-    sessionPrimRef.current = sessionPrim;
-    fibPrimRef.current = fibPrim;
-
-    chart.subscribeCrosshairMove((p) => {
-      if (typeof p.time !== 'number') {
-        setHoverBar(null);
-        return;
+    if (!selectedCaseId) return;
+    const mapping = CASE_TO_MODULE[selectedCaseId.toLowerCase()];
+    if (mapping) {
+      setActiveMod(mapping.mod);
+      if (manifest?.bookmarks.length) {
+        const bm = manifest.bookmarks[mapping.bookmarkIdx % manifest.bookmarks.length];
+        if (bm?.dateIso) setSessionDate(bm.dateIso);
       }
-      setHoverBar(latestRef.current.bars.find((b) => b.time === p.time) ?? null);
-    });
+    }
+  }, [selectedCaseId, manifest]);
 
-    chart.subscribeClick((param) => {
-      const state = latestRef.current;
-      if (state.chartTool !== 'anchor' || !param.point || !state.bars.length) return;
-      const rawPrice = series.coordinateToPrice(param.point.y);
-      if (rawPrice === null || !Number.isFinite(rawPrice)) return;
-
-      const logical = chart.timeScale().coordinateToLogical(param.point.x);
-      const barIdx =
-        logical !== null
-          ? Math.max(0, Math.min(state.bars.length - 1, Math.round(logical)))
-          : state.bars.length - 1;
-      const clickedBar = state.bars[barIdx];
-
-      let snappedPrice = tickPrice(rawPrice, 0.25);
-      if (state.magnetEnabled) {
-        const candidates = [clickedBar.high, clickedBar.low, clickedBar.open, clickedBar.close];
-        snappedPrice = candidates.reduce((best, c) =>
-          Math.abs(c - rawPrice) < Math.abs(best - rawPrice) ? c : best,
-        );
-      }
-
-      const first = state.pendingClick;
-      if (!first) {
-        setPendingClick({ time: clickedBar.time, price: snappedPrice });
-        return;
-      }
-
-      const hi = Math.max(first.price, snappedPrice);
-      const lo = Math.min(first.price, snappedPrice);
-      const tStart = Math.min(first.time, clickedBar.time);
-      const tEnd = Math.max(first.time, clickedBar.time);
-      if (hi > lo) {
-        if (state.tab === 'ote-calculator') {
-          if (state.asset !== 'NQ' && state.asset !== 'MNQ') {
-            setAsset('NQ');
+  // Load session bars
+  useEffect(() => {
+    if (!sessionDate) return;
+    let alive = true;
+    loadNdxSession(sessionDate, tf)
+      .then((loaded) => {
+        if (!alive) return;
+        setBars(loaded);
+        if (loaded.length) {
+          let hi = -Infinity;
+          let lo = Infinity;
+          for (const b of loaded) {
+            if (b.high > hi) hi = b.high;
+            if (b.low < lo) lo = b.low;
           }
-          setSwingHigh(hi);
-          setSwingLow(lo);
-          setOteAnchorTimes({ start: tStart, end: tEnd });
-        } else if (state.tab === 'judas-planner') {
-          setRangeHigh(hi);
-          setRangeLow(lo);
-          setJudasAnchorTimes({ start: tStart, end: tEnd });
+          setOteAnchorA(Number(lo.toFixed(2)));
+          setOteAnchorB(Number(hi.toFixed(2)));
         }
-      }
-      setPendingClick(null);
-      setChartTool('pan');
-    });
-
-    const handleWheel = (e: WheelEvent) => {
-      e.preventDefault();
-    };
-    viewport.addEventListener('wheel', handleWheel, { passive: false });
-
-    const observer = new MutationObserver(() => {
-      const next = getTheme();
-      setIsDark(next.dark);
-      chart.applyOptions({
-        layout: next.layout,
-        grid: next.grid,
-        rightPriceScale: next.rightPriceScale,
-        timeScale: next.timeScale,
-        localization: next.localization,
-      });
-      series.applyOptions({
-        upColor: next.pal.up,
-        downColor: next.pal.down,
-        wickUpColor: next.pal.up,
-        wickDownColor: next.pal.down,
-      });
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
-
+      })
+      .catch(() => {});
     return () => {
-      viewport.removeEventListener('wheel', handleWheel);
-      observer.disconnect();
-      chart.remove();
-      chartRef.current = null;
-      seriesRef.current = null;
-      sessionPrimRef.current = null;
-      fibPrimRef.current = null;
+      alive = false;
     };
-  }, [tab]);
+  }, [sessionDate, tf]);
 
-  // Sync bars + overlays + FibExtensionPrimitive onto chart
+  // Auto-sync OTE anchors to latest Fib drawing on canvas
   useEffect(() => {
-    const chart = chartRef.current;
-    const series = seriesRef.current;
-    const sessionPrim = sessionPrimRef.current;
-    const fibPrim = fibPrimRef.current;
-    if (!chart || !series || !sessionPrim || !fibPrim || !bars.length || tab === 'macro-clock') {
-      return;
+    const latestFib = [...drawings].reverse().find((d) => d.tool === 'fib' && d.points.length >= 2);
+    if (latestFib) {
+      const p0 = latestFib.points[0].price;
+      const p1 = latestFib.points[1].price;
+      setOteAnchorA(Number(Math.min(p0, p1).toFixed(2)));
+      setOteAnchorB(Number(Math.max(p0, p1).toFixed(2)));
+      setOteDir(p1 >= p0 ? 'bull' : 'bear');
     }
+  }, [drawings]);
 
-    series.setData(bars.map((b) => ({ ...b, time: b.time as UTCTimestamp })));
+  // OTE Math
+  const oteCalc = useMemo(() => {
+    const low = Math.min(oteAnchorA, oteAnchorB);
+    const high = Math.max(oteAnchorA, oteAnchorB);
+    const span = Math.max(0.25, high - low);
+    const level = (r: number) =>
+      oteDir === 'bull' ? high - span * r : low + span * r;
+    const entry705 = level(0.705);
+    const stopPrice = oteDir === 'bull' ? low : high;
+    const stopPts = Math.abs(entry705 - stopPrice);
+    const spec = CONTRACT_SPECS[contractSym];
+    const perContractRisk = stopPts * spec.pointValue + spec.roundTurnFee;
+    const contracts = perContractRisk > 0 ? Math.floor(riskBudget / perContractRisk) : 0;
+    const dirSign = oteDir === 'bull' ? 1 : -1;
+    return {
+      low,
+      high,
+      eq50: level(0.5),
+      ote62: level(0.62),
+      ote705: entry705,
+      ote79: level(0.79),
+      stopPrice,
+      stopPts,
+      contracts,
+      estRisk: contracts * perContractRisk,
+      tp1: entry705 + dirSign * stopPts,
+      tp2: entry705 + dirSign * stopPts * 2,
+      tp3: entry705 + dirSign * stopPts * 3,
+    };
+  }, [oteAnchorA, oteAnchorB, oteDir, contractSym, riskBudget]);
 
-    // Killzone shading
-    const kzBands = deriveKillzoneBands(bars, ur, isDark);
-    sessionPrim.setData(bars, kzBands, null);
-
-    if (tab === 'ote-calculator') {
-      const isNqAsset = asset === 'NQ' || asset === 'MNQ';
-      if (isNqAsset && oteResult && swingHigh > swingLow) {
-        const sTime = oteAnchorTimes.start || bars[0].time;
-        const eTime = oteAnchorTimes.end || bars[bars.length - 1].time;
-        fibPrim.setData(bars, {
-          mode: 'ote',
-          startTime: sTime,
-          endTime: eTime,
-          high: swingHigh,
-          low: swingLow,
-          direction: bullish ? 'bullish' : 'bearish',
-          entry: oteResult.entry,
-          stop: oteResult.stop,
-          tp1: oteResult.target,
-          tp2: oteResult.target2,
-          decimals: 2,
-          isDark,
-          labels: {
-            entry: T('Entry', 'انٹری'),
-            stop: T('Stop', 'اسٹاپ'),
-            tp1: 'TP1 (-0.27)',
-            tp2: 'TP2 (-0.62)',
-            oteZone: 'OTE 61.8%–79%',
-          },
-        });
-      } else {
-        fibPrim.setData(bars, null);
-      }
-    } else if (tab === 'judas-planner') {
-      if (validJudasRange) {
-        const sTime = judasAnchorTimes.start || bars[0].time;
-        const eTime = judasAnchorTimes.end || bars[Math.min(bars.length - 1, Math.floor(bars.length * 0.3))].time;
-        fibPrim.setData(bars, {
-          mode: 'extension',
-          startTime: sTime,
-          endTime: eTime,
-          high: rangeHigh,
-          low: rangeLow,
-          decimals: 2,
-          isDark,
-          labels: {
-            range: T('Ref Range', 'حوالہ رینج'),
-            midpoint: T('50% Mid', '50% وسط'),
-          },
-        });
-      } else {
-        fibPrim.setData(bars, null);
-      }
+  // Auto-computed Opening Range (09:30–10:00 ET) from real session bars
+  const openingRange = useMemo(() => {
+    const orBars = bars.filter((b) => {
+      const m = getNyMinutesOfDay(b.time);
+      return m >= 9 * 60 + 30 && m < 10 * 60;
+    });
+    if (!orBars.length) return null;
+    let hi = -Infinity;
+    let lo = Infinity;
+    for (const b of orBars) {
+      if (b.high > hi) hi = b.high;
+      if (b.low < lo) lo = b.low;
     }
+    return {
+      high: hi,
+      low: lo,
+      mid: (hi + lo) / 2,
+      range: hi - lo,
+      open0930: orBars[0].open,
+    };
+  }, [bars]);
 
-    chart.timeScale().fitContent();
-  }, [
-    bars,
-    tab,
-    asset,
-    bullish,
-    swingHigh,
-    swingLow,
-    oteResult,
-    oteAnchorTimes,
-    rangeHigh,
-    rangeLow,
-    validJudasRange,
-    judasAnchorTimes,
-    isDark,
-    ur,
-  ]);
+  // Auto-computed Judas / Manipulation Range (syncs to latest rect or Asia range)
+  const judasRange = useMemo(() => {
+    const latestRect = [...drawings]
+      .reverse()
+      .find((d) => (d.tool === 'rect' || d.tool === 'pdarray') && d.points.length >= 2);
+    if (latestRect) {
+      const p0 = latestRect.points[0].price;
+      const p1 = latestRect.points[1].price;
+      const hi = Math.max(p0, p1);
+      const lo = Math.min(p0, p1);
+      return { source: 'Chart Rectangle', high: hi, low: lo, span: Math.max(0.25, hi - lo) };
+    }
+    const asiaBars = bars.filter((b) => getNyMinutesOfDay(b.time) >= 20 * 60);
+    const sample = asiaBars.length >= 4 ? asiaBars : bars.slice(0, Math.min(30, bars.length));
+    if (!sample.length) return null;
+    let hi = -Infinity;
+    let lo = Infinity;
+    for (const b of sample) {
+      if (b.high > hi) hi = b.high;
+      if (b.low < lo) lo = b.low;
+    }
+    return { source: asiaBars.length >= 4 ? 'Asia Range (20:00–00:00 ET)' : 'Initial Session Range', high: hi, low: lo, span: Math.max(0.25, hi - lo) };
+  }, [drawings, bars]);
 
-  const handleFitChart = () => {
-    chartRef.current?.timeScale().fitContent();
-    seriesRef.current?.priceScale().applyOptions({ autoScale: true });
+  // PD Array Matrix classification
+  const pdClassification = useMemo(() => {
+    if (!bars.length) return null;
+    let hi = -Infinity;
+    let lo = Infinity;
+    for (const b of bars) {
+      if (b.high > hi) hi = b.high;
+      if (b.low < lo) lo = b.low;
+    }
+    const eq = (hi + lo) / 2;
+    const latestBox = [...drawings]
+      .reverse()
+      .find((d) => (d.tool === 'pdarray' || d.tool === 'rect') && d.points.length >= 2);
+    const boxMid = latestBox
+      ? (latestBox.points[0].price + latestBox.points[1].price) / 2
+      : bars[bars.length - 1].close;
+    return {
+      high: hi,
+      low: lo,
+      eq,
+      boxMid,
+      zone: boxMid < eq ? 'Discount (< 50%)' : 'Premium (> 50%)',
+      source: latestBox ? 'Selected Chart Box' : 'Current Close',
+    };
+  }, [bars, drawings]);
+
+  const activeGuide = useMemo(() => getDeliveryModuleGuide(activeMod), [activeMod]);
+  const activeSessions = getActiveSessions(nowEpoch);
+  const activeMacro = getActiveMacro(nowEpoch);
+
+  const handleCopySessionPlan = async () => {
+    const lines = [
+      `LearnSMC NDX100 Session Plan — ${sessionDate || 'Current Session'}`,
+      `HTF Bias: ${htfBias} | Weekly Profile: ${weeklyProfile} | News Risk: ${newsRisk}`,
+      `Draw on Liquidity: ${dolTarget}`,
+      `OTE (${oteDir.toUpperCase()}): 0.62=${oteCalc.ote62.toFixed(2)} | 0.705=${oteCalc.ote705.toFixed(2)} | 0.79=${oteCalc.ote79.toFixed(2)} | Stop=${oteCalc.stopPrice.toFixed(2)} (${oteCalc.contracts} ${contractSym})`,
+      openingRange
+        ? `09:30–10:00 OR: High=${openingRange.high.toFixed(2)} | 50%=${openingRange.mid.toFixed(2)} | Low=${openingRange.low.toFixed(2)}`
+        : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+    try {
+      await navigator.clipboard.writeText(lines);
+      setCopiedPlan(true);
+      window.setTimeout(() => setCopiedPlan(false), 2000);
+    } catch {
+      // Ignore clipboard failures in restricted environments
+    }
   };
 
-  // Keyboard shortcuts for chart tabs
-  useEffect(() => {
-    if (tab === 'macro-clock') return;
-    const onKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target?.closest('input,textarea,select,[contenteditable=true]')) return;
-      if (e.key === 'Escape') {
-        setChartTool('pan');
-        setPendingClick(null);
-      } else if (e.key.toLowerCase() === 'm') {
-        setMagnetEnabled((v) => !v);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [tab]);
+  const projectOteRays = () => {
+    setProjectedOverlays([
+      { id: 'ote_62', kind: 'hline', price: oteCalc.ote62, label: `OTE 0.62 (${oteCalc.ote62.toFixed(2)})`, color: '#2563eb', dashed: true },
+      { id: 'ote_705', kind: 'hline', price: oteCalc.ote705, label: `OTE 0.705 (${oteCalc.ote705.toFixed(2)})`, color: '#16a34a', dashed: false },
+      { id: 'ote_79', kind: 'hline', price: oteCalc.ote79, label: `OTE 0.79 (${oteCalc.ote79.toFixed(2)})`, color: '#2563eb', dashed: true },
+      { id: 'ote_sl', kind: 'hline', price: oteCalc.stopPrice, label: `Invalidation (${oteCalc.stopPrice.toFixed(2)})`, color: '#dc2626', dashed: true },
+    ]);
+  };
 
-  const activeBar = hoverBar ?? (bars.length ? bars[bars.length - 1] : null);
-  const currentTimelinePct = ((nyMinutes + ny.hour * 0) / 1440) * 100;
+  const projectOrRays = () => {
+    if (!openingRange) return;
+    setProjectedOverlays([
+      { id: 'or_hi', kind: 'hline', price: openingRange.high, label: `OR High (${openingRange.high.toFixed(2)})`, color: '#2563eb', dashed: false },
+      { id: 'or_mid', kind: 'hline', price: openingRange.mid, label: `OR 50% (${openingRange.mid.toFixed(2)})`, color: '#64748b', dashed: true },
+      { id: 'or_lo', kind: 'hline', price: openingRange.low, label: `OR Low (${openingRange.low.toFixed(2)})`, color: '#dc2626', dashed: false },
+    ]);
+  };
 
-  return (
-    <section
-      className="pv2-terminal pv2-delivery-terminal"
-      aria-label={T('ICT Delivery Suite Terminal', 'ICT ڈیلیوری سوئٹ ٹرمینل')}
-    >
-      {/* Top Tab Switcher */}
-      <div className="pv2-drill-switcher" role="tablist" aria-label={T('Delivery tools', 'ڈیلیوری ٹولز')}>
-        <span className="pv2-switcher-label">{T('Suite:', 'سوئٹ:')}</span>
-        {(
-          [
-            ['ote-calculator', T('OTE & Position Sizer', 'OTE اور پوزیشن سائز'), TrendingUp],
-            ['judas-planner', T('Judas & Range Extensions', 'جوڈاس اور رینج ایکسٹینشن'), Ruler],
-            ['macro-clock', T('NY Macro & Killzone Clock', 'NY میکرو اور کل زون گھڑی'), Clock],
-          ] as const
-        ).map(([id, label, Icon]) => (
+  const projectSdRays = (dir: 'bull' | 'bear') => {
+    if (!judasRange) return;
+    const mults = [1.0, 1.5, 2.0, 2.5, 4.0];
+    setProjectedOverlays(
+      mults.map((m) => {
+        const p = dir === 'bull' ? judasRange.high + judasRange.span * m : judasRange.low - judasRange.span * m;
+        return {
+          id: `sd_${dir}_${m}`,
+          kind: 'hline',
+          price: p,
+          label: `SD -${m.toFixed(1)}× (${p.toFixed(2)})`,
+          color: m === 2.0 || m === 2.5 ? '#16a34a' : '#7c3aed',
+          dashed: true,
+        };
+      }),
+    );
+  };
+
+  const handleModeChange = (nextMode: StudioMode) => {
+    if (nextMode === 'delivery') return;
+    const target =
+      nextMode === 'chartlab' ? href('/tools/chartlab/') : href('/tools/backtest/');
+    window.location.assign(target);
+  };
+
+  const headerMetricsSlot = (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 11.5 }}>
+      <span className="studio-num" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#0f172a', fontWeight: 600 }}>
+        <Clock size={12} />
+        ET {formatEpochInTz(nowEpoch, 'ET')} · PKT {formatEpochInTz(nowEpoch, 'PKT')}
+      </span>
+      <span
+        style={{
+          padding: '2px 7px',
+          borderRadius: 999,
+          fontWeight: 600,
+          background: activeSessions.length || activeMacro ? '#dbeafe' : '#f1f5f9',
+          color: activeSessions.length || activeMacro ? '#1d4ed8' : '#475569',
+        }}
+      >
+        {activeMacro
+          ? `${activeMacro.label} (${activeMacro.startEt})`
+          : activeSessions.length
+            ? `${activeSessions[0].label} (${activeSessions[0].startEt}–${activeSessions[0].endEt} ET)`
+            : 'NY AM Indices: 08:30–11:00 ET'}
+      </span>
+    </div>
+  );
+
+  const headerActionSlot = (
+    <button type="button" className="studio-btn is-active" onClick={() => void handleCopySessionPlan()}>
+      {copiedPlan ? <Check size={13} /> : <Copy size={13} />}
+      {copiedPlan ? 'Copied ✓' : 'Copy Session Plan'}
+    </button>
+  );
+
+  const guideContent = (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div>
+        <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#64748b' }}>
+          Mechanism
+        </div>
+        <p style={{ margin: '4px 0 0' }}>{activeGuide.mechanism}</p>
+      </div>
+      <div>
+        <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#64748b' }}>
+          Chart Protocol
+        </div>
+        <ol style={{ margin: '4px 0 0', paddingLeft: 18 }}>
+          {activeGuide.protocol.map((step) => (
+            <li key={step} style={{ marginBottom: 4 }}>{step}</li>
+          ))}
+        </ol>
+      </div>
+      <div>
+        <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#64748b' }}>
+          Exact Specifications
+        </div>
+        <div style={{ marginTop: 6, border: '1px solid #e2e8f0', borderRadius: 6, overflow: 'hidden' }}>
+          {activeGuide.exactSpecs.map((row) => (
+            <div
+              key={row.label}
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                gap: 8,
+                padding: '6px 8px',
+                borderBottom: '1px solid #f1f5f9',
+                fontSize: 12,
+              }}
+            >
+              <span style={{ fontWeight: 600 }}>{row.label}</span>
+              <span className="studio-num" style={{ color: '#0f172a' }}>{row.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div>
+        <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#b91c1c' }}>
+          Invalidation & Stand-Aside Rules
+        </div>
+        <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>
+          {activeGuide.invalidation.map((inv) => (
+            <li key={inv} style={{ marginBottom: 4 }}>{inv}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#64748b', marginBottom: 4 }}>
+          Curriculum Chapters ({activeGuide.chapters.length})
+        </div>
+        <ul style={{ margin: 0, paddingLeft: 18 }}>
+          {activeGuide.chapters.map((ch) => (
+            <li key={ch.slug} style={{ marginBottom: 4 }}>
+              <a
+                href={href(`/learn/${ch.slug}/`)}
+                style={{ color: '#2563eb', fontWeight: 600, textDecoration: 'underline' }}
+              >
+                {ch.title}
+              </a>
+              <span style={{ color: '#64748b', fontSize: 11.5 }}> — {ch.role}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+
+  const rightDockSlot = (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 12 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 4 }}>
+        {DELIVERY_MODULES.map((m) => (
           <button
-            key={id}
+            key={m.id}
             type="button"
-            role="tab"
-            aria-selected={tab === id}
-            className={`pv2-switch-pill ${tab === id ? 'is-active' : ''}`}
-            onClick={() => {
-              setTab(id);
-              setChartTool('pan');
-              setPendingClick(null);
-            }}
+            className={`studio-btn${activeMod === m.id ? ' is-active' : ''}`}
+            style={{ justifyContent: 'center', fontSize: 11, padding: '0 4px' }}
+            onClick={() => setActiveMod(m.id)}
           >
-            <Icon size={14} aria-hidden="true" />
-            <span>{label}</span>
+            {m.shortLabel}
           </button>
         ))}
       </div>
 
-      {/* Live NY Clock Strip (visible across all tabs) */}
-      <header className="pv2-topbar">
-        <div className="pv2-top-left">
-          <span className="pv2-board-badge" dir="ltr" data-live-reading="clock">
-            <time dateTime={now.toISOString()}>{ny.time}</time> {ny.zone}
-          </span>
-          <span className="pv2-delivery-status-pill">
-            {activeMacro
-              ? T(`Active: ${activeMacro.label[0]} (${activeMacro.start}–${activeMacro.end} NY)`, `فعال: ${activeMacro.label[1]} (${activeMacro.start}–${activeMacro.end})`)
-              : T(`Next Macro: ${nextMacro.label[0]} in ${Math.floor(minsUntilNext / 60)}h ${minsUntilNext % 60}m`, `اگلا میکرو: ${nextMacro.label[1]} (${Math.floor(minsUntilNext / 60)}h ${minsUntilNext % 60}m باقی)`)}
-          </span>
-        </div>
+      <div style={{ fontWeight: 700, fontSize: 13, color: '#0f172a' }}>{activeGuide.title}</div>
+      <div style={{ color: '#64748b', fontSize: 11.5 }}>{activeGuide.subtitle}</div>
 
-        {tab !== 'macro-clock' && payload && (
-          <div className="pv2-top-actions">
-            <label className="pv2-delivery-session-select">
-              <span className="sr-only">{T('NQ=F Session', 'NQ=F سیشن')}</span>
-              <select
-                value={sessionIndex}
-                onChange={(e) => setSessionIndex(Number(e.target.value))}
-                aria-label={T('Select NQ=F session', 'NQ=F سیشن منتخب کریں')}
-              >
-                {payload.sessions.map((s, idx) => (
-                  <option key={s.id} value={idx}>
-                    {s.label[nIdx]}
-                  </option>
-                ))}
+      {activeMod === 'killzones-clock' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div style={{ fontWeight: 600 }}>Indices Sessions (NDX100 / NQ)</div>
+          {INDICES_SESSION_WINDOWS.map((w) => (
+            <div key={w.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 6px', background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 5 }}>
+              <span>{w.label}</span>
+              <span className="studio-num" style={{ fontWeight: 600 }}>{w.startEt}–{w.endEt} ET</span>
+            </div>
+          ))}
+          <div style={{ fontWeight: 600, marginTop: 4 }}>20-Min ICT Macro Windows</div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
+            {ICT_MACRO_WINDOWS.map((m) => (
+              <div key={m.id} className="studio-num" style={{ padding: '4px 6px', background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 5, fontSize: 11 }}>
+                {m.startEt}–{m.endEt}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {activeMod === 'ote-calculator' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div style={{ display: 'flex', gap: 4 }}>
+            <button type="button" className={`studio-btn${oteDir === 'bull' ? ' is-active' : ''}`} style={{ flex: 1, justifyContent: 'center' }} onClick={() => setOteDir('bull')}>Bullish OTE</button>
+            <button type="button" className={`studio-btn${oteDir === 'bear' ? ' is-active' : ''}`} style={{ flex: 1, justifyContent: 'center' }} onClick={() => setOteDir('bear')}>Bearish OTE</button>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+            <label style={{ fontSize: 11 }}>Anchor Low
+              <input type="number" step="0.25" value={oteAnchorA} onChange={(e) => setOteAnchorA(Number(e.target.value))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4 }} />
+            </label>
+            <label style={{ fontSize: 11 }}>Anchor High
+              <input type="number" step="0.25" value={oteAnchorB} onChange={(e) => setOteAnchorB(Number(e.target.value))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4 }} />
+            </label>
+            <label style={{ fontSize: 11 }}>Contract
+              <select value={contractSym} onChange={(e) => setContractSym(e.target.value as 'NQ' | 'MNQ')} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4 }}>
+                <option value="MNQ">MNQ ($2/pt)</option>
+                <option value="NQ">NQ ($20/pt)</option>
               </select>
             </label>
+            <label style={{ fontSize: 11 }}>Risk Budget ($)
+              <input type="number" min={25} step={25} value={riskBudget} onChange={(e) => setRiskBudget(Number(e.target.value))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4 }} />
+            </label>
           </div>
-        )}
-      </header>
-
-      {/* TAB 1: OTE & POSITION SIZER */}
-      {tab === 'ote-calculator' && (
-        <div className="pv2-delivery-body">
-          <div className="pv2-delivery-controls">
-            <div className="pv2-delivery-field">
-              <label htmlFor="pv2-ote-asset">{T('Instrument', 'آلہ')}</label>
-              <select
-                id="pv2-ote-asset"
-                value={asset}
-                onChange={(e) => {
-                  const nextAsset = e.target.value as ToolInstrument;
-                  setAsset(nextAsset);
-                  if ((nextAsset === 'NQ' || nextAsset === 'MNQ') && bars.length) {
-                    const sw = deriveDefaultSwing(bars, bullish);
-                    setSwingHigh(sw.high);
-                    setSwingLow(sw.low);
-                    setOteAnchorTimes({ start: sw.startTime, end: sw.endTime });
-                  } else {
-                    setSwingHigh(instrumentSpecs[nextAsset].high);
-                    setSwingLow(instrumentSpecs[nextAsset].low);
-                  }
-                }}
-              >
-                {DELIVERY_INSTRUMENTS.map((k) => (
-                  <option key={k} value={k}>
-                    {k} — {instrumentSpecs[k].label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="pv2-delivery-field">
-              <label htmlFor="pv2-ote-dir">{T('Direction', 'سمت')}</label>
-              <select
-                id="pv2-ote-dir"
-                value={bullish ? 'bullish' : 'bearish'}
-                onChange={(e) => setBullish(e.target.value === 'bullish')}
-              >
-                <option value="bullish">{T('Bullish OTE (Discount)', 'بلش OTE (ڈسکاؤنٹ)')}</option>
-                <option value="bearish">{T('Bearish OTE (Premium)', 'بیرش OTE (پریمیم)')}</option>
-              </select>
-            </div>
-
-            <div className="pv2-delivery-field">
-              <label htmlFor="pv2-ote-bal">{T('Balance (USD)', 'بیلنس (USD)')}</label>
-              <input
-                id="pv2-ote-bal"
-                type="number"
-                step="any"
-                min={1}
-                value={Number.isFinite(balance) ? balance : ''}
-                onChange={(e) => setBalance(e.target.value === '' ? NaN : Number(e.target.value))}
-              />
-            </div>
-
-            <div className="pv2-delivery-field">
-              <label htmlFor="pv2-ote-risk">{T('Risk (%)', 'رسک (%)')}</label>
-              <input
-                id="pv2-ote-risk"
-                type="number"
-                step="0.1"
-                min={0.05}
-                max={100}
-                value={Number.isFinite(riskPct) ? riskPct : ''}
-                onChange={(e) => setRiskPct(e.target.value === '' ? NaN : Number(e.target.value))}
-              />
-            </div>
-
-            <div className="pv2-delivery-field">
-              <label htmlFor="pv2-ote-high">{T('Swing High', 'سوئنگ ہائی')}</label>
-              <input
-                id="pv2-ote-high"
-                type="number"
-                step="any"
-                min={0}
-                value={Number.isFinite(swingHigh) ? swingHigh : ''}
-                onChange={(e) => setSwingHigh(e.target.value === '' ? NaN : Number(e.target.value))}
-              />
-            </div>
-
-            <div className="pv2-delivery-field">
-              <label htmlFor="pv2-ote-low">{T('Swing Low', 'سوئنگ لو')}</label>
-              <input
-                id="pv2-ote-low"
-                type="number"
-                step="any"
-                min={0}
-                value={Number.isFinite(swingLow) ? swingLow : ''}
-                onChange={(e) => setSwingLow(e.target.value === '' ? NaN : Number(e.target.value))}
-              />
-            </div>
+          <div className="studio-num" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 6, padding: 8, display: 'grid', gridTemplateColumns: '1fr auto', gap: 4 }}>
+            <span>0.620 Retrace</span><strong>{oteCalc.ote62.toFixed(2)}</strong>
+            <span>0.705 Sweet Spot</span><strong style={{ color: '#16a34a' }}>{oteCalc.ote705.toFixed(2)}</strong>
+            <span>0.790 Deep OTE</span><strong>{oteCalc.ote79.toFixed(2)}</strong>
+            <span>Stop ({oteCalc.stopPts.toFixed(2)} pts)</span><strong style={{ color: '#dc2626' }}>{oteCalc.stopPrice.toFixed(2)}</strong>
+            <span>Whole Contracts</span><strong>{oteCalc.contracts} {contractSym}</strong>
+            <span>1R / 2R / 3R</span><span>{oteCalc.tp1.toFixed(0)} / {oteCalc.tp2.toFixed(0)} / {oteCalc.tp3.toFixed(0)}</span>
           </div>
+          <button type="button" className="studio-btn is-active" style={{ justifyContent: 'center' }} onClick={projectOteRays}>
+            <Sparkles size={13} /> Project OTE Levels on Chart
+          </button>
+        </div>
+      )}
 
-          {!oteResult ? (
-            <p className="pv2-delivery-alert" role="alert">
-              {T(
-                'Enter positive finite values with Swing High above Swing Low and Risk between 0% and 100%.',
-                'مثبت اور درست قیمتیں درج کریں جہاں سوئنگ ہائی، سوئنگ لو سے اوپر اور رسک 0% سے 100% کے درمیان ہو۔',
-              )}
-            </p>
+      {activeMod === 'opening-range-gaps' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {openingRange ? (
+            <>
+              <div className="studio-num" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 6, padding: 8, display: 'grid', gridTemplateColumns: '1fr auto', gap: 4 }}>
+                <span>09:30 Open</span><strong>{openingRange.open0930.toFixed(2)}</strong>
+                <span>OR High (09:30–10:00)</span><strong>{openingRange.high.toFixed(2)}</strong>
+                <span>OR 50% Midpoint</span><strong>{openingRange.mid.toFixed(2)}</strong>
+                <span>OR Low (09:30–10:00)</span><strong>{openingRange.low.toFixed(2)}</strong>
+                <span>OR Width</span><strong>{openingRange.range.toFixed(2)} pts</strong>
+              </div>
+              <button type="button" className="studio-btn is-active" style={{ justifyContent: 'center' }} onClick={projectOrRays}>
+                <Sparkles size={13} /> Project OR Levels on Chart
+              </button>
+            </>
           ) : (
-            <div className="pv2-delivery-metrics" dir="ltr">
-              <div className="pv2-metric-card">
-                <span>{T('Entry (70.5%)', 'انٹری (70.5%)')}</span>
-                <strong>{oteResult.entry.toFixed(spec.decimals)}</strong>
-              </div>
-              <div className="pv2-metric-card is-stop">
-                <span>{T('Stop (-5% buffer)', 'اسٹاپ')}</span>
-                <strong>{oteResult.stop.toFixed(spec.decimals)}</strong>
-              </div>
-              <div className="pv2-metric-card is-tp">
-                <span>TP1 (-0.27)</span>
-                <strong>{oteResult.target.toFixed(spec.decimals)}</strong>
-              </div>
-              <div className="pv2-metric-card is-tp">
-                <span>TP2 (-0.62)</span>
-                <strong>{oteResult.target2.toFixed(spec.decimals)}</strong>
-              </div>
-              <div className="pv2-metric-card">
-                <span>{T('Position Size', 'پوزیشن سائز')}</span>
-                <strong>
-                  {oteResult.size} {spec.unit}
-                </strong>
-              </div>
-              <div className="pv2-metric-card">
-                <span>{T('Planned Risk / Budget', 'حقیقی رسک / بجٹ')}</span>
-                <strong>
-                  ${oteResult.actualRisk.toFixed(2)} / ${oteResult.budget.toFixed(2)} ({oteResult.rr.toFixed(2)}R)
-                </strong>
-              </div>
+            <div style={{ padding: 8, background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 6, color: '#64748b' }}>
+              No 09:30–10:00 ET bars in current view. Switch to 1m or 5m on a NY session date.
             </div>
-          )}
-
-          {oteResult && oteResult.size === 0 && (
-            <p className="pv2-delivery-alert" role="status">
-              {T(
-                `Risk budget ($${oteResult.budget.toFixed(2)}) is smaller than 1 minimum ${spec.unit} increment for this stop distance. Use a micro contract (MNQ/MES) or stand aside.`,
-                `اس اسٹاپ فاصلے کے لیے رسک بجٹ ($${oteResult.budget.toFixed(2)}) کم از کم 1 ${spec.unit} سے کم ہے۔ مائیکرو کنٹریکٹ یا انتظار منتخب کریں۔`,
-              )}
-            </p>
-          )}
-
-          {asset !== 'NQ' && asset !== 'MNQ' && (
-            <p className="pv2-delivery-note">
-              {T(
-                `Calculator is set to ${asset} (${spec.label}). The live historical chart below shows NQ=F; switch Instrument to NQ or MNQ (or click Swing anchors on the chart) to plot bands directly on NQ=F candles.`,
-                `کیلکولیٹر ${asset} پر سیٹ ہے۔ نیچے چارٹ NQ=F کینڈلز دکھاتا ہے؛ چارٹ پر OTE پلاٹ کرنے کے لیے NQ یا MNQ منتخب کریں۔`,
-              )}
-            </p>
           )}
         </div>
       )}
 
-      {/* TAB 2: JUDAS & RANGE EXTENSIONS */}
-      {tab === 'judas-planner' && (
-        <div className="pv2-delivery-body">
-          <div className="pv2-delivery-controls">
-            <div className="pv2-delivery-field">
-              <label htmlFor="pv2-judas-high">{T('Reference Range High', 'حوالہ رینج ہائی')}</label>
-              <input
-                id="pv2-judas-high"
-                type="number"
-                step="any"
-                min={0}
-                value={Number.isFinite(rangeHigh) ? rangeHigh : ''}
-                onChange={(e) => setRangeHigh(e.target.value === '' ? NaN : Number(e.target.value))}
-              />
-            </div>
-
-            <div className="pv2-delivery-field">
-              <label htmlFor="pv2-judas-low">{T('Reference Range Low', 'حوالہ رینج لو')}</label>
-              <input
-                id="pv2-judas-low"
-                type="number"
-                step="any"
-                min={0}
-                value={Number.isFinite(rangeLow) ? rangeLow : ''}
-                onChange={(e) => setRangeLow(e.target.value === '' ? NaN : Number(e.target.value))}
-              />
-            </div>
-
-            <div className="pv2-delivery-field">
-              <span>{T('Range Width', 'رینج کی چوڑائی')}</span>
-              <output dir="ltr">{validJudasRange ? judasSpan.toFixed(2) : '—'}</output>
-            </div>
-
-            <div className="pv2-delivery-field">
-              <span>{T('50% Midpoint', '50% وسط')}</span>
-              <output dir="ltr">{validJudasRange ? judasMid.toFixed(2) : '—'}</output>
-            </div>
-          </div>
-
-          {!validJudasRange ? (
-            <p className="pv2-delivery-alert" role="alert">
-              {T(
-                'Enter positive finite prices with Range High above Range Low.',
-                'مثبت اور درست قیمتیں درج کریں جہاں رینج ہائی، رینج لو سے اوپر ہو۔',
-              )}
-            </p>
-          ) : (
-            <div className="pv2-delivery-metrics" dir="ltr">
-              {[1.5, 2.0, 2.5].map((m) => (
-                <div className="pv2-metric-card" key={m}>
-                  <span>+{m.toFixed(1)}× / -{m.toFixed(1)}×</span>
-                  <strong>
-                    {(rangeHigh + judasSpan * m).toFixed(2)} /{' '}
-                    {rangeLow - judasSpan * m > 0 ? (rangeLow - judasSpan * m).toFixed(2) : 'N/A'}
-                  </strong>
-                </div>
-              ))}
-            </div>
+      {activeMod === 'judas-planner' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {judasRange && (
+            <>
+              <div style={{ fontSize: 11, color: '#64748b' }}>Source: {judasRange.source}</div>
+              <div className="studio-num" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 6, padding: 8, display: 'grid', gridTemplateColumns: '1fr auto', gap: 4 }}>
+                <span>Range High</span><strong>{judasRange.high.toFixed(2)}</strong>
+                <span>Range Low</span><strong>{judasRange.low.toFixed(2)}</strong>
+                <span>Range Span</span><strong>{judasRange.span.toFixed(2)} pts</strong>
+              </div>
+              <div style={{ display: 'flex', gap: 4 }}>
+                <button type="button" className="studio-btn is-active" style={{ flex: 1, justifyContent: 'center' }} onClick={() => projectSdRays('bull')}>
+                  Project Bull SD
+                </button>
+                <button type="button" className="studio-btn" style={{ flex: 1, justifyContent: 'center' }} onClick={() => projectSdRays('bear')}>
+                  Project Bear SD
+                </button>
+              </div>
+            </>
           )}
-
-          <p className="pv2-delivery-note">
-            {T(
-              'Multiples of the marked range (1.5×, 2.0×, 2.5×) are geometric distance references, not statistical standard deviations or price forecasts. Shaded bands show London and NY AM Killzones.',
-              'نشان زد رینج کے 1.5×، 2.0× اور 2.5× صرف فاصلے کے حوالے ہیں، شماریاتی معیاری انحراف یا قیمت کی پیش گوئی نہیں۔ شیڈڈ حصے لندن اور نیویارک AM کل زون دکھاتے ہیں۔',
-            )}
-          </p>
         </div>
       )}
 
-      {/* INTERACTIVE LIGHTWEIGHT CHARTS WORKSPACE (OTE & JUDAS) */}
-      {tab !== 'macro-clock' && (
-        <div className="pv2-workspace">
-          <div className="pv2-tool-rail" role="toolbar" aria-label={T('Chart tools', 'چارٹ ٹولز')}>
-            <button
-              type="button"
-              className="pv2-rail-btn"
-              aria-pressed={chartTool === 'pan'}
-              title={T('Crosshair / Pan [Esc]', 'کراس ہیئر / پین [Esc]')}
-              aria-label={T('Crosshair / Pan [Esc]', 'کراس ہیئر / پین [Esc]')}
-              onClick={() => {
-                setChartTool('pan');
-                setPendingClick(null);
-              }}
-            >
-              <MousePointer size={17} aria-hidden="true" />
-            </button>
+      {activeMod === 'bias-profiles' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <label style={{ fontSize: 11 }}>HTF Daily Bias
+            <select value={htfBias} onChange={(e) => setHtfBias(e.target.value as 'Bullish' | 'Bearish' | 'Neutral')} style={{ width: '100%', padding: 5, border: '1px solid #cbd5e1', borderRadius: 5, background: '#ffffff' }}>
+              <option value="Bullish">Bullish</option>
+              <option value="Bearish">Bearish</option>
+              <option value="Neutral">Neutral / Wait</option>
+            </select>
+          </label>
+          <label style={{ fontSize: 11 }}>Draw on Liquidity (DOL)
+            <input type="text" value={dolTarget} onChange={(e) => setDolTarget(e.target.value)} style={{ width: '100%', padding: 5, border: '1px solid #cbd5e1', borderRadius: 5, background: '#ffffff' }} />
+          </label>
+          <label style={{ fontSize: 11 }}>Weekly Profile Template
+            <select value={weeklyProfile} onChange={(e) => setWeeklyProfile(e.target.value)} style={{ width: '100%', padding: 5, border: '1px solid #cbd5e1', borderRadius: 5, background: '#ffffff' }}>
+              <option value="Classic Expansion">Classic Expansion</option>
+              <option value="Midweek Reversal">Midweek Reversal</option>
+              <option value="Seek & Destroy">Seek &amp; Destroy (Two-Sided)</option>
+              <option value="Consolidation Reversal">Consolidation Reversal</option>
+            </select>
+          </label>
+          <label style={{ fontSize: 11 }}>Economic News Risk
+            <select value={newsRisk} onChange={(e) => setNewsRisk(e.target.value as 'Clear' | 'CPI/NFP/FOMC Caution')} style={{ width: '100%', padding: 5, border: '1px solid #cbd5e1', borderRadius: 5, background: '#ffffff' }}>
+              <option value="Clear">Clear Session</option>
+              <option value="CPI/NFP/FOMC Caution">CPI / NFP / FOMC Caution</option>
+            </select>
+          </label>
+        </div>
+      )}
 
-            <button
-              type="button"
-              className="pv2-rail-btn"
-              aria-pressed={chartTool === 'anchor'}
-              title={
-                tab === 'ote-calculator'
-                  ? T('Click Swing High & Low on chart', 'چارٹ پر سوئنگ ہائی اور لو کلک کریں')
-                  : T('Click Reference Range High & Low on chart', 'چارٹ پر حوالہ رینج ہائی اور لو کلک کریں')
-              }
-              aria-label={
-                tab === 'ote-calculator'
-                  ? T('Set Swing Anchors', 'سوئنگ اینکرز منتخب کریں')
-                  : T('Mark Reference Range', 'حوالہ رینج نشان زد کریں')
-              }
-              onClick={() => {
-                setChartTool((c) => (c === 'anchor' ? 'pan' : 'anchor'));
-                setPendingClick(null);
-              }}
-            >
-              <Crosshair size={17} aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              className="pv2-rail-btn"
-              aria-pressed={magnetEnabled}
-              title={T('OHLC Magnet [M] (Off by default)', 'OHLC میگنیٹ [M]')}
-              aria-label={T('OHLC Magnet [M]', 'OHLC میگنیٹ [M]')}
-              onClick={() => setMagnetEnabled((v) => !v)}
-            >
-              <Magnet size={17} aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              className="pv2-rail-btn"
-              title={T('Fit chart to window', 'چارٹ فٹ کریں')}
-              aria-label={T('Fit chart to window', 'چارٹ فٹ کریں')}
-              onClick={handleFitChart}
-            >
-              <Maximize2 size={17} aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              className="pv2-rail-btn"
-              title={T('Reset anchors to session swing', 'اینکرز ری سیٹ کریں')}
-              aria-label={T('Reset anchors to session swing', 'اینکرز ری سیٹ کریں')}
-              onClick={() => resetChartAnchors(bars, bullish)}
-            >
-              <RotateCcw size={17} aria-hidden="true" />
-            </button>
-          </div>
-
-          <div
-            ref={viewportRef}
-            className="pv2-chart-viewport"
-            data-tool={chartTool === 'anchor' ? 'point' : 'pan'}
-          >
-            {activeBar && (
-              <div className="pv2-ohlc-bar" dir="ltr">
-                <span className="pv2-ohlc-sym">
-                  NQ=F · {activeSession?.timeframe ?? 'M5'}
-                </span>
-                <span className="pv2-ohlc-time">
-                  {nyDateStr(activeBar.time)} {nyClock(activeBar.time)} NY
-                </span>
-                <span>
-                  O <b>{activeBar.open.toFixed(2)}</b>
-                </span>
-                <span>
-                  H <b>{activeBar.high.toFixed(2)}</b>
-                </span>
-                <span>
-                  L <b>{activeBar.low.toFixed(2)}</b>
-                </span>
-                <span>
-                  C <b>{activeBar.close.toFixed(2)}</b>
-                </span>
-              </div>
-            )}
-
-            {chartTool === 'anchor' && (
-              <div className="pv2-delivery-anchor-banner" role="status">
-                {pendingClick
-                  ? T(
-                      `Anchor 1 set at ${pendingClick.price.toFixed(2)} (${nyClock(pendingClick.time)} NY). Click the second extreme on the chart.`,
-                      `پہلا اینکر ${pendingClick.price.toFixed(2)} پر لگا۔ اب چارٹ پر دوسرا کنارہ کلک کریں۔`,
-                    )
-                  : tab === 'ote-calculator'
-                    ? T(
-                        'Click Swing High and Swing Low (2 clicks) on the chart to plot OTE bands.',
-                        'OTE بینڈز بنانے کے لیے چارٹ پر سوئنگ ہائی اور سوئنگ لو (2 کلکس) منتخب کریں۔',
-                      )
-                    : T(
-                        'Click Reference Range High and Low (2 clicks) on the chart to project 1.5×–2.5× extensions.',
-                        '1.5×–2.5× ایکسٹینشنز کے لیے چارٹ پر حوالہ رینج کا ہائی اور لو کلک کریں۔',
-                      )}
-              </div>
-            )}
-
-            {fetchError ? (
-              <div className="pv2-error">
-                {T('Historical NQ=F chart data could not load.', 'NQ=F چارٹ ڈیٹا لوڈ نہیں ہو سکا۔')}
-              </div>
-            ) : (
-              <div ref={hostRef} className="pv2-chart-host" dir="ltr" />
-            )}
+      {activeMod === 'pd-dealing-range' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {pdClassification && (
+            <div className="studio-num" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 6, padding: 8, display: 'grid', gridTemplateColumns: '1fr auto', gap: 4 }}>
+              <span>Range High</span><strong>{pdClassification.high.toFixed(2)}</strong>
+              <span>50% Equilibrium</span><strong>{pdClassification.eq.toFixed(2)}</strong>
+              <span>Range Low</span><strong>{pdClassification.low.toFixed(2)}</strong>
+              <span>{pdClassification.source}</span><strong style={{ color: pdClassification.zone.startsWith('Discount') ? '#16a34a' : '#dc2626' }}>{pdClassification.zone}</strong>
+            </div>
+          )}
+          <div style={{ fontSize: 11.5, background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 6, padding: 8 }}>
+            <div style={{ fontWeight: 600, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 4 }}>
+              <Layers size={12} /> Ranked PD Array Hierarchy
+            </div>
+            <div>1. Mitigation / Breaker Block</div>
+            <div>2. Fair Value Gap (FVG / IFVG)</div>
+            <div>3. Order Block (OB)</div>
+            <div>4. Old High / Old Low (ERL)</div>
           </div>
         </div>
       )}
 
-      {/* TAB 3: NY MACRO & KILLZONE CLOCK WITH 24H VISUAL TIMELINE */}
-      {tab === 'macro-clock' && (
-        <div className="pv2-delivery-body pv2-macro-panel">
-          <div className="pv2-timeline-wrap">
-            <div className="pv2-timeline-head">
-              <strong>
-                {T(
-                  '24-Hour New York Session & Macro Timeline (ET)',
-                  '24 گھنٹے نیویارک سیشن اور میکرو ٹائم لائن (ET)',
-                )}
-              </strong>
-              <span className="pv2-timeline-tz" dir="ltr">
-                {T('Local timezone', 'مقامی ٹائم زون')}: {localTz}
-              </span>
-            </div>
-
-            <div className="pv2-timeline-track-box" dir="ltr">
-              <div className="pv2-timeline-hours">
-                {[0, 3, 6, 9, 12, 15, 18, 21, 24].map((h) => (
-                  <span key={h} style={{ left: `${(h / 24) * 100}%` }}>
-                    {String(h).padStart(2, '0')}:00
-                  </span>
-                ))}
-              </div>
-
-              {/* Row 1: Killzones & Sessions */}
-              <div className="pv2-timeline-row">
-                <span className="pv2-timeline-row-label">{T('Sessions', 'سیشنز')}</span>
-                <div className="pv2-timeline-rail">
-                  {SESSION_BLOCKS.map((blk) => {
-                    const s = toMin(blk.start);
-                    const e = toMin(blk.end);
-                    return (
-                      <div
-                        key={blk.id}
-                        className={`pv2-timeline-seg is-${blk.tone}`}
-                        style={{
-                          left: `${(s / 1440) * 100}%`,
-                          width: `${((e - s) / 1440) * 100}%`,
-                        }}
-                        title={`${blk.label[nIdx]} (${blk.start}–${blk.end} ET)`}
-                      >
-                        <span>{blk.label[nIdx]}</span>
-                      </div>
-                    );
-                  })}
-                  <div
-                    className="pv2-timeline-now"
-                    style={{ left: `${currentTimelinePct}%` }}
-                    title={`Now: ${ny.time} ${ny.zone}`}
-                  />
-                </div>
-              </div>
-
-              {/* Row 2: 8 Macro Windows */}
-              <div className="pv2-timeline-row">
-                <span className="pv2-timeline-row-label">{T('8 Macros', '8 میکروز')}</span>
-                <div className="pv2-timeline-rail">
-                  {MACRO_WINDOWS.map((w) => {
-                    const s = toMin(w.start);
-                    const e = toMin(w.end);
-                    const isActive = nyMinutes >= s && nyMinutes < e;
-                    return (
-                      <div
-                        key={w.start}
-                        className={`pv2-timeline-macro ${isActive ? 'is-active' : ''}`}
-                        style={{
-                          left: `${(s / 1440) * 100}%`,
-                          width: `${Math.max(0.8, ((e - s) / 1440) * 100)}%`,
-                        }}
-                        title={`${w.label[nIdx]} (${w.start}–${w.end} ET)`}
-                      />
-                    );
-                  })}
-                  <div
-                    className="pv2-timeline-now"
-                    style={{ left: `${currentTimelinePct}%` }}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="pv2-macro-tables">
-            <div className="delivery-table-scroll">
-              <table className="pv2-macro-table">
-                <caption>
-                  {T(
-                    `8 ICT Macro Windows (${ny.zone} & ${localTz})`,
-                    `8 ICT میکرو ونڈوز (${ny.zone} اور مقامی وقت)`,
-                  )}
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">{T('Window', 'ونڈو')}</th>
-                    <th scope="col">{T('NY Time (ET)', 'نیویارک وقت')}</th>
-                    <th scope="col">{T('Your Local Time', 'آپ کا مقامی وقت')}</th>
-                    <th scope="col">{T('Status', 'حالت')}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {MACRO_WINDOWS.map((w) => {
-                    const s = toMin(w.start);
-                    const e = toMin(w.end);
-                    const isActive = nyMinutes >= s && nyMinutes < e;
-                    const localRange = formatNyWindowInLocalTz(nyToday, w.start, w.end, localTz);
-                    return (
-                      <tr key={w.start} className={isActive ? 'is-active' : undefined}>
-                        <td>{w.label[nIdx]}</td>
-                        <td dir="ltr">
-                          {w.start}–{w.end}
-                        </td>
-                        <td dir="ltr">{localRange}</td>
-                        <td>{isActive ? T('Active', 'فعال') : T('Scheduled', 'طے شدہ')}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="delivery-table-scroll">
-              <table className="pv2-macro-table">
-                <caption>
-                  {T(
-                    'Core Sessions & Silver Bullet Window',
-                    'بنیادی سیشنز اور سلور بُلٹ ونڈو',
-                  )}
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">{T('Session', 'سیشن')}</th>
-                    <th scope="col">{T('NY Time (ET)', 'نیویارک وقت')}</th>
-                    <th scope="col">{T('Your Local Time', 'مقامی وقت')}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {SESSION_BLOCKS.map((blk) => (
-                    <tr key={blk.id}>
-                      <td>{blk.label[nIdx]}</td>
-                      <td dir="ltr">
-                        {blk.start}–{blk.end}
-                      </td>
-                      <td dir="ltr">
-                        {formatNyWindowInLocalTz(nyToday, blk.start, blk.end, localTz)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
+      {projectedOverlays.length > 0 && (
+        <button type="button" className="studio-btn" style={{ justifyContent: 'center' }} onClick={() => setProjectedOverlays([])}>
+          Clear Projected Levels
+        </button>
       )}
 
-      {/* Footer with Yahoo Finance NQ=F attribution */}
-      <footer className="pv2-footer-note">
-        <span>
-          {T(
-            'Educational reference workspace — not a live order terminal, signal service, or performance guarantee. Data source: ',
-            'تعلیمی حوالہ ورک اسپیس — لائیو آرڈر ٹرمینل، سگنل سروس یا منافع کی ضمانت نہیں۔ ڈیٹا ماخذ: ',
-          )}
-          <a
-            href="https://finance.yahoo.com/quote/NQ%3DF/"
-            target="_blank"
-            rel="noopener noreferrer"
-            translate="no"
-          >
-            Yahoo Finance · NQ=F
-          </a>
-          {' · '}
-          <a
-            href="https://www.tradingview.com/lightweight-charts/"
-            target="_blank"
-            rel="noopener noreferrer"
-            translate="no"
-          >
-            TradingView Lightweight Charts™
-          </a>
-        </span>
-        <span>
-          {T(
-            'Crosshair default · Magnet OFF by default [M] · DST handled via America/New_York',
-            'کراس ہیئر ڈیفالٹ · میگنیٹ بند [M] · DST خودکار America/New_York',
-          )}
-        </span>
-      </footer>
-    </section>
+      <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: 8 }}>
+        <div style={{ fontWeight: 700, fontSize: 11.5, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 4 }}>
+          <BookOpen size={12} /> Linked Chapters ({activeGuide.chapters.length})
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+          {activeGuide.chapters.map((ch) => (
+            <a
+              key={ch.slug}
+              href={href(`/learn/${ch.slug}/`)}
+              style={{ color: '#2563eb', textDecoration: 'underline', fontSize: 11.5 }}
+            >
+              {ch.title}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div style={{ fontSize: 11, color: '#64748b', display: 'flex', alignItems: 'flex-start', gap: 5 }}>
+        <ShieldAlert size={13} style={{ flexShrink: 0, marginTop: 2 }} />
+        <span>Click “Lesson Guide” in the header for full mechanism, protocol, exact specs, and invalidation rules.</span>
+      </div>
+    </div>
+  );
+
+  return (
+    <AlltraChartShell
+      mode="delivery"
+      onModeChange={handleModeChange}
+      timeframe={tf}
+      onTimeframeChange={setTf}
+      sessionDateIso={sessionDate}
+      onSessionDateChange={setSessionDate}
+      bars={bars}
+      overlays={projectedOverlays}
+      drawings={drawings}
+      onDrawingCreated={(d) => setDrawings((prev) => [...prev, d])}
+      onDrawingUpdated={(d) => setDrawings((prev) => prev.map((x) => (x.id === d.id ? d : x)))}
+      onDrawingDeleted={(id) => setDrawings((prev) => prev.filter((x) => x.id !== id))}
+      guideTitle="Lesson Guide"
+      guideContent={guideContent}
+      headerMetricsSlot={headerMetricsSlot}
+      headerActionSlot={headerActionSlot}
+      rightDockSlot={rightDockSlot}
+    />
   );
 };
 

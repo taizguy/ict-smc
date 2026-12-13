@@ -10,3 +10,4 @@ coverage/
 
 # Local artifact delivery copies; production downloads live in public/downloads.
 /output/
+data-archive/

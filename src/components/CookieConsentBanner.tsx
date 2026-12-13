@@ -13,18 +13,34 @@ export function CookieConsentBanner({ onOpenPrivacyPolicy }: { onOpenPrivacyPoli
     setIsOpen(false);
     window.dispatchEvent(new Event(CONSENT_EVENT));
   };
+  const isToolRoute = typeof window !== 'undefined' && /^(\/ur)?\/tools\//.test(window.location.pathname);
   return <>
     <button className="underline text-sm p-3 relative z-10" onClick={() => setIsOpen(true)}>{t("Privacy choices")}</button>
-    {isOpen && <aside aria-label={t("Privacy choices")} className="fixed bottom-0 inset-x-0 z-50 p-4">
-      <div className="max-w-3xl mx-auto bg-surface border border-ink/20 rounded-xl p-5 shadow-xl space-y-4 text-sm">
-        <h2 className="font-semibold">{t("Your privacy choices")}</h2>
-        <p>{t("Study progress and notes are saved in your browser. Advertising is optional. Allowing advertising loads Google AdSense, which may use cookies and process device information. You can change your choice here at any time.")}</p>
-        <p><button className="underline" onClick={onOpenPrivacyPolicy}>{t("Read our privacy and cookie policy")}</button></p>
-        <div className="flex flex-wrap gap-3">
-          <button className="btn-predikt-secondary" onClick={() => save(false)}>{t("Continue without advertising")}</button>
-          <button className="btn-predikt-secondary" onClick={() => save(true)}>{t("Allow advertising")}</button>
+    {isOpen && (isToolRoute ? (
+      <aside aria-label={t("Privacy choices")} className="fixed bottom-0 inset-x-0 z-50 px-3 py-2 bg-surface/95 border-t border-ink/20 shadow-lg">
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+          <p className="m-0">
+            {t("Study progress is saved locally. Advertising is optional.")}{' '}
+            <button className="underline" onClick={onOpenPrivacyPolicy}>{t("Privacy and cookie policy")}</button>
+          </p>
+          <div className="flex items-center gap-2">
+            <button className="btn-predikt-secondary py-1 px-2.5 text-xs" onClick={() => save(false)}>{t("Continue without advertising")}</button>
+            <button className="btn-predikt-secondary py-1 px-2.5 text-xs" onClick={() => save(true)}>{t("Allow advertising")}</button>
+          </div>
         </div>
-      </div>
-    </aside>}
+      </aside>
+    ) : (
+      <aside aria-label={t("Privacy choices")} className="fixed bottom-0 inset-x-0 z-50 p-4">
+        <div className="max-w-3xl mx-auto bg-surface border border-ink/20 rounded-xl p-5 shadow-xl space-y-4 text-sm">
+          <h2 className="font-semibold">{t("Your privacy choices")}</h2>
+          <p>{t("Study progress and notes are saved in your browser. Advertising is optional. Allowing advertising loads Google AdSense, which may use cookies and process device information. You can change your choice here at any time.")}</p>
+          <p><button className="underline" onClick={onOpenPrivacyPolicy}>{t("Read our privacy and cookie policy")}</button></p>
+          <div className="flex flex-wrap gap-3">
+            <button className="btn-predikt-secondary" onClick={() => save(false)}>{t("Continue without advertising")}</button>
+            <button className="btn-predikt-secondary" onClick={() => save(true)}>{t("Allow advertising")}</button>
+          </div>
+        </div>
+      </aside>
+    ))}
   </>;
 }

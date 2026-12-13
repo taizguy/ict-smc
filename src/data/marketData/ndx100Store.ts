@@ -441,11 +441,32 @@ export async function loadNdxBars(
   return unpackTuples(filtered);
 }
 
+function shiftUtcDateIso(dateIso: string, deltaDays: number): string {
+  const [y, m, d] = dateIso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d + deltaDays)).toISOString().slice(0, 10);
+}
+
 /**
  * Load a complete NY trading session for `dateIso` (YYYY-MM-DD):
- * from `dateIso - 1d 18:00 ET` (Asia open) through `dateIso 17:00 ET` (NY close).
+ * - 1m / 5m / 15m: `dateIso - 1d 18:00 ET` through `dateIso 17:00 ET`
+ * - 1h / 4h / 1d: expanded multi-day/multi-month lookback so HTF candles have context
  */
 export async function loadNdxSession(dateIso: string, tf: NdxTimeframe): Promise<OhlcvBar[]> {
+  if (tf === '1d') {
+    const startEpoch = nyLocalToEpochSec(shiftUtcDateIso(dateIso, -180), '00:00');
+    const endEpoch = nyLocalToEpochSec(shiftUtcDateIso(dateIso, 2), '23:59');
+    return loadNdxBars(tf, startEpoch, endEpoch);
+  }
+  if (tf === '4h') {
+    const startEpoch = nyLocalToEpochSec(shiftUtcDateIso(dateIso, -21), '00:00');
+    const endEpoch = nyLocalToEpochSec(shiftUtcDateIso(dateIso, 1), '23:59');
+    return loadNdxBars(tf, startEpoch, endEpoch);
+  }
+  if (tf === '1h') {
+    const startEpoch = nyLocalToEpochSec(shiftUtcDateIso(dateIso, -7), '00:00');
+    const endEpoch = nyLocalToEpochSec(shiftUtcDateIso(dateIso, 1), '23:59');
+    return loadNdxBars(tf, startEpoch, endEpoch);
+  }
   const startEpoch = nyLocalToEpochSec(prevUtcDateIso(dateIso), '18:00');
   const endEpoch = nyLocalToEpochSec(dateIso, '17:00');
   return loadNdxBars(tf, startEpoch, endEpoch);

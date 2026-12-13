@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Activity,
   ArrowUpRight,
@@ -6,10 +7,10 @@ import {
   Calendar,
   Camera,
   Check,
+  ChevronDown,
   ChevronRight,
   Circle,
   Copy,
-  Crosshair,
   Eye,
   EyeOff,
   GitCommitHorizontal,
@@ -54,6 +55,7 @@ import { CanvasChartEngine } from './CanvasChartEngine';
 import {
   SMC_PRESETS,
   type AlltraChartShellProps,
+  type CanvasContextMenuPayload,
   type ChartSettings,
   type ChartStyle,
   type DrawingObject,
@@ -75,6 +77,13 @@ interface ToolGroup {
   id: string;
   label: string;
   tools: ToolDef[];
+}
+
+interface AnchorRect {
+  top: number;
+  left: number;
+  right: number;
+  bottom: number;
 }
 
 const TOOL_GROUPS: readonly ToolGroup[] = [
@@ -114,8 +123,8 @@ const TOOL_GROUPS: readonly ToolGroup[] = [
     id: 'forecast',
     label: 'Forecasting',
     tools: [
-      { id: 'longpos', label: 'Long Position', icon: TrendingUp },
-      { id: 'shortpos', label: 'Short Position', icon: TrendingDown },
+      { id: 'longpos', label: 'Long Position', icon: TrendingUp, shortcut: 'Alt+L' },
+      { id: 'shortpos', label: 'Short Position', icon: TrendingDown, shortcut: 'Alt+S' },
     ],
   },
   {
@@ -136,8 +145,16 @@ const ALL_TOOLS_MAP = new Map<DrawingToolId, ToolDef>(
   ].map((t) => [t.id, t]),
 );
 
-const TIMEFRAMES: readonly NdxTimeframe[] = ['1m', '5m', '15m', '1h', '4h'];
+const TIMEFRAMES: readonly NdxTimeframe[] = ['1m', '5m', '15m', '1h', '4h', '1d'];
 const TZ_CYCLE: readonly DisplayTimezone[] = ['ET', 'PKT', 'UTC'];
+
+function clampPopoverPos(left: number, top: number, width = 240): { left: number; top: number } {
+  if (typeof window === 'undefined') return { left, top };
+  return {
+    left: Math.max(8, Math.min(window.innerWidth - width - 8, left)),
+    top: Math.max(8, Math.min(window.innerHeight - 220, top)),
+  };
+}
 
 export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   mode,
@@ -158,14 +175,19 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   onSelectBarCut,
   guideTitle = 'Lesson Guide',
   guideContent,
+  topBannerSlot,
   headerMetricsSlot,
   headerActionSlot,
   replayControlsSlot,
   rightDockSlot,
   defaultHideDrawings = false,
+  onBracketUpdated,
+  canvasContextMenuItems,
 }) => {
   const stageRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<CanvasChartEngine | null>(null);
+  const onBracketUpdatedRef = useRef(onBracketUpdated);
+  onBracketUpdatedRef.current = onBracketUpdated;
 
   const [tf, setTf] = useState<NdxTimeframe>(controlledTf ?? '5m');
   const [sessionDate, setSessionDate] = useState<string>(controlledDate ?? '');
@@ -175,7 +197,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   const [chartStyle, setChartStyle] = useState<ChartStyle>('candles');
   const [indicators, setIndicators] = useState<IndicatorState>({
     volume: true,
-    killzones: true,
+    killzones: false,
     pdhl: false,
     swings: false,
   });
@@ -194,7 +216,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
     forecast: 'longpos',
     text: 'text',
   });
-  const [openFlyout, setOpenFlyout] = useState<string | null>(null);
+  const [openFlyout, setOpenFlyout] = useState<{ id: string; rect: AnchorRect } | null>(null);
   const [magnet, setMagnet] = useState<MagnetMode>('off');
   const [keepDrawing, setKeepDrawing] = useState(false);
   const [hideDrawings, setHideDrawings] = useState(defaultHideDrawings);
@@ -212,18 +234,20 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   const [hoverBar, setHoverBar] = useState<OhlcvBar | null>(null);
   const [savedLabel, setSavedLabel] = useState('Saved');
 
-  // Popovers & Drawers
-  const [openMenu, setOpenMenu] = useState<'style' | 'ind' | 'tree' | 'settings' | 'date' | 'preset' | null>(null);
+  // Popovers & Drawers (portaled)
+  const [openMenu, setOpenMenu] = useState<{
+    kind: 'style' | 'ind' | 'tree' | 'settings' | 'date' | 'preset';
+    rect: AnchorRect;
+  } | null>(null);
   const [showGuide, setShowGuide] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [contextMenu, setContextMenu] = useState<{ x: number; y: number; drawingId: string | null } | null>(null);
+  const [contextMenu, setContextMenu] = useState<CanvasContextMenuPayload | null>(null);
   const [editingLabelId, setEditingLabelId] = useState<string | null>(null);
   const [labelDraft, setLabelDraft] = useState('');
 
   const activeBars = controlledBars ?? internalBars;
 
-  // Sync controlled props
   useEffect(() => {
     if (controlledTf) setTf(controlledTf);
   }, [controlledTf]);
@@ -232,7 +256,6 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
     if (controlledDate !== undefined) setSessionDate(controlledDate);
   }, [controlledDate]);
 
-  // Load manifest and default session if bars not provided externally
   useEffect(() => {
     let alive = true;
     loadNdxManifest()
@@ -263,7 +286,6 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
     };
   }, [controlledBars, sessionDate, tf]);
 
-  // Mount CanvasChartEngine once
   useEffect(() => {
     if (!stageRef.current) return;
     const engine = new CanvasChartEngine(stageRef.current, {
@@ -292,12 +314,14 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
         setCanUndo(u);
         setCanRedo(r);
       },
-      onContextMenu: (x, y, drawingId) => setContextMenu({ x, y, drawingId }),
+      onContextMenu: (x, y, drawingId, price, barIndex, epoch) =>
+        setContextMenu({ clientX: x, clientY: y, drawingId, price, barIndex, epoch }),
       onDoubleClickDrawing: (d) => {
         setEditingLabelId(d.id);
         setLabelDraft(d.label || '');
       },
       onBarCutClick: (bar, index) => onSelectBarCut?.(bar, index),
+      onBracketUpdated: (id, patch) => onBracketUpdatedRef.current?.(id, patch),
     });
     engineRef.current = engine;
     return () => {
@@ -306,7 +330,6 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
     };
   }, []);
 
-  // Push reactive state to engine
   useEffect(() => {
     engineRef.current?.setBars(activeBars, true);
   }, [activeBars]);
@@ -362,9 +385,30 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
     }
   }, [controlledDrawings]);
 
+  // Close popovers on outside click
+  useEffect(() => {
+    if (!openMenu && !contextMenu) return;
+    const onDocDown = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('.studio-portal-popover,[data-popover-trigger="true"]')) return;
+      setOpenMenu(null);
+      setContextMenu(null);
+    };
+    window.addEventListener('mousedown', onDocDown);
+    return () => window.removeEventListener('mousedown', onDocDown);
+  }, [openMenu, contextMenu]);
+
   // Global keyboard shortcuts
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenMenu(null);
+        setOpenFlyout(null);
+        setContextMenu(null);
+        setEditingLabelId(null);
+        setShowShortcuts(false);
+        return;
+      }
       if (e.target instanceof HTMLElement && e.target.closest('input,textarea,select')) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
         e.preventDefault();
@@ -414,6 +458,18 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
     engineRef.current?.setTool(toolId);
   }, []);
 
+  const toggleMenu = (
+    kind: 'style' | 'ind' | 'tree' | 'settings' | 'date' | 'preset',
+    el: HTMLElement,
+  ) => {
+    const r = el.getBoundingClientRect();
+    setOpenMenu((prev) =>
+      prev?.kind === kind
+        ? null
+        : { kind, rect: { top: r.top, left: r.left, right: r.right, bottom: r.bottom } },
+    );
+  };
+
   const toggleFavorite = (toolId: DrawingToolId) => {
     setFavorites((prev) => (prev.includes(toolId) ? prev.filter((t) => t !== toolId) : [...prev, toolId]));
   };
@@ -449,10 +505,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
     a.click();
   };
 
-  const startDragPos = (
-    e: React.MouseEvent,
-    kind: 'fav' | 'obj',
-  ) => {
+  const startDragPos = (e: React.MouseEvent, kind: 'fav' | 'obj') => {
     e.preventDefault();
     const startX = e.clientX;
     const startY = e.clientY;
@@ -484,13 +537,10 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   const changePts = statusBar ? statusBar.close - statusBar.open : 0;
   const changePct = statusBar && statusBar.open ? (changePts / statusBar.open) * 100 : 0;
 
+  const canPortal = typeof document !== 'undefined';
+
   return (
-    <div
-      className={`studio-shell${isFullscreen ? ' is-fullscreen' : ''}`}
-      onClick={() => {
-        if (contextMenu) setContextMenu(null);
-      }}
-    >
+    <div className={`studio-shell${isFullscreen ? ' is-fullscreen' : ''}`}>
       {/* Tier 1 Studio Header (46px) */}
       <header className="studio-header">
         <div className="studio-header-left">
@@ -552,80 +602,30 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
               aria-pressed={tf === item}
               onClick={() => handleTfClick(item)}
             >
-              {item}
+              {item.toUpperCase()}
             </button>
           ))}
           <span className="chart-toolbar-sep" />
 
-          {/* Chart Style */}
-          <div style={{ position: 'relative' }}>
-            <button
-              type="button"
-              className="studio-icon-btn"
-              onClick={() => setOpenMenu((m) => (m === 'style' ? null : 'style'))}
-              title="Chart Style"
-            >
-              Candles
-            </button>
-            {openMenu === 'style' && (
-              <div className="studio-popover-anchor">
-                {(
-                  [
-                    ['candles', 'Solid Candles'],
-                    ['hollow', 'Hollow Candles'],
-                    ['line', 'Line'],
-                  ] as Array<[ChartStyle, string]>
-                ).map(([s, lbl]) => (
-                  <button
-                    key={s}
-                    type="button"
-                    className="studio-menu-item"
-                    onClick={() => {
-                      setChartStyle(s);
-                      setOpenMenu(null);
-                    }}
-                  >
-                    <span>{lbl}</span>
-                    {chartStyle === s && <Check size={13} />}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+          <button
+            type="button"
+            data-popover-trigger="true"
+            className={`studio-icon-btn${openMenu?.kind === 'style' ? ' is-active' : ''}`}
+            onClick={(e) => toggleMenu('style', e.currentTarget)}
+            title="Chart Style"
+          >
+            Candles <ChevronDown size={12} />
+          </button>
 
-          {/* Indicators */}
-          <div style={{ position: 'relative' }}>
-            <button
-              type="button"
-              className="studio-icon-btn"
-              onClick={() => setOpenMenu((m) => (m === 'ind' ? null : 'ind'))}
-            >
-              <Activity size={14} aria-hidden="true" />
-              Indicators
-            </button>
-            {openMenu === 'ind' && (
-              <div className="studio-popover-anchor">
-                {(
-                  [
-                    ['volume', 'Volume Histogram'],
-                    ['killzones', 'NY AM Killzone (08:30–11:00 ET)'],
-                    ['pdhl', 'Session PDH / PDL'],
-                    ['swings', 'Swing High / Low (SH / SL)'],
-                  ] as Array<[keyof IndicatorState, string]>
-                ).map(([k, lbl]) => (
-                  <button
-                    key={k}
-                    type="button"
-                    className="studio-menu-item"
-                    onClick={() => setIndicators((prev) => ({ ...prev, [k]: !prev[k] }))}
-                  >
-                    <span>{lbl}</span>
-                    {indicators[k] && <Check size={13} />}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+          <button
+            type="button"
+            data-popover-trigger="true"
+            className={`studio-icon-btn${openMenu?.kind === 'ind' ? ' is-active' : ''}`}
+            onClick={(e) => toggleMenu('ind', e.currentTarget)}
+          >
+            <Activity size={14} aria-hidden="true" />
+            Indicators
+          </button>
 
           <span className="chart-toolbar-sep" />
           <button
@@ -649,118 +649,26 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
         </div>
 
         <div className="chart-toolbar-group">
-          {/* Object Tree */}
-          <div style={{ position: 'relative' }}>
-            <button
-              type="button"
-              className={`studio-icon-btn${openMenu === 'tree' ? ' is-active' : ''}`}
-              onClick={() => setOpenMenu((m) => (m === 'tree' ? null : 'tree'))}
-              title="Object Tree"
-            >
-              <Layers size={14} />
-              <span className="studio-num">{drawings.length}</span>
-            </button>
-            {openMenu === 'tree' && (
-              <div className="studio-popover-anchor" style={{ left: 'auto', right: 0, minWidth: 250 }}>
-                <div style={{ fontWeight: 700, marginBottom: 6 }}>Object Tree ({drawings.length})</div>
-                {drawings.length === 0 && (
-                  <div style={{ color: '#64748b', padding: '6px 0' }}>No drawings on chart.</div>
-                )}
-                {drawings.map((d) => (
-                  <div
-                    key={d.id}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 6,
-                      padding: '4px 6px',
-                      borderRadius: 5,
-                      background: d.id === selectedId ? '#eff6ff' : 'transparent',
-                    }}
-                  >
-                    <button
-                      type="button"
-                      style={{ border: 0, background: 'transparent', textAlign: 'left', flex: 1, cursor: 'pointer', fontSize: 12 }}
-                      onClick={() => engineRef.current?.selectDrawing(d.id)}
-                    >
-                      {d.label || d.tool}
-                    </button>
-                    <button
-                      type="button"
-                      className="studio-icon-btn"
-                      onClick={() => engineRef.current?.updateDrawing(d.id, { hidden: !d.hidden }, false)}
-                    >
-                      {d.hidden ? <EyeOff size={12} /> : <Eye size={12} />}
-                    </button>
-                    <button
-                      type="button"
-                      className="studio-icon-btn"
-                      onClick={() => engineRef.current?.updateDrawing(d.id, { locked: !d.locked }, false)}
-                    >
-                      {d.locked ? <Lock size={12} /> : <Unlock size={12} />}
-                    </button>
-                    <button
-                      type="button"
-                      className="studio-icon-btn"
-                      onClick={() => engineRef.current?.deleteDrawing(d.id)}
-                    >
-                      <Trash2 size={12} />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <button
+            type="button"
+            data-popover-trigger="true"
+            className={`studio-icon-btn${openMenu?.kind === 'tree' ? ' is-active' : ''}`}
+            onClick={(e) => toggleMenu('tree', e.currentTarget)}
+            title="Object Tree"
+          >
+            <Layers size={14} />
+            <span className="studio-num">{drawings.length}</span>
+          </button>
 
-          {/* Chart Settings */}
-          <div style={{ position: 'relative' }}>
-            <button
-              type="button"
-              className={`studio-icon-btn${openMenu === 'settings' ? ' is-active' : ''}`}
-              onClick={() => setOpenMenu((m) => (m === 'settings' ? null : 'settings'))}
-              title="Chart Settings"
-            >
-              <Settings size={14} />
-            </button>
-            {openMenu === 'settings' && (
-              <div className="studio-popover-anchor" style={{ left: 'auto', right: 0 }}>
-                {(
-                  [
-                    ['watermark', 'Symbol Watermark'],
-                    ['countdown', 'Bar Countdown'],
-                    ['hiloTags', 'Visible H / L Tags'],
-                  ] as Array<['watermark' | 'countdown' | 'hiloTags', string]>
-                ).map(([k, lbl]) => (
-                  <button
-                    key={k}
-                    type="button"
-                    className="studio-menu-item"
-                    onClick={() => setSettings((s) => ({ ...s, [k]: !s[k] }))}
-                  >
-                    <span>{lbl}</span>
-                    {settings[k] && <Check size={13} />}
-                  </button>
-                ))}
-                <div style={{ borderTop: '1px solid #e2e8f0', margin: '6px 0', paddingTop: 6 }}>
-                  <div style={{ fontSize: 11, color: '#64748b', marginBottom: 4 }}>Timezone</div>
-                  <div style={{ display: 'flex', gap: 4 }}>
-                    {TZ_CYCLE.map((tzOpt) => (
-                      <button
-                        key={tzOpt}
-                        type="button"
-                        className="studio-tf-btn"
-                        aria-pressed={settings.tz === tzOpt}
-                        onClick={() => setSettings((s) => ({ ...s, tz: tzOpt }))}
-                      >
-                        {tzOpt}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
+          <button
+            type="button"
+            data-popover-trigger="true"
+            className={`studio-icon-btn${openMenu?.kind === 'settings' ? ' is-active' : ''}`}
+            onClick={(e) => toggleMenu('settings', e.currentTarget)}
+            title="Chart Settings"
+          >
+            <Settings size={14} />
+          </button>
 
           <button type="button" className="studio-icon-btn" onClick={handleSnapshot} title="Export PNG Snapshot">
             <Camera size={14} />
@@ -782,6 +690,8 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
         </div>
       </div>
 
+      {topBannerSlot}
+
       {/* Main Workspace Body */}
       <div className="studio-body">
         {/* Left Drawing Rail (50px) */}
@@ -791,7 +701,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
               type="button"
               className="tool-rail-btn"
               aria-pressed={activeTool === 'cursor'}
-              data-tip="Cursor / Select (Esc)"
+              title="Cursor / Select (Esc)"
               onClick={() => selectTool('cursor')}
             >
               <MousePointer size={16} />
@@ -807,50 +717,22 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
               <div
                 key={group.id}
                 className="tool-rail-item"
-                onMouseEnter={() => setOpenFlyout(group.id)}
-                onMouseLeave={() => setOpenFlyout((cur) => (cur === group.id ? null : cur))}
+                onMouseEnter={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  setOpenFlyout({ id: group.id, rect: { top: r.top, left: r.left, right: r.right, bottom: r.bottom } });
+                }}
+                onMouseLeave={() => setOpenFlyout((cur) => (cur?.id === group.id ? null : cur))}
               >
                 <button
                   type="button"
                   className="tool-rail-btn"
                   aria-pressed={isGroupActive}
-                  data-tip={`${currentDef.label}${currentDef.shortcut ? ` (${currentDef.shortcut})` : ''}`}
+                  title={`${currentDef.label}${currentDef.shortcut ? ` (${currentDef.shortcut})` : ''}`}
                   onClick={() => selectTool(currentId, group.id)}
                 >
                   <IconComp size={16} />
                   <ChevronRight size={9} className="tool-rail-caret" />
                 </button>
-                {openFlyout === group.id && (
-                  <div className="tool-flyout">
-                    {group.tools.map((t) => {
-                      const TIcon = t.icon;
-                      const isFav = favorites.includes(t.id);
-                      return (
-                        <div
-                          key={t.id}
-                          className={`tool-flyout-row${activeTool === t.id ? ' is-active' : ''}`}
-                          onClick={() => selectTool(t.id, group.id)}
-                        >
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-                            <TIcon size={14} />
-                            <span>{t.label}</span>
-                          </span>
-                          <button
-                            type="button"
-                            className={`tool-flyout-star${isFav ? ' is-fav' : ''}`}
-                            title="Toggle favorite"
-                            onClick={(ev) => {
-                              ev.stopPropagation();
-                              toggleFavorite(t.id);
-                            }}
-                          >
-                            <Star size={12} fill={isFav ? 'currentColor' : 'none'} />
-                          </button>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
               </div>
             );
           })}
@@ -862,7 +744,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
               type="button"
               className="tool-rail-btn"
               aria-pressed={activeTool === 'measure'}
-              data-tip="Measure"
+              title="Measure"
               onClick={() => selectTool('measure')}
             >
               <Ruler size={16} />
@@ -874,7 +756,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
               type="button"
               className="tool-rail-btn"
               aria-pressed={magnet !== 'off'}
-              data-tip={`Magnet: ${magnet.toUpperCase()} (Hold Shift)`}
+              title={`Magnet: ${magnet.toUpperCase()} (Hold Shift)`}
               onClick={cycleMagnet}
             >
               <Magnet size={16} />
@@ -889,7 +771,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
               type="button"
               className="tool-rail-btn"
               aria-pressed={keepDrawing}
-              data-tip="Keep Drawing (K)"
+              title="Keep Drawing (K)"
               onClick={() => setKeepDrawing((v) => !v)}
             >
               <Pencil size={15} />
@@ -901,7 +783,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
               type="button"
               className="tool-rail-btn"
               aria-pressed={hideDrawings}
-              data-tip="Hide All Drawings (E)"
+              title="Hide All Drawings (E)"
               onClick={() => setHideDrawings((v) => !v)}
             >
               {hideDrawings ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -913,7 +795,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
               type="button"
               className="tool-rail-btn"
               aria-pressed={lockDrawings}
-              data-tip="Lock All Drawings"
+              title="Lock All Drawings"
               onClick={() => setLockDrawings((v) => !v)}
             >
               {lockDrawings ? <Lock size={15} /> : <Unlock size={15} />}
@@ -924,7 +806,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
             <button
               type="button"
               className="tool-rail-btn"
-              data-tip="Clear All Drawings"
+              title="Clear All Drawings"
               onClick={() => engineRef.current?.clearDrawings()}
             >
               <Trash2 size={15} />
@@ -936,7 +818,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
               type="button"
               className="tool-rail-btn"
               aria-pressed={showFavoritesBar}
-              data-tip="Toggle Favorites Bar"
+              title="Toggle Favorites Bar"
               onClick={() => setShowFavoritesBar((v) => !v)}
             >
               <Star size={15} fill={showFavoritesBar ? 'currentColor' : 'none'} />
@@ -946,63 +828,62 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
 
         {/* HTML5 Canvas Stage */}
         <div className="studio-canvas-stage" ref={stageRef}>
-          {/* Status Line */}
+          {/* Status Line (OHLC row + stacked indicator pills row) */}
           <div className="studio-status-line studio-num">
-            <strong>NDX100 · {tf.toUpperCase()}</strong>
-            {statusBar && (
-              <>
-                <span>O {statusBar.open.toFixed(2)}</span>
-                <span>H {statusBar.high.toFixed(2)}</span>
-                <span>L {statusBar.low.toFixed(2)}</span>
-                <span>C {statusBar.close.toFixed(2)}</span>
-                <span style={{ color: changePts >= 0 ? '#16a34a' : '#dc2626' }}>
-                  {changePts >= 0 ? '+' : ''}
-                  {changePts.toFixed(2)} ({changePct >= 0 ? '+' : ''}
-                  {changePct.toFixed(2)}%)
-                </span>
-                {statusBar.volume > 0 && <span>Vol {statusBar.volume.toFixed(2)}</span>}
-              </>
-            )}
-            {indicators.killzones && (
-              <button
-                type="button"
-                className="studio-ind-pill"
-                onClick={() => setIndicators((p) => ({ ...p, killzones: false }))}
-              >
-                NY AM KZ ×
-              </button>
-            )}
-            {indicators.pdhl && (
-              <button
-                type="button"
-                className="studio-ind-pill"
-                onClick={() => setIndicators((p) => ({ ...p, pdhl: false }))}
-              >
-                PDH/PDL ×
-              </button>
-            )}
-            {indicators.swings && (
-              <button
-                type="button"
-                className="studio-ind-pill"
-                onClick={() => setIndicators((p) => ({ ...p, swings: false }))}
-              >
-                Swings ×
-              </button>
+            <div className="studio-status-ohlc">
+              <strong>NDX100 · {tf.toUpperCase()}</strong>
+              {statusBar && (
+                <>
+                  <span>O {statusBar.open.toFixed(2)}</span>
+                  <span>H {statusBar.high.toFixed(2)}</span>
+                  <span>L {statusBar.low.toFixed(2)}</span>
+                  <span>C {statusBar.close.toFixed(2)}</span>
+                  <span style={{ color: changePts >= 0 ? '#16a34a' : '#dc2626' }}>
+                    {changePts >= 0 ? '+' : ''}
+                    {changePts.toFixed(2)} ({changePct >= 0 ? '+' : ''}
+                    {changePct.toFixed(2)}%)
+                  </span>
+                  {statusBar.volume > 0 && <span>Vol {statusBar.volume.toFixed(2)}</span>}
+                </>
+              )}
+            </div>
+            {(indicators.killzones || indicators.pdhl || indicators.swings) && (
+              <div className="studio-status-pills">
+                {indicators.killzones && (
+                  <button
+                    type="button"
+                    className="studio-ind-pill"
+                    onClick={() => setIndicators((p) => ({ ...p, killzones: false }))}
+                  >
+                    NY AM KZ <X size={10} />
+                  </button>
+                )}
+                {indicators.pdhl && (
+                  <button
+                    type="button"
+                    className="studio-ind-pill"
+                    onClick={() => setIndicators((p) => ({ ...p, pdhl: false }))}
+                  >
+                    PDH/PDL <X size={10} />
+                  </button>
+                )}
+                {indicators.swings && (
+                  <button
+                    type="button"
+                    className="studio-ind-pill"
+                    onClick={() => setIndicators((p) => ({ ...p, swings: false }))}
+                  >
+                    Swings <X size={10} />
+                  </button>
+                )}
+              </div>
             )}
           </div>
 
           {/* Draggable Floating Favorites Toolbar */}
           {showFavoritesBar && favorites.length > 0 && (
-            <div
-              className="fav-toolbar"
-              style={{ left: favPos.left, bottom: favPos.bottom }}
-            >
-              <span
-                className="drag-grip"
-                title="Drag favorites bar"
-                onMouseDown={(e) => startDragPos(e, 'fav')}
-              >
+            <div className="fav-toolbar" style={{ left: favPos.left, bottom: favPos.bottom }}>
+              <span className="drag-grip" title="Drag favorites bar" onMouseDown={(e) => startDragPos(e, 'fav')}>
                 <GripVertical size={13} />
               </span>
               {favorites.map((toolId) => {
@@ -1027,52 +908,18 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
           {/* Draggable Floating Object Toolbar */}
           {selectedDrawing && (
             <div className="obj-toolbar" style={{ left: objPos.left, top: objPos.top }}>
-              <span
-                className="drag-grip"
-                title="Drag object toolbar"
-                onMouseDown={(e) => startDragPos(e, 'obj')}
-              >
+              <span className="drag-grip" title="Drag object toolbar" onMouseDown={(e) => startDragPos(e, 'obj')}>
                 <GripVertical size={13} />
               </span>
 
-              {/* SMC Preset Dropdown */}
-              <div style={{ position: 'relative' }}>
-                <button
-                  type="button"
-                  className="studio-btn"
-                  onClick={() => setOpenMenu((m) => (m === 'preset' ? null : 'preset'))}
-                >
-                  Preset ▾
-                </button>
-                {openMenu === 'preset' && (
-                  <div className="studio-popover-anchor">
-                    {SMC_PRESETS.map((p) => (
-                      <button
-                        key={p.id}
-                        type="button"
-                        className="studio-menu-item"
-                        onClick={() => {
-                          engineRef.current?.updateDrawing(selectedDrawing.id, {
-                            fillColor: p.fillColor,
-                            fillOpacity: p.fillOpacity,
-                            borderColor: p.borderColor,
-                            lineWidth: p.lineWidth,
-                            lineStyle: p.lineStyle,
-                            showMidline: p.showMidline,
-                            label: p.label,
-                          });
-                          setOpenMenu(null);
-                        }}
-                      >
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                          <span style={{ width: 10, height: 10, borderRadius: 2, background: p.fillColor }} />
-                          {p.name}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <button
+                type="button"
+                data-popover-trigger="true"
+                className="studio-btn"
+                onClick={(e) => toggleMenu('preset', e.currentTarget)}
+              >
+                Preset <ChevronDown size={12} />
+              </button>
 
               <input
                 type="color"
@@ -1119,7 +966,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
               <select
                 value={selectedDrawing.lineStyle}
                 aria-label="Line style"
-                style={{ height: 24, fontSize: 11, border: '1px solid #e2e8f0', borderRadius: 4 }}
+                style={{ height: 24, fontSize: 11, border: '1px solid #cbd5e1', borderRadius: 4, background: '#ffffff', color: '#0f172a' }}
                 onChange={(e) =>
                   engineRef.current?.updateDrawing(selectedDrawing.id, { lineStyle: e.target.value as LineStyle })
                 }
@@ -1212,53 +1059,22 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
           )}
         </div>
 
-        {/* Optional Right Dock (for Delivery Suite & Backtest Lab) */}
+        {/* Optional Right Dock */}
         {rightDockSlot && <aside className="studio-right-dock">{rightDockSlot}</aside>}
       </div>
 
       {/* Alltra Bottom Bar (38px) */}
       <footer className="studio-bottom-bar">
         <div className="studio-bottom-left">
-          <div style={{ position: 'relative' }}>
-            <button
-              type="button"
-              className="studio-btn studio-num"
-              onClick={() => setOpenMenu((m) => (m === 'date' ? null : 'date'))}
-            >
-              <Calendar size={13} />
-              {sessionDate || 'Select Session'}
-            </button>
-            {openMenu === 'date' && (
-              <div className="studio-popover-anchor" style={{ top: 'auto', bottom: 34, minWidth: 260 }}>
-                <div style={{ fontWeight: 700, marginBottom: 6 }}>Session Date</div>
-                <input
-                  type="date"
-                  value={sessionDate}
-                  min={manifest?.dateRange.from}
-                  max={manifest?.dateRange.to}
-                  style={{ width: '100%', padding: '4px 6px', border: '1px solid #cbd5e1', borderRadius: 5, marginBottom: 8 }}
-                  onChange={(e) => {
-                    if (e.target.value) handleDateSelect(e.target.value);
-                  }}
-                />
-                {manifest && manifest.bookmarks.length > 0 && (
-                  <>
-                    <div style={{ fontSize: 11, color: '#64748b', marginBottom: 4 }}>High-Volatility NY Sessions</div>
-                    {manifest.bookmarks.slice(0, 6).map((b) => (
-                      <button
-                        key={b.dateIso}
-                        type="button"
-                        className="studio-menu-item studio-num"
-                        onClick={() => handleDateSelect(b.dateIso)}
-                      >
-                        <span>{b.label}</span>
-                      </button>
-                    ))}
-                  </>
-                )}
-              </div>
-            )}
-          </div>
+          <button
+            type="button"
+            data-popover-trigger="true"
+            className="studio-btn studio-num"
+            onClick={(e) => toggleMenu('date', e.currentTarget)}
+          >
+            <Calendar size={13} />
+            {sessionDate || 'Select Session'}
+          </button>
           {replayControlsSlot}
         </div>
 
@@ -1275,140 +1091,423 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
         </div>
       </footer>
 
-      {/* Right-Click Context Menu */}
-      {contextMenu && (
-        <div
-          className="studio-popover"
-          style={{ left: contextMenu.x, top: contextMenu.y, minWidth: 170 }}
-          onClick={(e) => e.stopPropagation()}
-        >
-          {contextMenu.drawingId ? (
-            <>
-              <button
-                type="button"
-                className="studio-menu-item"
-                onClick={() => {
-                  const d = drawings.find((x) => x.id === contextMenu.drawingId);
-                  if (d) {
-                    setEditingLabelId(d.id);
-                    setLabelDraft(d.label || '');
+      {/* Portaled Top-Layer Popovers & Modals (z-index: 9999) */}
+      {canPortal &&
+        openFlyout &&
+        (() => {
+          const grp = TOOL_GROUPS.find((g) => g.id === openFlyout.id);
+          if (!grp) return null;
+          const pos = clampPopoverPos(openFlyout.rect.right + 2, openFlyout.rect.top, 210);
+          return createPortal(
+            <div
+              className="studio-portal-popover"
+              style={{ left: pos.left, top: pos.top, minWidth: 205 }}
+              onMouseEnter={() => setOpenFlyout(openFlyout)}
+              onMouseLeave={() => setOpenFlyout(null)}
+            >
+              {grp.tools.map((t) => {
+                const TIcon = t.icon;
+                const isFav = favorites.includes(t.id);
+                return (
+                  <div
+                    key={t.id}
+                    className={`tool-flyout-row${activeTool === t.id ? ' is-active' : ''}`}
+                    onClick={() => selectTool(t.id, grp.id)}
+                  >
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                      <TIcon size={14} />
+                      <span>{t.label}</span>
+                    </span>
+                    <button
+                      type="button"
+                      className={`tool-flyout-star${isFav ? ' is-fav' : ''}`}
+                      title="Toggle favorite"
+                      onClick={(ev) => {
+                        ev.stopPropagation();
+                        toggleFavorite(t.id);
+                      }}
+                    >
+                      <Star size={12} fill={isFav ? 'currentColor' : 'none'} />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>,
+            document.body,
+          );
+        })()}
+
+      {canPortal &&
+        openMenu &&
+        createPortal(
+          (() => {
+            const width = openMenu.kind === 'date' || openMenu.kind === 'tree' ? 260 : 230;
+            const rawLeft =
+              openMenu.kind === 'tree' || openMenu.kind === 'settings'
+                ? openMenu.rect.right - width
+                : openMenu.rect.left;
+            const rawTop =
+              openMenu.kind === 'date' ? openMenu.rect.top - 240 : openMenu.rect.bottom + 4;
+            const pos = clampPopoverPos(rawLeft, rawTop, width);
+
+            return (
+              <div className="studio-portal-popover" style={{ left: pos.left, top: pos.top, width }}>
+                {openMenu.kind === 'style' &&
+                  (
+                    [
+                      ['candles', 'Solid Candles'],
+                      ['hollow', 'Hollow Candles'],
+                      ['line', 'Line'],
+                    ] as Array<[ChartStyle, string]>
+                  ).map(([s, lbl]) => (
+                    <button
+                      key={s}
+                      type="button"
+                      className="studio-menu-item"
+                      onClick={() => {
+                        setChartStyle(s);
+                        setOpenMenu(null);
+                      }}
+                    >
+                      <span>{lbl}</span>
+                      {chartStyle === s && <Check size={13} />}
+                    </button>
+                  ))}
+
+                {openMenu.kind === 'ind' &&
+                  (
+                    [
+                      ['volume', 'Volume Histogram'],
+                      ['killzones', 'NY AM Killzone (08:30-11:00 ET)'],
+                      ['pdhl', 'Session PDH / PDL'],
+                      ['swings', 'Swing High / Low (SH / SL)'],
+                    ] as Array<[keyof IndicatorState, string]>
+                  ).map(([k, lbl]) => (
+                    <button
+                      key={k}
+                      type="button"
+                      className="studio-menu-item"
+                      onClick={() => setIndicators((prev) => ({ ...prev, [k]: !prev[k] }))}
+                    >
+                      <span>{lbl}</span>
+                      {indicators[k] && <Check size={13} />}
+                    </button>
+                  ))}
+
+                {openMenu.kind === 'tree' && (
+                  <>
+                    <div style={{ fontWeight: 700, marginBottom: 6 }}>
+                      Object Tree ({drawings.length})
+                    </div>
+                    {drawings.length === 0 && (
+                      <div style={{ color: '#64748b', padding: '6px 0' }}>No drawings on chart.</div>
+                    )}
+                    {drawings.map((d) => (
+                      <div
+                        key={d.id}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: 6,
+                          padding: '4px 6px',
+                          borderRadius: 5,
+                          background: d.id === selectedId ? '#eff6ff' : 'transparent',
+                        }}
+                      >
+                        <button
+                          type="button"
+                          style={{
+                            border: 0,
+                            background: 'transparent',
+                            color: '#0f172a',
+                            textAlign: 'left',
+                            flex: 1,
+                            cursor: 'pointer',
+                            fontSize: 12,
+                          }}
+                          onClick={() => engineRef.current?.selectDrawing(d.id)}
+                        >
+                          {d.label || d.tool}
+                        </button>
+                        <button
+                          type="button"
+                          className="studio-icon-btn"
+                          onClick={() => engineRef.current?.updateDrawing(d.id, { hidden: !d.hidden }, false)}
+                        >
+                          {d.hidden ? <EyeOff size={12} /> : <Eye size={12} />}
+                        </button>
+                        <button
+                          type="button"
+                          className="studio-icon-btn"
+                          onClick={() => engineRef.current?.updateDrawing(d.id, { locked: !d.locked }, false)}
+                        >
+                          {d.locked ? <Lock size={12} /> : <Unlock size={12} />}
+                        </button>
+                        <button
+                          type="button"
+                          className="studio-icon-btn"
+                          onClick={() => engineRef.current?.deleteDrawing(d.id)}
+                        >
+                          <Trash2 size={12} />
+                        </button>
+                      </div>
+                    ))}
+                  </>
+                )}
+
+                {openMenu.kind === 'settings' && (
+                  <>
+                    {(
+                      [
+                        ['watermark', 'Symbol Watermark'],
+                        ['countdown', 'Bar Countdown'],
+                        ['hiloTags', 'Visible H / L Tags'],
+                      ] as Array<['watermark' | 'countdown' | 'hiloTags', string]>
+                    ).map(([k, lbl]) => (
+                      <button
+                        key={k}
+                        type="button"
+                        className="studio-menu-item"
+                        onClick={() => setSettings((s) => ({ ...s, [k]: !s[k] }))}
+                      >
+                        <span>{lbl}</span>
+                        {settings[k] && <Check size={13} />}
+                      </button>
+                    ))}
+                    <div style={{ borderTop: '1px solid #e2e8f0', margin: '6px 0', paddingTop: 6 }}>
+                      <div style={{ fontSize: 11, color: '#64748b', marginBottom: 4 }}>Timezone</div>
+                      <div style={{ display: 'flex', gap: 4 }}>
+                        {TZ_CYCLE.map((tzOpt) => (
+                          <button
+                            key={tzOpt}
+                            type="button"
+                            className="studio-tf-btn"
+                            aria-pressed={settings.tz === tzOpt}
+                            onClick={() => setSettings((s) => ({ ...s, tz: tzOpt }))}
+                          >
+                            {tzOpt}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {openMenu.kind === 'preset' &&
+                  selectedDrawing &&
+                  SMC_PRESETS.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      className="studio-menu-item"
+                      onClick={() => {
+                        engineRef.current?.updateDrawing(selectedDrawing.id, {
+                          fillColor: p.fillColor,
+                          fillOpacity: p.fillOpacity,
+                          borderColor: p.borderColor,
+                          lineWidth: p.lineWidth,
+                          lineStyle: p.lineStyle,
+                          showMidline: p.showMidline,
+                          label: p.label,
+                        });
+                        setOpenMenu(null);
+                      }}
+                    >
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                        <span style={{ width: 10, height: 10, borderRadius: 2, background: p.fillColor }} />
+                        {p.name}
+                      </span>
+                    </button>
+                  ))}
+
+                {openMenu.kind === 'date' && (
+                  <>
+                    <div style={{ fontWeight: 700, marginBottom: 6 }}>Session Date</div>
+                    <input
+                      type="date"
+                      value={sessionDate}
+                      min={manifest?.dateRange.from}
+                      max={manifest?.dateRange.to}
+                      style={{ width: '100%', padding: '4px 6px', border: '1px solid #cbd5e1', borderRadius: 5, marginBottom: 8 }}
+                      onChange={(e) => {
+                        if (e.target.value) handleDateSelect(e.target.value);
+                      }}
+                    />
+                    {manifest && manifest.bookmarks.length > 0 && (
+                      <>
+                        <div style={{ fontSize: 11, color: '#64748b', marginBottom: 4 }}>
+                          High-Volatility NY Sessions
+                        </div>
+                        {manifest.bookmarks.slice(0, 6).map((b) => (
+                          <button
+                            key={b.dateIso}
+                            type="button"
+                            className="studio-menu-item studio-num"
+                            onClick={() => handleDateSelect(b.dateIso)}
+                          >
+                            <span>{b.label}</span>
+                          </button>
+                        ))}
+                      </>
+                    )}
+                  </>
+                )}
+              </div>
+            );
+          })(),
+          document.body,
+        )}
+
+      {canPortal &&
+        contextMenu &&
+        createPortal(
+          <div
+            className="studio-portal-popover"
+            style={{
+              ...clampPopoverPos(contextMenu.clientX, contextMenu.clientY, 220),
+              minWidth: 200,
+            }}
+          >
+            {contextMenu.drawingId ? (
+              <>
+                <button
+                  type="button"
+                  className="studio-menu-item"
+                  onClick={() => {
+                    const d = drawings.find((x) => x.id === contextMenu.drawingId);
+                    if (d) {
+                      setEditingLabelId(d.id);
+                      setLabelDraft(d.label || '');
+                    }
+                    setContextMenu(null);
+                  }}
+                >
+                  Edit Label
+                </button>
+                <button
+                  type="button"
+                  className="studio-menu-item"
+                  onClick={() => {
+                    engineRef.current?.cloneDrawing(contextMenu.drawingId!);
+                    setContextMenu(null);
+                  }}
+                >
+                  Clone (Ctrl+D)
+                </button>
+                <button
+                  type="button"
+                  className="studio-menu-item"
+                  onClick={() => {
+                    engineRef.current?.deleteDrawing(contextMenu.drawingId!);
+                    setContextMenu(null);
+                  }}
+                >
+                  Delete (Del)
+                </button>
+              </>
+            ) : (
+              <>
+                {canvasContextMenuItems && (
+                  <>
+                    {canvasContextMenuItems(contextMenu, () => setContextMenu(null))}
+                    <div style={{ borderTop: '1px solid #e2e8f0', margin: '4px 0' }} />
+                  </>
+                )}
+                <button
+                  type="button"
+                  className="studio-menu-item"
+                  onClick={() => {
+                    engineRef.current?.fitContent();
+                    setContextMenu(null);
+                  }}
+                >
+                  Reset Chart Fit
+                </button>
+                <button
+                  type="button"
+                  className="studio-menu-item"
+                  onClick={() => {
+                    handleSnapshot();
+                    setContextMenu(null);
+                  }}
+                >
+                  Save PNG Snapshot
+                </button>
+              </>
+            )}
+          </div>,
+          document.body,
+        )}
+
+      {canPortal &&
+        editingLabelId &&
+        createPortal(
+          <div className="studio-modal-backdrop" onClick={() => setEditingLabelId(null)}>
+            <div className="studio-modal" onClick={(e) => e.stopPropagation()}>
+              <div style={{ fontWeight: 700, marginBottom: 8 }}>Drawing Label</div>
+              <input
+                type="text"
+                autoFocus
+                value={labelDraft}
+                placeholder="e.g. 5M BISI FVG / SSL Sweep"
+                style={{ width: '100%', padding: '7px 10px', border: '1px solid #cbd5e1', borderRadius: 6, marginBottom: 12 }}
+                onChange={(e) => setLabelDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    engineRef.current?.updateDrawing(editingLabelId, { label: labelDraft });
+                    setEditingLabelId(null);
                   }
-                  setContextMenu(null);
                 }}
-              >
-                Edit Label
-              </button>
-              <button
-                type="button"
-                className="studio-menu-item"
-                onClick={() => {
-                  engineRef.current?.cloneDrawing(contextMenu.drawingId!);
-                  setContextMenu(null);
-                }}
-              >
-                Clone (Ctrl+D)
-              </button>
-              <button
-                type="button"
-                className="studio-menu-item"
-                onClick={() => {
-                  engineRef.current?.deleteDrawing(contextMenu.drawingId!);
-                  setContextMenu(null);
-                }}
-              >
-                Delete (Del)
-              </button>
-            </>
-          ) : (
-            <>
-              <button
-                type="button"
-                className="studio-menu-item"
-                onClick={() => {
-                  engineRef.current?.fitContent();
-                  setContextMenu(null);
-                }}
-              >
-                Reset Chart Fit
-              </button>
-              <button
-                type="button"
-                className="studio-menu-item"
-                onClick={() => {
-                  handleSnapshot();
-                  setContextMenu(null);
-                }}
-              >
-                Save PNG Snapshot
-              </button>
-            </>
-          )}
-        </div>
-      )}
+              />
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+                <button type="button" className="studio-btn" onClick={() => setEditingLabelId(null)}>
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  className="studio-btn is-active"
+                  onClick={() => {
+                    engineRef.current?.updateDrawing(editingLabelId, { label: labelDraft });
+                    setEditingLabelId(null);
+                  }}
+                >
+                  Save Label
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
 
-      {/* Inline Label Editor Modal */}
-      {editingLabelId && (
-        <div className="studio-modal-backdrop" onClick={() => setEditingLabelId(null)}>
-          <div className="studio-modal" onClick={(e) => e.stopPropagation()}>
-            <div style={{ fontWeight: 700, marginBottom: 8 }}>Drawing Label</div>
-            <input
-              type="text"
-              autoFocus
-              value={labelDraft}
-              placeholder="e.g. 5M BISI FVG / SSL Sweep"
-              style={{ width: '100%', padding: '7px 10px', border: '1px solid #cbd5e1', borderRadius: 6, marginBottom: 12 }}
-              onChange={(e) => setLabelDraft(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  engineRef.current?.updateDrawing(editingLabelId, { label: labelDraft });
-                  setEditingLabelId(null);
-                }
-              }}
-            />
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-              <button type="button" className="studio-btn" onClick={() => setEditingLabelId(null)}>
-                Cancel
-              </button>
-              <button
-                type="button"
-                className="studio-btn is-active"
-                onClick={() => {
-                  engineRef.current?.updateDrawing(editingLabelId, { label: labelDraft });
-                  setEditingLabelId(null);
-                }}
-              >
-                Save Label
-              </button>
+      {canPortal &&
+        showShortcuts &&
+        createPortal(
+          <div className="studio-modal-backdrop" onClick={() => setShowShortcuts(false)}>
+            <div className="studio-modal" onClick={(e) => e.stopPropagation()}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+                <strong>Keyboard Shortcuts</strong>
+                <button type="button" className="studio-icon-btn" onClick={() => setShowShortcuts(false)}>
+                  <X size={15} />
+                </button>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '6px 12px', fontSize: 12.5 }}>
+                <span>Cursor / Cancel Drawing</span><kbd className="studio-num">Esc</kbd>
+                <span>Trend Line / Horizontal Line</span><kbd className="studio-num">Alt+T / Alt+H</kbd>
+                <span>Rectangle / Fib Retracement</span><kbd className="studio-num">Alt+R / Alt+F</kbd>
+                <span>Long / Short Position</span><kbd className="studio-num">Alt+L / Alt+S</kbd>
+                <span>Temporary Magnet Snap</span><kbd className="studio-num">Hold Shift</kbd>
+                <span>Temporary Pan</span><kbd className="studio-num">Hold Space</kbd>
+                <span>Keep Drawing Mode</span><kbd className="studio-num">K</kbd>
+                <span>Hide / Show All Drawings</span><kbd className="studio-num">E</kbd>
+                <span>Undo / Redo</span><kbd className="studio-num">Ctrl+Z / Ctrl+Shift+Z</kbd>
+                <span>Clone / Delete Selected</span><kbd className="studio-num">Ctrl+D / Del</kbd>
+                <span>Fullscreen Studio</span><kbd className="studio-num">Alt+Enter</kbd>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* Keyboard Shortcuts Modal */}
-      {showShortcuts && (
-        <div className="studio-modal-backdrop" onClick={() => setShowShortcuts(false)}>
-          <div className="studio-modal" onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-              <strong>Keyboard Shortcuts</strong>
-              <button type="button" className="studio-icon-btn" onClick={() => setShowShortcuts(false)}>
-                <X size={15} />
-              </button>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '6px 12px', fontSize: 12.5 }}>
-              <span>Cursor / Cancel Drawing</span><kbd className="studio-num">Esc</kbd>
-              <span>Trend Line / Horizontal Line</span><kbd className="studio-num">Alt+T / Alt+H</kbd>
-              <span>Rectangle / Fib Retracement</span><kbd className="studio-num">Alt+R / Alt+F</kbd>
-              <span>Temporary Magnet Snap</span><kbd className="studio-num">Hold Shift</kbd>
-              <span>Temporary Pan</span><kbd className="studio-num">Hold Space</kbd>
-              <span>Keep Drawing Mode</span><kbd className="studio-num">K</kbd>
-              <span>Hide / Show All Drawings</span><kbd className="studio-num">E</kbd>
-              <span>Undo / Redo</span><kbd className="studio-num">Ctrl+Z / Ctrl+Shift+Z</kbd>
-              <span>Clone / Delete Selected</span><kbd className="studio-num">Ctrl+D / Del</kbd>
-              <span>Fullscreen Studio</span><kbd className="studio-num">Alt+Enter</kbd>
-            </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 };

@@ -2,7 +2,8 @@ import { useTranslation } from '../i18n/TranslationProvider';
 import { useState } from 'react';
 import { advertisingAllowed, CONSENT_KEY, CONSENT_EVENT } from '../utils/consent';
 export function CookieConsentBanner({ onOpenPrivacyPolicy }: { onOpenPrivacyPolicy: () => void }) {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+  const ur = locale === 'ur';
   const [isOpen, setIsOpen] = useState(() => {
     try { return JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null')?.version !== 2; }
     catch { return true; }
@@ -20,8 +21,8 @@ export function CookieConsentBanner({ onOpenPrivacyPolicy }: { onOpenPrivacyPoli
       <aside aria-label={t("Privacy choices")} className="fixed bottom-0 inset-x-0 z-50 px-3 py-2 bg-surface/95 border-t border-ink/20 shadow-lg">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
           <p className="m-0">
-            {t("Study progress is saved locally. Advertising is optional.")}{' '}
-            <button className="underline" onClick={onOpenPrivacyPolicy}>{t("Privacy and cookie policy")}</button>
+            {ur ? 'مطالعے کی پیش رفت آپ کے براؤزر میں محفوظ رہتی ہے۔ اشتہارات اختیاری ہیں۔' : 'Study progress is saved locally. Advertising is optional.'}{' '}
+            <button className="underline" onClick={onOpenPrivacyPolicy}>{ur ? 'پرائیویسی اور کوکی پالیسی' : 'Privacy and cookie policy'}</button>
           </p>
           <div className="flex items-center gap-2">
             <button className="btn-predikt-secondary py-1 px-2.5 text-xs" onClick={() => save(false)}>{t("Continue without advertising")}</button>

@@ -157,6 +157,12 @@ export function PracticeLoopPage({ tool }: { tool: Exclude<PracticeTool, 'chartl
         <RoleLine tool={tool} />
         <LoopStrip tool={tool} />
       </header>
+      {mounted && (
+        <section id="practice-workspace" className="practice-workspace" style={{ marginBottom: 24 }}>
+          {renderWorkspace()}
+        </section>
+      )}
+      {!mounted && (
       <section className="practice-hero">
         <div>
           <h2>{page.tagline[n]}</h2>
@@ -190,6 +196,7 @@ export function PracticeLoopPage({ tool }: { tool: Exclude<PracticeTool, 'chartl
         </div>
         <PracticeIllustration tool={tool} />
       </section>
+      )}
       <section aria-labelledby="practice-chooser">
         <h2 id="practice-chooser">
           {T(
@@ -233,10 +240,12 @@ export function PracticeLoopPage({ tool }: { tool: Exclude<PracticeTool, 'chartl
             </div>
           ))}
         </div>
-        <section id="practice-workspace" className="practice-workspace">
-          <h3>{T('Interactive workspace', 'انٹرایکٹو ورک اسپیس')}</h3>
-          {renderWorkspace()}
-        </section>
+        {!mounted && (
+          <section id="practice-workspace" className="practice-workspace">
+            <h3>{T('Interactive workspace', 'انٹرایکٹو ورک اسپیس')}</h3>
+            {renderWorkspace()}
+          </section>
+        )}
       </section>
       <section>
         <h2>{T('How it works', 'یہ کیسے کام کرتا ہے')}</h2>

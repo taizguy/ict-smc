@@ -80,6 +80,8 @@ export interface ChartOverlay {
   color: string;
   fill?: string;
   dashed?: boolean;
+  opacity?: number;
+  showMidline?: boolean;
 }
 
 export interface PositionBracket {
@@ -90,6 +92,20 @@ export interface PositionBracket {
   targetPrice: number;
   entryEpoch?: number;
   label?: string;
+  pointValue?: number;
+  contracts?: number;
+  isPending?: boolean;
+  orderType?: 'LIMIT' | 'STOP' | 'MARKET';
+  draggable?: boolean;
+}
+
+export interface CanvasContextMenuPayload {
+  clientX: number;
+  clientY: number;
+  drawingId: string | null;
+  price: number;
+  barIndex: number;
+  epoch: number;
 }
 
 export interface SmcPreset {
@@ -192,9 +208,12 @@ export interface AlltraChartShellProps {
   onSelectBarCut?: (bar: OhlcvBar, index: number) => void;
   guideTitle?: string;
   guideContent?: ReactNode;
+  topBannerSlot?: ReactNode;
   headerMetricsSlot?: ReactNode;
   headerActionSlot?: ReactNode;
   replayControlsSlot?: ReactNode;
   rightDockSlot?: ReactNode;
   defaultHideDrawings?: boolean;
+  onBracketUpdated?: (id: string, patch: { entryPrice?: number; stopPrice?: number; targetPrice?: number }) => void;
+  canvasContextMenuItems?: (payload: CanvasContextMenuPayload, close: () => void) => ReactNode;
 }

@@ -245,32 +245,99 @@ function decodeBi5Day(decompressed: Buffer, dayStartEpoch: number): OhlcvTuple[]
   return bars;
 }
 
+function parseCsvTimestamp(rawTs: string): number {
+  const s = rawTs.trim();
+  if (!s) return NaN;
+  const numTs = Number(s);
+  if (Number.isFinite(numTs)) {
+    return numTs > 1e12 ? Math.floor(numTs / 1000) : Math.floor(numTs);
+  }
+  // Normalize naive "YYYY-MM-DD HH:MM(:SS)" strings to UTC ISO so host TZ never shifts candles
+  const isoSpace = s.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2})?)$/);
+  if (isoSpace) {
+    const ms = Date.parse(`${isoSpace[1]}T${isoSpace[2]}Z`);
+    return Number.isFinite(ms) ? Math.floor(ms / 1000) : NaN;
+  }
+  // Support "MM/DD/YYYY HH:MM(:SS)"
+  const usMatch = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})[ T](\d{1,2}:\d{2}(?::\d{2})?)$/);
+  if (usMatch) {
+    const iso = `${usMatch[3]}-${usMatch[1].padStart(2, '0')}-${usMatch[2].padStart(2, '0')}T${usMatch[4].padStart(5, '0')}Z`;
+    const ms = Date.parse(iso);
+    return Number.isFinite(ms) ? Math.floor(ms / 1000) : NaN;
+  }
+  const ms = Date.parse(s);
+  return Number.isFinite(ms) ? Math.floor(ms / 1000) : NaN;
+}
+
 function parseCsvFile(csvPath: string): OhlcvTuple[] {
-  const raw = fs.readFileSync(csvPath, 'utf8');
+  const raw = fs.readFileSync(csvPath, 'utf8').replace(/^\uFEFF/, '');
   const lines = raw.split(/\r?\n/);
   const bars: OhlcvTuple[] = [];
+  let delim: ',' | ';' | '\t' = ',';
+  let idxTs = 0;
+  let idxDate = -1;
+  let idxTime = -1;
+  let idxOpen = 1;
+  let idxHigh = 2;
+  let idxLow = 3;
+  let idxClose = 4;
+  let idxVol = 5;
+  let startRow = 0;
+  let skipped = 0;
+
+  // Detect header row & delimiter from first non-empty line
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
     if (!line) continue;
-    const cols = line.split(',').map((s) => s.trim());
-    if (i === 0 && /time|date/i.test(cols[0])) continue;
-    if (cols.length < 5) continue;
-    let epochSec: number;
-    const numTs = Number(cols[0]);
-    if (Number.isFinite(numTs)) {
-      epochSec = numTs > 1e12 ? Math.floor(numTs / 1000) : Math.floor(numTs);
-    } else {
-      const ms = Date.parse(cols[0]);
-      if (!Number.isFinite(ms)) continue;
-      epochSec = Math.floor(ms / 1000);
+    if (line.includes('\t')) delim = '\t';
+    else if (line.includes(';') && !line.includes(',')) delim = ';';
+    const cols = line.split(delim).map((c) => c.replace(/^["']|["']$/g, '').trim().toLowerCase());
+    if (cols.some((c) => /open|high|low|close|time|date|ts_event/.test(c))) {
+      startRow = i + 1;
+      const findCol = (names: string[]) => cols.findIndex((c) => names.includes(c));
+      const tsCandidate = findCol(['timestamp', 'datetime', 'time', 'ts_event', 'utc', 'date_time']);
+      const dateCol = findCol(['date', 'session_date']);
+      const timeCol = findCol(['time', 'bar_time']);
+      if (dateCol >= 0 && timeCol >= 0 && dateCol !== timeCol) {
+        idxDate = dateCol;
+        idxTime = timeCol;
+      } else if (tsCandidate >= 0) {
+        idxTs = tsCandidate;
+      } else if (dateCol >= 0) {
+        idxTs = dateCol;
+      }
+      const o = findCol(['open', 'o', 'open_price']);
+      const h = findCol(['high', 'h', 'high_price']);
+      const l = findCol(['low', 'l', 'low_price']);
+      const c = findCol(['close', 'c', 'close_price', 'last']);
+      const v = findCol(['volume', 'vol', 'v']);
+      if (o >= 0) idxOpen = o;
+      if (h >= 0) idxHigh = h;
+      if (l >= 0) idxLow = l;
+      if (c >= 0) idxClose = c;
+      idxVol = v;
     }
-    const o = roundPrice(Number(cols[1]));
-    const h = roundPrice(Number(cols[2]));
-    const l = roundPrice(Number(cols[3]));
-    const c = roundPrice(Number(cols[4]));
-    const v = cols[5] !== undefined ? roundVol(Number(cols[5])) : 0;
-    bars.push([epochSec, o, h, l, c, v]);
+    break;
   }
+
+  for (let i = startRow; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) continue;
+    const cols = line.split(delim).map((s) => s.replace(/^["']|["']$/g, '').trim());
+    const tsRaw = idxDate >= 0 && idxTime >= 0 ? `${cols[idxDate] ?? ''} ${cols[idxTime] ?? ''}` : (cols[idxTs] ?? '');
+    const epochSec = parseCsvTimestamp(tsRaw);
+    const o = roundPrice(Number(cols[idxOpen]));
+    const h = roundPrice(Number(cols[idxHigh]));
+    const l = roundPrice(Number(cols[idxLow]));
+    const c = roundPrice(Number(cols[idxClose]));
+    const v = idxVol >= 0 && cols[idxVol] !== undefined && cols[idxVol] !== '' ? roundVol(Number(cols[idxVol])) : 0;
+    if (!Number.isFinite(epochSec) || !Number.isFinite(o) || !Number.isFinite(h) || !Number.isFinite(l) || !Number.isFinite(c)) {
+      skipped += 1;
+      continue;
+    }
+    bars.push([epochSec, o, h, l, c, Number.isFinite(v) ? v : 0]);
+  }
+  console.log(`  Parsed ${bars.length.toLocaleString()} CSV rows (${skipped.toLocaleString()} malformed skipped).`);
   return bars;
 }
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Check, Clock, Copy, Layers, ShieldAlert, Sparkles } from 'lucide-react';
+import { BookOpen, Check, CheckCircle2, Clock, Copy, Layers, Play, RotateCcw, ShieldAlert, Sparkles } from 'lucide-react';
 import { useTranslation } from '../../i18n/TranslationProvider';
 import {
   loadNdxManifest,
@@ -58,7 +58,12 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
   const [tf, setTf] = useState<NdxTimeframe>('5m');
   const [sessionDate, setSessionDate] = useState<string>('');
   const [manifest, setManifest] = useState<NdxManifest | null>(null);
-  const [bars, setBars] = useState<OhlcvBar[]>([]);
+  const [allBars, setAllBars] = useState<OhlcvBar[]>([]);
+  const [revealed, setRevealed] = useState(false);
+  const [orPlotted, setOrPlotted] = useState(false);
+  const [oteProjected, setOteProjected] = useState(false);
+  const [dolEdited, setDolEdited] = useState(false);
+  const [activeStep, setActiveStep] = useState<1 | 2 | 3 | 4>(1);
   const [drawings, setDrawings] = useState<DrawingObject[]>([]);
   const [projectedOverlays, setProjectedOverlays] = useState<ChartOverlay[]>([]);
   const [nowEpoch, setNowEpoch] = useState<number>(() => Math.floor(Date.now() / 1000));
@@ -122,10 +127,12 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
   useEffect(() => {
     if (!sessionDate) return;
     let alive = true;
+    setRevealed(false);
+    setOrPlotted(false);
     loadNdxSession(sessionDate, tf)
       .then((loaded) => {
         if (!alive) return;
-        setBars(loaded);
+        setAllBars(loaded);
         if (loaded.length) {
           let hi = -Infinity;
           let lo = Infinity;
@@ -142,6 +149,28 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
       alive = false;
     };
   }, [sessionDate, tf]);
+
+  const isIntraday = tf === '1m' || tf === '5m' || tf === '15m';
+  const planCutoffIdx = useMemo(() => {
+    if (!allBars.length) return 0;
+    if (!isIntraday) return allBars.length;
+    const at1000 = allBars.findIndex((b) => getNyMinutesOfDay(b.time) >= 10 * 60);
+    if (at1000 >= 12) return at1000;
+    return Math.min(allBars.length, Math.max(15, Math.floor(allBars.length * 0.55)));
+  }, [allBars, isIntraday]);
+
+  const revealLimitIdx = useMemo(() => {
+    if (!allBars.length) return 0;
+    if (!isIntraday) return allBars.length;
+    const stepBars = tf === '1m' ? 120 : tf === '5m' ? 24 : 8;
+    return Math.min(allBars.length, planCutoffIdx + stepBars);
+  }, [allBars, isIntraday, tf, planCutoffIdx]);
+
+  const bars = useMemo(() => {
+    if (!allBars.length) return [];
+    if (!isIntraday) return allBars;
+    return allBars.slice(0, revealed ? revealLimitIdx : planCutoffIdx);
+  }, [allBars, isIntraday, revealed, revealLimitIdx, planCutoffIdx]);
 
   // Auto-sync OTE anchors to latest Fib drawing on canvas
   useEffect(() => {
@@ -284,6 +313,7 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
   };
 
   const projectOteRays = () => {
+    setOteProjected(true);
     setProjectedOverlays([
       { id: 'ote_62', kind: 'hline', price: oteCalc.ote62, label: `OTE 0.62 (${oteCalc.ote62.toFixed(2)})`, color: '#2563eb', dashed: true },
       { id: 'ote_705', kind: 'hline', price: oteCalc.ote705, label: `OTE 0.705 (${oteCalc.ote705.toFixed(2)})`, color: '#16a34a', dashed: false },
@@ -294,6 +324,7 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
 
   const projectOrRays = () => {
     if (!openingRange) return;
+    setOrPlotted(true);
     setProjectedOverlays([
       { id: 'or_hi', kind: 'hline', price: openingRange.high, label: `OR High (${openingRange.high.toFixed(2)})`, color: '#2563eb', dashed: false },
       { id: 'or_mid', kind: 'hline', price: openingRange.mid, label: `OR 50% (${openingRange.mid.toFixed(2)})`, color: '#64748b', dashed: true },
@@ -318,6 +349,135 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
       }),
     );
   };
+
+  const hasHline = drawings.some((d) => d.tool === 'hline');
+  const hasRect = drawings.some((d) => d.tool === 'rect' || d.tool === 'pdarray');
+  const hasFib = drawings.some((d) => d.tool === 'fib');
+
+  const step1Done = htfBias !== 'Neutral' && (hasHline || dolEdited);
+  const step2Done = orPlotted || hasRect;
+  const step3Done = hasFib || hasRect || oteProjected;
+
+  const revealOutcome = useMemo(() => {
+    if (!revealed || !isIntraday || revealLimitIdx <= planCutoffIdx) return null;
+    const futureBars = allBars.slice(planCutoffIdx, revealLimitIdx);
+    if (!futureBars.length) return null;
+    const zoneLo = Math.min(oteCalc.ote62, oteCalc.ote79);
+    const zoneHi = Math.max(oteCalc.ote62, oteCalc.ote79);
+    const zoneTapped = futureBars.some((b) => b.low <= zoneHi && b.high >= zoneLo);
+    const hlinePrice = [...drawings].reverse().find((d) => d.tool === 'hline')?.points[0]?.price;
+    const targetPrice = hlinePrice ?? oteCalc.tp1;
+    const dolReached = futureBars.some((b) => b.low <= targetPrice && b.high >= targetPrice);
+    return { zoneTapped, dolReached, targetLabel: hlinePrice !== undefined ? 'Marked DOL' : '1R Target' };
+  }, [revealed, isIntraday, revealLimitIdx, planCutoffIdx, allBars, oteCalc, drawings]);
+
+  const topBannerSlot = (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 8,
+        padding: '5px 12px',
+        background: '#f8fafc',
+        borderBottom: '1px solid #e2e8f0',
+        fontSize: 11.5,
+        color: '#0f172a',
+        flexWrap: 'wrap',
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+        <button
+          type="button"
+          className={`studio-btn${activeStep === 1 ? ' is-active' : ''}`}
+          style={{ height: 26, fontSize: 11, gap: 4 }}
+          onClick={() => {
+            setActiveStep(1);
+            setActiveMod('bias-profiles');
+          }}
+        >
+          {step1Done && <CheckCircle2 size={12} color="#16a34a" />}
+          <span>1. Bias &amp; DOL ({htfBias})</span>
+        </button>
+
+        <button
+          type="button"
+          className={`studio-btn${activeStep === 2 ? ' is-active' : ''}`}
+          style={{ height: 26, fontSize: 11, gap: 4 }}
+          onClick={() => {
+            setActiveStep(2);
+            setActiveMod('opening-range-gaps');
+            if (!isIntraday) setTf('5m');
+          }}
+        >
+          {step2Done && <CheckCircle2 size={12} color="#16a34a" />}
+          <span>2. Session &amp; OR</span>
+        </button>
+
+        {openingRange && (
+          <button
+            type="button"
+            className="studio-btn"
+            style={{ height: 26, fontSize: 11 }}
+            onClick={() => {
+              setActiveStep(2);
+              projectOrRays();
+            }}
+          >
+            Auto-Plot 09:30 OR
+          </button>
+        )}
+
+        <button
+          type="button"
+          className={`studio-btn${activeStep === 3 ? ' is-active' : ''}`}
+          style={{ height: 26, fontSize: 11, gap: 4 }}
+          onClick={() => {
+            setActiveStep(3);
+            setActiveMod('ote-calculator');
+          }}
+        >
+          {step3Done && <CheckCircle2 size={12} color="#16a34a" />}
+          <span className="studio-num">
+            3. OTE {oteCalc.ote705.toFixed(0)} · {oteCalc.contracts} {contractSym}
+          </span>
+        </button>
+      </div>
+
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        {revealOutcome && (
+          <span
+            className="studio-num"
+            style={{
+              padding: '2px 8px',
+              borderRadius: 999,
+              fontSize: 11,
+              fontWeight: 600,
+              background: revealOutcome.dolReached ? '#dcfce7' : '#fef3c7',
+              color: revealOutcome.dolReached ? '#166534' : '#92400e',
+            }}
+          >
+            {revealOutcome.zoneTapped ? 'Zone Tapped' : 'Zone Missed'} ·{' '}
+            {revealOutcome.dolReached ? `${revealOutcome.targetLabel} Reached` : `${revealOutcome.targetLabel} Unreached`}
+          </span>
+        )}
+        {isIntraday && allBars.length > planCutoffIdx && (
+          <button
+            type="button"
+            className={`studio-btn${revealed ? '' : ' is-active'}`}
+            style={{ height: 26, fontSize: 11 }}
+            onClick={() => {
+              setActiveStep(4);
+              setRevealed((v) => !v);
+            }}
+          >
+            {revealed ? <RotateCcw size={12} /> : <Play size={12} />}
+            {revealed ? 'Reset Plan View' : 'Reveal Next 2 Hours'}
+          </button>
+        )}
+      </div>
+    </div>
+  );
 
   const handleModeChange = (nextMode: StudioMode) => {
     if (nextMode === 'delivery') return;
@@ -353,7 +513,7 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
   const headerActionSlot = (
     <button type="button" className="studio-btn is-active" onClick={() => void handleCopySessionPlan()}>
       {copiedPlan ? <Check size={13} /> : <Copy size={13} />}
-      {copiedPlan ? 'Copied ✓' : 'Copy Session Plan'}
+      {copiedPlan ? 'Copied' : 'Copy Session Plan'}
     </button>
   );
 
@@ -561,7 +721,15 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
             </select>
           </label>
           <label style={{ fontSize: 11 }}>Draw on Liquidity (DOL)
-            <input type="text" value={dolTarget} onChange={(e) => setDolTarget(e.target.value)} style={{ width: '100%', padding: 5, border: '1px solid #cbd5e1', borderRadius: 5, background: '#ffffff' }} />
+            <input
+              type="text"
+              value={dolTarget}
+              onChange={(e) => {
+                setDolTarget(e.target.value);
+                setDolEdited(true);
+              }}
+              style={{ width: '100%', padding: 5, border: '1px solid #cbd5e1', borderRadius: 5, background: '#ffffff' }}
+            />
           </label>
           <label style={{ fontSize: 11 }}>Weekly Profile Template
             <select value={weeklyProfile} onChange={(e) => setWeeklyProfile(e.target.value)} style={{ width: '100%', padding: 5, border: '1px solid #cbd5e1', borderRadius: 5, background: '#ffffff' }}>
@@ -648,6 +816,7 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
       onDrawingDeleted={(id) => setDrawings((prev) => prev.filter((x) => x.id !== id))}
       guideTitle="Lesson Guide"
       guideContent={guideContent}
+      topBannerSlot={topBannerSlot}
       headerMetricsSlot={headerMetricsSlot}
       headerActionSlot={headerActionSlot}
       rightDockSlot={rightDockSlot}

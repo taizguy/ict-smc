@@ -3,6 +3,9 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   BookOpen,
+  CheckSquare,
+  ChevronDown,
+  ChevronRight,
   FastForward,
   Pause,
   Play,
@@ -10,7 +13,9 @@ import {
   Shield,
   Shuffle,
   SkipForward,
+  StepBack,
   StepForward,
+  Trash2,
 } from 'lucide-react';
 import { useTranslation } from '../../i18n/TranslationProvider';
 import {
@@ -29,11 +34,19 @@ import {
   type BacktestPlaybookId,
 } from '../../data/studioChart/backtestCurriculum';
 import { AlltraChartShell } from '../studioChart/AlltraChartShell';
-import type { DrawingObject, PositionBracket, StudioMode } from '../studioChart/types';
+import type {
+  CanvasContextMenuPayload,
+  DrawingObject,
+  PositionBracket,
+  StudioMode,
+} from '../studioChart/types';
 
 export interface BacktestLabWorkspaceProps {
   initialPresetSlug?: string;
 }
+
+type TradeQuality = 'A+' | 'B' | 'C';
+type MistakeTag = 'None' | 'Early Entry' | 'Chased' | 'Moved SL' | 'Overtraded';
 
 interface OpenTrade {
   id: string;
@@ -46,6 +59,21 @@ interface OpenTrade {
   targetPrice: number;
   entryEpoch: number;
   entryBarIdx: number;
+  maePts: number;
+  mfePts: number;
+}
+
+interface PendingOrder {
+  id: string;
+  direction: 'LONG' | 'SHORT';
+  orderType: 'LIMIT' | 'STOP';
+  playbookId: BacktestPlaybookId;
+  instrument: 'MNQ' | 'NQ';
+  contracts: number;
+  entryPrice: number;
+  stopPrice: number;
+  targetPrice: number;
+  createdEpoch: number;
 }
 
 interface ClosedTrade {
@@ -58,9 +86,27 @@ interface ClosedTrade {
   exitPrice: number;
   entryEpoch: number;
   entryBarIdx: number;
-  exitReason: 'TP' | 'SL' | 'Manual';
+  exitReason: 'TP' | 'SL' | 'Partial' | 'Manual';
   rMultiple: number;
   netPnl: number;
+  maeR?: number;
+  mfeR?: number;
+  quality?: TradeQuality;
+  mistake?: MistakeTag;
+}
+
+const JOURNAL_STORAGE_KEY = 'learnsmc_backtest_journal_v2';
+
+function loadSavedJournal(): ClosedTrade[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(JOURNAL_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as ClosedTrade[]) : [];
+  } catch {
+    return [];
+  }
 }
 
 const EVAL_START_BALANCE = 50000;
@@ -93,15 +139,31 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   const [stopPts, setStopPts] = useState<number>(20);
   const [rrRatio, setRrRatio] = useState<number>(2);
 
-  // Prop-firm account & journal state
+  // Prop-firm account, replay discipline & journal state
+  const [replayMode, setReplayMode] = useState<'free' | 'prop'>('prop');
+  const [oneTradePerSession, setOneTradePerSession] = useState<boolean>(false);
+  const [sessionOutcome, setSessionOutcome] = useState<{ kind: 'win' | 'loss'; pnl: number } | null>(null);
+  const [checklistOpen, setChecklistOpen] = useState<boolean>(false);
+  const [checklistState, setChecklistState] = useState<boolean[]>([false, false, false]);
+  const [pendingOrder, setPendingOrder] = useState<PendingOrder | null>(null);
   const [openTrade, setOpenTrade] = useState<OpenTrade | null>(null);
-  const [closedTrades, setClosedTrades] = useState<ClosedTrade[]>([]);
+  const [closedTrades, setClosedTrades] = useState<ClosedTrade[]>(() => loadSavedJournal());
   const [peakBalance, setPeakBalance] = useState<number>(EVAL_START_BALANCE);
   const [drawings, setDrawings] = useState<DrawingObject[]>([]);
 
   useEffect(() => {
     setPlaybookId(resolvePlaybookId(initialPresetSlug));
+    setChecklistState([false, false, false]);
   }, [initialPresetSlug]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      window.localStorage.setItem(JOURNAL_STORAGE_KEY, JSON.stringify(closedTrades.slice(0, 100)));
+    } catch {
+      // Ignore storage quota / private mode failures
+    }
+  }, [closedTrades]);
 
   useEffect(() => {
     let alive = true;
@@ -123,6 +185,9 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     let alive = true;
     setIsPlaying(false);
     setOpenTrade(null);
+    setPendingOrder(null);
+    setSessionOutcome(null);
+    setChecklistState([false, false, false]);
     loadNdxSession(sessionDate, tf)
       .then((bars) => {
         if (!alive) return;
@@ -174,22 +239,25 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   );
 
   const settleTrade = useCallback(
-    (trade: OpenTrade, exitPrice: number, reason: 'TP' | 'SL' | 'Manual') => {
+    (trade: OpenTrade, exitPrice: number, reason: 'TP' | 'SL' | 'Partial' | 'Manual', qtyOverride?: number) => {
       const sp = CONTRACT_SPECS[trade.instrument];
+      const qty = qtyOverride ?? trade.contracts;
       const ptsDiff =
         trade.direction === 'LONG' ? exitPrice - trade.entryPrice : trade.entryPrice - exitPrice;
-      const gross = ptsDiff * sp.pointValue * trade.contracts;
-      const fees = sp.rtFee * trade.contracts;
+      const gross = ptsDiff * sp.pointValue * qty;
+      const fees = sp.rtFee * qty;
       const net = Math.round((gross - fees) * 100) / 100;
       const riskDist = Math.max(0.25, Math.abs(trade.entryPrice - trade.stopPrice));
       const rMultiple = Math.round((ptsDiff / riskDist) * 100) / 100;
+      const maeR = Math.round((trade.maePts / riskDist) * 100) / 100;
+      const mfeR = Math.round((trade.mfePts / riskDist) * 100) / 100;
       setClosedTrades((prev) => [
         {
-          id: trade.id,
+          id: `${trade.id}_${reason}_${Date.now()}`,
           direction: trade.direction,
           playbookId: trade.playbookId,
           instrument: trade.instrument,
-          contracts: trade.contracts,
+          contracts: qty,
           entryPrice: trade.entryPrice,
           exitPrice,
           entryEpoch: trade.entryEpoch,
@@ -197,24 +265,74 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           exitReason: reason,
           rMultiple,
           netPnl: net,
+          maeR,
+          mfeR,
+          quality: 'A+',
+          mistake: 'None',
         },
         ...prev,
       ]);
-      setOpenTrade(null);
+      if (!qtyOverride || qtyOverride >= trade.contracts) {
+        setOpenTrade(null);
+        if (oneTradePerSession) {
+          setSessionOutcome({ kind: net > 0 ? 'win' : 'loss', pnl: net });
+        }
+      }
     },
-    [],
+    [oneTradePerSession],
   );
 
   const stepForward = useCallback(
     (steps: number) => {
       if (!allBars.length) return;
-      let active = openTrade;
+      let active: OpenTrade | null = openTrade ? { ...openTrade } : null;
+      let pending: PendingOrder | null = pendingOrder ? { ...pendingOrder } : null;
       let nextIdx = replayIdx;
       const limit = Math.min(allBars.length, replayIdx + steps);
 
       while (nextIdx < limit) {
         const bar = allBars[nextIdx];
+        if (!active && pending) {
+          const filled =
+            pending.orderType === 'LIMIT'
+              ? pending.direction === 'LONG'
+                ? bar.low <= pending.entryPrice
+                : bar.high >= pending.entryPrice
+              : pending.direction === 'LONG'
+                ? bar.high >= pending.entryPrice
+                : bar.low <= pending.entryPrice;
+          if (filled) {
+            active = {
+              id: pending.id,
+              direction: pending.direction,
+              playbookId: pending.playbookId,
+              instrument: pending.instrument,
+              contracts: pending.contracts,
+              entryPrice: pending.entryPrice,
+              stopPrice: pending.stopPrice,
+              targetPrice: pending.targetPrice,
+              entryEpoch: bar.time,
+              entryBarIdx: nextIdx + 1,
+              maePts: 0,
+              mfePts: 0,
+            };
+            pending = null;
+            setPendingOrder(null);
+            setOpenTrade(active);
+          }
+        }
         if (active) {
+          const adverse =
+            active.direction === 'LONG'
+              ? Math.max(0, active.entryPrice - bar.low)
+              : Math.max(0, bar.high - active.entryPrice);
+          const favorable =
+            active.direction === 'LONG'
+              ? Math.max(0, bar.high - active.entryPrice)
+              : Math.max(0, active.entryPrice - bar.low);
+          if (adverse > active.maePts) active.maePts = adverse;
+          if (favorable > active.mfePts) active.mfePts = favorable;
+
           if (active.direction === 'LONG') {
             if (bar.low <= active.stopPrice) {
               settleTrade(active, active.stopPrice, 'SL');
@@ -236,10 +354,11 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         nextIdx += 1;
       }
 
+      if (active) setOpenTrade(active);
       setReplayIdx(nextIdx);
       if (nextIdx >= allBars.length) setIsPlaying(false);
     },
-    [allBars, replayIdx, openTrade, settleTrade],
+    [allBars, replayIdx, openTrade, pendingOrder, settleTrade],
   );
 
   // Auto-play timer
@@ -267,11 +386,14 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  const sessionLocked = oneTradePerSession && sessionOutcome !== null;
+
   const openMarketOrder = (direction: 'LONG' | 'SHORT') => {
-    if (!currentBar || openTrade || wholeContracts <= 0) return;
+    if (!currentBar || openTrade || sessionLocked || wholeContracts <= 0) return;
     const entry = currentBar.close;
     const sl = direction === 'LONG' ? entry - stopPts : entry + stopPts;
     const tp = direction === 'LONG' ? entry + stopPts * rrRatio : entry - stopPts * rrRatio;
+    setPendingOrder(null);
     setOpenTrade({
       id: `trd_${Date.now()}`,
       direction,
@@ -283,11 +405,31 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       targetPrice: tp,
       entryEpoch: currentBar.time,
       entryBarIdx: visibleBars.length,
+      maePts: 0,
+      mfePts: 0,
+    });
+  };
+
+  const placePendingOrder = (direction: 'LONG' | 'SHORT', orderType: 'LIMIT' | 'STOP', entryPrice: number) => {
+    if (!currentBar || openTrade || sessionLocked || wholeContracts <= 0) return;
+    const sl = direction === 'LONG' ? entryPrice - stopPts : entryPrice + stopPts;
+    const tp = direction === 'LONG' ? entryPrice + stopPts * rrRatio : entryPrice - stopPts * rrRatio;
+    setPendingOrder({
+      id: `ord_${Date.now()}`,
+      direction,
+      orderType,
+      playbookId,
+      instrument,
+      contracts: wholeContracts,
+      entryPrice,
+      stopPrice: sl,
+      targetPrice: tp,
+      createdEpoch: currentBar.time,
     });
   };
 
   const handleExecuteDrawing = (d: DrawingObject) => {
-    if (!currentBar || openTrade || d.points.length < 2) return;
+    if (!currentBar || openTrade || sessionLocked || d.points.length < 2) return;
     const isLong = d.tool === 'longpos';
     const entry = currentBar.close;
     const rawSl = d.slPrice ?? d.points[1].price;
@@ -295,6 +437,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     const dist = Math.max(1, Math.abs(entry - rawSl));
     const perUnit = dist * spec.pointValue + spec.rtFee;
     const qty = Math.max(1, Math.floor(riskBudget / perUnit));
+    setPendingOrder(null);
     setOpenTrade({
       id: `trd_${Date.now()}`,
       direction: isLong ? 'LONG' : 'SHORT',
@@ -306,7 +449,34 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       targetPrice: isLong ? Math.max(rawTp, entry + 1) : Math.min(rawTp, entry - 1),
       entryEpoch: currentBar.time,
       entryBarIdx: visibleBars.length,
+      maePts: 0,
+      mfePts: 0,
     });
+  };
+
+  const handleBracketUpdated = (id: string, patch: { entryPrice?: number; stopPrice?: number; targetPrice?: number }) => {
+    if (openTrade && openTrade.id === id) {
+      setOpenTrade({
+        ...openTrade,
+        stopPrice: patch.stopPrice ?? openTrade.stopPrice,
+        targetPrice: patch.targetPrice ?? openTrade.targetPrice,
+      });
+    } else if (pendingOrder && pendingOrder.id === id) {
+      setPendingOrder({
+        ...pendingOrder,
+        entryPrice: patch.entryPrice ?? pendingOrder.entryPrice,
+        stopPrice: patch.stopPrice ?? pendingOrder.stopPrice,
+        targetPrice: patch.targetPrice ?? pendingOrder.targetPrice,
+      });
+    }
+  };
+
+  const handleTakePartial = () => {
+    if (!openTrade || !currentBar || openTrade.contracts < 2) return;
+    const half = Math.floor(openTrade.contracts / 2);
+    const remaining = openTrade.contracts - half;
+    settleTrade(openTrade, currentBar.close, 'Partial', half);
+    setOpenTrade((t) => (t ? { ...t, contracts: remaining, stopPrice: t.entryPrice } : null));
   };
 
   const jumpToNy0930 = () => {
@@ -359,19 +529,112 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     };
   }, [closedTrades, realizedPnl]);
 
-  const activeBrackets: PositionBracket[] = openTrade
-    ? [
-        {
-          id: openTrade.id,
-          direction: openTrade.direction,
-          entryPrice: openTrade.entryPrice,
-          stopPrice: openTrade.stopPrice,
-          targetPrice: openTrade.targetPrice,
-          entryEpoch: openTrade.entryEpoch,
-          label: `${openTrade.contracts} ${openTrade.instrument}`,
-        },
-      ]
-    : [];
+  const activeBrackets: PositionBracket[] = useMemo(() => {
+    const out: PositionBracket[] = [];
+    if (pendingOrder) {
+      out.push({
+        id: pendingOrder.id,
+        direction: pendingOrder.direction,
+        entryPrice: pendingOrder.entryPrice,
+        stopPrice: pendingOrder.stopPrice,
+        targetPrice: pendingOrder.targetPrice,
+        entryEpoch: pendingOrder.createdEpoch,
+        label: `${pendingOrder.contracts} ${pendingOrder.instrument}`,
+        pointValue: CONTRACT_SPECS[pendingOrder.instrument].pointValue,
+        contracts: pendingOrder.contracts,
+        isPending: true,
+        orderType: pendingOrder.orderType,
+        draggable: true,
+      });
+    }
+    if (openTrade) {
+      out.push({
+        id: openTrade.id,
+        direction: openTrade.direction,
+        entryPrice: openTrade.entryPrice,
+        stopPrice: openTrade.stopPrice,
+        targetPrice: openTrade.targetPrice,
+        entryEpoch: openTrade.entryEpoch,
+        label: `${openTrade.contracts} ${openTrade.instrument}`,
+        pointValue: CONTRACT_SPECS[openTrade.instrument].pointValue,
+        contracts: openTrade.contracts,
+        isPending: false,
+        draggable: true,
+      });
+    }
+    return out;
+  }, [pendingOrder, openTrade]);
+
+  const equityCurveSvg = useMemo(() => {
+    if (closedTrades.length < 1) return null;
+    const chronological = [...closedTrades].reverse();
+    const pts: number[] = [EVAL_START_BALANCE];
+    let cur = EVAL_START_BALANCE;
+    for (const t of chronological) {
+      cur += t.netPnl;
+      pts.push(cur);
+    }
+    const minV = Math.min(...pts);
+    const maxV = Math.max(...pts);
+    const span = Math.max(100, maxV - minV);
+    const w = 240;
+    const h = 44;
+    const pathD = pts
+      .map((v, i) => {
+        const x = (i / (pts.length - 1)) * (w - 8) + 4;
+        const y = h - 4 - ((v - minV) / span) * (h - 8);
+        return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+      })
+      .join(' ');
+    const lastColor = cur >= EVAL_START_BALANCE ? '#16a34a' : '#dc2626';
+    return { w, h, pathD, lastColor };
+  }, [closedTrades]);
+
+  const canvasContextMenuItems = (payload: CanvasContextMenuPayload, close: () => void) => {
+    if (!currentBar) return null;
+    const belowClose = payload.price < currentBar.close;
+    return (
+      <>
+        {!openTrade && !sessionLocked && wholeContracts > 0 && (
+          <>
+            <button
+              type="button"
+              className="studio-menu-item studio-num"
+              onClick={() => {
+                placePendingOrder('LONG', belowClose ? 'LIMIT' : 'STOP', payload.price);
+                close();
+              }}
+            >
+              Place {belowClose ? 'Buy Limit' : 'Buy Stop'} @ {payload.price.toFixed(2)}
+            </button>
+            <button
+              type="button"
+              className="studio-menu-item studio-num"
+              onClick={() => {
+                placePendingOrder('SHORT', belowClose ? 'STOP' : 'LIMIT', payload.price);
+                close();
+              }}
+            >
+              Place {belowClose ? 'Sell Stop' : 'Sell Limit'} @ {payload.price.toFixed(2)}
+            </button>
+          </>
+        )}
+        {replayMode === 'free' && (
+          <button
+            type="button"
+            className="studio-menu-item"
+            onClick={() => {
+              setIsPlaying(false);
+              setReplayIdx(Math.max(15, payload.barIndex + 1));
+              close();
+            }}
+          >
+            Replay from this candle
+          </button>
+        )}
+      </>
+    );
+  };
 
   const activeGuide = useMemo(() => getPlaybookGuide(playbookId), [playbookId]);
 
@@ -427,19 +690,34 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       <button
         type="button"
         className={`studio-btn${selectBarCutMode ? ' is-active' : ''}`}
+        disabled={replayMode === 'prop'}
         onClick={() => setSelectBarCutMode((v) => !v)}
-        title="Click any bar on chart to cut replay start"
+        title={replayMode === 'prop' ? 'Disabled in $50k Prop Eval mode' : 'Click any bar on chart to cut replay start'}
       >
         <Scissors size={12} />
         Select bar
       </button>
+      {replayMode === 'free' && (
+        <button
+          type="button"
+          className="studio-btn"
+          onClick={() => {
+            setIsPlaying(false);
+            setReplayIdx((idx) => Math.max(15, idx - 1));
+          }}
+          title="Rewind -1 candle (Free Replay)"
+        >
+          <StepBack size={12} />
+        </button>
+      )}
       <input
         type="range"
         min={15}
         max={Math.max(15, allBars.length)}
         value={replayIdx}
+        disabled={replayMode === 'prop'}
         aria-label="Replay bar position"
-        style={{ width: 95 }}
+        style={{ width: 90 }}
         onChange={(e) => {
           setIsPlaying(false);
           setReplayIdx(Number(e.target.value));
@@ -478,6 +756,107 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
   const rightDockSlot = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 12 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
+        <div style={{ display: 'flex', gap: 3 }}>
+          <button
+            type="button"
+            className={`studio-btn${replayMode === 'free' ? ' is-active' : ''}`}
+            style={{ fontSize: 10.5, height: 24, padding: '0 6px' }}
+            onClick={() => setReplayMode('free')}
+          >
+            Free Replay
+          </button>
+          <button
+            type="button"
+            className={`studio-btn${replayMode === 'prop' ? ' is-active' : ''}`}
+            style={{ fontSize: 10.5, height: 24, padding: '0 6px' }}
+            onClick={() => setReplayMode('prop')}
+          >
+            $50k Prop Eval
+          </button>
+        </div>
+        <button
+          type="button"
+          className={`studio-btn${oneTradePerSession ? ' is-active' : ''}`}
+          style={{ fontSize: 10.5, height: 24, padding: '0 6px' }}
+          onClick={() => setOneTradePerSession((v) => !v)}
+          title="Enforce 1 trade per session discipline"
+        >
+          1 Trade/Sess
+        </button>
+      </div>
+
+      <div style={{ border: '1px solid #e2e8f0', borderRadius: 6, background: '#ffffff', overflow: 'hidden' }}>
+        <button
+          type="button"
+          onClick={() => setChecklistOpen((v) => !v)}
+          style={{
+            width: '100%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '5px 8px',
+            background: '#f8fafc',
+            border: 0,
+            color: '#0f172a',
+            fontSize: 11,
+            fontWeight: 700,
+            cursor: 'pointer',
+          }}
+        >
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <CheckSquare size={12} /> Pre-Trade Checklist ({checklistState.filter(Boolean).length}/3)
+          </span>
+          {checklistOpen ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
+        </button>
+        {checklistOpen && (
+          <div style={{ padding: '6px 8px', display: 'flex', flexDirection: 'column', gap: 5 }}>
+            {activeGuide.entryProtocol.slice(0, 3).map((step, i) => (
+              <label key={step} style={{ display: 'flex', alignItems: 'flex-start', gap: 6, fontSize: 11, color: '#334155', cursor: 'pointer' }}>
+                <input
+                  type="checkbox"
+                  checked={Boolean(checklistState[i])}
+                  onChange={(e) =>
+                    setChecklistState((prev) => prev.map((v, idx) => (idx === i ? e.target.checked : v)))
+                  }
+                />
+                <span>{step}</span>
+              </label>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {sessionOutcome && (
+        <div
+          style={{
+            padding: '6px 8px',
+            borderRadius: 6,
+            fontSize: 11,
+            background: sessionOutcome.kind === 'win' ? '#dcfce7' : '#fef3c7',
+            color: sessionOutcome.kind === 'win' ? '#166534' : '#92400e',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 6,
+          }}
+        >
+          <span>
+            {sessionOutcome.kind === 'win'
+              ? `Session Complete (+$${sessionOutcome.pnl.toFixed(0)})`
+              : 'Session Stop Hit — Tag mistake & advance'}
+          </span>
+          <button
+            type="button"
+            className="studio-btn"
+            style={{ height: 22, fontSize: 10.5 }}
+            onClick={() => void handleNextSession()}
+          >
+            Next 09:30
+          </button>
+        </div>
+      )}
+
       <div style={{ fontWeight: 700, fontSize: 13, color: '#0f172a' }}>Execution Ticket</div>
 
       <div style={{ display: 'flex', gap: 4 }}>
@@ -512,47 +891,69 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       </div>
 
       {!openTrade ? (
-        <div style={{ display: 'flex', gap: 6 }}>
-          <button
-            type="button"
-            className="studio-btn"
-            disabled={!currentBar || wholeContracts <= 0}
-            style={{ flex: 1, justifyContent: 'center', background: '#16a34a', color: '#ffffff', borderColor: '#16a34a' }}
-            onClick={() => openMarketOrder('LONG')}
-          >
-            <ArrowUpRight size={14} /> Buy Market
-          </button>
-          <button
-            type="button"
-            className="studio-btn"
-            disabled={!currentBar || wholeContracts <= 0}
-            style={{ flex: 1, justifyContent: 'center', background: '#111827', color: '#ffffff', borderColor: '#111827' }}
-            onClick={() => openMarketOrder('SHORT')}
-          >
-            <ArrowDownRight size={14} /> Sell Market
-          </button>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div style={{ display: 'flex', gap: 6 }}>
+            <button
+              type="button"
+              className="studio-btn"
+              disabled={!currentBar || wholeContracts <= 0 || sessionLocked}
+              style={{ flex: 1, justifyContent: 'center', background: '#16a34a', color: '#ffffff', borderColor: '#16a34a' }}
+              onClick={() => openMarketOrder('LONG')}
+            >
+              <ArrowUpRight size={14} /> Buy Market
+            </button>
+            <button
+              type="button"
+              className="studio-btn"
+              disabled={!currentBar || wholeContracts <= 0 || sessionLocked}
+              style={{ flex: 1, justifyContent: 'center', background: '#111827', color: '#ffffff', borderColor: '#111827' }}
+              onClick={() => openMarketOrder('SHORT')}
+            >
+              <ArrowDownRight size={14} /> Sell Market
+            </button>
+          </div>
+          {pendingOrder && (
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '5px 8px', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: 5, fontSize: 11 }}>
+              <span className="studio-num">
+                {pendingOrder.direction} {pendingOrder.orderType} @ {pendingOrder.entryPrice.toFixed(2)}
+              </span>
+              <button type="button" className="studio-btn" style={{ height: 22, fontSize: 10.5 }} onClick={() => setPendingOrder(null)}>
+                Cancel
+              </button>
+            </div>
+          )}
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: 8, background: '#ffffff', border: '1px solid #bfdbfe', borderRadius: 6 }}>
           <div className="studio-num" style={{ fontWeight: 700 }}>
             OPEN {openTrade.direction} · {openTrade.contracts} {openTrade.instrument} @ {openTrade.entryPrice.toFixed(2)}
           </div>
-          <div style={{ display: 'flex', gap: 6 }}>
+          <div style={{ display: 'flex', gap: 4 }}>
             <button
               type="button"
               className="studio-btn"
-              style={{ flex: 1, justifyContent: 'center' }}
+              style={{ flex: 1, justifyContent: 'center', fontSize: 11 }}
               onClick={() => setOpenTrade((t) => (t ? { ...t, stopPrice: t.entryPrice } : null))}
             >
-              <Shield size={12} /> Move SL to BE
+              <Shield size={12} /> BE
             </button>
+            {openTrade.contracts >= 2 && (
+              <button
+                type="button"
+                className="studio-btn"
+                style={{ flex: 1, justifyContent: 'center', fontSize: 11 }}
+                onClick={handleTakePartial}
+              >
+                50% Partial
+              </button>
+            )}
             <button
               type="button"
               className="studio-btn"
-              style={{ flex: 1, justifyContent: 'center' }}
+              style={{ flex: 1, justifyContent: 'center', fontSize: 11 }}
               onClick={() => currentBar && settleTrade(openTrade, currentBar.close, 'Manual')}
             >
-              Close Position
+              Close
             </button>
           </div>
         </div>
@@ -580,40 +981,120 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         </div>
       </div>
 
-      <div style={{ fontWeight: 700, fontSize: 12.5 }}>Execution Log ({closedTrades.length})</div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 4, maxHeight: 170, overflowY: 'auto' }}>
+      {equityCurveSvg && (
+        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 5, padding: 6 }}>
+          <div style={{ fontSize: 10, color: '#64748b', marginBottom: 2 }}>Equity Curve ($50k Base)</div>
+          <svg width="100%" height={equityCurveSvg.h} viewBox={`0 0 ${equityCurveSvg.w} ${equityCurveSvg.h}`} preserveAspectRatio="none">
+            <path d={equityCurveSvg.pathD} fill="none" stroke={equityCurveSvg.lastColor} strokeWidth="1.75" />
+          </svg>
+        </div>
+      )}
+
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ fontWeight: 700, fontSize: 12.5 }}>Execution Log ({closedTrades.length})</div>
+        {closedTrades.length > 0 && (
+          <button
+            type="button"
+            className="studio-btn"
+            style={{ height: 22, fontSize: 10.5 }}
+            onClick={() => setClosedTrades([])}
+          >
+            <Trash2 size={11} /> Clear
+          </button>
+        )}
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 220, overflowY: 'auto' }}>
         {closedTrades.length === 0 && (
           <div style={{ color: '#64748b', fontSize: 11.5 }}>
-            Draw a Long/Short Position (Alt+L / Alt+S) &amp; click Execute, or use Buy/Sell Market.
+            Right-click chart for Limit/Stop orders, draw a Position (Alt+L / Alt+S), or use Buy/Sell Market.
           </div>
         )}
-        {closedTrades.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            className="studio-num"
-            onClick={() => {
-              setIsPlaying(false);
-              setReplayIdx(Math.min(allBars.length, Math.max(15, t.entryBarIdx)));
-            }}
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              padding: '5px 7px',
-              background: '#ffffff',
-              border: '1px solid #e2e8f0',
-              borderRadius: 5,
-              cursor: 'pointer',
-              fontSize: 11,
-              textAlign: 'left',
-            }}
-          >
-            <span>{t.direction} · {t.exitReason} ({t.rMultiple >= 0 ? '+' : ''}{t.rMultiple.toFixed(2)}R)</span>
-            <strong style={{ color: t.netPnl >= 0 ? '#16a34a' : '#dc2626' }}>
-              {t.netPnl >= 0 ? '+' : ''}${t.netPnl.toFixed(2)}
-            </strong>
-          </button>
-        ))}
+        {closedTrades.map((t) => {
+          const maeVal = t.maeR ?? 0;
+          const mfeVal = t.mfeR ?? 0;
+          const totalExc = Math.max(0.5, maeVal + mfeVal);
+          return (
+            <div
+              key={t.id}
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 4,
+                padding: '6px 7px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                borderRadius: 5,
+                fontSize: 11,
+              }}
+            >
+              <button
+                type="button"
+                className="studio-num"
+                onClick={() => {
+                  setIsPlaying(false);
+                  setReplayIdx(Math.min(allBars.length, Math.max(15, t.entryBarIdx)));
+                }}
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  background: 'transparent',
+                  border: 0,
+                  padding: 0,
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                  color: '#0f172a',
+                }}
+              >
+                <span>{t.direction} · {t.exitReason} ({t.rMultiple >= 0 ? '+' : ''}{t.rMultiple.toFixed(2)}R)</span>
+                <strong style={{ color: t.netPnl >= 0 ? '#16a34a' : '#dc2626' }}>
+                  {t.netPnl >= 0 ? '+' : ''}${t.netPnl.toFixed(2)}
+                </strong>
+              </button>
+
+              <div className="studio-num" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 10, color: '#64748b' }}>
+                <span>MAE -{maeVal.toFixed(1)}R</span>
+                <div style={{ flex: 1, height: 5, background: '#f1f5f9', borderRadius: 3, overflow: 'hidden', display: 'flex' }}>
+                  <div style={{ width: `${(maeVal / totalExc) * 100}%`, background: '#dc2626' }} />
+                  <div style={{ width: `${(mfeVal / totalExc) * 100}%`, background: '#16a34a' }} />
+                </div>
+                <span>MFE +{mfeVal.toFixed(1)}R</span>
+              </div>
+
+              <div style={{ display: 'flex', gap: 4 }}>
+                <select
+                  aria-label="Setup quality"
+                  value={t.quality ?? 'A+'}
+                  onChange={(e) =>
+                    setClosedTrades((prev) =>
+                      prev.map((x) => (x.id === t.id ? { ...x, quality: e.target.value as TradeQuality } : x)),
+                    )
+                  }
+                  style={{ flex: 1, fontSize: 10.5, padding: '2px 4px', borderRadius: 4 }}
+                >
+                  <option value="A+">Quality: A+</option>
+                  <option value="B">Quality: B</option>
+                  <option value="C">Quality: C</option>
+                </select>
+                <select
+                  aria-label="Mistake tag"
+                  value={t.mistake ?? 'None'}
+                  onChange={(e) =>
+                    setClosedTrades((prev) =>
+                      prev.map((x) => (x.id === t.id ? { ...x, mistake: e.target.value as MistakeTag } : x)),
+                    )
+                  }
+                  style={{ flex: 1.5, fontSize: 10.5, padding: '2px 4px', borderRadius: 4 }}
+                >
+                  <option value="None">Mistake: None</option>
+                  <option value="Early Entry">Early Entry</option>
+                  <option value="Chased">Chased</option>
+                  <option value="Moved SL">Moved SL</option>
+                  <option value="Overtraded">Overtraded</option>
+                </select>
+              </div>
+            </div>
+          );
+        })}
       </div>
 
       <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: 8 }}>
@@ -693,6 +1174,8 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       onSessionDateChange={setSessionDate}
       bars={visibleBars}
       brackets={activeBrackets}
+      onBracketUpdated={handleBracketUpdated}
+      canvasContextMenuItems={canvasContextMenuItems}
       drawings={drawings}
       onDrawingCreated={(d) => setDrawings((prev) => [...prev, d])}
       onDrawingUpdated={(d) => setDrawings((prev) => prev.map((x) => (x.id === d.id ? d : x)))}

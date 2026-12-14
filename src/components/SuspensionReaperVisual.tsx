@@ -405,7 +405,7 @@ export function SuspensionReaperVisual({
 
         <div className="sr-grid-2">
           <div className="sr-svg-wrap">
-            <svg viewBox="0 0 540 230" className="sr-svg" role="img" aria-label={t('Suspension Block OHLC coordinate inspection chart')}>
+            <svg viewBox="0 0 620 230" className="sr-svg" role="img" aria-label={t('Suspension Block OHLC coordinate inspection chart')}>
               <rect x={16} y={14} width={410} height={202} rx={8} fill="var(--sr-surface-alt)" stroke="var(--sr-border)" />
 
               {suspAnalysis.hasLowerBodyGap && (
@@ -552,7 +552,7 @@ export function SuspensionReaperVisual({
 
         <div className="sr-grid-2">
           <div className="sr-svg-wrap">
-            <svg viewBox="0 0 540 226" className="sr-svg" role="img" aria-label={t('Step-by-step Reaper FVG nested overlap sequence')}>
+            <svg viewBox="0 0 620 226" className="sr-svg" role="img" aria-label={t('Step-by-step Reaper FVG nested overlap sequence')}>
               <rect x={16} y={12} width={410} height={198} rx={8} fill="var(--sr-surface-alt)" stroke="var(--sr-border)" />
 
               {/* Bullish FVG1 / IFVG1 */}

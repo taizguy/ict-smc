@@ -85,7 +85,7 @@ export const InverseFvgContent: React.FC<{ staticOnly?: boolean }> = ({ staticOn
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="ifvg-table-wrap">
+        <div key={idx} className="fvg-table-scroll ifvg-table-wrap">
           <table className="ifvg-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

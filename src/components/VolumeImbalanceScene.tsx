@@ -17,6 +17,7 @@ export const VolumeImbalanceScene: React.FC<{ staticOnly?: boolean }> = ({ stati
   const [resetTick, setResetTick] = useState(0);
   const scenarioRef = useRef(scenario);
   const playingRef = useRef(playing);
+  const stepRef = useRef(0);
   scenarioRef.current = scenario;
   playingRef.current = playing;
 
@@ -107,7 +108,7 @@ export const VolumeImbalanceScene: React.FC<{ staticOnly?: boolean }> = ({ stati
 
       const tick = () => {
         if (disposed) return;
-        if (playingRef.current) tClock += 0.016;
+        if (playingRef.current) tClock += 0.016; else if (stepRef.current > 0) { tClock += 0.45 * stepRef.current; stepRef.current = 0; }
         const pulse = Math.sin(tClock * 1.4) * 0.06;
         const mode = scenarioRef.current;
 
@@ -196,6 +197,7 @@ export const VolumeImbalanceScene: React.FC<{ staticOnly?: boolean }> = ({ stati
               <Play size={13} aria-hidden="true" />
               <span>{t(playing ? 'Pause' : 'Play')}</span>
             </button>
+            <button type="button" className="vi-btn" onClick={() => { setPlaying(false); stepRef.current += 1; }}><span>{t('Step')}</span></button>
             <button type="button" className="vi-btn" onClick={() => setResetTick((v) => v + 1)}>
               <RotateCcw size={13} aria-hidden="true" />
               <span>{t('Reset')}</span>

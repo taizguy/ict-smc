@@ -9,6 +9,7 @@ import { loadLegacyChapterSupport } from './components/legacyChapterSupport';
 import { PageReady } from './components/PageReady';
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { AdsenseLoader } from './components/AdsenseLoader';
+import { AnalyticsLoader } from './components/AnalyticsLoader';
 import { Header, MainTabType } from './components/Header';
 
 import {
@@ -675,6 +676,7 @@ export const App: React.FC = () => {
       </Suspense>}
 
       <AdsenseLoader />
+      <AnalyticsLoader />
 
       {/* Cookie & Privacy Consent Banner (GDPR, UK & AdSense Ready) */}
       <CookieConsentBanner

@@ -246,7 +246,7 @@ export const OrderBlockLessonContent: React.FC<{ staticOnly?: boolean }> = ({ st
             )}
 
             {sec.table && (
-              <div className="ob-table-wrap">
+              <div className="fvg-table-scroll ob-table-wrap">
                 <table className="ob-table">
                   <caption>{t(sec.table.caption)}</caption>
                   <thead>
@@ -300,7 +300,7 @@ export const OrderBlockLessonContent: React.FC<{ staticOnly?: boolean }> = ({ st
             )}
 
             {sec.glossaryTerms && (
-              <div className="ob-table-wrap">
+              <div className="fvg-table-scroll ob-table-wrap">
                 <table className="ob-table">
                   <caption>{t('24 Order Block, CISD & Mitigation Definitions')}</caption>
                   <thead>

@@ -242,7 +242,7 @@ export const BreadButterLessonContent: React.FC<{ staticOnly?: boolean }> = ({ s
             )}
 
             {sec.table && (
-              <div className="bb70-table-wrap">
+              <div className="fvg-table-scroll bb70-table-wrap">
                 <table className="bb70-table">
                   <caption>{t(sec.table.caption)}</caption>
                   <thead>

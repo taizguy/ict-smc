@@ -108,7 +108,7 @@ export const SmallAccountsContent: React.FC<{ staticOnly?: boolean }> = ({ stati
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="sa-table-wrap">
+        <div key={idx} className="fvg-table-scroll sa-table-wrap">
           <table className="sa-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

@@ -130,7 +130,7 @@ export const StopPlacementContent: React.FC<{ staticOnly?: boolean }> = ({ stati
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="spi-table-wrap">
+        <div key={idx} className="fvg-table-scroll spi-table-wrap">
           <table className="spi-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

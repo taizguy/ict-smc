@@ -205,8 +205,8 @@ export const PdArraysComparedEvolutionDiagram: React.FC = () => {
         <polygon points="518,56 528,61 518,66" fill="var(--pac-ink)" />
 
         <rect x="534" y="24" width="202" height="74" rx="9" fill="var(--pac-amber-bg)" stroke="var(--pac-amber)" />
-        <text x="635" y="52" textAnchor="middle" fill="var(--pac-ink)" fontSize="12" fontWeight="700">{t('Bullish Breaker Block')}</text>
-        <text x="635" y="76" textAnchor="middle" fill="var(--pac-amber)" fontSize="11" fontWeight="600">{t('Retested from above as support')}</text>
+        <text x="635" y="52" textAnchor="middle" fill="var(--pac-ink)" fontSize="10.5" fontWeight="700">{t('Bullish Breaker Block')}</text>
+        <text x="635" y="76" textAnchor="middle" fill="var(--pac-amber)" fontSize="10" fontWeight="600">{t('Retested from above as support')}</text>
 
         {/* Row 2: FVG -> IFVG */}
         <rect x="24" y="124" width="212" height="74" rx="9" fill="var(--pac-indigo-bg)" stroke="var(--pac-indigo)" />
@@ -276,7 +276,7 @@ export const PdArraysComparedOverlapDiagram: React.FC = () => {
           {t('Width 0.45 | Mid 100.575')}
         </text>
 
-        <text x="410" y="192" textAnchor="middle" fill="var(--pac-muted)" fontSize="11">
+        <text x="380" y="192" textAnchor="middle" fill="var(--pac-muted)" fontSize="9.5">
           {t('Synthetic example: Intersection = [max(lowA, lowB), min(highA, highB)]. Refines entry band; never doubles independent probability.')}
         </text>
       </svg>

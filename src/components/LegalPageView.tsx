@@ -38,6 +38,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
   const isPlainLeftClick = (e: React.MouseEvent) => !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && e.button === 0;
   const [copiedAdsTxt, setCopiedAdsTxt] = useState(false);
   const [contactSubmitted, setContactSubmitted] = useState(false);
+  const [contactError, setContactError] = useState<string | null>(null);
   const [contactForm, setContactForm] = useState({
     name: '',
     email: '',
@@ -57,8 +58,27 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!contactForm.email || !contactForm.message) return;
-    const body = `Name: ${contactForm.name}\nReply email: ${contactForm.email}\n\n${contactForm.message}`;
+    const name = contactForm.name.trim();
+    const email = contactForm.email.trim();
+    const message = contactForm.message.trim();
+    if (!name) {
+      setContactError('Please enter your name.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setContactError('Please enter a valid email address.');
+      return;
+    }
+    if (!message) {
+      setContactError('Please enter your message.');
+      return;
+    }
+    if (message.length > 1200) {
+      setContactError('Message must be 1,200 characters or fewer.');
+      return;
+    }
+    setContactError(null);
+    const body = `Name: ${name}\nReply email: ${email}\n\n${message}`;
     window.location.href = `mailto:itsmuhammadumerijaz@gmail.com?subject=${encodeURIComponent(contactForm.subject)}&body=${encodeURIComponent(body)}`;
     setContactSubmitted(true);
   };
@@ -375,6 +395,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
                     <button
                       onClick={() => {
                         setContactSubmitted(false);
+                        setContactError(null);
                         setContactForm({ name: '', email: '', subject: 'General Inquiry', message: '' });
                       }}
                       className="btn-predikt-secondary text-xs mt-3"
@@ -385,13 +406,22 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
                 ) : (
                   <form onSubmit={handleContactSubmit} className="space-y-4">
                     <h3 className="font-bold text-ink text-sm">Send an Editorial Message</h3>
+                    {contactError && (
+                      <p role="alert" className="text-xs text-red-600 dark:text-red-400 font-medium">
+                        {contactError}
+                      </p>
+                    )}
                     <div>
                       <label className="block text-xs font-sans tabular-nums text-ink-secondary mb-1">Your Name</label>
                       <input
                         type="text"
                         required
+                        maxLength={120}
                         value={contactForm.name}
-                        onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                        onChange={(e) => {
+                          setContactError(null);
+                          setContactForm({ ...contactForm, name: e.target.value });
+                        }}
                         placeholder="Trader Name"
                         className="w-full bg-surface border border-ink/[0.1] rounded-lg px-3 py-2 text-xs text-ink placeholder-[#5f7064] focus:border-brand focus:outline-none"
                       />
@@ -402,8 +432,12 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
                       <input
                         type="email"
                         required
+                        maxLength={120}
                         value={contactForm.email}
-                        onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
+                        onChange={(e) => {
+                          setContactError(null);
+                          setContactForm({ ...contactForm, email: e.target.value });
+                        }}
                         placeholder="trader@example.com"
                         className="w-full bg-surface border border-ink/[0.1] rounded-lg px-3 py-2 text-xs text-ink placeholder-[#5f7064] focus:border-brand focus:outline-none"
                       />
@@ -428,8 +462,12 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
                       <textarea
                         required
                         rows={4}
+                        maxLength={1200}
                         value={contactForm.message}
-                        onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
+                        onChange={(e) => {
+                          setContactError(null);
+                          setContactForm({ ...contactForm, message: e.target.value });
+                        }}
                         placeholder="Detail your inquiry or suggestion here..."
                         className="w-full bg-surface border border-ink/[0.1] rounded-lg px-3 py-2 text-xs text-ink placeholder-[#5f7064] focus:border-brand focus:outline-none resize-none"
                       />

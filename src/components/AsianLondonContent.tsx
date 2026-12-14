@@ -99,7 +99,7 @@ export const AsianLondonContent: React.FC<{ staticOnly?: boolean }> = ({
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="al-table-wrap">
+        <div key={idx} className="fvg-table-scroll al-table-wrap">
           <table className="al-table">
             <thead>
               <tr>

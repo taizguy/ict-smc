@@ -12,6 +12,7 @@ export const FeedDifferencesScene: React.FC<{ staticOnly?: boolean }> = ({ stati
   const [resetTick, setResetTick] = useState(0);
   const modeRef = useRef(mode);
   const playingRef = useRef(playing);
+  const stepRef = useRef(0);
   modeRef.current = mode;
   playingRef.current = playing;
 
@@ -70,7 +71,7 @@ export const FeedDifferencesScene: React.FC<{ staticOnly?: boolean }> = ({ stati
       let clock = 0;
       const tick = () => {
         if (disposed) return;
-        if (playingRef.current) clock += 0.016;
+        if (playingRef.current) clock += 0.016; else if (stepRef.current > 0) { clock += 0.45 * stepRef.current; stepRef.current = 0; }
         const m = modeRef.current;
 
         futuresTower.position.set(-2.1, 1.1, 0);
@@ -130,6 +131,7 @@ export const FeedDifferencesScene: React.FC<{ staticOnly?: boolean }> = ({ stati
               <Play size={13} aria-hidden="true" />
               <span>{t(playing ? 'Pause' : 'Play')}</span>
             </button>
+            <button type="button" className="fd-btn" onClick={() => { setPlaying(false); stepRef.current += 1; }}><span>{t('Step')}</span></button>
             <button type="button" className="fd-btn" onClick={() => setResetTick((v) => v + 1)}>
               <RotateCcw size={13} aria-hidden="true" />
               <span>{t('Reset')}</span>

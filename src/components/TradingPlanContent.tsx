@@ -121,7 +121,7 @@ export const TradingPlanContent: React.FC<{ staticOnly?: boolean }> = ({ staticO
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="tpl-table-wrap">
+        <div key={idx} className="fvg-table-scroll tpl-table-wrap">
           <table className="tpl-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

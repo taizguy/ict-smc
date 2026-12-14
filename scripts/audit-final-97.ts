@@ -150,7 +150,7 @@ function buildChapterSourceMap(): Map<number, string[]> {
     // If fall-through case (no import or return in this slice before next case), look ahead until next `return mod`
     let effectiveBlock = block;
     if (!block.includes('import(') && i + 1 < matches.length) {
-      const returnIdx = content.indexOf('return mod;', start);
+      const returnIdx = content.indexOf('return reg(', start);
       if (returnIdx > start) {
         effectiveBlock = content.slice(start, returnIdx + 20);
       }
@@ -229,11 +229,12 @@ function main() {
     9: { checkNumber: 9, name: 'Diagrams (SVG) & Interactive Animations', passedChapters: 0, failedChapters: 0, passedPages: 0, failedPages: 0, failures: [] },
     10: { checkNumber: 10, name: 'Bidirectional / Return Navigation & Anchors', passedChapters: 0, failedChapters: 0, passedPages: 0, failedPages: 0, failures: [] },
     11: { checkNumber: 11, name: 'Curriculum Quality & SEO Gates (Parity, Headings, Meta, Mobile/Theme)', passedChapters: 0, failedChapters: 0, passedPages: 0, failedPages: 0, failures: [] },
+    12: { checkNumber: 12, name: 'Key Takeaways Card Design (.fvg-takeaways)', passedChapters: 0, failedChapters: 0, passedPages: 0, failedPages: 0, failures: [] },
   };
 
   // Track chapter-level pass/fail per check
   const chapterFailSets: Record<number, Set<number>> = {};
-  for (let i = 1; i <= 11; i++) chapterFailSets[i] = new Set<number>();
+  for (let i = 1; i <= 12; i++) chapterFailSets[i] = new Set<number>();
 
   const recordFail = (checkNum: number, item: FailureItem) => {
     checks[checkNum].failures.push(item);
@@ -304,7 +305,7 @@ function main() {
       const route = `${locale === 'ur' ? '/ur' : ''}/learn/${chapter.slug}/`;
       const record = manifestMap.get(route);
       if (!record) {
-        for (let c = 1; c <= 11; c++) {
+        for (let c = 1; c <= 12; c++) {
           recordFail(c, { chapterId: chapter.id, slug: chapter.slug, locale, detail: `Missing route in seo-manifest.json: ${route}` });
           pageCheckFailed[locale].add(c);
         }
@@ -312,7 +313,7 @@ function main() {
       }
       const htmlPath = path.join(DIST_DIR, record.outputPath);
       if (!fs.existsSync(htmlPath)) {
-        for (let c = 1; c <= 11; c++) {
+        for (let c = 1; c <= 12; c++) {
           recordFail(c, { chapterId: chapter.id, slug: chapter.slug, locale, detail: `Missing HTML file: ${record.outputPath}` });
           pageCheckFailed[locale].add(c);
         }
@@ -456,6 +457,23 @@ function main() {
           pageCheckFailed[locale].add(3);
         }
       }
+      // Scan emitted <script type="application/ld+json"> for source-citation leaks
+      const ldScripts = all.filter((n) => n.tagName === 'script' && attr(n, 'type') === 'application/ld+json');
+      for (const lds of ldScripts) {
+        const rawLd = getRawText(lds);
+        const ldMatch = /(?:youtube\.com\/watch\?[^\s"']+|youtu\.be\/[^\s"']+|playlist\?list=[^\s"']+|ICT\s+2022\s+Mentorship\s+—\s+Episode\s+\d+|Episode\s+\d+)/i.exec(rawLd);
+        if (ldMatch) {
+          recordFail(3, {
+            chapterId: chapter.id,
+            slug: chapter.slug,
+            locale,
+            file: record.outputPath,
+            detail: `JSON-LD leaks source citation: "${ldMatch[0]}"`,
+          });
+          pageCheckFailed[locale].add(3);
+          break;
+        }
+      }
 
       // === CHECK 4: "On This Page" Table of Contents ===
       const tocAside = all.find((n) => n.tagName === 'aside' && hasClass(n, 'rr-local-contents'));
@@ -514,6 +532,49 @@ function main() {
                 locale,
                 file: record.outputPath,
                 detail: `TOC #${targetId} matches ${cnt} element(s) on page (expected 1)`,
+              });
+              pageCheckFailed[locale].add(4);
+            }
+          }
+          // Strict Check 4: TOC link count must match visible <h2> sections in chapterBodyEl
+          // (excluding hero header, disclaimer, and Continue Studying nav)
+          const visibleH2s = all.filter(
+            (n) =>
+              n.tagName === 'h2' &&
+              hasAncestor(n, parentMap, (p) => p === chapterBodyEl) &&
+              !hasAncestor(
+                n,
+                parentMap,
+                (p) =>
+                  hasClass(p, 'rr-chapter-header') ||
+                  hasClass(p, 'ymyl-disclaimer') ||
+                  hasClass(p, 'rr-related-reading') ||
+                  p.tagName === 'details',
+              ),
+          );
+          if (tocLinks.length !== visibleH2s.length) {
+            recordFail(4, {
+              chapterId: chapter.id,
+              slug: chapter.slug,
+              locale,
+              file: record.outputPath,
+              detail: `TOC link count (${tocLinks.length}) !== visible <h2> count (${visibleH2s.length})`,
+            });
+            pageCheckFailed[locale].add(4);
+          }
+          for (const h2 of visibleH2s) {
+            const h2Id = attr(h2, 'id');
+            const secParent = findAncestor(h2, parentMap, (p) => Boolean(attr(p, 'id')) && p !== chapterBodyEl && p !== mainEl);
+            const secId = secParent ? attr(secParent, 'id') : undefined;
+            const matched = (h2Id && seenTargets.has(h2Id)) || (secId && seenTargets.has(secId));
+            if (!matched) {
+              const hTxt = norm(getVisibleText(h2)).slice(0, 45);
+              recordFail(4, {
+                chapterId: chapter.id,
+                slug: chapter.slug,
+                locale,
+                file: record.outputPath,
+                detail: `Visible <h2> "${hTxt}" (id=${h2Id || 'none'}, parentId=${secId || 'none'}) missing from "On This Page" TOC`,
               });
               pageCheckFailed[locale].add(4);
             }
@@ -617,16 +678,15 @@ function main() {
           pageCheckFailed[locale].add(6);
         }
         const hasScrollWrap =
-          /(wrap|scroll|table|overflow)/i.test(parentCls) ||
-          /(wrap|scroll|table|overflow)/i.test(gpCls) ||
-          /overflow-x:\s*auto/i.test(attr(parentEl || {}, 'style') || '');
+          hasClass(parentEl || {}, 'fvg-table-scroll') ||
+          hasClass(grandParentEl || {}, 'fvg-table-scroll');
         if (!hasScrollWrap) {
           recordFail(6, {
             chapterId: chapter.id,
             slug: chapter.slug,
             locale,
             file: record.outputPath,
-            detail: `Table #${ti + 1} lacks styled horizontal-scroll wrapper (parent class="${parentCls || 'none'}")`,
+            detail: `Table #${ti + 1} lacks .fvg-table-scroll wrapper (parent class="${parentCls || 'none'}")`,
           });
           pageCheckFailed[locale].add(6);
         }
@@ -819,17 +879,29 @@ function main() {
             const x = Number(attr(sn, 'x')) + tx;
             const y = Number(attr(sn, 'y')) + ty;
             if (vbW > 0 && !Number.isNaN(x) && !Number.isNaN(y)) {
-              if (x < vbMinX - 5 || x > vbMinX + vbW + 5 || y < vbMinY - 5 || y > vbMinY + vbH + 10) {
+              const fsRaw = Number((attr(sn, 'font-size') || '12').replace(/px/i, '')) || 12;
+              const anchor = (attr(sn, 'text-anchor') || 'start').toLowerCase();
+              const isRtlLbl = /[\u0600-\u06FF]/.test(lbl);
+              const estW = lbl.length * fsRaw * (isRtlLbl ? 0.5 : 0.54);
+              const leftX = anchor === 'middle' ? x - estW / 2 : anchor === 'end' ? x - estW : x;
+              const rightX = anchor === 'middle' ? x + estW / 2 : anchor === 'end' ? x : x + estW;
+              if (
+                x < vbMinX - 5 ||
+                x > vbMinX + vbW + 5 ||
+                y < vbMinY - 5 ||
+                y > vbMinY + vbH + 10 ||
+                (lbl.length >= 4 && (leftX < vbMinX - 8 || rightX > vbMinX + vbW + 8))
+              ) {
                 recordFail(9, {
                   chapterId: chapter.id,
                   slug: chapter.slug,
                   locale,
                   file: record.outputPath,
-                  detail: `SVG #${si + 1} <text> "${lbl.slice(0, 24)}" at (${Math.round(x)},${Math.round(y)}) outside viewBox (${vbRaw})`,
+                  detail: `SVG #${si + 1} <text> "${lbl.slice(0, 24)}" at (${Math.round(x)},${Math.round(y)}) clips outside viewBox (${vbRaw})`,
                 });
                 pageCheckFailed[locale].add(9);
               }
-              const coordKey = `${Math.round(x)}:${Math.round(y)}`;
+              const coordKey = `${Math.round(x / 6) * 6}:${Math.round(y / 6) * 6}`;
               const existing = textCoords.get(coordKey) || [];
               existing.push(lbl);
               textCoords.set(coordKey, existing);
@@ -1031,6 +1103,45 @@ function main() {
         }
       }
 
+      // === CHECK 12: Key Takeaways Card Design (.fvg-takeaways) ===
+      const takeawaysEl = all.find(
+        (n) => n.tagName === 'section' && hasClass(n, 'fvg-takeaways') && hasAncestor(n, parentMap, (p) => p === chapterBodyEl),
+      );
+      if (!takeawaysEl) {
+        recordFail(12, {
+          chapterId: chapter.id,
+          slug: chapter.slug,
+          locale,
+          file: record.outputPath,
+          detail: 'Missing <section class="fvg-takeaways"> Key Takeaways card',
+        });
+        pageCheckFailed[locale].add(12);
+      } else {
+        const tkBullets = all.filter((n) => n.tagName === 'li' && hasAncestor(n, parentMap, (p) => p === takeawaysEl));
+        const tkMarks = all.filter((n) => n.tagName === 'mark' && hasAncestor(n, parentMap, (p) => p === takeawaysEl));
+        const tkTips = all.filter(
+          (n) =>
+            (n.tagName === 'abbr' || hasClass(n, 'fvg-term-tip') || attr(n, 'data-glossary') !== undefined) &&
+            hasAncestor(n, parentMap, (p) => p === takeawaysEl),
+        );
+        const tkLinks = all.filter((n) => n.tagName === 'a' && hasAncestor(n, parentMap, (p) => p === takeawaysEl));
+        const tkMissing: string[] = [];
+        if (tkBullets.length < 3 || tkBullets.length > 6) tkMissing.push(`bullets=${tkBullets.length} (expected 3-6)`);
+        if (tkMarks.length === 0) tkMissing.push('<mark> pill');
+        if (tkTips.length === 0) tkMissing.push('glossary tooltip (<abbr class="fvg-term-tip">)');
+        if (tkLinks.length === 0) tkMissing.push('inline <a> link');
+        if (tkMissing.length > 0) {
+          recordFail(12, {
+            chapterId: chapter.id,
+            slug: chapter.slug,
+            locale,
+            file: record.outputPath,
+            detail: `.fvg-takeaways missing: ${tkMissing.join(', ')}`,
+          });
+          pageCheckFailed[locale].add(12);
+        }
+      }
+
       // Store parsed metrics for EN/UR parity
       const sectionCount = all.filter((n) => n.tagName === 'section' && hasAncestor(n, parentMap, (p) => p === (textContentEl || chapterBodyEl))).length;
       const faqCount = all.filter((n) => n.tagName === 'details' && hasClass(n, 'lesson-faq') && hasAncestor(n, parentMap, (p) => p === chapterBodyEl)).length;
@@ -1045,17 +1156,19 @@ function main() {
 
     // === CHECK 9 (Source Animation check + UR SVG label translation check) ===
     const rootFiles = chapterSourceMap.get(chapter.id) || [];
-    const compFiles = collectComponentGraph(rootFiles);
+    const compFiles = collectComponentGraph(rootFiles).filter(
+      (f) => !/LessonFaq|LessonExtract|LessonRelatedLinks|ContextualInternalLinker|FinancialDisclaimer|CurriculumReview/.test(f),
+    );
     if (REBUILT_CONTENT_CHAPTER_IDS.has(chapter.id)) {
       if (compFiles.length === 0) {
         recordFail(9, { chapterId: chapter.id, slug: chapter.slug, locale: 'source', detail: 'No source component files mapped in chapterContentRegistry.ts' });
       } else {
         const combinedSource = compFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
-        const hasTimer = /requestAnimationFrame|setInterval/.test(combinedSource);
-        const hasPlay = /\bPlay\b|Play\s*\(|playLabel|isPlaying|playing/i.test(combinedSource);
-        const hasPause = /\bPause\b|onPause|Pause/i.test(combinedSource);
-        const hasStep = /\bStep\b|StepForward|SkipForward|nextStep|onStep/i.test(combinedSource);
-        const hasReset = /\bReset\b|RotateCcw|onReset|reset/i.test(combinedSource);
+        const hasTimer = /\b(?:setInterval|requestAnimationFrame)\s*\(/.test(combinedSource);
+        const hasPlay = />\s*(?:\{[^}]*['"`]Play['"`]|Play\b)|aria-label=[^>]*['"`]Play['"`]|aria-label=\{[^}]*['"`]Play['"`]/i.test(combinedSource);
+        const hasPause = />\s*(?:\{[^}]*['"`]Pause['"`]|Pause\b)|aria-label=[^>]*['"`]Pause['"`]|aria-label=\{[^}]*['"`]Pause['"`]/i.test(combinedSource);
+        const hasStep = />\s*(?:\{[^}]*['"`](?:Step|Next)[^'"`]*['"`]|Step\b)|aria-label=[^>]*['"`](?:Step|Next)[^'"`]*['"`]|aria-label=\{[^}]*['"`](?:Step|Next)[^'"`]*['"`]/i.test(combinedSource);
+        const hasReset = />\s*(?:\{[^}]*['"`](?:Reset|Replay)[^'"`]*['"`]|Reset\b)|aria-label=[^>]*['"`](?:Reset|Replay)[^'"`]*['"`]|aria-label=\{[^}]*['"`](?:Reset|Replay)[^'"`]*['"`]/i.test(combinedSource);
         if (!hasTimer || !hasPlay || !hasPause || !hasStep || !hasReset) {
           const missing: string[] = [];
           if (!hasTimer) missing.push('RAF/setInterval');
@@ -1121,7 +1234,7 @@ function main() {
     }
 
     // Tally page pass/fail per check
-    for (let c = 1; c <= 11; c++) {
+    for (let c = 1; c <= 12; c++) {
       if (pageCheckFailed.en.has(c)) checks[c].failedPages++;
       else checks[c].passedPages++;
       if (pageCheckFailed.ur.has(c)) checks[c].failedPages++;
@@ -1148,10 +1261,20 @@ function main() {
   }
 
   // Finalize chapter counts
-  for (let c = 1; c <= 11; c++) {
+  for (let c = 1; c <= 12; c++) {
     checks[c].failedChapters = chapterFailSets[c].size;
     checks[c].passedChapters = activeCurriculumChapters.length - checks[c].failedChapters;
   }
+  const urduMissingPath = path.join(ROOT, 'outputs', 'urdu-localization', 'rendered-missing.json');
+  const urduMissingItems: { english: string; pages: string[] }[] = fs.existsSync(urduMissingPath)
+    ? JSON.parse(fs.readFileSync(urduMissingPath, 'utf8'))
+    : [];
+  const urduMissingLearn = urduMissingItems.filter((item) => item.pages.some((p) => p.startsWith('/learn/')));
+  checks[11].notes = {
+    unmatchedUrduTotal: urduMissingItems.length,
+    unmatchedUrduOnLearn: urduMissingLearn.length,
+    unmatchedUrduSegments: urduMissingItems.map((x) => `${x.english} (${x.pages.join(', ')})`),
+  };
   checks[3].notes = { sourceCitationHitsCount: sourceCitationHits.length, sampleSourceCitationHits: sourceCitationHits.slice(0, 20) };
   checks[5].notes = { relatedVariantCounts };
   checks[6].notes = { tableWrapperCounts };
@@ -1173,7 +1296,7 @@ function main() {
 
   // Print concise grouped stdout summary
   console.log('\n================ PHASE 1 AUDIT SUMMARY (97 CHAPTERS / 194 EN+UR PAGES) ================');
-  for (let c = 1; c <= 11; c++) {
+  for (let c = 1; c <= 12; c++) {
     const chk = checks[c];
     console.log(`\n[Check ${c}] ${chk.name}`);
     console.log(`  Chapters: ${chk.passedChapters}/97 PASS | ${chk.failedChapters}/97 FAIL  (Pages: ${chk.passedPages}/194 PASS, ${chk.failedPages}/194 FAIL)`);

@@ -199,13 +199,14 @@ export const IntermarketYieldsScene: React.FC<{ staticOnly?: boolean }> = ({ sta
             <button
               type="button"
               className="iy-icon-btn"
-              aria-label={t('Next stage')}
+              aria-label={t('Step')}
               onClick={() => {
                 setPlaying(false);
                 setStageIdx((i) => (i + 1) % 4);
               }}
             >
               <SkipForward size={14} aria-hidden="true" />
+              <span>{t('Step')}</span>
             </button>
             <button
               type="button"

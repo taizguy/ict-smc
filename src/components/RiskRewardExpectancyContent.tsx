@@ -112,7 +112,7 @@ export const RiskRewardExpectancyContent: React.FC<{ staticOnly?: boolean }> = (
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="rre-table-wrap">
+        <div key={idx} className="fvg-table-scroll rre-table-wrap">
           <table className="rre-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

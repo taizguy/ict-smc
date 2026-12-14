@@ -1,3 +1,4 @@
+import { TakeawaysMeta } from './ChapterTakeaways';
 import React, { useState } from 'react';
 import {
   Activity,
@@ -277,7 +278,7 @@ export function MarketMakerContent({ staticOnly = false }: { staticOnly?: boolea
 
   return (
     <div className="fvg-document market-maker-document">
-      <section className="fvg-takeaways mm-takeaways">
+      <section id="key-takeaways" className="fvg-takeaways mm-takeaways">
         <h2>
           <Sparkles size={17} aria-hidden="true" />
           {t('Key Takeaways')}
@@ -287,7 +288,7 @@ export function MarketMakerContent({ staticOnly = false }: { staticOnly?: boolea
             <li key={item}>{prose(item)}</li>
           ))}
         </ul>
-      </section>
+      <TakeawaysMeta chapterId={33} /></section>
 
       <LessonExtract kind="formula" name={t('Dealing Range Equilibrium & Symmetry Formula')}>
         <p className="mm-formula-box" itemProp="description">

@@ -79,7 +79,7 @@ export const CotReportsContent: React.FC<{ staticOnly?: boolean }> = ({ staticOn
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="cot-table-wrap">
+        <div key={idx} className="fvg-table-scroll cot-table-wrap">
           <table className="cot-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

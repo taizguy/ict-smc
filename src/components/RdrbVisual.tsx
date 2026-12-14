@@ -271,7 +271,7 @@ function ComicIntro({ staticOnly }: { staticOnly: boolean }) {
           <text x={614} y={206} textAnchor="middle" fontSize={11} fontWeight={600} fill="var(--rdrb-ink)">
             {step <= 1 ? t('Measure both legs first') : '50% BPR = 20,447'}
           </text>
-          <text x={496} y={244} fontSize={10.5} fontWeight={600} fill="var(--rdrb-accent)">
+          <text x={440} y={244} fontSize={9.5} fontWeight={600} fill="var(--rdrb-accent)">
             {t('Calm two-sided plan with fixed far-edge stop')}
           </text>
         </svg>

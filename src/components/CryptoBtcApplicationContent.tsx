@@ -113,7 +113,7 @@ export const CryptoBtcApplicationContent: React.FC<{ staticOnly?: boolean }> = (
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="btc-table-wrap">
+        <div key={idx} className="fvg-table-scroll btc-table-wrap">
           <table className="btc-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

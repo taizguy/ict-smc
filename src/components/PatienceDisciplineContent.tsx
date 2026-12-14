@@ -122,7 +122,7 @@ export const PatienceDisciplineContent: React.FC<{ staticOnly?: boolean }> = ({ 
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="pd-table-wrap">
+        <div key={idx} className="fvg-table-scroll pd-table-wrap">
           <table className="pd-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

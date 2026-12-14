@@ -10,5 +10,8 @@
     "run_worker_first": true
   },
   "main": "src/worker.ts",
+  "observability": {
+    "enabled": true
+  },
   "previews": {}
 }

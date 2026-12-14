@@ -437,7 +437,7 @@ const NarrativeVsOhlcVisual: React.FC<{ t: (s: string) => string }> = ({ t }) =>
         <text x="376" y="102" className="bb-comic-head">{t('2. Close Verified: D (98) < B (100)')}</text>
         <rect x="366" y="118" width="284" height="24" rx="4" fill="var(--bb-stage-bg)" stroke="var(--bb-border)" />
         <text x="376" y="134" className="bb-comic-head">{t('3. Fixed Box: 100–104 | Mid: 102.0')}</text>
-        <text x="366" y="164" className="bb-comic-note">{t('Two independent analysts measure the exact same numbers.')}</text>
+        <text x="366" y="164" fontSize="10" className="bb-comic-note">{t('Two independent analysts measure the exact same numbers.')}</text>
       </svg>
     </figure>
   );

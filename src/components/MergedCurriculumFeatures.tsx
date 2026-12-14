@@ -59,7 +59,7 @@ export function MergedCurriculumFeatures({chapterId,staticOnly=false}:{chapterId
  {renderQuiz(source)}
  {support&&<>
  <h3>{t(support.heading)}</h3>
- <div className="delivery-table-scroll" role="region" tabIndex={0} aria-label={t(support.heading)}><table><caption>{t(support.heading)}</caption><thead><tr>{support.columns.map(c=><th key={c} scope="col">{t(c)}</th>)}</tr></thead><tbody>{support.rows.map((row,i)=><tr key={i}>{row.map((v,j)=>j===0?<th scope="row" key={j}>{t(v)}</th>:<td key={j}>{t(v)}</td>)}</tr>)}</tbody></table></div><p>{t(support.note)}</p>
+ <div className="fvg-table-scroll delivery-table-scroll" role="region" tabIndex={0} aria-label={t(support.heading)}><table><caption>{t(support.heading)}</caption><thead><tr>{support.columns.map(c=><th key={c} scope="col">{t(c)}</th>)}</tr></thead><tbody>{support.rows.map((row,i)=><tr key={i}>{row.map((v,j)=>j===0?<th scope="row" key={j}>{t(v)}</th>:<td key={j}>{t(v)}</td>)}</tr>)}</tbody></table></div><p>{t(support.note)}</p>
  {support.faqs.map(f=><details key={f.question}><summary>{t(f.question)}</summary><p>{t(f.answer)}</p></details>)}
  </>}
  </section>;})}

@@ -19,6 +19,20 @@ interface Env {
   MARKET_DATA?: R2BucketLike;
 }
 
+const SECURITY_CSP =
+  "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests; img-src 'self' data: https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com https://pagead2.googlesyndication.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com";
+
+function applySecurityHeaders(headers: Headers, isHtml: boolean): void {
+  headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('X-Frame-Options', 'SAMEORIGIN');
+  headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  if (isHtml) {
+    headers.set('Content-Security-Policy', SECURITY_CSP);
+  }
+}
+
 async function fetchStatic404(
   assetPath: '/404' | '/ur/404',
   url: URL,
@@ -39,38 +53,48 @@ async function fetchStatic404(
   if (extraHeaders) {
     for (const [key, value] of Object.entries(extraHeaders)) headers.set(key, value);
   }
+  applySecurityHeaders(headers, true);
   return new Response(request.method === 'HEAD' ? null : page.body, { status: 404, headers });
 }
 
 /** Normalize documents at the edge; static assets and missing pages retain their real statuses. */
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const url = new URL(request.url);
-    const needsHostRedirect = url.hostname === 'www.learnsmc.xyz' || (url.hostname === 'learnsmc.xyz' && url.protocol !== 'https:');
-    if (needsHostRedirect) {
-      url.hostname = 'learnsmc.xyz';
-      url.protocol = 'https:';
-    }
-    if (request.method !== 'GET' && request.method !== 'HEAD') {
-      return needsHostRedirect ? Response.redirect(url.href, 301) : env.ASSETS.fetch(request);
-    }
-    if (url.pathname.startsWith('/data/ndx100/') && env.MARKET_DATA) {
-      const key = url.pathname.replace(/^\/+/, '');
-      const obj = await env.MARKET_DATA.get(key);
-      if (obj) {
-        const isManifest = key.endsWith('/manifest.json');
-        return new Response(request.method === 'HEAD' ? null : obj.body, {
-          status: 200,
-          headers: {
+    try {
+      const url = new URL(request.url);
+      const needsHostRedirect = url.hostname === 'www.learnsmc.xyz' || (url.hostname === 'learnsmc.xyz' && url.protocol !== 'https:');
+      if (needsHostRedirect) {
+        url.hostname = 'learnsmc.xyz';
+        url.protocol = 'https:';
+      }
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        if (needsHostRedirect) return Response.redirect(url.href, 301);
+        const headers = new Headers({
+          'Allow': 'GET, HEAD',
+          'Content-Type': 'text/plain; charset=utf-8',
+        });
+        applySecurityHeaders(headers, false);
+        return new Response('Method Not Allowed', { status: 405, headers });
+      }
+      if (url.pathname.startsWith('/data/ndx100/') && env.MARKET_DATA) {
+        const key = url.pathname.replace(/^\/+/, '');
+        const obj = await env.MARKET_DATA.get(key);
+        if (obj) {
+          const isManifest = key.endsWith('/manifest.json');
+          const headers = new Headers({
             'Content-Type': 'application/json; charset=utf-8',
             'Access-Control-Allow-Origin': '*',
             'Cache-Control': isManifest
               ? 'public, max-age=300'
               : 'public, max-age=31536000, immutable',
-          },
-        });
+          });
+          applySecurityHeaders(headers, false);
+          return new Response(request.method === 'HEAD' ? null : obj.body, {
+            status: 200,
+            headers,
+          });
+        }
       }
-    }
     const original = url.pathname;
     const lowerOriginal = original.toLowerCase();
     if (lowerOriginal === '/index.html' || lowerOriginal === '/ur/index.html') {
@@ -145,8 +169,10 @@ export default {
     if (needsHostRedirect || url.pathname !== original) return Response.redirect(url.href, 301);
     const response = await env.ASSETS.fetch(request);
     if (response.status !== 404) {
-      if (!response.headers.get('Content-Type')?.includes('text/html')) return response;
-      const headers = new Headers(response.headers); headers.set('Content-Language', locale);
+      const isHtml = Boolean(response.headers.get('Content-Type')?.includes('text/html'));
+      const headers = new Headers(response.headers);
+      if (isHtml) headers.set('Content-Language', locale);
+      applySecurityHeaders(headers, isHtml);
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     }
     if (locale === 'ur') {
@@ -155,7 +181,25 @@ export default {
     if (!response.body || !response.headers.get('Content-Type')?.includes('text/html')) {
       return fetchStatic404('/404', url, request, env);
     }
-    const headers = new Headers(response.headers); headers.set('X-Robots-Tag', 'noindex');
+    const headers = new Headers(response.headers);
+    headers.set('X-Robots-Tag', 'noindex');
+    applySecurityHeaders(headers, true);
     return new Response(request.method === 'HEAD' ? null : response.body, { status: 404, headers });
+    } catch (err) {
+      let pathname = request.url;
+      try {
+        pathname = new URL(request.url).pathname;
+      } catch {
+        // Keep raw URL string if parsing failed.
+      }
+      const message = err instanceof Error ? err.message : String(err);
+      console.error(JSON.stringify({ event: 'worker_unhandled_error', pathname, method: request.method, message }));
+      const headers = new Headers({
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-store',
+      });
+      applySecurityHeaders(headers, false);
+      return new Response('Internal Server Error', { status: 500, headers });
+    }
   },
 };

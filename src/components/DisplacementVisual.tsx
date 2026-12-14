@@ -24,11 +24,11 @@ export const DisplacementHeroDiagram: React.FC = () => {
 
         <rect x="374" y="16" width="330" height="188" rx="10" fill="var(--rr-paper)" stroke="var(--dc-border)" />
         <text x="539" y="42" textAnchor="middle" fill="var(--dc-ink)" fontSize="13" fontWeight="700">{t('Wicky Indecision Candle (28% Body)')}</text>
-        <line x1="478" y1="62" x2="478" y2="180" stroke="#d97706" strokeWidth="3" />
-        <rect x="458" y="106" width="40" height="30" rx="4" fill="#d97706" />
-        <text x="590" y="95" fill="var(--dc-ink)" fontSize="11" fontWeight="600">{t('Long upper/lower shadows')}</text>
-        <text x="590" y="118" fill="var(--dc-muted)" fontSize="11">{t('Heavy two-sided rejection')}</text>
-        <text x="590" y="141" fill="#d97706" fontSize="11" fontWeight="600">{t('Weak structural conviction')}</text>
+        <line x1="448" y1="62" x2="448" y2="180" stroke="#d97706" strokeWidth="3" />
+        <rect x="428" y="106" width="40" height="30" rx="4" fill="#d97706" />
+        <text x="512" y="95" fill="var(--dc-ink)" fontSize="10.5" fontWeight="600">{t('Long upper/lower shadows')}</text>
+        <text x="512" y="118" fill="var(--dc-muted)" fontSize="10.5">{t('Heavy two-sided rejection')}</text>
+        <text x="512" y="141" fill="#d97706" fontSize="10.5" fontWeight="600">{t('Weak structural conviction')}</text>
       </svg>
     </figure>
   );

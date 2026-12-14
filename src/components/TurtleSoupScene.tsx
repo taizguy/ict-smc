@@ -247,6 +247,19 @@ export function TurtleSoupScene({ staticOnly = false }: { staticOnly?: boolean }
           className="ts-btn"
           onClick={() => {
             setPlaying(false);
+            setProgress((p) => {
+              const next = p + 0.2;
+              return next >= 1 ? 0 : next;
+            });
+          }}
+        >
+          <span>{t('Step')}</span>
+        </button>
+        <button
+          type="button"
+          className="ts-btn"
+          onClick={() => {
+            setPlaying(false);
             setProgress(0);
           }}
         >

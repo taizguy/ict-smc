@@ -116,7 +116,7 @@ export const NqEsPlaybookContent: React.FC<{ staticOnly?: boolean }> = ({ static
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="nq-table-wrap">
+        <div key={idx} className="fvg-table-scroll nq-table-wrap">
           <table className="nq-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

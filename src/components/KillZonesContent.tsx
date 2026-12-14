@@ -100,7 +100,7 @@ export const KillZonesContent: React.FC<{ staticOnly?: boolean }> = ({
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="kz-table-wrap">
+        <div key={idx} className="fvg-table-scroll kz-table-wrap">
           <table className="kz-table">
             <thead>
               <tr>

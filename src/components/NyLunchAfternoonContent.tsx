@@ -114,7 +114,7 @@ export const NyLunchAfternoonContent: React.FC<{ staticOnly?: boolean }> = ({
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="ny-table-wrap">
+        <div key={idx} className="fvg-table-scroll ny-table-wrap">
           <table className="ny-table">
             <thead>
               <tr>

@@ -25,8 +25,8 @@ export function CookieConsentBanner({ onOpenPrivacyPolicy }: { onOpenPrivacyPoli
             <button className="underline" onClick={onOpenPrivacyPolicy}>{ur ? 'پرائیویسی اور کوکی پالیسی' : 'Privacy and cookie policy'}</button>
           </p>
           <div className="flex items-center gap-2">
-            <button className="btn-predikt-secondary py-1 px-2.5 text-xs" onClick={() => save(false)}>{t("Continue without advertising")}</button>
-            <button className="btn-predikt-secondary py-1 px-2.5 text-xs" onClick={() => save(true)}>{t("Allow advertising")}</button>
+            <button className="btn-predikt-secondary min-h-[44px] py-2 px-3 text-xs" onClick={() => save(false)}>{t("Continue without advertising")}</button>
+            <button className="btn-predikt-secondary min-h-[44px] py-2 px-3 text-xs" onClick={() => save(true)}>{t("Allow advertising")}</button>
           </div>
         </div>
       </aside>

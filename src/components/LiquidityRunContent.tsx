@@ -1,3 +1,4 @@
+import { TakeawaysMeta } from './ChapterTakeaways';
 import React from 'react';
 import {
   AlertTriangle,
@@ -104,7 +105,7 @@ function linkifyText(
   const parts: React.ReactNode[] = [];
   let pos = 0;
   picked.forEach((m, i) => {
-    if (m.start > pos) parts.push(usedHighlights ? applyDefaultHighlights(text.slice(pos, m.start), usedHighlights) : text.slice(pos, m.start));
+    if (m.start > pos) parts.push(<React.Fragment key={`pre-${i}`}>{usedHighlights ? applyDefaultHighlights(text.slice(pos, m.start), usedHighlights) : text.slice(pos, m.start)}</React.Fragment>);
     parts.push(
       <a key={`${m.url}-${i}`} className={`fvg-context-link ${linkClassForUrl(m.url)}`} href={href(m.url)}>
         {m.raw}
@@ -112,7 +113,7 @@ function linkifyText(
     );
     pos = m.end;
   });
-  if (pos < text.length) parts.push(usedHighlights ? applyDefaultHighlights(text.slice(pos), usedHighlights) : text.slice(pos));
+  if (pos < text.length) parts.push(<React.Fragment key="tail">{usedHighlights ? applyDefaultHighlights(text.slice(pos), usedHighlights) : text.slice(pos)}</React.Fragment>);
   return <>{parts}</>;
 }
 
@@ -140,7 +141,7 @@ export function LiquidityRunContent({ staticOnly = false }: { staticOnly?: boole
     if (block.type === 'table' && block.rows && block.rows.length > 0) {
       const [header, ...body] = block.rows;
       return (
-        <div key={key} className="lr-table-wrap">
+        <div key={key} className="fvg-table-scroll lr-table-wrap">
           <table className="lr-table">
             <thead>
               <tr>
@@ -181,7 +182,7 @@ export function LiquidityRunContent({ staticOnly = false }: { staticOnly?: boole
 
   return (
     <div className="fvg-document lr-document">
-      <section className="fvg-takeaways" aria-labelledby="lr-takeaways-heading">
+      <section id="key-takeaways" className="fvg-takeaways" aria-labelledby="lr-takeaways-heading">
         <h2 id="lr-takeaways-heading">
           <Sparkles size={18} aria-hidden="true" />
           <span>{t('Key Takeaways')}</span>
@@ -191,7 +192,7 @@ export function LiquidityRunContent({ staticOnly = false }: { staticOnly?: boole
             <li key={idx}>{linkifyText(t(item), href, urlCount, 2, usedHighlights)}</li>
           ))}
         </ul>
-      </section>
+      <TakeawaysMeta chapterId={18} /></section>
 
       <LessonExtract name={`${lesson.h1} — ${t('Liquidity Run Classification Rule')}`} kind="formula">
         <div className="lr-formula-box">

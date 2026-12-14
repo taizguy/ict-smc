@@ -128,7 +128,7 @@ export const RiskManagementContent: React.FC<{ staticOnly?: boolean }> = ({ stat
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="rm-table-wrap">
+        <div key={idx} className="fvg-table-scroll rm-table-wrap">
           <table className="rm-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

@@ -270,6 +270,7 @@ function AnimatedLifecycle({ staticOnly }: { staticOnly: boolean }) {
         <div className="m22-controls" role="group" aria-label={t('Animated 5-Stage ICT 2022 Model Lifecycle & Failure Branch')}>
           <button
             type="button"
+            aria-label={playing ? t('Pause') : t('Play')}
             onClick={() => {
               setShowFailure(false);
               setPlaying((p) => !p);
@@ -280,6 +281,7 @@ function AnimatedLifecycle({ staticOnly }: { staticOnly: boolean }) {
           </button>
           <button
             type="button"
+            aria-label={playing ? t('Pause') : t('Play')}
             onClick={() => {
               setPlaying(false);
               setShowFailure(false);
@@ -291,6 +293,7 @@ function AnimatedLifecycle({ staticOnly }: { staticOnly: boolean }) {
           </button>
           <button
             type="button"
+            aria-label={playing ? t('Pause') : t('Play')}
             onClick={() => {
               setPlaying(false);
               setShowFailure(false);

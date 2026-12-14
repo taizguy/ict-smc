@@ -12,6 +12,7 @@ export const ChartSetupScene: React.FC<{ staticOnly?: boolean }> = ({ staticOnly
   const [resetTick, setResetTick] = useState(0);
   const focusRef = useRef(focus);
   const playingRef = useRef(playing);
+  const stepRef = useRef(0);
   focusRef.current = focus;
   playingRef.current = playing;
 
@@ -76,7 +77,7 @@ export const ChartSetupScene: React.FC<{ staticOnly?: boolean }> = ({ staticOnly
       let clock = 0;
       const tick = () => {
         if (disposed) return;
-        if (playingRef.current) clock += 0.014;
+        if (playingRef.current) clock += 0.014; else if (stepRef.current > 0) { clock += 0.45 * stepRef.current; stepRef.current = 0; }
         const f = focusRef.current;
 
         asiaBlock.scale.y = f === 'all' ? 1 : 0.6;
@@ -119,6 +120,7 @@ export const ChartSetupScene: React.FC<{ staticOnly?: boolean }> = ({ staticOnly
               <Play size={13} aria-hidden="true" />
               <span>{t(playing ? 'Pause' : 'Play')}</span>
             </button>
+            <button type="button" className="cs-btn" onClick={() => { setPlaying(false); stepRef.current += 1; }}><span>{t('Step')}</span></button>
             <button type="button" className="cs-btn" onClick={() => setResetTick((v) => v + 1)}>
               <RotateCcw size={13} aria-hidden="true" />
               <span>{t('Reset')}</span>

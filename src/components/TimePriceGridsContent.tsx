@@ -78,7 +78,7 @@ export const TimePriceGridsContent: React.FC<{ staticOnly?: boolean }> = ({ stat
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="tpg-table-wrap">
+        <div key={idx} className="fvg-table-scroll tpg-table-wrap">
           <table className="tpg-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

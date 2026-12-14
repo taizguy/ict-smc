@@ -84,7 +84,7 @@ export const OpeningGapsContent: React.FC<{ staticOnly?: boolean }> = ({ staticO
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="og-table-wrap">
+        <div key={idx} className="fvg-table-scroll og-table-wrap">
           <table className="og-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

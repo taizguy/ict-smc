@@ -1,3 +1,4 @@
+import { TakeawaysMeta } from './ChapterTakeaways';
 import React, { useState } from 'react';
 import {
   Activity,
@@ -274,7 +275,7 @@ export function Model2022Content({ staticOnly = false }: { staticOnly?: boolean 
 
   return (
     <div className="fvg-document model-2022-document">
-      <section className="fvg-takeaways m22-takeaways">
+      <section id="key-takeaways" className="fvg-takeaways m22-takeaways">
         <h2>
           <Sparkles size={17} aria-hidden="true" />
           {t('Key Takeaways')}
@@ -284,7 +285,7 @@ export function Model2022Content({ staticOnly = false }: { staticOnly?: boolean 
             <li key={item}>{prose(item)}</li>
           ))}
         </ul>
-      </section>
+      <TakeawaysMeta chapterId={36} /></section>
 
       <LessonExtract kind="formula" name={t('ICT 2022 Model FVG, CE & OTE Rule')}>
         <p className="m22-formula-box" itemProp="description">

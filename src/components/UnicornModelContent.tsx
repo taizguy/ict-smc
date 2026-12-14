@@ -123,7 +123,7 @@ export const UnicornModelContent: React.FC<{ staticOnly?: boolean }> = ({ static
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="uni-table-wrap">
+        <div key={idx} className="fvg-table-scroll uni-table-wrap">
           <table className="uni-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

@@ -8,6 +8,54 @@ import { localeFromPath } from './i18n/locale';
 import { URDU_PUBLISHED } from './i18n/release';
 import { progressiveReadingRoute } from './utils/auditedReadingRoutes';
 
+const CHUNK_LOAD_ERROR_RE = /ChunkLoadError|Loading chunk|Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module/i;
+
+function isChunkLoadError(message: string, name?: string): boolean {
+  return CHUNK_LOAD_ERROR_RE.test(`${name ?? ''} ${message}`);
+}
+
+function registerGlobalErrorHooks(): void {
+  if (typeof window === 'undefined') return;
+  const win = window as Window & { __learnsmcErrorHooksInstalled?: boolean };
+  if (win.__learnsmcErrorHooksInstalled) return;
+  win.__learnsmcErrorHooksInstalled = true;
+
+  window.addEventListener('error', (event: ErrorEvent) => {
+    const err = event.error instanceof Error ? event.error : undefined;
+    const message = err?.message || event.message || 'Unknown error';
+    if (isChunkLoadError(message, err?.name)) {
+      showChunkRetryBanner();
+    }
+    if (import.meta.env.PROD) {
+      console.error({
+        type: 'window.error',
+        route: window.location.pathname,
+        message,
+        stack: err?.stack,
+      });
+    }
+  });
+
+  window.addEventListener('unhandledrejection', (event: PromiseRejectionEvent) => {
+    const reason = event.reason;
+    const err = reason instanceof Error ? reason : undefined;
+    const message = err?.message || (typeof reason === 'string' ? reason : 'Unhandled promise rejection');
+    if (isChunkLoadError(message, err?.name)) {
+      showChunkRetryBanner();
+    }
+    if (import.meta.env.PROD) {
+      console.error({
+        type: 'window.unhandledrejection',
+        route: window.location.pathname,
+        message,
+        reason: err?.stack ?? reason,
+      });
+    }
+  });
+}
+
+registerGlobalErrorHooks();
+
 // Review builds only; publication waits for the complete Urdu catalog.
 const languagePreview = !URDU_PUBLISHED && import.meta.env.VITE_URDU_PREVIEW === 'true';
 const locale = languagePreview || URDU_PUBLISHED ? localeFromPath(window.location.pathname) : 'en';

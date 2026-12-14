@@ -373,7 +373,7 @@ function generatePrerenderedHtml(meta: RouteMeta): string {
   const auditedKind = auditedReadingRoute(readingPath);
   const auditedDocument=auditedKind?renderAuditedReading(readingPath,meta.heading):'';
   const isNotFound = meta.outputPath === '404.html';
-  const deferAttr = !isNotFound && ['practice', 'chartlab', 'legacy-practice', 'ote', 'delivery-module'].includes(auditedKind || '') ? ' data-defer-practice="true"' : '';
+  const deferAttr = !isNotFound && ['practice', 'legacy-practice', 'ote', 'delivery-module'].includes(auditedKind || '') ? ' data-defer-practice="true"' : '';
   html = html.replace('<html ', () => `<html data-reading-enhancement="true"${deferAttr} `);
   html = html.replace(/<div id="app-startup"[^>]*>[\s\S]*?<\/div>/, '');
   const siteHeaderHtml = (!auditedDocument && !masterclassDocument && !readingDocument)

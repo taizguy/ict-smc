@@ -12,6 +12,7 @@ export const ChainOfCustodyScene: React.FC<{ staticOnly?: boolean }> = ({ static
   const [resetTick, setResetTick] = useState(0);
   const modeRef = useRef(mode);
   const playingRef = useRef(playing);
+  const stepRef = useRef(0);
   modeRef.current = mode;
   playingRef.current = playing;
 
@@ -101,7 +102,7 @@ export const ChainOfCustodyScene: React.FC<{ staticOnly?: boolean }> = ({ static
       let clock = 0;
       const tick = () => {
         if (disposed) return;
-        if (playingRef.current) clock += 0.016;
+        if (playingRef.current) clock += 0.016; else if (stepRef.current > 0) { clock += 0.45 * stepRef.current; stepRef.current = 0; }
         const p = reducedMotion ? 0.5 : (clock * 0.42) % 1;
         const m = modeRef.current;
 
@@ -187,6 +188,13 @@ export const ChainOfCustodyScene: React.FC<{ staticOnly?: boolean }> = ({ static
         >
           {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
           <span>{playing ? t('Pause') : t('Play')}</span>
+        </button>
+        <button
+          type="button"
+          className="coc-btn"
+          onClick={() => { setPlaying(false); stepRef.current += 1; }}
+        >
+          <span>{t('Step')}</span>
         </button>
         <button
           type="button"

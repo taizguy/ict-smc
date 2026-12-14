@@ -67,7 +67,7 @@ export function MentorshipsView({ slug, embedded = false }: { slug?: string; emb
         <p>In the Model 13 introduction, ICT identifies it with his public 2022 model and assumes the learner has already studied that series. The amplified lecture adds a model-specific perspective; use both sources when comparing details.</p>
         <a href="https://www.youtube.com/watch?v=kNlySn81dmo&t=0s">Original Model 13 introduction</a>
       </section>
-      <section><h2>Compare the learning paths</h2><div className="mentorship-table-scroll" tabIndex={0} role="region" aria-label="Mentorship comparison"><table className="mentorship-table">
+      <section><h2>Compare the learning paths</h2><div className="fvg-table-scroll mentorship-table-scroll" tabIndex={0} role="region" aria-label="Mentorship comparison"><table className="mentorship-table">
         <caption>Focus and preparation for each mentorship</caption>
         <thead><tr><th scope="col">Mentorship</th><th scope="col">Study focus</th><th scope="col">Before you start</th></tr></thead>
         <tbody>{mentorshipTracks.map(t => <tr key={t.slug}><th scope="row"><a href={mentorshipPath(t.slug)}>{t.title}</a></th><td>{t.focus}</td><td>{t.prerequisite}</td></tr>)}</tbody>

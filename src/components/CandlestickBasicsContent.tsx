@@ -69,7 +69,7 @@ export const CandlestickBasicsContent: React.FC<{ staticOnly?: boolean }> = ({ s
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="cb-table-wrap">
+        <div key={idx} className="fvg-table-scroll cb-table-wrap">
           <table className="cb-table">
             <thead><tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr></thead>
             <tbody>{body.map((r, ri) => <tr key={ri}>{r.map((c, ci) => <td key={ci}>{t(c)}</td>)}</tr>)}</tbody>

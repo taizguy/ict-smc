@@ -386,9 +386,15 @@ export function generateUrduPages(dist: string, routes: RouteMeta[]) {
     manifest.push({ path: localizedHref(englishPath, 'ur'), outputPath, title: primaryGlossaryRoute(englishPath)?t(glossaryMetadata(englishPath,'ur').title,'ur',urdu):t(route.title, 'ur', urdu), description: primaryGlossaryRoute(englishPath)?t(glossaryMetadata(englishPath,'ur').description,'ur',urdu):t(route.description, 'ur', urdu), indexable: !preview && !route.isNoindex, locale: 'ur' });
   }
   if (fs.existsSync(path.join(dist, '404.html'))) {
+    const ur404Title = '404 - صفحہ موجود نہیں | LearnSMC';
+    const ur404Description = 'مطلوبہ ٹریڈنگ باب، ماڈیول یا پریکٹس لیب ٹول موجود نہیں ہے۔ LearnSMC پر 97 ابواب پر مشتمل مکمل ادارہ جاتی نصاب دیکھیں۔';
     const ur404 = withUrduHeadAssets(
       localizeHtml(fs.readFileSync(path.join(dist, '404.html'), 'utf8'), '/404.html', urdu, { preview, indexable: false, availablePaths: available })
         .replaceAll(`${SITE_ORIGIN}/404.html`, `${SITE_ORIGIN}/ur/404.html`)
+        .replaceAll(`${SITE_ORIGIN}/404"`, `${SITE_ORIGIN}/ur/404"`)
+        .replace(/<title>[\s\S]*?<\/title>/, `<title>${ur404Title}</title>`)
+        .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*(")/g, `$1${ur404Description}$2`)
+        .replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*(")/g, `$1${ur404Title}$2`)
     );
     fs.writeFileSync(path.join(dist, 'ur/404.html'), ur404);
   }

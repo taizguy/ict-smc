@@ -278,6 +278,7 @@ function AnimatedMmbmLifecycle({ staticOnly }: { staticOnly: boolean }) {
         <div className="mm-controls" role="group" aria-label={t('Animated 6-Stage Market Maker Buy Model (MMBM)')}>
           <button
             type="button"
+            aria-label={playing ? t('Pause') : t('Play')}
             onClick={() => {
               setShowFailure(false);
               setPlaying((p) => !p);
@@ -288,6 +289,7 @@ function AnimatedMmbmLifecycle({ staticOnly }: { staticOnly: boolean }) {
           </button>
           <button
             type="button"
+            aria-label={playing ? t('Pause') : t('Play')}
             onClick={() => {
               setPlaying(false);
               setShowFailure(false);
@@ -299,6 +301,7 @@ function AnimatedMmbmLifecycle({ staticOnly }: { staticOnly: boolean }) {
           </button>
           <button
             type="button"
+            aria-label={playing ? t('Pause') : t('Play')}
             onClick={() => {
               setPlaying(false);
               setShowFailure(false);

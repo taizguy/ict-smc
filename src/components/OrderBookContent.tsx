@@ -1,3 +1,4 @@
+import { TakeawaysMeta } from './ChapterTakeaways';
 import React, { useState } from 'react';
 import {
   Activity,
@@ -263,7 +264,7 @@ export function OrderBookContent({ staticOnly = false }: { staticOnly?: boolean 
 
   return (
     <div className="fvg-document order-book-document">
-      <section className="fvg-takeaways ob-takeaways">
+      <section id="key-takeaways" className="fvg-takeaways ob-takeaways">
         <h2>
           <Sparkles size={17} aria-hidden="true" />
           {t('Key Takeaways')}
@@ -273,7 +274,7 @@ export function OrderBookContent({ staticOnly = false }: { staticOnly?: boolean 
             <li key={point}>{prose(point)}</li>
           ))}
         </ul>
-      </section>
+      <TakeawaysMeta chapterId={3} /></section>
 
       <nav className="liquidity-toc ob-toc" aria-label={t('Table of Contents')}>
         <details>

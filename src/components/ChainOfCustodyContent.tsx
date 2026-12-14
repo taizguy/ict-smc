@@ -82,7 +82,7 @@ export const ChainOfCustodyContent: React.FC<{ staticOnly?: boolean }> = ({ stat
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="coc-table-wrap">
+        <div key={idx} className="fvg-table-scroll coc-table-wrap">
           <table className="coc-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

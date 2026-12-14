@@ -400,7 +400,7 @@ function BullishOteCinema({ staticOnly }: { staticOnly: boolean }) {
       {!staticOnly && (
         <>
           <div className="ote-controls">
-            <button type="button" onClick={() => { setCount(1); setPlaying(false); }}>
+            <button type="button" aria-label={t('Reset')} onClick={() => { setCount(1); setPlaying(false); }}>
               <RotateCcw size={14} aria-hidden="true" />
               <span>{t('Restart')}</span>
             </button>

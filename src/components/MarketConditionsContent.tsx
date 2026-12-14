@@ -120,7 +120,7 @@ export const MarketConditionsContent: React.FC<{ staticOnly?: boolean }> = ({ st
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="mc-table-wrap">
+        <div key={idx} className="fvg-table-scroll mc-table-wrap">
           <table className="mc-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

@@ -89,7 +89,7 @@ export const TradingSessionsContent: React.FC<{ staticOnly?: boolean }> = ({ sta
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="sess-table-wrap">
+        <div key={idx} className="fvg-table-scroll sess-table-wrap">
           <table className="sess-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

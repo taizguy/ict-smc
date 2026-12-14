@@ -12436,8 +12436,6 @@
   "Leave with a better question": "ایک بہتر سوال کے ساتھ چھوڑ دیں۔",
   "[1] Coin Metrics: Market Capitalization — realized cap and MVRV definitions": "[1] سکے میٹرکس: مارکیٹ کیپٹلائزیشن - حقیقی کیپ اور MVRV تعریفیں",
   "[2] Bitcoin Developer Guide: Transactions": "[2] بٹ کوائن ڈویلپر گائیڈ: لین دین",
-  "MVRV = 2": "MVRV = 2",
-  "NUPL = 0.5": "NUPL = 0.5",
   "[3] Glassnode: Net Unrealized Profit/Loss": "[3] گلاس نوڈ: خالص غیر حقیقی منافع/نقصان",
   "Same name.": "ایک ہی نام۔",
   "Different recipe?": "مختلف نسخہ؟",
@@ -14282,5 +14280,7 @@
   "Synthetic 3D geometry comparing an aligned Discount-to-ERL rotation, a failed Discount continuation model, and a bounded counter-HTF retracement.": "ہم آہنگ ڈسکاؤنٹ سے ERL گردش، ناکام ڈسکاؤنٹ تسلسل ماڈل، اور محدود جوابی HTF ریٹریسمنٹ کا موازنہ کرنے والی مصنوعی 3D جیومیٹری۔",
   "Anatomy of the Daily Range & Intraday Profiles": "یومیہ رینج کی ساخت اور انٹراڈے پروفائلز",
   "Daily Range Anatomy breaks down the daily candle into a structured intraday delivery sequence:": "یومیہ رینج کی ساخت یومیہ کینڈل کو ایک منظم انٹراڈے ڈیلیوری ترتیب میں تقسیم کرتی ہے:",
-  "Entry Variant & Execution Cost Separation (Higher-Timeframe Discipline)": "انٹری ویرینٹ اور عملدرآمد لاگت کی علیحدگی (ہائر ٹائم فریم اصول)"
+  "Entry Variant & Execution Cost Separation (Higher-Timeframe Discipline)": "انٹری ویرینٹ اور عملدرآمد لاگت کی علیحدگی (ہائر ٹائم فریم اصول)",
+  "RDRB": "آر ڈی آر بی (RDRB)",
+  "ATR": "اے ٹی آر (ATR)"
 }

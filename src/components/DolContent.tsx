@@ -1,3 +1,4 @@
+import { TakeawaysMeta } from './ChapterTakeaways';
 import React, { useState } from 'react';
 import {
   Activity,
@@ -123,7 +124,7 @@ function linkifyText(
   let cursor = 0;
   selected.forEach((m, idx) => {
     urlCount.set(m.url, (urlCount.get(m.url) || 0) + 1);
-    if (m.start > cursor) nodes.push(usedHighlights ? applyDefaultHighlights(text.slice(cursor, m.start), usedHighlights) : text.slice(cursor, m.start));
+    if (m.start > cursor) nodes.push(<React.Fragment key={`pre-${idx}`}>{usedHighlights ? applyDefaultHighlights(text.slice(cursor, m.start), usedHighlights) : text.slice(cursor, m.start)}</React.Fragment>);
     nodes.push(
       <a key={`ctx-${idx}-${m.url}`} className={`fvg-context-link ${linkClassForUrl(m.url)}`} href={href(m.url)}>
         {m.raw}
@@ -131,7 +132,7 @@ function linkifyText(
     );
     cursor = m.end;
   });
-  if (cursor < text.length) nodes.push(usedHighlights ? applyDefaultHighlights(text.slice(cursor), usedHighlights) : text.slice(cursor));
+  if (cursor < text.length) nodes.push(<React.Fragment key="tail">{usedHighlights ? applyDefaultHighlights(text.slice(cursor), usedHighlights) : text.slice(cursor)}</React.Fragment>);
   return nodes;
 }
 
@@ -204,7 +205,7 @@ export function DolContent({ staticOnly = false }: { staticOnly?: boolean }) {
 
   return (
     <div className="fvg-document dol-document">
-      <section className="fvg-takeaways" aria-labelledby="dol-takeaways-heading">
+      <section id="key-takeaways" className="fvg-takeaways" aria-labelledby="dol-takeaways-heading">
         <h2 id="dol-takeaways-heading">
           <Sparkles size={18} aria-hidden="true" />
           <span>{t('Key Takeaways')}</span>
@@ -214,7 +215,7 @@ export function DolContent({ staticOnly = false }: { staticOnly?: boolean }) {
             <li key={idx}>{linkifyText(t(item), href, urlCount, 2, usedHighlights)}</li>
           ))}
         </ul>
-      </section>
+      <TakeawaysMeta chapterId={1023} /></section>
 
       <LessonExtract name={`${lesson.h1} — ${t('DOL Target Selection Formula')}`} kind="formula">
         <div className="dol-formula-box">

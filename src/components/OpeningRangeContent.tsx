@@ -79,7 +79,7 @@ export const OpeningRangeContent: React.FC<{ staticOnly?: boolean }> = ({ static
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="or-table-wrap">
+        <div key={idx} className="fvg-table-scroll or-table-wrap">
           <table className="or-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

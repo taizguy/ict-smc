@@ -129,7 +129,7 @@ export function OrderBookVisual({ kind, staticOnly = false }: { kind: OrderBookV
           </strong>
           <span>{t('Synthetic snapshot · not live quotes')}</span>
         </div>
-        <svg viewBox="0 0 680 350" className="ob-svg" role="img" aria-label={t('Order book anatomy showing asks above spread and bids below')}>
+        <svg viewBox="0 0 720 350" className="ob-svg" role="img" aria-label={t('Order book anatomy showing asks above spread and bids below')}>
           <rect x="16" y="14" width="384" height="128" rx="8" className="ob-panel-ask" />
           <text x="30" y="34" fontSize="12" fontWeight="700" className="ob-txt-ask">
             {t('ASKS (Resting Sell Limits)')}
@@ -186,14 +186,14 @@ export function OrderBookVisual({ kind, staticOnly = false }: { kind: OrderBookV
             {t('No resting limit rests at mid')}
           </text>
 
-          <rect x="420" y="14" width="244" height="316" rx="8" className="ob-panel-card" />
+          <rect x="420" y="14" width="284" height="316" rx="8" className="ob-panel-card" />
           <text x="436" y="42" fontSize="13.5" fontWeight="700">
             {t('How Prices Sort')}
           </text>
-          <text x="436" y="76" fontSize="12.5">
+          <text x="436" y="76" fontSize="11.5">
             {t('• Asks sort lowest → highest up the ladder.')}
           </text>
-          <text x="436" y="106" fontSize="12.5">
+          <text x="436" y="106" fontSize="11.5">
             {t('• Bids sort highest → lowest down the ladder.')}
           </text>
           <text x="436" y="136" fontSize="12.5">
@@ -206,7 +206,7 @@ export function OrderBookVisual({ kind, staticOnly = false }: { kind: OrderBookV
           <text x="436" y="242" fontSize="12.5" fontWeight="600" className="ob-txt-amber">
             {t('Tick Increment = $0.25')}
           </text>
-          <text x="436" y="272" fontSize="12">
+          <text x="436" y="272" fontSize="11">
             {t('Resting limits wait as Makers until matched.')}
           </text>
         </svg>
@@ -497,7 +497,7 @@ export function OrderBookVisual({ kind, staticOnly = false }: { kind: OrderBookV
           </div>
         )}
 
-        <div className="ob-table-scroll">
+        <div className="fvg-table-scroll ob-table-scroll">
           <table>
             <thead>
               <tr>
@@ -573,7 +573,7 @@ export function OrderBookVisual({ kind, staticOnly = false }: { kind: OrderBookV
 
         {walkResult && (
           <>
-            <div className="ob-table-scroll">
+            <div className="fvg-table-scroll ob-table-scroll">
               <table>
                 <caption className="sr-only">{t('Order Book Walk Breakdown')}</caption>
                 <thead>
@@ -798,7 +798,7 @@ export function OrderBookVisual({ kind, staticOnly = false }: { kind: OrderBookV
           </strong>
           <span>{t('Max Volume Clearing Price')}: ${auctionData.clearingPrice.toFixed(2)}</span>
         </div>
-        <div className="ob-table-scroll">
+        <div className="fvg-table-scroll ob-table-scroll">
           <table>
             <thead>
               <tr>
@@ -873,7 +873,7 @@ export function OrderBookVisual({ kind, staticOnly = false }: { kind: OrderBookV
         <text x="536" y="112" fontSize="11.5" fontWeight="700" className="ob-txt-amber">
           {t('3-Candle FVG')}
         </text>
-        <text x="366" y="192" fontSize="12">
+        <text x="350" y="192" fontSize="11">
           {t('Candles compress fills; they never display the queue.')}
         </text>
       </svg>

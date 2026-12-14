@@ -158,13 +158,14 @@ export const JudasSwingScene: React.FC<{ staticOnly?: boolean }> = ({ staticOnly
             <button
               type="button"
               className="jsw-icon-btn"
-              aria-label={t('Next stage')}
+              aria-label={t('Step')}
               onClick={() => {
                 setPlaying(false);
                 setStageIdx((i) => (i + 1) % 4);
               }}
             >
               <SkipForward size={14} aria-hidden="true" />
+              <span>{t('Step')}</span>
             </button>
             <button
               type="button"

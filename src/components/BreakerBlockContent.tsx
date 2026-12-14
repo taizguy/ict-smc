@@ -245,7 +245,7 @@ export const BreakerBlockContent: React.FC<{ staticOnly?: boolean }> = ({ static
             )}
 
             {sec.table && (
-              <div className="bb-table-wrap">
+              <div className="fvg-table-scroll bb-table-wrap">
                 <table className="bb-table">
                   <caption>{t(sec.table.caption)}</caption>
                   <thead>
@@ -299,7 +299,7 @@ export const BreakerBlockContent: React.FC<{ staticOnly?: boolean }> = ({ static
             )}
 
             {sec.glossaryTerms && (
-              <div className="bb-table-wrap">
+              <div className="fvg-table-scroll bb-table-wrap">
                 <table className="bb-table">
                   <caption>{t('22 Breaker Block & Polarity Flip Definitions')}</caption>
                   <thead>

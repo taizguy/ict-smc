@@ -30,7 +30,7 @@ export function DeliveryLessonSupport({ chapterId, section }: { chapterId: numbe
   if (section !== 'links' && !content) return null;
   if (section === 'comparison' && content) return <section className="delivery-reference" id="delivery-comparison">
     <h2>{t(content.heading)}</h2>
-    <div className="delivery-table-scroll" role="region" aria-label={t(content.heading)} tabIndex={0}>
+    <div className="fvg-table-scroll delivery-table-scroll" role="region" aria-label={t(content.heading)} tabIndex={0}>
       <table><caption>{t(chapterId===49?'Measurements from the May 14 source chart':content.heading)}</caption><thead><tr>{content.columns.map(label => <th scope="col" key={label}>{t(label)}</th>)}</tr></thead>
         <tbody>{content.rows.map(row => <tr key={row[0]}>{row.map((cell, i) => i === 0 ? <th scope="row" key={i}>{t(cell)}</th> : <td key={i}>{t(cell)}</td>)}</tr>)}</tbody>
       </table>

@@ -17,6 +17,7 @@ export const PdArraysComparedScene: React.FC<{ staticOnly?: boolean }> = ({ stat
   const [resetTick, setResetTick] = useState(0);
   const scenarioRef = useRef(scenario);
   const playingRef = useRef(playing);
+  const stepRef = useRef(0);
   scenarioRef.current = scenario;
   playingRef.current = playing;
 
@@ -175,7 +176,7 @@ export const PdArraysComparedScene: React.FC<{ staticOnly?: boolean }> = ({ stat
 
       const tick = () => {
         if (disposed) return;
-        if (playingRef.current && !prefersReducedMotion) tClock += 0.015;
+        if (playingRef.current && !prefersReducedMotion) tClock += 0.015; else if (stepRef.current > 0) { tClock += 0.45 * stepRef.current; stepRef.current = 0; }
         const cycle = (tClock * 0.36) % 1;
         applyScenario(scenarioRef.current, cycle);
 
@@ -232,6 +233,7 @@ export const PdArraysComparedScene: React.FC<{ staticOnly?: boolean }> = ({ stat
               {playing ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
               <span>{t(playing ? 'Pause' : 'Play')}</span>
             </button>
+            <button type="button" className="pac-btn" onClick={() => { setPlaying(false); stepRef.current += 1; }}><span>{t('Step')}</span></button>
             <button type="button" className="pac-btn" onClick={() => setResetTick((v) => v + 1)}>
               <RotateCcw size={13} aria-hidden="true" />
               <span>{t('Reset')}</span>

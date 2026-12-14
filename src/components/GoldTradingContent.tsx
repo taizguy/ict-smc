@@ -115,7 +115,7 @@ export const GoldTradingContent: React.FC<{ staticOnly?: boolean }> = ({ staticO
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="gt-table-wrap">
+        <div key={idx} className="fvg-table-scroll gt-table-wrap">
           <table className="gt-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

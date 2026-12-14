@@ -91,7 +91,7 @@ export const TopDownAnalysisContent: React.FC<{ staticOnly?: boolean }> = ({ sta
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="tda-table-wrap">
+        <div key={idx} className="fvg-table-scroll tda-table-wrap">
           <table className="tda-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

@@ -60,6 +60,7 @@ export const InverseFvgScene: React.FC<{ staticOnly?: boolean }> = ({ staticOnly
   const [resetTick, setResetTick] = useState(0);
   const scenarioRef = useRef(scenario);
   const playingRef = useRef(playing);
+  const stepRef = useRef(0);
   scenarioRef.current = scenario;
   playingRef.current = playing;
 
@@ -131,7 +132,7 @@ export const InverseFvgScene: React.FC<{ staticOnly?: boolean }> = ({ staticOnly
       let tClock = 0;
       const tick = () => {
         if (disposed) return;
-        if (playingRef.current) tClock += 0.015;
+        if (playingRef.current) tClock += 0.015; else if (stepRef.current > 0) { tClock += 0.45 * stepRef.current; stepRef.current = 0; }
         const cycle = playingRef.current ? (tClock * 0.28) % 1 : 0.92;
         const mode = scenarioRef.current;
         const specs = SCENARIO_CANDLES[mode];
@@ -206,6 +207,7 @@ export const InverseFvgScene: React.FC<{ staticOnly?: boolean }> = ({ staticOnly
               {playing ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
               <span>{t(playing ? 'Pause' : 'Play')}</span>
             </button>
+            <button type="button" className="ifvg-btn" onClick={() => { setPlaying(false); stepRef.current += 1; }}><span>{t('Step')}</span></button>
             <button type="button" className="ifvg-btn" onClick={() => setResetTick((v) => v + 1)}>
               <RotateCcw size={13} aria-hidden="true" />
               <span>{t('Reset')}</span>

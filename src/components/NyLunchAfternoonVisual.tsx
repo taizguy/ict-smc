@@ -272,7 +272,7 @@ export const NyLunchAfternoonObjectiveDiagram: React.FC = () => {
         <text x="261" y="156" textAnchor="middle" fill="#d97706" fontSize="10" fontWeight="700" className="mono">
           117–118 FVG
         </text>
-        <text x="192" y="210" textAnchor="middle" fill="var(--ny-muted)" fontSize="10.5">
+        <text x="192" y="210" textAnchor="middle" fill="var(--ny-muted)" fontSize="9">
           {t('Destination already met; guard against treating 117–118 as fresh continuation')}
         </text>
 
@@ -291,7 +291,7 @@ export const NyLunchAfternoonObjectiveDiagram: React.FC = () => {
         <text x="646" y="144" textAnchor="middle" fill="#059669" fontSize="10" fontWeight="700" className="mono">
           117–118 FVG
         </text>
-        <text x="568" y="210" textAnchor="middle" fill="var(--ny-muted)" fontSize="10.5">
+        <text x="568" y="210" textAnchor="middle" fill="var(--ny-muted)" fontSize="9">
           {t('Same 3-candle gap geometry; destination remains open above afternoon price')}
         </text>
       </svg>

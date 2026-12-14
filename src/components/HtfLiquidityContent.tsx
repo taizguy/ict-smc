@@ -1,3 +1,4 @@
+import { TakeawaysMeta } from './ChapterTakeaways';
 import React, { useState } from 'react';
 import {
   Activity,
@@ -127,7 +128,7 @@ function linkifyText(
   let cursor = 0;
   selected.forEach((m, idx) => {
     urlCount.set(m.url, (urlCount.get(m.url) || 0) + 1);
-    if (m.start > cursor) nodes.push(usedHighlights ? applyDefaultHighlights(text.slice(cursor, m.start), usedHighlights) : text.slice(cursor, m.start));
+    if (m.start > cursor) nodes.push(<React.Fragment key={`pre-${idx}`}>{usedHighlights ? applyDefaultHighlights(text.slice(cursor, m.start), usedHighlights) : text.slice(cursor, m.start)}</React.Fragment>);
     nodes.push(
       <a key={`ctx-${idx}-${m.url}`} className={`fvg-context-link ${linkClassForUrl(m.url)}`} href={href(m.url)}>
         {m.raw}
@@ -135,7 +136,7 @@ function linkifyText(
     );
     cursor = m.end;
   });
-  if (cursor < text.length) nodes.push(usedHighlights ? applyDefaultHighlights(text.slice(cursor), usedHighlights) : text.slice(cursor));
+  if (cursor < text.length) nodes.push(<React.Fragment key="tail">{usedHighlights ? applyDefaultHighlights(text.slice(cursor), usedHighlights) : text.slice(cursor)}</React.Fragment>);
   return nodes;
 }
 
@@ -208,7 +209,7 @@ export function HtfLiquidityContent({ staticOnly = false }: { staticOnly?: boole
 
   return (
     <div className="fvg-document hlm-document">
-      <section className="fvg-takeaways" aria-labelledby="hlm-takeaways-heading">
+      <section id="key-takeaways" className="fvg-takeaways" aria-labelledby="hlm-takeaways-heading">
         <h2 id="hlm-takeaways-heading">
           <Sparkles size={18} aria-hidden="true" />
           <span>{t('Key Takeaways')}</span>
@@ -218,7 +219,7 @@ export function HtfLiquidityContent({ staticOnly = false }: { staticOnly?: boole
             <li key={idx}>{linkifyText(t(item), href, urlCount, 2, usedHighlights)}</li>
           ))}
         </ul>
-      </section>
+      <TakeawaysMeta chapterId={1024} /></section>
 
       <LessonExtract name={`${lesson.h1} — ${t('HTF Equilibrium Formula')}`} kind="formula">
         <div className="hlm-formula-box">

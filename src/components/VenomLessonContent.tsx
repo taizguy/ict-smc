@@ -251,7 +251,7 @@ export const VenomLessonContent: React.FC<{ staticOnly?: boolean }> = ({ staticO
             )}
 
             {sec.table && (
-              <div className="vm-table-wrap">
+              <div className="fvg-table-scroll vm-table-wrap">
                 <table className="vm-table">
                   <caption>{t(sec.table.caption)}</caption>
                   <thead>
@@ -305,7 +305,7 @@ export const VenomLessonContent: React.FC<{ staticOnly?: boolean }> = ({ staticO
             )}
 
             {sec.glossaryTerms && (
-              <div className="vm-table-wrap">
+              <div className="fvg-table-scroll vm-table-wrap">
                 <table className="vm-table">
                   <caption>{t('24 Venom Model, Opening Range & BPR Definitions')}</caption>
                   <thead>

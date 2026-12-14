@@ -68,7 +68,7 @@ export const FeedDifferencesContent: React.FC<{ staticOnly?: boolean }> = ({ sta
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="fd-table-wrap">
+        <div key={idx} className="fvg-table-scroll fd-table-wrap">
           <table className="fd-table">
             <thead><tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr></thead>
             <tbody>{body.map((r, ri) => <tr key={ri}>{r.map((c, ci) => <td key={ci}>{t(c)}</td>)}</tr>)}</tbody>

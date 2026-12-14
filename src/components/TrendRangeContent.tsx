@@ -1,3 +1,4 @@
+import { TakeawaysMeta } from './ChapterTakeaways';
 import React from 'react';
 import {
   AlertTriangle,
@@ -114,7 +115,7 @@ export function TrendRangeContent({ staticOnly = false }: { staticOnly?: boolean
     if (block.type === 'table' && block.rows && block.rows.length > 0) {
       const [header, ...body] = block.rows;
       return (
-        <div key={key} className="tr-table-wrap">
+        <div key={key} className="fvg-table-scroll tr-table-wrap">
           <table className="tr-table">
             <thead>
               <tr>
@@ -141,7 +142,7 @@ export function TrendRangeContent({ staticOnly = false }: { staticOnly?: boolean
 
   return (
     <div className="fvg-document tr-document">
-      <section className="fvg-takeaways" aria-labelledby="tr-takeaways-heading">
+      <section id="key-takeaways" className="fvg-takeaways" aria-labelledby="tr-takeaways-heading">
         <h2 id="tr-takeaways-heading">
           <Sparkles size={18} aria-hidden="true" />
           <span>{t('Key Takeaways')}</span>
@@ -151,7 +152,7 @@ export function TrendRangeContent({ staticOnly = false }: { staticOnly?: boolean
             <li key={idx}>{linkifyText(t(item), href, urlCount, 2, usedHighlights)}</li>
           ))}
         </ul>
-      </section>
+      <TakeawaysMeta chapterId={1011} /></section>
 
       <LessonExtract name={`${lesson.h1} — ${t('Market-Phase Identification Rule')}`} kind="formula">
         <div className="tr-formula-box">

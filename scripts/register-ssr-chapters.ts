@@ -278,10 +278,10 @@ registerChapterModule(10, {
   quickAnswer: breakDocuments.choch.quickAnswer,
   reviewScope: breakReviewScope,
 });
-registerChapterModule(1010, { Content: StructureDocumentContent, dates: structureRoomDates, quickAnswer: structureDocument.quickAnswer, reviewScope: structureReviewScope });
-registerChapterModule(7, { Content: SwingDocumentContent, dates: swingDates, quickAnswer: swingDocument.quickAnswer });
-registerChapterModule(4, { Content: LiquidityDocumentContent, RelatedLinks: LiquidityRelatedLinks, dates: liquidityDates, quickAnswer: liquidityDocument.quickAnswer });
-registerChapterModule(3, { Content: OrderBookContent, RelatedLinks: OrderBookRelatedLinks, dates: orderBookDates, quickAnswer: orderBookDocument.quickAnswer });
+registerChapterModule(1010, { Content: StructureDocumentContent, dates: structureRoomDates, tocSections: structureDocument.sections.map((sec, i) => ({ id: `1010.toc.${sec.number}`, title: sec.title, stableAnchor: `rr-section-${i}` })), quickAnswer: structureDocument.quickAnswer, reviewScope: structureReviewScope });
+registerChapterModule(7, { Content: SwingDocumentContent, dates: swingDates, tocSections: swingDocument.sections.map((sec, i) => ({ id: `7.toc.${sec.number}`, title: sec.title, stableAnchor: `rr-section-${i}` })), quickAnswer: swingDocument.quickAnswer });
+registerChapterModule(4, { Content: LiquidityDocumentContent, RelatedLinks: LiquidityRelatedLinks, dates: liquidityDates, tocSections: liquidityDocument.sections.map((sec, i) => ({ id: `4.toc.${sec.number}`, title: sec.title, stableAnchor: `rr-section-${i}` })), quickAnswer: liquidityDocument.quickAnswer });
+registerChapterModule(3, { Content: OrderBookContent, RelatedLinks: OrderBookRelatedLinks, dates: orderBookDates, tocSections: orderBookDocument.sections.map((sec, i) => ({ id: `3.toc.${sec.number}`, title: sec.title, stableAnchor: `rr-section-${i}` })), quickAnswer: orderBookDocument.quickAnswer });
 registerChapterModule(33, {
   Content: MarketMakerContent,
   RelatedLinks: MarketMakerRelatedLinks,
@@ -469,9 +469,9 @@ registerChapterModule(1034, {
   })),
   quickAnswer: oteDocument.quickAnswer,
 });
-registerChapterModule(1031, { Content: MitigationDocumentContent, RelatedLinks: MitigationRelatedLinks, dates: mitigationDates, quickAnswer: mitigationDocument.quickAnswer });
-registerChapterModule(1, { Content: PriceMovementContent, dates: priceMovementDates, quickAnswer: priceMovementLesson.quickAnswer[0] });
-registerChapterModule(13, { Content: FvgDocumentContent, dates: fvgDocumentDates, quickAnswer: fvgDocument.quickAnswer });
+registerChapterModule(1031, { Content: MitigationDocumentContent, RelatedLinks: MitigationRelatedLinks, dates: mitigationDates, tocSections: mitigationDocument.sections.map((sec, i) => ({ id: `1031.toc.${sec.number}`, title: sec.title, stableAnchor: `rr-section-${i}` })), quickAnswer: mitigationDocument.quickAnswer });
+registerChapterModule(1, { Content: PriceMovementContent, dates: priceMovementDates, tocSections: priceMovementLesson.sections.map((sec, i) => ({ id: `1.toc.${sec.id}`, title: sec.title[0], stableAnchor: `rr-section-${i}` })), quickAnswer: priceMovementLesson.quickAnswer[0] });
+registerChapterModule(13, { Content: FvgDocumentContent, dates: fvgDocumentDates, tocSections: fvgDocument.sections.map((sec, i) => ({ id: `13.toc.${sec.number}`, title: sec.title, stableAnchor: `rr-section-${i}` })), quickAnswer: fvgDocument.quickAnswer });
 registerChapterModule(15, {
   Content: OrderBlockLessonContent,
   RelatedLinks: OrderBlockRelatedLinks,

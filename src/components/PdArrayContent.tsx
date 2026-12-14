@@ -1,3 +1,4 @@
+import { TakeawaysMeta } from './ChapterTakeaways';
 import React, { useState } from 'react';
 import {
   Activity,
@@ -237,7 +238,7 @@ export function PdArrayContent({ staticOnly = false }: { staticOnly?: boolean })
     if (block.type === 'table' && block.rows) {
       const [header, ...rows] = block.rows;
       return (
-        <div className="pd-table-scroll" role="region" tabIndex={0} aria-label={t(secTitle)} key={key}>
+        <div className="fvg-table-scroll pd-table-scroll" role="region" tabIndex={0} aria-label={t(secTitle)} key={key}>
           <table>
             <thead>
               <tr>
@@ -274,7 +275,7 @@ export function PdArrayContent({ staticOnly = false }: { staticOnly?: boolean })
 
   return (
     <div className="fvg-document pd-document">
-      <section className="fvg-takeaways" aria-labelledby="pd-takeaways-heading">
+      <section id="key-takeaways" className="fvg-takeaways" aria-labelledby="pd-takeaways-heading">
         <h2 id="pd-takeaways-heading">
           <Sparkles size={18} aria-hidden="true" />
           <span>{t('Key Takeaways')}</span>
@@ -284,7 +285,7 @@ export function PdArrayContent({ staticOnly = false }: { staticOnly?: boolean })
             <li key={idx}>{linkifyText(t(item), href, urlCount, 2)}</li>
           ))}
         </ul>
-      </section>
+      <TakeawaysMeta chapterId={59} /></section>
 
       <LessonExtract name={`${lesson.h1} — ${t('Mathematical Formula')}`} kind="formula">
         <div className="pd-formula-box">

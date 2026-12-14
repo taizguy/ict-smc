@@ -110,3 +110,13 @@ html .reading-room .rr-search input:is(:hover,:focus,:focus-visible) {
 .fvg-table-scroll tbody tr:hover>*{background:color-mix(in srgb,var(--rr-accent) 5%,var(--rr-paper))}
 @media(max-width:640px){.fvg-table-scroll table{font-size:14px}.fvg-table-scroll :is(th,td){padding:11px 13px}}
 
+/* Shared Key Takeaways card styling across all 97 chapters */
+.fvg-takeaways{padding:1.45rem 1.65rem;border:1px solid var(--rr-line);border-inline-start:3px solid var(--rr-accent);border-radius:8px;background:color-mix(in srgb,var(--rr-accent) 4%,var(--rr-paper));margin:1.4rem 0 2.4rem}
+.fvg-takeaways h2{font:400 24px/1.35 var(--font-editorial);color:var(--rr-ink);margin:0 0 .9rem}
+.fvg-takeaways ul{margin:0;padding-inline-start:1.35rem;list-style:disc;display:grid;gap:.55rem}
+.fvg-takeaways li{font:400 16px/1.75 var(--font-sans);color:var(--rr-ink)}
+.fvg-takeaways mark{padding:.05rem .32rem;border-radius:3px;background:color-mix(in srgb,var(--rr-accent) 14%,transparent);color:inherit;font-weight:550}
+.fvg-takeaways-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:1rem 0 0;padding-top:.85rem;border-top:1px solid var(--rr-line);font:14px/1.6 var(--font-sans);color:var(--rr-muted)}
+.fvg-term-tip{text-decoration:underline dotted var(--rr-accent);text-underline-offset:3px;cursor:help;font-weight:600;color:var(--rr-ink)}
+@media(max-width:640px){.fvg-takeaways{padding:1.1rem 1.15rem}}
+

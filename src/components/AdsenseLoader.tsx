@@ -4,7 +4,7 @@ import { advertisingAllowed, CONSENT_EVENT } from '../utils/consent';
 /** Auto ads use a fresh document on navigation. Never refresh existing AdSense units. */
 export function AdsenseLoader() {
   useEffect(() => {
-    const eligible = /^\/(?:$|curriculum\/$|learn\/|masood\/(?:$|lectures\/|playlists\/)|tools\/(?:glossary\/|masterclass\/))/.test(location.pathname)
+    const eligible = /^\/(?:ur\/)?(?:$|curriculum\/$|learn\/|masood\/(?:$|lectures\/|playlists\/)|tools\/(?:glossary\/|masterclass\/))/.test(location.pathname)
       && !document.querySelector('meta[name="robots"]')?.getAttribute('content')?.includes('noindex');
     const sync = () => {
       const existing = document.getElementById('learnsmc-adsense');

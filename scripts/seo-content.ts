@@ -128,6 +128,20 @@ import { reviewedModelSources } from '../src/data/reviewedModelSources';
 import { MentorshipsView, MentorshipsTeaser } from '../src/components/MentorshipsView';
 import { mentorshipTracks, mentorshipPath } from '../src/data/mentorshipTracks';
 import { curriculumReview, curriculumReviewDate, chapterReviewRevision } from '../src/data/curriculumReview';
+import { isEpisodeOrVideoSource, type CurriculumSource } from '../src/data/curriculumSources';
+
+const safeCitations = (sources: CurriculumSource[]) => {
+  const filtered = sources.filter(
+    (s) =>
+      !isEpisodeOrVideoSource(s) &&
+      !/youtube\.com\/watch|youtu\.be\/|playlist\?list=|Episode\s+\d+|Mentorship\s+—\s+Episode/i.test(`${s.title} ${s.url}`),
+  );
+  const list =
+    filtered.length > 0
+      ? filtered
+      : [{ title: 'Editorial policy', url: 'https://learnsmc.xyz/about/#editorial-policy' }];
+  return list.map((source) => ({ '@type': 'CreativeWork', name: source.title, url: source.url }));
+};
 import { searchTitle, searchDescription, conciseHeading, studyTopics } from '../src/utils/searchMetadata';
 import { toolStudyGuide } from '../src/utils/toolStudyGuides';
 import { correctToolDocument } from './tools-content';
@@ -349,7 +363,7 @@ export function enrichRoute(r: RouteMeta, routes: RouteMeta[]) {
       link(`/curriculum/${topicClusters.find(c => c.part === chapter.part)!.slug}/`, `Explore ${chapter.part}`);
     r.schemaJson = { ...r.schemaJson, '@type': 'LearningResource', author: lessonAuthor, publisher,
       url: r.canonical, inLanguage: 'en', isAccessibleForFree: true, dateModified: chapterReviewRevision(chapter.id).iso,
-      citation: curriculumReview(chapter).sources.map(source => ({ '@type': 'CreativeWork', name: source.title, url: source.url })) };
+      citation: safeCitations(curriculumReview(chapter).sources) };
   }
   const children = routes.filter(c => c !== r && new URL(c.canonical).pathname.startsWith(path) &&
     !routes.some(mid => mid !== r && mid !== c && new URL(mid.canonical).pathname.startsWith(path) && new URL(c.canonical).pathname.startsWith(new URL(mid.canonical).pathname)));
@@ -360,7 +374,7 @@ export function enrichRoute(r: RouteMeta, routes: RouteMeta[]) {
     r.bodyHtml += renderToStaticMarkup(createElement(ReviewedModelSource, { modelId: path }));
     const review = reviewedModelSources(path);
     if (review) r.schemaJson = { ...r.schemaJson, dateModified: curriculumReviewDate,
-      citation: review.sources.map(source => ({ '@type': 'CreativeWork', name: source.title, url: source.url })) };
+      citation: safeCitations(review.sources) };
   }
   if (/^\/(learn|masood|tools)\//.test(path) && !r.isNoindex) r.bodyHtml += notice;
   const focusKind = (Object.keys(focusPaths) as SearchFocusKind[]).find(key => focusPaths[key] === path);
@@ -393,7 +407,7 @@ export function enrichRoute(r: RouteMeta, routes: RouteMeta[]) {
   if (glossaryTopic) {
     r.bodyHtml += renderToStaticMarkup(createElement(GlossaryTopicLink, {conceptId:glossaryTopic}));
     const sourceChapter = textbookChapters.find(c=>c.id===(cornerstoneGlossary?.chapterId ?? (glossaryTopic==='fair_value_gap' ? 13 : 15)))!;
-    r.schemaJson = { ...r.schemaJson, citation: curriculumReview(sourceChapter).sources.map(source=>({'@type':'CreativeWork',name:source.title,url:source.url})) };
+    r.schemaJson = { ...r.schemaJson, citation: safeCitations(curriculumReview(sourceChapter).sources) };
   }
   if (topicJourneys.some(journey => journey.path === path) || glossaryTopic || ['/resources/ict-smc-cheat-sheet/','/articles/pd-arrays-fvg-order-blocks-and-inversions/','/articles/liquidity-is-not-a-magnet/'].includes(path)) {
     r.schemaJson = { ...r.schemaJson, dateModified: topicJourneyRevision };

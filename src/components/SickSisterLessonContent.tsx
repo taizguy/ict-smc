@@ -225,7 +225,7 @@ export const SickSisterLessonContent: React.FC<SickSisterLessonContentProps> = (
             )}
 
             {section.table && (
-              <div className="ss71-table-wrap">
+              <div className="fvg-table-scroll ss71-table-wrap">
                 <table className="ss71-table">
                   <caption>{t(section.table.caption)}</caption>
                   <thead>

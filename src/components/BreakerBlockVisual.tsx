@@ -384,7 +384,7 @@ const WickVsBodyLab: React.FC<{ t: (s: string) => string }> = ({ t }) => {
             <line x1="468" y1="42" x2="468" y2="144" stroke="var(--bb-wick)" strokeWidth="2" />
             <rect x="454" y="52" width="28" height="82" fill="var(--bb-emerald)" rx="3" />
             <text x="504" y="68" className="bb-svg-tag-emerald">{t('Close 112.0 > 110.0')}</text>
-            <text x="504" y="106" className="bb-comic-note">{t('Confirmed MSS — Breaker Active')}</text>
+            <text x="496" y="106" fontSize="10" className="bb-comic-note">{t('Confirmed MSS — Breaker Active')}</text>
           </g>
         ) : (
           <g>

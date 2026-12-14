@@ -256,6 +256,19 @@ export function HtfLiquidityScene({ staticOnly = false }: { staticOnly?: boolean
           className="hlm-btn"
           onClick={() => {
             setPlaying(false);
+            setProgress((p) => {
+              const next = p + 0.2;
+              return next >= 1 ? 0 : next;
+            });
+          }}
+        >
+          <span>{t('Step')}</span>
+        </button>
+        <button
+          type="button"
+          className="hlm-btn"
+          onClick={() => {
+            setPlaying(false);
             setProgress(0);
           }}
         >

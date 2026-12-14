@@ -12,7 +12,7 @@ function RecognitionChart({ exercise, annotated = false, sweep = false }: { exer
       zones={annotated && exercise.zone ? [exercise.zone] : []}
       levels={sweep ? [{ price: 105, label: 'Prior high' }] : []} />
     <details className="topic-prices"><summary>{t(copy.numbers.en)}</summary>
-      <div className="topic-table"><table><caption>{t('OHLC')}</caption><thead><tr>{[copy.candle.en,'Open','High','Low','Close'].map(label => <th scope="col" key={label}>{t(label)}</th>)}</tr></thead>
+      <div className="fvg-table-scroll topic-table"><table><caption>{t('OHLC')}</caption><thead><tr>{[copy.candle.en,'Open','High','Low','Close'].map(label => <th scope="col" key={label}>{t(label)}</th>)}</tr></thead>
         <tbody>{exercise.bars.map((bar,i) => <tr key={i}><th scope="row">{i+1}</th>{[bar.open,bar.high,bar.low,bar.close].map((price,j) => <td key={j}><bdi>{price}</bdi></td>)}</tr>)}</tbody></table></div>
     </details>
   </>;

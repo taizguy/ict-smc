@@ -12,6 +12,7 @@ export const NyLunchAfternoonScene: React.FC<{ staticOnly?: boolean }> = ({ stat
   const [resetTick, setResetTick] = useState(0);
   const modeRef = useRef(mode);
   const playingRef = useRef(playing);
+  const stepRef = useRef(0);
   modeRef.current = mode;
   playingRef.current = playing;
 
@@ -104,7 +105,7 @@ export const NyLunchAfternoonScene: React.FC<{ staticOnly?: boolean }> = ({ stat
       let clock = 0;
       const tick = () => {
         if (disposed) return;
-        if (playingRef.current) clock += 0.016;
+        if (playingRef.current) clock += 0.016; else if (stepRef.current > 0) { clock += 0.45 * stepRef.current; stepRef.current = 0; }
         const p = reducedMotion ? 0.6 : (clock * 0.42) % 1;
         const m = modeRef.current;
 
@@ -184,6 +185,7 @@ export const NyLunchAfternoonScene: React.FC<{ staticOnly?: boolean }> = ({ stat
               {playing ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
               <span>{t(playing ? 'Pause' : 'Play')}</span>
             </button>
+            <button type="button" className="ny-btn" onClick={() => { setPlaying(false); stepRef.current += 1; }}><span>{t('Step')}</span></button>
             <button
               type="button"
               className="ny-btn"

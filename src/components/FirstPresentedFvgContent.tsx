@@ -85,7 +85,7 @@ export const FirstPresentedFvgContent: React.FC<{ staticOnly?: boolean }> = ({ s
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="fpfvg-table-wrap">
+        <div key={idx} className="fvg-table-scroll fpfvg-table-wrap">
           <table className="fpfvg-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

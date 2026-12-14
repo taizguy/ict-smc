@@ -95,7 +95,7 @@ export const TradingSessionsHeroDiagram: React.FC = () => {
         </text>
 
         {/* Footer legend */}
-        <text x="48" y="236" fill="var(--sess-muted)" fontSize="10.5">
+        <text x="28" y="236" fill="var(--sess-muted)" fontSize="9.5">
           {t('Timeline runs 18:00 ET → 18:00 ET (+1d) matching the CME Globex electronic trade date; 09:30 ET marks U.S. RTH cash open.')}
         </text>
       </svg>

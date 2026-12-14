@@ -81,7 +81,7 @@ export const MarketAlchemyContent: React.FC<{ staticOnly?: boolean }> = ({ stati
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="ma-table-wrap">
+        <div key={idx} className="fvg-table-scroll ma-table-wrap">
           <table className="ma-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

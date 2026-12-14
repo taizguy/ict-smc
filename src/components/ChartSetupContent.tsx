@@ -68,7 +68,7 @@ export const ChartSetupContent: React.FC<{ staticOnly?: boolean }> = ({ staticOn
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="cs-table-wrap">
+        <div key={idx} className="fvg-table-scroll cs-table-wrap">
           <table className="cs-table">
             <thead><tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr></thead>
             <tbody>{body.map((r, ri) => <tr key={ri}>{r.map((c, ci) => <td key={ci}>{t(c)}</td>)}</tr>)}</tbody>

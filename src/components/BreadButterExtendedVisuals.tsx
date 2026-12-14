@@ -551,7 +551,7 @@ const WholeSampleLedgerVisual: React.FC = () => {
         </button>
       </div>
 
-      <div className="bb70-table-wrap" style={{ marginTop: '0.5rem', marginBottom: '0.8rem' }}>
+      <div className="fvg-table-scroll bb70-table-wrap" style={{ marginTop: '0.5rem', marginBottom: '0.8rem' }}>
         <table className="bb70-table">
           <thead>
             <tr>

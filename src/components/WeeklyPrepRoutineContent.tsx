@@ -119,7 +119,7 @@ export const WeeklyPrepRoutineContent: React.FC<{ staticOnly?: boolean }> = ({ s
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="wpr-table-wrap">
+        <div key={idx} className="fvg-table-scroll wpr-table-wrap">
           <table className="wpr-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

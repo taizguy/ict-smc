@@ -12,6 +12,7 @@ export const CandlestickBasicsScene: React.FC<{ staticOnly?: boolean }> = ({ sta
   const [resetTick, setResetTick] = useState(0);
   const viewRef = useRef(view);
   const playingRef = useRef(playing);
+  const stepRef = useRef(0);
   viewRef.current = view;
   playingRef.current = playing;
 
@@ -62,7 +63,7 @@ export const CandlestickBasicsScene: React.FC<{ staticOnly?: boolean }> = ({ sta
       let clock = 0;
       const tick = () => {
         if (disposed) return;
-        if (playingRef.current) clock += 0.016;
+        if (playingRef.current) clock += 0.016; else if (stepRef.current > 0) { clock += 0.45 * stepRef.current; stepRef.current = 0; }
         const mode = viewRef.current;
 
         if (mode === '1d') {
@@ -127,6 +128,7 @@ export const CandlestickBasicsScene: React.FC<{ staticOnly?: boolean }> = ({ sta
               <Play size={13} aria-hidden="true" />
               <span>{t(playing ? 'Pause' : 'Play')}</span>
             </button>
+            <button type="button" className="cb-btn" onClick={() => { setPlaying(false); stepRef.current += 1; }}><span>{t('Step')}</span></button>
             <button type="button" className="cb-btn" onClick={() => setResetTick((v) => v + 1)}>
               <RotateCcw size={13} aria-hidden="true" />
               <span>{t('Reset')}</span>

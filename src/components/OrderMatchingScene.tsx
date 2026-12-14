@@ -12,6 +12,7 @@ export const OrderMatchingScene: React.FC<{ staticOnly?: boolean }> = ({ staticO
   const [resetTick, setResetTick] = useState(0);
   const scenarioRef = useRef(scenario);
   const playingRef = useRef(playing);
+  const stepRef = useRef(0);
   scenarioRef.current = scenario;
   playingRef.current = playing;
 
@@ -71,7 +72,7 @@ export const OrderMatchingScene: React.FC<{ staticOnly?: boolean }> = ({ staticO
       let tClock = 0;
       const tick = () => {
         if (disposed) return;
-        if (playingRef.current) tClock += 0.016;
+        if (playingRef.current) tClock += 0.016; else if (stepRef.current > 0) { tClock += 0.45 * stepRef.current; stepRef.current = 0; }
         const cycle = (tClock * 0.42) % 1;
         const mode = scenarioRef.current;
 
@@ -140,6 +141,7 @@ export const OrderMatchingScene: React.FC<{ staticOnly?: boolean }> = ({ staticO
               <Play size={13} aria-hidden="true" />
               <span>{t(playing ? 'Pause' : 'Play')}</span>
             </button>
+            <button type="button" className="om-btn" onClick={() => { setPlaying(false); stepRef.current += 1; }}><span>{t('Step')}</span></button>
             <button type="button" className="om-btn" onClick={() => setResetTick((v) => v + 1)}>
               <RotateCcw size={13} aria-hidden="true" />
               <span>{t('Reset')}</span>

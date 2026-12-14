@@ -82,7 +82,7 @@ export const TimeframeSelectionContent: React.FC<{ staticOnly?: boolean }> = ({ 
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="tfs-table-wrap">
+        <div key={idx} className="fvg-table-scroll tfs-table-wrap">
           <table className="tfs-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

@@ -88,7 +88,7 @@ export const MarketNarrativeContent: React.FC<{ staticOnly?: boolean }> = ({ sta
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="mn-table-wrap">
+        <div key={idx} className="fvg-table-scroll mn-table-wrap">
           <table className="mn-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

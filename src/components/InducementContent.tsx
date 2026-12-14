@@ -77,7 +77,7 @@ export const InducementContent: React.FC<{ staticOnly?: boolean }> = ({ staticOn
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="idm-table-wrap">
+        <div key={idx} className="fvg-table-scroll idm-table-wrap">
           <table className="idm-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

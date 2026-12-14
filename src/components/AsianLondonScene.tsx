@@ -17,6 +17,7 @@ export const AsianLondonScene: React.FC<{ staticOnly?: boolean }> = ({ staticOnl
   const [resetTick, setResetTick] = useState(0);
   const scenarioRef = useRef(scenario);
   const playingRef = useRef(playing);
+  const stepRef = useRef(0);
   scenarioRef.current = scenario;
   playingRef.current = playing;
 
@@ -184,7 +185,7 @@ export const AsianLondonScene: React.FC<{ staticOnly?: boolean }> = ({ staticOnl
 
       const tick = () => {
         if (disposed) return;
-        if (playingRef.current && !prefersReducedMotion) tClock += 0.015;
+        if (playingRef.current && !prefersReducedMotion) tClock += 0.015; else if (stepRef.current > 0) { tClock += 0.45 * stepRef.current; stepRef.current = 0; }
         const cycle = (tClock * 0.36) % 1;
         applyScenario(scenarioRef.current, cycle);
 
@@ -245,6 +246,7 @@ export const AsianLondonScene: React.FC<{ staticOnly?: boolean }> = ({ staticOnl
               {playing ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
               <span>{t(playing ? 'Pause' : 'Play')}</span>
             </button>
+            <button type="button" className="al-btn" onClick={() => { setPlaying(false); stepRef.current += 1; }}><span>{t('Step')}</span></button>
             <button type="button" className="al-btn" onClick={() => setResetTick((v) => v + 1)}>
               <RotateCcw size={13} aria-hidden="true" />
               <span>{t('Reset')}</span>

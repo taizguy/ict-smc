@@ -12,6 +12,7 @@ export const ImbalanceRebalancingScene: React.FC<{ staticOnly?: boolean }> = ({ 
   const [resetTick, setResetTick] = useState(0);
   const scenarioRef = useRef(scenario);
   const playingRef = useRef(playing);
+  const stepRef = useRef(0);
   scenarioRef.current = scenario;
   playingRef.current = playing;
 
@@ -121,7 +122,7 @@ export const ImbalanceRebalancingScene: React.FC<{ staticOnly?: boolean }> = ({ 
       let clock = 0;
       const tick = () => {
         if (disposed) return;
-        if (playingRef.current) clock += 0.016;
+        if (playingRef.current) clock += 0.016; else if (stepRef.current > 0) { clock += 0.45 * stepRef.current; stepRef.current = 0; }
         const p = reducedMotion ? 0.65 : (clock * 0.38) % 1;
         const mode = scenarioRef.current;
 
@@ -194,6 +195,7 @@ export const ImbalanceRebalancingScene: React.FC<{ staticOnly?: boolean }> = ({ 
               {playing ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
               <span>{t(playing ? 'Pause' : 'Play')}</span>
             </button>
+            <button type="button" className="ir-btn" onClick={() => { setPlaying(false); stepRef.current += 1; }}><span>{t('Step')}</span></button>
             <button type="button" className="ir-btn" onClick={() => setResetTick((v) => v + 1)}>
               <RotateCcw size={13} aria-hidden="true" />
               <span>{t('Reset')}</span>

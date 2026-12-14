@@ -123,7 +123,7 @@ export const IntermarketYieldsContent: React.FC<{ staticOnly?: boolean }> = ({ s
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="iy-table-wrap">
+        <div key={idx} className="fvg-table-scroll iy-table-wrap">
           <table className="iy-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

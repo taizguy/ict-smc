@@ -1,3 +1,4 @@
+import { TakeawaysMeta } from './ChapterTakeaways';
 import React from 'react';
 import {
   ArrowUpRight,
@@ -114,7 +115,7 @@ export function MssContent({ staticOnly = false }: { staticOnly?: boolean }) {
     if (block.type === 'table' && block.rows && block.rows.length > 0) {
       const [header, ...body] = block.rows;
       return (
-        <div key={key} className="mss-table-wrap">
+        <div key={key} className="fvg-table-scroll mss-table-wrap">
           <table className="mss-table">
             <thead>
               <tr>
@@ -141,7 +142,7 @@ export function MssContent({ staticOnly = false }: { staticOnly?: boolean }) {
 
   return (
     <div className="fvg-document mss-document">
-      <section className="fvg-takeaways" aria-labelledby="mss-takeaways-heading">
+      <section id="key-takeaways" className="fvg-takeaways" aria-labelledby="mss-takeaways-heading">
         <h2 id="mss-takeaways-heading">
           <Sparkles size={18} aria-hidden="true" />
           <span>{t('Key Takeaways')}</span>
@@ -151,7 +152,7 @@ export function MssContent({ staticOnly = false }: { staticOnly?: boolean }) {
             <li key={idx}>{linkifyText(t(item), href, urlCount, 2, usedHighlights)}</li>
           ))}
         </ul>
-      </section>
+      <TakeawaysMeta chapterId={11} /></section>
 
       <LessonExtract name={`${lesson.h1} — ${t('MSS Verification Rule')}`} kind="formula">
         <div className="mss-formula-box">

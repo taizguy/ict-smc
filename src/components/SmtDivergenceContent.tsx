@@ -90,7 +90,7 @@ export const SmtDivergenceContent: React.FC<{ staticOnly?: boolean }> = ({ stati
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;
       return (
-        <div key={idx} className="smt-table-wrap">
+        <div key={idx} className="fvg-table-scroll smt-table-wrap">
           <table className="smt-table">
             <thead>
               <tr>{head.map((c) => <th key={c}>{t(c)}</th>)}</tr>

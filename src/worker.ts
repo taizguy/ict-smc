@@ -148,9 +148,12 @@ export default {
       prefixAliases.find(([prefix]) => routePath.startsWith(prefix))?.[1] ||
       retiredSubHubRedirect;
     if (aliasTarget) {
-      url.pathname = localizedHref(aliasTarget, locale);
-      url.search = '';
-      return Response.redirect(url.href, 301);
+      const targetPath = localizedHref(aliasTarget, locale);
+      if (targetPath !== url.pathname) {
+        url.pathname = targetPath;
+        url.search = '';
+        return Response.redirect(url.href, 301);
+      }
     }
     const curriculum=curriculumTarget(routePath);if(curriculum){const target=new URL(localizedHref(curriculum,locale),url);target.search=url.search;const track=url.searchParams.get('mentorship');const lesson=chapterCatalog.find(c=>target.pathname.replace(/^\/ur(?=\/)/,'')===`/learn/${c.slug}/`);if(track&&lesson&&mentorshipTracks.some(t=>t.slug===track&&t.chapterIds.includes(lesson.id))){target.searchParams.delete('mentorship');target.hash=`mentorship=${encodeURIComponent(track)}`;}return Response.redirect(target.href,301);}
     const graphTarget = retiredGraphTarget(routePath);

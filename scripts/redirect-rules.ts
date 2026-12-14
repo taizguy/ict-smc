@@ -6,7 +6,11 @@ export function orderRedirectRules(content: string): string {
     if (!line.trim()) continue;
     if (line.trim().startsWith('#')) { comments.push(line); continue; }
     if (parts.length !== 3) throw new Error(`Malformed redirect rule: ${line}`);
-    const isPattern = parts[0].includes('*') || /(?:^|\/)\:[A-Za-z]/.test(parts[0]);
+    const [source, target] = parts;
+    if (source === target || (source.endsWith('*') && target.startsWith(source.slice(0, -1)))) {
+      throw new Error(`Self-redirecting rule is forbidden: ${line}`);
+    }
+    const isPattern = source.includes('*') || /(?:^|\/)\:[A-Za-z]/.test(source);
     (isPattern ? patterns : exact).push(line);
   }
   if (exact.length > 2000 || patterns.length > 100) throw new Error(`Cloudflare redirect budget exceeded: ${exact.length} exact, ${patterns.length} patterns.`);

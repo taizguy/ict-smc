@@ -1,13 +1,28 @@
 import {curriculumRedirects} from '../src/utils/curriculumMigration';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import worker from '../src/worker';
 import { mentorshipLessonPath, selectedMentorship } from '../src/data/mentorshipTracks';
 import { retiredGraphPaths } from '../src/utils/knowledgeGraphRoutes';
+
+const redirectsFile = path.resolve('dist/_redirects');
+const assetRedirectRules = fs.existsSync(redirectsFile)
+  ? fs.readFileSync(redirectsFile, 'utf8')
+      .split(/\r?\n/)
+      .map(line => line.trim().split(/\s+/))
+      .filter((parts): parts is [string, string, string] => parts.length === 3 && parts[0].startsWith('/'))
+  : [];
 
 let calls = 0;
 const env = { ASSETS: { fetch: async (request: Request) => {
   calls++;
   const p = new URL(request.url).pathname;
+  for (const [source, target, status] of assetRedirectRules) {
+    if (source === p || (source.endsWith('*') && p.startsWith(source.slice(0, -1)))) {
+      return new Response(null, { status: Number(status) || 301, headers: { Location: target } });
+    }
+  }
   return new Response(p === '/404.html' ? 'Not found' : p, { status: p === '/missing/' ? 404 : 200 });
 } } };
 for (const [input, destination] of [
@@ -63,6 +78,45 @@ for (const [input, destination] of [
   assert.equal(response.status, 301); assert.equal(response.headers.get('Location'), destination);
 }
 assert.equal(calls, 0, 'Redirects should not request an asset');
+
+const canonicalLabRoots = ['/tools/chartlab/', '/tools/delivery-suite/', '/tools/backtest/'] as const;
+for (const locale of ['', '/ur'] as const) {
+  for (const root of canonicalLabRoots) {
+    const canonicalUrl = `https://learnsmc.xyz${locale}${root}`;
+    const canonicalRes = await worker.fetch(new Request(canonicalUrl), env);
+    assert.equal(canonicalRes.status, 200, `Canonical lab URL must return 200 without self-redirect: ${canonicalUrl}`);
+
+    const noSlashUrl = `https://learnsmc.xyz${locale}${root.slice(0, -1)}`;
+    const noSlashRes = await worker.fetch(new Request(noSlashUrl), env);
+    assert.equal(noSlashRes.status, 301, `Non-trailing-slash lab URL must 301: ${noSlashUrl}`);
+    assert.equal(noSlashRes.headers.get('Location'), canonicalUrl);
+    const resolvedRes = await worker.fetch(new Request(noSlashRes.headers.get('Location')!), env);
+    assert.equal(resolvedRes.status, 200, `Canonical target of ${noSlashUrl} must return 200`);
+  }
+}
+
+for (const retiredSubPath of [
+  '/tools/chartlab/nq-silver-bullet-short/',
+  '/ur/tools/chartlab/nq-silver-bullet-short/',
+  '/tools/delivery-suite/ote-calculator/',
+  '/ur/tools/delivery-suite/ote-calculator/',
+  '/tools/backtest/silver-bullet/',
+  '/ur/tools/backtest/silver-bullet/',
+  '/tools/simulator/',
+  '/tools/simulator',
+  '/tools/simulator/ict-2022-model/',
+  '/ur/tools/simulator/',
+  '/ur/tools/simulator/ict-2022-model/',
+  '/tools/delivery-suite/learning-path/',
+  '/ur/tools/delivery-suite/learning-path/',
+]) {
+  const res = await worker.fetch(new Request(`https://learnsmc.xyz${retiredSubPath}`), env);
+  assert.equal(res.status, 301, `Retired sub-path must 301: ${retiredSubPath}`);
+  const target = res.headers.get('Location');
+  assert.ok(target, `Retired sub-path must set Location: ${retiredSubPath}`);
+  const targetRes = await worker.fetch(new Request(target), env);
+  assert.equal(targetRes.status, 200, `Redirect target for ${retiredSubPath} must return 200`);
+}
 for (const path of ['/missing/', '/?chapter=not-a-lesson', '/chapter/not-a-lesson/']) {
   const response = await worker.fetch(new Request(`https://learnsmc.xyz${path}`), env);
   assert.equal(response.status, 404); assert.equal(response.headers.get('X-Robots-Tag'), 'noindex');

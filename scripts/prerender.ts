@@ -1950,9 +1950,6 @@ redirectsLines.push('/tools/delivery-suite/learning-path/  /curriculum/     301'
 redirectsLines.push('/tools/simulator      /tools/backtest/       301');
 redirectsLines.push('/tools/simulator/     /tools/backtest/       301');
 redirectsLines.push('/tools/simulator/*    /tools/backtest/       301');
-redirectsLines.push('/tools/chartlab/*     /tools/chartlab/       301');
-redirectsLines.push('/tools/delivery-suite/* /tools/delivery-suite/ 301');
-redirectsLines.push('/tools/backtest/*     /tools/backtest/       301');
 redirectsLines.push('');
 // Missing documents use the generated 404 page. No success-status SPA catch-all.
 for (const [from, to] of Object.entries(canonicalAliases)) {

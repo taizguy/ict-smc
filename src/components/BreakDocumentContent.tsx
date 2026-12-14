@@ -21,7 +21,7 @@ const destinations:Array<[string[],string]>=[
  [['fair value gap','فیئر ویلیو گیپ'],'/learn/fair-value-gaps-fvg-and-consequent-encroachment/'],
  [['Chart Lab','چارٹ لیب'],'/tools/chartlab/'],
  [['Backtest Lab','بیک ٹیسٹ لیب'],'/tools/backtest/'],
- [['Trade Simulator','ٹریڈ سمیولیٹر'],'/tools/simulator/']
+ [['Trade Simulator','ٹریڈ سمیولیٹر'],'/tools/backtest/']
 ];
 const figures:Partial<Record<number,BreakVisualKind>>={1:'overview',3:'pivot',5:'wick',6:'worked',7:'failed',8:'scale',9:'labels',10:'risk'};
 const steps:BreakVisualKind[]=['map','reference','test','clock','record'];

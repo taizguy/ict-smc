@@ -377,7 +377,7 @@ export const OrderBlockRelatedLinks: React.FC = () => {
     },
     {
       title: 'Practice EUR/USD Failed Order Block -> Breaker Cases (Chart Lab)',
-      path: '/tools/chartlab/eurusd-failed-ob-breaker/',
+      path: '/tools/chartlab/',
     },
     {
       title: 'Study The Order Book in Depth (Real Limit Orders vs. Chart Zones)',

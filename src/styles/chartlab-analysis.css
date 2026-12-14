@@ -41,10 +41,18 @@ html[data-theme=dark] .wb-suite[data-workbench-tool=chartlab] {
   font-weight: 600; letter-spacing: -.025em; line-height: 1.2; max-width: 40ch;
 }
 .wb-suite[data-workbench-tool=chartlab] .workbench-content { margin-top: 0; }
-.wb-suite[data-workbench-tool=chartlab] :is(button,summary,select) {
+.wb-suite[data-workbench-tool=chartlab] :is(button,summary:not(.lesson-faq > summary),select) {
   border-radius: 5px; box-shadow: none; min-height: 44px;
   color: var(--lab-ink); background: transparent; border-color: var(--lab-rule);
   font-family: var(--font-sans); font-weight: 500; font-size: .9375rem;
+}
+.wb-suite[data-workbench-tool=chartlab] .lesson-faq > summary {
+  display: block; list-style: none; list-style-type: none;
+  border: 0; border-radius: 0; padding: 1rem 1.2rem;
+}
+.wb-suite[data-workbench-tool=chartlab] .lesson-faq > summary::-webkit-details-marker,
+.wb-suite[data-workbench-tool=chartlab] .lesson-faq > summary::marker {
+  display: none; content: "";
 }
 .wb-suite[data-workbench-tool=chartlab] :is(button,summary):hover { background: var(--lab-soft); color:var(--lab-ink); transform:none; }
 .wb-suite[data-workbench-tool=chartlab] :focus-visible { outline:2px solid var(--lab-accent); outline-offset:3px; }

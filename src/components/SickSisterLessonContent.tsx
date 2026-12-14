@@ -68,7 +68,7 @@ const contextTerms: Array<[string[], string]> = [
   [['Turtle Soup', 'ٹرٹل سوپ'], '/learn/ict-liquidity-turtle-soup-rejection-blocks/'],
   [['Liquidity Pool', 'لیکویڈیٹی پول'], '/learn/liquidity-engineering-and-liquidity-runs/'],
   [['PD array', 'PD Array', 'پی ڈی ایرے'], '/learn/ict-pd-array-selection-price-delivery-continuum/'],
-  [['Trade Simulator', 'ٹریڈ سمیولیٹر'], '/tools/simulator/'],
+  [['Trade Simulator', 'ٹریڈ سمیولیٹر'], '/tools/backtest/'],
 ];
 
 const highlightPhrases = [
@@ -358,7 +358,7 @@ export const SickSisterRelatedLinks: React.FC = () => {
     },
     {
       title: 'Practice Consolidation Sweeps & Bracket Orders in Trade Simulator',
-      path: '/tools/simulator/',
+      path: '/tools/backtest/',
     },
   ];
 

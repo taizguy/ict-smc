@@ -41,7 +41,7 @@ const ICONS: Record<string, React.ComponentType<{ size?: number; 'aria-hidden'?:
 
 const EN_LINKS: LessonLinkRule[] = [
   { terms: ['Backtest Lab'], url: '/tools/backtest/' },
-  { terms: ['Trade Simulator'], url: '/tools/simulator/' },
+  { terms: ['Trade Simulator'], url: '/tools/backtest/' },
   { terms: ['partial exit'], url: '/learn/trade-management/' },
   { terms: ['arithmetic expectancy'], url: '/learn/risk-reward-expectancy/' },
   { terms: ['replay journal'], url: '/learn/ict-replay-journaling-one-model-study/' },
@@ -49,7 +49,7 @@ const EN_LINKS: LessonLinkRule[] = [
 
 const UR_LINKS: LessonLinkRule[] = [
   { terms: ['بیک ٹیسٹ لیب'], url: '/tools/backtest/' },
-  { terms: ['ٹریڈ سمیولیٹر'], url: '/tools/simulator/' },
+  { terms: ['ٹریڈ سمیولیٹر'], url: '/tools/backtest/' },
   { terms: ['جزوی اخراج'], url: '/learn/trade-management/' },
 ];
 

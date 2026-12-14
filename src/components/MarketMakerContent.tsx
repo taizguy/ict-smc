@@ -445,7 +445,7 @@ export function MarketMakerRelatedLinks() {
   const links = [
     {
       label: 'Test Market Maker Propulsion in Chart Lab',
-      url: '/tools/chartlab/eur-mmbm-propulsion-model/',
+      url: '/tools/chartlab/',
     },
     {
       label: 'Read the Silver Bullet Time-Window Guide',

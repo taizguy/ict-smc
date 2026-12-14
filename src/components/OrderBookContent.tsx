@@ -107,7 +107,7 @@ const contextTerms: Array<[string[], string]> = [
   [['Bid-Ask Spread', 'Depth of Market', 'DOM', 'Order Book Imbalance', 'بِڈ آسک اسپریڈ'], '/tools/glossary/foundations/order-book-market-liquidity/'],
   [['Chart Lab', 'Chart Laboratory', 'چارٹ لیب'], '/tools/chartlab/'],
   [['Backtest Lab', 'replay', 'ری پلے'], '/tools/backtest/'],
-  [['Trade Simulator', 'paper trading'], '/tools/simulator/'],
+  [['Trade Simulator', 'paper trading'], '/tools/backtest/'],
 ];
 
 const interactiveChecklistItems = [

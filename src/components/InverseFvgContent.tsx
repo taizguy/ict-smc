@@ -180,7 +180,7 @@ export const InverseFvgRelatedLinks: React.FC = () => {
     { title: 'Compare: Breaker Blocks (Failed Order Blocks)', path: '/learn/breaker-blocks-trading-failed-order-blocks/' },
     { title: 'Reference: PD Arrays Compared Side by Side', path: '/learn/pd-arrays-compared/' },
     { title: 'Structure: Market Structure Shift (MSS)', path: '/learn/market-structure-shift-mss-verified-directional-shift/' },
-    { title: 'Practice: Interactive Chart Replay Simulator', path: '/tools/simulator/' },
+    { title: 'Practice: Interactive Chart Replay Simulator', path: '/tools/backtest/' },
   ];
   return (
     <nav className="rr-related-reading" aria-label={t('Continue Studying Inverse Fair Value Gaps')}>

@@ -119,6 +119,7 @@ export default {
       '/tools/ict_suite/': '/tools/delivery-suite/',
       '/tools/ict-suite/': '/tools/delivery-suite/',
       '/tools/delivery-suite/learning-path/': '/curriculum/',
+      '/tools/simulator/': '/tools/backtest/',
       '/masood/lectures/': '/masood/',
       '/masood/bias_calc/': '/masood/bias-calculator/',
       '/masood/rules/': '/masood/golden-rules/',
@@ -132,8 +133,20 @@ export default {
       ['/tools/mastery-profile/', '/tools/profile/'],
       ['/tools/ict_suite/', '/tools/delivery-suite/'],
       ['/tools/ict-suite/', '/tools/delivery-suite/'],
+      ['/tools/simulator/', '/tools/backtest/'],
     ];
-    const aliasTarget = exactAliases[routePath] || prefixAliases.find(([prefix]) => routePath.startsWith(prefix))?.[1];
+    const retiredSubHubRedirect =
+      routePath.startsWith('/tools/chartlab/') && routePath !== '/tools/chartlab/'
+        ? '/tools/chartlab/'
+        : routePath.startsWith('/tools/delivery-suite/') && routePath !== '/tools/delivery-suite/'
+          ? '/tools/delivery-suite/'
+          : routePath.startsWith('/tools/backtest/') && routePath !== '/tools/backtest/'
+            ? '/tools/backtest/'
+            : undefined;
+    const aliasTarget =
+      exactAliases[routePath] ||
+      prefixAliases.find(([prefix]) => routePath.startsWith(prefix))?.[1] ||
+      retiredSubHubRedirect;
     if (aliasTarget) {
       url.pathname = localizedHref(aliasTarget, locale);
       url.search = '';

@@ -13,7 +13,7 @@ const concepts:[MotionConcept,string,string,string][]=[
  ['sweep','Liquidity sweeps','What a move beyond a reference looks like, and why it is not a guarantee.','/learn/liquidity-engineering-and-liquidity-runs/'],
  ['sessions','Killzones','Explore New York session timing and the limits of time-based setups.','/learn/kill-zones-explained/'],
  ['po3','Power of 3','Accumulation, manipulation and distribution as an illustrative path.','/learn/daily-profiles-and-intraday-power-of-three-po3/'],
- ['simulator','Trade simulator','Practise on synthetic candles and record the reasoning behind your decisions.','/tools/simulator/'],
+ ['simulator','Backtest lab','Replay NQ=F candles bar by bar, place bracket orders, and log your decisions.','/tools/backtest/'],
 ];
 const faq=[
  ['What are ICT and Smart Money Concepts?','ICT is a trading education framework associated with Michael J. Huddleston. Smart Money Concepts is a broader set of chart-reading ideas about structure, liquidity and price imbalances. These are study frameworks, not proof of institutional intent.'],
@@ -33,7 +33,7 @@ export function LearningFirstHome(){
   <section className="playground-practice"><div className="playground-section"><div className="learning-section-heading"><div><h2>{t('Four steps. One practice loop.')}</h2><p>{t('See it. Plan it. Decide it. Test it.')}</p></div></div><div className="learning-practice-grid">{([
    ['See the pattern','Identify sweeps, displacement and gaps directly on a chart.','/tools/chartlab/','Chart Lab'],
    ['Plan the risk','Turn a fictional setup into a risk plan and a session time.','/tools/delivery-suite/','ICT Delivery Suite'],
-   ['Make a decision','Lock your plan, reveal candles and experience the outcome.','/tools/simulator/','Trade Simulator'],
+   ['Make a decision','Replay NQ=F candles, place bracket orders, and review the outcome.','/tools/backtest/','Backtest Lab'],
    ['Check the evidence','Test a defined rule on candles and compare a separate sample.','/tools/backtest/','Backtest Lab'],
   ]).map(([title,copy,path,label],i)=><a className="learning-practice-card" href={href(path)} key={path}><span className="practice-number">0{i+1}</span><div><h3>{t(title)}</h3><p>{t(copy)}</p></div><strong>{t(label)}<ArrowUpRight size={18}/></strong></a>)}</div></div></section>
   <section className="playground-reading playground-section"><div className="learning-section-heading"><h2>{t('A little perspective between the candles.')}</h2><a className="learning-text-link" href={href('/articles/')}>{t('Explore the illustrated articles')}<ArrowRight size={17}/></a></div><div className="playground-articles">{[

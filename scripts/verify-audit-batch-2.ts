@@ -48,7 +48,7 @@ for(const route of compareOnly?[]:routes) {
       assert.ok(html.includes('data-reading-chart="true"'),`No-JS candle preview: ${url}`);
       assert.ok(html.includes('data-essential-reading="chartlab"'));
     }
-    if(auditedReadingRoute(url)==='ote') assert.ok(html.includes('data-essential-reading="ote-assumptions"'));
+    if((auditedReadingRoute(url) as string)==='ote') assert.ok(html.includes('data-essential-reading="ote-assumptions"'));
     records.push({path:url,essential});
     const file=path.join(output,'pages',url,'index.html');fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,html);
   }

@@ -442,9 +442,35 @@
 
 .tool-rail-caret {
   position: absolute;
-  right: 2px;
-  bottom: 2px;
-  opacity: 0.65;
+  inset-inline-end: 1px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.tool-rail-item:hover .tool-rail-caret,
+.tool-rail-btn:focus-visible .tool-rail-caret,
+.tool-rail-item[data-flyout-open='true'] .tool-rail-caret {
+  opacity: 1;
+  transform: translateY(-50%) translateX(1px);
+}
+
+[dir='rtl'] .tool-rail-caret {
+  transform: translateY(-50%) scaleX(-1);
+}
+
+[dir='rtl'] .tool-rail-item:hover .tool-rail-caret,
+[dir='rtl'] .tool-rail-btn:focus-visible .tool-rail-caret,
+[dir='rtl'] .tool-rail-item[data-flyout-open='true'] .tool-rail-caret {
+  transform: translateY(-50%) scaleX(-1) translateX(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-rail-caret {
+    transition: none;
+  }
 }
 
 .tool-rail-badge {
@@ -513,6 +539,58 @@
 
 .studio-status-line button {
   pointer-events: auto;
+}
+
+/* Click-to-inspect OHLC Pill */
+.studio-ohlc-popover {
+  position: absolute;
+  z-index: 35;
+  width: 280px;
+  padding: 6px 9px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+  font-size: 11px;
+  line-height: 1.35;
+  pointer-events: auto;
+}
+
+.studio-ohlc-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #475569;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.studio-ohlc-popover-vals {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.studio-shell .studio-ohlc-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  padding: 2px;
+  border-radius: 4px;
+  color: #64748b !important;
+  cursor: pointer;
+}
+
+.studio-shell .studio-ohlc-close:hover {
+  background: #f1f5f9;
+  color: #0f172a !important;
 }
 
 .studio-shell .studio-ind-pill {
@@ -776,4 +854,194 @@ html:lang(ur) .studio-guide-body {
   padding: 16px;
   box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
   font-family: var(--font-sans);
+}
+
+/* Tracks dropdown trigger & portaled panel (no stray top blue line, aligned chevron, thin scrollbar) */
+.wb-suite[data-workbench-tool='chartlab'] .studio-shell :is(button, summary, select) {
+  min-height: 0;
+}
+
+.studio-shell .studio-tracks-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 27px;
+  max-width: 225px;
+  padding: 0 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #0f172a !important;
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.studio-shell .studio-tracks-trigger:hover {
+  background: #f8fafc !important;
+  border-color: #94a3b8;
+}
+
+.studio-shell .studio-tracks-trigger:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+.studio-shell .studio-tracks-trigger:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+.studio-tracks-trigger-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.studio-tracks-chevron {
+  flex-shrink: 0;
+  color: #475569 !important;
+  transition: transform 0.16s ease;
+}
+
+.studio-tracks-trigger.is-open .studio-tracks-chevron {
+  transform: rotate(180deg);
+}
+
+.studio-tracks-popover {
+  position: fixed;
+  z-index: 9999;
+  color-scheme: light;
+  background: #ffffff;
+  color: #0f172a;
+  direction: ltr;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  width: 296px;
+  max-height: 360px;
+  overflow-y: auto;
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.studio-tracks-group + .studio-tracks-group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.studio-tracks-group-label {
+  padding: 4px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.studio-tracks-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #1e293b;
+  padding: 6px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.studio-tracks-option:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.studio-tracks-option.is-active {
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.studio-tracks-option:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+.studio-tracks-option-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.studio-tracks-check {
+  flex-shrink: 0;
+  color: #16a34a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-tracks-trigger,
+  .studio-tracks-chevron {
+    transition: none;
+  }
+}
+
+/* Thin light-theme custom scrollbars & overscroll containment on chart overlays */
+.studio-tracks-popover,
+.studio-guide-body,
+.studio-portal-popover,
+.studio-right-dock {
+  --studio-scroll-thumb: #cbd5e1;
+  --studio-scroll-thumb-hover: #94a3b8;
+  scrollbar-width: thin;
+  scrollbar-color: var(--studio-scroll-thumb) transparent;
+  overscroll-behavior: contain;
+}
+
+@supports not (scrollbar-color: auto) {
+  .studio-tracks-popover,
+  .studio-guide-body,
+  .studio-portal-popover,
+  .studio-right-dock {
+    scrollbar-width: auto;
+  }
+  .studio-tracks-popover::-webkit-scrollbar,
+  .studio-guide-body::-webkit-scrollbar,
+  .studio-portal-popover::-webkit-scrollbar,
+  .studio-right-dock::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .studio-tracks-popover::-webkit-scrollbar-track,
+  .studio-guide-body::-webkit-scrollbar-track,
+  .studio-portal-popover::-webkit-scrollbar-track,
+  .studio-right-dock::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .studio-tracks-popover::-webkit-scrollbar-thumb,
+  .studio-guide-body::-webkit-scrollbar-thumb,
+  .studio-portal-popover::-webkit-scrollbar-thumb,
+  .studio-right-dock::-webkit-scrollbar-thumb {
+    background: var(--studio-scroll-thumb);
+    border-radius: 999px;
+  }
+  .studio-tracks-popover::-webkit-scrollbar-thumb:hover,
+  .studio-guide-body::-webkit-scrollbar-thumb:hover,
+  .studio-portal-popover::-webkit-scrollbar-thumb:hover,
+  .studio-right-dock::-webkit-scrollbar-thumb:hover {
+    background: var(--studio-scroll-thumb-hover);
+  }
 }

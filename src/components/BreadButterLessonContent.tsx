@@ -66,7 +66,7 @@ const contextTerms: Array<[string[], string]> = [
   [['2022 Model', '2022 ماڈل'], '/learn/ict-charter-model-13-2022-youtube-model/'],
   [['Venom Model', 'وینم ماڈل'], '/learn/the-ict-venom-model-five-stage-delivery/'],
   [['Average Daily Range', 'ADR', 'اوسط یومیہ رینج'], '/learn/ict-time-price-grids-quadrants-octants/'],
-  [['Trade Simulator', 'ٹریڈ سمیولیٹر'], '/tools/simulator/'],
+  [['Trade Simulator', 'ٹریڈ سمیولیٹر'], '/tools/backtest/'],
 ];
 
 function renderRichParagraph(
@@ -369,7 +369,7 @@ export const BreadButterRelatedLinks: React.FC = () => {
     },
     {
       title: 'Practice Consolidation Sweeps & Bracket Orders in Trade Simulator',
-      path: '/tools/simulator/',
+      path: '/tools/backtest/',
     },
   ];
 

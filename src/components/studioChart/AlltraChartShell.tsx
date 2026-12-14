@@ -50,7 +50,7 @@ import {
   type NdxTimeframe,
   type OhlcvBar,
 } from '../../data/marketData/ndx100Store';
-import type { DisplayTimezone } from '../../data/marketData/sessionWindows';
+import { formatEpochInTz, type DisplayTimezone } from '../../data/marketData/sessionWindows';
 import { CanvasChartEngine } from './CanvasChartEngine';
 import {
   SMC_PRESETS,
@@ -251,6 +251,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   const [canUndo, setCanUndo] = useState(false);
   const [canRedo, setCanRedo] = useState(false);
   const [hoverBar, setHoverBar] = useState<OhlcvBar | null>(null);
+  const [clickedCandle, setClickedCandle] = useState<{ bar: OhlcvBar; barIndex: number; x: number; y: number } | null>(null);
   const [savedLabel, setSavedLabel] = useState('Saved');
 
   // Popovers & Drawers (portaled)
@@ -342,6 +343,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
       onBarCutClick: (bar, index) => callbacksRef.current.onSelectBarCut?.(bar, index),
       onBracketUpdated: (id, patch) => callbacksRef.current.onBracketUpdated?.(id, patch),
       onVisibleRangeChange: (range) => callbacksRef.current.onVisibleRangeChange?.(range),
+      onCandleClick: (payload) => setClickedCandle(payload),
     });
     engineRef.current = engine;
     return () => {
@@ -750,6 +752,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
               <div
                 key={group.id}
                 className="tool-rail-item"
+                data-flyout-open={openFlyout?.id === group.id ? 'true' : undefined}
                 onMouseEnter={(e) => {
                   const r = e.currentTarget.getBoundingClientRect();
                   setOpenFlyout({ id: group.id, rect: { top: r.top, left: r.left, right: r.right, bottom: r.bottom } });
@@ -912,6 +915,46 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
               </div>
             )}
           </div>
+
+          {/* Click-to-inspect Candle OHLC Pill (Cursor tool) */}
+          {clickedCandle && (() => {
+            const { bar, x, y } = clickedCandle;
+            const pct = bar.open ? ((bar.close - bar.open) / bar.open) * 100 : 0;
+            const isUp = bar.close >= bar.open;
+            const stageW = stageRef.current?.clientWidth ?? 680;
+            const stageH = stageRef.current?.clientHeight ?? 420;
+            const left = Math.max(10, Math.min(stageW - 295, x - 120));
+            const top = y > 90 ? Math.max(44, y - 66) : Math.min(stageH - 80, y + 24);
+            return (
+              <div
+                className="studio-ohlc-popover studio-num"
+                role="status"
+                style={{ left, top }}
+                onMouseDown={(e) => e.stopPropagation()}
+              >
+                <div className="studio-ohlc-popover-head">
+                  <span>{formatEpochInTz(bar.time, settings.tz, true)}</span>
+                  <span style={{ color: isUp ? '#16a34a' : '#dc2626', fontWeight: 700 }}>
+                    {pct >= 0 ? '+' : ''}{pct.toFixed(2)}%
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Close candle details"
+                    className="studio-ohlc-close"
+                    onClick={() => setClickedCandle(null)}
+                  >
+                    <X size={11} />
+                  </button>
+                </div>
+                <div className="studio-ohlc-popover-vals">
+                  <span>O {bar.open.toFixed(2)}</span>
+                  <span>H {bar.high.toFixed(2)}</span>
+                  <span>L {bar.low.toFixed(2)}</span>
+                  <span>C {bar.close.toFixed(2)}</span>
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Draggable Floating Favorites Toolbar */}
           {showFavoritesBar && favorites.length > 0 && (
@@ -1080,7 +1123,11 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
 
           {/* Slide-over Lesson Guide Drawer */}
           {showGuide && guideContent && (
-            <aside className="studio-guide-drawer" aria-label={guideTitle}>
+            <aside
+              className="studio-guide-drawer"
+              aria-label={guideTitle}
+              onWheel={(e) => e.stopPropagation()}
+            >
               <div className="studio-guide-head">
                 <span>{guideTitle}</span>
                 <button type="button" className="studio-icon-btn" onClick={() => setShowGuide(false)}>

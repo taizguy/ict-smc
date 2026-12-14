@@ -1,30 +1,12 @@
 import {glossaryPrimaryPaths} from './glossaryPrimaryPaths';
 import { withoutLocale } from '../i18n/locale';
 
-const LEGACY_PRACTICE_PATHS = new Set([
-  '/tools/simulator/ict-2022-model/',
-  '/tools/simulator/silver-bullet-short/',
-  '/tools/simulator/london-judas-swing/',
-  '/tools/simulator/failed-ob-breaker/',
-  '/tools/simulator/ote-expansion-long/',
-  '/tools/simulator/news-driver-reversal/',
-  '/tools/backtest/2022-mentorship-model/',
-  '/tools/backtest/charter-model-1/',
-  '/tools/backtest/charter-model-8/',
-  '/tools/backtest/charter-model-9/',
-  '/tools/backtest/silver-bullet/',
-  '/tools/backtest/breaker-reversal/',
-]);
-
 /** Only routes whose actual reading/view components are shared with prerendering. */
 export function auditedReadingRoute(pathname: string) {
   const path = withoutLocale(pathname).replace(/\/?$/, '/');
-  if(LEGACY_PRACTICE_PATHS.has(path))return 'legacy-practice';
-  if (/^\/tools\/chartlab\/(?:[^/]+\/)?$/.test(path)) return 'chartlab';
+  if (path === '/tools/chartlab/') return 'chartlab';
   if (glossaryPrimaryPaths.has(path)) return 'glossary';
-  if (['/tools/delivery-suite/','/tools/simulator/','/tools/backtest/'].includes(path)) return 'practice';
-  if (path === '/tools/delivery-suite/ote-calculator/') return 'ote';
-  if (/^\/tools\/delivery-suite\/(macro-clock|judas-planner)\/$/.test(path)) return 'delivery-module';
+  if (['/tools/delivery-suite/','/tools/backtest/'].includes(path)) return 'practice';
   if (/^\/masood\/lectures\/[^/]+\/$/.test(path)) return 'masood';
   if (
     path === '/masood/' ||

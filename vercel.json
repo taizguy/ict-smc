@@ -1968,6 +1968,86 @@
       "source": "/ur/tools/glossary/trade-models/ict-2022-and-silver-bullet-mechanics/",
       "destination": "/ur/tools/glossary/trade-models/ict-2022-model/",
       "permanent": true
+    },
+    {
+      "source": "/tools/simulator",
+      "destination": "/tools/backtest/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/simulator/",
+      "destination": "/tools/backtest/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/simulator/:path*",
+      "destination": "/tools/backtest/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/simulator",
+      "destination": "/ur/tools/backtest/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/simulator/",
+      "destination": "/ur/tools/backtest/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/simulator/:path*",
+      "destination": "/ur/tools/backtest/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/delivery-suite/learning-path",
+      "destination": "/curriculum/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/delivery-suite/learning-path/",
+      "destination": "/curriculum/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/delivery-suite/learning-path",
+      "destination": "/ur/curriculum/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/delivery-suite/learning-path/",
+      "destination": "/ur/curriculum/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/chartlab/:slug+",
+      "destination": "/tools/chartlab/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/chartlab/:slug+",
+      "destination": "/ur/tools/chartlab/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/delivery-suite/:slug+",
+      "destination": "/tools/delivery-suite/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/delivery-suite/:slug+",
+      "destination": "/ur/tools/delivery-suite/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/backtest/:slug+",
+      "destination": "/tools/backtest/",
+      "permanent": true
+    },
+    {
+      "source": "/ur/tools/backtest/:slug+",
+      "destination": "/ur/tools/backtest/",
+      "permanent": true
     }
   ],
   "headers": [

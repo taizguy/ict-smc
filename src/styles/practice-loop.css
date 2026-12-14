@@ -11,7 +11,7 @@ html[data-theme=dark] :is(.practice-page,.practice-loop,.practice-next,.practice
 .practice-page button,.practice-page summary{min-height:44px}
 .practice-role{font-size:1.05rem;line-height:1.6;margin:12px 0 22px;max-width:75ch}
 .practice-loop{padding:16px 0;border-block:1px solid var(--practice-rule);margin:20px 0}
-.practice-loop ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.practice-loop ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0}
 .practice-loop li{display:flex;align-items:start;gap:9px;position:relative;padding:9px 6px 24px;min-width:0}
 .practice-loop li[data-current=true]{border-bottom:2px solid var(--practice-accent)}
 .practice-loop li>small{position:absolute;bottom:0;inset-inline-start:29px;font-size:.75rem;color:var(--practice-accent)}

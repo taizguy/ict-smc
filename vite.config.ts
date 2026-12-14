@@ -18,7 +18,7 @@ const ROUTE_CSS_MAP: Record<string, string[]> = {
   'src/components/ChapterDiagram.tsx': ['/src/styles/chapter-diagrams.css'],
   'src/components/ChapterStory.tsx': ['/src/styles/chapter-stories.css', '/src/styles/fvg-story.css', '/src/styles/fvg-lesson.css'],
   'src/components/FvgStory.tsx': ['/src/styles/fvg-story.css', '/src/styles/fvg-lesson.css'],
-  'src/components/market/ChartLabHubPage.tsx': ['/src/styles/workbench-hallmark/page.css', '/src/styles/chartlab-analysis.css', '/src/styles/visual-lab.css', '/src/styles/guided-market.css', '/src/styles/market-workspace.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css'],
+  'src/components/market/ChartLabHubPage.tsx': ['/src/styles/workbench-hallmark/page.css', '/src/styles/chartlab-analysis.css', '/src/styles/visual-lab.css', '/src/styles/guided-market.css', '/src/styles/market-workspace.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css', '/src/styles/lesson-semantics.css', '/src/styles/lab-hero.css'],
   'src/components/ChartLab.tsx': ['/src/styles/chartlab-analysis.css', '/src/styles/practice-loop.css', '/src/styles/visual-lab.css', '/src/styles/guided-market.css', '/src/styles/market-workspace.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css'],
   'src/components/TradeSimulator.tsx': ['/src/styles/practice-loop.css', '/src/styles/visual-lab.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css'],
   'src/components/BacktestLab.tsx': ['/src/styles/practice-loop.css', '/src/styles/visual-lab.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css'],
@@ -28,7 +28,7 @@ const ROUTE_CSS_MAP: Record<string, string[]> = {
   'src/components/MasterclassJournal.tsx': ['/src/styles/masterclass-journal.css'],
   'src/components/GlossaryHubView.tsx': ['/src/styles/glossary-reference.css'],
   'src/components/GlossaryReference.tsx': ['/src/styles/glossary-reference.css'],
-  'src/components/practice/PracticeLoopPage.tsx': ['/src/styles/workbench-hallmark/page.css', '/src/styles/practice-loop.css', '/src/styles/visual-lab.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css'],
+  'src/components/practice/PracticeLoopPage.tsx': ['/src/styles/workbench-hallmark/page.css', '/src/styles/practice-loop.css', '/src/styles/visual-lab.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css', '/src/styles/lesson-semantics.css', '/src/styles/lab-hero.css'],
   'src/components/TradingToolsOverview.tsx': ['/src/styles/study-workbench.css', '/src/styles/workbench-hallmark/page.css'],
   'src/components/TradingToolsWorkbench.tsx': ['/src/styles/study-workbench.css', '/src/styles/workbench-hallmark/page.css', '/src/styles/visual-lab.css', '/src/styles/chapter-diagrams.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css', '/src/styles/guided-market.css', '/src/styles/market-workspace.css'],
   'src/components/ChapterRoom.tsx': [

@@ -364,7 +364,7 @@ export const BreakerBlockRelatedLinks: React.FC = () => {
   const links = [
     {
       title: 'Practice EUR/USD Failed Order Block -> Breaker Cases (Chart Lab)',
-      path: '/tools/chartlab/eurusd-failed-ob-breaker/',
+      path: '/tools/chartlab/',
     },
     {
       title: 'ICT Unicorn Model: Breaker Block + Fair Value Gap Masterclass',

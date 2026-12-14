@@ -38,6 +38,7 @@ export interface EngineCallbacks {
   onBarCutClick?: (bar: OhlcvBar, index: number) => void;
   onBracketUpdated?: (id: string, patch: { entryPrice?: number; stopPrice?: number; targetPrice?: number }) => void;
   onVisibleRangeChange?: (range: VisibleChartRange) => void;
+  onCandleClick?: (payload: { bar: OhlcvBar; barIndex: number; x: number; y: number } | null) => void;
 }
 
 type HandleId = 'tl' | 'tm' | 'tr' | 'ml' | 'mr' | 'bl' | 'bm' | 'br' | 'p0' | 'p1' | 'entry' | 'tp' | 'sl' | 'body';
@@ -138,6 +139,8 @@ export class CanvasChartEngine {
   private shiftHeld = false;
   private spaceHeld = false;
   private snappedPoint: { x: number; y: number; epoch: number; price: number } | null = null;
+  private cursorMagnetPoint: { x: number; y: number; epoch: number; price: number } | null = null;
+  private panMoved = false;
 
   private isPanning = false;
   private isScalingY = false;
@@ -197,11 +200,11 @@ export class CanvasChartEngine {
   private resolveFonts() {
     if (typeof window === 'undefined') return;
     const cs = getComputedStyle(document.documentElement);
-    const bodyFont = cs.fontFamily;
-    if (bodyFont) this.fontSans = bodyFont;
+    const bodyFont = getComputedStyle(document.body).fontFamily || cs.fontFamily;
+    if (bodyFont && !bodyFont.startsWith('var(')) this.fontSans = bodyFont;
     const monoVar = cs.getPropertyValue('--font-mono').trim() || cs.getPropertyValue('--md-ref-typeface-mono').trim();
-    if (monoVar) this.fontMono = monoVar;
-    else if (bodyFont) this.fontMono = bodyFont;
+    if (monoVar && !monoVar.startsWith('var(')) this.fontMono = monoVar;
+    else if (this.fontSans) this.fontMono = this.fontSans;
   }
 
   private resize() {
@@ -242,6 +245,16 @@ export class CanvasChartEngine {
 
   public setTimeframe(tf: NdxTimeframe) {
     this.timeframe = tf;
+    this.priceAutoFit = true;
+    this.callbacks.onCandleClick?.(null);
+    if (this.bars.length) {
+      this.rightEdgeFloatIndex = clamp(
+        this.rightEdgeFloatIndex,
+        1,
+        this.bars.length - 1 + this.rightOffsetBars,
+      );
+      this.computeVisiblePriceRange();
+    }
     this.scheduleRender();
   }
 
@@ -415,9 +428,14 @@ export class CanvasChartEngine {
 
   public scrollToEpoch(epochSec: number) {
     if (!this.bars.length) return;
-    const idx = this.epochToFloatIndex(epochSec);
+    const rawIdx = this.epochToFloatIndex(epochSec);
+    const idx = clamp(rawIdx, 0, this.bars.length - 1);
     const barsOnScreen = this.plotWidth / this.barSpacing;
-    this.rightEdgeFloatIndex = idx + barsOnScreen * 0.5;
+    this.rightEdgeFloatIndex = clamp(
+      idx + barsOnScreen * 0.5,
+      Math.min(this.bars.length - 1, 5),
+      this.bars.length - 1 + this.rightOffsetBars,
+    );
     this.priceAutoFit = true;
     this.computeVisiblePriceRange();
     this.scheduleRender();
@@ -583,12 +601,17 @@ export class CanvasChartEngine {
       this.viewPriceMax = 21000;
       return;
     }
-    const leftIdx = Math.max(0, Math.floor(this.xToFloatIndex(0)));
-    const rightIdx = Math.min(this.bars.length - 1, Math.ceil(this.xToFloatIndex(this.plotWidth)));
+    let leftIdx = Math.max(0, Math.floor(this.xToFloatIndex(0)));
+    let rightIdx = Math.min(this.bars.length - 1, Math.ceil(this.xToFloatIndex(this.plotWidth)));
+    if (leftIdx > rightIdx) {
+      rightIdx = this.bars.length - 1;
+      leftIdx = Math.max(0, rightIdx - 80);
+    }
     let lo = Infinity;
     let hi = -Infinity;
     for (let i = leftIdx; i <= rightIdx; i++) {
       const b = this.bars[i];
+      if (!b || !Number.isFinite(b.low) || !Number.isFinite(b.high) || b.low <= 0) continue;
       if (b.low < lo) lo = b.low;
       if (b.high > hi) hi = b.high;
     }
@@ -687,8 +710,9 @@ export class CanvasChartEngine {
 
     // Crosshair & magnetic snap ring
     if (this.mouseX >= 0 && this.mouseX <= pw && this.mouseY >= 0 && this.mouseY <= ph) {
-      const cx = this.snappedPoint ? this.snappedPoint.x : this.mouseX;
-      const cy = this.snappedPoint ? this.snappedPoint.y : this.mouseY;
+      const activeSnap = this.snappedPoint ?? this.cursorMagnetPoint;
+      const cx = activeSnap ? activeSnap.x : this.mouseX;
+      const cy = activeSnap ? activeSnap.y : this.mouseY;
       ctx.save();
       ctx.strokeStyle = this.selectBarCutMode ? '#2563eb' : 'rgba(100, 116, 139, 0.45)';
       ctx.lineWidth = this.selectBarCutMode ? 1.5 : 1;
@@ -1137,18 +1161,29 @@ export class CanvasChartEngine {
   }
 
   private drawPriceAxis(ctx: CanvasRenderingContext2D, pw: number, ph: number) {
+    ctx.save();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(pw, 0, RIGHT_GUTTER, ph);
     const span = this.viewPriceMax - this.viewPriceMin;
-    if (!Number.isFinite(span) || span <= 0) return;
+    if (!Number.isFinite(span) || span <= 0) {
+      ctx.restore();
+      return;
+    }
     const targetTicks = Math.max(4, Math.floor(ph / 55));
     const rawStep = span / targetTicks;
     const pow10 = Math.pow(10, Math.floor(Math.log10(rawStep)));
     const norm = rawStep / pow10;
     const niceNorm = norm < 1.5 ? 1 : norm < 3 ? 2 : norm < 7 ? 5 : 10;
-    const step = niceNorm * pow10;
-    if (!Number.isFinite(step) || step <= 0) return;
+    let step = niceNorm * pow10;
+    if (!Number.isFinite(step) || step <= 0) {
+      ctx.restore();
+      return;
+    }
+    while (Math.ceil(this.viewPriceMin / step) * step > this.viewPriceMax && step > 0.25) {
+      step /= 2;
+    }
 
     const first = Math.ceil(this.viewPriceMin / step) * step;
-    ctx.save();
     ctx.fillStyle = MUTED_TEXT;
     ctx.font = `400 11px ${this.fontMono}`;
     ctx.textAlign = 'right';
@@ -1163,40 +1198,99 @@ export class CanvasChartEngine {
   }
 
   private drawTimeAxis(ctx: CanvasRenderingContext2D, pw: number, ph: number) {
-    if (!this.bars.length) return;
+    ctx.save();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, ph, pw + RIGHT_GUTTER, BOTTOM_GUTTER);
+    if (!this.bars.length) {
+      ctx.restore();
+      return;
+    }
     const leftIdx = Math.max(0, Math.floor(this.xToFloatIndex(0)));
     const rightIdx = Math.min(this.bars.length - 1, Math.ceil(this.xToFloatIndex(pw)));
+    if (leftIdx > rightIdx) {
+      ctx.restore();
+      return;
+    }
 
-    const minLabelPx = 58;
-    const stepBars = Math.max(1, Math.ceil(Math.max(88, minLabelPx) / this.barSpacing));
-    const drawnXs: number[] = [];
-    const canDrawAt = (x: number) => x >= 30 && x <= pw - 30 && drawnXs.every((dx) => Math.abs(dx - x) >= minLabelPx);
+    const LABEL_GAP_PX = 22;
+    const drawnBoxes: Array<{ left: number; right: number }> = [];
+    const tryDrawLabel = (label: string, x: number, font: string, color: string): boolean => {
+      if (!label) return false;
+      ctx.font = font;
+      const w = ctx.measureText(label).width;
+      const half = w / 2;
+      const left = x - half;
+      const right = x + half;
+      if (left < 6 || right > pw - 6) return false;
+      for (const box of drawnBoxes) {
+        if (left < box.right + LABEL_GAP_PX && right > box.left - LABEL_GAP_PX) {
+          return false;
+        }
+      }
+      drawnBoxes.push({ left, right });
+      ctx.fillStyle = color;
+      ctx.fillText(label, x, ph + BOTTOM_GUTTER / 2);
+      return true;
+    };
 
-    ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
     if (this.timeframe === '1d') {
       const MONTHS = 'JanFebMarAprMayJunJulAugSepOctNovDec';
-      let lastYear = '';
+      const boldFont = `700 11px ${this.fontMono}`;
+      const regularFont = `400 11px ${this.fontMono}`;
+
+      // Pass 1: Year boundaries (highest priority)
+      let prevYear = '';
       for (let i = leftIdx; i <= rightIdx; i++) {
         const d = getNyDateIso(this.bars[i].time);
         const yr = d.slice(0, 4);
-        const isYear = lastYear !== '' && yr !== lastYear;
-        lastYear = yr;
-        if (!isYear && i % stepBars !== 0) continue;
-        const x = this.indexToX(i);
-        if (!canDrawAt(x)) continue;
-        drawnXs.push(x);
-        const mIdx = Math.max(0, Number(d.slice(5, 7)) - 1) * 3;
-        const mo = MONTHS.slice(mIdx, mIdx + 3) || d.slice(5, 7);
-        ctx.fillStyle = isYear ? DARK_TEXT : MUTED_TEXT;
-        ctx.font = `${isYear ? 700 : 400} 11px ${this.fontMono}`;
-        ctx.fillText(isYear ? yr : `${mo} ${yr.slice(2)}`, x, ph + BOTTOM_GUTTER / 2);
+        const isYearStart = prevYear !== '' && yr !== prevYear;
+        prevYear = yr;
+        if (!isYearStart) continue;
+        tryDrawLabel(yr, this.indexToX(i), boldFont, DARK_TEXT);
+      }
+
+      // Pass 2: Dynamic granularity based on barSpacing (Day/Week -> Month -> Quarter -> Semi-annual)
+      let prevMonth = '';
+      let lastDrawnBar = -999;
+      const minDayStep = this.barSpacing >= 14 ? Math.max(4, Math.ceil(78 / this.barSpacing)) : 0;
+      for (let i = leftIdx; i <= rightIdx; i++) {
+        const d = getNyDateIso(this.bars[i].time);
+        const yr = d.slice(0, 4);
+        const moNum = Number(d.slice(5, 7));
+        const dayNum = Number(d.slice(8, 10));
+        const ym = d.slice(0, 7);
+        const isMonthStart = prevMonth !== '' && ym !== prevMonth;
+        prevMonth = ym;
+        const mo = MONTHS.slice(Math.max(0, moNum - 1) * 3, Math.max(0, moNum - 1) * 3 + 3) || d.slice(5, 7);
+
+        let label = '';
+        if (this.barSpacing >= 14) {
+          if (isMonthStart) label = `${mo} '${yr.slice(2)}`;
+          else if (i - lastDrawnBar >= minDayStep) label = `${mo} ${dayNum}`;
+        } else if (this.barSpacing >= 5) {
+          if (isMonthStart) label = moNum === 1 ? yr : mo;
+        } else if (this.barSpacing >= 2.2) {
+          if (isMonthStart && (moNum === 1 || moNum === 4 || moNum === 7 || moNum === 10)) {
+            label = moNum === 1 ? yr : mo;
+          }
+        } else {
+          if (isMonthStart && moNum === 7) {
+            label = `Jul '${yr.slice(2)}`;
+          }
+        }
+        if (label && tryDrawLabel(label, this.indexToX(i), regularFont, MUTED_TEXT)) {
+          lastDrawnBar = i;
+        }
       }
       ctx.restore();
       return;
     }
+
+    const boldIntradayFont = `700 11px ${this.fontSans}`;
+    const regularIntradayFont = `400 11px ${this.fontMono}`;
 
     // Pass 1: draw date boundaries first so adjacent HH:MM labels never collide with them
     let lastDate = '';
@@ -1205,33 +1299,26 @@ export class CanvasChartEngine {
       const isDateBoundary = lastDate !== '' && nyDate !== lastDate;
       lastDate = nyDate;
       if (!isDateBoundary) continue;
-      const x = this.indexToX(i);
-      if (!canDrawAt(x)) continue;
-      drawnXs.push(x);
-      ctx.fillStyle = DARK_TEXT;
-      ctx.font = `700 11px ${this.fontSans}`;
-      ctx.fillText(nyDate.slice(5), x, ph + BOTTOM_GUTTER / 2);
+      tryDrawLabel(nyDate.slice(5), this.indexToX(i), boldIntradayFont, DARK_TEXT);
     }
 
-    // Pass 2: draw intraday HH:MM ticks respecting >= 58px spacing
-    ctx.fillStyle = MUTED_TEXT;
-    ctx.font = `400 11px ${this.fontMono}`;
+    // Pass 2: draw intraday HH:MM ticks respecting dynamic width + 22px padding
+    const stepBars = Math.max(1, Math.ceil(84 / Math.max(1, this.barSpacing)));
     for (let i = leftIdx; i <= rightIdx; i++) {
       if (i % stepBars !== 0) continue;
-      const x = this.indexToX(i);
-      if (!canDrawAt(x)) continue;
-      drawnXs.push(x);
-      ctx.fillText(formatEpochInTz(this.bars[i].time, this.settings.tz, false), x, ph + BOTTOM_GUTTER / 2);
+      const label = formatEpochInTz(this.bars[i].time, this.settings.tz, false);
+      tryDrawLabel(label, this.indexToX(i), regularIntradayFont, MUTED_TEXT);
     }
     ctx.restore();
   }
 
   private drawCrosshairPills(ctx: CanvasRenderingContext2D, pw: number, ph: number) {
     if (this.mouseX < 0 || this.mouseX > pw || this.mouseY < 0 || this.mouseY > ph) return;
-    const cx = this.snappedPoint ? this.snappedPoint.x : this.mouseX;
-    const cy = this.snappedPoint ? this.snappedPoint.y : this.mouseY;
-    const price = this.snappedPoint ? this.snappedPoint.price : this.yToPrice(cy);
-    const epoch = this.snappedPoint ? this.snappedPoint.epoch : this.floatIndexToEpoch(this.xToFloatIndex(cx));
+    const activeSnap = this.snappedPoint ?? this.cursorMagnetPoint;
+    const cx = activeSnap ? activeSnap.x : this.mouseX;
+    const cy = activeSnap ? activeSnap.y : this.mouseY;
+    const price = activeSnap ? activeSnap.price : this.yToPrice(cy);
+    const epoch = activeSnap ? activeSnap.epoch : this.floatIndexToEpoch(this.xToFloatIndex(cx));
 
     ctx.save();
     // Price pill
@@ -1760,6 +1847,7 @@ export class CanvasChartEngine {
         this.callbacks.onSelectionChange?.(null);
       }
       this.isPanning = true;
+      this.panMoved = false;
       this.panStartX = x;
       this.panStartY = y;
       this.panStartRightEdge = this.rightEdgeFloatIndex;
@@ -1837,14 +1925,20 @@ export class CanvasChartEngine {
     if (this.isPanning) {
       const dx = x - this.panStartX;
       const dy = y - this.panStartY;
-      this.rightEdgeFloatIndex = this.panStartRightEdge - dx / this.barSpacing;
-      if (!this.priceAutoFit || Math.abs(dy) >= 6) {
-        this.priceAutoFit = false;
-        const dp = (dy / Math.max(1, this.plotHeight)) * (this.panStartPriceMax - this.panStartPriceMin);
-        this.manualPriceMin = this.panStartPriceMin + dp;
-        this.manualPriceMax = this.panStartPriceMax + dp;
+      if (Math.hypot(dx, dy) > 4) {
+        if (!this.panMoved) {
+          this.panMoved = true;
+          this.callbacks.onCandleClick?.(null);
+        }
+        this.rightEdgeFloatIndex = this.panStartRightEdge - dx / this.barSpacing;
+        if (!this.priceAutoFit || Math.abs(dy) >= 6) {
+          this.priceAutoFit = false;
+          const dp = (dy / Math.max(1, this.plotHeight)) * (this.panStartPriceMax - this.panStartPriceMin);
+          this.manualPriceMin = this.panStartPriceMin + dp;
+          this.manualPriceMax = this.panStartPriceMax + dp;
+        }
+        this.scheduleRender();
       }
-      this.scheduleRender();
       return;
     }
 
@@ -1863,6 +1957,40 @@ export class CanvasChartEngine {
 
     const snap = this.computeSnapPoint(x, y);
     this.snappedPoint = snap.snapped ? { x: snap.x, y: snap.y, epoch: snap.epoch, price: snap.price } : null;
+    this.cursorMagnetPoint = null;
+    if (
+      !snap.snapped &&
+      this.activeTool === 'cursor' &&
+      !this.selectBarCutMode &&
+      this.bars.length > 0 &&
+      x >= 0 &&
+      x <= this.plotWidth &&
+      y >= 0 &&
+      y <= this.plotHeight
+    ) {
+      const barIdx = clamp(Math.round(this.xToFloatIndex(x)), 0, this.bars.length - 1);
+      const bar = this.bars[barIdx];
+      const barX = this.indexToX(barIdx);
+      const highY = this.priceToY(bar.high);
+      const lowY = this.priceToY(bar.low);
+      if (Math.abs(x - barX) <= Math.max(10, this.barSpacing * 0.55) && y >= highY - 24 && y <= lowY + 24) {
+        let bestPrice = bar.close;
+        let bestDy = Infinity;
+        for (const p of [bar.open, bar.high, bar.low, bar.close]) {
+          const dy = Math.abs(y - this.priceToY(p));
+          if (dy < bestDy) {
+            bestDy = dy;
+            bestPrice = p;
+          }
+        }
+        this.cursorMagnetPoint = {
+          x: barX,
+          y: this.priceToY(bestPrice),
+          epoch: bar.time,
+          price: bestPrice,
+        };
+      }
+    }
     const pt: DrawingPoint = { epoch: snap.epoch, price: snap.price };
 
     if (this.bars.length && x <= this.plotWidth) {
@@ -1931,6 +2059,23 @@ export class CanvasChartEngine {
     if (this.isPanning) {
       this.isPanning = false;
       this.canvas.style.cursor = this.selectBarCutMode ? 'col-resize' : 'crosshair';
+      if (!this.panMoved && this.activeTool === 'cursor' && e.button === 0 && this.bars.length > 0) {
+        const rect = this.canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        if (x >= 0 && x <= this.plotWidth && y >= 0 && y <= this.plotHeight) {
+          const barIdx = clamp(Math.round(this.xToFloatIndex(x)), 0, this.bars.length - 1);
+          const bar = this.bars[barIdx];
+          const barX = this.indexToX(barIdx);
+          const highY = this.priceToY(bar.high);
+          const lowY = this.priceToY(bar.low);
+          if (Math.abs(x - barX) <= Math.max(10, this.barSpacing * 0.55) && y >= highY - 14 && y <= lowY + 14) {
+            this.callbacks.onCandleClick?.({ bar, barIndex: barIdx, x: barX, y: Math.min(highY, y) });
+          } else {
+            this.callbacks.onCandleClick?.(null);
+          }
+        }
+      }
       return;
     }
     if (this.activeBracketDrag) {
@@ -2028,9 +2173,20 @@ export class CanvasChartEngine {
     this.callbacks.onContextMenu?.(e.clientX, e.clientY, hit?.id ?? null, price, barIndex, epoch);
   };
 
+  private isWheelInsideOverlay(target: EventTarget | null): boolean {
+    const el = target instanceof Element ? target : null;
+    return Boolean(
+      el?.closest(
+        '.studio-guide-drawer, .studio-portal-popover, .studio-tracks-popover, .studio-modal-backdrop, .fav-toolbar, .obj-toolbar',
+      ),
+    );
+  }
+
   private onWheel = (e: WheelEvent) => {
+    if (this.isWheelInsideOverlay(e.target)) return;
     e.preventDefault();
     e.stopPropagation();
+    this.callbacks.onCandleClick?.(null);
     const rect = this.canvas.getBoundingClientRect();
     const x = clamp(e.clientX - rect.left, 0, this.plotWidth);
     const anchorFloatIdx = this.xToFloatIndex(x);
@@ -2042,6 +2198,7 @@ export class CanvasChartEngine {
   };
 
   private onContainerWheel = (e: WheelEvent) => {
+    if (this.isWheelInsideOverlay(e.target)) return;
     if (!e.defaultPrevented) {
       this.onWheel(e);
     } else {
@@ -2053,6 +2210,7 @@ export class CanvasChartEngine {
     this.mouseX = -1;
     this.mouseY = -1;
     this.snappedPoint = null;
+    this.cursorMagnetPoint = null;
     this.callbacks.onHoverBar?.(null, -1);
     this.scheduleRender();
   };
@@ -2068,6 +2226,7 @@ export class CanvasChartEngine {
       this.draftDrawing = null;
       this.measureStart = null;
       this.measureEnd = null;
+      this.callbacks.onCandleClick?.(null);
       if (this.activeTool !== 'cursor') this.setTool('cursor');
       else this.selectDrawing(null);
     } else if (e.key === 'Enter' && this.draftDrawing?.tool === 'path') {

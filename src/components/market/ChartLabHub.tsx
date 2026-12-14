@@ -1,14 +1,13 @@
-import {CaseCard,TakeawayBlock,NextStepBar,TrustFooter} from '../practice/PracticeLoop';
-import {spineCaseSummaries} from '../../data/practiceCaseCatalog';
-import {lazy,Suspense,useEffect,useRef,useState} from 'react';
-import {ArrowRight,Search,LayoutGrid,List,Pause,Play} from 'lucide-react';
+import {TakeawayBlock,NextStepBar,TrustFooter} from '../practice/PracticeLoop';
+import {LabHero} from '../practice/LabHero';
+import {LessonFaq} from '../LessonFaq';
+import {lazy,Suspense,useEffect,useState} from 'react';
+import {ArrowRight,BookOpen} from 'lucide-react';
 import {useTranslation} from '../../i18n/TranslationProvider';
-import {chartLabStudies,chartLabHubMeta,chartLabHubSchema,hubIntro,hubFaqs,hubSources,CHARTLAB_HUB_PATH,type HubStudy} from '../../data/chartLabHub';
+import {chartLabHubMeta,chartLabHubSchema,chartLabStudies,hubIntro,hubFaqs,hubSources,CHARTLAB_HUB_PATH} from '../../data/chartLabHub';
 import type {Pair} from '../../data/bilingual';
-import artwork from '../../data/chartHubArtwork.generated.json';
-import {ChartStudyLinks} from './ChartStudyLinks';
 import {SEO} from '../SEO';
-import {DRILL_PACK_SUMMARIES} from '../../data/practiceV2/drills';
+import {CHART_LAB_DRILL_CATALOG,CHART_LAB_TRACKS} from '../../data/chartLabDrillsCatalog';
 
 const ChartLabWorkspace = lazy(() => import('../practiceV2/ChartLabWorkspace'));
 
@@ -18,104 +17,169 @@ function readDrillParam(): string | null {
     : null;
 }
 
-export function ChartLabHub(){const {locale,href}=useTranslation(),ur=locale==='ur',n=ur?1:0,T=(en:string,u:string)=>ur?u:en,P=(v:Pair)=>v[n];
- const [query,setQuery]=useState(''),[group,setGroup]=useState('all'),[view,setView]=useState<'grid'|'list'>('grid'),[playing,setPlaying]=useState(false),input=useRef<HTMLInputElement>(null);
+export function ChartLabHub(){
+ const {locale,href}=useTranslation(),ur=locale==='ur',n=ur?1:0,T=(en:string,u:string)=>ur?u:en,P=(v:Pair)=>v[n];
  const [activeDrillSlug,setActiveDrillSlug]=useState<string|null>(readDrillParam);
+ const [trackFilter,setTrackFilter]=useState<'all'|1|2|3|4>('all');
  const [mounted,setMounted]=useState(false);
  useEffect(()=>{setMounted(true);},[]);
  useEffect(()=>{const sync=()=>setActiveDrillSlug(readDrillParam());window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync);},[]);
- useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!(e.target instanceof HTMLElement&&e.target.closest('input,textarea,select,[contenteditable=true]'))){e.preventDefault();input.current?.focus();}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[]);
+ const activeDrill = activeDrillSlug ? CHART_LAB_DRILL_CATALOG.find(d => d.slug === activeDrillSlug) : undefined;
+ const activeTrackGroup = activeDrill ? CHART_LAB_TRACKS.find(g => g.track === activeDrill.track) : undefined;
  const seoTag = <SEO exactMetadata title={P(chartLabHubMeta.title)} description={P(chartLabHubMeta.description)} canonicalPath={(ur?'/ur':'')+CHARTLAB_HUB_PATH} schema={chartLabHubSchema(ur?'ur':'en')} image={{url:`https://learnsmc.xyz/images/social/chartlab-hub-${ur?'ur':'en'}.png`,alt:P(chartLabHubMeta.h1)}}/>;
- if(activeDrillSlug){
-  return <div className="chartlab-hub">
-   {seoTag}
-   <div id="practice-workspace">
-    <Suspense fallback={<div className="chartlab-drill-loading">{T('Loading interactive chart drill…','انٹرایکٹو چارٹ ڈرل لوڈ ہو رہی ہے…')}</div>}>
-     <ChartLabWorkspace
-      slug={activeDrillSlug}
-      onBackToHub={() => {
-       window.history.pushState({}, '', href(CHARTLAB_HUB_PATH));
-       setActiveDrillSlug(null);
-      }}
-      onSelectDrill={(nextSlug) => {
-       window.history.pushState({}, '', href(`${CHARTLAB_HUB_PATH}?drill=${nextSlug}`));
-       setActiveDrillSlug(nextSlug);
-       window.scrollTo({ top: 0, behavior: 'auto' });
-      }}
-     />
-    </Suspense>
-   </div>
-  </div>;
- }
- const matches=(s:HubStudy)=>(group==='all'||s.group===group)&&`${s.name.join(' ')} ${s.summary.join(' ')} ${s.instrument}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
- const shown=chartLabStudies.filter(matches).length,featured=chartLabStudies[0],total=chartLabStudies.reduce((sum,s)=>sum+s.cases,0);
+
+ const handleSelectDrill = (nextSlug: string) => {
+  window.history.pushState({}, '', href(`${CHARTLAB_HUB_PATH}?drill=${nextSlug}`));
+  setActiveDrillSlug(nextSlug);
+  document.getElementById('practice-workspace')?.scrollIntoView({
+   behavior: typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+   block: 'start',
+  });
+ };
+
+ const visibleTracks = trackFilter === 'all'
+  ? CHART_LAB_TRACKS
+  : CHART_LAB_TRACKS.filter(g => g.track === trackFilter);
+
  return <div className="chartlab-hub">
  {seoTag}
- <nav className="breaker-breadcrumbs" aria-label={T('Breadcrumbs','رہنمائی کا راستہ')}><a href={href('/')}>{T('Home','ابتدا')}</a> / <a href={href('/tools/')}>{T('Practice Lab','پریکٹس لیب')}</a> / <span>{T('Chart Lab','چارٹ لیب')}</span></nav>
+ <nav className="breaker-breadcrumbs" aria-label={T('Breadcrumbs','رہنمائی کا راستہ')}>
+  <a href={href('/')}>{T('Home','ابتدا')}</a> /{' '}
+  <a href={href('/tools/')}>{T('Practice Lab','پریکٹس لیب')}</a> /{' '}
+  {activeDrill ? (
+   <>
+    <a
+     href={href(CHARTLAB_HUB_PATH)}
+     onClick={e => {
+      if (!e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+       e.preventDefault();
+       window.history.pushState({}, '', href(CHARTLAB_HUB_PATH));
+       setActiveDrillSlug(null);
+      }
+     }}
+    >
+     {T('Chart Lab','چارٹ لیب')}
+    </a>{' '}
+    / {activeTrackGroup ? <span className="chartlab-crumb-track">{activeTrackGroup.label[n]}</span> : null}
+    {activeTrackGroup ? ' / ' : null}
+    <span>{activeDrill.title[n]}</span>
+   </>
+  ) : (
+   <span>{T('Chart Lab','چارٹ لیب')}</span>
+  )}
+ </nav>
+ <LabHero
+  variant="chartlab"
+  kicker={T('Chart Lab','چارٹ لیب')}
+  meta="24 DRILLS · 4 TRACKS"
+  eyebrow={T('See it. Mark it. Verify it.','دیکھیں۔ نشان لگائیں۔ تصدیق کریں۔')}
+  title={P(chartLabHubMeta.h1)}
+  description={P(hubIntro[0])}
+  primaryHref="#practice-workspace"
+  primaryLabel={T('Launch Chart Terminal','چارٹ ٹرمینل کھولیں')}
+  secondaryHref="#chartlab-drills"
+  secondaryLabel={T('Browse 24 drills','24 مشقیں دیکھیں')}
+ />
  {mounted && (
   <div id="practice-workspace" style={{ marginBottom: 24 }}>
    <Suspense fallback={<div className="chartlab-drill-loading">{T('Loading interactive chart drill…','انٹرایکٹو چارٹ ڈرل لوڈ ہو رہی ہے…')}</div>}>
     <ChartLabWorkspace
-     slug="fvg-ce"
-     onSelectDrill={(nextSlug) => {
-      window.history.pushState({}, '', href(`${CHARTLAB_HUB_PATH}?drill=${nextSlug}`));
-      setActiveDrillSlug(nextSlug);
-      window.scrollTo({ top: 0, behavior: 'auto' });
-     }}
+     slug={activeDrillSlug || 'fvg-ce'}
+     onSelectDrill={handleSelectDrill}
     />
    </Suspense>
   </div>
  )}
  {!mounted && (
- <section className="chartlab-hub-hero"><div><h2>{T('Read the chart. Explain the decision.','چارٹ پڑھیں۔ فیصلے کی وجہ سمجھیں۔')}</h2>{hubIntro.map((v,i)=><p key={i}><ChartStudyLinks text={P(v)}/></p>)}<a className="chartlab-hub-primary" href="#chartlab-studies">{T('Choose a chart study','چارٹ مطالعہ منتخب کریں')}<ArrowRight size={18} aria-hidden="true"/></a><p className="chartlab-hub-byline">{T('By','تحریر:')} <a href={href('/about/#author')}>Umer</a> · {T('Reviewed 4 November 2026','نظرِ ثانی: 4 نومبر 2026')} · <a href="#chartlab-hub-sources">{T('Sources','ذرائع')}</a> · <a href={href('/contact/')}>{T('Report a correction','تصحیح کی اطلاع دیں')}</a></p></div>
- <figure className="chartlab-feature"><div className="chartlab-feature-toolbar"><span>{T('Synthetic XAUUSD · M5','فرضی XAUUSD · M5')}</span><button onClick={()=>setPlaying(v=>!v)} aria-pressed={playing} aria-label={T(playing?'Pause candle emphasis':'Play candle emphasis',playing?'کینڈل کی حرکت روکیں':'کینڈل کی حرکت چلائیں')}>{playing?<Pause size={16}/>:<Play size={16}/>}<span>{T(playing?'Pause':'Play',playing?'روکیں':'چلائیں')}</span></button></div><HubChart study={featured} ur={ur} playing={playing}/><figcaption><h3>{T('Follow the wick. Check the close.','وِک دیکھیں۔ بندش جانچیں۔')}</h3><p>{T('A wick crosses the midpoint. The candle closes above it. Does that break the chosen rule?','وِک وسط سے نیچے جاتی ہے، مگر کینڈل اوپر بند ہے۔ کیا منتخب شرط ٹوٹی؟')}</p><a href={href(CHARTLAB_HUB_PATH+featured.slug+'/')}>{T('Start the Gold midpoint study','گولڈ کے وسط کی مشق شروع کریں')}<ArrowRight size={16} aria-hidden="true"/></a></figcaption></figure></section>
+  <div id="practice-workspace" className="pv2-loading" style={{ marginBottom: 24 }}>
+   {T('Interactive Chart Lab terminal (24 ICT & SMC drills across 4 tracks on NQ=F) activates when JavaScript runs.','انٹرایکٹو چارٹ لیب ٹرمینل (NQ=F پر 4 ٹریکس میں 24 ICT اور SMC مشقیں) JavaScript کے ساتھ لوڈ ہوتا ہے۔')}
+  </div>
  )}
  <aside className="chartlab-beginner"><div><h2>{T('New to these concepts? Build the foundations first.','یہ تصورات نئے ہیں؟ پہلے بنیادیں سمجھیں۔')}</h2><p>{T('Learn candle prices, FVG boundaries and the difference between observing a sweep and predicting a reversal.','کینڈل کی قیمتیں، FVG کی حدیں اور سویپ دیکھنے اور ریورسل کی پیش گوئی کرنے کا فرق سمجھیں۔')}</p></div><a href={href('/curriculum/market-foundations/')}>{T('Open Market Foundations','مارکیٹ کی بنیادیں پڑھیں')}<ArrowRight size={17} aria-hidden="true"/></a></aside>
  <section id="chartlab-drills" className="chartlab-drills">
   <header className="chartlab-drills-header">
    <div>
-    <h2>{T('Interactive Chart-Marking Drills','انٹرایکٹو چارٹ مارکنگ مشقیں')}</h2>
-    <p>{T('Pin swings, draw FVG boxes and test body-close rules directly on synthetic OHLC charts with instant 3-tier feedback.','فرضی OHLC چارٹس پر براہِ راست سوئنگ، FVG باکس اور کلوز شرائط نشان زد کریں اور فوری 3-سطحی فیڈبیک حاصل کریں۔')}</p>
+    <h2>{T('24 Interactive Chart-Marking Drills','24 انٹرایکٹو چارٹ مارکنگ مشقیں')}</h2>
+    <p>{T('Pin swings, draw FVG boxes and test body-close rules across 4 progressive tracks on continuous multi-year NQ=F data.','مسلسل کثیر سالہ NQ=F ڈیٹا پر 4 تدریجی ٹریکس میں سوئنگ، FVG باکس اور کلوز شرائط نشان زد کریں۔')}</p>
+   </div>
+   <div className="chartlab-track-filters" role="group" aria-label={T('Filter drills by track','ٹریک کے مطابق مشقیں چھانٹیں')}>
+    <button type="button" className="chartlab-track-pill" aria-pressed={trackFilter === 'all'} onClick={() => setTrackFilter('all')}>
+     {T('All 24 Drills','تمام 24 مشقیں')}
+    </button>
+    {CHART_LAB_TRACKS.map(g => (
+     <button key={g.track} type="button" className="chartlab-track-pill" aria-pressed={trackFilter === g.track} onClick={() => setTrackFilter(g.track)}>
+      {T(`Track ${g.track}`,`ٹریک ${g.track}`)}
+     </button>
+    ))}
    </div>
   </header>
-  <div className="chartlab-drills-grid">
-   {DRILL_PACK_SUMMARIES.map((d, idx) => (
-    <a
-     key={d.slug}
-     href={href(`${CHARTLAB_HUB_PATH}?drill=${d.slug}`)}
-     className="chartlab-drill-card"
-     onClick={e => {
-      if (!e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-       e.preventDefault();
-       window.history.pushState({}, '', href(`${CHARTLAB_HUB_PATH}?drill=${d.slug}`));
-       setActiveDrillSlug(d.slug);
-       window.scrollTo({ top: 0, behavior: 'auto' });
-      }
-     }}
-    >
-     <div className="chartlab-drill-top">
-      <span className="chartlab-drill-meta" style={ur ? { fontFamily: 'var(--font-urdu, "Noto Naskh Arabic", Tahoma, sans-serif)' } : undefined}><span dir="ltr" style={{ fontFamily: 'var(--font-mono)' }}>{d.instrument}</span> · {d.boardCount} {T('boards','بورڈز')}</span>
-      <span className="chartlab-drill-tag" style={ur ? { fontFamily: 'var(--font-urdu, "Noto Naskh Arabic", Tahoma, sans-serif)' } : undefined}>{d.toolTag ? d.toolTag[n] : (idx === 3 ? T('Box + Ray','باکس + رے') : idx === 0 ? T('Pin','پن') : T('Pin + Ray','پن + رے'))}</span>
+  {visibleTracks.map(group => {
+   const groupDrills = CHART_LAB_DRILL_CATALOG.filter(d => d.track === group.track);
+   return (
+    <div key={group.track} className="chartlab-track-group">
+     <div className="chartlab-track-group-head">
+      <h3>{group.label[n]}</h3>
+      <p>{group.subtitle[n]}</p>
      </div>
-     <strong>{d.title[n]}</strong>
-     <p>{d.summary[n]}</p>
-     <span className="chartlab-drill-modes" style={ur ? { fontFamily: 'var(--font-urdu, "Noto Naskh Arabic", Tahoma, sans-serif)' } : undefined}>{d.modeBadge ? d.modeBadge[n] : T('4 Synthetic + 2 Real NQ=F Boards','4 فرضی + 2 حقیقی NQ=F بورڈز')}</span>
-     <span className="chartlab-drill-cta">{T('Launch interactive terminal','انٹرایکٹو ٹرمینل کھولیں')}<ArrowRight size={15} aria-hidden="true"/></span>
-    </a>
+     <div className="chartlab-drills-grid">
+      {groupDrills.map(d => {
+       const isCurrent = (activeDrillSlug || 'fvg-ce') === d.slug;
+       return (
+        <article key={d.slug} className={`chartlab-drill-card${isCurrent ? ' is-active' : ''}`}>
+         <div className="chartlab-drill-top">
+          <span className="chartlab-drill-meta" style={ur ? { fontFamily: 'var(--font-urdu, "Noto Naskh Arabic", Tahoma, sans-serif)' } : undefined}>
+           <span dir="ltr" style={{ fontFamily: 'var(--font-mono)' }}>NQ=F · {d.tf.toUpperCase()}</span>
+          </span>
+          <span className="chartlab-drill-tag" style={ur ? { fontFamily: 'var(--font-urdu, "Noto Naskh Arabic", Tahoma, sans-serif)' } : undefined}>
+           {d.toolTag[n]}
+          </span>
+         </div>
+         <strong>{d.title[n]}</strong>
+         <p>{d.summary[n]}</p>
+         <div className="chartlab-drill-chapter-row">
+          <BookOpen size={13} aria-hidden="true" />
+          <span>{T('Chapter:','باب:')} </span>
+          <a href={href(`/learn/${d.chapterSlug}/`)} className="chartlab-drill-chapter-link">
+           {d.chapterTitle[n]}
+          </a>
+         </div>
+         <div className="chartlab-drill-footer">
+          <span className="chartlab-drill-modes" style={ur ? { fontFamily: 'var(--font-urdu, "Noto Naskh Arabic", Tahoma, sans-serif)' } : undefined}>
+           {T('NQ=F Continuous','NQ=F مسلسل ڈیٹا')}
+          </span>
+          <a
+           href={href(`${CHARTLAB_HUB_PATH}?drill=${d.slug}`)}
+           className="chartlab-drill-cta"
+           onClick={e => {
+            if (!e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+             e.preventDefault();
+             handleSelectDrill(d.slug);
+            }
+           }}
+          >
+           {T('Launch drill','مشق شروع کریں')}<ArrowRight size={15} aria-hidden="true"/>
+          </a>
+         </div>
+        </article>
+       );
+      })}
+     </div>
+    </div>
+   );
+  })}
+ </section>
+ <TakeawayBlock tool="chartlab"/><NextStepBar tool="chartlab"/>
+ <section id="chartlab-faq" className="lab-faq-section" aria-labelledby="chartlab-faq-heading">
+  <h2 id="chartlab-faq-heading" className="lab-faq-heading">{T('Frequently asked questions','اکثر پوچھے جانے والے سوالات')}</h2>
+  <div className="fvg-faq">
+   {hubFaqs.map((f,i)=>(
+    <LessonFaq key={i} id={`chartlab-faq-${i+1}`} group="chartlab-hub-faq" question={P(f.q)} className="fvg-faq-card">
+     <p>{P(f.a)}</p>
+    </LessonFaq>
    ))}
   </div>
  </section>
- <section id="chartlab-studies" className="chartlab-directory"><header><div><h2>{T('Find your next chart study','اگلا چارٹ مطالعہ تلاش کریں')}</h2><p>{T(`${chartLabStudies.length} studies · ${total} contrasting cases · exact rules and prices`,`${chartLabStudies.length} مطالعات · ${total} مختلف کیسز · واضح شرائط اور قیمتیں`)}</p></div><div className="chartlab-view" role="group" aria-label={T('Study layout','مطالعے کی ترتیب')}><button aria-label={T('Grid view','گرڈ منظر')} aria-pressed={view==='grid'} onClick={()=>setView('grid')}><LayoutGrid size={18}/></button><button aria-label={T('List view','فہرست منظر')} aria-pressed={view==='list'} onClick={()=>setView('list')}><List size={18}/></button></div></header>
- <div className="chartlab-directory-controls"><div className="chartlab-search"><Search size={18} aria-hidden="true"/><label className="sr-only" htmlFor="chartlab-search">{T('Search chart studies','چارٹ مطالعات تلاش کریں')}</label><input id="chartlab-search" ref={input} value={query} onChange={e=>setQuery(e.target.value)} placeholder={T('Search concept or market…','تصور یا مارکیٹ تلاش کریں…')} type="search"/>{query&&<button onClick={()=>{setQuery('');input.current?.focus();}}>{T('Clear','صاف کریں')}</button>}</div><div className="chartlab-filters" role="group" aria-label={T('Filter by learning goal','مقصد کے مطابق چھانٹیں')}>{[['all',T('All studies','تمام مطالعات')],['formation',T('Formations & failure','تشکیل اور ناکامی')],['timing',T('Time & sessions','وقت اور سیشن')],['sequence',T('Whole-model sequence','پورے ماڈل کی ترتیب')]].map(([id,label])=><button key={id} aria-pressed={group===id} onClick={()=>setGroup(id)}>{label}<span>{id==='all'?chartLabStudies.length:chartLabStudies.filter(s=>s.group===id).length}</span></button>)}</div></div>
- <p className="chartlab-results" role="status">{T(`${shown} of ${chartLabStudies.length} studies shown`,`${chartLabStudies.length} میں سے ${shown} مطالعات نظر آ رہے ہیں`)}</p>
- <ul className="chartlab-study-grid" data-view={view}>{chartLabStudies.map(s=><li key={s.slug} hidden={!matches(s)}><CaseCard caseFile={spineCaseSummaries.find(c=>c.slug===s.slug)!} tool="chartlab"><div className="chartlab-study-image"><HubChart study={s} ur={ur}/></div><p className="practice-case-note">{s.cases} {T('cases','کیسز')} · {s.stages} {T('stages','مراحل')}</p></CaseCard></li>)}</ul>
- {shown===0&&<div className="chartlab-no-results"><h3>{T('No matching study','کوئی موزوں مطالعہ نہیں')}</h3><p>{T('Try FVG, Bitcoin, Gold or a different learning goal.','FVG، Bitcoin، Gold یا دوسرا مقصد آزمائیں۔')}</p><button onClick={()=>{setGroup('all');setQuery('');input.current?.focus();}}>{T('Show all studies','تمام مطالعات دکھائیں')}</button></div>}</section>
- <section className="chartlab-how"><h2>{T('How to use a study','مطالعہ کیسے کریں')}</h2><ol>{[[T('Inspect the reference','حوالہ جانچیں'),T('Read the earlier context and the stated convention. Select a candle to inspect its exact OHLC.','سابقہ پس منظر اور واضح شرط پڑھیں۔ اصل OHLC دیکھنے کے لیے کینڈل منتخب کریں۔')],[T('Explain the evidence','شواہد کی وجہ سمجھیں'),T('Answer the current question and read the feedback. Keep price arithmetic separate from eligibility.','موجودہ سوال کا جواب اور رائے پڑھیں۔ قیمت کا حساب اہلیت کی شرط سے الگ رکھیں۔')],[T('Compare the alternative','دوسری مثال سے ملائیں'),T('Open a failed, late or unfilled case. Explain what changed instead of memorising the winning picture.','ناکام، دیر کی یا بغیر انٹری مثال کھولیں۔ کامیاب تصویر یاد کرنے کے بجائے بتائیں کیا بدلا۔')]].map(([heading,copy],i)=><li key={heading}><span aria-hidden="true">{i+1}</span><div><h3>{heading}</h3><p>{copy}</p></div></li>)}</ol></section>
- <TakeawayBlock tool="chartlab"/><NextStepBar tool="chartlab"/>
- <section className="chartlab-hub-faq"><h2>{T('Frequently asked questions','اکثر پوچھے جانے والے سوالات')}</h2>{hubFaqs.map((f,i)=><details key={i} name="chartlab-hub-faq"><summary>{P(f.q)}</summary><div><p><ChartStudyLinks text={P(f.a)}/></p></div></details>)}</section>
- <section id="chartlab-hub-sources" className="chartlab-hub-sources"><h2>{T('Sources and honest limits','ذرائع اور واضح حدود')}</h2><p>{T('The studies explain selected ICT concepts using original teaching data. Their source lists distinguish the teaching from LearnSMC’s chosen rules. Source videos do not supply these invented prices.','مطالعات منتخب ICT تصورات کو اصل تدریسی ڈیٹا سے سمجھاتے ہیں۔ ماخذ کی فہرستیں تعلیم اور LearnSMC کی منتخب شرائط الگ کرتی ہیں۔ ویڈیوز ان فرضی قیمتوں کا ماخذ نہیں۔')}</p><ul>{hubSources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a></li>)}</ul><p>{T('Independent education by Umer. Not affiliated with or endorsed by ICT. No live orders, verified fills, performance statistics or investment advice.','عمر کی آزاد تعلیمی تحریر۔ ICT سے وابستگی یا توثیق نہیں۔ لائیو آرڈر، تصدیق شدہ فل، کارکردگی کے اعداد یا سرمایہ کاری کا مشورہ نہیں۔')} <a href={href('/disclaimer/')}>{T('Read the risk disclosure','رسک کی مکمل وضاحت پڑھیں')}</a></p></section>
- <TrustFooter reviewedAt="2026-11-04" sources={hubSources} sourceId="chartlab-hub-sources"/>
+ <TrustFooter reviewedAt="2026-11-04" sources={hubSources}/>
  </div>;
 }
-export function HubChart({study:s,ur=false,playing=false}:{study:HubStudy;ur?:boolean;playing?:boolean}){let svg=artwork[s.slug as keyof typeof artwork][ur?'ur':'en'];if(!playing)svg=svg.replace('data-playing="true"','data-playing="false"').replaceAll(' class="chartlab-demo-candle"','');return <span style={{display:'contents'}} dangerouslySetInnerHTML={{__html:svg}}/>;}
 export function ChartLabStudyNavigation({slug}:{slug:string}){const {locale,href}=useTranslation(),n=locale==='ur'?1:0,i=chartLabStudies.findIndex(s=>s.slug===slug);return <nav className="chartlab-study-navigation" aria-label={n?'مطالعات کے درمیان جائیں':'Navigate chart studies'}><a className="chartlab-hub-back" href={href(CHARTLAB_HUB_PATH)}>{n?'چارٹ لیب کے تمام مطالعات':'All Chart Lab studies'}</a><div>{[i>0?chartLabStudies[i-1]:null,i<chartLabStudies.length-1?chartLabStudies[i+1]:null].map((s,j)=>s&&<a key={s.slug} href={href(CHARTLAB_HUB_PATH+s.slug+'/')} rel={j?'next':'prev'}><span>{j?(n?'اگلا مطالعہ':'Next study'):(n?'پچھلا مطالعہ':'Previous study')}</span><strong>{s.name[n]}</strong><ArrowRight size={18} aria-hidden="true"/></a>)}</div></nav>;}

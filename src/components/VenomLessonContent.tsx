@@ -74,7 +74,7 @@ const contextTerms: Array<[string[], string]> = [
   [['Unicorn Model', 'یونیکورن ماڈل'], '/learn/breaker-blocks-trading-failed-order-blocks/'],
   [['First Presented Fair Value Gap', 'First Presented FVG', '1st PFVG', 'فرسٹ پریزنٹڈ فیئر ویلیو گیپ'], '/learn/the-1st-presented-fvg-the-0931-rule/'],
   [['Draw on Liquidity', 'لیکویڈیٹی ڈرا'], '/learn/liquidity-engineering-and-liquidity-runs/'],
-  [['Trade Simulator', 'ٹریڈ سمیولیٹر'], '/tools/simulator/'],
+  [['Trade Simulator', 'ٹریڈ سمیولیٹر'], '/tools/backtest/'],
 ];
 
 const highlightPhrases = [
@@ -390,7 +390,7 @@ export const VenomRelatedLinks: React.FC = () => {
     },
     {
       title: 'Practice Opening-Session Entry Sequences in Trade Simulator',
-      path: '/tools/simulator/',
+      path: '/tools/backtest/',
     },
   ];
 

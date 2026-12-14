@@ -65,7 +65,7 @@ export function FvgLessonDiagram({staticOnly=false,onPractice}:{staticOnly?:bool
     <p><a href="#curriculum-review-heading">{t(copy.source.en)}</a></p>
     <nav className="fvg-next" aria-label={t(copy.quiz.en)}>
       {onPractice ? <button type="button" onClick={onPractice}>{t(copy.quiz.en)}</button> : <a href="#chapter-quiz-13">{t(copy.quiz.en)}</a>}
-      <a href={href('/tools/chartlab/btc-2022-bullish-model/')}>{t(copy.lab.en)}</a>
+      <a href={href('/tools/chartlab/')}>{t(copy.lab.en)}</a>
       <a href={href('/resources/ict-smc-cheat-sheet/')}>{t(copy.sheet.en)}</a>
     </nav><p className="fvg-caption">{t(copy.labScope.en)}</p>
   </section>;

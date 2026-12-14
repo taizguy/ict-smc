@@ -14,7 +14,7 @@ const links:Array<[string[],string]>=[
  [['liquidity references','لیکویڈیٹی کے حوالوں'],'/learn/liquidity-the-most-misunderstood-word-in-trading/'],
  [['displacement','ڈسپلیسمنٹ'],'/tools/glossary/imbalances/displacement/'],
  [['ICT 2022 model','ICT 2022 ماڈل'],'/tools/masterclass/core-masterclasses/2022-model/'],
- [['Silver Bullet Chart Lab','سلور بُلٹ چارٹ لیب'],'/tools/chartlab/nq-silver-bullet-short/'],
+ [['Silver Bullet Chart Lab','سلور بُلٹ چارٹ لیب'],'/tools/chartlab/'],
  [['Backtest Lab','بیک ٹیسٹ لیب'],'/tools/backtest/'],
  [['killzone','کِل زون'],'/tools/glossary/time-and-sessions/sessions-killzones/'],
  ];

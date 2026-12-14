@@ -483,8 +483,8 @@
           "type": "list",
           "ordered": true,
           "items": [
-            "Compute exact tick-rounded retracements, 5% stop buffers, and contract sizing in the OTE Calculator (/tools/delivery-suite/ote-calculator/).",
-            "Rehearse long expansion timing and invalidation discipline inside the OTE Expansion Long Trade Simulator (/tools/simulator/ote-expansion-long/).",
+            "Compute exact tick-rounded retracements, 5% stop buffers, and contract sizing in the OTE Calculator (/tools/delivery-suite/).",
+            "Rehearse long expansion timing and invalidation discipline inside the OTE Expansion Long Trade Simulator (/tools/backtest/).",
             "Log 30 clean examples—including losing breaks beyond 1.0—inside the Chart Laboratory (/tools/chartlab/) and Backtest Lab (/tools/backtest/) before forming conclusions."
           ]
         }

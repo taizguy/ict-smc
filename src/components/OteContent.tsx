@@ -89,8 +89,8 @@ const contextTerms: Array<[string[], string]> = [
   [['Inverse FVG', 'IFVG', 'انورس FVG'], '/learn/inverse-fair-value-gaps-ifvg-role-reversal-imbalances/'],
   [['CPI', 'NFP', 'FOMC', 'High-Resistance Liquidity'], '/learn/ict-news-volatility-no-trade-framework/'],
   [['order books', 'spreads', 'slippage', 'آرڈر بک', 'سلپیج'], '/learn/the-order-book-in-depth/'],
-  [['OTE Calculator', 'OTE کیلکولیٹر'], '/tools/delivery-suite/ote-calculator/'],
-  [['OTE Expansion Long Trade Simulator', 'OTE ایکسپینشن لانگ ٹریڈ سمیولیٹر'], '/tools/simulator/ote-expansion-long/'],
+  [['OTE Calculator', 'OTE کیلکولیٹر'], '/tools/delivery-suite/'],
+  [['OTE Expansion Long Trade Simulator', 'OTE ایکسپینشن لانگ ٹریڈ سمیولیٹر'], '/tools/backtest/'],
   [['Chart Laboratory', 'چارٹ لیبارٹری'], '/tools/chartlab/'],
   [['Backtest Lab', 'backtesting', 'بیک ٹیسٹنگ', 'بیک ٹیسٹ لیب'], '/tools/backtest/'],
 ];
@@ -434,11 +434,11 @@ export function OteRelatedLinks() {
     },
     {
       label: 'Compute Live Levels in the OTE Calculator',
-      url: '/tools/delivery-suite/ote-calculator/',
+      url: '/tools/delivery-suite/',
     },
     {
       label: 'Practice in the OTE Expansion Simulator',
-      url: '/tools/simulator/ote-expansion-long/',
+      url: '/tools/backtest/',
     },
   ];
   return (

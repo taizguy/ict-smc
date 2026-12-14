@@ -230,6 +230,6 @@ export const studyArticles: Article[] = [
       ], 'A trading model earns attention through clear rules and evidence, not branding.', [1])
     ],
     sources: [research, execution, risk],
-    links: [{ title: 'Explore the model masterclass tools', href: '/tools/masterclass/' }, { title: 'Inspect OTE measurements and sizing', href: '/tools/delivery-suite/ote-calculator/' }, { title: 'Review hypothetical outcome assumptions', href: '/tools/backtest/' }, { title: 'Build a beginner study process', href: '/articles/how-to-study-ict-without-collecting-setups/' }]
+    links: [{ title: 'Explore the model masterclass tools', href: '/tools/masterclass/' }, { title: 'Inspect OTE measurements and sizing', href: '/tools/delivery-suite/' }, { title: 'Review hypothetical outcome assumptions', href: '/tools/backtest/' }, { title: 'Build a beginner study process', href: '/articles/how-to-study-ict-without-collecting-setups/' }]
   }
 ];

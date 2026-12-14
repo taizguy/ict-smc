@@ -119,7 +119,7 @@ export const articles: Article[] = [
       ] }
     ],
     sources: [{ title: 'SEC / Investor.gov: Stop, Stop-Limit, and Trailing Stop Orders', url: 'https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-15', note: 'Order-type and execution limitations for stocks. All drawdown and sizing numbers here are independently constructed arithmetic examples.' }],
-    links: [{ title: 'Inspect tick-aware sizing assumptions', href: '/tools/delivery-suite/ote-calculator/' }, { title: 'Explore hypothetical drawdown paths', href: '/tools/backtest/' }]
+    links: [{ title: 'Inspect tick-aware sizing assumptions', href: '/tools/delivery-suite/' }, { title: 'Explore hypothetical drawdown paths', href: '/tools/backtest/' }]
   },
   {
     slug: 'liquidity-is-not-a-magnet', seoTitle: 'Liquidity Sweeps, Stop Orders & Market Mechanics | LearnSMC', title: 'Liquidity is not a magnet. So why does price go there?',

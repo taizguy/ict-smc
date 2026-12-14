@@ -1137,7 +1137,7 @@ export const KEYWORD_CROSS_LINKS: KeywordCrossLink[] = [
   },
   {
     term: 'Trade Simulator',
-    url: '/tools/simulator/',
+    url: '/tools/backtest/',
     tooltip: 'Simulate order entries, limits, and fills with slippage modeling.',
     badge: 'Workbench'
   },

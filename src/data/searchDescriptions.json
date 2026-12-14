@@ -52,20 +52,16 @@
     "ur": "ICT Mitigation Block، ناکام سوئنگز اور حوالہ جاتی سطح کی دوبارہ جانچ سمجھیں۔ خاکہ، ترتیب اور تشریح غلط ہونے کی شرائط دیکھیں۔"
   },
   "/tools/chartlab/": {
-    "en": "Learn chart context, liquidity sweeps, confirmation and invalidation through a guided fictional setup, clickable candles and no-trade examples.",
-    "ur": "فرضی چارٹ، قابل انتخاب کینڈلز اور ٹریڈ نہ کرنے کی مثالوں سے پس منظر، Liquidity Sweep، تصدیق اور Invalidation سمجھیں۔"
-  },
-  "/tools/simulator/": {
-    "en": "Practise waiting, entering or skipping a fictional setup. Reveal candles and review paper fills, losses, targets and orders that never fill.",
-    "ur": "فرضی سیٹ اپ میں انتظار، کاغذی انٹری یا ٹریڈ چھوڑنے کی مشق کریں۔ کینڈلز کھول کر Fill، نقصان، ہدف اور نامکمل آرڈر کا جائزہ لیں۔"
+    "en": "Practice 24 interactive ICT and SMC chart-marking drills across 4 progressive tracks on continuous multi-year NQ=F data with instant grading.",
+    "ur": "مسلسل کثیر سالہ NQ=F ڈیٹا پر 4 تدریجی ٹریکس میں 24 انٹرایکٹو ICT اور SMC چارٹ مارکنگ مشقیں اور فوری جانچ کریں۔"
   },
   "/tools/backtest/": {
-    "en": "Apply one checklist to six fictional cases. Review qualification, skipped trades, costs and unfilled orders; explore the separate CSV sandbox.",
-    "ur": "چھ فرضی مثالوں پر ایک Checklist آزمائیں۔ اہل اور چھوڑی گئی ٹریڈز، لاگت اور نامکمل آرڈر دیکھیں، پھر الگ CSV Sandbox دریافت کریں۔"
+    "en": "Run interactive ICT and SMC bar-by-bar replay on NQ=F with bracket order execution, trailing drawdown tracking, and a structured session journal.",
+    "ur": "NQ=F پر انٹرایکٹو ICT اور SMC کینڈل ری پلے، بریکٹ آرڈر ایگزیکیوشن، ڈرا ڈاؤن ٹریکنگ اور سیشن جرنل کے ساتھ مشق کریں۔"
   },
   "/tools/delivery-suite/": {
-    "en": "Adjust a fictional stop and see how cash risk changes whole-unit sizing. Explore New York study times, retracement math and personal checklists.",
-    "ur": "فرضی Stop بدل کر نقد رسک اور پورے یونٹس کی تعداد کا تعلق دیکھیں۔ نیو یارک اوقات، Retracement حساب اور ذاتی Checklist بھی دستیاب ہیں۔"
+    "en": "Run a 4-step interactive pre-session bias, NY killzone clock, 09:30 opening range, and OTE risk-plan walkthrough with whole-contract sizing.",
+    "ur": "4 مرحلوں پر مشتمل انٹرایکٹو پری سیشن بائس، نیویارک کل زون گھڑی، 09:30 اوپننگ رینج اور OTE رسک پلان کی مشق کریں۔"
   },
   "/tools/masterclass/core-masterclasses/org-octant-grid/": {
     "en": "Explore the opening range gap and its octant divisions. Follow the visual sequence, reference levels and conditions that challenge the model.",

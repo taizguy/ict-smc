@@ -1,6 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowRight,
+  Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Eye,
@@ -431,46 +434,115 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     return list;
   }, [storyboardVisuals, xrayResult.overlays, ghostExample]);
 
+  const [tracksOpen, setTracksOpen] = useState(false);
+  const [tracksPos, setTracksPos] = useState<{ left: number; top: number }>({ left: 16, top: 64 });
+  const tracksTriggerRef = useRef<HTMLButtonElement>(null);
+  const tracksPopoverRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!tracksOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      if (
+        target &&
+        (tracksTriggerRef.current?.contains(target) || tracksPopoverRef.current?.contains(target))
+      ) {
+        return;
+      }
+      setTracksOpen(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setTracksOpen(false);
+        tracksTriggerRef.current?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [tracksOpen]);
+
+  const toggleTracksMenu = () => {
+    if (tracksOpen) {
+      setTracksOpen(false);
+      return;
+    }
+    const rect = tracksTriggerRef.current?.getBoundingClientRect();
+    if (rect && typeof window !== 'undefined') {
+      const maxLeft = Math.max(8, window.innerWidth - 310);
+      setTracksPos({
+        left: Math.min(Math.max(8, rect.left), maxLeft),
+        top: Math.min(rect.bottom + 6, Math.max(8, window.innerHeight - 380)),
+      });
+    }
+    setTracksOpen(true);
+  };
+
+  const selectDrillSlug = (next: string) => {
+    setTracksOpen(false);
+    setWatchExampleMode(false);
+    if (onSelectDrill) onSelectDrill(next);
+    else {
+      const url = new URL(window.location.href);
+      url.searchParams.set('drill', next);
+      window.history.pushState({}, '', url.toString());
+    }
+  };
+
   const headerMetricsSlot = (
     <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'nowrap', minWidth: 0 }}>
-      <select
+      <button
+        ref={tracksTriggerRef}
+        type="button"
+        className={`studio-tracks-trigger${tracksOpen ? ' is-open' : ''}`}
         aria-label="Select Chart Lab drill"
+        aria-haspopup="listbox"
+        aria-expanded={tracksOpen}
         dir="ltr"
-        value={activeSlug}
-        onChange={(e) => {
-          const next = e.target.value;
-          setWatchExampleMode(false);
-          if (onSelectDrill) onSelectDrill(next);
-          else {
-            const url = new URL(window.location.href);
-            url.searchParams.set('drill', next);
-            window.history.pushState({}, '', url.toString());
-          }
-        }}
-        style={{
-          height: 27,
-          fontSize: 11.5,
-          fontWeight: 600,
-          border: '1px solid #cbd5e1',
-          borderRadius: 6,
-          padding: '0 6px',
-          background: '#ffffff',
-          color: '#0f172a',
-          unicodeBidi: 'isolate',
-          maxWidth: 210,
-          textOverflow: 'ellipsis',
-        }}
+        onClick={toggleTracksMenu}
       >
-        {TRACK_GROUPS.map((grp) => (
-          <optgroup key={grp.track} label={grp.label}>
-            {CHART_LAB_DRILLS.filter((d) => d.track === grp.track).map((d) => (
-              <option key={d.slug} value={d.slug}>
-                {d.title}
-              </option>
+        <span className="studio-tracks-trigger-label">{drill.title}</span>
+        <ChevronDown size={13} className="studio-tracks-chevron" aria-hidden="true" />
+      </button>
+      {tracksOpen &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            ref={tracksPopoverRef}
+            className="studio-tracks-popover"
+            role="listbox"
+            aria-label="Chart Lab tracks and drills"
+            style={{ left: tracksPos.left, top: tracksPos.top }}
+            onWheel={(e) => e.stopPropagation()}
+          >
+            {TRACK_GROUPS.map((grp) => (
+              <div key={grp.track} className="studio-tracks-group">
+                <div className="studio-tracks-group-label">{grp.label}</div>
+                {CHART_LAB_DRILLS.filter((d) => d.track === grp.track).map((d) => {
+                  const isActive = d.slug === activeSlug;
+                  const isMastered = mastery.masteredDrillIds.includes(d.slug);
+                  return (
+                    <button
+                      key={d.slug}
+                      type="button"
+                      role="option"
+                      aria-selected={isActive}
+                      className={`studio-tracks-option${isActive ? ' is-active' : ''}`}
+                      onClick={() => selectDrillSlug(d.slug)}
+                    >
+                      <span className="studio-tracks-option-title">{d.title}</span>
+                      {isMastered && <Check size={12} className="studio-tracks-check" aria-hidden="true" />}
+                    </button>
+                  );
+                })}
+              </div>
             ))}
-          </optgroup>
-        ))}
-      </select>
+          </div>,
+          document.body,
+        )}
 
       <span
         className="studio-num"
@@ -516,7 +588,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexShrink: 0 }}>
       {drill.backtestSlug && (
         <a
-          href={href(`/tools/backtest/${drill.backtestSlug === 'ict-2022-model' ? '2022-mentorship-model' : drill.backtestSlug === 'breaker-unicorn' ? 'breaker-reversal' : drill.backtestSlug}/`)}
+          href={href('/tools/backtest/')}
           className="studio-btn"
           style={{ textDecoration: 'none', color: '#2563eb' }}
         >
@@ -830,6 +902,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
         onModeChange={handleModeChange}
         timeframe={tf}
         onTimeframeChange={(nextTf) => {
+          setFocusEpoch(null);
           setTf(nextTf);
           setWindowPickIdx(0);
         }}

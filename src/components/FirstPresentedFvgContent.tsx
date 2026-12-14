@@ -46,7 +46,7 @@ const CONTEXT_LINKS: Array<[string[], string]> = [
   [['RTH opening gap', 'opening-gap'], '/learn/opening-gap-matrices-ndog-nwog-csod/'],
   [['SMT'], '/learn/smt-divergence-mechanics/'],
   [['PD array'], '/learn/ict-pd-array-selection-price-delivery-continuum/'],
-  [['Trade Simulator'], '/tools/simulator/'],
+  [['Trade Simulator'], '/tools/backtest/'],
 ];
 
 function renderRichText(

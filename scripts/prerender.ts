@@ -811,15 +811,11 @@ const workbenchTools: RouteMeta[] = [
           </a>
           <a href="/tools/chartlab/" style="background: rgba(34,59,53,0.03); border: 1px solid rgba(34,59,53,0.08); border-radius: 8px; padding: 1rem; text-decoration: none; color: inherit;">
             <div style="font-weight: bold; color: #23796d; margin-bottom: 0.25rem;">Chart Lab</div>
-            <p style="margin: 0; font-size: 0.8rem; color: #4f5d75;">8-stage candlestick auction replay with multi-layer ICT overlays.</p>
-          </a>
-          <a href="/tools/simulator/" style="background: rgba(34,59,53,0.03); border: 1px solid rgba(34,59,53,0.08); border-radius: 8px; padding: 1rem; text-decoration: none; color: inherit;">
-            <div style="font-weight: bold; color: #705692; margin-bottom: 0.25rem;">Trade Simulator</div>
-            <p style="margin: 0; font-size: 0.8rem; color: #4f5d75;">Algorithmic limit order execution simulator with realistic slippage.</p>
+            <p style="margin: 0; font-size: 0.8rem; color: #4f5d75;">24 interactive ICT and SMC chart-marking drills across 4 tracks on NQ=F.</p>
           </a>
           <a href="/tools/backtest/" style="background: rgba(34,59,53,0.03); border: 1px solid rgba(34,59,53,0.08); border-radius: 8px; padding: 1rem; text-decoration: none; color: inherit;">
             <div style="font-weight: bold; color: #b34e30; margin-bottom: 0.25rem;">Backtest Lab</div>
-            <p style="margin: 0; font-size: 0.8rem; color: #4f5d75;">Statistical expectancy, Win Rate, and Drawdown curve calculator.</p>
+            <p style="margin: 0; font-size: 0.8rem; color: #4f5d75;">Interactive ICT/SMC bar replay, bracket execution, and session journal.</p>
           </a>
           <a href="/tools/journal/" style="background: rgba(34,59,53,0.03); border: 1px solid rgba(34,59,53,0.08); border-radius: 8px; padding: 1rem; text-decoration: none; color: inherit;">
             <div style="font-weight: bold; color: #23796d; margin-bottom: 0.25rem;">Trading Journal</div>
@@ -863,35 +859,24 @@ const workbenchTools: RouteMeta[] = [
   {
     url: 'https://learnsmc.xyz/tools/chartlab/',
     outputPath: 'tools/chartlab/index.html',
-    title: 'Interactive Chart Lab — Candlestick Auction Engine | LearnSMC',
-    description: 'High-definition candlestick auction engine with multi-layer ICT overlays, Fair Value Gaps, and liquidity sweeps.',
+    title: 'Chart Lab: 24 Interactive ICT & SMC Drills | LearnSMC',
+    description: 'Practice 24 interactive ICT and SMC chart-marking drills across 4 progressive tracks on continuous multi-year NQ=F data with instant grading.',
     canonical: 'https://learnsmc.xyz/tools/chartlab/',
-    heading: 'Interactive Chart Laboratory',
-    subheading: 'Multi-layer ICT candlestick auction engine with algorithmic overlays.',
+    heading: 'Chart Lab: Interactive ICT & SMC Drills',
+    subheading: '24 interactive ICT/SMC chart-marking drills across 4 progressive tracks on NQ=F.',
     badge: 'Chart Laboratory',
-    bodyHtml: '<p style="line-height: 1.7; color: #435b50;">Explore interactive candlestick sequences across historical London and New York Killzone sessions. Identify displacement candles, mark fair value gaps, and observe order block mitigation in real time.</p>'
-  },
-  {
-    url: 'https://learnsmc.xyz/tools/simulator/',
-    outputPath: 'tools/simulator/index.html',
-    title: 'Trade Simulator & Algorithmic Market Replay | LearnSMC',
-    description: 'Step-by-step blind testing across London and NY Killzones with realistic limit order fills and slip models.',
-    canonical: 'https://learnsmc.xyz/tools/simulator/',
-    heading: 'Trade Simulator & Execution Engine',
-    subheading: 'Blind test your ICT execution protocols without risking real capital.',
-    badge: 'Execution Simulator',
-    bodyHtml: '<p style="line-height: 1.7; color: #435b50;">Simulate real-market conditions with step-by-step candle advance, limit order placement, stop loss setting, and profit target tracking.</p>'
+    bodyHtml: '<p style="line-height: 1.7; color: #435b50;">Practice 24 interactive ICT and SMC chart-marking drills across 4 progressive tracks on continuous multi-year NQ=F data with instant 3-tier grading.</p>'
   },
   {
     url: 'https://learnsmc.xyz/tools/backtest/',
     outputPath: 'tools/backtest/index.html',
-    title: 'Backtest Lab & Strategy Expectancy Matrix | LearnSMC',
-    description: 'Statistical expectancy, win-rates, profit factor, and drawdown curves without risking live capital.',
+    title: 'Backtest Lab: ICT Bar Replay & Simulator | LearnSMC',
+    description: 'Run interactive ICT and SMC bar-by-bar replay on NQ=F with bracket order execution, trailing drawdown tracking, and a structured session journal.',
     canonical: 'https://learnsmc.xyz/tools/backtest/',
-    heading: 'Backtesting Laboratory & Expectancy Engine',
-    subheading: 'Measure Win Rate, Profit Factor, Risk-to-Reward, and Max Drawdown curves.',
-    badge: 'Quantitative Research',
-    bodyHtml: '<p style="line-height: 1.7; color: #435b50;">Validate your trading edge statistically. Model win rates across different setup confluence grades before committing live money.</p>'
+    heading: 'Backtest Lab: ICT Bar Replay & Execution Simulator',
+    subheading: 'Step through NQ=F candles bar by bar, place bracket orders, and journal the session.',
+    badge: 'Replay & Execution',
+    bodyHtml: '<p style="line-height: 1.7; color: #435b50;">Run interactive ICT and SMC bar-by-bar replay on NQ=F with bracket order execution, trailing drawdown tracking, and a structured session journal.</p>'
   },
   {
     url: 'https://learnsmc.xyz/tools/journal/',
@@ -963,13 +948,13 @@ const workbenchTools: RouteMeta[] = [
   {
     url: 'https://learnsmc.xyz/tools/delivery-suite/',
     outputPath: 'tools/delivery-suite/index.html',
-    title: 'ICT Delivery Suite & Killzone Macro Clock | LearnSMC',
-    description: 'Optimal Trade Entry (OTE) calculator, Asian Judas planner, and 8 macro execution windows.',
+    title: 'ICT Delivery Suite: Bias, Killzones & OTE | LearnSMC',
+    description: 'Run a 4-step interactive pre-session bias, NY killzone clock, 09:30 opening range, and OTE risk-plan walkthrough with whole-contract sizing.',
     canonical: 'https://learnsmc.xyz/tools/delivery-suite/',
-    heading: 'ICT Delivery Suite & Macro Clock',
-    subheading: 'Real-time countdown to algorithmic Killzones and macro windows.',
+    heading: 'ICT Delivery Suite: Pre-Session Bias, Killzones & OTE',
+    subheading: 'Align daily bias, killzones, 09:30 opening range, and OTE sizing in four steps.',
     badge: 'Timing & Macros',
-    bodyHtml: '<p style="line-height: 1.7; color: #435b50;">Calculators for 62% - 79% Optimal Trade Entry, Asian range projections, and New York macro algorithmic clocks.</p>'
+    bodyHtml: '<p style="line-height: 1.7; color: #435b50;">Run a 4-step interactive pre-session bias, NY killzone clock, 09:30 opening range, and OTE risk-plan walkthrough with whole-contract sizing.</p>'
   }
 ];
 
@@ -1558,15 +1543,11 @@ allRoutes.push(...masoodSubPages);
 allRoutes.push(...workbenchTools);
 allRoutes.push(...masterclassCategoryRoutes);
 allRoutes.push(...masterclassModuleRoutes);
-allRoutes.push(...chartLabScenarioRoutes);
-allRoutes.push(...simulatorModelRoutes);
-allRoutes.push(...backtestStrategyRoutes);
 allRoutes.push(...journalSectionRoutes);
 allRoutes.push(...compareSubRoutes);
 allRoutes.push(profileRoadmapRoute);
 allRoutes.push(profileExamsRootRoute);
 allRoutes.push(...profileExamDetailRoutes);
-allRoutes.push(...deliverySuiteSubRoutes);
 allRoutes.push(...glossaryCategoryRoutes);
 allRoutes.push(...glossaryConceptRoutes);
 
@@ -1966,6 +1947,12 @@ redirectsLines.push('/tools/ict_suite/   /tools/delivery-suite/ 301');
 redirectsLines.push('/tools/ict_suite/*  /tools/delivery-suite/ 301');
 redirectsLines.push('/tools/delivery-suite/learning-path   /curriculum/     301');
 redirectsLines.push('/tools/delivery-suite/learning-path/  /curriculum/     301');
+redirectsLines.push('/tools/simulator      /tools/backtest/       301');
+redirectsLines.push('/tools/simulator/     /tools/backtest/       301');
+redirectsLines.push('/tools/simulator/*    /tools/backtest/       301');
+redirectsLines.push('/tools/chartlab/*     /tools/chartlab/       301');
+redirectsLines.push('/tools/delivery-suite/* /tools/delivery-suite/ 301');
+redirectsLines.push('/tools/backtest/*     /tools/backtest/       301');
 redirectsLines.push('');
 // Missing documents use the generated 404 page. No success-status SPA catch-all.
 for (const [from, to] of Object.entries(canonicalAliases)) {
@@ -2002,7 +1989,7 @@ fs.writeFileSync(path.resolve(distDir, 'seo-manifest.json'), JSON.stringify(allR
 
 // Optional AI orientation files, not a substitute for indexing or robots rules.
 const llms = '# LearnSMC\n\n> Independent ICT and Smart Money Concepts study notes by Umer. Education is not investment advice or proof of future performance.\n\n## Main sections\n\n' +
-  ['/curriculum/', '/masood/', '/tools/glossary/', '/tools/compare/', '/about/', '/contact/', '/disclaimer/'].map(p => {
+  ['/curriculum/', '/masood/', '/tools/chartlab/', '/tools/delivery-suite/', '/tools/backtest/', '/tools/glossary/', '/tools/compare/', '/about/', '/contact/', '/disclaimer/'].map(p => {
     const r = allRoutes.find(r => new URL(r.canonical).pathname === p)!;
     return `- [${r.heading}](${r.canonical}): ${r.description}`;
   }).join('\n') + '\n\n## Attribution\n\nWritten notes: Umer. Linked videos retain their original authorship; linking does not imply endorsement or review. Canonical HTML pages are the primary source.\n';

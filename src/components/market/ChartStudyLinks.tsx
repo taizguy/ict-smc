@@ -2,7 +2,7 @@ import {useTranslation} from '../../i18n/TranslationProvider';
 /** Link plain copy only. Never rewrite headings, markup, question buttons or prices. */
 const targets:[string[],string][]=[
  [['Smart Money Concepts','curriculum','نصاب'],'/curriculum/'],
- [['Gold','گولڈ'],'/tools/chartlab/xauusd-gold-legacy-model/'],
+ [['Gold','گولڈ'],'/tools/chartlab/'],
  [['inverse fair value gap','inverse fair value gaps','IFVG','انورس فیئر ویلیو گیپ'],'/learn/inverse-fair-value-gaps-ifvg-role-reversal-imbalances/'],
  [['fair value gap','fair value gaps','FVG','FVGs','فیئر ویلیو گیپ'],'/learn/fair-value-gaps-fvg-and-consequent-encroachment/'],
  [['order block','order blocks','parent block','آرڈر بلاک','آرڈر بلاکس'],'/learn/order-blocks-ob-and-mitigation/'],

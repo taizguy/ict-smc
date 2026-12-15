@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import {
   Activity,
   AlertTriangle,
   Calculator,
   GitBranch,
+  Layers,
   Pause,
   Play,
   RotateCcw,
-  Users,
 } from 'lucide-react';
 import { useTranslation } from '../i18n/TranslationProvider';
 import { computeDolPriority } from '../utils/drawOnLiquidityMath';
@@ -25,29 +25,37 @@ const treeScenarios = [
   {
     id: 'swept-ssl',
     label: 'Just Swept Daily SSL',
-    nextTarget: 'Opposing External BSL (EQH / PDH) after LTF MSS',
-    invalidation: '15M/1H close back below the swept SSL low',
-    phase: 'IRL Launch → ERL',
+    nextTarget1: 'Opposing External BSL (EQH / PDH)',
+    nextTarget2: 'after LTF Market Structure Shift',
+    invalidation1: '15M/1H body close back',
+    invalidation2: 'below the swept SSL low',
+    phase: 'IRL Launch -> ERL',
   },
   {
     id: 'swept-bsl',
     label: 'Just Swept Weekly BSL',
-    nextTarget: 'Nearest Unmitigated 4H Discount FVG (IRL)',
-    invalidation: '1H displacement body close holding above swept BSL',
-    phase: 'ERL Sweep → IRL',
+    nextTarget1: 'Nearest Unmitigated 4H Discount',
+    nextTarget2: 'Fair Value Gap (IRL target)',
+    invalidation1: '1H displacement body close',
+    invalidation2: 'holding above swept BSL',
+    phase: 'ERL Sweep -> IRL',
   },
   {
     id: 'mid-disp',
     label: 'Bounced from 4H FVG + MSS',
-    nextTarget: '1H Premium FVG (TP1) → 4H EQH (TP2)',
-    invalidation: 'Close below the 4H Discount FVG consequent encroachment',
-    phase: 'IRL → Opposing ERL',
+    nextTarget1: '1H Premium FVG (TP1) ->',
+    nextTarget2: '4H Equal Highs EQH (TP2)',
+    invalidation1: 'Close below 4H Discount FVG',
+    invalidation2: 'consequent encroachment (50%)',
+    phase: 'IRL -> Opposing ERL',
   },
   {
     id: 'no-disp',
     label: 'Choppy Range / No Displacement',
-    nextTarget: 'Stand Aside — Wait for Sweep + Displacement',
-    invalidation: 'Avoid guessing inside 45%–55% Equilibrium',
+    nextTarget1: 'Stand Aside — Wait for Sweep',
+    nextTarget2: 'plus clean displacement shift',
+    invalidation1: 'Avoid guessing inside',
+    invalidation2: '45%–55% mid-range chop',
     phase: 'No Active Draw',
   },
 ];
@@ -67,8 +75,9 @@ export function DolVisual({
   staticOnly?: boolean;
 }) {
   const { t } = useTranslation();
+  const uid = useId().replace(/:/g, '');
   const [treeId, setTreeId] = useState<string>('swept-ssl');
-  const [tugStep, setTugStep] = useState<number>(3);
+  const [tugStep, setTugStep] = useState<number>(staticOnly ? 3 : 3);
   const [tugPlaying, setTugPlaying] = useState<boolean>(false);
 
   const [htfAligned, setHtfAligned] = useState<boolean>(true);
@@ -78,6 +87,13 @@ export function DolVisual({
   const [entryPrice, setEntryPrice] = useState<number>(1.0840);
   const [stopPrice, setStopPrice] = useState<number>(1.0815);
   const [targetPrice, setTargetPrice] = useState<number>(1.0920);
+
+  useEffect(() => {
+    if (staticOnly) {
+      setTugPlaying(false);
+      setTugStep(3);
+    }
+  }, [staticOnly]);
 
   useEffect(() => {
     if (!tugPlaying || staticOnly) return;
@@ -91,57 +107,100 @@ export function DolVisual({
     return <DolScene staticOnly={staticOnly} />;
   }
 
+  /* 1. Study Card: The 3 Universal IRL / ERL Delivery Models (@ICT_GIRL_ + @cashxUSD) */
   if (kind === 'dol-comic-intro') {
+    const models = [
+      {
+        num: '01',
+        tag: 'CONTINUATION',
+        title: 'IRL -> ERL',
+        desc1: 'Retraces into internal FVG, then',
+        desc2: 'expands to external liquidity pool.',
+        color: '#0D9488',
+        bg: '#CCFBF1',
+        pts: '18,62 56,22 84,48 118,32 174,10',
+      },
+      {
+        num: '02',
+        tag: 'RETRACEMENT',
+        title: 'ERL -> IRL',
+        desc1: 'Sweeps external high/low, then',
+        desc2: 'pulls back to nearest 4H FVG.',
+        color: '#0284C7',
+        bg: '#E0F2FE',
+        pts: '18,58 76,12 104,34 142,46 174,38',
+      },
+      {
+        num: '03',
+        tag: 'REVERSAL',
+        title: 'ERL -> ERL',
+        desc1: 'Major external sweep + MSS flips',
+        desc2: 'delivery to the opposite range edge.',
+        color: '#E11D48',
+        bg: '#FFE4E6',
+        pts: '18,56 64,12 96,36 134,54 174,64',
+      },
+    ];
     return (
       <figure className="dol-figure" data-dol-figure="dol-comic-intro">
         <div className="dol-figure-head">
           <span className="dol-head-title">
-            <Users size={16} aria-hidden="true" />
-            <span>{t('Visual Story: Too Many Targets Without a DOL Compass')}</span>
+            <Layers size={16} aria-hidden="true" />
+            <span>{t('Study Card: The 3 Universal IRL / ERL Delivery Models')}</span>
           </span>
+          <span className="dol-badge">{t('DOL Compass')}</span>
         </div>
-        <svg viewBox="0 0 760 235" className="dol-svg" role="img" aria-label={t('Visual Story: Too Many Targets Without a DOL Compass')}>
-          <rect x="12" y="12" width="358" height="210" rx="10" fill="var(--rr-paper)" stroke="var(--dol-border)" />
-          <rect x="390" y="12" width="358" height="210" rx="10" fill="var(--rr-paper)" stroke="var(--dol-border)" />
-          <text x="28" y="36" fontSize="12.5" fontWeight="700" fill="var(--dol-crimson)">{t('Confused Trader (Guessing 5 Targets)')}</text>
-          <text x="406" y="36" fontSize="12.5" fontWeight="700" fill="var(--dol-emerald)">{t('DOL Compass Trader (1 Clear Target)')}</text>
+        <svg viewBox="0 0 760 280" className="dol-svg" role="img" aria-label={t('Study Card: The 3 Universal IRL / ERL Delivery Models')}>
+          <rect x="6" y="6" width="748" height="268" rx="12" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.2" />
+          <text x="24" y="32" fontSize="9.5" fontWeight="800" letterSpacing="1.6" fill="#0D9488">
+            {t('DRAW ON LIQUIDITY · UNIVERSAL DELIVERY LOOP')}
+          </text>
+          <text x="24" y="50" fontSize="14" fontWeight="900" fill="#0F172A">
+            {t('Every Intraday Target Is Either Internal (FVG) or External (BSL/SSL)')}
+          </text>
 
-          {/* Left stick figure with question marks */}
-          <circle cx="80" cy="112" r="13" fill="none" stroke="var(--dol-ink)" strokeWidth="2.4" />
-          <line x1="80" y1="125" x2="80" y2="170" stroke="var(--dol-ink)" strokeWidth="2.4" />
-          <line x1="80" y1="140" x2="108" y2="124" stroke="var(--dol-ink)" strokeWidth="2.4" />
-          <line x1="80" y1="140" x2="56" y2="128" stroke="var(--dol-ink)" strokeWidth="2.4" />
-          <line x1="80" y1="170" x2="65" y2="202" stroke="var(--dol-ink)" strokeWidth="2.4" />
-          <line x1="80" y1="170" x2="95" y2="202" stroke="var(--dol-ink)" strokeWidth="2.4" />
-          <rect x="32" y="52" width="210" height="32" rx="7" fill="var(--dol-surface)" stroke="var(--dol-border)" />
-          <text x="42" y="72" fontSize="11" fill="var(--dol-ink)">{t('"Target 1:3? Or FVG? Or PDH?"')}</text>
-          <text x="175" y="114" fontSize="11" fill="var(--dol-crimson)">{t('? 1:3 Fixed TP')}</text>
-          <text x="175" y="142" fontSize="11" fill="var(--dol-crimson)">{t('? Random Pivot')}</text>
-          <text x="175" y="170" fontSize="11" fill="var(--dol-crimson)">{t('? 30 Pip Rule')}</text>
+          {models.map((m, idx) => {
+            const x = 22 + idx * 244;
+            return (
+              <g key={m.num}>
+                <rect x={x} y="66" width="232" height="164" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+                <rect x={x + 12} y="76" width="26" height="16" rx="4" fill={m.bg} />
+                <text x={x + 25} y="87.5" fontSize="9" fontWeight="800" textAnchor="middle" fill={m.color}>
+                  {m.num}
+                </text>
+                <rect x={x + 114} y="76" width="106" height="16" rx="4" fill="#FFFFFF" stroke="#CBD5E1" />
+                <text x={x + 167} y="87.5" fontSize="8.5" fontWeight="800" textAnchor="middle" fill="#334155">
+                  {t(m.tag)}
+                </text>
 
-          {/* Right stick figure with compass pointing to EQH */}
-          <circle cx="458" cy="112" r="13" fill="none" stroke="var(--dol-ink)" strokeWidth="2.4" />
-          <circle cx="454" cy="109" r="1.7" fill="var(--dol-ink)" />
-          <circle cx="463" cy="109" r="1.7" fill="var(--dol-ink)" />
-          <path d="M453 117 Q458 122 464 117" fill="none" stroke="var(--dol-ink)" strokeWidth="1.8" />
-          <line x1="458" y1="125" x2="458" y2="170" stroke="var(--dol-ink)" strokeWidth="2.4" />
-          <line x1="458" y1="140" x2="488" y2="132" stroke="var(--dol-ink)" strokeWidth="2.4" />
-          <circle cx="496" cy="130" r="9" fill="none" stroke="var(--dol-accent)" strokeWidth="2" />
-          <line x1="496" y1="130" x2="502" y2="124" stroke="var(--dol-emerald)" strokeWidth="2" />
-          <line x1="458" y1="170" x2="443" y2="202" stroke="var(--dol-ink)" strokeWidth="2.4" />
-          <line x1="458" y1="170" x2="473" y2="202" stroke="var(--dol-ink)" strokeWidth="2.4" />
-          <rect x="410" y="52" width="225" height="32" rx="7" fill="var(--dol-surface)" stroke="var(--dol-border)" />
-          <text x="420" y="72" fontSize="11" fill="var(--dol-ink)">{t('"SSL swept + MSS → Draw is EQH!"')}</text>
-          <line x1="540" y1="100" x2="725" y2="100" stroke="var(--dol-emerald)" strokeWidth="2" strokeDasharray="5 4" />
-          <text x="635" y="93" fontSize="10.5" fontWeight="700" fill="var(--dol-emerald)">{t('EQH (DOL)')}</text>
-          <path d="M545 186 L590 198 L640 144 L715 102" fill="none" stroke="var(--dol-emerald)" strokeWidth="2.8" />
-          <circle cx="715" cy="102" r="5" fill="var(--dol-emerald)" />
+                <rect x={x + 12} y="100" width="208" height="72" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+                <line x1={x + 18} y1="112" x2={x + 214} y2="112" stroke="#94A3B8" strokeWidth="1" strokeDasharray="3 3" />
+                <line x1={x + 18} y1="160" x2={x + 214} y2="160" stroke="#94A3B8" strokeWidth="1" strokeDasharray="3 3" />
+                <polyline points={m.pts} transform={`translate(${x + 16}, 100)`} fill="none" stroke={m.color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+
+                <text x={x + 12} y="190" fontSize="12" fontWeight="800" fill="#0F172A">
+                  {t(m.title)}
+                </text>
+                <text x={x + 12} y="206" fontSize="9.2" fontWeight="600" fill="#475569">
+                  {t(m.desc1)}
+                </text>
+                <text x={x + 12} y="221" fontSize="9.2" fontWeight="600" fill="#475569">
+                  {t(m.desc2)}
+                </text>
+              </g>
+            );
+          })}
+
+          <rect x="22" y="240" width="716" height="24" rx="6" fill="#0F172A" />
+          <text x="380" y="255.5" fontSize="10" fontWeight="700" textAnchor="middle" fill="#F8FAFC">
+            {t('RULE: Pick ONE primary Draw on Liquidity from the HTF chart before looking for an LTF entry.')}
+          </text>
         </svg>
-        <figcaption className="dol-caption"><em>{t('Synthetic illustration — not live quotes.')}</em></figcaption>
       </figure>
     );
   }
 
+  /* 2. Decision Tree (Upgraded Padding & Alignment) */
   if (kind === 'dol-decision-tree') {
     const active = treeScenarios.find((s) => s.id === treeId) || treeScenarios[0];
     return (
@@ -151,7 +210,7 @@ export function DolVisual({
             <GitBranch size={16} aria-hidden="true" />
             <span>{t('Interactive DOL Target-Selection Decision Tree')}</span>
           </span>
-          <span className="dol-badge">{active.phase}</span>
+          <span className="dol-badge">{t(active.phase)}</span>
         </div>
         <div className="dol-controls-row">
           {treeScenarios.map((item) => (
@@ -161,78 +220,113 @@ export function DolVisual({
               className={`dol-btn ${item.id === active.id ? 'is-active' : ''}`}
               onClick={() => setTreeId(item.id)}
             >
-              {item.label}
+              {t(item.label)}
             </button>
           ))}
         </div>
-        <svg viewBox="0 0 720 180" className="dol-svg" role="img" aria-label={t('Interactive DOL Target-Selection Decision Tree')}>
-          <rect x="12" y="12" width="696" height="156" rx="10" fill="var(--rr-paper)" stroke="var(--dol-border)" />
-          <rect x="36" y="64" width="180" height="52" rx="8" fill="var(--dol-surface)" stroke="var(--dol-accent)" strokeWidth="2" />
-          <text x="50" y="94" fontSize="11.5" fontWeight="700" fill="var(--dol-ink)">{t(active.label)}</text>
-          <line x1="216" y1="90" x2="274" y2="90" stroke="var(--dol-accent)" strokeWidth="2.5" />
-          <rect x="274" y="54" width="210" height="72" rx="8" fill="color-mix(in srgb, var(--dol-emerald) 10%, var(--rr-paper))" stroke="var(--dol-emerald)" strokeWidth="2" />
-          <text x="288" y="80" fontSize="10.5" fontWeight="700" fill="var(--dol-emerald)">{t('NEXT LOGICAL TARGET')}</text>
-          <text x="288" y="102" fontSize="11" fontWeight="600" fill="var(--dol-ink)">{t(active.nextTarget).slice(0, 38)}</text>
-          <line x1="484" y1="90" x2="526" y2="90" stroke="var(--dol-amber)" strokeWidth="2.5" />
-          <rect x="526" y="54" width="162" height="72" rx="8" fill="var(--dol-surface)" stroke="var(--dol-amber)" strokeWidth="1.8" />
-          <text x="538" y="80" fontSize="10.5" fontWeight="700" fill="var(--dol-amber)">{t('INVALIDATION')}</text>
-          <text x="538" y="102" fontSize="10.5" fill="var(--dol-muted)">{t(active.invalidation).slice(0, 32)}</text>
+        <svg viewBox="0 0 760 185" className="dol-svg" role="img" aria-label={t('Interactive DOL Target-Selection Decision Tree')}>
+          <rect x="6" y="6" width="748" height="173" rx="12" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.2" />
+
+          <rect x="24" y="54" width="190" height="76" rx="8" fill="#EFF6FF" stroke="#3B82F6" strokeWidth="1.6" />
+          <text x="38" y="76" fontSize="9.5" fontWeight="800" fill="#1D4ED8">
+            {t('CURRENT STATE')}
+          </text>
+          <text x="38" y="98" fontSize="10.5" fontWeight="800" fill="#0F172A">
+            {t(active.label)}
+          </text>
+
+          <line x1="214" y1="92" x2="254" y2="92" stroke="#64748B" strokeWidth="2" />
+          <polygon points="254,87 262,92 254,97" fill="#64748B" />
+
+          <rect x="262" y="46" width="244" height="92" rx="8" fill="#ECFDF5" stroke="#10B981" strokeWidth="1.6" />
+          <text x="276" y="68" fontSize="9.5" fontWeight="800" fill="#047857">
+            {t('NEXT LOGICAL TARGET')}
+          </text>
+          <text x="276" y="92" fontSize="10" fontWeight="700" fill="#0F172A">
+            {t(active.nextTarget1)}
+          </text>
+          <text x="276" y="109" fontSize="10" fontWeight="700" fill="#0F172A">
+            {t(active.nextTarget2)}
+          </text>
+
+          <line x1="506" y1="92" x2="534" y2="92" stroke="#F59E0B" strokeWidth="2" />
+          <polygon points="534,87 542,92 534,97" fill="#F59E0B" />
+
+          <rect x="542" y="46" width="194" height="92" rx="8" fill="#FFFBEB" stroke="#F59E0B" strokeWidth="1.6" />
+          <text x="556" y="68" fontSize="9.5" fontWeight="800" fill="#B45309">
+            {t('INVALIDATION')}
+          </text>
+          <text x="556" y="92" fontSize="9.5" fontWeight="600" fill="#78350F">
+            {t(active.invalidation1)}
+          </text>
+          <text x="556" y="109" fontSize="9.5" fontWeight="600" fill="#78350F">
+            {t(active.invalidation2)}
+          </text>
         </svg>
-        <div className="dol-stat-grid">
-          <div className="dol-stat"><small>Condition</small><strong>{active.label}</strong></div>
-          <div className="dol-stat"><small>Selected Next Target</small><strong>{active.nextTarget}</strong></div>
-          <div className="dol-stat"><small>Invalidation Gate</small><strong>{active.invalidation}</strong></div>
-        </div>
       </figure>
     );
   }
 
+  /* 3. IRL Launchpad -> ERL Magnet Sequence */
   if (kind === 'dol-erl-vs-irl-tug') {
-    const visiblePts = tugSteps.slice(0, tugStep + 1);
+    const vis = tugStep + 1;
+    const visiblePts = tugSteps.slice(0, vis);
     const poly = visiblePts.map((p) => `${p.x},${p.y}`).join(' ');
-    const cur = tugSteps[tugStep];
+    const cur = tugSteps[tugStep] || tugSteps[0];
     return (
       <figure className="dol-figure" data-dol-figure="dol-erl-vs-irl-tug">
         <div className="dol-figure-head">
           <span className="dol-head-title">
             <Activity size={16} aria-hidden="true" />
-            <span>{t('Animated Tug-of-War: Nearby IRL FVG vs. Distant ERL High')}</span>
+            <span>{t('IRL Launchpad -> ERL Magnet Sequence')}</span>
           </span>
-          <span className="dol-badge">{cur.label}</span>
+          <span className="dol-badge">{`Step ${tugStep + 1} / 4`}</span>
         </div>
-        <div className="dol-controls-row">
-          {tugSteps.map((s, idx) => (
-            <button key={s.label} type="button" className={`dol-btn ${tugStep === idx ? 'is-active' : ''}`} onClick={() => setTugStep(idx)}>
-              Step {idx + 1}
+        {!staticOnly && (
+          <div className="dol-controls-row">
+            <button type="button" className="dol-btn is-primary" onClick={() => setTugPlaying((p) => !p)}>
+              {tugPlaying ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
+              <span>{tugPlaying ? t('Pause') : t('Play')}</span>
             </button>
-          ))}
-          <button type="button" className="dol-btn is-primary" onClick={() => setTugPlaying((p) => !p)}>
-            {tugPlaying ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-            <span>{tugPlaying ? t('Pause') : t('Play')}</span>
-          </button>
-          <button type="button" className="dol-btn" onClick={() => { setTugPlaying(false); setTugStep(0); }}>
-            <RotateCcw size={14} aria-hidden="true" />
-            <span>{t('Reset')}</span>
-          </button>
-        </div>
-        <svg viewBox="0 0 720 220" className="dol-svg" role="img" aria-label={t('Animated Tug-of-War: Nearby IRL FVG vs. Distant ERL High')}>
-          <rect x="14" y="14" width="692" height="192" rx="10" fill="var(--rr-paper)" stroke="var(--dol-border)" />
-          <line x1="36" y1="46" x2="684" y2="46" stroke="var(--dol-emerald)" strokeWidth="2.2" strokeDasharray="6 4" />
-          <text x="44" y="38" fontSize="11" fontWeight="700" fill="var(--dol-emerald)">{t('External Draw: 4H EQH (ERL)')}</text>
-          <rect x="235" y="108" width="150" height="28" rx="4" fill="color-mix(in srgb, var(--dol-accent) 18%, transparent)" stroke="var(--dol-accent)" />
-          <text x="246" y="126" fontSize="10.5" fontWeight="700" fill="var(--dol-accent)">{t('Internal Draw: 4H FVG')}</text>
-          <line x1="36" y1="176" x2="684" y2="176" stroke="var(--dol-crimson)" strokeWidth="2" strokeDasharray="6 4" />
-          <text x="44" y="192" fontSize="11" fontWeight="700" fill="var(--dol-crimson)">{t('PDL Swept (SSL)')}</text>
-          <polyline fill="none" stroke="var(--dol-sky)" strokeWidth="3" points={poly} />
+            <button type="button" className="dol-btn" onClick={() => setTugStep((s) => (s + 1) % tugSteps.length)}>
+              {t('Next Step')}
+            </button>
+            <button type="button" className="dol-btn" onClick={() => { setTugPlaying(false); setTugStep(0); }}>
+              <RotateCcw size={14} aria-hidden="true" />
+              <span>{t('Reset')}</span>
+            </button>
+          </div>
+        )}
+        <svg viewBox="0 0 760 225" className="dol-svg" role="img" aria-label={t('IRL Launchpad -> ERL Magnet Sequence')}>
+          <rect x="6" y="6" width="748" height="213" rx="12" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.2" />
+          <line x1="36" y1="46" x2="724" y2="46" stroke="#10B981" strokeWidth="2" strokeDasharray="6 4" />
+          <text x="44" y="38" fontSize="10.5" fontWeight="800" fill="#047857">
+            {t('EXTERNAL DRAW: 4H EQH (ERL)')}
+          </text>
+
+          <rect x="470" y="106" width="220" height="28" rx="4" fill="#CCFBF1" stroke="#0D9488" />
+          <text x="580" y="124" fontSize="10" fontWeight="800" textAnchor="middle" fill="#0F766E">
+            {t('INTERNAL DRAW: 4H FVG (IRL)')}
+          </text>
+
+          <line x1="36" y1="178" x2="724" y2="178" stroke="#E11D48" strokeWidth="1.8" strokeDasharray="6 4" />
+          <text x="44" y="196" fontSize="10.5" fontWeight="800" fill="#BE123C">
+            {t('PDL SWEPT (SSL ORIGIN)')}
+          </text>
+
+          <polyline fill="none" stroke="#0284C7" strokeWidth="3" points={poly} />
           {visiblePts.map((pt, idx) => (
-            <circle key={pt.label} cx={pt.x} cy={pt.y} r={idx === visiblePts.length - 1 ? 6.5 : 4} fill={idx === visiblePts.length - 1 ? 'var(--dol-amber)' : 'var(--dol-sky)'} />
+            <circle key={pt.label} cx={pt.x} cy={pt.y} r={idx === visiblePts.length - 1 ? 6.5 : 4.5} fill={idx === visiblePts.length - 1 ? '#F59E0B' : '#0284C7'} stroke="#FFFFFF" strokeWidth="1.5" />
           ))}
         </svg>
-        <figcaption className="dol-caption"><strong>{cur.label}:</strong> {cur.note} — <em>{t('Synthetic illustration — not live quotes.')}</em></figcaption>
+        <figcaption className="dol-caption">
+          <strong>{t(cur.label)}:</strong> {t(cur.note)}
+        </figcaption>
       </figure>
     );
   }
 
+  /* 4. Priority Scorer (Preserved) */
   if (kind === 'dol-priority-scorer') {
     const res = computeDolPriority({
       htfBiasAligned: htfAligned,
@@ -287,40 +381,73 @@ export function DolVisual({
           <div className="dol-stat"><small>Reward / Risk</small><strong>{res.rewardToRisk.toFixed(2)}R</strong></div>
           <div className="dol-stat"><small>Target / Stop Ticks</small><strong>{res.rewardTicks} / {res.riskTicks}</strong></div>
         </div>
-        <figcaption className="dol-caption"><em>{t('Synthetic illustration — not live quotes.')}</em></figcaption>
       </figure>
     );
   }
 
-  // dol-mistakes-comic
+  /* 5. 3 Target-Selection Traps + Hatched Warning */
+  const traps = [
+    {
+      title: '1. Moving the Goalpost',
+      trap: 'Deleting TP right as EQH is tagged.',
+      fix: 'Scale out at the pre-planned DOL pool.',
+    },
+    {
+      title: '2. Ignoring Nearby 4H FVG',
+      trap: 'Aiming past an unmitigated HTF FVG.',
+      fix: 'Expect a reaction at opposing IRL first.',
+    },
+    {
+      title: '3. Fighting Displacement',
+      trap: 'Longing against strong bearish displacement.',
+      fix: 'Align DOL with the active displacement leg.',
+    },
+  ];
   return (
     <figure className="dol-figure" data-dol-figure="dol-mistakes-comic">
       <div className="dol-figure-head">
         <span className="dol-head-title">
           <AlertTriangle size={16} aria-hidden="true" />
-          <span>{t('Stick-Figure Mistakes: 3 Target-Selection Traps')}</span>
+          <span>{t('3 Target-Selection Traps & When NOT to Trade')}</span>
         </span>
       </div>
-      <svg viewBox="0 0 760 215" className="dol-svg" role="img" aria-label={t('Stick-Figure Mistakes: 3 Target-Selection Traps')}>
-        <rect x="10" y="12" width="236" height="190" rx="10" fill="var(--rr-paper)" stroke="var(--dol-border)" />
-        <rect x="262" y="12" width="236" height="190" rx="10" fill="var(--rr-paper)" stroke="var(--dol-border)" />
-        <rect x="514" y="12" width="236" height="190" rx="10" fill="var(--rr-paper)" stroke="var(--dol-border)" />
-
-        <text x="24" y="36" fontSize="11.5" fontWeight="700" fill="var(--dol-crimson)">{t('Trap 1: Moving the Goalpost')}</text>
-        <path d="M36 144 L102 82 L170 76 L216 154" fill="none" stroke="var(--dol-crimson)" strokeWidth="2.6" />
-        <line x1="28" y1="74" x2="226" y2="74" stroke="var(--dol-emerald)" strokeWidth="1.8" strokeDasharray="4 3" />
-        <text x="28" y="182" fontSize="10.5" fill="var(--dol-muted)">{t('Deleting TP right at EQH')}</text>
-
-        <text x="276" y="36" fontSize="11.5" fontWeight="700" fill="var(--dol-amber)">{t('Trap 2: Ignoring Nearby HTF FVG')}</text>
-        <rect x="282" y="88" width="196" height="22" rx="4" fill="color-mix(in srgb, var(--dol-amber) 18%, transparent)" stroke="var(--dol-amber)" />
-        <path d="M294 156 L360 98 L446 164" fill="none" stroke="var(--dol-crimson)" strokeWidth="2.6" />
-        <text x="280" y="182" fontSize="10.5" fill="var(--dol-muted)">{t('Aiming past unmitigated 4H FVG')}</text>
-
-        <text x="528" y="36" fontSize="11.5" fontWeight="700" fill="var(--dol-accent)">{t('Trap 3: Fighting Displacement')}</text>
-        <path d="M540 62 L600 108 L658 148 L718 176" fill="none" stroke="var(--dol-crimson)" strokeWidth="2.8" />
-        <text x="530" y="182" fontSize="10.5" fill="var(--dol-muted)">{t('Longing against bearish displacement')}</text>
+      <svg viewBox="0 0 760 235" className="dol-svg" role="img" aria-label={t('3 Target-Selection Traps & When NOT to Trade')}>
+        <defs>
+          <pattern id={`dol-hatch-${uid}`} width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#E11D48" strokeWidth="1.8" strokeOpacity="0.14" />
+          </pattern>
+        </defs>
+        <rect x="6" y="6" width="748" height="223" rx="12" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.2" />
+        {traps.map((item, idx) => {
+          const x = 20 + idx * 244;
+          return (
+            <g key={item.title}>
+              <rect x={x} y="20" width="232" height="148" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+              <text x={x + 12} y="42" fontSize="10.5" fontWeight="800" fill="#0F172A">
+                {t(item.title)}
+              </text>
+              <rect x={x + 12} y="54" width="208" height="44" rx="5" fill="#FFF1F2" stroke="#FDA4AF" />
+              <text x={x + 20} y="70" fontSize="9" fontWeight="800" fill="#BE123C">
+                {t('✗ TRAP')}
+              </text>
+              <text x={x + 20} y="86" fontSize="9" fontWeight="600" fill="#881337">
+                {t(item.trap)}
+              </text>
+              <rect x={x + 12} y="106" width="208" height="48" rx="5" fill="#ECFDF5" stroke="#A7F3D0" />
+              <text x={x + 20} y="122" fontSize="9" fontWeight="800" fill="#047857">
+                {t('✓ FIX')}
+              </text>
+              <text x={x + 20} y="138" fontSize="9" fontWeight="600" fill="#065F46">
+                {t(item.fix)}
+              </text>
+            </g>
+          );
+        })}
+        <rect x="20" y="180" width="720" height="34" rx="6" fill={`url(#dol-hatch-${uid})`} stroke="#E11D48" strokeWidth="1.2" />
+        <text x="380" y="201" fontSize="10" fontWeight="800" textAnchor="middle" fill="#9F1239">
+          {t('WHEN NOT TO TRADE: Stand aside inside 45%–55% Equilibrium when no sweep or displacement is active.')}
+        </text>
       </svg>
-      <figcaption className="dol-caption"><em>{t('Synthetic illustration — not live quotes.')}</em></figcaption>
     </figure>
   );
 }

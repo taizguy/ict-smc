@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
-import { Box, Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
+import React, { useEffect, useId, useState } from 'react';
+import { BookOpen, Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
 import { useTranslation } from '../i18n/TranslationProvider';
 
 type IdmMode = 'bullish-idm-ob' | 'bearish-idm-fvg' | 'failed-idm-run';
+type QuizChoice = 'idm' | 'poi' | null;
 
 interface IdmBar {
   label: string;
@@ -91,13 +92,14 @@ const IDM_BRANCHES: Record<
 
 export const InducementScene: React.FC<{ staticOnly?: boolean }> = ({ staticOnly = false }) => {
   const { t } = useTranslation();
+  const uid = useId().replace(/:/g, '');
   const [mode, setMode] = useState<IdmMode>('bullish-idm-ob');
-  const [stepIndex, setStepIndex] = useState<number>(staticOnly ? 3 : 0);
-  const [playing, setPlaying] = useState<boolean>(!staticOnly);
+  const [stepIndex, setStepIndex] = useState<number>(staticOnly ? 3 : 3);
+  const [playing, setPlaying] = useState<boolean>(false);
+  const [quizChoice, setQuizChoice] = useState<QuizChoice>(null);
 
   useEffect(() => {
-    if (staticOnly) return;
-    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    if (staticOnly) {
       setPlaying(false);
       setStepIndex(3);
     }
@@ -107,37 +109,38 @@ export const InducementScene: React.FC<{ staticOnly?: boolean }> = ({ staticOnly
     if (staticOnly || !playing) return;
     const id = window.setInterval(() => {
       setStepIndex((prev) => (prev + 1) % 4);
-    }, 1850);
+    }, 1700);
     return () => window.clearInterval(id);
   }, [playing, staticOnly]);
 
   const branch = IDM_BRANCHES[mode];
-  const visibleCount = [2, 4, 5, 6][stepIndex] ?? 6;
+  const visibleCount = staticOnly ? 6 : [2, 4, 5, 6][stepIndex] ?? 6;
   const cursorIdx = Math.min(visibleCount - 1, 5);
-  const width = 720;
-  const height = 290;
-  const padL = 52;
-  const padR = 176;
+  const width = 760;
+  const height = 330;
+  const padL = 72;
+  const padR = 238;
   const plotW = width - padL - padR;
   const colW = plotW / 6;
 
-  const mapY = (p: number) => 24 + ((120 - p) / (120 - 97)) * 232;
+  const mapY = (p: number) => 56 + ((120 - p) / (120 - 97)) * 226;
   const activeBar = branch.bars[cursorIdx];
 
   const selectMode = (next: IdmMode) => {
     setMode(next);
-    setStepIndex(2);
+    setStepIndex(3);
     setPlaying(false);
+    setQuizChoice(null);
   };
 
   return (
     <figure className="idm-card" data-idm-figure="scene">
       <div className="idm-card-head">
         <div className="idm-card-title">
-          <Box size={16} aria-hidden="true" />
-          <span>{t('Interactive Inducement Sweep vs. Failure Stage (Synthetic)')}</span>
+          <BookOpen size={16} aria-hidden="true" />
+          <span>{t('Notebook Quiz Stage: Inducement ("The Cheese") vs. True POI')}</span>
         </div>
-        <span className="idm-badge">{t('Step-by-Step Replay')}</span>
+        <span className="idm-badge">{t('Workbook Active Recall')}</span>
       </div>
 
       {!staticOnly && (
@@ -209,7 +212,7 @@ export const InducementScene: React.FC<{ staticOnly?: boolean }> = ({ staticOnly
             <button
               key={title}
               type="button"
-              className={`idm-step-pill ${stepIndex === idx ? 'is-active' : stepIndex > idx ? 'is-done' : ''}`}
+              className={`idm-pill ${stepIndex === idx ? 'is-active' : ''}`}
               onClick={() => {
                 setPlaying(false);
                 setStepIndex(idx);
@@ -223,79 +226,171 @@ export const InducementScene: React.FC<{ staticOnly?: boolean }> = ({ staticOnly
 
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="idm-svg-stage"
+        className="idm-svg"
         role="img"
-        aria-label={t('Animated candlestick replay contrasting valid bullish and bearish inducement sweeps into deeper zones against a failed continuation break')}
+        aria-label={t('Notebook Quiz Stage: Inducement ("The Cheese") vs. True POI')}
       >
-        <rect x="0" y="0" width={width} height={height} rx="8" fill="var(--rr-paper)" stroke="var(--idm-border)" />
-        <rect x={padL} y="20" width={plotW} height="240" rx="6" fill="color-mix(in srgb, #0891b2 4%, var(--rr-paper))" stroke="var(--idm-border)" />
+        <defs>
+          <pattern id={`ruled-${uid}`} width="24" height="24" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="23.5" x2="24" y2="23.5" stroke="#E2E8F0" strokeWidth="0.9" />
+          </pattern>
+        </defs>
 
-        {/* Extreme POI band */}
+        {/* Warm ruled-notebook paper canvas */}
+        <rect x="6" y="6" width="748" height="318" rx="12" fill="#FFFDF7" stroke="#D6CFC2" strokeWidth="1.2" />
+        <rect x="14" y="14" width="732" height="302" rx="8" fill={`url(#ruled-${uid})`} />
+        {/* Notebook red vertical margin line + spiral rings */}
+        <line x1="48" y1="14" x2="48" y2="316" stroke="#FCA5A5" strokeWidth="1.4" />
+        {[46, 102, 158, 214, 270].map((cy) => (
+          <circle key={cy} cx="24" cy={cy} r="5.5" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="1" />
+        ))}
+
+        {/* Notebook Header */}
+        <text x="64" y="34" fontSize="10" fontWeight="800" letterSpacing="1.5" fill="#B45309">
+          {t('INDUCEMENT NOTEBOOK · FIG. 05 · FIRST PULLBACK = THE CHEESE')}
+        </text>
+        <rect x="664" y="20" width="66" height="20" rx="10" fill="#FEF3C7" stroke="#F59E0B" />
+        <text x="697" y="33.5" fontSize="10" fontWeight="800" textAnchor="middle" fill="#92400E">
+          {`0${stepIndex + 1} / 04`}
+        </text>
+
+        {/* Deeper Institutional POI Box */}
         <rect
           x={padL}
           y={mapY(branch.poiHigh)}
           width={plotW}
-          height={Math.max(8, mapY(branch.poiLow) - mapY(branch.poiHigh))}
-          fill="#0891b224"
-          stroke="#0891b2"
-          strokeWidth="1"
+          height={Math.max(14, mapY(branch.poiLow) - mapY(branch.poiHigh))}
+          rx="4"
+          fill="#06B6D4"
+          fillOpacity="0.16"
+          stroke="#0891B2"
+          strokeWidth="1.3"
         />
+        <text x={padL + plotW - 8} y={mapY(branch.poiHigh) + 12} fontSize="9.5" fontWeight="800" textAnchor="end" fill="#0E7490">
+          {t('TRUE INSTITUTIONAL POI')}
+        </text>
 
-        {/* IDM shelf line */}
+        {/* Inducement Shelf ("The Cheese") */}
         <line
           x1={padL}
           y1={mapY(branch.idmPrice)}
           x2={padL + plotW}
           y2={mapY(branch.idmPrice)}
-          stroke="#d97706"
-          strokeWidth="1.5"
-          strokeDasharray="4 3"
+          stroke="#D97706"
+          strokeWidth="1.8"
+          strokeDasharray="5 4"
         />
-        <text x={padL - 6} y={mapY(branch.idmPrice) + 3} textAnchor="end" fill="#d97706" fontSize="9" fontWeight="700" className="mono">
-          {branch.idmPrice.toFixed(1)}
+        <rect x={padL + plotW - 174} y={mapY(branch.idmPrice) - 21} width="166" height="16" rx="4" fill="#FEF3C7" stroke="#F59E0B" />
+        <text x={padL + plotW - 91} y={mapY(branch.idmPrice) - 10} fontSize="9" fontWeight="800" textAnchor="middle" fill="#92400E">
+          {t(`IDM ("THE CHEESE") · ${branch.idmPrice.toFixed(1)}`)}
         </text>
 
-        {/* Candles */}
+        {/* 2D Candlesticks */}
         {branch.bars.slice(0, visibleCount).map((b, idx) => {
           const cx = padL + idx * colW + colW / 2;
           const bull = b.c >= b.o;
-          const fill = bull ? '#059669' : '#e11d48';
+          const fill = bull ? '#10B981' : '#1E293B';
+          const stroke = bull ? '#047857' : '#0F172A';
           const top = mapY(Math.max(b.o, b.c));
           const bot = mapY(Math.min(b.o, b.c));
           return (
-            <g key={b.label} className="idm-candle-enter">
-              <line x1={cx} y1={mapY(b.h)} x2={cx} y2={mapY(b.l)} stroke="var(--idm-ink)" strokeWidth="1.6" />
-              <rect x={cx - 11} y={top} width="22" height={Math.max(5, bot - top)} rx="2" fill={fill} />
-              <text x={cx} y={height - 10} textAnchor="middle" fill="var(--idm-muted)" fontSize="9.5" className="mono">
+            <g key={b.label}>
+              <line x1={cx} y1={mapY(b.h)} x2={cx} y2={mapY(b.l)} stroke={stroke} strokeWidth="1.7" />
+              <rect x={cx - 11} y={top} width="22" height={Math.max(6, bot - top)} rx="2" fill={fill} stroke={stroke} strokeWidth="1.1" />
+              <text x={cx} y={304} textAnchor="middle" fill="#64748B" fontSize="9.5" fontWeight="700">
                 {b.label}
               </text>
             </g>
           );
         })}
 
-        {/* Right telemetry badges */}
-        <rect x={padL + plotW + 10} y="28" width="156" height="44" rx="5" fill="#d97706" />
-        <text x={padL + plotW + 88} y="46" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="700">
-          {t('IDM Shelf')}: {branch.idmPrice.toFixed(1)}
+        {/* Highlight circle on C4 (Trap) and C5 (Sweep) */}
+        {visibleCount >= 4 && (
+          <circle
+            cx={padL + 3 * colW + colW / 2}
+            cy={mapY(branch.idmPrice)}
+            r="15"
+            fill="none"
+            stroke="#D97706"
+            strokeWidth="1.6"
+            strokeDasharray="3 3"
+          />
+        )}
+
+        {/* Right Side: Notebook Quiz & Telemetry Card */}
+        <rect x="536" y="54" width="194" height="248" rx="10" fill="#FFFFFF" stroke="#E2D8C5" strokeWidth="1.2" />
+        <text x="550" y="76" fontSize="10" fontWeight="800" fill="#0F172A">
+          {t('ACTIVE RECALL QUIZ')}
         </text>
-        <text x={padL + plotW + 88} y="62" textAnchor="middle" fill="#ffffff" fontSize="9">
-          {t('Avoid early entries')}
+        <text x="550" y="92" fontSize="10.2" fontWeight="600" fill="#334155">
+          {t('Where do smart traders wait')}
+        </text>
+        <text x="550" y="109" fontSize="10.2" fontWeight="600" fill="#334155">
+          {t('after C3–C4 prints a pullback?')}
         </text>
 
-        <rect x={padL + plotW + 10} y="88" width="156" height="48" rx="5" fill={mode === 'failed-idm-run' && stepIndex >= 2 ? '#e11d48' : '#059669'} />
-        <text x={padL + plotW + 88} y="108" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="700" className="mono">
-          {activeBar.label} {t('Close')}: {activeBar.c.toFixed(1)}
+        {/* Interactive quiz options inside SVG when !staticOnly */}
+        <g
+          style={{ cursor: staticOnly ? 'default' : 'pointer' }}
+          onClick={() => !staticOnly && setQuizChoice('idm')}
+        >
+          <rect
+            x="550"
+            y="122"
+            width="166"
+            height="32"
+            rx="6"
+            fill={quizChoice === 'idm' ? '#FFE4E6' : '#FFFBEB'}
+            stroke={quizChoice === 'idm' ? '#E11D48' : '#F59E0B'}
+          />
+          <text x="560" y="141.5" fontSize="10" fontWeight="700" fill={quizChoice === 'idm' ? '#BE123C' : '#92400E'}>
+            {t('A) Enter early at C4 (IDM)')}
+          </text>
+        </g>
+
+        <g
+          style={{ cursor: staticOnly ? 'default' : 'pointer' }}
+          onClick={() => !staticOnly && setQuizChoice('poi')}
+        >
+          <rect
+            x="550"
+            y="162"
+            width="166"
+            height="32"
+            rx="6"
+            fill={quizChoice === 'poi' || staticOnly ? '#ECFDF5' : '#F8FAFC'}
+            stroke={quizChoice === 'poi' || staticOnly ? '#10B981' : '#94A3B8'}
+          />
+          <text x="560" y="181.5" fontSize="10" fontWeight="700" fill={quizChoice === 'poi' || staticOnly ? '#065F46' : '#0F172A'}>
+            {t('B) Wait for IDM sweep -> POI')}
+          </text>
+        </g>
+
+        <rect
+          x="550"
+          y="206"
+          width="166"
+          height="36"
+          rx="6"
+          fill={quizChoice === 'idm' ? '#FFF1F2' : '#F0FDF4'}
+          stroke={quizChoice === 'idm' ? '#FDA4AF' : '#BBF7D0'}
+        />
+        <text x="558" y="222" fontSize="9.5" fontWeight="800" fill={quizChoice === 'idm' ? '#BE123C' : '#166534'}>
+          {quizChoice === 'idm'
+            ? t('Trap! C4 is the liquidity fuel.')
+            : mode === 'failed-idm-run'
+            ? t('Wait for MSS: C5 closed below POI!')
+            : t('Correct: Sweep IDM -> Confirm MSS.')}
         </text>
-        <text x={padL + plotW + 88} y="124" textAnchor="middle" fill="#ffffff" fontSize="9">
-          {mode === 'failed-idm-run' && stepIndex >= 2 ? t('POI failed on close') : t('Wait for MSS confirm')}
+        <text x="558" y="235" fontSize="9" fontWeight="600" fill="#475569">
+          {`${activeBar.label} ${t('Close')}: ${activeBar.c.toFixed(1)}`}
         </text>
 
-        <rect x={padL + plotW + 10} y="152" width="156" height="44" rx="5" fill="#0891b2" />
-        <text x={padL + plotW + 88} y="171" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="700">
-          {t('Deeper POI')}
+        <text x="550" y="264" fontSize="9.5" fontWeight="700" fill="#0E7490">
+          {`${t('Deeper POI')}: ${branch.poiLow.toFixed(0)}–${branch.poiHigh.toFixed(0)}`}
         </text>
-        <text x={padL + plotW + 88} y="187" textAnchor="middle" fill="#ffffff" fontSize="9.2" className="mono">
-          {branch.poiLow.toFixed(0)}–{branch.poiHigh.toFixed(0)}
+        <text x="550" y="282" fontSize="9" fontWeight="600" fill="#64748B">
+          {t('Tap A or B above to test yourself')}
         </text>
       </svg>
 

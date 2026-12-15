@@ -205,6 +205,22 @@ import { CryptoBtcApplicationContent, CryptoBtcApplicationRelatedLinks } from '.
 import { cryptoBtcApplicationDates, cryptoBtcApplicationDocument } from '../src/data/chapters/cryptoBtcApplicationLesson';
 import { MultiAssetAnalysisContent, MultiAssetAnalysisRelatedLinks } from '../src/components/MultiAssetAnalysisContent';
 import { multiAssetAnalysisDates, multiAssetAnalysisDocument } from '../src/data/chapters/multiAssetAnalysisLesson';
+import { EnigmaReaperContent, EnigmaReaperRelatedLinks } from '../src/components/EnigmaReaperContent';
+import { enigmaReaperDates, enigmaReaperDocument } from '../src/data/chapters/enigmaReaperLesson';
+import { ObsidianModelContent, ObsidianModelRelatedLinks } from '../src/components/ObsidianModelContent';
+import { obsidianModelDates, obsidianModelDocument } from '../src/data/chapters/obsidianModelLesson';
+import { IntradayScalpingContent, IntradayScalpingRelatedLinks } from '../src/components/IntradayScalpingContent';
+import { intradayScalpingDates, intradayScalpingDocument } from '../src/data/chapters/intradayScalpingLesson';
+import { WeeklyRangeExpansionContent, WeeklyRangeExpansionRelatedLinks } from '../src/components/WeeklyRangeExpansionContent';
+import { weeklyRangeExpansionDates, weeklyRangeExpansionDocument } from '../src/data/chapters/weeklyRangeExpansionLesson';
+import { SwingPositionCotContent, SwingPositionCotRelatedLinks } from '../src/components/SwingPositionCotContent';
+import { swingPositionCotDates, swingPositionCotDocument } from '../src/data/chapters/swingPositionCotLesson';
+import { PrecisionOsokContent, PrecisionOsokRelatedLinks } from '../src/components/PrecisionOsokContent';
+import { precisionOsokDates, precisionOsokDocument } from '../src/data/chapters/precisionOsokLesson';
+import { NewsVolatilityContent, NewsVolatilityRelatedLinks } from '../src/components/NewsVolatilityContent';
+import { newsVolatilityDates, newsVolatilityDocument } from '../src/data/chapters/newsVolatilityLesson';
+import { WeeklyOptionsContent, WeeklyOptionsRelatedLinks } from '../src/components/WeeklyOptionsContent';
+import { weeklyOptionsDates, weeklyOptionsDocument } from '../src/data/chapters/weeklyOptionsLesson';
 
 registerLegacyChapterSupport({
   getChapter: (id) => textbookChapters.find((c) => c.id === id),
@@ -1304,4 +1320,124 @@ registerChapterModule(46, {
     { id: '46.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'multi-asset-analysis-faq' },
   ],
   quickAnswer: multiAssetAnalysisDocument.quickAnswer,
+});
+
+registerChapterModule(68, {
+  Content: EnigmaReaperContent,
+  RelatedLinks: EnigmaReaperRelatedLinks,
+  dates: enigmaReaperDates,
+  tocSections: [
+    ...enigmaReaperDocument.sections.map((sec, i) => ({
+      id: `68.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '68.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'enigma-reaper-faq' },
+  ],
+  quickAnswer: enigmaReaperDocument.quickAnswer,
+});
+
+registerChapterModule(69, {
+  Content: ObsidianModelContent,
+  RelatedLinks: ObsidianModelRelatedLinks,
+  dates: obsidianModelDates,
+  tocSections: [
+    ...obsidianModelDocument.sections.map((sec, i) => ({
+      id: `69.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '69.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'obsidian-model-faq' },
+  ],
+  quickAnswer: obsidianModelDocument.quickAnswer,
+});
+
+registerChapterModule(28, {
+  Content: IntradayScalpingContent,
+  RelatedLinks: IntradayScalpingRelatedLinks,
+  dates: intradayScalpingDates,
+  tocSections: [
+    ...intradayScalpingDocument.sections.map((sec, i) => ({
+      id: `28.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: sec.anchorId || `rr-section-${i}`,
+    })),
+    { id: '28.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'intraday-scalping-faq' },
+  ],
+  quickAnswer: intradayScalpingDocument.quickAnswer,
+});
+
+registerChapterModule(29, {
+  Content: WeeklyRangeExpansionContent,
+  RelatedLinks: WeeklyRangeExpansionRelatedLinks,
+  dates: weeklyRangeExpansionDates,
+  tocSections: [
+    ...weeklyRangeExpansionDocument.sections.map((sec, i) => ({
+      id: `29.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '29.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'weekly-range-expansion-faq' },
+  ],
+  quickAnswer: weeklyRangeExpansionDocument.quickAnswer,
+});
+
+registerChapterModule(30, {
+  Content: SwingPositionCotContent,
+  RelatedLinks: SwingPositionCotRelatedLinks,
+  dates: swingPositionCotDates,
+  tocSections: [
+    ...swingPositionCotDocument.sections.map((sec, i) => ({
+      id: `30.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: sec.anchorId || `rr-section-${i}`,
+    })),
+    { id: '30.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'swing-position-cot-faq' },
+  ],
+  quickAnswer: swingPositionCotDocument.quickAnswer,
+});
+
+registerChapterModule(34, {
+  Content: PrecisionOsokContent,
+  RelatedLinks: PrecisionOsokRelatedLinks,
+  dates: precisionOsokDates,
+  tocSections: [
+    ...precisionOsokDocument.sections.map((sec, i) => ({
+      id: `34.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '34.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'precision-osok-faq' },
+  ],
+  quickAnswer: precisionOsokDocument.quickAnswer,
+});
+
+registerChapterModule(62, {
+  Content: NewsVolatilityContent,
+  RelatedLinks: NewsVolatilityRelatedLinks,
+  dates: newsVolatilityDates,
+  tocSections: [
+    ...newsVolatilityDocument.sections.map((sec, i) => ({
+      id: `62.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: sec.anchorId || `rr-section-${i}`,
+    })),
+    { id: '62.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'news-volatility-faq' },
+  ],
+  quickAnswer: newsVolatilityDocument.quickAnswer,
+});
+
+registerChapterModule(63, {
+  Content: WeeklyOptionsContent,
+  RelatedLinks: WeeklyOptionsRelatedLinks,
+  dates: weeklyOptionsDates,
+  tocSections: [
+    ...weeklyOptionsDocument.sections.map((sec, i) => ({
+      id: `63.toc.${sec.number}`,
+      title: sec.title,
+      stableAnchor: `rr-section-${i}`,
+    })),
+    { id: '63.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'weekly-options-faq' },
+  ],
+  quickAnswer: weeklyOptionsDocument.quickAnswer,
 });

@@ -25,7 +25,7 @@ export interface LoadedChapterModule {
 }
 
 export const REBUILT_CONTENT_CHAPTER_IDS = new Set([
-  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 33, 36, 37, 38, 39, 40, 41, 42, 45, 46, 47, 48, 49, 50, 53, 54, 55, 56, 57, 59, 60, 61, 64, 66, 67, 70, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1021, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1038, 1039, 1049, 1050, 1052, 1057, 1059, 1063, 1064, 1065, 1066, 1080, 1081, 1082, 1083, 1086, 1087, 1088, 1089, 1094, 1095, 1096,
+  1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 45, 46, 47, 48, 49, 50, 53, 54, 55, 56, 57, 59, 60, 61, 62, 63, 64, 66, 67, 68, 69, 70, 1006, 1007, 1008, 1010, 1011, 1015, 1016, 1017, 1018, 1019, 1021, 1023, 1024, 1025, 1027, 1031, 1034, 1036, 1038, 1039, 1049, 1050, 1052, 1057, 1059, 1063, 1064, 1065, 1066, 1080, 1081, 1082, 1083, 1086, 1087, 1088, 1089, 1094, 1095, 1096,
 ]);
 
 const toToc = (prefix: number | string, sections: readonly { number?: number | string; id?: string; title: string }[]): ChapterTocSection[] =>
@@ -2103,6 +2103,190 @@ export async function loadChapterModule(chapterId: number): Promise<LoadedChapte
             interpretation: 'Multi-asset top-down planning aligning feeds, contracts, and timezones across bonds, USD, equities, commodities, and FX with correlation risk budgeting.',
           },
           quizzes: mapQuiz(multiAssetAnalysisQuizzes, 'mat-46-v1'),
+        });
+      }
+      case 68: {
+        const [{ EnigmaReaperContent, EnigmaReaperRelatedLinks }, { enigmaReaperDocument, enigmaReaperDates, enigmaReaperSources, enigmaReaperQuizzes }] =
+          await Promise.all([
+            import('./EnigmaReaperContent'),
+            import('../data/chapters/enigmaReaperLesson'),
+          ]);
+        return reg(chapterId, {
+          Content: EnigmaReaperContent,
+          RelatedLinks: EnigmaReaperRelatedLinks,
+          dates: enigmaReaperDates,
+          tocSections: [
+            ...enigmaReaperDocument.sections.map((sec, i) => ({
+              id: `68.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '68.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'enigma-reaper-faq' },
+          ],
+          quickAnswer: enigmaReaperDocument.quickAnswer,
+          review: { sources: enigmaReaperSources, interpretation: 'Compares Enigma anchor projections, Reaper IFVG breaker traps, Reflection chronological vs. displacement gaps, and body-price vs. wick separation.' },
+          quizzes: mapQuiz(enigmaReaperQuizzes, 'err-68-v1'),
+        });
+      }
+      case 69: {
+        const [{ ObsidianModelContent, ObsidianModelRelatedLinks }, { obsidianModelDocument, obsidianModelDates, obsidianModelSources, obsidianModelQuizzes }] =
+          await Promise.all([
+            import('./ObsidianModelContent'),
+            import('../data/chapters/obsidianModelLesson'),
+          ]);
+        return reg(chapterId, {
+          Content: ObsidianModelContent,
+          RelatedLinks: ObsidianModelRelatedLinks,
+          dates: obsidianModelDates,
+          tocSections: [
+            ...obsidianModelDocument.sections.map((sec, i) => ({
+              id: `69.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '69.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'obsidian-model-faq' },
+          ],
+          quickAnswer: obsidianModelDocument.quickAnswer,
+          review: { sources: obsidianModelSources, interpretation: 'Obsidian model context, pre-market anchors, time-stamped range versioning, and No-Fill vs. Filled-Failure logging.' },
+          quizzes: mapQuiz(obsidianModelQuizzes, 'obs-69-v1'),
+        });
+      }
+      case 28: {
+        const [{ IntradayScalpingContent, IntradayScalpingRelatedLinks }, { intradayScalpingDocument, intradayScalpingDates, intradayScalpingSources, intradayScalpingQuizzes }] =
+          await Promise.all([
+            import('./IntradayScalpingContent'),
+            import('../data/chapters/intradayScalpingLesson'),
+          ]);
+        return reg(chapterId, {
+          Content: IntradayScalpingContent,
+          RelatedLinks: IntradayScalpingRelatedLinks,
+          dates: intradayScalpingDates,
+          tocSections: [
+            ...intradayScalpingDocument.sections.map((sec, i) => ({
+              id: `28.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: sec.anchorId || `rr-section-${i}`,
+            })),
+            { id: '28.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'intraday-scalping-faq' },
+          ],
+          quickAnswer: intradayScalpingDocument.quickAnswer,
+          review: { sources: intradayScalpingSources, interpretation: 'Compares intraday scalping and session-day horizons, split-order budgets, Asian Range ET clocks, ADR limits, and news blackouts.' },
+          quizzes: mapQuiz(intradayScalpingQuizzes, 'isc-28-v1'),
+        });
+      }
+      case 29: {
+        const [{ WeeklyRangeExpansionContent, WeeklyRangeExpansionRelatedLinks }, { weeklyRangeExpansionDocument, weeklyRangeExpansionDates, weeklyRangeExpansionSources, weeklyRangeExpansionQuizzes }] =
+          await Promise.all([
+            import('./WeeklyRangeExpansionContent'),
+            import('../data/chapters/weeklyRangeExpansionLesson'),
+          ]);
+        return reg(chapterId, {
+          Content: WeeklyRangeExpansionContent,
+          RelatedLinks: WeeklyRangeExpansionRelatedLinks,
+          dates: weeklyRangeExpansionDates,
+          tocSections: [
+            ...weeklyRangeExpansionDocument.sections.map((sec, i) => ({
+              id: `29.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '29.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'weekly-range-expansion-faq' },
+          ],
+          quickAnswer: weeklyRangeExpansionDocument.quickAnswer,
+          review: { sources: weeklyRangeExpansionSources, interpretation: 'Weekly expansion vs. midweek reversal studies, conditional Tuesday pivots, timezone discipline, and Thursday/Friday cutoffs.' },
+          quizzes: mapQuiz(weeklyRangeExpansionQuizzes, 'wre-29-v1'),
+        });
+      }
+      case 30: {
+        const [{ SwingPositionCotContent, SwingPositionCotRelatedLinks }, { swingPositionCotDocument, swingPositionCotDates, swingPositionCotSources, swingPositionCotQuizzes }] =
+          await Promise.all([
+            import('./SwingPositionCotContent'),
+            import('../data/chapters/swingPositionCotLesson'),
+          ]);
+        return reg(chapterId, {
+          Content: SwingPositionCotContent,
+          RelatedLinks: SwingPositionCotRelatedLinks,
+          dates: swingPositionCotDates,
+          tocSections: [
+            ...swingPositionCotDocument.sections.map((sec, i) => ({
+              id: `30.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: sec.anchorId || `rr-section-${i}`,
+            })),
+            { id: '30.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'swing-position-cot-faq' },
+          ],
+          quickAnswer: swingPositionCotDocument.quickAnswer,
+          review: { sources: swingPositionCotSources, interpretation: 'Swing (Model 3), macro position (Model 4), and Models 10–12 kept distinct with CFTC COT lag discipline and pyramid gap risk.' },
+          quizzes: mapQuiz(swingPositionCotQuizzes, 'spc-30-v1'),
+        });
+      }
+      case 34: {
+        const [{ PrecisionOsokContent, PrecisionOsokRelatedLinks }, { precisionOsokDocument, precisionOsokDates, precisionOsokSources, precisionOsokQuizzes }] =
+          await Promise.all([
+            import('./PrecisionOsokContent'),
+            import('../data/chapters/precisionOsokLesson'),
+          ]);
+        return reg(chapterId, {
+          Content: PrecisionOsokContent,
+          RelatedLinks: PrecisionOsokRelatedLinks,
+          dates: precisionOsokDates,
+          tocSections: [
+            ...precisionOsokDocument.sections.map((sec, i) => ({
+              id: `34.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '34.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'precision-osok-faq' },
+          ],
+          quickAnswer: precisionOsokDocument.quickAnswer,
+          review: { sources: precisionOsokSources, interpretation: 'Separates Model 8 entry triggers from management rules and frames Model 9 (OSOK) as selective weekly discipline.' },
+          quizzes: mapQuiz(precisionOsokQuizzes, 'pos-34-v1'),
+        });
+      }
+      case 62: {
+        const [{ NewsVolatilityContent, NewsVolatilityRelatedLinks }, { newsVolatilityDocument, newsVolatilityDates, newsVolatilitySources, newsVolatilityQuizzes }] =
+          await Promise.all([
+            import('./NewsVolatilityContent'),
+            import('../data/chapters/newsVolatilityLesson'),
+          ]);
+        return reg(chapterId, {
+          Content: NewsVolatilityContent,
+          RelatedLinks: NewsVolatilityRelatedLinks,
+          dates: newsVolatilityDates,
+          tocSections: [
+            ...newsVolatilityDocument.sections.map((sec, i) => ({
+              id: `62.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: sec.anchorId || `rr-section-${i}`,
+            })),
+            { id: '62.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'news-volatility-faq' },
+          ],
+          quickAnswer: newsVolatilityDocument.quickAnswer,
+          review: { sources: newsVolatilitySources, interpretation: 'News-day calendar discipline, two-stage reactions, HRLR route mapping, CME NQ/MNQ/ES/MES contract risk, and slippage R-adjustments.' },
+          quizzes: mapQuiz(newsVolatilityQuizzes, 'nvn-62-v1'),
+        });
+      }
+      case 63: {
+        const [{ WeeklyOptionsContent, WeeklyOptionsRelatedLinks }, { weeklyOptionsDocument, weeklyOptionsDates, weeklyOptionsSources, weeklyOptionsQuizzes }] =
+          await Promise.all([
+            import('./WeeklyOptionsContent'),
+            import('../data/chapters/weeklyOptionsLesson'),
+          ]);
+        return reg(chapterId, {
+          Content: WeeklyOptionsContent,
+          RelatedLinks: WeeklyOptionsRelatedLinks,
+          dates: weeklyOptionsDates,
+          tocSections: [
+            ...weeklyOptionsDocument.sections.map((sec, i) => ({
+              id: `63.toc.${sec.number}`,
+              title: sec.title,
+              stableAnchor: `rr-section-${i}`,
+            })),
+            { id: '63.toc.faq', title: 'Frequently Asked Questions', stableAnchor: 'weekly-options-faq' },
+          ],
+          quickAnswer: weeklyOptionsDocument.quickAnswer,
+          review: { sources: weeklyOptionsSources, interpretation: 'SPX cash-settled European weekly options mechanics contrasting uncovered short calls with defined-width call credit spreads.' },
+          quizzes: mapQuiz(weeklyOptionsQuizzes, 'wop-63-v1'),
         });
       }
       default:

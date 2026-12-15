@@ -1,0 +1,66 @@
+.wre-document {
+  --wre-ink: var(--rr-ink);
+  --wre-muted: var(--rr-muted);
+  --wre-border: var(--rr-line);
+  --wre-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --wre-accent: #0284c7;
+}
+html[data-theme='dark'] .wre-document { --wre-accent: #38bdf8; }
+.wre-document h2 { font-family: var(--font-editorial); font-size: 30px; font-weight: 400; line-height: 1.29; letter-spacing: -0.02em; }
+@media (max-width: 640px) { .wre-document h2 { font-size: 28px; } }
+html:lang(ur) .wre-document h2 { letter-spacing: 0; line-height: 1.4; }
+.wre-sec-head { display: flex; align-items: center; gap: 0.65rem; scroll-margin-top: 110px; color: var(--wre-ink); }
+.wre-sec-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 8px;
+  background: color-mix(in srgb, var(--wre-accent) 13%, transparent);
+  color: var(--wre-accent); flex-shrink: 0;
+}
+.wre-quick-answer, .wre-takeaways, .wre-toc, .wre-calc-card, .wre-checklist-card {
+  border: 1px solid var(--wre-border); border-radius: 10px;
+  background: var(--wre-surface); padding: 16px 18px; margin-bottom: 22px;
+}
+.wre-toc summary { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; }
+.wre-toc-list { margin: 12px 0 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+.wre-table-wrap { margin: 16px 0; overflow-x: auto; }
+.wre-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.wre-table th, .wre-table td { border: 1px solid var(--wre-border); padding: 10px 12px; text-align: start; }
+.wre-table th { background: color-mix(in srgb, var(--wre-accent) 8%, transparent); font-weight: 600; }
+.wre-figure, .wre-scene-shell { margin: 18px 0; }
+.wre-svg-card, .wre-svg-stage { width: 100%; height: auto; display: block; border-radius: 12px; }
+.wre-scene-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.wre-scene-title { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; }
+.wre-branch-tabs, .wre-scene-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.wre-branch-btn, .wre-ctrl-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px;
+  border-radius: 7px; border: 1px solid var(--wre-border);
+  background: var(--rr-paper); color: var(--wre-ink); font-size: 13px; cursor: pointer;
+}
+.wre-branch-btn.is-active { background: var(--wre-accent); color: #fff; border-color: var(--wre-accent); }
+.wre-step-counter { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--wre-muted); margin-inline-start: auto; }
+.wre-calc-head { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 12px; }
+.wre-calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.wre-calc-field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.wre-calc-field input {
+  padding: 7px 9px; border-radius: 6px; border: 1px solid var(--wre-border);
+  background: var(--rr-paper); color: var(--wre-ink); font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+}
+.wre-calc-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.wre-calc-results > div { padding: 10px; border-radius: 8px; border: 1px solid var(--wre-border); display: flex; flex-direction: column; gap: 4px; }
+.wre-calc-results span { font-size: 12px; color: var(--wre-muted); }
+.wre-calc-results strong { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 15px; }
+.wre-checklist-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.wre-checklist-list label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+
+/* Normalized chapter spacing */
+.wre-section { margin-block: 2.6rem; }
+.wre-faq-section { margin-block: 2.8rem 1.5rem; }
+.wre-sec-head { margin: 0 0 1.25rem; }
+.wre-document p { margin-block: 1.15rem; line-height: 1.85; }
+.wre-document :is(ul, ol) { margin-block: 1.1rem; }
+.wre-document li { margin-block: 0.55rem; line-height: 1.8; }
+.wre-callout { margin-block: 1.5rem; padding: 1.1rem 1.35rem; }
+.wre-table-wrap { margin-block: 1.6rem; }
+.wre-figure, .wre-scene-shell { margin-block: 2rem; }
+.wre-quick-answer { margin-block: 1.2rem 1.6rem; }
+.wre-document .lesson-faq > summary h3 { margin: 0; font: 600 17px/1.7 var(--font-sans); }

@@ -1,0 +1,138 @@
+{
+  "h1": "Precision Entries and One Shot One Kill",
+  "seoTitle": "Precision Entries and One Shot One Kill | LearnSMC",
+  "metaDescription": "Examine precision-entry and OSOK study conventions, distinguish a selected entry from an assured outcome and state stop, target and execution assumptions.",
+  "quickAnswer": "Precision Entries (Model 8) and One Shot One Kill (Model 9 / OSOK) are structured weekly-objective frameworks, not guarantees of a 25-pip, 50–75-pip, or 6% monthly return. Both models require separating entry triggers from post-entry management, declaring exact stop, partial-exit, and expiry rules before replay, and logging weeks with no qualifying setup or unfilled orders honestly.",
+  "takeaways": [
+    "An objective (25 pips or 50–75 pips) is a planning target, never a return forecast or a promise of doubling an account.",
+    "Separate entry precision (PD Array + OTE + LTF MSS) from trade management (stop moves, partial exits, and order expiry).",
+    "One Shot One Kill (OSOK) teaches sniper discipline and anti-overtrading—not that only one order can ever exist or that every week offers a setup.",
+    "Distinguish an unfilled limit order from a losing trade, and evaluate out-of-sample weeks before trusting any rule.",
+    "When NOT to trade: stand down if your weekly OSOK shot stops out, if no Mon–Wed sweep forms, or if spreads/costs consume the planned 25-pip objective."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "compass",
+      "title": "34.1 Model 8: An objective is not a return forecast",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Model 8 source presents a 25-pip weekly objective and an aspiration of 6% monthly growth. These describe the teaching model’s goal, not a verified return series or a promise of doubling an account. The original discussion distinguishes locking in a 25-pip position from immediately taking all profit at 25 pips. It considers later partial exits if the move extends."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not convert those Forex pips into a fixed number of index points. Contract values, spreads, stops, costs and the distribution of losses matter. Compounding arithmetic assumes a sequence of returns; it does not establish that the sequence can be achieved."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Model Convention",
+              "Model 8 (Precision Entry)",
+              "Model 9 (One Shot One Kill)"
+            ],
+            [
+              "Illustrative Weekly Goal",
+              "25-pip weekly objective (example)",
+              "50–75-pip weekly expansion (example)"
+            ],
+            [
+              "Profit Handling",
+              "Lock in 25 pips vs. full exit; optional partials",
+              "First objective + optional remaining runner"
+            ],
+            [
+              "Core Discipline",
+              "Separate entry trigger from management rules",
+              "High-selectivity weekly setup; expect losses & skips"
+            ],
+            [
+              "Common Misconception",
+              "Closing platform automatically at +25 pips",
+              "Assuming a setup must appear every Tuesday"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "sliders",
+      "title": "34.2 Keep Model 8 entry and management distinct",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Study the original framework and its separate trade plan together. The plan contains a historical risk and stop-management example. Its numerical assumptions belong to that example; they do not establish a universally suitable stop distance or safe account percentage."
+        },
+        {
+          "type": "paragraph",
+          "text": "The reviewed source does not support replacing its management discussion with a universal rule to close the platform immediately after booking exactly 25 pips. Before replay, state when the position would be opened, when its stop would change, which portion would be closed and when the remaining idea expires."
+        },
+        {
+          "type": "formula",
+          "name": "OSOK Weekly Risk & R-Multiple Formula",
+          "kind": "formula",
+          "text": "Weekly Risk Budget ($) = Account Equity × Risk %. Planned R-Multiple = Target Distance ÷ Stop Distance (before spreads and commissions). Example: 50-pip target ÷ 20-pip stop = 2.50R gross (synthetic teaching example)."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "layers",
+      "title": "34.3 Model 9: Weekly context without a weekly promise",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The One Shot One Kill introduction discusses a 50–75-pip weekly objective but explicitly warns learners not to expect it every week and to expect losses. The separate trade-plan lecture describes an example with a first objective and possible remaining exposure."
+        },
+        {
+          "type": "paragraph",
+          "text": "The name is not evidence that only one order may ever be placed, that a particular weekday must supply a setup, or that the weekly high or low can be known in advance. Read the actual setup and management conditions rather than turning the name into a trading rule."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "calculator",
+      "title": "34.4 Compare the two plans in replay",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Keep a separate record for each model: source, selected range, entry condition, risk budget, stop changes, partial exits and final outcome after costs. Record weeks with no qualifying entry and distinguish an unfilled order from a losing trade."
+        },
+        {
+          "type": "paragraph",
+          "text": "A later chart can make the target appear obvious. Preserve what was visible before entry, and evaluate a later period that was not used to select the rules. Neither a liquidity label nor a model number establishes a mechanical reversal, a minimum profit or an independently verified advantage."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "When NOT to Trade: Stand down if your single weekly shot hits its stop loss (no revenge re-entries), if Friday arrives with no Mon–Wed liquidity sweep, or if transaction costs distort the planned R-multiple."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does Model 8 guarantee a 6% monthly return if you capture 25 pips per week?",
+      "answer": "No. 25 pips and 6% monthly growth are illustrative planning goals. Compounding arithmetic assumes a steady sequence of returns and ignores losing weeks, missed fills, and execution costs."
+    },
+    {
+      "question": "Does One Shot One Kill (OSOK) mean you are guaranteed a winning trade every week?",
+      "answer": "No. The framework explicitly warns learners not to expect a 50–75-pip setup every week and to expect losses and no-trade weeks."
+    },
+    {
+      "question": "Why must Model 8 entry and trade management be kept distinct?",
+      "answer": "An entry trigger only defines where you enter; stop moves, partial exits, and order expiry govern the realized payoff. Blending them hides which rule caused a win or loss."
+    },
+    {
+      "question": "Can Forex pip objectives (25 or 50–75 pips) be converted directly into NQ or ES index points?",
+      "answer": "No. Futures contracts have different tick values, session volatility, and spread structures, so FX pip targets cannot be mapped 1:1 to index points."
+    },
+    {
+      "question": "How do you prevent hindsight bias when reviewing OSOK charts?",
+      "answer": "Log what was visible before entry, record weeks with no qualifying setup, separate unfilled orders from losses, and test rules on an out-of-sample period."
+    }
+  ]
+}

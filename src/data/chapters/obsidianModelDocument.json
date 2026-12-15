@@ -1,0 +1,175 @@
+{
+  "h1": "Obsidian Model: Context and Anchors",
+  "seoTitle": "Obsidian Model: Context and Anchors | LearnSMC",
+  "metaDescription": "Study the sourced Obsidian model with explicit context and anchors, compare qualifying observations with lookalikes and define what would cancel the idea.",
+  "quickAnswer": "The ICT Obsidian Model pairs a higher-timeframe directional reference (such as a daily opposing wick or gap and its 50% Consequent Encroachment) with a morning protraction and a conditional intraday return. It requires pre-declared anchors, time-stamped range versioning whenever a new post-open high or low prints, and a strict separation between a missing return (no fill) and a failed return (stopped out).",
+  "takeaways": [
+    "Always anchor the Obsidian study to a higher-timeframe daily reference (gap or opposing wick + 50% CE) before observing the morning session.",
+    "Write the directional scenario and invalidation condition before the morning protraction occurs—never retrofit labels afterward.",
+    "Version your anchored range with timestamps whenever a new post-09:30 extreme forms (e.g., 100→120 at 09:40 vs. 100→124 at 09:50).",
+    "Keep a missing return (no fill) strictly separate from a failed return (filled and stopped out) when logging results.",
+    "When NOT to trade: cancel the bearish Obsidian thesis immediately if candle bodies close cleanly above the daily CE invalidation (e.g., 124)."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "compass",
+      "title": "What is the ICT Obsidian model?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Obsidian teaching example combines a bearish higher-timeframe view with a morning protraction and an intraday return study. It is not simply any order block, any FVG or a fixed Fibonacci ratio. The first question is which daily reference gives the proposed move its context. The second is whether the session has actually produced the sequence being studied. A model name cannot supply either answer."
+        },
+        {
+          "type": "definition",
+          "name": "Obsidian Model Context & Anchors",
+          "kind": "definition",
+          "text": "An Obsidian study links three explicit anchors: (1) a higher-timeframe reference zone and its 50% midpoint, (2) a completed pre-market interval (such as 07:00–09:00 NY), and (3) a time-stamped post-open protraction extreme that defines the conditional return threshold."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "list",
+      "title": "How to study the ICT Obsidian model step by step",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Carry the selected daily gap or wick and its CE forward. Mark the completed 7–9 AM range, then observe the post-09:30 high and the excursion relative to the wider dealing range. In the reviewed bearish case, a Judas-style rise above a range midpoint is interpreted against that daily context. Declare the rejection condition and intended destination before a lower-timeframe entry. If a projection uses a developing post-open high, keep each version timestamped rather than treating its final location as known from the start."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Sequence Stage",
+              "Required Anchor",
+              "Time-Stamp Discipline",
+              "Failure / Cancel Signal"
+            ],
+            [
+              "1. HTF Context",
+              "Daily gap or opposing wick + 50% CE",
+              "Marked prior to 07:00 NY",
+              "Daily body closes cleanly beyond CE"
+            ],
+            [
+              "2. Pre-Market Frame",
+              "Completed 07:00–09:00 NY range",
+              "Frozen at 09:00 NY",
+              "No clear range boundary or choppy overlap"
+            ],
+            [
+              "3. Morning Protraction",
+              "Post-09:30 excursion into daily reference",
+              "Version every new extreme (e.g., 09:40 vs. 09:50)",
+              "Sustained acceptance above daily invalidation"
+            ],
+            [
+              "4. Conditional Return",
+              "Close below rejection trigger + return limit",
+              "Log No Fill vs. Filled Failure separately",
+              "Price runs to destination without tagging limit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "calculator",
+      "title": "The ICT Obsidian model: a worked example",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Suppose the daily bearish reference is 120–128, CE 124. The completed pre-market range is 100–116. The first post-open high is 120, later revised to 124. A projection anchored at 100→120 differs from one at 100→124. At 09:40, only the 120 version is available; at 09:50, the 124 version becomes available. A later close below 120 can qualify this example’s rejection study, but an entry at 121 is still unfilled if the retracement only reaches 120.75."
+        },
+        {
+          "type": "formula",
+          "name": "Range Versioning & Midpoint Formula",
+          "kind": "formula",
+          "text": "Range Width = Protraction High - Anchor Low. Midpoint (50%) = (Anchor Low + Protraction High) ÷ 2. At 09:40 (100→120): Width = 20, Midpoint = 110. At 09:50 (100→124): Width = 24, Midpoint = 112 (synthetic teaching example)."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "alert",
+      "title": "When the ICT Obsidian model interpretation fails",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Compare rejection with continued closes above 124. The latter conflicts with the bearish expectation and must not be relabelled as a perfect short. A clean retracement may never occur. Daily bias, the relevant protraction and projection anchors require discretion; preserve the declared choices in the journal. These lessons explain an original teaching case, not a verified universal Obsidian entry recipe or an independently established win rate."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "When NOT to Trade: Stand aside if price prints consecutive candle-body closes above the daily CE invalidation (124 in the example), if you cannot timestamp when the protraction anchor shifted, or if you feel tempted to chase an unfilled return."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "layers",
+      "title": "Write the bearish scenario before the protraction",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A useful scenario names three references: the daily bearish area, the completed pre-market interval and the nearer intraday destination. In the worked example these are 120–128, 100–116 and a possible return toward 116. The rise into the daily area is the event being observed, not proof that short sellers have taken control. Write the response that would qualify next, such as a completed close below a declared reference. This keeps the model attached to a sequence rather than to the appearance of a single candle."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "clock",
+      "title": "Version the range when a new high forms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "With a fixed low of 100, a provisional high of 120 gives width 20 and midpoint 110. Revising the high to 124 gives width 24 and midpoint 112. Those two grids answer different time-stamped questions. Keep the earlier one in the journal and state when the replacement becomes available. A final chart with only the 100–124 grid hides what the learner actually knew before 124 traded. Use the animation to notice the new extreme before changing the measurement."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "shield",
+      "title": "Keep a missing return separate from a failed return",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After a bearish response, a practice rule may require a return to 121. If price falls from 120 to 116 without reaching 121, that is no fill. If it reaches 121 and then trades through the predefined invalidation above 124, it is a filled failure under that rule. Both differ from a filled return followed by the selected objective. Keeping these categories separate prevents a model review from quietly counting every correct directional forecast as a tradable winning entry."
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "Journal Audit Rule: Classify every Obsidian case into one of four mutually exclusive outcomes: (1) Valid Fill -> Target, (2) Filled Failure (Stop Hit), (3) Missing Return (No Fill), or (4) Thesis Cancelled Pre-Trigger."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the ICT Obsidian model?",
+      "answer": "The consulted teaching case combines higher-timeframe location, morning protraction and a conditional intraday return."
+    },
+    {
+      "question": "What is protraction in this study?",
+      "answer": "An extension or excursion interpreted relative to a named range and the wider directional idea."
+    },
+    {
+      "question": "Can projection anchors develop after the open?",
+      "answer": "Yes in the consulted case; keep their versions and availability times explicit."
+    },
+    {
+      "question": "Does the name guarantee a reversal?",
+      "answer": "No. Continued expansion against the thesis is an essential contrasting outcome."
+    },
+    {
+      "question": "What if the return misses my limit?",
+      "answer": "Record no fill. Do not award a paper profit at an untouched price."
+    },
+    {
+      "question": "Why does range versioning prevent hindsight bias?",
+      "answer": "Recording both the 09:40 provisional anchor (100→120) and the 09:50 revised anchor (100→124) preserves what was actually observable at each timestamp rather than pretending the final extreme was known from the open."
+    }
+  ]
+}

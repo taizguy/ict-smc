@@ -1,0 +1,188 @@
+{
+  "h1": "Intraday Scalping: Session Frameworks",
+  "seoTitle": "Intraday Scalping: Session Frameworks | LearnSMC",
+  "metaDescription": "Compare intraday scalping and session-day frameworks, keep their entry and management rules distinct and examine news restrictions and unfilled setups.",
+  "quickAnswer": "Intraday scalping and session-day frameworks both operate within single-day horizons, yet they govern different entry triggers, risk allocations, and target expectations. Scalping isolates short-horizon rotations using prior-day references, 62%–79% OTE or FVG entries, and strict per-idea risk budgets, while session-day plans frame Asian Range boundaries, London Judas Swings, and New York continuation toward Average Daily Range (ADR) objectives—while standing aside during high-impact news.",
+  "takeaways": [
+    "Keep intraday scalping rules separate from session-day rules: never mix a 15–20 pip scalp stop with an ADR session-day target.",
+    "Divide a single idea's risk budget across split orders (e.g., 30 + 30 + 30 = 90 units total) rather than risking the full budget on each order.",
+    "Define the Asian Range in exact America/New_York clock hours before evaluating any London Judas Swing.",
+    "Average Daily Range (ADR) is a historical sample mean, never a statistical ceiling that guarantees reversals at 90%–100%.",
+    "When NOT to trade: sit out 15–30 minutes around CPI/NFP/FOMC releases, skip sessions when ADR is already stretched, and cancel unfilled orders at window expiry."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "compass",
+      "title": "28.1 Model 1 Trade Plan & Strategic Objective",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The original Model 1 lecture presents intraday scalping using prior-day references within a defined lookback. The separate trade-plan introduction describes a 15–20-pip teaching objective and assumes prior study of the underlying lessons. Keep its currency example separate from an index-futures variation; pips do not convert into one fixed number of ES or NQ points."
+        },
+        {
+          "type": "paragraph",
+          "text": "The amplified discussion explicitly distinguishes looking for one particular setup from scalping every day. A weekly opportunity is not guaranteed, and neither an objective nor a model label establishes a live fill or return."
+        },
+        {
+          "type": "paragraph",
+          "text": "Around 26 minutes in the trade-plan lecture, multiple orders divide a single idea’s total risk allowance. In a hypothetical three-order example with a total planned loss budget of 90 units, allocating 30 units to each order preserves that budget before costs. Risking 90 on each instead triples it. Use actual pip or tick value, correlated exposure and execution costs when researching a variation."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Dimension",
+              "Intraday Scalping Framework",
+              "Session-Day Framework"
+            ],
+            [
+              "Primary Horizon",
+              "Short-duration intraday rotation (15–20 pip example)",
+              "Full-session delivery (London to NY AM/PM)"
+            ],
+            [
+              "Key Reference",
+              "Prior-day high/low + 20-day IPDA lookback",
+              "Asian Range + London Judas + NY Open"
+            ],
+            [
+              "Order Allocation",
+              "Split single risk budget across multiple orders",
+              "Single session thesis with ADR context"
+            ],
+            [
+              "Invalidation",
+              "Tight structural swing / buffer per instrument",
+              "Session structure failure or news blackout"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "sliders",
+      "title": "28.3 Amplified Lecture: OTE Execution & Stop Discipline",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Treat an OTE retracement, an FVG return and an order-block return as separately specified entry variations unless the linked source explicitly combines them. A familiar Fibonacci percentage does not by itself authenticate the original Model 1 trade plan."
+        },
+        {
+          "type": "paragraph",
+          "text": "Before replay, state the reference swing, entry order and invalidation. A one- or two-tick buffer and an automatic breakeven move are not universally suitable. Product increment, spread and slippage change the execution assumptions."
+        },
+        {
+          "type": "formula",
+          "name": "Split-Order Risk Budget Formula",
+          "kind": "formula",
+          "text": "Per-Order Risk = Total Idea Risk Budget ÷ Number of Orders. With a $90 idea budget split across 3 limit orders, each order risks $30 (before commissions/slippage)—never $90 per order (synthetic teaching example)."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "calculator",
+      "title": "28.4 Profit Target Metrics & Rebalancing Outcomes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A partial exit realizes profit or loss on only the closed portion; a stop modification changes the remaining order’s exposure without realizing that amount. Keep these actions distinct when comparing the original plan and a research variation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Fixed exit splits and pip distances are not universal evidence of positive expectancy. Record all orders, costs, missed fills and the final net outcome. Three orders sharing one idea still contribute to one combined risk budget."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "anchorId": "merged-32",
+      "icon": "clock",
+      "title": "32.1 Model 5 Trade Plan & Intraday Horizon",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A session day-trading plan defines the instrument, observation window and intended holding horizon. Its illustrative pip objective cannot be converted to one fixed number of index points or treated as expected income. Read the source’s setup and separate management conditions."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use one explicitly chosen timeframe sequence. Record skipped sessions and costs as well as completed trades. Finishing within a day avoids some overnight exposure but does not make execution or loss limits certain."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "layers",
+      "title": "32.2 The Asian Range Reference & London Judas Swing",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "If your chosen source uses an Asian-range reference, define its exact interval, date and America/New_York clock before marking the high and low. Other products and lessons use different sessions; the range is not a universal benchmark."
+        },
+        {
+          "type": "paragraph",
+          "text": "A Judas-swing study observes a move beyond a chosen boundary followed by a specified reversal condition. The initial breach can continue instead. Do not assume that the eventual daily high or low is already known during the observation."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "activity",
+      "title": "32.3 Amplified Lecture: NY Open Continuation & ADR Targets",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "London expansion does not force New York continuation. Write both continuation and failure conditions before the later session begins. A retest into a selected FVG is a possible event, not a required entry or guaranteed fill."
+        },
+        {
+          "type": "paragraph",
+          "text": "Average Daily Range is the mean of completed daily high–low ranges over a chosen sample. It is not a statistical upper limit or evidence that algorithms stop at 90–100% of it. State the lookback and session boundaries; a day can exceed its historical average."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "alert",
+      "title": "32.4 High-Impact News Execution Protocol",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Check the actual release calendar and your participation restriction before a news session. Staying out is an available choice. A post-release candle or a fixed waiting period does not guarantee normal spreads, a reversal or an executable entry."
+        },
+        {
+          "type": "paragraph",
+          "text": "If a research variation observes post-news displacement, specify the measurement, order type, expiry and slippage assumptions. Include rapid continuations, whipsaws and no-entry outcomes. Do not turn an illustrative news sequence into an instruction to trade every announcement."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "When NOT to Trade: Stand aside during high-impact CPI, NFP, and FOMC release windows, skip low-liquidity midday chop outside Kill Zones, and cancel unfilled limit orders as soon as your session window closes."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the main difference between intraday scalping and session-day trading?",
+      "answer": "Intraday scalping targets brief rotations (such as 15–20 pips in the illustrative currency example) around prior-day references, while session-day trading maps the full Asian, London, and New York session sequence toward daily range objectives."
+    },
+    {
+      "question": "How should risk be divided across multiple entry orders on one setup?",
+      "answer": "Divide one idea's total risk budget across the orders—for example, 30 units each across three orders for a 90-unit total budget—rather than risking 90 units per order and tripling exposure."
+    },
+    {
+      "question": "Does a 90%–100% Average Daily Range (ADR) reading guarantee a reversal?",
+      "answer": "No. ADR is simply a historical sample mean of daily high-to-low ranges. Strong trend or news days can exceed 100% of ADR."
+    },
+    {
+      "question": "Why must the Asian Range be anchored to America/New_York time?",
+      "answer": "Consistent timezone anchoring (ET) ensures the exact same session open and close boundaries are measured across daylight saving shifts and different chart feeds."
+    },
+    {
+      "question": "What should you do with an unfilled limit order when the Kill Zone ends?",
+      "answer": "Cancel the unfilled order and log it as No Fill. Leaving stale intraday limits active into illiquid afternoon or rollover hours exposes the account to unintended fills."
+    }
+  ]
+}

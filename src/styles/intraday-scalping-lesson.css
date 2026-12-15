@@ -1,0 +1,66 @@
+.isc-document {
+  --isc-ink: var(--rr-ink);
+  --isc-muted: var(--rr-muted);
+  --isc-border: var(--rr-line);
+  --isc-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --isc-accent: #059669;
+}
+html[data-theme='dark'] .isc-document { --isc-accent: #34d399; }
+.isc-document h2 { font-family: var(--font-editorial); font-size: 30px; font-weight: 400; line-height: 1.29; letter-spacing: -0.02em; }
+@media (max-width: 640px) { .isc-document h2 { font-size: 28px; } }
+html:lang(ur) .isc-document h2 { letter-spacing: 0; line-height: 1.4; }
+.isc-sec-head { display: flex; align-items: center; gap: 0.65rem; scroll-margin-top: 110px; color: var(--isc-ink); }
+.isc-sec-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 8px;
+  background: color-mix(in srgb, var(--isc-accent) 13%, transparent);
+  color: var(--isc-accent); flex-shrink: 0;
+}
+.isc-quick-answer, .isc-takeaways, .isc-toc, .isc-calc-card, .isc-checklist-card {
+  border: 1px solid var(--isc-border); border-radius: 10px;
+  background: var(--isc-surface); padding: 16px 18px; margin-bottom: 22px;
+}
+.isc-toc summary { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; }
+.isc-toc-list { margin: 12px 0 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+.isc-table-wrap { margin: 16px 0; overflow-x: auto; }
+.isc-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.isc-table th, .isc-table td { border: 1px solid var(--isc-border); padding: 10px 12px; text-align: start; }
+.isc-table th { background: color-mix(in srgb, var(--isc-accent) 8%, transparent); font-weight: 600; }
+.isc-figure, .isc-scene-shell { margin: 18px 0; }
+.isc-svg-card, .isc-svg-stage { width: 100%; height: auto; display: block; border-radius: 12px; }
+.isc-scene-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.isc-scene-title { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; }
+.isc-branch-tabs, .isc-scene-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.isc-branch-btn, .isc-ctrl-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px;
+  border-radius: 7px; border: 1px solid var(--isc-border);
+  background: var(--rr-paper); color: var(--isc-ink); font-size: 13px; cursor: pointer;
+}
+.isc-branch-btn.is-active { background: var(--isc-accent); color: #fff; border-color: var(--isc-accent); }
+.isc-step-counter { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--isc-muted); margin-inline-start: auto; }
+.isc-calc-head { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 12px; }
+.isc-calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.isc-calc-field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.isc-calc-field input {
+  padding: 7px 9px; border-radius: 6px; border: 1px solid var(--isc-border);
+  background: var(--rr-paper); color: var(--isc-ink); font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+}
+.isc-calc-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.isc-calc-results > div { padding: 10px; border-radius: 8px; border: 1px solid var(--isc-border); display: flex; flex-direction: column; gap: 4px; }
+.isc-calc-results span { font-size: 12px; color: var(--isc-muted); }
+.isc-calc-results strong { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 15px; }
+.isc-checklist-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.isc-checklist-list label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+
+/* Normalized chapter spacing */
+.isc-section { margin-block: 2.6rem; }
+.isc-faq-section { margin-block: 2.8rem 1.5rem; }
+.isc-sec-head { margin: 0 0 1.25rem; }
+.isc-document p { margin-block: 1.15rem; line-height: 1.85; }
+.isc-document :is(ul, ol) { margin-block: 1.1rem; }
+.isc-document li { margin-block: 0.55rem; line-height: 1.8; }
+.isc-callout { margin-block: 1.5rem; padding: 1.1rem 1.35rem; }
+.isc-table-wrap { margin-block: 1.6rem; }
+.isc-figure, .isc-scene-shell { margin-block: 2rem; }
+.isc-quick-answer { margin-block: 1.2rem 1.6rem; }
+.isc-document .lesson-faq > summary h3 { margin: 0; font: 600 17px/1.7 var(--font-sans); }

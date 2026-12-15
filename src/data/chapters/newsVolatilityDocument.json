@@ -1,0 +1,247 @@
+{
+  "h1": "News Trading: CPI, NFP, FOMC and Volatility",
+  "seoTitle": "News Trading: CPI, NFP, FOMC and Volatility | LearnSMC",
+  "metaDescription": "Compare news-day rules, volatility and high-resistance paths, use contract values and explain why a chart pattern cannot bound execution risk.",
+  "quickAnswer": "High-impact macro releases—CPI, NFP (Employment Situation), and FOMC—can widen spreads, trigger two-stage reversals, and create slippage that a candlestick pattern cannot bound. A disciplined news-day framework starts with the exchange calendar, maps High Resistance Liquidity Run (HRLR) obstacles, measures exposure in points, ticks, and dollars (NQ $20/pt vs. MNQ $2/pt), and enforces a pre-declared no-trade or post-news observation rule.",
+  "takeaways": [
+    "Always start with the verified event calendar and New York time—CPI, NFP, FOMC statements, and press conferences are distinct catalysts.",
+    "A single OHLC candle (e.g., entry 100, stop 98, high 105, low 97) cannot prove whether target or stop traded first without finer tick data.",
+    "Express slippage in the same R-unit as the plan: a 2.5-point realized loss on a 2-point planned stop is -1.25R, never -1R.",
+    "A High Resistance Liquidity Run (HRLR) faces intervening opposing references; map the route in price order before naming resistance.",
+    "When NOT to trade: sit out 15–30 minutes around scheduled releases, avoid blind market orders on the release second, and skip crowded low-probability opening ranges."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "clock",
+      "title": "Start with the event calendar, not a prediction",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Record the scheduled release, its actual date and New York time before the session. CPI and the Employment Situation are distinct releases; holidays can change familiar dates. An FOMC statement and a subsequent press conference are separate information events. Unscheduled geopolitical news cannot be handled by a calendar alone. The purpose is to identify when spreads, speed and available depth may differ from your ordinary replay assumptions, not to forecast the number or promise the first move will reverse."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "activity",
+      "title": "A two-stage event can produce opposite moves",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An initial decision can produce displacement, followed by a second move when later remarks change expectations. The second move may reverse or extend the first. Freeze each stage’s available information and avoid explaining the entire afternoon as one obvious signal. A large FVG formed during the first burst can be too wide for the declared risk plan, never retrace, or be traversed during the next stage. The existence of the gap does not establish that a resting order was safely executable."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "alert",
+      "title": "Worked execution example: the chart cannot resolve every fill",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A hypothetical long entry is 100, stop 98 and target 104. One later candle has high 105 and low 97. Those four OHLC values do not establish whether the target or stop traded first after entry. Mark the case ambiguous unless finer data resolves the sequence. A stop-market order can fill below 98 during a fast move; a stop-limit can remain unfilled. A backtest that assumes the target first and the stop exactly at 98 has added favourable facts the candle did not provide."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "shield",
+      "title": "What does a useful no-trade plan contain?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Specify whether you will observe only, wait for a defined post-release interval, or require normal execution conditions before a simulation. There is no universally safe number of minutes. Record why the case was excluded and keep its later result, including the excluded move that would have looked profitable. A news filter can reduce opportunities as well as losses. Use the same rule across the sample and evaluate realised costs, ambiguous sequences and exceptional sessions separately from ordinary days."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "calculator",
+      "title": "Express slippage in the same unit as the plan",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For the invented 100 entry and 98 stop, planned risk is two points. If a fast-market stop-market exit is 97.5, the realised loss is 2.5 points before fees: 1.25 times the planned risk. Do not report it as exactly −1R simply because the original stop was two points away. A limit entry has different fill uncertainty from a market entry, and transaction costs may change during an event. A realistic replay records these assumptions rather than using the visual neatness of the setup to excuse them."
+        },
+        {
+          "type": "paragraph",
+          "text": "The opening range lesson explains when a reference becomes complete; the journaling lesson explains how to retain ambiguous results. Use Backtest Lab to inspect assumptions rather than awarding an automatic target-first outcome."
+        },
+        {
+          "type": "formula",
+          "name": "Slippage-Adjusted R & Dollar Exposure Formula",
+          "kind": "formula",
+          "text": "Realised R = -(Planned Stop Points + Slippage Points) ÷ Planned Stop Points. Dollar Risk = (Stop Points + Slippage Points) × Point Multiplier × Contracts (NQ = $20/pt, MNQ = $2/pt, ES = $50/pt, MES = $5/pt; synthetic example)."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "anchorId": "merged-52",
+      "icon": "layers",
+      "title": "What is a high resistance liquidity run in ICT?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "High resistance liquidity run, or HRLR, describes a proposed path with intervening opposing references and potentially overlapping delivery. It is not a direct measurement of resting orders, and a calendar event alone cannot classify every subsequent move as HRLR. News volatility can produce rapid expansion, reversals or an uneventful response. A compelling pattern does not remove spread, slippage, order rejection or gap-through risk."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "compass",
+      "title": "How to study ICT news volatility and HRLR step by step",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Check the actual release authority and exchange calendar for the date: NFP refers to the US employment report, while an FOMC statement and a later press conference are distinct events. Write the observation restriction before the event. Map nearby daily and intraday arrays, then decide whether the proposed destination has a clear path or several conflicting references. A beginner may choose observation-only. That is a valid study outcome, not a failed trade."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "sliders",
+      "title": "ICT news volatility and HRLR: a worked example",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Imagine an upside objective at 120 with opposing references at 110, 113 and 116. Price advances from 108 to 114, falls to 109, then reaches 117. Those overlapping swings are different from a direct move from 108 to 120. If your stop reference was 106, that still says nothing about the actual fill during a fast release. A planned five-point stop and a seven-point realised exit are different records and must not be treated as equal risk."
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "icon": "alert",
+      "title": "When the ICT news volatility and HRLR interpretation fails",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Contrast congestion with a clean expansion that crosses the same references without a meaningful pause. Label the observed path after it develops; do not pretend its label predicted the event. The number of opposing arrays, the tolerance for overlap and a post-news waiting interval are research choices. Preserve the original rule and include the days on which no eligible entry appears. Futures and CFD feeds can differ, so transfer neither exact levels nor tick values blindly."
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "icon": "calculator",
+      "title": "NQ, MNQ and CFD risk: a point is not a dollar",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "CME specifies NQ as $20 per index point and MNQ as $2 per point, each with a 0.25-point minimum tick. Therefore one tick is $5 for NQ and $0.50 for MNQ. An invented 10-point adverse move is $200 per NQ or $20 per MNQ before fees and execution differences. These are exposure calculations, not a recommendation to use either size. A CFD’s point value, spread, hours and financing depend on its provider; do not copy futures arithmetic into it. Record the exact dated futures contract and whether the chart is continuous or adjusted, because different series can change the levels you measure."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Instrument",
+              "Minimum Tick",
+              "Tick Value",
+              "Point Multiplier",
+              "10-Pt Adverse Move (1 Contract)"
+            ],
+            [
+              "NQ (E-mini Nasdaq-100)",
+              "0.25 pts",
+              "$5.00",
+              "$20.00 / pt",
+              "$200.00"
+            ],
+            [
+              "MNQ (Micro E-mini Nasdaq-100)",
+              "0.25 pts",
+              "$0.50",
+              "$2.00 / pt",
+              "$20.00"
+            ],
+            [
+              "ES (E-mini S&P 500)",
+              "0.25 pts",
+              "$12.50",
+              "$50.00 / pt",
+              "$500.00"
+            ],
+            [
+              "MES (Micro E-mini S&P 500)",
+              "0.25 pts",
+              "$1.25",
+              "$5.00 / pt",
+              "$50.00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "icon": "shield",
+      "title": "Low-probability opening ranges: observe before probing",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A low-probability label is an assessment of conditions unless a probability has actually been estimated from a defined sample. A crowded opening range, several scheduled releases or conflicting higher-timeframe references may justify stricter participation filters. They do not supply a measured win rate. For a learner, replaying the opening sequence without an order is a useful way to study why an apparent change in delivery may fail. A loss can occur even when a probabilistic rule is followed; review execution and adherence without assuming that every loss proves operator error."
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "icon": "compass",
+      "title": "Map the route before naming its resistance",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Start with a current price and a proposed destination, then list the references between them in price order. In the 108→120 example, 110, 113 and 116 are intervening levels. Ask what happens at each: immediate passage, temporary balance, a close back or a sustained rejection. The resulting route is more informative than the HRLR label alone. A nearer objective may be reached while the wider destination remains untouched, so record those two outcomes separately rather than marking the whole idea successful."
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "icon": "clock",
+      "title": "Write a news-day participation rule in advance",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A study plan can specify observation only around the release, a later start time or an event that must complete before considering a paper entry. State the actual date and event rather than a permanent weekday ban. For FOMC examples, distinguish the statement from the press conference and any later price response. Keep the excluded interval in the record. Otherwise a backtest can appear cleaner simply because difficult minutes were removed after seeing them. The rule is a choice about the study sample, not a prediction that waiting makes every later pattern safe."
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "icon": "calculator",
+      "title": "Read risk in points, ticks and dollars",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A 10-point move on a 0.25-point tick instrument contains 40 ticks. Using the CME multipliers cited below, that equals $200 for one NQ contract or $20 for one MNQ contract before costs. If the realised adverse move becomes 12 points, the arithmetic becomes $240 and $24 respectively. A smaller contract changes dollar exposure, not the number of index points the market travels. Keep contract quantity, entry-to-exit distance and fees in separate journal fields so the calculation can be checked."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "When NOT to Trade: Stand aside 15–30 minutes before CPI/NFP/FOMC releases, never place blind market orders during the release second, and skip crowded low-probability opening ranges."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What does HRLR mean in ICT?",
+      "answer": "High resistance liquidity run: a contextual description of a path with intervening opposing references."
+    },
+    {
+      "question": "Can I predict NFP direction from an FVG?",
+      "answer": "No. A pattern does not reveal the future news response."
+    },
+    {
+      "question": "Are all news days high resistance?",
+      "answer": "No. Actual delivery can be direct, overlapping or mixed."
+    },
+    {
+      "question": "Is a stop price a guaranteed exit?",
+      "answer": "No. Execution depends on order type and market conditions."
+    },
+    {
+      "question": "Can a beginner skip the event?",
+      "answer": "Yes. A predefined observation-only rule is legitimate."
+    }
+  ]
+}

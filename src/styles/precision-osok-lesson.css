@@ -1,0 +1,66 @@
+.pos-document {
+  --pos-ink: var(--rr-ink);
+  --pos-muted: var(--rr-muted);
+  --pos-border: var(--rr-line);
+  --pos-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --pos-accent: #7c3aed;
+}
+html[data-theme='dark'] .pos-document { --pos-accent: #c084fc; }
+.pos-document h2 { font-family: var(--font-editorial); font-size: 30px; font-weight: 400; line-height: 1.29; letter-spacing: -0.02em; }
+@media (max-width: 640px) { .pos-document h2 { font-size: 28px; } }
+html:lang(ur) .pos-document h2 { letter-spacing: 0; line-height: 1.4; }
+.pos-sec-head { display: flex; align-items: center; gap: 0.65rem; scroll-margin-top: 110px; color: var(--pos-ink); }
+.pos-sec-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 8px;
+  background: color-mix(in srgb, var(--pos-accent) 13%, transparent);
+  color: var(--pos-accent); flex-shrink: 0;
+}
+.pos-quick-answer, .pos-takeaways, .pos-toc, .pos-calc-card, .pos-checklist-card {
+  border: 1px solid var(--pos-border); border-radius: 10px;
+  background: var(--pos-surface); padding: 16px 18px; margin-bottom: 22px;
+}
+.pos-toc summary { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; }
+.pos-toc-list { margin: 12px 0 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+.pos-table-wrap { margin: 16px 0; overflow-x: auto; }
+.pos-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.pos-table th, .pos-table td { border: 1px solid var(--pos-border); padding: 10px 12px; text-align: start; }
+.pos-table th { background: color-mix(in srgb, var(--pos-accent) 8%, transparent); font-weight: 600; }
+.pos-figure, .pos-scene-shell { margin: 18px 0; }
+.pos-svg-card, .pos-svg-stage { width: 100%; height: auto; display: block; border-radius: 12px; }
+.pos-scene-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.pos-scene-title { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; }
+.pos-branch-tabs, .pos-scene-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.pos-branch-btn, .pos-ctrl-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px;
+  border-radius: 7px; border: 1px solid var(--pos-border);
+  background: var(--rr-paper); color: var(--pos-ink); font-size: 13px; cursor: pointer;
+}
+.pos-branch-btn.is-active { background: var(--pos-accent); color: #fff; border-color: var(--pos-accent); }
+.pos-step-counter { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--pos-muted); margin-inline-start: auto; }
+.pos-calc-head { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 12px; }
+.pos-calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.pos-calc-field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.pos-calc-field input {
+  padding: 7px 9px; border-radius: 6px; border: 1px solid var(--pos-border);
+  background: var(--rr-paper); color: var(--pos-ink); font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+}
+.pos-calc-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.pos-calc-results > div { padding: 10px; border-radius: 8px; border: 1px solid var(--pos-border); display: flex; flex-direction: column; gap: 4px; }
+.pos-calc-results span { font-size: 12px; color: var(--pos-muted); }
+.pos-calc-results strong { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 15px; }
+.pos-checklist-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.pos-checklist-list label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+
+/* Normalized chapter spacing */
+.pos-section { margin-block: 2.6rem; }
+.pos-faq-section { margin-block: 2.8rem 1.5rem; }
+.pos-sec-head { margin: 0 0 1.25rem; }
+.pos-document p { margin-block: 1.15rem; line-height: 1.85; }
+.pos-document :is(ul, ol) { margin-block: 1.1rem; }
+.pos-document li { margin-block: 0.55rem; line-height: 1.8; }
+.pos-callout { margin-block: 1.5rem; padding: 1.1rem 1.35rem; }
+.pos-table-wrap { margin-block: 1.6rem; }
+.pos-figure, .pos-scene-shell { margin-block: 2rem; }
+.pos-quick-answer { margin-block: 1.2rem 1.6rem; }
+.pos-document .lesson-faq > summary h3 { margin: 0; font: 600 17px/1.7 var(--font-sans); }

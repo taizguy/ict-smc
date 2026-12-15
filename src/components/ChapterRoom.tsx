@@ -73,7 +73,7 @@ import { ChapterTakeaways } from './ChapterTakeaways';
 import { applyDefaultHighlights, linkClassForUrl } from '../utils/lessonRichText';
 
 const OWN_TAKEAWAY_CHAPTER_IDS = new Set([
-  1, 3, 4, 7, 9, 10, 11, 13, 18, 33, 36, 55, 56, 59, 60,
+  1, 3, 4, 7, 9, 10, 11, 13, 18, 28, 29, 30, 33, 34, 36, 55, 56, 59, 60, 62, 63, 68, 69,
   1010, 1011, 1015, 1016, 1017, 1018, 1019, 1023, 1024, 1031, 1034, 1064,
 ]);
 

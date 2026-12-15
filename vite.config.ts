@@ -131,6 +131,14 @@ const ROUTE_CSS_MAP: Record<string, string[]> = {
   'src/components/ForexPairsStudyContent.tsx': ['/src/styles/forex-pairs-study-lesson.css'],
   'src/components/CryptoBtcApplicationContent.tsx': ['/src/styles/crypto-btc-application-lesson.css'],
   'src/components/MultiAssetAnalysisContent.tsx': ['/src/styles/multi-asset-analysis-lesson.css'],
+  'src/components/EnigmaReaperContent.tsx': ['/src/styles/enigma-reaper-lesson.css'],
+  'src/components/ObsidianModelContent.tsx': ['/src/styles/obsidian-model-lesson.css'],
+  'src/components/IntradayScalpingContent.tsx': ['/src/styles/intraday-scalping-lesson.css'],
+  'src/components/WeeklyRangeExpansionContent.tsx': ['/src/styles/weekly-range-expansion-lesson.css'],
+  'src/components/SwingPositionCotContent.tsx': ['/src/styles/swing-position-cot-lesson.css'],
+  'src/components/PrecisionOsokContent.tsx': ['/src/styles/precision-osok-lesson.css'],
+  'src/components/NewsVolatilityContent.tsx': ['/src/styles/news-volatility-lesson.css'],
+  'src/components/WeeklyOptionsContent.tsx': ['/src/styles/weekly-options-lesson.css'],
 };
 
 function routeCssPlugin() {

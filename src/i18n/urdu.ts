@@ -80,6 +80,14 @@ import {nqEsPlaybookTranslations} from '../data/chapters/nqEsPlaybookTranslation
 import {forexPairsStudyTranslations} from '../data/chapters/forexPairsStudyTranslations';
 import {cryptoBtcApplicationTranslations} from '../data/chapters/cryptoBtcApplicationTranslations';
 import {multiAssetAnalysisTranslations} from '../data/chapters/multiAssetAnalysisTranslations';
+import {enigmaReaperTranslations} from '../data/chapters/enigmaReaperTranslations';
+import {obsidianModelTranslations} from '../data/chapters/obsidianModelTranslations';
+import {intradayScalpingTranslations} from '../data/chapters/intradayScalpingTranslations';
+import {weeklyRangeExpansionTranslations} from '../data/chapters/weeklyRangeExpansionTranslations';
+import {swingPositionCotTranslations} from '../data/chapters/swingPositionCotTranslations';
+import {precisionOsokTranslations} from '../data/chapters/precisionOsokTranslations';
+import {newsVolatilityTranslations} from '../data/chapters/newsVolatilityTranslations';
+import {weeklyOptionsTranslations} from '../data/chapters/weeklyOptionsTranslations';
 import {priceMovementTranslations} from '../data/chapters/priceMovementTranslations';
 import {curriculumHubUrdu} from '../data/curriculumHubContent';
 import {curriculumPhase1Urdu} from '../data/curriculumPhase1Urdu';
@@ -524,6 +532,14 @@ Object.assign(urdu,Object.fromEntries(Object.entries(forexPairsStudyTranslations
 Object.assign(urdu,Object.fromEntries(Object.entries(cryptoBtcApplicationTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu,Object.fromEntries(Object.entries(multiAssetAnalysisTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+Object.assign(urdu,Object.fromEntries(Object.entries(enigmaReaperTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+Object.assign(urdu,Object.fromEntries(Object.entries(obsidianModelTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+Object.assign(urdu,Object.fromEntries(Object.entries(intradayScalpingTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+Object.assign(urdu,Object.fromEntries(Object.entries(weeklyRangeExpansionTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+Object.assign(urdu,Object.fromEntries(Object.entries(swingPositionCotTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+Object.assign(urdu,Object.fromEntries(Object.entries(precisionOsokTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+Object.assign(urdu,Object.fromEntries(Object.entries(newsVolatilityTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+Object.assign(urdu,Object.fromEntries(Object.entries(weeklyOptionsTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu, {
   'Order Blocks: Boundaries and Mitigation': 'آرڈر بلاکس: حدود اور مٹیگیشن',

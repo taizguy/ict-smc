@@ -1,0 +1,78 @@
+.obs-document {
+  --obs-ink: var(--rr-ink);
+  --obs-muted: var(--rr-muted);
+  --obs-border: var(--rr-line);
+  --obs-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
+  --obs-accent: #18181b;
+}
+html[data-theme='dark'] .obs-document {
+  --obs-accent: #e4e4e7;
+}
+.obs-document h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 640px) {
+  .obs-document h2 { font-size: 28px; }
+}
+html:lang(ur) .obs-document h2 { letter-spacing: 0; line-height: 1.4; }
+.obs-sec-head { display: flex; align-items: center; gap: 0.65rem; scroll-margin-top: 110px; color: var(--obs-ink); }
+.obs-sec-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 8px;
+  background: color-mix(in srgb, var(--rr-accent) 13%, transparent);
+  color: var(--rr-accent); flex-shrink: 0;
+}
+.obs-quick-answer, .obs-takeaways, .obs-toc, .obs-calc-card, .obs-checklist-card {
+  border: 1px solid var(--obs-border); border-radius: 10px;
+  background: var(--obs-surface); padding: 16px 18px; margin-bottom: 22px;
+}
+.obs-toc summary { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; }
+.obs-toc-list { margin: 12px 0 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+.obs-table-wrap { margin: 16px 0; overflow-x: auto; }
+.obs-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.obs-table th, .obs-table td { border: 1px solid var(--obs-border); padding: 10px 12px; text-align: start; }
+.obs-table th { background: color-mix(in srgb, var(--rr-accent) 8%, transparent); font-weight: 600; }
+.obs-figure, .obs-scene-shell { margin: 18px 0; }
+.obs-svg-card, .obs-svg-stage { width: 100%; height: auto; display: block; border-radius: 12px; }
+.obs-scene-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.obs-scene-title { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; }
+.obs-branch-tabs, .obs-scene-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.obs-branch-btn, .obs-ctrl-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px;
+  border-radius: 7px; border: 1px solid var(--obs-border);
+  background: var(--rr-paper); color: var(--obs-ink); font-size: 13px; cursor: pointer;
+}
+.obs-branch-btn.is-active { background: var(--rr-accent); color: #fff; border-color: var(--rr-accent); }
+.obs-step-counter { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--obs-muted); margin-inline-start: auto; }
+.obs-calc-head { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 12px; }
+.obs-calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.obs-calc-field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.obs-calc-field input {
+  padding: 7px 9px; border-radius: 6px; border: 1px solid var(--obs-border);
+  background: var(--rr-paper); color: var(--obs-ink); font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+}
+.obs-calc-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.obs-calc-results > div { padding: 10px; border-radius: 8px; border: 1px solid var(--obs-border); display: flex; flex-direction: column; gap: 4px; }
+.obs-calc-results span { font-size: 12px; color: var(--obs-muted); }
+.obs-calc-results strong { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 15px; }
+.obs-checklist-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.obs-checklist-list label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+
+/* Normalized chapter spacing */
+.obs-section { margin-block: 2.6rem; }
+.obs-faq-section { margin-block: 2.8rem 1.5rem; }
+.obs-sec-head { margin: 0 0 1.25rem; }
+.obs-document p { margin-block: 1.15rem; line-height: 1.85; }
+.obs-document :is(ul, ol) { margin-block: 1.1rem; }
+.obs-document li { margin-block: 0.55rem; line-height: 1.8; }
+.obs-callout { margin-block: 1.5rem; padding: 1.1rem 1.35rem; }
+.obs-table-wrap { margin-block: 1.6rem; }
+.obs-figure, .obs-scene-shell { margin-block: 2rem; }
+.obs-quick-answer { margin-block: 1.2rem 1.6rem; }
+.obs-document .lesson-faq > summary h3 { margin: 0; font: 600 17px/1.7 var(--font-sans); }
+.obs-faq-q { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0; font: 600 17px/1.7 var(--font-sans); }
+@media (max-width: 760px) { .obs-faq-q { font-size: 16px; } }

@@ -1,0 +1,143 @@
+{
+  "h1": "Weekly Range: Expansion and Reversal Studies",
+  "seoTitle": "Weekly Range: Expansion and Reversal Studies | LearnSMC",
+  "metaDescription": "Study weekly expansion and reversal profiles around declared reference levels, compare competing paths and log the assumptions behind entries.",
+  "quickAnswer": "Weekly range expansion and reversal studies map how institutional order flow distributes from Monday through Friday around pre-declared higher-timeframe reference levels. Rather than assuming Tuesday always sets the weekly high or low or guarantees a 50–100 pip return, traders log the higher-timeframe range, session timezone, entry condition, order expiry, and contradiction rules before the week unfolds.",
+  "takeaways": [
+    "At Monday's open, the eventual High and Low of the Week are unknown—a proposed Tuesday extreme is a conditional scenario, never a certainty.",
+    "Always separate an illustrative target (such as 50–100 pips in FX) from realized performance after overnight gaps, swaps, and costs.",
+    "Name the exact instrument, date, and timezone (America/New_York vs. London local) for every multi-session weekly study.",
+    "Plan partial exits, order expiry, and final Thursday/Friday observation cutoffs before the week develops.",
+    "When NOT to trade: sit out Seek-and-Destroy weeks where Monday–Tuesday print overlapping inside days ahead of FOMC or NFP."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "compass",
+      "title": "29.1 Model 2 Trade Plan & Weekly Horizon",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Model 2 is studied here as a shorter-horizon weekly-context plan. The original framework and separate trade plan should be read together; a title or selected chart does not establish a universal 50–100-pip return or its equivalent in index points."
+        },
+        {
+          "type": "paragraph",
+          "text": "Record the chosen higher-timeframe range, observation horizon, entry condition and expiry. Distinguish an objective from realized performance. Overnight exposure, gaps and costs still matter even when the chart appears to offer a wide target."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Weekly Path",
+              "Monday–Tuesday Signature",
+              "Midweek (Wed–Thu) Behavior",
+              "Invalidation Signal"
+            ],
+            [
+              "Classic Tuesday Low/High",
+              "Sweeps early-week liquidity into HTF PD Array",
+              "Expands toward opposing weekly objective",
+              "Price closes back beyond Tuesday extreme"
+            ],
+            [
+              "Midweek Reversal",
+              "Initial Mon–Tue expansion traps breakout flow",
+              "Wed/Thu MSS reverses across weekly midpoint",
+              "Continuation holds beyond Wed NY AM"
+            ],
+            [
+              "Consolidation / Seek & Destroy",
+              "Overlapping inside days; two-sided wicks",
+              "False breaks above & below Mon–Tue range",
+              "No-trade filter until catalyst clears"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "layers",
+      "title": "29.2 The Tuesday High or Low of the Week Formation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "At the start of a week, its eventual high and low are unknown. A proposed Tuesday low is a scenario, not an already confirmed weekly extreme. Mark what is visible and state what would contradict the proposal."
+        },
+        {
+          "type": "paragraph",
+          "text": "A weekday tendency requires a defined sample and measured frequency. Do not assign an unsupported probability or discard weeks that trend, consolidate or turn on another day. Keep source examples separate from a validated calendar rule."
+        },
+        {
+          "type": "definition",
+          "name": "Conditional Weekly Scenario",
+          "kind": "definition",
+          "text": "A weekly expansion thesis is valid only while price respects the declared Tuesday/Wednesday manipulation pivot. If a later session breaks and closes beyond that pivot, the scenario is invalidated rather than retroactively relabeled."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "clock",
+      "title": "29.3 Date-Aware Multi-Session Study",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A multi-session entry study can combine a selected wider range with a narrower price event. Name the instrument, date and timezone for every session; a London-local time is not the same clock reading as New York time."
+        },
+        {
+          "type": "paragraph",
+          "text": "Observe the selected sweep or structural break before evaluating a possible return. The session name supplies no direction, and a later successful move does not justify moving an earlier anchor. Retain no-entry examples."
+        },
+        {
+          "type": "formula",
+          "name": "Weekly Range Midpoint & Expansion Multiple",
+          "kind": "formula",
+          "text": "Weekly Pivot Range = |Early-Week High - Early-Week Low|. Midpoint = (High + Low) ÷ 2. Target R-Multiple = (Target Price - Entry Price) ÷ (Entry Price - Stop Price) before overnight financing and spread costs (synthetic teaching example)."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "calculator",
+      "title": "29.4 Amplified Lecture: Thursday Liquidation & Target Matrix",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plan partial exits, order expiry and the final observation time before the week develops. A Thursday or Friday label does not require a target to be reached or establish a fixed profit-taking percentage."
+        },
+        {
+          "type": "paragraph",
+          "text": "Compare the full sequence after costs, including stopped positions, unfilled orders and positions still open at the cutoff. If a time-based exit is part of your variation, apply it to unsuccessful examples as consistently as to winners."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "When NOT to Trade: Skip weekly expansion entries when Monday–Tuesday print overlapping inside days ahead of FOMC/NFP, when overnight gap risk exceeds your stop budget, or when a Tuesday pivot has already been invalidated."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does Tuesday always form the High or Low of the Week?",
+      "answer": "No. While many classic expansion weeks form an extreme on Tuesday or Wednesday, weeks can also trend from Monday or reverse midweek on Thursday. Always mark what would contradict the Tuesday scenario."
+    },
+    {
+      "question": "Why must every multi-session weekly study state its timezone?",
+      "answer": "London local time and America/New_York time differ by several hours (and shift during daylight saving weeks). Recording exact dates and ET timestamps prevents misaligning session highs and lows."
+    },
+    {
+      "question": "Does a Thursday or Friday label guarantee a weekly target will be reached?",
+      "answer": "No. A weekday label is an observation window, not a promise that price will hit a target or a fixed profit-taking percentage."
+    },
+    {
+      "question": "How should time-based weekly exits be tested?",
+      "answer": "Apply the exact same Thursday or Friday cutoff rule to losing and flat trades as you do to winners, and deduct overnight swap/rollover and spread costs."
+    },
+    {
+      "question": "What should you do with unfilled weekly limit orders on Friday?",
+      "answer": "Cancel unfilled orders at the declared weekly cutoff and log them as No Fill—never count an untouched entry as a completed trade."
+    }
+  ]
+}

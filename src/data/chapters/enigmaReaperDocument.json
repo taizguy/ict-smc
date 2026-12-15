@@ -1,0 +1,220 @@
+{
+  "h1": "Enigma, Reaper and Reflection FVG Studies",
+  "seoTitle": "Enigma, Reaper and Reflection FVG Studies | LearnSMC",
+  "metaDescription": "Compare Enigma, Reaper and Reflection FVG studies, declare their anchors and failure rules and avoid treating different variants as interchangeable.",
+  "quickAnswer": "Enigma, Reaper, and Reflection are source-specific Fair Value Gap (FVG) studies, not interchangeable entry triggers. Enigma measures projections from a declared displacement anchor (comparing wick vs. body-price boundaries), Reaper is an Inversion FVG nested inside a Breaker stop-hunt trap, and Reflection tracks chronological presentation versus the first opposite-direction imbalance. Validate ordinary three-candle FVG geometry and higher-timeframe context before applying any variant label.",
+  "takeaways": [
+    "Every FVG variant still starts with the ordinary three-candle geometry: candle 1 high below candle 3 low (bullish) or candle 1 low above candle 3 high (bearish).",
+    "Enigma projections change depending on whether you anchor to candle wicks or adjacent close/open body separation—freeze the rule before testing.",
+    "A Reaper FVG is not just any failed inversion; it is an IFVG nested inside a Breaker structure during a liquidity harvest trap.",
+    "Reflection separates the chronological first presented gap from the gap that actually carries displacement and the first opposite-direction imbalance.",
+    "When NOT to trade: skip any variant setup if the anchor, recognition timestamp, or invalidation level beyond Consequent Encroachment (50% CE) cannot be stated clearly."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "layers",
+      "title": "How do the advanced ICT FVG variants differ?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Advanced FVG names describe source-specific studies; they do not replace the ordinary three-candle definition. A bullish FVG needs candle 1 high below candle 3 low after candle 3 closes. A volume imbalance instead compares adjacent close and open prices; wicks may overlap. Begin by separating those geometries before studying Enigma projections, a Reaper variant or the first opposite-direction gap used in a Reflection study."
+        },
+        {
+          "type": "definition",
+          "name": "Enigma, Reaper, and Reflection FVG Boundaries",
+          "kind": "definition",
+          "text": "Enigma studies early-cycle displacement anchors and measured range multiples (wick vs. body-adjusted endpoints). Reaper studies a deceptive Inversion FVG nested inside a Breaker Block during a liquidity sweep. Reflection compares the chronological first presented FVG against the first gap with displacement and the first opposite-direction imbalance."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Variant Study",
+              "Core Structural Geometry",
+              "Primary Analytical Question",
+              "Common Beginner Mistake"
+            ],
+            [
+              "Enigma FVG",
+              "3-candle gap + adjacent body-price separation",
+              "How sensitive is the projected target to wick vs. body-open anchors?",
+              "Shifting endpoints after the move until a target fits"
+            ],
+            [
+              "Reaper FVG (IFVG)",
+              "Inversion FVG nested inside a Breaker leg",
+              "Is this inversion luring early breakout/flip traders into a sweep?",
+              "Calling any random failed IFVG a Reaper setup"
+            ],
+            [
+              "Reflection FVG",
+              "First presented gap vs. first opposite-direction imbalance",
+              "Which gap marks chronological open vs. genuine structural displacement?",
+              "Relabeling whichever gap worked later as the first gap"
+            ],
+            [
+              "Volume Imbalance",
+              "Close-to-open separation with overlapping wicks",
+              "Did bodies separate even though wicks overlapped?",
+              "Treating a 2-candle body gap as a 3-candle FVG"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "list",
+      "title": "How to study ICT advanced FVG variants step by step",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For Enigma, record the exact displacement candle, body-open anchor and outer-candle or body-adjusted endpoint before measuring a projection. The selected lesson changes its measurement when an adjacent volume imbalance matters; that is not permission to adjust every endpoint until a target fits. In the Reflection example, distinguish the first presented FVG from the first one with displacement, then identify the first opposite-direction imbalance. In the sourced Reaper variant, keep the surrounding breaker and nested gap references visible rather than defining it as any failed inversion."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Step 1 — Verify basic 3-candle geometry: confirm candle 3 has closed and no outer-wick overlap erases the FVG.",
+            "Step 2 — Declare the higher-timeframe Draw on Liquidity (DOL): identify whether external highs/lows or internal imbalances govern the session.",
+            "Step 3 — Freeze the anchor rule: record whether you are measuring wick-to-wick or body-open-to-body-close before price reaches the objective.",
+            "Step 4 — Check for Reaper context: inspect whether an inversion sits inside a broader Breaker Block sweep rather than clean trend continuation."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "calculator",
+      "title": "ICT advanced FVG variants: a worked example",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Consider a bullish FVG from 104 to 108, CE 106, with a displacement candle body opening at 100. A measurement from 100 to 108 has length 8; using 107.75 because of a declared body-price reference gives 7.75. A 1.25 range multiple would therefore give different prices: 110 and 109.6875 before valid-tick rounding. This arithmetic shows sensitivity to anchors; it does not authenticate either as a universal Enigma target. Freeze the chosen rule before testing it."
+        },
+        {
+          "type": "formula",
+          "name": "Consequent Encroachment (CE) & Anchor Projection Formula",
+          "kind": "formula",
+          "text": "CE (50% Midpoint) = (Gap Low + Gap High) ÷ 2 = (104 + 108) ÷ 2 = 106.00. Projected Target = Anchor High + (Multiple - 1) × (Anchor High - Anchor Low). Using 100→108 at 1.25× yields 108 + 0.25 × 8 = 110.00; using 100→107.75 yields 107.75 + 0.25 × 7.75 = 109.6875 (synthetic teaching example)."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "alert",
+      "title": "When the ICT advanced FVG variants interpretation fails",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Contrast a wick beyond CE followed by a close back with a body close that remains beyond it. The Hangman example discusses a small wick excursion and rejection after bodies suggested continuation; it is not a mechanical doji rule or a way to identify trapped people from a candle. Keep these advanced labels attached to their specific source examples. If the anchor, sequence or confirmation cannot be stated clearly, classify the case as unresolved instead of inventing a recipe."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "When NOT to Trade: Stand aside if candle bodies close cleanly beyond the 50% Consequent Encroachment (CE) against your bias, if a Reaper IFVG forms without a surrounding Breaker liquidity sweep, or if you catch yourself nudging anchor endpoints to force a target match."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "shield",
+      "title": "What the advanced names do not establish",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Do not combine separate examples into one invented universal entry checklist. Enigma measurement changes, the first opposite imbalance in Reflection, nested Reaper references and the Hangman rejection sequence answer different questions. A visual-only recording may show an annotated outcome without explaining every condition. When an explanation cannot be recovered from the source, keep that limit visible instead of supplying missing rules. Learn the ordinary FVG, inverse fair value gap and breaker block first; use the linked masterclass for a focused comparison of the sourced Reaper variant."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Reversal / Holding Hierarchy",
+              "Relative Structural Weight",
+              "Required Confirmation"
+            ],
+            [
+              "Balanced Price Range (BPR)",
+              "★★★ Highest (overlapping opposite FVGs)",
+              "Clean displacement away from the overlap zone"
+            ],
+            [
+              "Inverse Fair Value Gap (iFVG)",
+              "★★ Moderate (breached FVG flipping polarity)",
+              "Full candle-body close beyond the prior FVG"
+            ],
+            [
+              "Ordinary Single FVG",
+              "★ Baseline (single 3-candle imbalance)",
+              "Respect of 50% CE + higher-timeframe alignment"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "compass",
+      "title": "Start with ordinary FVG geometry before a variant name",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use three completed candles with these relevant extremes: candle 1 high 104, candle 2 moving through the area, candle 3 low 108. The bullish wick-defined FVG is 104–108 and CE is 106. If candle 3 low is instead 103, the outer ranges overlap and that bullish FVG is absent. A large candle 2 does not change the outer-boundary test. Establish this basic fact before adding a named variant, a projection or a claim about first presentation."
+        },
+        {
+          "type": "callout",
+          "tone": "confirm",
+          "text": "Geometry Gate: Before naming any gap Enigma, Reaper, or Reflection, verify on completed candles that Candle 1 High < Candle 3 Low (bullish) or Candle 1 Low > Candle 3 High (bearish). No separation between outer wicks means no standard FVG."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "clock",
+      "title": "Reflection: chronological first versus contextual significance",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Write the time and direction of the first qualifying gap after the chosen opening reference. Then separately identify whether a later gap accompanies displacement beyond a selected high or low. In the consulted Reflection explanation, the first opposite-direction imbalance is another reference worth inspecting. Keep all three identities rather than renaming whichever later worked as the first gap. The nickname describes a relationship between observations; the study still needs the higher-timeframe view, recognition time, failure convention and an actual fill rule."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "sliders",
+      "title": "Compare body-price separation with wick separation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An adjacent close of 108 and next open of 108.25 create a 0.25 body-price separation even when both candles’ wicks overlap. That observation alone does not create the ordinary three-candle FVG. In a projection study, using 108 instead of 108.25 changes every measured multiple, so the selection needs a reason visible before the outcome. For Reaper comparisons, retain the breaker and nested reference structure shown by the source. A single inversion failing somewhere else supplies too little information to claim the same variant."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is an Enigma FVG study?",
+      "answer": "A source-specific study of imbalance anchors and measured projections; its endpoints must be made explicit."
+    },
+    {
+      "question": "What is a Reflection FVG example?",
+      "answer": "The consulted example compares the first presented imbalance with its first opposite-direction imbalance and distinguishes displacement."
+    },
+    {
+      "question": "Is every failed IFVG a Reaper?",
+      "answer": "No. The reviewed variant includes nested references and breaker context."
+    },
+    {
+      "question": "Is a volume imbalance the same as an FVG?",
+      "answer": "No. Close/open separation and three-candle wick separation use different boundaries."
+    },
+    {
+      "question": "Does Hangman mean a doji candle?",
+      "answer": "Not in the consulted example. The sequence around a midpoint matters, not the candle silhouette alone."
+    },
+    {
+      "question": "Why must you freeze the anchor before measuring an Enigma projection?",
+      "answer": "Because shifting between a wick endpoint (e.g., 108.00) and a body-price endpoint (e.g., 107.75) alters every projected multiple. Freezing the rule beforehand prevents hindsight curve-fitting."
+    }
+  ]
+}

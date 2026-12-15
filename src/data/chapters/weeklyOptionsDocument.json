@@ -1,0 +1,142 @@
+{
+  "h1": "Weekly Options: SPX Premium and Risk",
+  "seoTitle": "Weekly Options: SPX Premium and Risk | LearnSMC",
+  "metaDescription": "Read weekly-options payoff examples with premium, expiry and defined assumptions, and distinguish underlying price movement from the option's own risk.",
+  "quickAnswer": "SPX weekly options are European-style, cash-settled contracts with a $100 multiplier whose payoff depends on strike, expiry, implied volatility, and time decay (Theta)—meaning a correct directional view can still lose if the move is too small or arrives too late. Always separate uncovered short calls (unbounded upside loss) from defined-width credit spreads (capped maximum loss) and verify exact contract specifications before trading.",
+  "takeaways": [
+    "An option's outcome depends on strike, expiry, premium, multiplier ($100), and settlement rules—not underlying direction alone.",
+    "SPX options are cash-settled and European-style; never transfer SPY ETF option exercise or delivery rules onto SPX.",
+    "An uncovered short call collects a capped premium (e.g., $250) while taking theoretically unbounded upside loss.",
+    "A defined-width 100/105 call credit spread receiving 1.2 points caps max gain at $120 and max loss at $380 before costs.",
+    "When NOT to trade: never sell uncovered weekly SPX calls into CPI/FOMC volatility, and never hold short gamma into the final 16:00 ET settlement print without defined risk."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "compass",
+      "title": "Why an options position is different from a futures position",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An option’s outcome depends on its underlying, strike, expiry, premium, multiplier and settlement terms. A correct directional idea can still lose if the move is too small or arrives too late. A short option collects a premium while taking an obligation; premium received is not the maximum possible loss. The 2025 options discussion introduces a bearish SPX call-writing idea. Studying that idea does not make uncovered selling suitable for a beginner or establish a reliable income method."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Structure (100 Multiplier)",
+              "Max Terminal Gain",
+              "Max Terminal Loss",
+              "Break-Even (Pre-Cost)"
+            ],
+            [
+              "Uncovered Short Call (Strike 100, 2.5 credit)",
+              "$250 (2.5 × 100)",
+              "Unbounded as settlement rises",
+              "102.50"
+            ],
+            [
+              "100/105 Call Credit Spread (1.2 credit)",
+              "$120 (1.2 × 100)",
+              "$380 ((5.0 - 1.2) × 100)",
+              "101.20"
+            ],
+            [
+              "Linear Futures Position",
+              "Linear with point move",
+              "Linear with point move (gap risk)",
+              "Entry price ± costs"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "shield",
+      "title": "SPX cash settlement is not share delivery",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "SPX index options are cash-settled and European-style; product series can have different settlement timing. SPY ETF options have different exercise and delivery mechanics. Never transfer the rules from one to the other merely because both reference the S&P 500. Check the specific contract specifications, last trading time, expiry and settlement calculation. A hypothetical payoff chart at expiry says nothing about interim margin calls, changing option prices, liquidity or a broker’s risk controls."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "alert",
+      "title": "Worked payoff: an uncovered short call",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use an invented index scale: strike 100, premium 2.5 and multiplier 100. At expiry, the short-call payoff before costs is [2.5 − max(settlement − 100, 0)] × 100. Settlement 99 gives 250; 102 gives 50; 110 gives −750. The break-even is 102.5 before costs. The maximum gain is the 250 premium, while losses have no fixed upper bound as the settlement rises. These are hypothetical arithmetic examples, not quoted SPX prices or a trade proposal."
+        },
+        {
+          "type": "formula",
+          "name": "Uncovered Short Call Terminal Payoff Formula",
+          "kind": "formula",
+          "text": "Payoff ($) = [Credit - max(Settlement - Strike, 0)] × 100. Break-Even = Strike + Credit. At Strike 100, Credit 2.5: Settlement 99 → +$250; 102 → +$50; 110 → -$750 (synthetic teaching example)."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "layers",
+      "title": "Contrast: a defined-width call credit spread",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For a hypothetical 100/105 call credit spread receiving 1.2 points, the maximum terminal gain is 120 and maximum terminal loss is 380 with a 100 multiplier, before costs. This assumes matched quantity, same expiry and the declared settlement mechanics. It is a different position from an uncovered call, not a way to describe that call as safe. Exercise, assignment, fees, liquidity and leg-management risks depend on the actual products. Keep the option contract study separate from the chart’s entry model and review the relevant risk disclosure first."
+        },
+        {
+          "type": "formula",
+          "name": "Defined-Width Call Credit Spread Formula",
+          "kind": "formula",
+          "text": "Max Gain = Net Credit × 100. Max Loss = (Spread Width - Net Credit) × 100. Break-Even = Short Strike + Net Credit. On a 100/105 spread for 1.2: Max Gain = $120, Max Loss = $380, Break-Even = 101.20 (synthetic example)."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "calculator",
+      "title": "Break-even and the cost of being only slightly right",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For the invented short call, settlement at 102.5 exactly offsets the 2.5 premium before costs. A close just below that level can leave a small gross gain that fees erase. For the 100/105 spread receiving 1.2, terminal break-even is 101.2 before costs; above 105, the spread’s intrinsic width is five and its net loss is 3.8 points. The price of the options before expiry can behave differently from this terminal line. Read the payoff together with the contract terms, not as a live mark-to-market forecast."
+        },
+        {
+          "type": "paragraph",
+          "text": "Before comparing positions, review the market-mechanics chapter for underlying quotes, the event-risk chapter for execution uncertainty, and the journaling lesson for recording costs. None replaces an options contract specification or risk disclosure."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "When NOT to Trade: Never sell uncovered weekly SPX options without institutional margin tolerance, avoid short-gamma structures during CPI/FOMC releases, and never confuse terminal expiry payoff lines with interim mark-to-market margin risk."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How is an SPX weekly option different from an SPY ETF option?",
+      "answer": "SPX options are cash-settled and European-style (no early exercise or physical share delivery), whereas SPY options settle into ETF shares and are American-style. Never mix their contract rules."
+    },
+    {
+      "question": "Why is an uncovered short call dangerous even if you collect a high premium?",
+      "answer": "Maximum profit is strictly capped at the premium received, while potential loss has no fixed upper bound if the index rallies sharply above the strike."
+    },
+    {
+      "question": "How does a defined-width call credit spread cap risk?",
+      "answer": "Buying a higher-strike protective call limits maximum terminal loss to (Strike Width - Net Credit) × 100 before commissions and fees."
+    },
+    {
+      "question": "Can you still lose money on an option if your directional view is slightly right?",
+      "answer": "Yes. If the underlying move is smaller than the break-even threshold, arrives after expiry, or gets eroded by fees and implied volatility shifts, a slightly right call can still lose."
+    },
+    {
+      "question": "Does a terminal expiry payoff diagram show interim margin calls?",
+      "answer": "No. A terminal diagram only shows value at expiration; interim price swings, IV spikes, and broker margin rules can force liquidation well before expiry."
+    }
+  ]
+}

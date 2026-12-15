@@ -1,0 +1,259 @@
+{
+  "h1": "Swing and Position Trading: Study Frameworks",
+  "seoTitle": "Swing and Position Trading: Study Frameworks | LearnSMC",
+  "metaDescription": "Compare swing and position-trading horizons, retain COT, seasonal and trade-management studies and keep the rules of shorter-horizon variants separate.",
+  "quickAnswer": "Swing and position-trading frameworks extend the study horizon across multi-week and quarterly cycles using 20/40/60-day IPDA lookbacks, CFTC Commitments of Traders (COT) positioning, and 4-hour entry refinement. Because wider horizons introduce overnight gap, swap, and drawdown risk, traders must keep swing, position, and shorter-horizon day-trading models (Models 10, 11, and 12) strictly separated in their journal.",
+  "takeaways": [
+    "COT is a delayed positioning snapshot, never a live order book—always use the publication timestamp rather than the earlier snapshot date in replay.",
+    "Distinguish calendar quarters (March, June, September, December) from rolling 40- or 60-trading-day lookbacks.",
+    "A wider chart scale (4H/Daily) changes holding duration and exposure; it never makes a trade inherently safer or removes gap risk.",
+    "Keep Models 10, 11, and 12 strictly separated by holding horizon, entry convention, and partial-exit schedule.",
+    "When NOT to trade: never enter a swing position against extreme commercial hedging without HTF structural confirmation, and never pyramid on unrealized profit without recalculating combined stop and gap risk."
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "icon": "compass",
+      "title": "30.1 Model 3 Trade Plan & Strategic Horizon",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Model 3 swing study uses broader context and a longer observation horizon than an intraday study. No universal holding period, monthly opportunity count or 100–300-pip result is verified here. Read the original lesson and its separate management plan."
+        },
+        {
+          "type": "paragraph",
+          "text": "Record the instrument, source variant, reference range and invalidation. A wider chart scale changes the exposure and evaluation horizon; it does not make a trade inherently safer or establish the direction."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Model Horizon",
+              "Primary Context",
+              "Execution Timeframe",
+              "Core Risk Rule"
+            ],
+            [
+              "Swing (Model 3)",
+              "40/60-day IPDA + COT net positioning",
+              "4-Hour / 1-Hour refinement",
+              "Size for wider stops + overnight financing"
+            ],
+            [
+              "Position (Model 4)",
+              "Monthly/Weekly + Calendar Quarters & Seasonality",
+              "Daily / 4-Hour structural triad",
+              "Recalculate combined gap risk before pyramiding"
+            ],
+            [
+              "Shorter Variants (10–12)",
+              "Weekly/Daily range expansion (50–75 / 30 / 20 pip)",
+              "Intraday / 4H specific sequence",
+              "Never mix rules across models"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "layers",
+      "title": "30.2 The CFTC Commitment of Traders (COT) Engine",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "COT is a delayed positioning report, not a live order book. In replay, distinguish the snapshot date from the later publication time and use only a release already available at the decision point. Select the report family and futures-only or combined basis explicitly."
+        },
+        {
+          "type": "paragraph",
+          "text": "Net positions are longs minus shorts within a category. A commercial net-long reading does not alone predict an imminent rally or represent all spot-FX participants; net figures alone are insufficient without open interest and market context."
+        },
+        {
+          "type": "formula",
+          "name": "COT Net Positioning & Swing Unit Sizing",
+          "kind": "formula",
+          "text": "Net Position = Category Long Contracts - Category Short Contracts. Position Units = Account Risk Budget ÷ (Stop Distance × Value per Point or Pip) before overnight swaps and gap slippage (synthetic teaching example)."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "sliders",
+      "title": "30.3 Amplified Lecture: 4-Hour Entry Refinement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A 40- or 60-trading-day lookback can supply broader references. It is not a measured central-bank inventory cycle. State the anchor and the treatment of incomplete sessions; compare premium and discount only within the named range."
+        },
+        {
+          "type": "paragraph",
+          "text": "Positioning context and chart location are separate inputs. Neither makes the other correct. Keep dates aligned and record instances when the proposed direction fails or a candidate entry never develops."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "shield",
+      "title": "30.4 Position Management & Trailing Architecture",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A daily reference can be refined on a four-hour chart as a named study variation. Save the actual entry condition, initial stop and expiry. A wider stop does not guarantee survival, and a narrower one may be reached before a later favorable move."
+        },
+        {
+          "type": "paragraph",
+          "text": "Partial-exit percentages are management choices, not universal rules. Include overnight costs, gaps, slippage and correlated positions in combined exposure. Evaluate realized outcomes rather than assuming a particular exit split creates an edge."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "anchorId": "merged-31",
+      "icon": "compass",
+      "title": "31.1 Model 4 Trade Plan: Macro Position Trading",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Model 4 is a position-trading study over a wider horizon. A multi-month objective describes a planning example, not a verified 300–1,000-pip expectation or a guarantee of suitability for any type of investor."
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep monthly and weekly context separate from an eventual entry. State the product, intended horizon, invalidation and financing assumptions. A slow chart does not remove gap risk, leverage risk or the possibility that a proposed trend never develops."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "icon": "clock",
+      "title": "31.2 Calendar Quarters and Rolling Windows",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Calendar quarters and rolling lookbacks are different measurements. Quarterly delivery shifts do not always coincide with March, June, September or December, and a six-month chart window is not the same as 60 trading days."
+        },
+        {
+          "type": "paragraph",
+          "text": "Select the observation window before evaluating a turn. A range extreme near a date is a hypothesis to investigate, not evidence that central banks must reverse price on a fixed schedule."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "layers",
+      "title": "31.3 Amplified Lecture: The Stage, Setup, and Pattern Triad",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Stage, setup and pattern can organize three levels of a study: broad context, a selected reference region and a narrower observable event. Write the actual timeframes and conditions instead of treating those words as an automatic execution system."
+        },
+        {
+          "type": "paragraph",
+          "text": "A later MSS or FVG can fail. Preserve the first time each observation becomes available and distinguish the source plan from any added filter. No entry is a valid outcome when the specified pattern never completes."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "calculator",
+      "title": "31.4 Seasonal Tendencies & Pyramid Scaling",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Seasonality summarizes a chosen historical sample; its result depends on the years, product and contract handling. It does not supply institutional certainty about the present year. Keep the sample period and out-of-sample evaluation visible."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pyramiding adds exposure. Recalculate combined loss under the actual stop and gap assumptions before adding a position. Existing unrealized profit is not realized cash, and scaling cannot guarantee an exponential return or prevent a drawdown."
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "anchorId": "merged-35",
+      "icon": "layers",
+      "title": "35.1 Model 10: Follow the swing and its management plan",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The original Model 10 introduction identifies a swing-trading approach with 50–75-pip objectives, while explaining that the framework can be adapted. Selected chart discussion follows weekly context, later swing lows and possible partial exits on a four-hour example. It does not reduce the model to automatically fading any dealing-range boundary toward its midpoint."
+        },
+        {
+          "type": "paragraph",
+          "text": "Read the separate trade-plan lecture for preparation, opportunity discovery, planning, execution and management. A change in holding period, target or partial-exit schedule creates a variation; record it rather than merging it invisibly with the original model."
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "icon": "clock",
+      "title": "35.2 Model 11: A different day-trading objective",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Model 11’s introduction describes a potential 30-pip day-trading objective in the context of weekly range expansion. Its trade-plan lecture supplies a particular stop-management sequence. The presence of an objective is not evidence that every session offers it or that a learner will capture it."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not add a compulsory sixty-minute FVG or an exact 62% entry merely because another lesson uses those tools. Specify the actual source rule and the candle information available when it could have been recognized. A stop modification and a realised partial exit have different effects on remaining exposure."
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "icon": "sliders",
+      "title": "35.3 Model 12: Sequence before confluence",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The original Model 12 opening describes daily range expansion, an order block followed by an expansion swing, and a subsequent FVG opportunity. The source later discusses differences between broker feeds and the depth of retracement. This is more specific than simply finding two overlapping rectangles."
+        },
+        {
+          "type": "paragraph",
+          "text": "The separate plan uses a 20-pip objective and discusses protective-stop reductions as the example progresses. Treat those numbers as that source variant’s conventions. Neither an order block nor an adjacent FVG proves immediate profit, a fill at the desired price or absence of adverse movement."
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "icon": "alert",
+      "title": "35.4 Compare the models without mixing their rules",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Create separate journal columns for the model, source lecture, context, qualifying event, entry convention, initial stop, partial exits and final exit. Use actual contract or pip value when sizing: account risk budget divided by loss per unit at the planned stop gives units before costs and slippage. A currency-pair example cannot be converted directly into index points."
+        },
+        {
+          "type": "paragraph",
+          "text": "Review losing and unfilled examples as well as successful ones. A smaller stop increases position sensitivity and may increase cost relative to the intended move. The reviewed material does not establish a universal zero-drawdown technique or independently verified win rate."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "text": "When NOT to Trade: Stand aside if COT commercial data is cited without checking publication lag, if you are pyramiding on paper profits without recalculating combined gap risk, or if you are blending Model 11/12 day-trading rules into a multi-month position trade."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why must you distinguish the COT snapshot date from its publication time?",
+      "answer": "CFTC COT data is collected on Tuesday and released on Friday afternoon. Using Tuesday's snapshot before Friday's release introduces lookahead bias into historical replay."
+    },
+    {
+      "question": "Does a 40- or 60-trading-day lookback represent a fixed central-bank inventory cycle?",
+      "answer": "No. It is simply a structured chart lookback window for identifying dealing-range extremes, not a measured central-bank inventory cycle."
+    },
+    {
+      "question": "Can pyramiding on unrealized profit eliminate drawdown risk?",
+      "answer": "No. Adding positions increases total exposure; unrealized profit is not realized cash, and an adverse gap can hit all open legs simultaneously."
+    },
+    {
+      "question": "Why keep Models 10, 11, and 12 separated in the journal?",
+      "answer": "Each model carries a distinct horizon, qualifying sequence, stop-reduction rule, and target convention. Mixing them creates an unverified hybrid that cannot be audited."
+    },
+    {
+      "question": "Are calendar quarters and 60-trading-day rolling windows identical?",
+      "answer": "No. Calendar quarters follow March/June/September/December boundaries, while rolling 60-day lookbacks shift every trading day."
+    }
+  ]
+}

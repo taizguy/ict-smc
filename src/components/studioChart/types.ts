@@ -225,4 +225,5 @@ export interface AlltraChartShellProps {
   canvasContextMenuItems?: (payload: CanvasContextMenuPayload, close: () => void) => ReactNode;
   onVisibleRangeChange?: (range: VisibleChartRange) => void;
   focusEpoch?: { epoch: number; nonce: number } | null;
+  recommendedTool?: DrawingToolId;
 }

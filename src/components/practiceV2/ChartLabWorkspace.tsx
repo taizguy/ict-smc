@@ -33,10 +33,13 @@ import {
   CHART_LAB_DRILLS,
   detectPatternsForDrill,
   evaluateDrawingOnChart,
+  findNoTradeTrapEpochs,
   getDrillMeta,
   type DrillSlug,
   type GradeFeedback,
 } from '../../utils/studioChart/smcRuleEngine';
+import { CHART_LAB_DRILL_CATALOG, CHART_LAB_TRACKS } from '../../data/chartLabDrillsCatalog';
+import { CHART_LAB_DRILLS_URDU, CHART_LAB_UI_URDU } from '../../data/studioChart/chartLabUrdu';
 import {
   buildStoryboardVisuals,
   ENTRY_MODEL_STORYBOARDS,
@@ -123,9 +126,19 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
   slug,
   onSelectDrill,
 }) => {
-  const { href } = useTranslation();
+  const { locale, href } = useTranslation();
+  const ur = locale === 'ur';
   const drill = useMemo(() => getDrillMeta(slug), [slug]);
   const activeSlug = drill.slug as DrillSlug;
+  const urduDrill = CHART_LAB_DRILLS_URDU[activeSlug];
+  const catalogEntry = useMemo(
+    () => CHART_LAB_DRILL_CATALOG.find((d) => d.slug === activeSlug),
+    [activeSlug],
+  );
+  const trackGroup = useMemo(
+    () => CHART_LAB_TRACKS.find((t) => t.track === drill.track),
+    [drill.track],
+  );
 
   const [tf, setTf] = useState<NdxTimeframe>(drill.recommendedTf);
   const [sessionDate, setSessionDate] = useState<string>('');
@@ -171,6 +184,8 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     setCaughtIds(new Set());
     setLastFeedback(null);
     setGhostExample(null);
+    setBlindMode(false);
+    setXrayOn(false);
     setWindowPickIdx(0);
   }, [activeSlug, drill.recommendedTf, drill.storyboardId]);
 
@@ -196,18 +211,47 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
   useEffect(() => {
     if (watchExampleMode || !allBars.length) return;
     if (drill.isTrapDrill) {
-      setIsNoTradeSession(true);
+      const trapEpochs = findNoTradeTrapEpochs(allBars, tfMinutes(tf));
+      if (trapEpochs.length > 0) {
+        const pickEpoch = trapEpochs[windowPickIdx % trapEpochs.length];
+        setFocusEpoch({ epoch: pickEpoch, nonce: Date.now() });
+        setIsNoTradeSession(true);
+      } else {
+        setIsNoTradeSession(false);
+      }
       return;
     }
     const allDet = detectPatternsForDrill(activeSlug, allBars, tfMinutes(tf));
     if (allDet.length > 0) {
-      const pick = allDet[(allDet.length - 1 - (windowPickIdx % allDet.length) + allDet.length) % allDet.length];
-      setFocusEpoch({ epoch: pick.startEpoch, nonce: Date.now() });
+      const byDate = new Map<string, typeof allDet>();
+      for (const p of allDet) {
+        const d = getNyDateIso(p.startEpoch);
+        const arr = byDate.get(d) ?? [];
+        arr.push(p);
+        byDate.set(d, arr);
+      }
+      const dateBuckets = [...byDate.values()];
+      const qualifiedBuckets = dateBuckets.filter((b) => b.length >= drill.goalCount);
+      const poolBuckets = qualifiedBuckets.length > 0 ? qualifiedBuckets : dateBuckets;
+      let pickEpoch: number;
+      if (poolBuckets.length > 1) {
+        const bucket = poolBuckets[(poolBuckets.length - 1 - (windowPickIdx % poolBuckets.length) + poolBuckets.length) % poolBuckets.length];
+        pickEpoch = bucket[0].startEpoch;
+      } else {
+        const stride = Math.max(1, Math.floor(allDet.length / 8));
+        const idx = (allDet.length - 1 - ((windowPickIdx * stride) % allDet.length) + allDet.length) % allDet.length;
+        pickEpoch = allDet[idx].startEpoch;
+      }
+      if (blindMode) {
+        const maxEpoch = allBars[Math.max(14, Math.min(allBars.length - 1, blindCount - 1))].time;
+        if (pickEpoch > maxEpoch) pickEpoch = maxEpoch;
+      }
+      setFocusEpoch({ epoch: pickEpoch, nonce: Date.now() });
       setIsNoTradeSession(false);
     } else {
       setIsNoTradeSession(false);
     }
-  }, [activeSlug, allBars, tf, windowPickIdx, watchExampleMode, drill.isTrapDrill]);
+  }, [activeSlug, allBars, tf, windowPickIdx, watchExampleMode, drill.isTrapDrill, drill.goalCount, blindMode, blindCount]);
 
   const handleVisibleRangeChange = useCallback(
     (range: VisibleChartRange) => {
@@ -236,7 +280,11 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLElement && e.target.closest('input,textarea,select')) return;
       if (e.key.toLowerCase() === 'x' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        setXrayOn((v) => !v);
+        setXrayOn((v) => {
+          const next = !v;
+          if (next) setBlindMode(false);
+          return next;
+        });
       }
     };
     window.addEventListener('keydown', onKey);
@@ -281,19 +329,25 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     return buildStoryboardVisuals(sbModelId, sbVariant, sbStep, sbOutcomeBars);
   }, [watchExampleMode, sbModelId, sbVariant, sbStep, sbOutcomeBars]);
 
+  const effectiveGoalCount = useMemo(() => {
+    if (drill.isTrapDrill) return 1;
+    if (!detected.length) return drill.goalCount;
+    return Math.max(1, Math.min(drill.goalCount, detected.length));
+  }, [drill.isTrapDrill, drill.goalCount, detected.length]);
+
   const liveEvalRef = useRef({
     activeSlug,
     tf,
     visibleBars,
     visibleRange,
-    goalCount: drill.goalCount,
+    goalCount: effectiveGoalCount,
   });
   liveEvalRef.current = {
     activeSlug,
     tf,
     visibleBars,
     visibleRange,
-    goalCount: drill.goalCount,
+    goalCount: effectiveGoalCount,
   };
 
   const evaluateDrawing = useCallback((d: DrawingObject) => {
@@ -306,6 +360,10 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
       snap.visibleRange,
     );
     setLastFeedback({ drawingId: d.id, feedback: fb });
+    if (fb.status === 'WRONG_TOOL') {
+      setDrawings((prev) => prev.filter((x) => x.id !== d.id));
+      return;
+    }
     if (fb.status === 'EXACT_MATCH') {
       setDrawings((prev) =>
         prev.map((x) =>
@@ -352,24 +410,31 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     if (!lastFeedback?.feedback.snapTarget) return;
     const snap = lastFeedback.feedback.snapTarget;
     const id = lastFeedback.drawingId;
-    setDrawings((prev) =>
-      prev.map((d) => {
-        if (d.id !== id) return d;
-        const nextPoints =
-          d.tool === 'hline' || d.tool === 'ray'
-            ? [{ epoch: snap.startEpoch, price: snap.price }]
-            : [
-                { epoch: snap.startEpoch, price: snap.high },
-                { epoch: snap.endEpoch, price: snap.low },
-              ];
-        const updated = { ...d, points: nextPoints };
-        evaluateDrawing(updated);
-        return updated;
-      }),
-    );
+    const target = drawings.find((d) => d.id === id);
+    if (!target) return;
+    const nextPoints =
+      target.tool === 'hline' || target.tool === 'ray'
+        ? [{ epoch: snap.startEpoch, price: snap.price }]
+        : target.tool === 'trend'
+          ? [
+              { epoch: snap.startEpoch, price: snap.price },
+              { epoch: snap.endEpoch, price: snap.price },
+            ]
+          : [
+              { epoch: snap.startEpoch, price: snap.high },
+              { epoch: snap.endEpoch, price: snap.low },
+            ];
+    const updated: DrawingObject = { ...target, points: nextPoints };
+    setDrawings((prev) => prev.map((d) => (d.id === id ? updated : d)));
+    evaluateDrawing(updated);
   };
 
   const handleShowOneExample = () => {
+    if (ghostExample) {
+      setGhostExample(null);
+      setLastFeedback((cur) => (cur?.drawingId === 'ghost' ? null : cur));
+      return;
+    }
     let pool = detected;
     if (!pool.length && visibleBars.length) {
       pool = detectPatternsForDrill(activeSlug, visibleBars, tfMinutes(tf));
@@ -379,7 +444,11 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     if (ex.overlay) {
       const targetEpoch = ex.overlay.startEpoch ?? ex.overlay.epoch;
       if (targetEpoch !== undefined) {
-        setFocusEpoch({ epoch: targetEpoch, nonce: Date.now() });
+        const clampedEpoch =
+          blindMode && allBars.length
+            ? Math.min(targetEpoch, allBars[Math.max(14, Math.min(allBars.length - 1, blindCount - 1))].time)
+            : targetEpoch;
+        setFocusEpoch({ epoch: clampedEpoch, nonce: Date.now() });
       }
     }
     if (ex.note) {
@@ -398,7 +467,9 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
         drawingId: 'no_trade',
         feedback: {
           status: 'EXACT_MATCH',
-          reason: 'Correct Sit-on-Hands decision: no valid Killzone sweep + MSS setup exists on this slice.',
+          reason: ur
+            ? CHART_LAB_UI_URDU.noTradePass
+            : 'Correct No Trade decision: no valid Killzone sweep + MSS setup exists on this slice.',
         },
       });
     } else {
@@ -406,7 +477,9 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
         drawingId: 'no_trade',
         feedback: {
           status: 'MISSING_PREREQUISITE',
-          reason: `${detected.length} qualifying target(s) exist here — use "Show 1 Example" or X-Ray [X] to inspect.`,
+          reason: ur
+            ? `${CHART_LAB_UI_URDU.noTradeFailPrefix} ${detected.length}`
+            : `${detected.length} qualifying target(s) exist here — use "1 Example" or X-Ray [X] to inspect.`,
         },
       });
     }
@@ -492,19 +565,30 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     }
   };
 
+  const activeDrillTitle = ur && catalogEntry ? catalogEntry.title[1] : drill.title;
+  const activeTrackLabel = ur && trackGroup ? trackGroup.label[1] : drill.trackLabel;
+  const activeMissionPrompt = ur ? urduDrill.missionPrompt : drill.missionPrompt;
+  const activeMissionBarText = useMemo(() => {
+    const raw = ur ? urduDrill.missionBarText : drill.missionBarText;
+    const tfUpper = tf.toUpperCase();
+    return /\((?:1m|5m|15m|1h|4h|1d)\)/i.test(raw)
+      ? raw.replace(/\((?:1m|5m|15m|1h|4h|1d)\)/gi, `(${tfUpper})`)
+      : `${raw} (${tfUpper})`;
+  }, [ur, urduDrill.missionBarText, drill.missionBarText, tf]);
+
   const headerMetricsSlot = (
     <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'nowrap', minWidth: 0 }}>
       <button
         ref={tracksTriggerRef}
         type="button"
         className={`studio-tracks-trigger${tracksOpen ? ' is-open' : ''}`}
-        aria-label="Select Chart Lab drill"
+        aria-label={ur ? CHART_LAB_UI_URDU.selectDrillAria : 'Select Chart Lab drill'}
         aria-haspopup="listbox"
         aria-expanded={tracksOpen}
-        dir="ltr"
+        dir={ur ? 'rtl' : 'ltr'}
         onClick={toggleTracksMenu}
       >
-        <span className="studio-tracks-trigger-label">{drill.title}</span>
+        <span className="studio-tracks-trigger-label">{activeDrillTitle}</span>
         <ChevronDown size={13} className="studio-tracks-chevron" aria-hidden="true" />
       </button>
       {tracksOpen &&
@@ -514,38 +598,46 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
             ref={tracksPopoverRef}
             className="studio-tracks-popover"
             role="listbox"
-            aria-label="Chart Lab tracks and drills"
+            dir={ur ? 'rtl' : 'ltr'}
+            aria-label={ur ? CHART_LAB_UI_URDU.tracksAria : 'Chart Lab tracks and drills'}
             style={{ left: tracksPos.left, top: tracksPos.top }}
             onWheel={(e) => e.stopPropagation()}
           >
-            {TRACK_GROUPS.map((grp) => (
-              <div key={grp.track} className="studio-tracks-group">
-                <div className="studio-tracks-group-label">{grp.label}</div>
-                {CHART_LAB_DRILLS.filter((d) => d.track === grp.track).map((d) => {
-                  const isActive = d.slug === activeSlug;
-                  const isMastered = mastery.masteredDrillIds.includes(d.slug);
-                  return (
-                    <button
-                      key={d.slug}
-                      type="button"
-                      role="option"
-                      aria-selected={isActive}
-                      className={`studio-tracks-option${isActive ? ' is-active' : ''}`}
-                      onClick={() => selectDrillSlug(d.slug)}
-                    >
-                      <span className="studio-tracks-option-title">{d.title}</span>
-                      {isMastered && <Check size={12} className="studio-tracks-check" aria-hidden="true" />}
-                    </button>
-                  );
-                })}
-              </div>
-            ))}
+            {TRACK_GROUPS.map((grp) => {
+              const catTrack = CHART_LAB_TRACKS.find((t) => t.track === grp.track);
+              const grpLabel = ur && catTrack ? catTrack.label[1] : grp.label;
+              return (
+                <div key={grp.track} className="studio-tracks-group">
+                  <div className="studio-tracks-group-label">{grpLabel}</div>
+                  {CHART_LAB_DRILLS.filter((d) => d.track === grp.track).map((d) => {
+                    const isActive = d.slug === activeSlug;
+                    const isMastered = mastery.masteredDrillIds.includes(d.slug);
+                    const catItem = CHART_LAB_DRILL_CATALOG.find((c) => c.slug === d.slug);
+                    const itemTitle = ur && catItem ? catItem.title[1] : d.title;
+                    return (
+                      <button
+                        key={d.slug}
+                        type="button"
+                        role="option"
+                        aria-selected={isActive}
+                        className={`studio-tracks-option${isActive ? ' is-active' : ''}`}
+                        onClick={() => selectDrillSlug(d.slug)}
+                      >
+                        <span className="studio-tracks-option-title">{itemTitle}</span>
+                        {isMastered && <Check size={12} className="studio-tracks-check" aria-hidden="true" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              );
+            })}
           </div>,
           document.body,
         )}
 
       <span
         className="studio-num"
+        dir="ltr"
         style={{
           fontSize: 11,
           fontWeight: 700,
@@ -553,16 +645,17 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
           borderRadius: 999,
           whiteSpace: 'nowrap',
           flexShrink: 0,
-          background: caughtIds.size >= drill.goalCount ? '#dcfce7' : '#f1f5f9',
-          color: caughtIds.size >= drill.goalCount ? '#15803d' : '#0f172a',
+          background: caughtIds.size >= effectiveGoalCount ? '#dcfce7' : '#f1f5f9',
+          color: caughtIds.size >= effectiveGoalCount ? '#15803d' : '#0f172a',
         }}
-        title={drill.missionPrompt}
+        title={activeMissionPrompt}
       >
-        {caughtIds.size} / {drill.goalCount}
+        {caughtIds.size} / {effectiveGoalCount}
       </span>
 
       <span
         className="studio-num"
+        dir="ltr"
         style={{
           display: 'inline-flex',
           alignItems: 'center',
@@ -592,7 +685,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
           className="studio-btn"
           style={{ textDecoration: 'none', color: '#2563eb' }}
         >
-          Trade in Backtest
+          {ur ? CHART_LAB_UI_URDU.tradeInBacktest : 'Trade in Backtest'}
           <ArrowRight size={12} />
         </a>
       )}
@@ -601,45 +694,45 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
           type="button"
           className="studio-btn"
           onClick={handleRandomWindow}
-          title="Load another verified NQ session window"
+          title={ur ? CHART_LAB_UI_URDU.randomDateTitle : 'Load another verified NQ session window'}
         >
           <Shuffle size={12} />
-          Random Date
+          {ur ? CHART_LAB_UI_URDU.randomDate : 'Random Date'}
         </button>
       )}
     </div>
   );
 
   const guideContent = (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} dir={ur ? 'rtl' : 'ltr'}>
       <div>
         <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#64748b' }}>
-          {drill.trackLabel}
+          {activeTrackLabel}
         </div>
-        <p style={{ margin: '4px 0 0', fontWeight: 600, color: '#0f172a' }}>{drill.missionPrompt}</p>
+        <p style={{ margin: '4px 0 0', fontWeight: 600, color: '#0f172a' }}>{activeMissionPrompt}</p>
       </div>
       <div>
         <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#64748b' }}>
-          Definition
+          {ur ? CHART_LAB_UI_URDU.definition : 'Definition'}
         </div>
-        <p style={{ margin: '4px 0 0' }}>{drill.guide.definition}</p>
+        <p style={{ margin: '4px 0 0' }}>{ur ? urduDrill.definition : drill.guide.definition}</p>
       </div>
       <div>
         <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#64748b' }}>
-          Rule Checklist
+          {ur ? CHART_LAB_UI_URDU.ruleChecklist : 'Rule Checklist'}
         </div>
-        <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>
-          {drill.guide.checklist.map((item) => (
+        <ul style={{ margin: '4px 0 0', paddingInlineStart: 18 }}>
+          {(ur ? urduDrill.checklist : drill.guide.checklist).map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
       </div>
       <div>
         <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#64748b' }}>
-          Common Traps
+          {ur ? CHART_LAB_UI_URDU.commonTraps : 'Common Traps'}
         </div>
-        <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>
-          {drill.guide.commonTraps.map((item) => (
+        <ul style={{ margin: '4px 0 0', paddingInlineStart: 18 }}>
+          {(ur ? urduDrill.commonTraps : drill.guide.commonTraps).map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
@@ -649,18 +742,19 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
           href={href(drill.guide.chapterUrl)}
           style={{ color: '#2563eb', fontWeight: 600, textDecoration: 'underline' }}
         >
-          Open full curriculum chapter
+          {ur ? CHART_LAB_UI_URDU.openChapter : 'Open full curriculum chapter'}
         </a>
       </div>
     </div>
   );
 
   const feedbackStyle = (status: GradeFeedback['status']) => {
-    if (status === 'EXACT_MATCH') return { bg: '#dcfce7', fg: '#15803d', tag: 'EXACT MATCH' };
-    if (status === 'CLOSE_EDGES') return { bg: '#fef3c7', fg: '#92400e', tag: 'CLOSE EDGES' };
-    if (status === 'WRONG_DIRECTION') return { bg: '#fee2e2', fg: '#b91c1c', tag: 'WRONG DIRECTION' };
-    if (status === 'OUTSIDE_WINDOW') return { bg: '#ffedd5', fg: '#9a3412', tag: 'OUTSIDE WINDOW' };
-    return { bg: '#fee2e2', fg: '#b91c1c', tag: 'MISSING PREREQUISITE' };
+    if (status === 'EXACT_MATCH') return { bg: '#dcfce7', fg: '#15803d', tag: ur ? CHART_LAB_UI_URDU.tags.EXACT_MATCH : 'EXACT MATCH' };
+    if (status === 'CLOSE_EDGES') return { bg: '#fef3c7', fg: '#92400e', tag: ur ? CHART_LAB_UI_URDU.tags.CLOSE_EDGES : 'CLOSE EDGES' };
+    if (status === 'WRONG_DIRECTION') return { bg: '#fee2e2', fg: '#b91c1c', tag: ur ? CHART_LAB_UI_URDU.tags.WRONG_DIRECTION : 'WRONG DIRECTION' };
+    if (status === 'WRONG_TOOL') return { bg: '#fee2e2', fg: '#b91c1c', tag: ur ? CHART_LAB_UI_URDU.tags.WRONG_TOOL : 'WRONG TOOL' };
+    if (status === 'OUTSIDE_WINDOW') return { bg: '#ffedd5', fg: '#9a3412', tag: ur ? CHART_LAB_UI_URDU.tags.OUTSIDE_WINDOW : 'OUTSIDE WINDOW' };
+    return { bg: '#fee2e2', fg: '#b91c1c', tag: ur ? CHART_LAB_UI_URDU.tags.MISSING_PREREQUISITE : 'MISSING PREREQUISITE' };
   };
 
   return (
@@ -700,17 +794,17 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
             </select>
             <button
               type="button"
-              onClick={() => { setSbVariant('A'); setSbOutcomeBars(0); }}
+              onClick={() => { setSbVariant('A'); setSbStep(1); setSbOutcomeBars(0); }}
               style={{ height: 26, padding: '0 8px', borderRadius: 5, border: '1px solid #93c5fd', background: sbVariant === 'A' ? '#16a34a' : '#ffffff', color: sbVariant === 'A' ? '#ffffff' : '#0f172a', fontWeight: 600, fontSize: 11.5, cursor: 'pointer' }}
             >
-              Example A: Valid A+ Setup
+              {ur ? CHART_LAB_UI_URDU.exampleA : 'Example A: Valid A+ Setup'}
             </button>
             <button
               type="button"
-              onClick={() => { setSbVariant('B'); setSbOutcomeBars(0); }}
+              onClick={() => { setSbVariant('B'); setSbStep(1); setSbOutcomeBars(0); }}
               style={{ height: 26, padding: '0 8px', borderRadius: 5, border: '1px solid #93c5fd', background: sbVariant === 'B' ? '#dc2626' : '#ffffff', color: sbVariant === 'B' ? '#ffffff' : '#0f172a', fontWeight: 600, fontSize: 11.5, cursor: 'pointer' }}
             >
-              Example B: No-Trade Trap
+              {ur ? CHART_LAB_UI_URDU.exampleB : 'Example B: No-Trade Trap'}
             </button>
           </div>
 
@@ -727,7 +821,9 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
             >
               <ChevronLeft size={13} />
             </button>
-            <span className="studio-num" style={{ fontWeight: 700, fontSize: 11.5 }}>Step {sbStep}/5</span>
+            <span className="studio-num" dir="ltr" style={{ fontWeight: 700, fontSize: 11.5 }}>
+              {ur ? `${CHART_LAB_UI_URDU.stepLabel} ${sbStep}/5` : `Step ${sbStep}/5`}
+            </span>
             <button
               type="button"
               disabled={sbStep >= 5}
@@ -742,13 +838,16 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
                 onClick={() => setSbOutcomeBars((n) => (n >= 20 ? 0 : 20))}
                 style={{ height: 26, padding: '0 9px', borderRadius: 5, border: '1px solid #16a34a', background: '#16a34a', color: '#ffffff', fontWeight: 600, fontSize: 11.5, cursor: 'pointer' }}
               >
-                {sbOutcomeBars >= 20 ? 'Reset Outcome' : 'Play Outcome (+20)'}
+                {sbOutcomeBars >= 20
+                  ? (ur ? CHART_LAB_UI_URDU.resetOutcome : 'Reset Outcome')
+                  : (ur ? CHART_LAB_UI_URDU.playOutcome : 'Play Outcome (+20)')}
               </button>
             )}
           </div>
         </div>
       ) : (
         <div
+          dir={ur ? 'rtl' : 'ltr'}
           style={{
             display: 'flex',
             flexWrap: 'wrap',
@@ -767,10 +866,16 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
             boxSizing: 'border-box',
           }}
         >
-          <span style={{ fontWeight: 600, minWidth: 0 }}>{drill.missionBarText}</span>
+          <span style={{ fontWeight: 600, minWidth: 0 }}>{activeMissionBarText}</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
-            <span className="studio-num" style={{ color: '#64748b', fontSize: 11, whiteSpace: 'nowrap', marginRight: 4 }}>
-              {detected.length} target(s) in window
+            <span className="studio-num" style={{ color: '#64748b', fontSize: 11, whiteSpace: 'nowrap', marginInlineEnd: 4 }}>
+              {ur ? (
+                <>
+                  {CHART_LAB_UI_URDU.targetsInWindow} <bdi dir="ltr">{detected.length}</bdi>
+                </>
+              ) : (
+                `${detected.length} target(s) in window`
+              )}
             </span>
             <button
               type="button"
@@ -781,58 +886,78 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
                 setSbOutcomeBars(0);
               }}
               style={{ height: 25, fontSize: 11, padding: '0 8px', borderRadius: 5, border: '1px solid #cbd5e1', background: '#ffffff', color: '#0f172a', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
-              title="Watch 5-step annotated entry model storyboard"
+              title={ur ? CHART_LAB_UI_URDU.watchExampleTitle : 'Watch 5-step annotated entry model storyboard'}
             >
               <Play size={11} />
-              Watch Example
+              {ur ? CHART_LAB_UI_URDU.watchExample : 'Watch Example'}
             </button>
             <button
               type="button"
               onClick={handleShowOneExample}
               style={{ height: 25, fontSize: 11, padding: '0 8px', borderRadius: 5, border: '1px solid #cbd5e1', background: ghostExample ? '#eff6ff' : '#ffffff', color: ghostExample ? '#2563eb' : '#0f172a', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
-              title="Show 1 dashed reference example on canvas"
+              title={ur ? CHART_LAB_UI_URDU.oneExampleTitle : 'Show or hide 1 dashed reference example on canvas'}
             >
               <Lightbulb size={11} />
-              1 Example
+              {ur ? <bdi dir="ltr">{CHART_LAB_UI_URDU.oneExample}</bdi> : '1 Example'}
             </button>
             {(drill.track === 4 || drill.isTrapDrill) && (
               <button
                 type="button"
                 onClick={handleNoTradeDecision}
                 style={{ height: 25, fontSize: 11, padding: '0 8px', borderRadius: 5, border: '1px solid #cbd5e1', background: '#ffffff', color: '#0f172a', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
-                title="Identify session with no valid sweep + displacement"
+                title={ur ? CHART_LAB_UI_URDU.noTradeTitle : 'Identify session with no valid sweep + displacement'}
               >
                 <Hand size={11} />
-                No Trade
+                {ur ? CHART_LAB_UI_URDU.noTrade : 'No Trade'}
               </button>
             )}
             <button
               type="button"
-              onClick={() => setXrayOn((v) => !v)}
+              onClick={() =>
+                setXrayOn((v) => {
+                  const next = !v;
+                  if (next) setBlindMode(false);
+                  return next;
+                })
+              }
               style={{ height: 25, fontSize: 11, padding: '0 8px', borderRadius: 5, border: '1px solid #cbd5e1', background: xrayOn ? '#eff6ff' : '#ffffff', color: xrayOn ? '#2563eb' : '#0f172a', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
-              title="Toggle X-Ray pattern overlay (X)"
+              title={ur ? CHART_LAB_UI_URDU.xrayTitle : 'Toggle X-Ray pattern overlay (X)'}
             >
               <Sparkles size={11} />
-              X-Ray [X]
+              {ur ? CHART_LAB_UI_URDU.xray : 'X-Ray [X]'}
             </button>
             <button
               type="button"
-              onClick={() => setBlindMode((v) => !v)}
+              onClick={() =>
+                setBlindMode((v) => {
+                  const next = !v;
+                  if (next) {
+                    setXrayOn(false);
+                    setGhostExample(null);
+                    setLastFeedback((cur) => (cur?.drawingId === 'ghost' ? null : cur));
+                    if (allBars.length) {
+                      const cutIdx = Math.max(14, Math.min(allBars.length - 1, blindCount - 1));
+                      setFocusEpoch({ epoch: allBars[cutIdx].time, nonce: Date.now() });
+                    }
+                  }
+                  return next;
+                })
+              }
               style={{ height: 25, fontSize: 11, padding: '0 8px', borderRadius: 5, border: '1px solid #cbd5e1', background: blindMode ? '#eff6ff' : '#ffffff', color: blindMode ? '#2563eb' : '#0f172a', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
-              title="Clip future bars to practice without hindsight"
+              title={ur ? CHART_LAB_UI_URDU.blindTitle : 'Clip future bars to practice without hindsight'}
             >
               {blindMode ? <EyeOff size={11} /> : <Eye size={11} />}
-              Blind
+              {ur ? CHART_LAB_UI_URDU.blind : 'Blind'}
             </button>
             {blindMode && (
               <button
                 type="button"
                 onClick={() => setBlindCount((c) => Math.min(allBars.length, c + 5))}
                 style={{ height: 25, fontSize: 11, padding: '0 8px', borderRadius: 5, border: '1px solid #cbd5e1', background: '#ffffff', color: '#0f172a', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
-                title="Reveal next 5 candles"
+                title={ur ? CHART_LAB_UI_URDU.plus5Title : 'Reveal next 5 candles'}
               >
                 <StepForward size={11} />
-                +5
+                <bdi dir="ltr">+5</bdi>
               </button>
             )}
           </div>
@@ -844,9 +969,10 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
         return (
           <div
             role="status"
+            dir={ur ? 'rtl' : 'ltr'}
             style={{
               position: 'absolute',
-              top: 132,
+              bottom: 54,
               left: '50%',
               transform: 'translateX(-50%)',
               zIndex: 40,
@@ -882,12 +1008,12 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
                   whiteSpace: 'nowrap',
                 }}
               >
-                Snap Exact
+                {ur ? CHART_LAB_UI_URDU.snapExact : 'Snap Exact'}
               </button>
             )}
             <button
               type="button"
-              aria-label="Dismiss feedback"
+              aria-label={ur ? CHART_LAB_UI_URDU.dismissFeedback : 'Dismiss feedback'}
               onClick={() => setLastFeedback(null)}
               style={{ border: 0, background: 'transparent', cursor: 'pointer', padding: 2 }}
             >
@@ -903,6 +1029,8 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
         timeframe={tf}
         onTimeframeChange={(nextTf) => {
           setFocusEpoch(null);
+          setGhostExample(null);
+          setLastFeedback(null);
           setTf(nextTf);
           setWindowPickIdx(0);
         }}
@@ -912,12 +1040,13 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
         overlays={combinedOverlays}
         brackets={storyboardVisuals ? storyboardVisuals.brackets : []}
         drawings={watchExampleMode ? [] : drawings}
+        recommendedTool={watchExampleMode ? 'cursor' : drill.recommendedTool}
         onVisibleRangeChange={handleVisibleRangeChange}
         focusEpoch={focusEpoch}
         onDrawingCreated={handleDrawingCreated}
         onDrawingUpdated={handleDrawingUpdated}
         onDrawingDeleted={handleDrawingDeleted}
-        guideTitle="Lesson Guide"
+        guideTitle={ur ? CHART_LAB_UI_URDU.lessonGuide : 'Lesson Guide'}
         guideContent={guideContent}
         headerMetricsSlot={headerMetricsSlot}
         headerActionSlot={headerActionSlot}

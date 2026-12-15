@@ -42,6 +42,7 @@ export type GradeStatus =
   | 'EXACT_MATCH'
   | 'CLOSE_EDGES'
   | 'WRONG_DIRECTION'
+  | 'WRONG_TOOL'
   | 'OUTSIDE_WINDOW'
   | 'MISSING_PREREQUISITE';
 
@@ -106,10 +107,10 @@ export const CHART_LAB_DRILLS: readonly ChartLabDrillMeta[] = [
     title: 'Swing High / Low (15m)',
     chapterSlug: 'what-is-a-swing-the-atom-of-structure',
     recommendedTf: '15m',
-    recommendedTool: 'hline',
+    recommendedTool: 'ray',
     goalCount: 3,
     missionPrompt: 'Mark 3 confirmed 3-bar fractal Swing Highs or Swing Lows on the visible 15m chart.',
-    missionBarText: 'MISSION: Select Horizontal Line [Alt+H] -> Mark 3 confirmed 3-bar Swing Highs or Lows (15m) | Auto-grades on release',
+    missionBarText: 'MISSION: Select Horizontal Ray [Alt+J] or H-Line [Alt+H] -> Mark 3 confirmed 3-bar Swing Highs or Lows (15m) | Auto-grades on release',
     guide: {
       definition: 'A 3-bar swing high has a center candle high strictly above both adjacent candles; a 3-bar swing low has a center low strictly below both neighbors.',
       checklist: ['Center high > left high AND center high > right high.', 'Center low < left low AND center low < right low.', 'Wait for the 3rd candle to close before confirming.'],
@@ -127,7 +128,7 @@ export const CHART_LAB_DRILLS: readonly ChartLabDrillMeta[] = [
     recommendedTool: 'ray',
     goalCount: 3,
     missionPrompt: 'Mark 3 Breaks of Structure (BOS) where a candle body closes strictly beyond a confirmed prior swing.',
-    missionBarText: 'MISSION: Select Ray or H-Line [Alt+H] -> Mark 3 prior swings broken by a candle body close (5m) | Auto-grades on release',
+    missionBarText: 'MISSION: Select Horizontal Ray [Alt+J] or H-Line [Alt+H] -> Mark 3 prior swings broken by a candle body close (5m) | Auto-grades on release',
     guide: {
       definition: 'A Break of Structure (BOS) requires a candle body close beyond a confirmed prior swing high (bullish) or swing low (bearish) in trend direction.',
       checklist: ['Anchor at a confirmed 3-bar swing high/low.', 'Verify a subsequent candle body closes strictly beyond the level.', 'Separate body-close breaks from wick-only sweeps.'],
@@ -145,7 +146,7 @@ export const CHART_LAB_DRILLS: readonly ChartLabDrillMeta[] = [
     recommendedTool: 'ray',
     goalCount: 2,
     missionPrompt: 'Mark 2 Market Structure Shifts (MSS / CHoCH) where energetic displacement closes through an opposing swing.',
-    missionBarText: 'MISSION: Select Ray or H-Line [Alt+H] -> Mark 2 opposing swings broken with displacement body-close (5m)',
+    missionBarText: 'MISSION: Select Horizontal Ray [Alt+J] or H-Line [Alt+H] -> Mark 2 opposing swings broken with displacement body-close (5m)',
     guide: {
       definition: 'An MSS / CHoCH occurs when price shifts order flow via an energetic displacement candle closing through a key opposing swing.',
       checklist: ['Locate the opposing swing high (in a down move) or swing low (in an up move).', 'Confirm an energetic displacement body close beyond that swing.', 'Look for an FVG left behind by the shift leg.'],
@@ -160,10 +161,10 @@ export const CHART_LAB_DRILLS: readonly ChartLabDrillMeta[] = [
     title: 'CISD State Delivery (5m)',
     chapterSlug: 'change-of-character-choch-the-first-warning',
     recommendedTf: '5m',
-    recommendedTool: 'hline',
+    recommendedTool: 'ray',
     goalCount: 2,
     missionPrompt: 'Mark 2 Change in State of Delivery (CISD) levels at the opening price of an opposing candle series broken by a close.',
-    missionBarText: 'MISSION: Select H-Line [Alt+H] -> Mark 2 opposing delivery candle opens closed through by a reversal candle (5m)',
+    missionBarText: 'MISSION: Select Horizontal Ray [Alt+J] or H-Line [Alt+H] -> Mark 2 opposing delivery candle opens closed through by a reversal candle (5m)',
     guide: {
       definition: 'Change in State of Delivery (CISD) occurs when price closes cleanly through the opening price of the last opposing delivery candle series.',
       checklist: ['Find the first candle of the opposing up-close or down-close delivery run.', 'Mark its opening price.', 'Confirm a subsequent candle body closes cleanly across that open.'],
@@ -181,7 +182,7 @@ export const CHART_LAB_DRILLS: readonly ChartLabDrillMeta[] = [
     recommendedTool: 'trend',
     goalCount: 2,
     missionPrompt: 'Mark 2 Equal Highs (EQH) or Equal Lows (EQL) liquidity pools where two swings align within tight tolerance.',
-    missionBarText: 'MISSION: Select Trend Line [Alt+T] or H-Line [Alt+H] -> Connect 2 Equal Highs or Equal Lows clusters (15m)',
+    missionBarText: 'MISSION: Select Trend Line [Alt+T] -> Connect 2 Equal Highs or Equal Lows clusters (15m)',
     guide: {
       definition: 'Equal Highs (EQH) and Equal Lows (EQL) are distinct swing extremes aligned at nearly the same price, signaling resting stop liquidity.',
       checklist: ['Find two 3-bar swings separated by at least 2 candles.', 'Verify their highs or lows sit within tight tolerance.', 'Expect resting liquidity sweeps above EQH or below EQL.'],
@@ -196,10 +197,10 @@ export const CHART_LAB_DRILLS: readonly ChartLabDrillMeta[] = [
     title: 'Liquidity Sweep / Stop Raid (5m)',
     chapterSlug: 'liquidity-sweep-vs-stop-hunt',
     recommendedTf: '5m',
-    recommendedTool: 'hline',
+    recommendedTool: 'ray',
     goalCount: 2,
     missionPrompt: 'Mark 2 swing levels pierced by a wick that closed back inside the prior range (Liquidity Sweep).',
-    missionBarText: 'MISSION: Select H-Line [Alt+H] -> Mark 2 swing extremes pierced by a wick with body close back inside (5m)',
+    missionBarText: 'MISSION: Select Horizontal Ray [Alt+J] or H-Line [Alt+H] -> Mark 2 swing extremes pierced by a wick with body close back inside (5m)',
     guide: {
       definition: 'A liquidity sweep pierces a prior swing extreme with a wick and closes back inside the range, distinguishing a stop raid from a breakout.',
       checklist: ['Locate a confirmed prior swing high or low.', 'Verify a later candle wick pierces past it.', 'Confirm the candle body closes back inside the range.'],
@@ -418,12 +419,12 @@ export const CHART_LAB_DRILLS: readonly ChartLabDrillMeta[] = [
     recommendedTf: '15m',
     recommendedTool: 'rect',
     goalCount: 1,
-    missionPrompt: 'Box the Accumulation / Manipulation range preceding the true session Distribution expansion.',
-    missionBarText: 'MISSION: Select Rectangle [Alt+R] -> Box the pre-expansion Accumulation/Manipulation range (15m)',
+    missionPrompt: 'Box the Midnight Open (00:00 ET) Accumulation / Manipulation range preceding the true session Distribution expansion.',
+    missionBarText: 'MISSION: Select Rectangle [Alt+R] -> Box the Midnight Open (00:00 ET) Accumulation/Manipulation range (15m)',
     guide: {
-      definition: 'Power of Three (AMD) frames sessions into Accumulation, Manipulation (stop run), and Distribution (expansion leg).',
-      checklist: ['Identify the initial tight accumulation box.', 'Spot the false manipulation poke.', 'Verify directional distribution away from the range.'],
-      commonTraps: ['Boxing the distribution leg instead of the accumulation/manipulation base.'],
+      definition: 'Power of Three (AMD) frames sessions around Midnight Open (00:00 ET) into Accumulation, Manipulation (stop run), and Distribution (expansion leg).',
+      checklist: ['Locate Midnight Open (00:00 ET) and box the surrounding accumulation/manipulation range.', 'Spot the false manipulation poke.', 'Verify directional distribution away from the range.'],
+      commonTraps: ['Boxing the distribution leg instead of the Midnight Open accumulation/manipulation base.'],
       chapterUrl: '/learn/daily-profiles-and-intraday-power-of-three-po3/',
     },
   },
@@ -538,8 +539,8 @@ export const CHART_LAB_DRILLS: readonly ChartLabDrillMeta[] = [
     recommendedTf: '5m',
     recommendedTool: 'cursor',
     goalCount: 1,
-    missionPrompt: 'Inspect this session carefully: if no valid Killzone sweep + displacement setup exists, click "No Trade - Sit on Hands".',
-    missionBarText: 'MISSION: Inspect price action -> If no valid sweep + MSS exists, click "No Trade - Sit on Hands" (5m)',
+    missionPrompt: 'Inspect this session carefully: if no valid Killzone sweep + displacement setup exists, click "No Trade".',
+    missionBarText: 'MISSION: Inspect price action -> If no valid sweep + MSS exists, click "No Trade" (5m)',
     backtestSlug: 'risk-prop-journaling',
     isTrapDrill: true,
     guide: {
@@ -748,12 +749,8 @@ const SB_AM_WINDOW = INDICES_SESSION_WINDOWS.find((w) => w.id === 'ny-sb-am')!;
 const SB_PM_WINDOW = INDICES_SESSION_WINDOWS.find((w) => w.id === 'ny-sb-pm')!;
 const ASIA_WINDOW = INDICES_SESSION_WINDOWS.find((w) => w.id === 'asia')!;
 
-function isInAnySilverBullet(minEt: number): boolean {
-  return (
-    isMinuteInRange(minEt, SB_AM_WINDOW.startMin, SB_AM_WINDOW.endMin) ||
-    isMinuteInRange(minEt, 3 * 60, 4 * 60) ||
-    isMinuteInRange(minEt, SB_PM_WINDOW.startMin, SB_PM_WINDOW.endMin)
-  );
+function isInAmSilverBullet(minEt: number): boolean {
+  return isMinuteInRange(minEt, SB_AM_WINDOW.startMin, SB_AM_WINDOW.endMin);
 }
 
 function isInLondonOrNyAm(minEt: number): boolean {
@@ -916,8 +913,8 @@ export function detectPatternsForDrill(
 
   switch (drillSlug) {
     case 'swing-high-low': {
-      for (const sh of highs) add(`sh_${sh.idx}`, 'level', 'bear', sh.idx, sh.idx, sh.price, sh.price, sh.price, 'Swing High', `3-bar Swing High at ${sh.price.toFixed(2)}`);
-      for (const sl of lows) add(`sl_${sl.idx}`, 'level', 'bull', sl.idx, sl.idx, sl.price, sl.price, sl.price, 'Swing Low', `3-bar Swing Low at ${sl.price.toFixed(2)}`);
+      for (const sh of highs) add(`sh_${bars[sh.idx].time}`, 'level', 'bear', sh.idx, sh.idx, sh.price, sh.price, sh.price, 'Swing High', `3-bar Swing High at ${sh.price.toFixed(2)}`);
+      for (const sl of lows) add(`sl_${bars[sl.idx].time}`, 'level', 'bull', sl.idx, sl.idx, sl.price, sl.price, sl.price, 'Swing Low', `3-bar Swing Low at ${sl.price.toFixed(2)}`);
       break;
     }
 
@@ -939,7 +936,7 @@ export function detectPatternsForDrill(
       let trend: 'bull' | 'bear' | 'neutral' = 'neutral';
       for (const c of cands) {
         if (trend === c.dir || trend === 'neutral') {
-          add(`bos_${c.dir[0]}_${c.sIdx}`, 'level', c.dir, c.sIdx, c.bIdx, c.price, c.price, c.price, c.dir === 'bull' ? 'Bull BOS' : 'Bear BOS', `Body close ${c.close.toFixed(2)} ${c.dir === 'bull' ? '>' : '<'} Swing ${c.dir === 'bull' ? 'High' : 'Low'} ${c.price.toFixed(2)}`, c.sIdx);
+          add(`bos_${c.dir[0]}_${bars[c.sIdx].time}`, 'level', c.dir, c.sIdx, c.bIdx, c.price, c.price, c.price, c.dir === 'bull' ? 'Bull BOS' : 'Bear BOS', `Body close ${c.close.toFixed(2)} ${c.dir === 'bull' ? '>' : '<'} Swing ${c.dir === 'bull' ? 'High' : 'Low'} ${c.price.toFixed(2)}`, c.sIdx);
         }
         trend = c.dir;
       }
@@ -955,7 +952,7 @@ export function detectPatternsForDrill(
             const range = Math.max(0.25, bars[j].high - bars[j].low);
             const broke = dir === 'bull' ? bars[j].close > p.price : bars[j].close < p.price;
             if (broke && body / range >= 0.45 && (hadSweep || opp.some((o) => o.idx > p.idx && o.idx < j))) {
-              add(`mss_${dir[0]}_${p.idx}`, 'level', dir, p.idx, j, p.price, p.price, p.price, dir === 'bull' ? 'Bullish MSS' : 'Bearish MSS', `Displacement close ${dir === 'bull' ? 'above' : 'below'} ${p.price.toFixed(2)}`);
+              add(`mss_${dir[0]}_${bars[p.idx].time}`, 'level', dir, p.idx, j, p.price, p.price, p.price, dir === 'bull' ? 'Bullish MSS' : 'Bearish MSS', `Displacement close ${dir === 'bull' ? 'above' : 'below'} ${p.price.toFixed(2)}`);
               break;
             }
           }
@@ -967,7 +964,7 @@ export function detectPatternsForDrill(
     }
 
     case 'cisd-delivery': {
-      for (const ev of cisds) add(`cisd_${ev.dir}_${ev.idx}`, 'level', ev.dir, ev.idx, ev.breakIdx, ev.price, ev.price, ev.price, ev.dir === 'bull' ? 'Bull CISD' : 'Bear CISD', `Series open ${ev.price.toFixed(2)} closed through at bar ${ev.breakIdx}`, ev.idx);
+      for (const ev of cisds) add(`cisd_${ev.dir}_${bars[ev.idx].time}`, 'level', ev.dir, ev.idx, ev.breakIdx, ev.price, ev.price, ev.price, ev.dir === 'bull' ? 'Bull CISD' : 'Bear CISD', `Series open ${ev.price.toFixed(2)} closed through at bar ${ev.breakIdx}`, ev.idx);
       break;
     }
 
@@ -984,7 +981,7 @@ export function detectPatternsForDrill(
             const lo = Math.min(pivots[i].price, pivots[j].price);
             if (bars.slice(pivots[i].idx + 1, pivots[j].idx).some((b) => (isHigh ? b.high > hi + tol * 0.5 : b.low < lo - tol * 0.5))) continue;
             const avg = (hi + lo) / 2;
-            add(`${isHigh ? 'eqh' : 'eql'}_${pivots[i].idx}_${pivots[j].idx}`, 'level', isHigh ? 'bear' : 'bull', pivots[i].idx, pivots[j].idx, hi, lo, avg, isHigh ? 'EQH' : 'EQL', `${isHigh ? 'Equal Highs' : 'Equal Lows'} ~${avg.toFixed(2)}`);
+            add(`${isHigh ? 'eqh' : 'eql'}_${bars[pivots[i].idx].time}_${bars[pivots[j].idx].time}`, 'level', isHigh ? 'bear' : 'bull', pivots[i].idx, pivots[j].idx, hi, lo, avg, isHigh ? 'EQH' : 'EQL', `${isHigh ? 'Equal Highs' : 'Equal Lows'} ~${avg.toFixed(2)}`);
             break;
           }
         }
@@ -995,7 +992,7 @@ export function detectPatternsForDrill(
     }
 
     case 'sweep-vs-breakout': {
-      for (const s of sweeps) add(`swp_${s.dir}_${s.swingIdx}`, 'level', s.dir, s.swingIdx, s.sweepIdx, s.level, s.level, s.level, s.dir === 'bear' ? 'BSL Sweep' : 'SSL Sweep', `Wick pierced ${s.level.toFixed(2)} and body closed back inside`);
+      for (const s of sweeps) add(`swp_${s.dir}_${bars[s.swingIdx].time}`, 'level', s.dir, s.swingIdx, s.sweepIdx, s.level, s.level, s.level, s.dir === 'bear' ? 'BSL Sweep' : 'SSL Sweep', `Wick pierced ${s.level.toFixed(2)} and body closed back inside`);
       break;
     }
 
@@ -1004,7 +1001,7 @@ export function detectPatternsForDrill(
       const want = drillSlug === 'fvg-ce' ? 'bull' : 'bear';
       for (const f of fvgs) {
         if (f.dir !== want || f.high - f.low < 0.25) continue;
-        add(`${want[0]}fvg_${f.idx}`, 'box', want, f.idx - 1, f.idx + 1, f.high, f.low, f.ce, want === 'bull' ? 'Bullish FVG' : 'Bearish FVG', `${want === 'bull' ? 'BISI' : 'SIBI'} ${f.low.toFixed(2)}-${f.high.toFixed(2)} (CE ${f.ce.toFixed(2)})`, f.idx);
+        add(`${want[0]}fvg_${bars[f.idx].time}`, 'box', want, f.idx - 1, f.idx + 1, f.high, f.low, f.ce, want === 'bull' ? 'Bullish FVG' : 'Bearish FVG', `${want === 'bull' ? 'BISI' : 'SIBI'} ${f.low.toFixed(2)}-${f.high.toFixed(2)} (CE ${f.ce.toFixed(2)})`, f.idx);
       }
       break;
     }
@@ -1012,7 +1009,7 @@ export function detectPatternsForDrill(
     case 'ifvg-reversal': {
       for (const f of fvgs) {
         if (f.invertedIdx === -1) continue;
-        add(`ifvg_${f.idx}`, 'box', f.dir === 'bull' ? 'bear' : 'bull', f.idx - 1, f.invertedIdx, f.high, f.low, f.ce, 'Inverse FVG', `Inverted at body close ${bars[f.invertedIdx].close.toFixed(2)}`);
+        add(`ifvg_${bars[f.idx].time}`, 'box', f.dir === 'bull' ? 'bear' : 'bull', f.idx - 1, f.invertedIdx, f.high, f.low, f.ce, 'Inverse FVG', `Inverted at body close ${bars[f.invertedIdx].close.toFixed(2)}`);
       }
       break;
     }
@@ -1037,37 +1034,38 @@ export function detectPatternsForDrill(
           firstOb -= 1;
         }
         const { hi, lo } = rangeHiLo(bars, firstOb, obIdx + 1);
-        add(`ob_${obIdx}`, 'box', f.dir, firstOb, Math.min(bars.length - 1, obIdx + 5), hi, lo, (hi + lo) / 2, `${f.dir === 'bull' ? 'Bull' : 'Bear'} OB`, `Opposing series ${lo.toFixed(2)}-${hi.toFixed(2)}`, obIdx);
+        add(`ob_${bars[obIdx].time}`, 'box', f.dir, firstOb, Math.min(bars.length - 1, obIdx + 5), hi, lo, (hi + lo) / 2, `${f.dir === 'bull' ? 'Bull' : 'Bear'} OB`, `Opposing series ${lo.toFixed(2)}-${hi.toFixed(2)}`, obIdx);
       }
       break;
     }
 
     case 'breaker-block': {
       for (const br of breakers) {
-        add(`brk_${br.dir}_${br.obIdx}`, 'box', br.dir, br.obIdx, br.breakIdx, br.high, br.low, (br.high + br.low) / 2, `${br.dir === 'bull' ? 'Bull' : 'Bear'} Breaker`, `Swept liquidity + closed through OB ${br.low.toFixed(2)}-${br.high.toFixed(2)}`, br.obIdx);
+        add(`brk_${br.dir}_${bars[br.obIdx].time}`, 'box', br.dir, br.obIdx, br.breakIdx, br.high, br.low, (br.high + br.low) / 2, `${br.dir === 'bull' ? 'Bull' : 'Bear'} Breaker`, `Swept liquidity + closed through OB ${br.low.toFixed(2)}-${br.high.toFixed(2)}`, br.obIdx);
       }
       break;
     }
 
     case 'mitigation-block': {
       for (const mt of mitigations) {
-        add(`mit_${mt.dir}_${mt.obIdx}`, 'box', mt.dir, mt.obIdx, mt.breakIdx, mt.high, mt.low, (mt.high + mt.low) / 2, 'Mitigation Block', `Failed swing (no sweep) ${mt.low.toFixed(2)}-${mt.high.toFixed(2)}`, mt.obIdx);
+        add(`mit_${mt.dir}_${bars[mt.obIdx].time}`, 'box', mt.dir, mt.obIdx, mt.breakIdx, mt.high, mt.low, (mt.high + mt.low) / 2, 'Mitigation Block', `Failed swing (no sweep) ${mt.low.toFixed(2)}-${mt.high.toFixed(2)}`, mt.obIdx);
       }
       break;
     }
 
     case 'opening-gap': {
+      const barIntervalSec = Math.max(60, _tfMins * 60);
       for (let i = 1; i < bars.length; i++) {
         const dt = bars[i].time - bars[i - 1].time;
         const prevMin = getNyMinutesOfDay(bars[i - 1].time);
         const curMin = getNyMinutesOfDay(bars[i].time);
-        const isSettlement = (prevMin >= 16 * 60 + 45 && prevMin <= 17 * 60 + 15 && curMin >= 17 * 60 + 55 && curMin <= 18 * 60 + 15) || dt >= 2700;
+        const isSettlement = (prevMin >= 16 * 60 + 45 && prevMin <= 17 * 60 + 15 && curMin >= 17 * 60 + 55 && curMin <= 18 * 60 + 15) || dt >= Math.max(2700, barIntervalSec * 1.5);
         const gap = Math.abs(bars[i].open - bars[i - 1].close);
         if (isSettlement && gap >= 0.5) {
           const hi = Math.max(bars[i].open, bars[i - 1].close);
           const lo = Math.min(bars[i].open, bars[i - 1].close);
           const lbl = dt >= 40 * 3600 ? 'NWOG' : 'NDOG';
-          add(`og_${i}`, 'box', bars[i].open >= bars[i - 1].close ? 'bull' : 'bear', i - 1, i, hi, lo, (hi + lo) / 2, lbl, `${lbl} ${lo.toFixed(2)}-${hi.toFixed(2)} (CE ${((hi + lo) / 2).toFixed(2)})`);
+          add(`og_${bars[i].time}`, 'box', bars[i].open >= bars[i - 1].close ? 'bull' : 'bear', i - 1, i, hi, lo, (hi + lo) / 2, lbl, `${lbl} ${lo.toFixed(2)}-${hi.toFixed(2)} (CE ${((hi + lo) / 2).toFixed(2)})`);
         }
       }
       break;
@@ -1077,10 +1075,12 @@ export function detectPatternsForDrill(
       for (const f of fvgs) {
         const leg = fvgAnchorLeg(f, highs, lows, 15, 25, bars.length - 1);
         if (!leg) continue;
-        add(`dr_${f.dir[0]}_${leg.a.idx}`, 'fib', f.dir, leg.a.idx, leg.b.idx, leg.hi, leg.lo, (leg.hi + leg.lo) / 2, 'Dealing Range 50%', `Swing ${leg.lo.toFixed(2)}-${leg.hi.toFixed(2)} (50% EQ ${((leg.hi + leg.lo) / 2).toFixed(2)})`);
+        add(`dr_${f.dir[0]}_${bars[leg.a.idx].time}`, 'fib', f.dir, leg.a.idx, leg.b.idx, leg.hi, leg.lo, (leg.hi + leg.lo) / 2, 'Dealing Range 50%', `Swing ${leg.lo.toFixed(2)}-${leg.hi.toFixed(2)} (50% EQ ${((leg.hi + leg.lo) / 2).toFixed(2)})`);
       }
       const { hi, lo, hiIdx, loIdx } = rangeHiLo(bars);
-      add('dealing_range', 'fib', hiIdx >= loIdx ? 'bull' : 'bear', Math.min(loIdx, hiIdx), Math.max(loIdx, hiIdx), hi, lo, (hi + lo) / 2, 'Dealing Range 50%', `Swing ${lo.toFixed(2)}-${hi.toFixed(2)} (50% EQ ${((hi + lo) / 2).toFixed(2)})`);
+      const sIdx = Math.min(loIdx, hiIdx);
+      const eIdx = Math.max(loIdx, hiIdx);
+      add(`dealing_range_${bars[sIdx].time}_${bars[eIdx].time}`, 'fib', hiIdx >= loIdx ? 'bull' : 'bear', sIdx, eIdx, hi, lo, (hi + lo) / 2, 'Dealing Range 50%', `Swing ${lo.toFixed(2)}-${hi.toFixed(2)} (50% EQ ${((hi + lo) / 2).toFixed(2)})`);
       break;
     }
 
@@ -1093,12 +1093,14 @@ export function detectPatternsForDrill(
         const ote62 = isBull ? hi - span * 0.62 : lo + span * 0.62;
         const ote79 = isBull ? hi - span * 0.79 : lo + span * 0.79;
         if (bars.slice(b.idx + 1, Math.min(bars.length, b.idx + 24)).some((bar) => (isBull ? bar.low <= ote62 && bar.close >= lo : bar.high >= ote62 && bar.close <= hi))) {
-          add(`ote_${f.dir[0]}_${a.idx}`, 'fib', f.dir, a.idx, b.idx, hi, lo, isBull ? hi - span * 0.705 : lo + span * 0.705, isBull ? 'Bull OTE 0.705' : 'Bear OTE 0.705', `OTE 0.62–0.79 (${Math.min(ote62, ote79).toFixed(2)}–${Math.max(ote62, ote79).toFixed(2)})`);
+          add(`ote_${f.dir[0]}_${bars[a.idx].time}`, 'fib', f.dir, a.idx, b.idx, hi, lo, isBull ? hi - span * 0.705 : lo + span * 0.705, isBull ? 'Bull OTE 0.705' : 'Bear OTE 0.705', `OTE 0.62–0.79 (${Math.min(ote62, ote79).toFixed(2)}–${Math.max(ote62, ote79).toFixed(2)})`);
         }
       }
       if (!out.length) {
         const { hi, lo, hiIdx, loIdx } = rangeHiLo(bars);
-        add('ote_leg', 'fib', hiIdx >= loIdx ? 'bull' : 'bear', Math.min(loIdx, hiIdx), Math.max(loIdx, hiIdx), hi, lo, (hi + lo) / 2, 'OTE Range', `Swing ${lo.toFixed(2)}-${hi.toFixed(2)}`);
+        const sIdx = Math.min(loIdx, hiIdx);
+        const eIdx = Math.max(loIdx, hiIdx);
+        add(`ote_leg_${bars[sIdx].time}_${bars[eIdx].time}`, 'fib', hiIdx >= loIdx ? 'bull' : 'bear', sIdx, eIdx, hi, lo, (hi + lo) / 2, 'OTE Range', `Swing ${lo.toFixed(2)}-${hi.toFixed(2)}`);
       }
       break;
     }
@@ -1129,7 +1131,7 @@ export function detectPatternsForDrill(
       if (!out.length) {
         const end = Math.max(10, Math.floor(bars.length * 0.4));
         const { hi, lo } = rangeHiLo(bars, 0, end);
-        add('amd_base', 'box', 'neutral', 0, end - 1, hi, lo, (hi + lo) / 2, 'AMD Base', `Accumulation base ${lo.toFixed(2)}-${hi.toFixed(2)}`, 0);
+        add(`amd_base_${bars[0].time}`, 'box', 'neutral', 0, end - 1, hi, lo, (hi + lo) / 2, 'AMD Base', `Accumulation base ${lo.toFixed(2)}-${hi.toFixed(2)}`, 0);
       }
       break;
     }
@@ -1139,16 +1141,16 @@ export function detectPatternsForDrill(
         if (!isInLondonOrNyAm(getNyMinutesOfDay(bars[f.idx].time))) continue;
         const hasSweep = sweeps.some((s) => s.dir === f.dir && s.sweepIdx <= f.idx && s.sweepIdx >= Math.max(0, f.idx - 25));
         const hasShift = cisds.some((c) => c.dir === f.dir && c.breakIdx <= f.idx + 3 && c.breakIdx >= Math.max(0, f.idx - 12));
-        if (hasSweep && hasShift) add(`m22_${f.dir}_${f.idx}`, 'box', f.dir, f.idx - 1, f.idx + 1, f.high, f.low, f.ce, `2022 ${f.dir === 'bull' ? 'Bull' : 'Bear'} FVG`, `Sweep + MSS FVG ${f.low.toFixed(2)}-${f.high.toFixed(2)}`, f.idx);
+        if (hasSweep && hasShift) add(`m22_${f.dir}_${bars[f.idx].time}`, 'box', f.dir, f.idx - 1, f.idx + 1, f.high, f.low, f.ce, `2022 ${f.dir === 'bull' ? 'Bull' : 'Bear'} FVG`, `Sweep + MSS FVG ${f.low.toFixed(2)}-${f.high.toFixed(2)}`, f.idx);
       }
       break;
     }
 
     case 'am-silver-bullet': {
       for (const f of fvgs) {
-        if (!isInAnySilverBullet(getNyMinutesOfDay(bars[f.idx].time)) || f.high - f.low < 0.25) continue;
+        if (!isInAmSilverBullet(getNyMinutesOfDay(bars[f.idx].time)) || f.high - f.low < 0.25) continue;
         if (sweeps.some((s) => s.dir === f.dir && s.sweepIdx <= f.idx && s.sweepIdx >= Math.max(0, f.idx - 30))) {
-          add(`sb_${f.idx}`, 'box', f.dir, f.idx - 1, f.idx + 1, f.high, f.low, f.ce, 'Silver Bullet FVG', `Silver Bullet FVG ${f.low.toFixed(2)}-${f.high.toFixed(2)}`, f.idx);
+          add(`sb_${bars[f.idx].time}`, 'box', f.dir, f.idx - 1, f.idx + 1, f.high, f.low, f.ce, 'Silver Bullet FVG', `Silver Bullet FVG ${f.low.toFixed(2)}-${f.high.toFixed(2)}`, f.idx);
         }
       }
       break;
@@ -1160,7 +1162,7 @@ export function detectPatternsForDrill(
         if (matchFvg) {
           const hi = Math.min(br.high, matchFvg.high);
           const lo = Math.max(br.low, matchFvg.low);
-          add(`uni_${matchFvg.idx}`, 'box', matchFvg.dir, br.obIdx, matchFvg.idx + 1, hi, lo, (hi + lo) / 2, 'Unicorn Overlap', `Breaker + FVG overlap ${lo.toFixed(2)}-${hi.toFixed(2)}`, matchFvg.idx);
+          add(`uni_${bars[matchFvg.idx].time}`, 'box', matchFvg.dir, br.obIdx, matchFvg.idx + 1, hi, lo, (hi + lo) / 2, 'Unicorn Overlap', `Breaker + FVG overlap ${lo.toFixed(2)}-${hi.toFixed(2)}`, matchFvg.idx);
         }
       }
       break;
@@ -1171,8 +1173,8 @@ export function detectPatternsForDrill(
         if (!isInLondonOrNyAm(getNyMinutesOfDay(s.time))) continue;
         const oppCisd = cisds.find((c) => c.dir === s.dir && c.breakIdx >= s.sweepIdx && c.breakIdx <= s.sweepIdx + 14);
         if (oppCisd) {
-          const piv = bars[s.sweepIdx];
-          add(`judas_${s.sweepIdx}`, 'box', s.dir, s.sweepIdx, oppCisd.breakIdx, piv.high, piv.low, (piv.high + piv.low) / 2, 'Judas Reversal', `Judas sweep + CISD ${piv.low.toFixed(2)}-${piv.high.toFixed(2)}`, s.sweepIdx);
+          const { hi, lo } = rangeHiLo(bars, s.sweepIdx, oppCisd.breakIdx + 1);
+          add(`judas_${bars[s.sweepIdx].time}`, 'box', s.dir, s.sweepIdx, oppCisd.breakIdx, hi, lo, (hi + lo) / 2, 'Judas Reversal', `Judas sweep + CISD ${lo.toFixed(2)}-${hi.toFixed(2)}`, s.sweepIdx);
         }
       }
       break;
@@ -1183,8 +1185,9 @@ export function detectPatternsForDrill(
         const oppCisd = cisds.find((c) => c.dir === s.dir && c.breakIdx >= s.sweepIdx && c.breakIdx <= s.sweepIdx + 14);
         const oppFvg = fvgs.find((f) => f.dir === s.dir && f.idx >= s.sweepIdx && f.idx <= s.sweepIdx + 16);
         if (oppCisd && oppFvg) {
-          const piv = bars[s.sweepIdx];
-          add(`mmxm_${s.sweepIdx}`, 'box', s.dir, s.sweepIdx, oppFvg.idx + 1, piv.high, piv.low, (piv.high + piv.low) / 2, 'SMR Pivot', `SMR pivot ${piv.low.toFixed(2)}-${piv.high.toFixed(2)}`, s.sweepIdx);
+          const endIdx = Math.min(bars.length - 1, Math.max(oppCisd.breakIdx, oppFvg.idx + 1));
+          const { hi, lo } = rangeHiLo(bars, s.sweepIdx, endIdx + 1);
+          add(`mmxm_${bars[s.sweepIdx].time}`, 'box', s.dir, s.sweepIdx, endIdx, hi, lo, (hi + lo) / 2, 'SMR Pivot', `SMR pivot ${lo.toFixed(2)}-${hi.toFixed(2)}`, s.sweepIdx);
         }
       }
       break;
@@ -1198,11 +1201,76 @@ export function detectPatternsForDrill(
   return out;
 }
 
+export function findNoTradeTrapEpochs(
+  bars: readonly OhlcvBar[],
+  tfMins = 5,
+): number[] {
+  if (bars.length < 30) return [];
+  const winLen = 24;
+  const step = 12;
+  const spans: number[] = [];
+  const candidates: Array<{ idx: number; span: number; epoch: number }> = [];
+  for (let i = 0; i + winLen <= bars.length; i += step) {
+    const slice = bars.slice(i, i + winLen);
+    const { hi, lo } = rangeHiLo(slice);
+    const span = hi - lo;
+    spans.push(span);
+    candidates.push({ idx: i, span, epoch: slice[Math.floor(winLen / 2)].time });
+  }
+  if (!spans.length) return [];
+  const sortedSpans = [...spans].sort((a, b) => a - b);
+  const medianSpan = sortedSpans[Math.floor(sortedSpans.length * 0.45)];
+  const strictOut: number[] = [];
+  const fallbackOut: number[] = [];
+  let lastStrictIdx = -100;
+  let lastFallbackIdx = -100;
+  for (const c of candidates) {
+    if (c.span > medianSpan) continue;
+    const ctxStart = Math.max(0, c.idx - 12);
+    const ctxEnd = Math.min(bars.length, c.idx + winLen + 12);
+    const ctxSlice = bars.slice(ctxStart, ctxEnd);
+    const hasModel = detectPatternsForDrill('model-2022', ctxSlice, tfMins).length > 0;
+    if (hasModel) continue;
+    if (c.idx - lastFallbackIdx >= 48) {
+      fallbackOut.push(c.epoch);
+      lastFallbackIdx = c.idx;
+    }
+    const hasMss = detectPatternsForDrill('mss-choch', ctxSlice, tfMins).length > 0;
+    if (!hasMss && c.idx - lastStrictIdx >= 48) {
+      strictOut.push(c.epoch);
+      lastStrictIdx = c.idx;
+    }
+  }
+  return strictOut.length >= 2 ? strictOut : fallbackOut;
+}
+
+function getAllowedToolsForDrill(drillSlug: DrillSlug): {
+  tools: readonly DrawingObject['tool'][];
+  label: string;
+} {
+  switch (drillSlug) {
+    case 'swing-high-low':
+    case 'bos-close':
+    case 'mss-choch':
+    case 'cisd-delivery':
+    case 'sweep-vs-breakout':
+      return { tools: ['ray', 'hline'], label: 'Horizontal Ray [Alt+J] or Horizontal Line [Alt+H]' };
+    case 'eqh-eql':
+      return { tools: ['trend'], label: 'Trend Line [Alt+T]' };
+    case 'pd-array-matrix':
+    case 'ote-retracement':
+      return { tools: ['fib'], label: 'Fib Retracement [Alt+F]' };
+    default:
+      return { tools: ['rect', 'pdarray'], label: 'Rectangle / PD Array [Alt+R]' };
+  }
+}
+
 export function gradeUserDrawing(
   rawSlug: string,
   drawing: DrawingObject,
   detected: readonly DetectedPattern[],
   bars: readonly OhlcvBar[],
+  tfMins = 5,
 ): GradeFeedback {
   const drillSlug = resolveDrillSlug(rawSlug);
   const meta = getDrillMeta(drillSlug);
@@ -1210,7 +1278,7 @@ export function gradeUserDrawing(
   if (meta.isTrapDrill) {
     return {
       status: 'MISSING_PREREQUISITE',
-      reason: 'No valid setup exists on this consolidation slice. Use "No Trade - Sit on Hands" to pass.',
+      reason: 'No valid setup exists on this consolidation slice. Use "No Trade" to pass.',
     };
   }
 
@@ -1221,26 +1289,39 @@ export function gradeUserDrawing(
     };
   }
 
+  const allowed = getAllowedToolsForDrill(drillSlug);
+  if (!allowed.tools.includes(drawing.tool)) {
+    return {
+      status: 'WRONG_TOOL',
+      reason: `Wrong tool for ${meta.title}. Select ${allowed.label}.`,
+    };
+  }
+
   const pts = drawing.points;
   const userMinP = Math.min(...pts.map((p) => p.price));
   const userMaxP = Math.max(...pts.map((p) => p.price));
   const userMidP = (userMinP + userMaxP) / 2;
   const userMinE = Math.min(...pts.map((p) => p.epoch));
   const userMaxE = Math.max(...pts.map((p) => p.epoch));
+  const barIntervalSec = Math.max(60, tfMins * 60);
 
-  // Time-window guards
-  const startMin = getNyMinutesOfDay(userMinE);
+  // Time-window guards using midpoint (and 1-bar left grace for 3-candle FVGs)
+  const midEpoch = (userMinE + userMaxE) / 2;
+  const midMin = getNyMinutesOfDay(midEpoch);
+  const graceMin = getNyMinutesOfDay(userMinE + barIntervalSec);
+  const inSbWin = isInAmSilverBullet(midMin) || isInAmSilverBullet(graceMin);
+  const in2022Win = isInLondonOrNyAm(midMin) || isInLondonOrNyAm(graceMin);
   const winErr =
-    drillSlug === 'am-silver-bullet' && !isInAnySilverBullet(startMin)
-      ? 'Silver Bullet requires 10:00–11:00 ET (or 03:00–04:00 / 14:00–15:00 ET).'
-      : drillSlug === 'asia-range' && !isMinuteInRange(startMin, ASIA_WINDOW.startMin, ASIA_WINDOW.endMin)
+    drillSlug === 'am-silver-bullet' && !inSbWin
+      ? 'AM Silver Bullet requires 10:00–11:00 ET.'
+      : drillSlug === 'asia-range' && !isMinuteInRange(midMin, ASIA_WINDOW.startMin, ASIA_WINDOW.endMin)
         ? 'Asia Range spans 20:00–00:00 ET.'
-        : drillSlug === 'opening-range' && (startMin < 9 * 60 + 25 || startMin > 10 * 60 + 5)
+        : drillSlug === 'opening-range' && (midMin < 9 * 60 + 25 || midMin > 10 * 60 + 5)
           ? 'Opening Range spans 09:30–10:00 ET.'
-          : drillSlug === 'model-2022' && !isInLondonOrNyAm(startMin)
+          : drillSlug === 'model-2022' && !in2022Win
             ? 'ICT 2022 Model requires London (02:00–05:00) or NY AM (08:30–11:00 ET).'
             : '';
-  if (winErr) return { status: 'OUTSIDE_WINDOW', reason: `Placed at ${formatEpochInTz(userMinE, 'ET')} ET — ${winErr}` };
+  if (winErr) return { status: 'OUTSIDE_WINDOW', reason: `Placed at ${formatEpochInTz(midEpoch, 'ET')} ET — ${winErr}` };
 
   // Opposite-direction FVG diagnostic
   if (drillSlug === 'fvg-ce' || drillSlug === 'bearish-fvg-ce') {
@@ -1301,20 +1382,51 @@ export function gradeUserDrawing(
   }
 
   const atr = computeAtr14(bars);
-  const tfSec = bars.length >= 2 ? Math.max(60, bars[1].time - bars[0].time) : 300;
-  const barAnchorTolSec = tfSec * 3;
   const exactTol = Math.max(0.15 * atr, 0.75);
   const closeTol = Math.max(0.35 * atr, 2.0);
+  const isSessionBox = drillSlug === 'asia-range' || drillSlug === 'opening-range' || drillSlug === 'po3-amd';
 
-  let best: { pat: DetectedPattern; score: number; iou: number; dist: number; overshoot: number } | null = null;
+  if (drillSlug === 'eqh-eql') {
+    if (pts.length < 2) {
+      return { status: 'WRONG_TOOL', reason: 'Equal Highs / Lows requires a 2-point Trend Line [Alt+T] connecting both pivots.' };
+    }
+    const maxSlope = Math.max(closeTol * 1.8, atr * 0.65);
+    if (Math.abs(pts[0].price - pts[1].price) > maxSlope) {
+      return { status: 'MISSING_PREREQUISITE', reason: 'Line is too steep/diagonal — connect two horizontal Equal Highs or Equal Lows at nearly the same price.' };
+    }
+  }
+
+  if ((drillSlug === 'pd-array-matrix' || drillSlug === 'ote-retracement') && userMaxE - userMinE < barIntervalSec * 2) {
+    return { status: 'MISSING_PREREQUISITE', reason: 'Single-candle vertical Fib rejected — anchor across at least 2 bars from swing origin to swing extreme.' };
+  }
+
+  let best: { pat: DetectedPattern; score: number; iou: number; hIou: number; dist: number; overshoot: number; spanBarsErr: number; leftEdgeErrBars: number } | null = null;
 
   for (const pat of detected) {
-    const timeOk =
-      drawing.tool === 'hline' && drillSlug !== 'swing-high-low'
-        ? true
-        : drillSlug === 'swing-high-low'
-          ? Math.abs(userMinE - pat.startEpoch) <= tfSec * 2.5
-          : userMinE <= pat.endEpoch + barAnchorTolSec && userMaxE >= pat.startEpoch - barAnchorTolSec;
+    let timeOk = false;
+    if (drillSlug === 'swing-high-low') {
+      if (Math.abs(userMinE - pat.startEpoch) <= barIntervalSec * 0.5) {
+        const bar = bars[pat.startIndex];
+        const distToHigh = Math.abs(userMidP - bar.high);
+        const distToLow = Math.abs(userMidP - bar.low);
+        const polarityOk = pat.direction === 'bear' ? distToHigh <= distToLow + 0.25 : distToLow <= distToHigh + 0.25;
+        timeOk = polarityOk;
+      }
+    } else if (drillSlug === 'bos-close' || drillSlug === 'mss-choch' || drillSlug === 'cisd-delivery' || drillSlug === 'sweep-vs-breakout') {
+      timeOk = userMinE >= pat.startEpoch - barIntervalSec * 2 && userMinE <= pat.endEpoch + barIntervalSec * 2;
+    } else if (drillSlug === 'eqh-eql') {
+      const epTol = barIntervalSec * 3;
+      const p0Match = Math.abs(userMinE - pat.startEpoch) <= epTol && Math.abs(userMaxE - pat.endEpoch) <= epTol;
+      const p0PriceOk = Math.abs(pts[0].price - pat.price) <= closeTol * 1.5 && Math.abs(pts[1].price - pat.price) <= closeTol * 1.5;
+      timeOk = p0Match && p0PriceOk;
+    } else if (pat.kind === 'fib') {
+      const patSpanSec = Math.max(barIntervalSec * 4, pat.endEpoch - pat.startEpoch);
+      const epTol = Math.max(barIntervalSec * 6, patSpanSec * 0.45);
+      timeOk = Math.abs(userMinE - pat.startEpoch) <= epTol && Math.abs(userMaxE - pat.endEpoch) <= epTol;
+    } else {
+      const anchorTol = isSessionBox ? Math.max(barIntervalSec * 6, (pat.endEpoch - pat.startEpoch) * 0.75) : barIntervalSec * 5;
+      timeOk = userMinE <= pat.endEpoch + anchorTol && userMaxE >= pat.startEpoch - anchorTol;
+    }
     if (!timeOk) continue;
 
     if (pat.kind === 'box') {
@@ -1323,12 +1435,19 @@ export function gradeUserDrawing(
       const ov = Math.max(0, ovHigh - ovLow);
       const union = Math.max(0.25, Math.max(userMaxP, pat.high) - Math.min(userMinP, pat.low));
       const iou = ov / union;
+      const hOv = Math.max(0, Math.min(userMaxE, pat.endEpoch) - Math.max(userMinE, pat.startEpoch));
+      const hUnion = Math.max(barIntervalSec, Math.max(userMaxE, pat.endEpoch) - Math.min(userMinE, pat.startEpoch));
+      const hIou = hOv / hUnion;
       const targetHeight = Math.max(0.25, pat.high - pat.low);
       const userHeight = Math.max(0.25, userMaxP - userMinP);
       const overshoot = Math.max(0, (userHeight - targetHeight) / targetHeight);
+      const userSpanBars = (userMaxE - userMinE) / barIntervalSec;
+      const patSpanBars = Math.max(2, (pat.endEpoch - pat.startEpoch) / barIntervalSec);
+      const spanBarsErr = userSpanBars - patSpanBars;
+      const leftEdgeErrBars = Math.abs(userMinE - pat.startEpoch) / barIntervalSec;
       const dist = Math.abs(userMidP - pat.price);
-      const score = iou * 100 - dist * 0.05;
-      if (!best || score > best.score) best = { pat, score, iou, dist, overshoot };
+      const score = iou * 100 + hIou * 25 - dist * 0.05;
+      if (!best || score > best.score) best = { pat, score, iou, hIou, dist, overshoot, spanBarsErr, leftEdgeErrBars };
     } else if (pat.kind === 'fib') {
       const ov = Math.max(0, Math.min(userMaxP, pat.high) - Math.max(userMinP, pat.low));
       const union = Math.max(0.25, Math.max(userMaxP, pat.high) - Math.min(userMinP, pat.low));
@@ -1337,11 +1456,11 @@ export function gradeUserDrawing(
       const patSpan = Math.max(1, pat.high - pat.low);
       const spanDiffRatio = Math.abs((userMaxP - userMinP) - patSpan) / patSpan;
       const score = iou * 100 - midErr * 0.05;
-      if (!best || score > best.score) best = { pat, score, iou, dist: midErr, overshoot: spanDiffRatio };
+      if (!best || score > best.score) best = { pat, score, iou, hIou: 1, dist: midErr, overshoot: spanDiffRatio, spanBarsErr: 0, leftEdgeErrBars: 0 };
     } else {
       const dist = Math.abs(userMidP - pat.price);
       const score = -dist;
-      if (!best || score > best.score) best = { pat, score, iou: 0, dist, overshoot: 0 };
+      if (!best || score > best.score) best = { pat, score, iou: 0, hIou: 1, dist, overshoot: 0, spanBarsErr: 0, leftEdgeErrBars: 0 };
     }
   }
 
@@ -1350,12 +1469,12 @@ export function gradeUserDrawing(
       status: 'MISSING_PREREQUISITE',
       reason:
         drillSlug === 'swing-high-low'
-          ? 'No 3-bar Swing High/Low at that candle — center wick must be strictly higher than both neighbors (High) or lower than both neighbors (Low).'
+          ? 'No 3-bar Swing High/Low at that candle/wick — click the exact center swing candle high (Swing High) or low (Swing Low).'
           : `No qualifying ${meta.title} at that candle/price. Use "1 Example" or X-Ray [X] to inspect.`,
     };
   }
 
-  const { pat, iou, dist, overshoot } = best;
+  const { pat, iou, hIou, dist, overshoot, spanBarsErr, leftEdgeErrBars } = best;
 
   const makeSnap = (p: DetectedPattern) => ({
     startEpoch: p.startEpoch,
@@ -1366,7 +1485,37 @@ export function gradeUserDrawing(
   });
 
   if (pat.kind === 'box') {
-    if (iou >= 0.65 && overshoot <= 0.2) {
+    if (isSessionBox) {
+      if (iou >= 0.65 && overshoot <= 0.2 && hIou >= 0.55) {
+        return {
+          status: 'EXACT_MATCH',
+          matchedId: pat.id,
+          reason: `✓ Valid ${meta.title} · ${pat.detail} (${formatEpochInTz(pat.startEpoch, 'ET')} ET)`,
+        };
+      }
+      if (iou >= 0.45 && hIou >= 0.25) {
+        return {
+          status: 'CLOSE_EDGES',
+          matchedId: pat.id,
+          reason: hIou < 0.55 ? 'Align left and right box edges strictly to the session time window.' : 'Tighten top and bottom edges to the session High and Low.',
+          snapTarget: makeSnap(pat),
+        };
+      }
+      return {
+        status: 'MISSING_PREREQUISITE',
+        reason: 'Box time span does not match the required session window.',
+      };
+    }
+
+    const userSpanBars = (userMaxE - userMinE) / barIntervalSec;
+    const patSpanBars = Math.max(2, (pat.endEpoch - pat.startEpoch) / barIntervalSec);
+    if (userSpanBars > 45) {
+      return {
+        status: 'MISSING_PREREQUISITE',
+        reason: 'Box is far too wide horizontally — frame only the specific pattern candles.',
+      };
+    }
+    if (iou >= 0.65 && overshoot <= 0.2 && leftEdgeErrBars <= 3 && userSpanBars <= Math.max(patSpanBars + 20, 28)) {
       return {
         status: 'EXACT_MATCH',
         matchedId: pat.id,
@@ -1375,11 +1524,15 @@ export function gradeUserDrawing(
     }
     if (iou >= 0.25) {
       const edgeHint =
-        userMaxP > pat.high + 0.5 && userMinP < pat.low - 0.5
-          ? 'Tighten both top and bottom edges to the exact inner wicks.'
-          : userMaxP > pat.high + 0.5
-            ? 'Right leg, but tighten the top edge down to the exact wick boundary.'
-            : 'Right leg, but align the bottom edge to the exact wick boundary.';
+        userSpanBars > Math.max(patSpanBars + 20, 28) || spanBarsErr > 20
+          ? 'Box extends too far right — tighten horizontal edges around the pattern.'
+          : leftEdgeErrBars > 3
+            ? 'Align the left edge closer to the pattern origin candle.'
+            : userMaxP > pat.high + 0.5 && userMinP < pat.low - 0.5
+              ? 'Tighten both top and bottom edges to the exact inner wicks.'
+              : userMaxP > pat.high + 0.5
+                ? 'Right leg, but tighten the top edge down to the exact wick boundary.'
+                : 'Right leg, but align the bottom edge to the exact wick boundary.';
       return { status: 'CLOSE_EDGES', matchedId: pat.id, reason: edgeHint, snapTarget: makeSnap(pat) };
     }
   } else if (pat.kind === 'fib') {
@@ -1408,7 +1561,7 @@ export function gradeUserDrawing(
 
   return {
     status: 'MISSING_PREREQUISITE',
-    reason: `No qualifying ${meta.title} target at that price. Use "Show 1 Example" or check the Lesson Guide.`,
+    reason: `No qualifying ${meta.title} target at that price. Use "1 Example" or check the Lesson Guide.`,
   };
 }
 
@@ -1433,7 +1586,7 @@ export function evaluateDrawingOnChart(
   drawing: DrawingObject,
   fullBars: readonly OhlcvBar[],
   tfMins = 5,
-  visibleRange?: { startIndex: number; endIndex: number } | null,
+  _visibleRange?: { startIndex: number; endIndex: number } | null,
 ): GradeFeedback {
   const drillSlug = resolveDrillSlug(rawSlug);
   const meta = getDrillMeta(drillSlug);
@@ -1451,27 +1604,20 @@ export function evaluateDrawingOnChart(
     };
   }
 
-  let localBars: readonly OhlcvBar[];
-  if (drawing.tool === 'hline' && drillSlug !== 'swing-high-low' && visibleRange) {
-    const sliceStart = Math.max(0, visibleRange.startIndex - 30);
-    const sliceEnd = Math.min(fullBars.length, visibleRange.endIndex + 15);
-    localBars = fullBars.slice(sliceStart, sliceEnd);
-  } else {
-    const minE = Math.min(...drawing.points.map((p) => p.epoch));
-    const maxE = Math.max(...drawing.points.map((p) => p.epoch));
-    const startBarIdx = lowerBoundEpoch(fullBars, minE);
-    const endBarIdx = lowerBoundEpoch(fullBars, maxE);
-    const sliceStart = Math.max(0, startBarIdx - 120);
-    const sliceEnd = Math.min(fullBars.length, endBarIdx + 120);
-    localBars = fullBars.slice(sliceStart, sliceEnd);
-  }
+  const minE = Math.min(...drawing.points.map((p) => p.epoch));
+  const maxE = Math.max(...drawing.points.map((p) => p.epoch));
+  const startBarIdx = lowerBoundEpoch(fullBars, minE);
+  const endBarIdx = lowerBoundEpoch(fullBars, maxE);
+  const sliceStart = Math.max(0, startBarIdx - 120);
+  const sliceEnd = Math.min(fullBars.length, endBarIdx + 120);
+  const localBars = fullBars.slice(sliceStart, sliceEnd);
 
   if (meta.isTrapDrill) {
-    return gradeUserDrawing(drillSlug, drawing, [], localBars);
+    return gradeUserDrawing(drillSlug, drawing, [], localBars, tfMins);
   }
 
   const localDetected = detectPatternsForDrill(drillSlug, localBars, tfMins);
-  return gradeUserDrawing(drillSlug, drawing, localDetected, localBars);
+  return gradeUserDrawing(drillSlug, drawing, localDetected, localBars, tfMins);
 }
 
 export function buildXrayOverlays(
@@ -1481,11 +1627,18 @@ export function buildXrayOverlays(
   visibleStartEpoch: number,
   visibleEndEpoch: number,
 ): { overlays: ChartOverlay[]; caught: number; total: number } {
-  let visible = detected.filter(
+  const allVisible = detected.filter(
     (p) => p.endEpoch >= visibleStartEpoch && p.startEpoch <= visibleEndEpoch,
   );
+  let visible = allVisible;
   if (resolveDrillSlug(drillSlug) === 'pd-array-matrix' && visible.length > 4) {
     visible = [...visible].sort((a, b) => b.high - b.low - (a.high - a.low)).slice(0, 4);
+  } else if (visible.length > 12) {
+    const caughtItems = visible.filter((p) => caughtIds.has(p.id));
+    const uncaughtItems = visible.filter((p) => !caughtIds.has(p.id));
+    const step = Math.max(1, Math.ceil(uncaughtItems.length / Math.max(1, 12 - caughtItems.length)));
+    const sampled = uncaughtItems.filter((_, i) => i % step === 0).slice(0, Math.max(0, 12 - caughtItems.length));
+    visible = [...caughtItems, ...sampled];
   }
   const overlays: ChartOverlay[] = visible.map((p) => {
     const isCaught = caughtIds.has(p.id);

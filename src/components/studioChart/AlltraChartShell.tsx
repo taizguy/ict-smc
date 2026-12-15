@@ -51,6 +51,7 @@ import {
   type OhlcvBar,
 } from '../../data/marketData/ndx100Store';
 import { formatEpochInTz, type DisplayTimezone } from '../../data/marketData/sessionWindows';
+import { useTranslation } from '../../i18n/TranslationProvider';
 import { CanvasChartEngine } from './CanvasChartEngine';
 import {
   SMC_PRESETS,
@@ -94,7 +95,7 @@ const TOOL_GROUPS: readonly ToolGroup[] = [
       { id: 'trend', label: 'Trend Line', icon: TrendingUp, shortcut: 'Alt+T' },
       { id: 'arrow', label: 'Arrow', icon: ArrowUpRight },
       { id: 'extline', label: 'Extended Line', icon: MoveRight },
-      { id: 'ray', label: 'Horizontal Ray', icon: GitCommitHorizontal },
+      { id: 'ray', label: 'Horizontal Ray', icon: GitCommitHorizontal, shortcut: 'Alt+J' },
       { id: 'hline', label: 'Horizontal Line', icon: Minus, shortcut: 'Alt+H' },
       { id: 'vline', label: 'Vertical Line', icon: SlidersHorizontal, shortcut: 'Alt+V' },
       { id: 'crossline', label: 'Cross Line', icon: Plus },
@@ -185,7 +186,11 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   canvasContextMenuItems,
   onVisibleRangeChange,
   focusEpoch,
+  recommendedTool,
 }) => {
+  const { locale } = useTranslation();
+  const ur = locale === 'ur';
+  const T = (en: string, u: string) => (ur ? u : en);
   const stageRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<CanvasChartEngine | null>(null);
   const prevBarsMetaRef = useRef<{ length: number; lastTime: number }>({ length: 0, lastTime: 0 });
@@ -239,7 +244,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   const [hideDrawings, setHideDrawings] = useState(defaultHideDrawings);
   const [lockDrawings, setLockDrawings] = useState(false);
 
-  const [favorites, setFavorites] = useState<DrawingToolId[]>(['trend', 'hline', 'rect', 'fib', 'longpos']);
+  const [favorites, setFavorites] = useState<DrawingToolId[]>(['trend', 'ray', 'hline', 'rect', 'fib', 'longpos']);
   const [showFavoritesBar, setShowFavoritesBar] = useState(true);
   const [favPos, setFavPos] = useState({ left: 14, bottom: 34 });
   const [objPos, setObjPos] = useState({ left: 120, top: 46 });
@@ -414,6 +419,21 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   }, [selectBarCutMode]);
 
   useEffect(() => {
+    setHoverBar(null);
+    setClickedCandle(null);
+  }, [activeBars, tf]);
+
+  useEffect(() => {
+    if (!recommendedTool) return;
+    setActiveTool(recommendedTool);
+    engineRef.current?.setTool(recommendedTool);
+    const matchingGroup = TOOL_GROUPS.find((g) => g.tools.some((t) => t.id === recommendedTool));
+    if (matchingGroup) {
+      setGroupLastTool((prev) => ({ ...prev, [matchingGroup.id]: recommendedTool }));
+    }
+  }, [recommendedTool]);
+
+  useEffect(() => {
     if (controlledDrawings) {
       setDrawings(controlledDrawings);
       engineRef.current?.setDrawings(controlledDrawings, false);
@@ -422,16 +442,17 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
 
   // Close popovers on outside click
   useEffect(() => {
-    if (!openMenu && !contextMenu) return;
+    if (!openMenu && !contextMenu && !openFlyout) return;
     const onDocDown = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target?.closest('.studio-portal-popover,[data-popover-trigger="true"]')) return;
+      if (target?.closest('.studio-portal-popover,[data-popover-trigger="true"],[data-flyout-trigger="true"]')) return;
       setOpenMenu(null);
       setContextMenu(null);
+      setOpenFlyout(null);
     };
     window.addEventListener('mousedown', onDocDown);
     return () => window.removeEventListener('mousedown', onDocDown);
-  }, [openMenu, contextMenu]);
+  }, [openMenu, contextMenu, openFlyout]);
 
   // Global keyboard shortcuts
   useEffect(() => {
@@ -466,6 +487,9 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
         setHideDrawings((v) => !v);
       } else if (e.altKey && e.key.toLowerCase() === 't') {
         selectTool('trend', 'lines');
+      } else if (e.altKey && e.key.toLowerCase() === 'j') {
+        e.preventDefault();
+        selectTool('ray', 'lines');
       } else if (e.altKey && e.key.toLowerCase() === 'h') {
         selectTool('hline', 'lines');
       } else if (e.altKey && e.key.toLowerCase() === 'r') {
@@ -583,12 +607,12 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
             <span className="studio-brand-dot" aria-hidden="true" />
             LearnSMC Studio
           </span>
-          <div className="studio-mode-tabs" role="group" aria-label="Studio workspace mode">
+          <div className="studio-mode-tabs" role="group" aria-label={T('Studio workspace mode', 'اسٹوڈیو ورک اسپیس موڈ')}>
             {(
               [
-                ['chartlab', 'Chart Lab'],
-                ['delivery', 'ICT Delivery Suite'],
-                ['backtest', 'Backtest Lab'],
+                ['chartlab', T('Chart Lab', 'چارٹ لیب')],
+                ['delivery', T('ICT Delivery Suite', 'ICT ڈیلیوری سوٹ')],
+                ['backtest', T('Backtest Lab', 'بیک ٹیسٹ لیب')],
               ] as Array<[StudioMode, string]>
             ).map(([mId, label]) => (
               <button
@@ -608,7 +632,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
         <div className="studio-header-right">
           <span className="studio-saved-badge">
             <Check size={12} aria-hidden="true" />
-            {savedLabel}
+            {ur ? 'محفوظ' : savedLabel}
           </span>
           {guideContent && (
             <button
@@ -647,9 +671,9 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
             data-popover-trigger="true"
             className={`studio-icon-btn${openMenu?.kind === 'style' ? ' is-active' : ''}`}
             onClick={(e) => toggleMenu('style', e.currentTarget)}
-            title="Chart Style"
+            title={T('Chart Style', 'چارٹ اسٹائل')}
           >
-            Candles <ChevronDown size={12} />
+            {T('Candles', 'کینڈلز')} <ChevronDown size={12} />
           </button>
 
           <button
@@ -659,7 +683,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
             onClick={(e) => toggleMenu('ind', e.currentTarget)}
           >
             <Activity size={14} aria-hidden="true" />
-            Indicators
+            {T('Indicators', 'انڈیکیٹرز')}
           </button>
 
           <span className="chart-toolbar-sep" />
@@ -720,7 +744,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
             {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
           </button>
           <button type="button" className="studio-btn" onClick={() => engineRef.current?.fitContent()}>
-            Fit
+            {T('Fit', 'فِٹ')}
           </button>
         </div>
       </div>
@@ -748,25 +772,48 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
             const currentDef = ALL_TOOLS_MAP.get(currentId) ?? group.tools[0];
             const IconComp = currentDef.icon;
             const isGroupActive = group.tools.some((t) => t.id === activeTool);
+            const isFlyoutOpen = openFlyout?.id === group.id;
+            const toggleGroupFlyout = (el: HTMLElement) => {
+              const r = el.getBoundingClientRect();
+              setOpenFlyout((cur) =>
+                cur?.id === group.id
+                  ? null
+                  : { id: group.id, rect: { top: r.top, left: r.left, right: r.right, bottom: r.bottom } },
+              );
+            };
             return (
               <div
                 key={group.id}
                 className="tool-rail-item"
-                data-flyout-open={openFlyout?.id === group.id ? 'true' : undefined}
-                onMouseEnter={(e) => {
-                  const r = e.currentTarget.getBoundingClientRect();
-                  setOpenFlyout({ id: group.id, rect: { top: r.top, left: r.left, right: r.right, bottom: r.bottom } });
-                }}
-                onMouseLeave={() => setOpenFlyout((cur) => (cur?.id === group.id ? null : cur))}
+                data-flyout-open={isFlyoutOpen ? 'true' : undefined}
               >
                 <button
                   type="button"
+                  data-flyout-trigger="true"
                   className="tool-rail-btn"
                   aria-pressed={isGroupActive}
-                  title={`${currentDef.label}${currentDef.shortcut ? ` (${currentDef.shortcut})` : ''}`}
-                  onClick={() => selectTool(currentId, group.id)}
+                  title={isFlyoutOpen ? undefined : `${currentDef.label}${currentDef.shortcut ? ` (${currentDef.shortcut})` : ''}`}
+                  onClick={(e) => {
+                    if (isGroupActive) {
+                      toggleGroupFlyout(e.currentTarget.parentElement ?? e.currentTarget);
+                    } else {
+                      selectTool(currentId, group.id);
+                    }
+                  }}
                 >
                   <IconComp size={16} />
+                </button>
+                <button
+                  type="button"
+                  data-flyout-trigger="true"
+                  className="tool-rail-caret-btn"
+                  aria-label={`More ${group.label} tools`}
+                  aria-expanded={isFlyoutOpen}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleGroupFlyout(e.currentTarget.parentElement ?? e.currentTarget);
+                  }}
+                >
                   <ChevronRight size={9} className="tool-rail-caret" />
                 </button>
               </div>
@@ -1182,8 +1229,6 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
             <div
               className="studio-portal-popover"
               style={{ left: pos.left, top: pos.top, minWidth: 205 }}
-              onMouseEnter={() => setOpenFlyout(openFlyout)}
-              onMouseLeave={() => setOpenFlyout(null)}
             >
               {grp.tools.map((t) => {
                 const TIcon = t.icon;
@@ -1564,16 +1609,17 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
         showShortcuts &&
         createPortal(
           <div className="studio-modal-backdrop" onClick={() => setShowShortcuts(false)}>
-            <div className="studio-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="studio-modal" role="dialog" aria-modal="true" aria-label="Keyboard Shortcuts" onClick={(e) => e.stopPropagation()}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
                 <strong>Keyboard Shortcuts</strong>
-                <button type="button" className="studio-icon-btn" onClick={() => setShowShortcuts(false)}>
+                <button type="button" className="studio-icon-btn" aria-label="Close shortcuts" onClick={() => setShowShortcuts(false)}>
                   <X size={15} />
                 </button>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '6px 12px', fontSize: 12.5 }}>
                 <span>Cursor / Cancel Drawing</span><kbd className="studio-num">Esc</kbd>
                 <span>Trend Line / Horizontal Line</span><kbd className="studio-num">Alt+T / Alt+H</kbd>
+                <span>Horizontal Ray</span><kbd className="studio-num">Alt+J</kbd>
                 <span>Rectangle / Fib Retracement</span><kbd className="studio-num">Alt+R / Alt+F</kbd>
                 <span>Long / Short Position</span><kbd className="studio-num">Alt+L / Alt+S</kbd>
                 <span>Temporary Magnet Snap</span><kbd className="studio-num">Hold Shift</kbd>

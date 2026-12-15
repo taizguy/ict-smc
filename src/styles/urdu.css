@@ -1,11 +1,4 @@
 /* Scope Urdu typography; charts, numbers and diagrams keep their native coordinate direction. */
-@font-face {
-  font-family: "Noto Naskh Arabic";
-  src: url('/fonts/noto-naskh-arabic.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-}
 html:lang(ur) {
   --font-urdu: "Noto Naskh Arabic", "Urdu Typesetting", "Noto Nastaliq Urdu", Tahoma, sans-serif;
   --md-ref-typeface-brand: var(--font-urdu);

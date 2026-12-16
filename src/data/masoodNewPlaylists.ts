@@ -620,7 +620,7 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         shortSummary: 'The mathematical and mental benefits of extreme selectivity. Why trading less leads directly to earning more.',
         keyTakeaways: [
           'Quality vastly outperforms quantity: 3 A+ trades per week at 1:3 R:R yields +6R to +9R net gain.',
-          'Trading 5 times a day guarantees broker commissions, spread drag, and mental exhaustion.',
+          'Trading 5 times a day increases broker commissions, spread drag, and mental exhaustion.',
           'Institutional trading desks place small numbers of high-conviction orders.'
         ],
         coreRules: [
@@ -893,7 +893,7 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         youtubeId: 'IGx6vNe0ajk',
         playlistType: 'syndicate',
         shortSummary: 'Professional position management: taking 50% off at +2R, moving stop to breakeven, and letting the runner hit the macro target.',
-        keyTakeaways: ['Locking in profits guarantees a green day and eliminates trade stress.'],
+        keyTakeaways: ['Locking in profits protects realized gains and helps reduce trade stress.'],
         coreRules: ['Move stop to breakeven only after the first structural high/low is cleared.'],
         tradingChecklist: ['Partial take profit executed at 2R? Stop loss trailed to BE?'],
         commonMistakes: ['Moving stop to breakeven too early and getting wick-stopped before the real expansion.'],
@@ -984,7 +984,7 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         youtubeId: 'O1oxAnOcycA',
         playlistType: 'syndicate',
         shortSummary: 'Mastering execution order types to eliminate slippage and ensure maximum reward-to-risk geometry.',
-        keyTakeaways: ['Limit orders at FVG consequent encroachment guarantee optimal fill price.'],
+        keyTakeaways: ['Limit orders at FVG consequent encroachment aim for a defined fill price, though fills are not guaranteed.'],
         coreRules: ['Never use market orders during active expansions.'],
         tradingChecklist: ['Limit order placed inside the FVG?'],
         commonMistakes: ['Using market orders and suffering 5-10 handles of slippage.'],
@@ -1089,8 +1089,8 @@ export const masoodAdditionalPlaylists: MasoodPlaylist[] = [
         youtubeId: 'XsZw06IeyNY',
         playlistType: 'syndicate',
         shortSummary: 'Seamlessly aligning weekly candle expectation, daily candle PO3, 15-minute structural range, and 1-minute precision entry.',
-        keyTakeaways: ['Fractality is the holy grail: the 1-minute candle repeats the same institutional delivery as the weekly candle.'],
-        coreRules: ['If the weekly candle is expanding, daily candles will print standard PO3 Judas swings.'],
+        keyTakeaways: ['Fractality is a core concept traders study: 1-minute price action can mirror the same delivery structure seen on the weekly candle.'],
+        coreRules: ['When the weekly candle is expanding, daily candles often form PO3 Judas swings before continuing in the weekly direction.'],
         tradingChecklist: ['Weekly profile bullish/bearish? Daily bias aligned? 1M entry confirmed?'],
         commonMistakes: ['Looking at 1-minute charts without checking daily candle direction.'],
         practicalExercise: 'Map a single trade from Weekly chart down to 1-Minute chart in your trade log.'

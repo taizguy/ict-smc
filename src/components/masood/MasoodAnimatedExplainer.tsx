@@ -436,7 +436,7 @@ export const MasoodAnimatedExplainer: React.FC<MasoodAnimatedExplainerProps> = (
               <div className="p-4 rounded-2xl bg-amber-50/40 border border-amber-500/40">
                 <h4 className="font-bold text-amber-700 flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 text-amber-700" />
-                  How to Avoid 100% of Losses in Seek & Destroy
+                  How to Avoid Unnecessary Losses in Seek & Destroy
                 </h4>
                 <p className="text-xs text-ink-secondary mt-2 leading-relaxed">
                   "When the market whips above the morning high, triggers breakout buyers, instantly crashes through the morning low to stop them out, and then bounces right back to the midpoint—this is a <strong className="text-ink">Seek and Destroy Profile</strong>. It happens before NFP or FOMC. Close your laptop immediately."
@@ -591,7 +591,7 @@ export const MasoodAnimatedExplainer: React.FC<MasoodAnimatedExplainerProps> = (
               </div>
               <div className="p-3.5 rounded-xl bg-emerald-50/40 border border-emerald-500/40 text-xs">
                 <span className="text-emerald-700 font-bold">Scout Sniper Entry:</span>
-                <p className="text-ink-secondary mt-1">Wait for the Smart Money Reversal. Enter on the <strong className="text-ink">first re-accumulation FVG</strong> on the Buy-Side curve. Your target is 100% the Original Consolidation high.</p>
+                <p className="text-ink-secondary mt-1">Wait for the Smart Money Reversal. Enter on the <strong className="text-ink">first re-accumulation FVG</strong> on the Buy-Side curve, with the Original Consolidation high as the primary liquidity objective.</p>
               </div>
             </div>
           </div>

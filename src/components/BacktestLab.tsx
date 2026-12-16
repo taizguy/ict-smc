@@ -32,11 +32,13 @@ export function BacktestLab({ initialStrategySlug }: BacktestLabProps) {
             <BacktestLabWorkspace initialPresetSlug={initialStrategySlug} />
           </Suspense>
         ) : (
-          <div className="pv2-loading">
-            {ur
-              ? 'انٹرایکٹو NQ=F بیک ٹیسٹ لیب JavaScript کے ساتھ لوڈ ہوتی ہے۔'
-              : 'Interactive NQ=F Backtest Lab & Visual Rule Builder activates when JavaScript runs.'}
-          </div>
+          <noscript>
+            <div className="pv2-loading">
+              {ur
+                ? 'انٹرایکٹو NQ=F بیک ٹیسٹ لیب JavaScript کے ساتھ لوڈ ہوتی ہے۔'
+                : 'Interactive NQ=F Backtest Lab & Visual Rule Builder activates when JavaScript runs.'}
+            </div>
+          </noscript>
         )}
       </section>
     </div>

@@ -150,8 +150,8 @@ assert.ok(!/<meta[^>]+content="[^"]*(?:nosnippet|max-snippet:0)/.test(homeHtml))
 for (const p of ['about', 'contact']) {
   const html = fs.readFileSync(path.join(dist, p, 'index.html'), 'utf8');
   assert.ok(html.includes('tel:+923424009627'));
-  assert.ok(html.includes('Gullistan Villas near Pasrur bypass'));
-  assert.ok(html.includes('mailto:itsmuhammadumerijaz@gmail.com'));
+  assert.ok(html.includes('Daska, Pakistan'));
+  assert.ok(html.includes('mailto:learnsmc.xyz@gmail.com'));
 }
 assert.ok(/<table\b/.test(fs.readFileSync(path.join(dist, 'tools/compare/index.html'), 'utf8')));
 for (const name of ['llms.txt', 'llms-full.txt']) {

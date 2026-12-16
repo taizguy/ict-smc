@@ -1,7 +1,6 @@
 export const authorContact = {
-  email: 'itsmuhammadumerijaz@gmail.com',
+  email: 'learnsmc.xyz@gmail.com',
   telephone: '+923424009627',
-  streetAddress: 'Gullistan Villas near Pasrur bypass',
   addressLocality: 'Daska',
   addressCountry: 'PK',
 };
@@ -20,7 +19,7 @@ export const lessonAuthor = {
   name: 'Umer',
   url: 'https://learnsmc.xyz/about/',
   // Personal profiles confirmed by the publisher; these do not identify the organization.
-  sameAs: ['https://github.com/taizguy', 'https://x.com/ChiefAnt_'],
+  sameAs: ['https://www.facebook.com/groups/993711323464091', 'https://x.com/ChiefAnt_'],
 };
 
 export const financialDisclaimer = 'For education only, not personal investment advice or a recommendation to buy or sell. Trading forex, futures, CFDs and other leveraged products can result in substantial losses, including losses beyond your deposit where applicable. Examples and simulations do not predict future results. Test ideas in a demo account, consider your circumstances and seek qualified advice when needed.';

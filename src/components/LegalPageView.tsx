@@ -1,6 +1,7 @@
 import { TERMS_SECTIONS, ABOUT_GUIDANCE, CONTACT_GUIDANCE, publisherPageRevision } from '../data/publisherPageCopy';
 import { authorContact, lessonAuthor, authorProfileRevision } from '../utils/publisher';
 import { chapterCount, lectureCount } from '../utils/catalogCounts';
+import { tryOpenGoogleCmp } from '../utils/consent';
 import { useTranslation } from '../i18n/TranslationProvider';
 import React, { useState, useEffect } from 'react';
 import {
@@ -79,7 +80,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
     }
     setContactError(null);
     const body = `Name: ${name}\nReply email: ${email}\n\n${message}`;
-    window.location.href = `mailto:itsmuhammadumerijaz@gmail.com?subject=${encodeURIComponent(contactForm.subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:learnsmc.xyz@gmail.com?subject=${encodeURIComponent(contactForm.subject)}&body=${encodeURIComponent(body)}`;
     setContactSubmitted(true);
   };
 
@@ -87,7 +88,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
     { id: 'disclaimer', label: 'Financial risk disclosure', icon: <ShieldAlert className="w-4 h-4 text-amber-700" /> },
     { id: 'privacy', label: 'Privacy Policy & Cookies', icon: <Lock className="w-4 h-4 text-teal" /> },
     { id: 'terms', label: 'Terms of Service', icon: <FileText className="w-4 h-4 text-violet" /> },
-    { id: 'about', label: 'About & Editorial Team', icon: <Building className="w-4 h-4 text-ink" /> },
+    { id: 'about', label: 'About LearnSMC', icon: <Building className="w-4 h-4 text-ink" /> },
     { id: 'contact', label: 'Contact & Support', icon: <Mail className="w-4 h-4 text-teal" /> },
     { id: 'adsense', label: 'AdSense & ads.txt', icon: <CheckCircle2 className="w-4 h-4 text-positive" /> }
   ];
@@ -199,7 +200,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
             <div className="space-y-4">
               <h3 className="text-base font-bold text-ink">3. Zero Predatory Affiliate Practices</h3>
               <p>
-                LearnSMC does not promote unregulated offshore brokers, paid signal rooms, guaranteed win-rate robots, or predatory multi-tier affiliate programs. All {chapterCount} textbook chapters and {lectureCount} Abdullah Masood masterclasses are 100% free and open to all students worldwide.
+                LearnSMC does not promote unregulated offshore brokers, paid signal rooms, guaranteed win-rate robots, or predatory multi-tier affiliate programs. All {chapterCount} textbook chapters and {lectureCount} Abdullah Masood lecture study notes are free and open to all students worldwide.
               </p>
             </div>
           </section>
@@ -217,7 +218,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
                 Privacy Policy, Cookie Disclosures &amp; Data Rights
               </h2>
               <p className="text-xs text-ink-muted mt-1">
-                Privacy, browser storage and third-party advertising
+                Last updated: December 2026 · Privacy, browser storage and third-party services
               </p>
             </header>
 
@@ -228,20 +229,23 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
               </p>
             </div>
 
-            <div className="bg-surface-raised border border-ink/[0.08] rounded-xl p-5 space-y-3">
+            <div id="advertising-choices" className="bg-surface-raised border border-ink/[0.08] rounded-xl p-5 space-y-3">
               <h3 className="text-sm font-bold text-teal flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-teal" />
-                Google AdSense &amp; Third-Party Cookie Disclosures
+                Google AdSense, Third-Party Cookies &amp; Consent Management
               </h3>
               <p className="text-xs text-ink-secondary leading-relaxed">
-                As required by Google Publisher Policies and Google AdSense terms:
+                We use Google AdSense (Publisher ID: ca-pub-6985025314302607) and Google&apos;s certified Consent Management Platform (Funding Choices / IAB TCF) to display advertising and manage regional consent choices:
               </p>
               <ul className="text-xs text-ink-secondary space-y-2 list-disc pl-5">
                 <li>
-                  Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites on the internet.
+                  Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites on the Internet.
                 </li>
                 <li>
-                  Google's use of advertising cookies enables it and its partners to serve ads to your visitors based on their visit to this site and/or other sites on the Internet.
+                  Google&apos;s use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.
+                </li>
+                <li>
+                  Visitors in the European Economic Area (EEA), the United Kingdom, and Switzerland can choose between personalized or non-personalized advertising and can review or revoke consent at any time using the Privacy &amp; Cookie Settings control in the footer or the button below.
                 </li>
                 <li>
                   Users may opt out of personalized advertising by visiting{' '}
@@ -255,7 +259,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
                   </a>.
                 </li>
                 <li>
-                  Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting{' '}
+                  Alternatively, you can opt out of a third-party vendor&apos;s use of cookies for personalized advertising by visiting{' '}
                   <a
                     href="https://thenai.org/how-to-opt-out/"
                     target="_blank"
@@ -266,17 +270,38 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
                   </a>.
                 </li>
               </ul>
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => { tryOpenGoogleCmp(); }}
+                  className="btn-predikt-secondary text-xs py-2 px-3"
+                >
+                  Manage Privacy &amp; Cookie Settings
+                </button>
+              </div>
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-base font-bold text-ink">2. Browser LocalStorage &amp; Non-Tracking Preferences</h3>
+              <h3 className="text-base font-bold text-ink">2. Third-Party Infrastructure, Analytics &amp; YouTube</h3>
+              <ul className="list-disc pl-5 space-y-2 text-xs text-ink-secondary">
+                <li>
+                  <strong className="text-ink">Cloudflare:</strong> LearnSMC is delivered through Cloudflare&apos;s edge network for content delivery, security, and DDoS protection, which processes standard request logs (such as IP address, user-agent, and timestamp). We also use privacy-focused, cookieless Cloudflare Web Analytics to measure aggregate page traffic without cross-site tracking.
+                </li>
+                <li>
+                  <strong className="text-ink">YouTube:</strong> Study notes include outbound links and optional click-to-load video players for original lectures on YouTube. Clicking a YouTube link or loading a video connects your browser to YouTube/Google under YouTube&apos;s own privacy policy.
+                </li>
+              </ul>
+            </div>
+
+            <div className="space-y-4">
+              <h3 className="text-base font-bold text-ink">3. Browser LocalStorage &amp; On-Device Preferences</h3>
               <p>
                 LearnSMC uses client-side browser <code className="text-teal font-sans tabular-nums text-xs bg-ink/[0.05] px-1.5 py-0.5 rounded">localStorage</code> solely to preserve:
               </p>
               <ul className="list-disc pl-5 space-y-1.5 text-xs text-ink-secondary">
                 <li>Your lesson bookmarking and chapter completion status.</li>
                 <li>Your trading journal records and drafts, practice quiz answers and results, and study checklists.</li>
-                <li>Your Cookie Consent preference response.</li>
+                <li>Your display theme preference (light, dark, or system).</li>
               </ul>
               <p className="text-xs text-ink-secondary">
                 This data stays strictly on your device. We do not transmit or store your personal notes or progress records on remote marketing databases.
@@ -284,13 +309,13 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-base font-bold text-ink">3. Your Rights Under GDPR (EEA) and CCPA (California)</h3>
+              <h3 className="text-base font-bold text-ink">4. Your Regional Privacy Rights (EEA, UK, Switzerland &amp; California)</h3>
               <p>
-                Under the European General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA), you have the right to request access to any data collected, request deletion, or restrict processing. LearnSMC collects minimal server logs (standard IP, user-agent, and requested page timestamp) strictly for security and denial-of-service prevention.
+                Under the European General Data Protection Regulation (GDPR), the United Kingdom GDPR (UK GDPR), the Swiss Federal Act on Data Protection (FADP), and the California Consumer Privacy Act / California Privacy Rights Act (CCPA/CPRA), you have the right to request access to personal data, request deletion, restrict or object to processing, and withdraw advertising consent at any time without affecting access to educational content.
               </p>
               <p>
-                To exercise any privacy inquiries or request data removal, email our privacy team directly at{' '}
-                <a href="mailto:itsmuhammadumerijaz@gmail.com" className="text-teal underline">itsmuhammadumerijaz@gmail.com</a>.
+                To revoke advertising consent, use the Privacy &amp; Cookie Settings link in the footer. To exercise any privacy inquiry or data request, email the publisher directly at{' '}
+                <a href="mailto:learnsmc.xyz@gmail.com" className="text-teal underline">learnsmc.xyz@gmail.com</a>.
               </p>
             </div>
           </section>
@@ -321,11 +346,11 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
           <section id="author" className="space-y-6 text-sm leading-relaxed">
             <h2 className="text-2xl font-semibold">About LearnSMC and its author</h2>
             <p>Umer writes and maintains the written lessons and study notes on LearnSMC. This is an independent educational project for studying ICT and Smart Money Concepts.</p>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">{lessonAuthor.sameAs.map((url, index) => <li key={url}><a className="underline" href={url} rel="me">{index === 0 ? 'GitHub: taizguy' : 'X: @ChiefAnt_'}</a></li>)}</ul>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">{lessonAuthor.sameAs.map((url, index) => <li key={url}><a className="underline" href={url} target="_blank" rel="noopener noreferrer">{index === 0 ? 'Facebook Group' : 'X: @ChiefAnt_'}</a></li>)}</ul>
             <address className="not-italic break-words">
               <p><a className="underline" href={`mailto:${authorContact.email}`}>{authorContact.email}</a></p>
               <p><a className="underline" href={`tel:${authorContact.telephone}`}>{authorContact.telephone}</a></p>
-              <p>{authorContact.streetAddress}, Daska, Pakistan</p>
+              <p>Daska, Pakistan</p>
             </address>
             <h3 className="text-xl font-semibold">How to use this project</h3>
             {ABOUT_GUIDANCE.map(text => <p key={text}>{text}</p>)}
@@ -366,8 +391,8 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
                   <div className="space-y-2 text-xs">
                     <div>
                       <span className="text-ink-muted font-sans tabular-nums block">Primary Support &amp; Inquiries:</span>
-                      <a href="mailto:itsmuhammadumerijaz@gmail.com" className="text-teal font-sans tabular-nums hover:underline">
-                        itsmuhammadumerijaz@gmail.com
+                      <a href="mailto:learnsmc.xyz@gmail.com" className="text-teal font-sans tabular-nums hover:underline">
+                        learnsmc.xyz@gmail.com
                       </a>
                     </div>
                   </div>
@@ -375,7 +400,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
 
                 <div className="bg-surface-raised border border-ink/[0.08] rounded-xl p-5 space-y-2 text-xs text-ink-secondary">
                   <h4 className="font-bold text-ink text-sm">Publisher contact</h4>
-                  <address className="not-italic"><p>Umer</p><p><a className="underline" href={`tel:${authorContact.telephone}`}>{authorContact.telephone}</a></p><p>{authorContact.streetAddress}, Daska, Pakistan</p></address>
+                  <address className="not-italic"><p>Umer</p><p><a className="underline" href={`tel:${authorContact.telephone}`}>{authorContact.telephone}</a></p><p>Daska, Pakistan</p></address>
                   <p>Umer maintains this independent project. Responses depend on availability.</p>
                   <p>Inquiries regarding chart interpretations, typo corrections, or technical bug reports are prioritized.</p>
                 </div>

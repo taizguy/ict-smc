@@ -40,17 +40,19 @@ export function PracticeLoopPage({ tool }: { tool: Exclude<PracticeTool, 'chartl
   const renderWorkspace = () => {
     if (!mounted) {
       return (
-        <div className="pv2-loading">
-          {tool === 'delivery'
-            ? T(
-                'Interactive ICT Delivery Suite terminal (Daily Bias, NY Killzone & Macro Clock, 09:30 OR & Judas Extensions, OTE & Position Sizer) activates when JavaScript runs.',
-                'انٹرایکٹو ICT ڈیلیوری سوئٹ ٹرمینل JavaScript کے ساتھ لوڈ ہوتا ہے۔',
-              )
-            : T(
-                'Interactive NQ=F Backtest Lab & Execution Simulator activates when JavaScript runs.',
-                'انٹرایکٹو NQ=F بیک ٹیسٹ لیب JavaScript کے ساتھ لوڈ ہوتی ہے۔',
-              )}
-        </div>
+        <noscript>
+          <div className="pv2-loading">
+            {tool === 'delivery'
+              ? T(
+                  'Interactive ICT Delivery Suite terminal (Daily Bias, NY Killzone & Macro Clock, 09:30 OR & Judas Extensions, OTE & Position Sizer) activates when JavaScript runs.',
+                  'انٹرایکٹو ICT ڈیلیوری سوئٹ ٹرمینل JavaScript کے ساتھ لوڈ ہوتا ہے۔',
+                )
+              : T(
+                  'Interactive NQ=F Backtest Lab & Execution Simulator activates when JavaScript runs.',
+                  'انٹرایکٹو NQ=F بیک ٹیسٹ لیب JavaScript کے ساتھ لوڈ ہوتی ہے۔',
+                )}
+          </div>
+        </noscript>
       );
     }
 

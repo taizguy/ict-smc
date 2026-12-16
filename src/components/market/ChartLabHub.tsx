@@ -91,8 +91,12 @@ export function ChartLabHub(){
   </div>
  )}
  {!mounted && (
-  <div id="practice-workspace" className="pv2-loading" style={{ marginBottom: 24 }}>
-   {T('Interactive Chart Lab terminal (24 ICT & SMC drills across 4 tracks on NQ=F) activates when JavaScript runs.','انٹرایکٹو چارٹ لیب ٹرمینل (NQ=F پر 4 ٹریکس میں 24 ICT اور SMC مشقیں) JavaScript کے ساتھ لوڈ ہوتا ہے۔')}
+  <div id="practice-workspace" style={{ marginBottom: 24 }}>
+   <noscript>
+    <div className="pv2-loading">
+     {T('Interactive Chart Lab terminal (24 ICT & SMC drills across 4 tracks on NQ=F) activates when JavaScript runs.','انٹرایکٹو چارٹ لیب ٹرمینل (NQ=F پر 4 ٹریکس میں 24 ICT اور SMC مشقیں) JavaScript کے ساتھ لوڈ ہوتا ہے۔')}
+    </div>
+   </noscript>
   </div>
  )}
  <aside className="chartlab-beginner"><div><h2>{T('New to these concepts? Build the foundations first.','یہ تصورات نئے ہیں؟ پہلے بنیادیں سمجھیں۔')}</h2><p>{T('Learn candle prices, FVG boundaries and the difference between observing a sweep and predicting a reversal.','کینڈل کی قیمتیں، FVG کی حدیں اور سویپ دیکھنے اور ریورسل کی پیش گوئی کرنے کا فرق سمجھیں۔')}</p></div><a href={href('/curriculum/market-foundations/')}>{T('Open Market Foundations','مارکیٹ کی بنیادیں پڑھیں')}<ArrowRight size={17} aria-hidden="true"/></a></aside>

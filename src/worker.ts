@@ -20,7 +20,7 @@ interface Env {
 }
 
 const SECURITY_CSP =
-  "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests; img-src 'self' data: https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com https://pagead2.googlesyndication.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com";
+  "object-src 'none'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests; default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https:;";
 
 function applySecurityHeaders(headers: Headers, isHtml: boolean): void {
   headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');

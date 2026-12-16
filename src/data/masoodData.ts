@@ -283,7 +283,7 @@ const basePlaylists: MasoodPlaylist[] = [
     title: "2) Advanced Trading Guide (SMC-ICT)",
     subtitle: 'Institutional Market Making, Volatility Cycles, Seek & Destroy & Algorithmic Execution',
     badge: 'Advanced SMC Protocol',
-    description: 'The advanced master series by Trader Abdullah Masood. Discover why US Stock Indices outshine Forex and Crypto, how to predict daily candle OHLC with 100% mechanical accuracy, how to avoid consolidation traps after big moves, master Average Daily Range (ADR) and Inside Day profiling, understand why retail support/resistance and supply/demand fail, execute the 3-phase FOMC news strategy, read 1-minute algorithmic order flow, navigate Seek & Destroy chop profiles, distinguish High Resistance from Low Resistance Liquidity Runs, and trade the live P/D Array Matrix.',
+    description: 'The advanced master series by Trader Abdullah Masood. Discover why US Stock Indices differ from Forex and Crypto, how to analyze daily candle OHLC structure, how to avoid consolidation traps after big moves, master Average Daily Range (ADR) and Inside Day profiling, understand why retail support/resistance and supply/demand often fail, study the 3-phase FOMC news framework, read 1-minute order flow, navigate Seek & Destroy chop profiles, distinguish High Resistance from Low Resistance Liquidity Runs, and study the live P/D Array Matrix.',
     targetAudience: 'Intermediate and advanced traders who know the basics but struggle with consistency, over-trading in chop, getting whipsawed by news, or understanding why their order blocks fail.',
     prerequisites: ["Completion of Beginner's Trading Guide", 'Solid understanding of OHLC and Fair Value Gaps', 'Commitment to strict risk management'],
     lecturesCount: 23,
@@ -322,7 +322,7 @@ const basePlaylists: MasoodPlaylist[] = [
       {
         id: 'masood-adv-2',
         lectureNumber: 2,
-        title: 'LEC 2: How I Predicted the Daily Candle with 100% Accuracy: The 4 Daily Phases',
+        title: 'LEC 2: Daily Candle OHLC Structure: The 4 Daily Phases',
         youtubeId: 'Bh7PoCpFuVg',
         playlistType: 'advanced',
         shortSummary: 'Decoding the institutional Daily Candle profile: Open, Judas Swing Low/High, Expansion Run, and Cash Close using the ICT Power of 3 (PO3) algorithm.',
@@ -505,7 +505,7 @@ const basePlaylists: MasoodPlaylist[] = [
       {
         id: 'masood-adv-8',
         lectureNumber: 8,
-        title: 'LEC 8: FOMC News Trading Strategy: How to Predict the FOMC with 100% Accuracy (Parts 1, 2, 3)',
+        title: 'LEC 8: FOMC News Trading Strategy: 3-Phase Liquidity Framework (Parts 1, 2, 3)',
         youtubeId: 'mV4wqIgHNW8',
         playlistType: 'advanced',
         shortSummary: 'The definitive 3-phase institutional roadmap for trading Federal Reserve FOMC interest rate announcements and Chairman Jerome Powell press conferences.',
@@ -630,7 +630,7 @@ const basePlaylists: MasoodPlaylist[] = [
       {
         id: 'masood-adv-13',
         lectureNumber: 13,
-        title: 'LEC 13: Live Trading US100 with 100% Accuracy: Complete Execution Breakdown',
+        title: 'LEC 13: Live US100 Chart Study: Complete Execution Breakdown',
         youtubeId: 'iCnnmcIHjXE',
         playlistType: 'advanced',
         shortSummary: 'Real-time live execution breakdown on NASDAQ (US100): pre-market level marking, waiting for the 09:30 cash open sweep, entering at the 1M FVG, and executing partial profits.',
@@ -754,7 +754,7 @@ const basePlaylists: MasoodPlaylist[] = [
       {
         id: 'masood-adv-17',
         lectureNumber: 17,
-        title: 'LEC 17: Learn How I Predicted the Seek-and-Destroy Day Live with 100% Accuracy',
+        title: 'LEC 17: Identifying the Seek-and-Destroy Day Profile Live',
         youtubeId: 'OObNYp-Xq9I',
         playlistType: 'advanced',
         shortSummary: 'Live case study dissecting how Abdullah Masood warned his community ahead of time about an impending Seek & Destroy day, saving students thousands in capital.',
@@ -1105,12 +1105,12 @@ const basePlaylists: MasoodPlaylist[] = [
       {
         id: 'masood-db-9',
         lectureNumber: 9,
-        title: 'LEC 9: How to Trade with 100% Accuracy? ICT SMC Master Risk & Execution Guidelines',
+        title: 'LEC 9: Rule-Based Execution? ICT SMC Master Risk & Execution Guidelines',
         youtubeId: 'bun7bn2tdzE',
         playlistType: 'daily_bias',
-        shortSummary: 'The institutional definition of "100% Accuracy": zero deviation from trading rules, complete emotional detachment, and disciplined risk execution.',
+        shortSummary: 'The institutional definition of process accuracy: consistent adherence to trading rules, emotional discipline, and structured risk execution.',
         keyTakeaways: [
-          'In professional trading, "100% Accuracy" does not mean you never have a losing trade; it means your PROCESS is 100% accurate and error-free.',
+          'In professional trading, process accuracy does not mean you never have a losing trade; it means your PROCESS follows your rules without emotional deviation.',
           'A losing trade that followed every single rule of your plan is a SUCCESSFUL trade.',
           'A winning trade that broke rules, over-leveraged, or had no stop loss is a CATASTROPHIC FAILURE that will eventually blow your account.',
           'Long-term profitability is the mathematical result of: Edge x Risk Management x Emotional Discipline.'
@@ -1128,7 +1128,7 @@ const basePlaylists: MasoodPlaylist[] = [
         commonMistakes: [
           'Equating making money with trading well (reinforcing bad gambling habits).',
           'Feeling devastated after a standard 1% loss that followed all rules.',
-          'Searching for a "holy grail" that never has a loss.'
+          'Searching for an infallible system that never has a loss.'
         ],
         practicalExercise: 'Track your next 10 trades purely on "Execution Score" (0 to 10 points per trade based on rule compliance). Aim for a 10/10 execution score regardless of whether individual trades win or lose.',
         practitionerNote: "Grading my sessions on rule compliance instead of daily PnL on NAS100 and XAUUSDT was the single hardest mental shift I had to make, yet it stabilized my equity curve immediately. When I take a clean 1 percent stop-out where the Daily Bias, liquidity sweep, Fair Value Gap entry, and structural stop placement all matched my written plan, I log it as a 10/10 execution and move on calmly. Conversely, a lucky +3R win achieved by entering late without a stop loss or sizing twice my limit gets logged as a serious discipline violation because that exact habit eventually wipes out weeks of steady gains. A trading process breaks down—and becomes invalid for live capital—the moment I notice two consecutive sessions of impulsive clicks, widened stops, or unlogged trades, which triggers an immediate return to bar-replay simulation. The execution trap traders fall into is judging bad habits as good simply because a random market bounce bailed out an undisciplined entry."
@@ -1353,13 +1353,13 @@ const basePlaylists: MasoodPlaylist[] = [
       {
         id: 'masood-db-18',
         lectureNumber: 18,
-        title: 'LEC 18: Learn How to Predict the Market with 100% Accuracy: Advanced Order Flow Confluence',
+        title: 'LEC 18: Reading Market Narrative: Advanced Order Flow Confluence',
         youtubeId: 'OR2VwN3pp9M',
         playlistType: 'daily_bias',
         shortSummary: 'Synthesizing time, price, and institutional order book imbalances into a predictive confluence engine that anticipates upcoming 15-minute and 1-hour candles.',
         keyTakeaways: [
           'Market prediction is the mathematical intersection of Time (Macro Windows), Price (PD Arrays & Liquidity Pools), and Narrative (Daily Bias & Economic Catalyst).',
-          'When Time + Price + Narrative achieve 100% unanimous agreement, market direction becomes almost completely deterministic.',
+          'When Time + Price + Narrative align across multiple timeframes, traders look for higher-probability directional setups while still managing invalidation risk.',
           'Monitor the speed of quotation (pace of tape): rapid displacement through resistance proves institutions are aggressively filling buy orders.'
         ],
         coreRules: [
@@ -1413,7 +1413,7 @@ const basePlaylists: MasoodPlaylist[] = [
       {
         id: 'masood-db-20',
         lectureNumber: 20,
-        title: 'LEC 20: Learn ICT Scout Sniper Precision Trading: 100% Accuracy & Asymmetric Risk:Reward',
+        title: 'LEC 20: ICT Scout Sniper Precision Trading: Structured Risk:Reward',
         youtubeId: 'dQh0AS7-EFY',
         playlistType: 'daily_bias',
         shortSummary: 'The Scout Sniper protocol: executing with pinpoint accuracy, tight sub-10 point drawdowns, and scaling out at 1:3 to 1:10 asymmetric risk-to-reward ratios.',

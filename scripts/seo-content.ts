@@ -280,9 +280,7 @@ export function prepareRoutes(routes: RouteMeta[]) {
     r.heading = masoodLectureTopic(lec);
     r.description = `${lec.shortSummary} Study notes, practice exercise and the original Abdullah Masood video.`;
     r.bodyHtml = renderToStaticMarkup(createElement(MasoodLecturePage,{lecture:lec}));
-    if (lec.playlistType === 'syndicate' && masoodLectureWordCount(lec) < 350) {
-      r.isNoindex = true;
-    }
+    r.isNoindex = true;
     r.schemaJson = {
       '@type': 'LearningResource', name: masoodLectureTopic(lec), description: lec.shortSummary,
       url: r.canonical, learningResourceType: 'Study notes', author: lessonAuthor, publisher,
@@ -316,14 +314,14 @@ export function prepareRoutes(routes: RouteMeta[]) {
     r.bodyHtml += entries.map(c => section(selected ? 'Definitions and study conditions' : c.title, `<div style="overflow-x:auto"><table><caption>${escape(c.title)}: definitions and study conditions</caption><thead><tr><th scope="col">Feature</th><th scope="col">${escape(c.conceptA.name)}</th><th scope="col">${escape(c.conceptB.name)}</th></tr></thead><tbody><tr><th scope="row">Definition</th><td>${escape(c.conceptA.summary)}</td><td>${escape(c.conceptB.summary)}</td></tr><tr><th scope="row">Study condition</th><td>${escape(c.conceptA.idealCondition)}</td><td>${escape(c.conceptB.idealCondition)}</td></tr></tbody></table></div><p>${escape(c.commonConfusion)}</p>`)).join('');
   }
   const contact = routes.find(r => r.canonical.endsWith('/contact/'))!;
-  const contactHtml = `<address><p>${escape(lessonAuthor.name)}</p><p><a href="mailto:${escape(authorContact.email)}">${escape(authorContact.email)}</a></p><p><a href="tel:${escape(authorContact.telephone)}">${escape(authorContact.telephone)}</a></p><p>${escape(authorContact.streetAddress)}, Daska, Pakistan</p></address>`;
+  const contactHtml = `<address><p>${escape(lessonAuthor.name)}</p><p><a href="mailto:${escape(authorContact.email)}">${escape(authorContact.email)}</a></p><p><a href="tel:${escape(authorContact.telephone)}">${escape(authorContact.telephone)}</a></p><p>Daska, Pakistan</p></address>`;
   contact.bodyHtml = section('Contact the author and publisher', contactHtml);
   contact.bodyHtml += section('How to report an issue', '<p>For a lesson correction, include the full page URL, the passage in question and any supporting source. For a technical problem, include the URL, browser name and the steps that produced the issue. Do not send account passwords, trading account details or private financial records.</p>') +
     section('Copyright and source inquiries', '<p>If you own material referenced by this site, identify the work and the page where it appears so the publisher can review the request. Video links lead to third-party services; this site does not host those videos.</p>');
   const privacy = routes.find(r => r.canonical.endsWith('/privacy/'))!;
-  privacy.bodyHtml += section('Advertising choices', '<p>Optional advertising does not load until you allow it in Privacy choices. You can withdraw that choice using the same control. If advertising is enabled, Google and its partners may use cookies and process device information. Regional consent messages, where required, are provided through the configured advertising consent service.</p><p><a href="https://policies.google.com/technologies/ads">How Google uses advertising information</a>. Embedded videos connect to YouTube only when loaded.</p>');
+  privacy.bodyHtml += section('Advertising choices', '<p>Google AdSense and Google\'s certified Consent Management Platform manage regional consent for visitors in the EEA, United Kingdom, and Switzerland. You can review or withdraw your consent at any time using Privacy &amp; Cookie Settings in the footer.</p><p><a href="https://policies.google.com/technologies/ads">How Google uses advertising information</a>. Embedded YouTube videos and outbound video links connect to YouTube only when clicked or loaded.</p>');
   const about = routes.find(r => r.canonical.endsWith('/about/'))!;
-  about.bodyHtml = `<section id="author"><h2>Author and publisher</h2><p>Umer writes and maintains the LearnSMC lessons and study notes. LearnSMC is an independent educational project. Linked third-party videos retain their original authorship.</p><ul>${lessonAuthor.sameAs.map((url, index) => `<li><a href="${escape(url)}" rel="me">${index === 0 ? 'GitHub: taizguy' : 'X: @ChiefAnt_'}</a></li>`).join('')}</ul></section>` +
+  about.bodyHtml = `<section id="author"><h2>Author and publisher</h2><p>Umer writes and maintains the LearnSMC lessons and study notes. LearnSMC is an independent educational project. Linked third-party videos retain their original authorship.</p><ul>${lessonAuthor.sameAs.map((url, index) => `<li><a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${index === 0 ? 'Facebook Group' : 'X: @ChiefAnt_'}</a></li>`).join('')}</ul></section>` +
     `<section id="editorial-policy"><h2>Editorial policy</h2>` + '<p>These pages explain trading frameworks for study. Framework claims and simulated examples are not proof of profitable outcomes. Test assumptions independently and check the original video sources. Named expert or peer review is not claimed.</p>' + '</section>' +
     section('Corrections and contact', `<p>${link('/contact/', 'Send a correction, source reference or copyright inquiry')}.</p>`) + notice;
   about.bodyHtml += section('Publisher contact', contactHtml);

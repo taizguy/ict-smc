@@ -30,6 +30,6 @@ export function LanguageSwitcher({path:providedPath}:{path?:string}={}) {
   return <nav aria-label={t('Choose language')} className="language-switcher language-toggle" data-language={destination} dir="ltr">
     <span className="language-toggle-thumb" aria-hidden="true"/>
     <a onClick={event=>switchLanguage(event,'en')} href={localizedHref(path, 'en')} hrefLang="en" lang="en" translate="no" aria-label="English" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
-    <a onClick={event=>switchLanguage(event,'ur')} href={localizedHref(urFallback ?? path, 'ur')} title={isEnglishOnlyHistory(pathname)?'Urdu articles — this series is currently in English':undefined} hrefLang="ur" lang="ur" translate="no" style={{ fontFamily: "'Noto Naskh Arabic', 'Urdu Typesetting', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, Arial, sans-serif", letterSpacing: 0 }} aria-current={locale === 'ur' ? 'page' : undefined}>اردو</a>
+    <a onClick={event=>switchLanguage(event,'ur')} href={localizedHref(urFallback ?? path, 'ur')} title={isEnglishOnlyHistory(pathname)?'Urdu articles — this series is currently in English':undefined} hrefLang="ur" lang="ur" translate="no" style={{ fontFamily: "'Noto Naskh Arabic', 'Noto Sans Arabic', 'Urdu Typesetting', 'Noto Nastaliq Urdu', 'Geeza Pro', 'DejaVu Sans', 'Segoe UI', Tahoma, Arial, sans-serif", letterSpacing: 0, fontWeight: 500, fontStyle: 'normal' }} aria-current={locale === 'ur' ? 'page' : undefined}>اردو</a>
   </nav>;
 }

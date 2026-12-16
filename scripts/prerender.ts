@@ -579,28 +579,41 @@ const legalPages: RouteMeta[] = [
     url: 'https://learnsmc.xyz/privacy/',
     outputPath: 'privacy/index.html',
     title: 'Privacy Policy & Google AdSense Cookie Disclosures | LearnSMC',
-    description: 'Read how LearnSMC handles browser storage, optional advertising, cookies and privacy choices, and how to contact the publisher.',
+    description: 'Read how LearnSMC handles browser storage, Google AdSense cookies, Cloudflare analytics, YouTube links, regional privacy rights, and publisher contact.',
     canonical: 'https://learnsmc.xyz/privacy/',
     heading: 'Privacy Policy & Cookie Usage',
-    subheading: 'Transparent data practices compliant with GDPR, UK Data Protection Act, CCPA, and Google AdSense publisher standards.',
+    subheading: 'Last updated: December 2026 · Transparent data practices for EEA (GDPR), UK (UK GDPR), Switzerland (FADP), California (CCPA/CPRA), and Google AdSense.',
     badge: 'User Privacy & Data Protection',
     bodyHtml: `
       <section style="margin-bottom: 2rem;">
-        <h2 style="font-size: 1.4rem; color: #121c32; margin-bottom: 0.75rem;">1. Data Collection & Usage</h2>
+        <h2 style="font-size: 1.4rem; color: #121c32; margin-bottom: 0.75rem;">1. Data Collection &amp; Browser Storage</h2>
         <p style="line-height: 1.7; color: #435b50; margin-bottom: 1rem;">
-          LearnSMC does not sell, rent, or lease personal customer data to any third party.
-          When you use our open educational resources, your study progress, bookmarks, journal notes, and simulation data are stored locally in your browser via HTML5 LocalStorage, ensuring complete privacy.
+          LearnSMC does not sell, rent, or lease personal data to any third party.
+          When you use our open educational resources, your study progress, bookmarks, journal notes, simulation data, and display theme preference are stored locally in your browser via HTML5 LocalStorage, remaining strictly on your device.
+        </p>
+      </section>
+      <section id="advertising-choices" style="margin-bottom: 2rem;">
+        <h2 style="font-size: 1.4rem; color: #121c32; margin-bottom: 0.75rem;">2. Google AdSense, Third-Party Cookies &amp; Consent Management</h2>
+        <p style="line-height: 1.7; color: #435b50; margin-bottom: 1rem;">
+          We use Google AdSense (Publisher ID: ca-pub-6985025314302607) and Google's certified Consent Management Platform (Funding Choices / IAB TCF) to display advertising and manage regional consent choices.
+          Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites on the Internet.
+          Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.
+        </p>
+        <p style="line-height: 1.7; color: #435b50;">
+          Visitors in the EEA, United Kingdom, and Switzerland can choose personalized or non-personalized ads and review or revoke consent at any time via Privacy &amp; Cookie Settings in the footer. Users may also opt out of personalized advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style="color: #23796d;">Google Ads Settings</a> or the <a href="https://thenai.org/how-to-opt-out/" target="_blank" rel="noopener noreferrer" style="color: #23796d;">Network Advertising Initiative opt-out guide</a>.
         </p>
       </section>
       <section style="margin-bottom: 2rem;">
-        <h2 style="font-size: 1.4rem; color: #121c32; margin-bottom: 0.75rem;">2. Google AdSense & Third-Party Cookies</h2>
+        <h2 style="font-size: 1.4rem; color: #121c32; margin-bottom: 0.75rem;">3. Third-Party Infrastructure, Analytics &amp; YouTube</h2>
         <p style="line-height: 1.7; color: #435b50; margin-bottom: 1rem;">
-          We use Google AdSense (Publisher ID: ca-pub-6985025314302607) to serve contextual educational advertisements.
-          Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.
-          Google's use of advertising cookies enables it and its partners to serve ads to users based on their visits to LearnSMC and/or other sites on the Internet.
+          LearnSMC uses Cloudflare for content delivery, security and DDoS protection (processing standard edge request logs), and privacy-focused, cookieless Cloudflare Web Analytics.
+          Study notes include outbound links and optional click-to-load video players for original lectures on YouTube; clicking a YouTube link or loading a video connects your browser to YouTube/Google under YouTube's privacy policy.
         </p>
+      </section>
+      <section style="margin-bottom: 2rem;">
+        <h2 style="font-size: 1.4rem; color: #121c32; margin-bottom: 0.75rem;">4. Regional Privacy Rights &amp; Publisher Contact</h2>
         <p style="line-height: 1.7; color: #435b50;">
-          Users may opt out of personalized advertising by visiting Google Ad Settings (<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style="color: #23796d;">https://adssettings.google.com</a>) or via the Network Advertising Initiative opt-out page (<a href="https://optout.networkadvertising.org" target="_blank" rel="noopener noreferrer" style="color: #23796d;">https://optout.networkadvertising.org</a>).
+          Under GDPR (EEA), UK GDPR (United Kingdom), FADP (Switzerland), and CCPA/CPRA (California), you may request access to, correction of, or deletion of personal data, or revoke advertising consent via Privacy &amp; Cookie Settings in the footer. To exercise your rights, email the publisher at <a href="mailto:learnsmc.xyz@gmail.com" style="color: #23796d;">learnsmc.xyz@gmail.com</a>.
         </p>
       </section>
     `
@@ -645,7 +658,7 @@ const legalPages: RouteMeta[] = [
           For educational questions, technical bugs, peer-review contributions, or copyright inquiries, reach us at:
         </p>
         <div style="background: rgba(34,59,53,0.04); border: 1px solid rgba(34,59,53,0.08); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem;">
-          <p style="margin: 0 0 0.5rem 0; font-family: monospace; font-size: 1rem; color: #23796d;">support@learnsmc.xyz</p>
+          <p style="margin: 0 0 0.5rem 0; font-family: monospace; font-size: 1rem; color: #23796d;">learnsmc.xyz@gmail.com</p>
           <p style="margin: 0; font-size: 0.85rem; color: #4f5d75;">Average response turnaround: 24 to 48 business hours.</p>
         </div>
       </section>

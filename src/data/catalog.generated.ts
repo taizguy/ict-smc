@@ -3574,7 +3574,7 @@ export const lectureCatalog = [
   },
   {
     "id": "masood-adv-2",
-    "title": "LEC 2: How I Predicted the Daily Candle with 100% Accuracy: The 4 Daily Phases",
+    "title": "LEC 2: Daily Candle OHLC Structure: The 4 Daily Phases",
     "lectureNumber": 2,
     "playlistType": "advanced"
   },
@@ -3610,7 +3610,7 @@ export const lectureCatalog = [
   },
   {
     "id": "masood-adv-8",
-    "title": "LEC 8: FOMC News Trading Strategy: How to Predict the FOMC with 100% Accuracy (Parts 1, 2, 3)",
+    "title": "LEC 8: FOMC News Trading Strategy: 3-Phase Liquidity Framework (Parts 1, 2, 3)",
     "lectureNumber": 8,
     "playlistType": "advanced"
   },
@@ -3634,7 +3634,7 @@ export const lectureCatalog = [
   },
   {
     "id": "masood-adv-13",
-    "title": "LEC 13: Live Trading US100 with 100% Accuracy: Complete Execution Breakdown",
+    "title": "LEC 13: Live US100 Chart Study: Complete Execution Breakdown",
     "lectureNumber": 13,
     "playlistType": "advanced"
   },
@@ -3658,7 +3658,7 @@ export const lectureCatalog = [
   },
   {
     "id": "masood-adv-17",
-    "title": "LEC 17: Learn How I Predicted the Seek-and-Destroy Day Live with 100% Accuracy",
+    "title": "LEC 17: Identifying the Seek-and-Destroy Day Profile Live",
     "lectureNumber": 17,
     "playlistType": "advanced"
   },
@@ -3724,7 +3724,7 @@ export const lectureCatalog = [
   },
   {
     "id": "masood-db-9",
-    "title": "LEC 9: How to Trade with 100% Accuracy? ICT SMC Master Risk & Execution Guidelines",
+    "title": "LEC 9: Rule-Based Execution? ICT SMC Master Risk & Execution Guidelines",
     "lectureNumber": 9,
     "playlistType": "daily_bias"
   },
@@ -3772,7 +3772,7 @@ export const lectureCatalog = [
   },
   {
     "id": "masood-db-18",
-    "title": "LEC 18: Learn How to Predict the Market with 100% Accuracy: Advanced Order Flow Confluence",
+    "title": "LEC 18: Reading Market Narrative: Advanced Order Flow Confluence",
     "lectureNumber": 18,
     "playlistType": "daily_bias"
   },
@@ -3784,7 +3784,7 @@ export const lectureCatalog = [
   },
   {
     "id": "masood-db-20",
-    "title": "LEC 20: Learn ICT Scout Sniper Precision Trading: 100% Accuracy & Asymmetric Risk:Reward",
+    "title": "LEC 20: ICT Scout Sniper Precision Trading: Structured Risk:Reward",
     "lectureNumber": 20,
     "playlistType": "daily_bias"
   },

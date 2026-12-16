@@ -75,12 +75,14 @@ export const InstitutionalToolsSuite: React.FC<InstitutionalToolsSuiteProps> = (
             <DeliverySuiteWorkspace initialTab={initialTab} />
           </Suspense>
         ) : (
-          <div className="pv2-loading">
-            {T(
-              'Interactive ICT Delivery Suite terminal (OTE & Position Sizer, Judas & Range Extensions, NY Macro & Killzone Clock) activates when JavaScript runs.',
-              'انٹرایکٹو ICT ڈیلیوری سوئٹ ٹرمینل JavaScript کے ساتھ لوڈ ہوتا ہے۔',
-            )}
-          </div>
+          <noscript>
+            <div className="pv2-loading">
+              {T(
+                'Interactive ICT Delivery Suite terminal (OTE & Position Sizer, Judas & Range Extensions, NY Macro & Killzone Clock) activates when JavaScript runs.',
+                'انٹرایکٹو ICT ڈیلیوری سوئٹ ٹرمینل JavaScript کے ساتھ لوڈ ہوتا ہے۔',
+              )}
+            </div>
+          </noscript>
         )}
       </section>
 

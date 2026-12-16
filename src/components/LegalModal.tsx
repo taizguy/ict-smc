@@ -229,7 +229,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               <div className="border-b border-ink/[0.08] pb-4">
                 <span className="text-[0.8125rem] font-sans tabular-nums text-teal uppercase tracking-wider">Privacy Standards</span>
                 <h3 className="text-base sm:text-lg font-bold text-ink mt-1">Privacy Policy &amp; Cookie Disclosure</h3>
-                <p className="text-xs text-ink-muted mt-1">Last Updated: October 2026 · learnsmc.xyz</p>
+                <p className="text-xs text-ink-muted mt-1">Last updated: December 2026 · learnsmc.xyz</p>
               </div>
 
               <div className="space-y-4">
@@ -240,33 +240,33 @@ export const LegalModal: React.FC<LegalModalProps> = ({
 
                 <h4 className="font-semibold text-ink text-sm pt-2">2. Google AdSense &amp; Third-Party Advertising Cookies</h4>
                 <p>
-                  This website displays advertisements served by <strong>Google AdSense</strong> and authorized digital advertising partners. Google uses cookies (including the DoubleClick cookie) to serve ads to users based on their visits to this site and other sites on the Internet:
+                  This website displays advertisements served by <strong>Google AdSense</strong> and uses Google&apos;s certified Consent Management Platform (Funding Choices / IAB TCF) for regional consent choices. Google uses cookies to serve ads based on your visits to this site and other sites on the Internet:
                 </p>
                 <ul className="list-disc pl-5 space-y-1.5 text-ink-secondary">
                   <li>
-                    Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to your website or other websites.
+                    Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites.
                   </li>
                   <li>
-                    Google&apos;s use of advertising cookies enables it and its partners to serve ads to your users based on their visit to your sites and/or other sites on the Internet.
+                    Google&apos;s use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.
                   </li>
                   <li>
-                    Users may opt out of personalized advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-teal underline">Google Ads Settings</a> or through the Network Advertising Initiative opt-out page at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-teal underline">aboutads.info</a>.
+                    Users may opt out of personalized advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-teal underline">Google Ads Settings</a> or the Network Advertising Initiative opt-out guide at <a href="https://thenai.org/how-to-opt-out/" target="_blank" rel="noopener noreferrer" className="text-teal underline">thenai.org/how-to-opt-out/</a>.
                   </li>
                 </ul>
 
                 <h4 className="font-semibold text-ink text-sm pt-2">3. Local Storage &amp; Progress Tracking</h4>
                 <p>
-                  To provide an interactive digital textbook and curriculum experience, <strong>learnsmc.xyz</strong> saves your chapter completion progress, journal records and drafts, practice quiz answers and results, and study checklists locally within your browser&apos;s <code className="bg-ink/[0.06] px-1.5 py-0.5 rounded text-ink font-sans tabular-nums text-xs">localStorage</code>. This data never leaves your device and is not sold or shared with any third party.
+                  To provide an interactive digital textbook and curriculum experience, <strong>learnsmc.xyz</strong> saves your chapter completion progress, journal records and drafts, practice quiz answers and results, and theme preferences locally within your browser&apos;s <code className="bg-ink/[0.06] px-1.5 py-0.5 rounded text-ink font-sans tabular-nums text-xs">localStorage</code>. This data never leaves your device and is not sold or shared with any third party.
                 </p>
 
-                <h4 className="font-semibold text-ink text-sm pt-2">4. Log Files and Web Analytics</h4>
+                <h4 className="font-semibold text-ink text-sm pt-2">4. Cloudflare Infrastructure, Analytics &amp; YouTube</h4>
                 <p>
-                  Like most modern web services, we utilize standard server logs and edge analytics (Cloudflare) to record IP addresses, browser types, Internet Service Providers (ISPs), date/time stamps, referring/exit pages, and click counts to analyze trends, administer the platform, and protect against malicious cyber attacks.
+                  We use Cloudflare for content delivery, security/DDoS protection (standard edge request logs), and cookieless Cloudflare Web Analytics. Clicking external or click-to-load YouTube links on study notes connects your browser to YouTube/Google under YouTube&apos;s privacy policy.
                 </p>
 
-                <h4 className="font-semibold text-ink text-sm pt-2">5. GDPR &amp; CCPA Privacy Rights</h4>
+                <h4 className="font-semibold text-ink text-sm pt-2">5. Regional Privacy Rights (EEA, UK, Switzerland &amp; California)</h4>
                 <p>
-                  Under European (GDPR) and California (CCPA) regulations, you have the right to request access to, rectification of, or erasure of your personal data. If you have inquiries regarding privacy or wish to exercise your rights, contact us at: <a href="mailto:itsmuhammadumerijaz@gmail.com" className="text-teal underline">itsmuhammadumerijaz@gmail.com</a>.
+                  Under GDPR (EEA), UK GDPR (United Kingdom), FADP (Switzerland), and CCPA/CPRA (California), you have the right to request access to, rectification of, or erasure of your personal data, and to revoke advertising consent via Privacy &amp; Cookie Settings in the footer. To contact the publisher, email <a href="mailto:learnsmc.xyz@gmail.com" className="text-teal underline">learnsmc.xyz@gmail.com</a>.
                 </p>
               </div>
             </div>
@@ -328,8 +328,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({
 
                   <div className="p-4 rounded-xl bg-ink/[0.03] border border-ink/[0.08]">
                     <div className="text-xs text-ink-muted uppercase font-sans tabular-nums">Editorial Contact Email</div>
-                    <a href="mailto:itsmuhammadumerijaz@gmail.com" className="text-sm font-semibold text-teal hover:underline mt-1 block">
-                      itsmuhammadumerijaz@gmail.com
+                    <a href="mailto:learnsmc.xyz@gmail.com" className="text-sm font-semibold text-teal hover:underline mt-1 block">
+                      learnsmc.xyz@gmail.com
                     </a>
                     <div className="text-xs text-ink-muted mt-0.5">Inquiries, corrections &amp; support</div>
                   </div>

@@ -98,12 +98,14 @@ export function TradeSimulator({ initialModelSlug }: TradeSimulatorProps) {
             <TradeSimulatorWorkspace initialReplaySlug="ict-2022-model" />
           </Suspense>
         ) : (
-          <div className="pv2-loading">
-            {T(
-              'Interactive NQ=F Trade Simulator replay terminal activates when JavaScript runs.',
-              'انٹرایکٹو NQ=F ٹریڈ سمیولیٹر ری پلے ٹرمینل JavaScript کے ساتھ لوڈ ہوتا ہے۔',
-            )}
-          </div>
+          <noscript>
+            <div className="pv2-loading">
+              {T(
+                'Interactive NQ=F Trade Simulator replay terminal activates when JavaScript runs.',
+                'انٹرایکٹو NQ=F ٹریڈ سمیولیٹر ری پلے ٹرمینل JavaScript کے ساتھ لوڈ ہوتا ہے۔',
+              )}
+            </div>
+          </noscript>
         )}
       </section>
     );
@@ -161,12 +163,14 @@ export function TradeSimulator({ initialModelSlug }: TradeSimulatorProps) {
             <TradeSimulatorWorkspace initialReplaySlug={initialModelSlug} />
           </Suspense>
         ) : (
-          <div className="pv2-loading">
-            {T(
-              'Interactive NQ=F Trade Simulator replay terminal activates when JavaScript runs.',
-              'انٹرایکٹو NQ=F ٹریڈ سمیولیٹر ری پلے ٹرمینل JavaScript کے ساتھ لوڈ ہوتا ہے۔',
-            )}
-          </div>
+          <noscript>
+            <div className="pv2-loading">
+              {T(
+                'Interactive NQ=F Trade Simulator replay terminal activates when JavaScript runs.',
+                'انٹرایکٹو NQ=F ٹریڈ سمیولیٹر ری پلے ٹرمینل JavaScript کے ساتھ لوڈ ہوتا ہے۔',
+              )}
+            </div>
+          </noscript>
         )}
       </section>
       <section className="practice-takeaway" data-topic-application>

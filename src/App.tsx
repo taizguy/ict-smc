@@ -32,7 +32,6 @@ import {
 import { Loader2 } from 'lucide-react';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import type { LegalModalTab } from './components/LegalModal';
-import { CookieConsentBanner } from './components/CookieConsentBanner';
 import type { LegalTabType } from './components/LegalPageView';
 import {
   normalizeCanonicalUrl,
@@ -677,14 +676,6 @@ export const App: React.FC = () => {
 
       <AdsenseLoader />
       <AnalyticsLoader />
-
-      {/* Cookie & Privacy Consent Banner (GDPR, UK & AdSense Ready) */}
-      <CookieConsentBanner
-        onOpenPrivacyPolicy={() => {
-          navigateToTab('privacy');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-      />
     </div>
   );
 };

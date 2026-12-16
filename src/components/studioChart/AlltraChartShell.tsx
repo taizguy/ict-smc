@@ -50,7 +50,10 @@ import {
   type NdxTimeframe,
   type OhlcvBar,
 } from '../../data/marketData/ndx100Store';
-import { formatEpochInTz, type DisplayTimezone } from '../../data/marketData/sessionWindows';
+import {
+  formatCrosshairTimestamp,
+  type DisplayTimezone,
+} from '../../data/marketData/sessionWindows';
 import { useTranslation } from '../../i18n/TranslationProvider';
 import { CanvasChartEngine } from './CanvasChartEngine';
 import {
@@ -73,6 +76,23 @@ interface ToolDef {
   icon: React.ComponentType<{ size?: number }>;
   shortcut?: string;
 }
+
+const PdArrayBoxIcon: React.FC<{ size?: number }> = ({ size = 16 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="3" y="4" width="18" height="16" rx="1.5" fill="currentColor" fillOpacity="0.16" />
+    <line x1="3" y1="12" x2="21" y2="12" strokeDasharray="2.5 2" />
+  </svg>
+);
 
 interface ToolGroup {
   id: string;
@@ -117,7 +137,7 @@ const TOOL_GROUPS: readonly ToolGroup[] = [
     label: 'Fib & PD Arrays',
     tools: [
       { id: 'fib', label: 'Fib Retracement (OTE)', icon: Layers, shortcut: 'Alt+F' },
-      { id: 'pdarray', label: 'PD Array / FVG Box', icon: Square },
+      { id: 'pdarray', label: 'PD Array / FVG Box', icon: PdArrayBoxIcon },
     ],
   },
   {
@@ -231,12 +251,19 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   });
 
   const [activeTool, setActiveTool] = useState<DrawingToolId>('cursor');
-  const [groupLastTool, setGroupLastTool] = useState<Record<string, DrawingToolId>>({
-    lines: 'trend',
-    shapes: 'rect',
-    fib: 'fib',
-    forecast: 'longpos',
-    text: 'text',
+  const [groupLastTool, setGroupLastTool] = useState<Record<string, DrawingToolId>>(() => {
+    const base: Record<string, DrawingToolId> = {
+      lines: 'trend',
+      shapes: 'rect',
+      fib: 'fib',
+      forecast: 'longpos',
+      text: 'text',
+    };
+    if (recommendedTool) {
+      const grp = TOOL_GROUPS.find((g) => g.tools.some((t) => t.id === recommendedTool));
+      if (grp) base[grp.id] = recommendedTool;
+    }
+    return base;
   });
   const [openFlyout, setOpenFlyout] = useState<{ id: string; rect: AnchorRect } | null>(null);
   const [magnet, setMagnet] = useState<MagnetMode>('off');
@@ -350,6 +377,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
       onVisibleRangeChange: (range) => callbacksRef.current.onVisibleRangeChange?.(range),
       onCandleClick: (payload) => setClickedCandle(payload),
     });
+    engine.setTool('cursor');
     engineRef.current = engine;
     return () => {
       engine.destroy();
@@ -424,9 +452,9 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   }, [activeBars, tf]);
 
   useEffect(() => {
+    setActiveTool('cursor');
+    engineRef.current?.setTool('cursor');
     if (!recommendedTool) return;
-    setActiveTool(recommendedTool);
-    engineRef.current?.setTool(recommendedTool);
     const matchingGroup = TOOL_GROUPS.find((g) => g.tools.some((t) => t.id === recommendedTool));
     if (matchingGroup) {
       setGroupLastTool((prev) => ({ ...prev, [matchingGroup.id]: recommendedTool }));
@@ -980,7 +1008,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
                 onMouseDown={(e) => e.stopPropagation()}
               >
                 <div className="studio-ohlc-popover-head">
-                  <span>{formatEpochInTz(bar.time, settings.tz, true)}</span>
+                  <span>{formatCrosshairTimestamp(bar.time, settings.tz, tf)}</span>
                   <span style={{ color: isUp ? '#16a34a' : '#dc2626', fontWeight: 700 }}>
                     {pct >= 0 ? '+' : ''}{pct.toFixed(2)}%
                   </span>

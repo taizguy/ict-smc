@@ -37,8 +37,28 @@
 .studio-shell *::before,
 .studio-shell *::after,
 .studio-portal-popover,
-.studio-portal-popover * {
+.studio-portal-popover *,
+.studio-tracks-popover,
+.studio-tracks-popover *,
+.studio-modal,
+.studio-modal * {
   box-sizing: border-box;
+}
+
+/* Isolate Chart Studio controls from global 44px/40px tap-target rules */
+.wb-suite[data-workbench-tool='chartlab'] .studio-shell.studio-shell :is(button, summary, select),
+.studio-shell.studio-shell :is(button, summary, select),
+.studio-portal-popover.studio-portal-popover :is(button, summary, select),
+.studio-tracks-popover.studio-tracks-popover :is(button, summary, select),
+.studio-modal.studio-modal :is(button, summary, select) {
+  min-height: 0;
+  min-width: 0;
+}
+
+.studio-shell .studio-header > div:first-child {
+  padding-inline: 0;
+  gap: 6px;
+  min-height: 0;
 }
 
 .studio-shell.is-fullscreen {
@@ -115,15 +135,15 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Tier 1 Header (46px, single row on desktop, wraps below 1024px) */
+/* Tier 1 Header (44px, single row on desktop, wraps below 1024px) */
 .studio-header {
-  min-height: 46px;
+  min-height: 44px;
   flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 4px 10px;
+  padding: 5px 10px;
   min-width: 0;
   flex-wrap: nowrap;
   background: #ffffff;
@@ -176,6 +196,7 @@
 .studio-mode-tabs {
   display: inline-flex;
   align-items: center;
+  height: 30px;
   background: #f1f5f9;
   padding: 2px;
   border-radius: 7px;
@@ -184,12 +205,18 @@
 }
 
 .studio-shell .studio-mode-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  min-height: 26px;
   border: 0;
   background: transparent;
   color: #475569;
   font-size: 11.5px;
   font-weight: 600;
-  padding: 4px 8px;
+  line-height: 1;
+  padding: 0 9px;
   border-radius: 5px;
   cursor: pointer;
   white-space: nowrap;
@@ -215,11 +242,12 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  height: 26px;
   font-size: 11px;
   color: #15803d;
   background: #f0fdf4;
   border: 1px solid #bbf7d0;
-  padding: 2px 7px;
+  padding: 0 8px;
   border-radius: 999px;
   white-space: nowrap;
   flex-shrink: 0;
@@ -229,9 +257,12 @@
 .studio-portal-popover .studio-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
-  height: 27px;
-  padding: 0 8px;
+  height: 28px;
+  min-height: 28px;
+  min-width: auto;
+  padding: 0 9px;
   font-size: 11.5px;
   font-weight: 500;
   color: #334155;
@@ -241,6 +272,13 @@
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.studio-shell .studio-header .studio-btn {
+  height: 30px;
+  min-height: 30px;
+  padding: 0 9px;
+  font-size: 11.5px;
 }
 
 .studio-shell .studio-btn:hover:not(:disabled),
@@ -286,10 +324,10 @@
   color: #ffffff !important;
 }
 
-/* Tier 2 Chart Toolbar (42px) */
+/* Tier 2 Chart Toolbar (40px) */
 .chart-toolbar {
-  height: 42px;
-  flex: 0 0 42px;
+  height: 40px;
+  flex: 0 0 40px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -325,7 +363,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 26px;
+  height: 28px;
   padding: 0 8px;
   font-size: 12px;
   font-weight: 700;
@@ -338,12 +376,19 @@
 
 .studio-shell .studio-tf-btn,
 .studio-portal-popover .studio-tf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-height: 28px;
+  min-width: auto;
   border: 0;
   background: transparent;
   color: #475569;
   font-size: 11.5px;
   font-weight: 600;
-  padding: 4px 6px;
+  line-height: 1;
+  padding: 0 7px;
   border-radius: 5px;
   cursor: pointer;
   white-space: nowrap;
@@ -359,6 +404,7 @@
 .studio-portal-popover .studio-tf-btn[aria-pressed='true'] {
   background: #2563eb !important;
   color: #ffffff !important;
+  border-color: #2563eb !important;
 }
 
 .studio-shell .studio-icon-btn,
@@ -367,8 +413,9 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  height: 27px;
-  min-width: 27px;
+  height: 28px;
+  min-height: 28px;
+  min-width: 28px;
   padding: 0 6px;
   border: 0;
   background: transparent;
@@ -388,8 +435,13 @@
 
 .studio-shell .studio-icon-btn.is-active,
 .studio-portal-popover .studio-icon-btn.is-active {
-  background: #eff6ff;
-  color: #2563eb;
+  background: #eff6ff !important;
+  color: #2563eb !important;
+}
+
+.studio-shell .studio-icon-btn.is-active svg,
+.studio-portal-popover .studio-icon-btn.is-active svg {
+  color: #2563eb !important;
 }
 
 .studio-shell .studio-icon-btn:disabled,
@@ -407,14 +459,14 @@
   position: relative;
 }
 
-/* Left Drawing Rail (50px) */
+/* Left Drawing Rail (42px) */
 .tool-rail {
-  width: 50px;
-  flex: 0 0 50px;
+  width: 42px;
+  flex: 0 0 42px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 6px 4px;
+  padding: 6px 2px 8px;
   gap: 2px;
   background: #ffffff;
   border-right: 1px solid #e2e8f0;
@@ -430,10 +482,13 @@
   justify-content: center;
 }
 
-.studio-shell .tool-rail-btn {
+.studio-shell .tool-rail .tool-rail-btn {
   position: relative;
-  width: 36px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -444,29 +499,41 @@
   cursor: pointer;
 }
 
-.studio-shell .tool-rail-btn:hover {
+.studio-shell .tool-rail .tool-rail-btn:hover {
   background: #f1f5f9;
   color: #0f172a;
 }
 
-.studio-shell .tool-rail-btn[aria-pressed='true'] {
-  background: #eff6ff;
-  color: #2563eb;
+.studio-shell .tool-rail .tool-rail-btn[aria-pressed='true'],
+.studio-shell .tool-rail .tool-rail-btn[aria-pressed='true']:hover {
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.28);
+}
+
+.studio-shell .tool-rail .tool-rail-btn[aria-pressed='true'] svg {
+  color: #1d4ed8 !important;
 }
 
 .tool-rail-caret {
-  opacity: 0.55;
+  opacity: 0.45;
   pointer-events: none;
-  transition: opacity 0.16s ease, transform 0.16s ease;
+  transition: opacity 0.16s ease;
 }
 
-.studio-shell .tool-rail-caret-btn {
+.studio-shell .tool-rail .tool-rail-caret-btn {
   position: absolute;
   inset-inline-end: 1px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 13px;
-  height: 24px;
+  top: 0;
+  bottom: 0;
+  margin-block: auto;
+  transform: none !important;
+  width: 12px;
+  height: 20px;
+  min-width: 12px;
+  min-height: 20px;
+  max-width: 12px;
+  max-height: 20px;
   padding: 0;
   border: 0;
   border-radius: 4px;
@@ -478,8 +545,10 @@
   z-index: 2;
 }
 
-.studio-shell .tool-rail-caret-btn:hover {
+.studio-shell .tool-rail .tool-rail-caret-btn:hover,
+.studio-shell .tool-rail .tool-rail-caret-btn:active {
   background: rgba(37, 99, 235, 0.12);
+  transform: none !important;
 }
 
 .tool-rail-item:hover .tool-rail-caret,
@@ -487,18 +556,10 @@
 .tool-rail-caret-btn:focus-visible .tool-rail-caret,
 .tool-rail-item[data-flyout-open='true'] .tool-rail-caret {
   opacity: 1;
-  transform: translateX(1px);
 }
 
 [dir='rtl'] .tool-rail-caret {
   transform: scaleX(-1);
-}
-
-[dir='rtl'] .tool-rail-item:hover .tool-rail-caret,
-[dir='rtl'] .tool-rail-btn:focus-visible ~ .tool-rail-caret-btn .tool-rail-caret,
-[dir='rtl'] .tool-rail-caret-btn:focus-visible .tool-rail-caret,
-[dir='rtl'] .tool-rail-item[data-flyout-open='true'] .tool-rail-caret {
-  transform: scaleX(-1) translateX(1px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -614,9 +675,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
   border: 0;
   background: transparent;
-  padding: 2px;
+  padding: 0;
   border-radius: 4px;
   color: #64748b !important;
   cursor: pointer;
@@ -660,6 +725,27 @@
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+
+.fav-toolbar {
+  height: 36px;
+  padding: 3px 6px;
+  gap: 3px;
+}
+
+.studio-shell .fav-toolbar .studio-icon-btn {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+}
+
+.fav-toolbar .drag-grip {
+  width: 16px;
+  height: 28px;
+  padding: 0;
+  justify-content: center;
 }
 
 .drag-grip {
@@ -891,20 +977,17 @@ html:lang(ur) .studio-guide-body {
 }
 
 /* Tracks dropdown trigger & portaled panel (no stray top blue line, aligned chevron, thin scrollbar) */
-.wb-suite[data-workbench-tool='chartlab'] .studio-shell :is(button, summary, select) {
-  min-height: 0;
-}
-
 .studio-shell .studio-tracks-trigger {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  height: 27px;
-  flex: 0 1 190px;
-  min-width: 110px;
-  max-width: 195px;
-  padding: 0 8px;
+  height: 30px;
+  min-height: 30px;
+  flex: 0 1 260px;
+  min-width: 140px;
+  max-width: 280px;
+  padding: 0 9px;
   font-size: 11.5px;
   font-weight: 600;
   color: #0f172a !important;
@@ -955,7 +1038,6 @@ html:lang(ur) .studio-guide-body {
   color-scheme: light;
   background: #ffffff;
   color: #0f172a;
-  direction: ltr;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   padding: 6px;
@@ -965,6 +1047,19 @@ html:lang(ur) .studio-guide-body {
   overflow-y: auto;
   font-family: var(--font-sans);
   font-size: 12px;
+}
+
+.studio-tracks-popover:not([dir='rtl']) {
+  direction: ltr;
+}
+
+.studio-tracks-popover[dir='rtl'] {
+  direction: rtl;
+  font-family: var(--font-urdu);
+}
+
+.studio-tracks-popover[dir='rtl'] .studio-tracks-option {
+  text-align: right;
 }
 
 .studio-tracks-group + .studio-tracks-group {
@@ -1038,45 +1133,64 @@ html:lang(ur) .studio-guide-body {
 .studio-tracks-popover,
 .studio-guide-body,
 .studio-portal-popover,
-.studio-right-dock {
+.studio-right-dock,
+.tool-rail {
   --studio-scroll-thumb: #cbd5e1;
   --studio-scroll-thumb-hover: #94a3b8;
-  scrollbar-width: thin;
-  scrollbar-color: var(--studio-scroll-thumb) transparent;
   overscroll-behavior: contain;
 }
 
-@supports not (scrollbar-color: auto) {
+@supports (-moz-appearance: none) {
   .studio-tracks-popover,
   .studio-guide-body,
   .studio-portal-popover,
-  .studio-right-dock {
-    scrollbar-width: auto;
+  .studio-right-dock,
+  .tool-rail {
+    scrollbar-width: thin;
+    scrollbar-color: var(--studio-scroll-thumb) transparent;
   }
-  .studio-tracks-popover::-webkit-scrollbar,
-  .studio-guide-body::-webkit-scrollbar,
-  .studio-portal-popover::-webkit-scrollbar,
-  .studio-right-dock::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  .studio-tracks-popover::-webkit-scrollbar-track,
-  .studio-guide-body::-webkit-scrollbar-track,
-  .studio-portal-popover::-webkit-scrollbar-track,
-  .studio-right-dock::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .studio-tracks-popover::-webkit-scrollbar-thumb,
-  .studio-guide-body::-webkit-scrollbar-thumb,
-  .studio-portal-popover::-webkit-scrollbar-thumb,
-  .studio-right-dock::-webkit-scrollbar-thumb {
-    background: var(--studio-scroll-thumb);
-    border-radius: 999px;
-  }
-  .studio-tracks-popover::-webkit-scrollbar-thumb:hover,
-  .studio-guide-body::-webkit-scrollbar-thumb:hover,
-  .studio-portal-popover::-webkit-scrollbar-thumb:hover,
-  .studio-right-dock::-webkit-scrollbar-thumb:hover {
-    background: var(--studio-scroll-thumb-hover);
-  }
+}
+
+.studio-tracks-popover::-webkit-scrollbar,
+.studio-guide-body::-webkit-scrollbar,
+.studio-portal-popover::-webkit-scrollbar,
+.studio-right-dock::-webkit-scrollbar,
+.tool-rail::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.studio-tracks-popover::-webkit-scrollbar-button,
+.studio-guide-body::-webkit-scrollbar-button,
+.studio-portal-popover::-webkit-scrollbar-button,
+.studio-right-dock::-webkit-scrollbar-button,
+.tool-rail::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.studio-tracks-popover::-webkit-scrollbar-track,
+.studio-guide-body::-webkit-scrollbar-track,
+.studio-portal-popover::-webkit-scrollbar-track,
+.studio-right-dock::-webkit-scrollbar-track,
+.tool-rail::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-tracks-popover::-webkit-scrollbar-thumb,
+.studio-guide-body::-webkit-scrollbar-thumb,
+.studio-portal-popover::-webkit-scrollbar-thumb,
+.studio-right-dock::-webkit-scrollbar-thumb,
+.tool-rail::-webkit-scrollbar-thumb {
+  background: var(--studio-scroll-thumb);
+  border-radius: 999px;
+}
+
+.studio-tracks-popover::-webkit-scrollbar-thumb:hover,
+.studio-guide-body::-webkit-scrollbar-thumb:hover,
+.studio-portal-popover::-webkit-scrollbar-thumb:hover,
+.studio-right-dock::-webkit-scrollbar-thumb:hover,
+.tool-rail::-webkit-scrollbar-thumb:hover {
+  background: var(--studio-scroll-thumb-hover);
 }

@@ -39,7 +39,11 @@ import {
   type GradeFeedback,
 } from '../../utils/studioChart/smcRuleEngine';
 import { CHART_LAB_DRILL_CATALOG, CHART_LAB_TRACKS } from '../../data/chartLabDrillsCatalog';
-import { CHART_LAB_DRILLS_URDU, CHART_LAB_UI_URDU } from '../../data/studioChart/chartLabUrdu';
+import {
+  CHART_LAB_DRILLS_URDU,
+  CHART_LAB_UI_URDU,
+  splitUrduBidiTokens,
+} from '../../data/studioChart/chartLabUrdu';
 import {
   buildStoryboardVisuals,
   ENTRY_MODEL_STORYBOARDS,
@@ -114,6 +118,18 @@ const TRACK_GROUPS = [
   { track: 3, label: 'Track 3 · Time & Dealing Ranges' },
   { track: 4, label: 'Track 4 · Entry Models & Traps' },
 ] as const;
+
+function renderUrduBidi(text: string): React.ReactNode {
+  return splitUrduBidiTokens(text).map((seg, i) =>
+    seg.ltr ? (
+      <bdi key={i} dir="ltr">
+        {seg.text}
+      </bdi>
+    ) : (
+      seg.text
+    ),
+  );
+}
 
 function readInitialStoryboardParam(): StoryboardModelId | null {
   if (typeof window === 'undefined') return null;
@@ -588,7 +604,9 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
         dir={ur ? 'rtl' : 'ltr'}
         onClick={toggleTracksMenu}
       >
-        <span className="studio-tracks-trigger-label">{activeDrillTitle}</span>
+        <span className="studio-tracks-trigger-label">
+          {ur ? renderUrduBidi(activeDrillTitle) : activeDrillTitle}
+        </span>
         <ChevronDown size={13} className="studio-tracks-chevron" aria-hidden="true" />
       </button>
       {tracksOpen &&
@@ -608,7 +626,9 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
               const grpLabel = ur && catTrack ? catTrack.label[1] : grp.label;
               return (
                 <div key={grp.track} className="studio-tracks-group">
-                  <div className="studio-tracks-group-label">{grpLabel}</div>
+                  <div className="studio-tracks-group-label">
+                    {ur ? renderUrduBidi(grpLabel) : grpLabel}
+                  </div>
                   {CHART_LAB_DRILLS.filter((d) => d.track === grp.track).map((d) => {
                     const isActive = d.slug === activeSlug;
                     const isMastered = mastery.masteredDrillIds.includes(d.slug);
@@ -623,7 +643,9 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
                         className={`studio-tracks-option${isActive ? ' is-active' : ''}`}
                         onClick={() => selectDrillSlug(d.slug)}
                       >
-                        <span className="studio-tracks-option-title">{itemTitle}</span>
+                        <span className="studio-tracks-option-title">
+                          {ur ? renderUrduBidi(itemTitle) : itemTitle}
+                        </span>
                         {isMastered && <Check size={12} className="studio-tracks-check" aria-hidden="true" />}
                       </button>
                     );
@@ -639,9 +661,12 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
         className="studio-num"
         dir="ltr"
         style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          height: 26,
           fontSize: 11,
           fontWeight: 700,
-          padding: '3px 7px',
+          padding: '0 8px',
           borderRadius: 999,
           whiteSpace: 'nowrap',
           flexShrink: 0,
@@ -660,9 +685,10 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
           display: 'inline-flex',
           alignItems: 'center',
           gap: 3,
+          height: 26,
           fontSize: 11,
           fontWeight: 600,
-          padding: '3px 7px',
+          padding: '0 8px',
           borderRadius: 999,
           whiteSpace: 'nowrap',
           flexShrink: 0,
@@ -821,8 +847,17 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
             >
               <ChevronLeft size={13} />
             </button>
-            <span className="studio-num" dir="ltr" style={{ fontWeight: 700, fontSize: 11.5 }}>
-              {ur ? `${CHART_LAB_UI_URDU.stepLabel} ${sbStep}/5` : `Step ${sbStep}/5`}
+            <span className={ur ? undefined : 'studio-num'} dir={ur ? 'rtl' : 'ltr'} style={{ fontWeight: 700, fontSize: 11.5 }}>
+              {ur ? (
+                <>
+                  {CHART_LAB_UI_URDU.stepLabel}{' '}
+                  <bdi dir="ltr" className="studio-num">
+                    {sbStep}/5
+                  </bdi>
+                </>
+              ) : (
+                `Step ${sbStep}/5`
+              )}
             </span>
             <button
               type="button"
@@ -868,10 +903,16 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
         >
           <span style={{ fontWeight: 600, minWidth: 0 }}>{activeMissionBarText}</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
-            <span className="studio-num" style={{ color: '#64748b', fontSize: 11, whiteSpace: 'nowrap', marginInlineEnd: 4 }}>
+            <span
+              className={ur ? undefined : 'studio-num'}
+              style={{ color: '#64748b', fontSize: 11, whiteSpace: 'nowrap', marginInlineEnd: 4 }}
+            >
               {ur ? (
                 <>
-                  {CHART_LAB_UI_URDU.targetsInWindow} <bdi dir="ltr">{detected.length}</bdi>
+                  {CHART_LAB_UI_URDU.targetsInWindow}{' '}
+                  <bdi dir="ltr" className="studio-num">
+                    {detected.length}
+                  </bdi>
                 </>
               ) : (
                 `${detected.length} target(s) in window`

@@ -349,3 +349,24 @@ export const CHART_LAB_UI_URDU = {
     MISSING_PREREQUISITE: 'شرط نامکمل',
   },
 } as const;
+
+const URDU_LTR_TOKEN_RE =
+  /(?:\([A-Za-z0-9][^()]*\)|[A-Za-z0-9][A-Za-z0-9%:=.+\-–/]*(?:\s+(?:\([A-Za-z0-9][^()]*\)|[A-Za-z0-9%:=.+\-–/]+|[/%:=.+\-–]))*)/g;
+
+/** Split mixed Urdu strings into RTL prose segments and isolated LTR Latin/numeric tokens. */
+export function splitUrduBidiTokens(text: string): Array<{ text: string; ltr: boolean }> {
+  const out: Array<{ text: string; ltr: boolean }> = [];
+  let lastIndex = 0;
+  for (const match of text.matchAll(URDU_LTR_TOKEN_RE)) {
+    const idx = match.index ?? 0;
+    if (idx > lastIndex) {
+      out.push({ text: text.slice(lastIndex, idx), ltr: false });
+    }
+    out.push({ text: match[0], ltr: true });
+    lastIndex = idx + match[0].length;
+  }
+  if (lastIndex < text.length) {
+    out.push({ text: text.slice(lastIndex), ltr: false });
+  }
+  return out;
+}

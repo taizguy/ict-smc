@@ -1,5 +1,6 @@
 import type { OhlcvBar, NdxTimeframe } from '../../data/marketData/ndx100Store';
 import {
+  formatCrosshairTimestamp,
   formatEpochInTz,
   getNyDateIso,
   getNyMinutesOfDay,
@@ -139,7 +140,6 @@ export class CanvasChartEngine {
   private shiftHeld = false;
   private spaceHeld = false;
   private snappedPoint: { x: number; y: number; epoch: number; price: number } | null = null;
-  private cursorMagnetPoint: { x: number; y: number; epoch: number; price: number } | null = null;
   private panMoved = false;
 
   private isPanning = false;
@@ -709,10 +709,9 @@ export class CanvasChartEngine {
     }
 
     // Crosshair & magnetic snap ring
-    if (this.mouseX >= 0 && this.mouseX <= pw && this.mouseY >= 0 && this.mouseY <= ph) {
-      const activeSnap = this.snappedPoint ?? this.cursorMagnetPoint;
-      const cx = activeSnap ? activeSnap.x : this.mouseX;
-      const cy = activeSnap ? activeSnap.y : this.mouseY;
+    const crosshair = this.getCrosshairTarget();
+    if (crosshair) {
+      const { cx, cy } = crosshair;
       ctx.save();
       ctx.strokeStyle = this.selectBarCutMode ? '#2563eb' : 'rgba(100, 116, 139, 0.45)';
       ctx.lineWidth = this.selectBarCutMode ? 1.5 : 1;
@@ -1212,6 +1211,8 @@ export class CanvasChartEngine {
       return;
     }
 
+    const crosshairPill = this.getCrosshairTimePill(ctx, pw);
+
     const LABEL_GAP_PX = 22;
     const drawnBoxes: Array<{ left: number; right: number }> = [];
     const tryDrawLabel = (label: string, x: number, font: string, color: string): boolean => {
@@ -1222,6 +1223,9 @@ export class CanvasChartEngine {
       const left = x - half;
       const right = x + half;
       if (left < 6 || right > pw - 6) return false;
+      if (crosshairPill && left < crosshairPill.bx + crosshairPill.boxW + 4 && right > crosshairPill.bx - 4) {
+        return false;
+      }
       for (const box of drawnBoxes) {
         if (left < box.right + LABEL_GAP_PX && right > box.left - LABEL_GAP_PX) {
           return false;
@@ -1312,13 +1316,89 @@ export class CanvasChartEngine {
     ctx.restore();
   }
 
+  private getCrosshairTarget(): {
+    cx: number;
+    cy: number;
+    epoch: number;
+    price: number;
+    snappedToCandle: boolean;
+  } | null {
+    const pw = this.plotWidth;
+    const ph = this.plotHeight;
+    if (!this.bars.length || this.mouseX < 0 || this.mouseX > pw || this.mouseY < 0 || this.mouseY > ph) {
+      return null;
+    }
+
+    const rawIdx = Math.round(this.xToFloatIndex(this.mouseX));
+    const cx = this.snappedPoint ? this.snappedPoint.x : this.indexToX(rawIdx);
+    const epoch = this.snappedPoint
+      ? this.snappedPoint.epoch
+      : rawIdx >= 0 && rawIdx < this.bars.length
+        ? this.bars[rawIdx].time
+        : this.floatIndexToEpoch(rawIdx);
+
+    if (this.snappedPoint) {
+      return {
+        cx,
+        cy: this.snappedPoint.y,
+        epoch,
+        price: this.snappedPoint.price,
+        snappedToCandle: true,
+      };
+    }
+
+    if (rawIdx >= 0 && rawIdx < this.bars.length) {
+      const bar = this.bars[rawIdx];
+      const highY = this.priceToY(bar.high);
+      const lowY = this.priceToY(bar.low);
+      if (this.mouseY >= highY - 24 && this.mouseY <= lowY + 24) {
+        let bestPrice = bar.close;
+        let bestDy = Infinity;
+        for (const p of [bar.open, bar.high, bar.low, bar.close]) {
+          const dy = Math.abs(this.mouseY - this.priceToY(p));
+          if (dy < bestDy) {
+            bestDy = dy;
+            bestPrice = p;
+          }
+        }
+        return {
+          cx,
+          cy: this.priceToY(bestPrice),
+          epoch,
+          price: bestPrice,
+          snappedToCandle: true,
+        };
+      }
+    }
+
+    return {
+      cx,
+      cy: this.mouseY,
+      epoch,
+      price: this.yToPrice(this.mouseY),
+      snappedToCandle: false,
+    };
+  }
+
+  private getCrosshairTimePill(
+    ctx: CanvasRenderingContext2D,
+    pw: number,
+  ): { bx: number; boxW: number; label: string } | null {
+    const target = this.getCrosshairTarget();
+    if (!target) return null;
+    const label = formatCrosshairTimestamp(target.epoch, this.settings.tz, this.timeframe);
+    ctx.save();
+    ctx.font = `600 10.5px ${this.fontMono}`;
+    const boxW = Math.max(96, Math.ceil(ctx.measureText(label).width) + 16);
+    ctx.restore();
+    const bx = clamp(target.cx - boxW / 2, 2, pw - boxW - 2);
+    return { bx, boxW, label };
+  }
+
   private drawCrosshairPills(ctx: CanvasRenderingContext2D, pw: number, ph: number) {
-    if (this.mouseX < 0 || this.mouseX > pw || this.mouseY < 0 || this.mouseY > ph) return;
-    const activeSnap = this.snappedPoint ?? this.cursorMagnetPoint;
-    const cx = activeSnap ? activeSnap.x : this.mouseX;
-    const cy = activeSnap ? activeSnap.y : this.mouseY;
-    const price = activeSnap ? activeSnap.price : this.yToPrice(cy);
-    const epoch = activeSnap ? activeSnap.epoch : this.floatIndexToEpoch(this.xToFloatIndex(cx));
+    const target = this.getCrosshairTarget();
+    if (!target) return;
+    const { cy, price } = target;
 
     ctx.save();
     // Price pill
@@ -1331,14 +1411,14 @@ export class CanvasChartEngine {
     ctx.fillText(price.toFixed(2), pw + RIGHT_GUTTER / 2, cy);
 
     // Time pill
-    const label = formatEpochInTz(epoch, this.settings.tz, true);
-    const boxW = 108;
-    const bx = clamp(cx - boxW / 2, 2, pw - boxW - 2);
-    ctx.fillStyle = '#0f172a';
-    ctx.fillRect(bx, ph + 3, boxW, 20);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = `600 10.5px ${this.fontMono}`;
-    ctx.fillText(label, bx + boxW / 2, ph + 13);
+    const timePill = this.getCrosshairTimePill(ctx, pw);
+    if (timePill) {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(timePill.bx, ph + 3, timePill.boxW, 20);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `600 10.5px ${this.fontMono}`;
+      ctx.fillText(timePill.label, timePill.bx + timePill.boxW / 2, ph + 13);
+    }
     ctx.restore();
   }
 
@@ -1925,7 +2005,7 @@ export class CanvasChartEngine {
     if (this.isPanning) {
       const dx = x - this.panStartX;
       const dy = y - this.panStartY;
-      if (Math.hypot(dx, dy) > 4) {
+      if (Math.hypot(dx, dy) > 5) {
         if (!this.panMoved) {
           this.panMoved = true;
           this.callbacks.onCandleClick?.(null);
@@ -1957,40 +2037,6 @@ export class CanvasChartEngine {
 
     const snap = this.computeSnapPoint(x, y);
     this.snappedPoint = snap.snapped ? { x: snap.x, y: snap.y, epoch: snap.epoch, price: snap.price } : null;
-    this.cursorMagnetPoint = null;
-    if (
-      !snap.snapped &&
-      this.activeTool === 'cursor' &&
-      !this.selectBarCutMode &&
-      this.bars.length > 0 &&
-      x >= 0 &&
-      x <= this.plotWidth &&
-      y >= 0 &&
-      y <= this.plotHeight
-    ) {
-      const barIdx = clamp(Math.round(this.xToFloatIndex(x)), 0, this.bars.length - 1);
-      const bar = this.bars[barIdx];
-      const barX = this.indexToX(barIdx);
-      const highY = this.priceToY(bar.high);
-      const lowY = this.priceToY(bar.low);
-      if (Math.abs(x - barX) <= Math.max(10, this.barSpacing * 0.55) && y >= highY - 24 && y <= lowY + 24) {
-        let bestPrice = bar.close;
-        let bestDy = Infinity;
-        for (const p of [bar.open, bar.high, bar.low, bar.close]) {
-          const dy = Math.abs(y - this.priceToY(p));
-          if (dy < bestDy) {
-            bestDy = dy;
-            bestPrice = p;
-          }
-        }
-        this.cursorMagnetPoint = {
-          x: barX,
-          y: this.priceToY(bestPrice),
-          epoch: bar.time,
-          price: bestPrice,
-        };
-      }
-    }
     const pt: DrawingPoint = { epoch: snap.epoch, price: snap.price };
 
     if (this.bars.length && x <= this.plotWidth) {
@@ -2063,17 +2109,12 @@ export class CanvasChartEngine {
         const rect = this.canvas.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-        if (x >= 0 && x <= this.plotWidth && y >= 0 && y <= this.plotHeight) {
-          const barIdx = clamp(Math.round(this.xToFloatIndex(x)), 0, this.bars.length - 1);
-          const bar = this.bars[barIdx];
-          const barX = this.indexToX(barIdx);
-          const highY = this.priceToY(bar.high);
-          const lowY = this.priceToY(bar.low);
-          if (Math.abs(x - barX) <= Math.max(10, this.barSpacing * 0.55) && y >= highY - 14 && y <= lowY + 14) {
-            this.callbacks.onCandleClick?.({ bar, barIndex: barIdx, x: barX, y: Math.min(highY, y) });
-          } else {
-            this.callbacks.onCandleClick?.(null);
-          }
+        const hit = this.resolveCandleAt(x, y);
+        if (hit) {
+          this.callbacks.onHoverBar?.(hit.bar, hit.barIndex);
+          this.callbacks.onCandleClick?.(hit);
+        } else {
+          this.callbacks.onCandleClick?.(null);
         }
       }
       return;
@@ -2139,6 +2180,37 @@ export class CanvasChartEngine {
       this.callbacks.onDoubleClickDrawing?.(hit, e.clientX, e.clientY);
     }
   };
+
+  private resolveCandleAt(
+    x: number,
+    y: number,
+  ): { bar: OhlcvBar; barIndex: number; x: number; y: number } | null {
+    if (!this.bars.length || x < 0 || x > this.plotWidth || y < 0 || y > this.plotHeight) {
+      return null;
+    }
+    const centerIdx = clamp(Math.round(this.xToFloatIndex(x)), 0, this.bars.length - 1);
+    const maxDx = Math.max(12, this.barSpacing * 0.65);
+    const candidates = new Set<number>([
+      centerIdx,
+      clamp(centerIdx - 1, 0, this.bars.length - 1),
+      clamp(centerIdx + 1, 0, this.bars.length - 1),
+    ]);
+    let best: { bar: OhlcvBar; barIndex: number; x: number; y: number; dx: number } | null = null;
+    for (const idx of candidates) {
+      const bar = this.bars[idx];
+      const barX = this.indexToX(idx);
+      const dx = Math.abs(x - barX);
+      if (dx > maxDx) continue;
+      const highY = this.priceToY(bar.high);
+      const lowY = this.priceToY(bar.low);
+      if (y < highY - 24 || y > lowY + 24) continue;
+      if (!best || dx < best.dx) {
+        best = { bar, barIndex: idx, x: barX, y: Math.min(highY, y), dx };
+      }
+    }
+    if (!best) return null;
+    return { bar: best.bar, barIndex: best.barIndex, x: best.x, y: best.y };
+  }
 
   private hitTestBracket(x: number, y: number): { id: string; part: 'entry' | 'stop' | 'target' } | null {
     if (x > this.plotWidth) return null;
@@ -2210,7 +2282,6 @@ export class CanvasChartEngine {
     this.mouseX = -1;
     this.mouseY = -1;
     this.snappedPoint = null;
-    this.cursorMagnetPoint = null;
     this.callbacks.onHoverBar?.(null, -1);
     this.scheduleRender();
   };

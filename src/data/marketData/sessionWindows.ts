@@ -258,6 +258,28 @@ export function formatEpochInTz(
   return `${get('year')}-${get('month')}-${get('day')} ${get('hour')}:${get('minute')}`;
 }
 
+/** Format a crosshair timestamp in TradingView style, adapting to daily vs intraday timeframes. */
+export function formatCrosshairTimestamp(
+  epochSec: number,
+  tz: DisplayTimezone,
+  timeframe: '1m' | '5m' | '15m' | '1h' | '4h' | '1d',
+): string {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: IANA_TIMEZONE[tz],
+    weekday: 'short',
+    day: '2-digit',
+    month: 'short',
+    year: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(new Date(epochSec * 1000));
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  const datePart = `${get('weekday')} ${get('day')} ${get('month')} '${get('year')}`;
+  if (timeframe === '1d') return datePart;
+  return `${datePart}  ${get('hour')}:${get('minute')}`;
+}
+
 /** Return minutes since 00:00 in America/New_York (0..1439). */
 export function getNyMinutesOfDay(epochSec: number): number {
   const parts = nyTimePartsFmt.formatToParts(new Date(epochSec * 1000));

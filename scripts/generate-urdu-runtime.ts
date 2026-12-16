@@ -159,7 +159,7 @@ function groupFor(file: string): Group {
   return 'shared';
 }
 function add(text: string, group: Group) {
-  for (const value of [text, ...lessonParagraphs(text), text.replace(/^\d+\.\s+/, ''), text.replace(/^Part\s+[IVXLCDM]+\s*-\s*/, ''), text.replace(/^(?:Chapter|LEC)\s*\d+\s*:\s*/i, '')]) {
+  for (const value of [text, text.replace(/&apos;/g, "'"), ...lessonParagraphs(text), text.replace(/^\d+\.\s+/, ''), text.replace(/^Part\s+[IVXLCDM]+\s*-\s*/, ''), text.replace(/^(?:Chapter|LEC)\s*\d+\s*:\s*/i, '')]) {
     const key = normalize(value);
     if (urdu[key]) keys[group].add(key);
   }

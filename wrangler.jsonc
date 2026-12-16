@@ -7,7 +7,16 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
     "binding": "ASSETS",
-    "run_worker_first": true
+    "run_worker_first": [
+      "/*",
+      "!/assets/*",
+      "!/fonts/*",
+      "!/images/*",
+      "!/data/practice-v2/*",
+      "!/downloads/*",
+      "!/resources/*",
+      "!/manifest.webmanifest"
+    ]
   },
   "main": "src/worker.ts",
   "observability": {

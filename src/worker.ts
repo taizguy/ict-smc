@@ -101,7 +101,7 @@ export default {
       url.pathname = lowerOriginal === '/ur/index.html' ? '/ur/' : '/';
       return Response.redirect(url.href, 301);
     }
-    const documentPath = !/\.[a-z0-9]{2,5}$/i.test(original);
+    const documentPath = !/\.[a-z0-9]{2,12}$/i.test(original);
     if (documentPath) {
       url.pathname = original.replace(/\/{2,}/g, '/').toLowerCase();
       if (!url.pathname.endsWith('/')) url.pathname += '/';

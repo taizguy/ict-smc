@@ -49,6 +49,7 @@ const DB_NAME = 'learnsmc-ndx100-v1';
 const DB_VERSION = 1;
 const STORE_NAME = 'chunks';
 const DATA_BASE_URL = '/data/ndx100';
+const ENABLE_R2_NDX100 = import.meta.env?.VITE_ENABLE_R2_NDX100 === 'true';
 
 const memoryCache = new Map<string, unknown>();
 const inflightRequests = new Map<string, Promise<unknown>>();
@@ -390,16 +391,18 @@ async function buildFallbackManifest(): Promise<NdxManifest> {
 
 export async function loadNdxManifest(): Promise<NdxManifest> {
   if (manifestCache) return manifestCache;
-  try {
-    const res = await fetch(`${DATA_BASE_URL}/manifest.json`);
-    if (res.ok) {
-      const manifest = (await res.json()) as NdxManifest;
-      manifestCache = manifest;
-      memoryCache.set('manifest.json', manifest);
-      return manifest;
+  if (ENABLE_R2_NDX100) {
+    try {
+      const res = await fetch(`${DATA_BASE_URL}/manifest.json`);
+      if (res.ok) {
+        const manifest = (await res.json()) as NdxManifest;
+        manifestCache = manifest;
+        memoryCache.set('manifest.json', manifest);
+        return manifest;
+      }
+    } catch {
+      // Fall through to practice-v2 real NQ=F dev fallback
     }
-  } catch {
-    // Fall through to practice-v2 real NQ=F dev fallback
   }
   const fallback = await buildFallbackManifest();
   manifestCache = fallback;

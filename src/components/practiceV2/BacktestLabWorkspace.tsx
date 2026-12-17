@@ -949,13 +949,13 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6 }}>
         <label style={{ fontSize: 11 }}>Risk ($)
-          <input type="number" min={25} step={25} value={riskBudget} onChange={(e) => setRiskBudget(Number(e.target.value))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4, background: '#ffffff' }} />
+          <input type="number" min={25} step={25} value={riskBudget} onChange={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) setRiskBudget(Math.max(0, v)); }} onBlur={() => setRiskBudget((v) => (Number.isFinite(v) ? Math.max(25, v) : 25))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4, background: '#ffffff' }} />
         </label>
         <label style={{ fontSize: 11 }}>Stop (pts)
-          <input type="number" min={2} step={1} value={stopPts} onChange={(e) => setStopPts(Number(e.target.value))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4, background: '#ffffff' }} />
+          <input type="number" min={2} step={1} value={stopPts} onChange={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) setStopPts(Math.max(0, v)); }} onBlur={() => setStopPts((v) => (Number.isFinite(v) ? Math.max(2, v) : 2))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4, background: '#ffffff' }} />
         </label>
         <label style={{ fontSize: 11 }}>Target (R)
-          <input type="number" min={1} max={5} step={0.5} value={rrRatio} onChange={(e) => setRrRatio(Number(e.target.value))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4, background: '#ffffff' }} />
+          <input type="number" min={1} max={5} step={0.5} value={rrRatio} onChange={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) setRrRatio(Math.min(5, Math.max(0, v))); }} onBlur={() => setRrRatio((v) => (Number.isFinite(v) ? Math.min(5, Math.max(1, v)) : 1))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4, background: '#ffffff' }} />
         </label>
       </div>
 

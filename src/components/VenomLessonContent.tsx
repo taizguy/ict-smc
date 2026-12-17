@@ -294,10 +294,10 @@ export const VenomLessonContent: React.FC<{ staticOnly?: boolean }> = ({ staticO
                           setCheckedMap((prev) => ({ ...prev, [item.id]: e.target.checked }))
                         }
                       />
-                      <div className="vm-check-body">
+                      <span className="vm-check-body">
                         <strong>{t(item.label)}</strong>
                         <span>{t(item.detail)}</span>
-                      </div>
+                      </span>
                     </label>
                   );
                 })}

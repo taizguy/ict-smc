@@ -282,10 +282,10 @@ export const BreadButterLessonContent: React.FC<{ staticOnly?: boolean }> = ({ s
                           setCheckedMap((prev) => ({ ...prev, [item.id]: e.target.checked }))
                         }
                       />
-                      <div>
+                      <span style={{ display: 'block' }}>
                         <strong style={{ display: 'block', marginBottom: '0.15rem' }}>{t(item.label)}</strong>
                         <span>{t(item.detail)}</span>
-                      </div>
+                      </span>
                     </label>
                   );
                 })}

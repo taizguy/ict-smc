@@ -287,24 +287,24 @@ export const IpdaLookbacksCalculator: React.FC<{ staticOnly?: boolean }> = () =>
       <div className="ipda-calc-grid">
         <label className="ipda-field">
           <span>{t('20-Day High / Low')}</span>
-          <div style={{ display: 'flex', gap: '0.35rem' }}>
+          <span style={{ display: 'flex', gap: '0.35rem' }}>
             <input type="number" step="0.001" value={high20} onChange={(e) => setHigh20(Number(e.target.value))} aria-label={t('20-Day High')} />
             <input type="number" step="0.001" value={low20} onChange={(e) => setLow20(Number(e.target.value))} aria-label={t('20-Day Low')} />
-          </div>
+          </span>
         </label>
         <label className="ipda-field">
           <span>{t('40-Day High / Low')}</span>
-          <div style={{ display: 'flex', gap: '0.35rem' }}>
+          <span style={{ display: 'flex', gap: '0.35rem' }}>
             <input type="number" step="0.001" value={high40} onChange={(e) => setHigh40(Number(e.target.value))} aria-label={t('40-Day High')} />
             <input type="number" step="0.001" value={low40} onChange={(e) => setLow40(Number(e.target.value))} aria-label={t('40-Day Low')} />
-          </div>
+          </span>
         </label>
         <label className="ipda-field">
           <span>{t('60-Day High / Low')}</span>
-          <div style={{ display: 'flex', gap: '0.35rem' }}>
+          <span style={{ display: 'flex', gap: '0.35rem' }}>
             <input type="number" step="0.001" value={high60} onChange={(e) => setHigh60(Number(e.target.value))} aria-label={t('60-Day High')} />
             <input type="number" step="0.001" value={low60} onChange={(e) => setLow60(Number(e.target.value))} aria-label={t('60-Day Low')} />
-          </div>
+          </span>
         </label>
         <label className="ipda-field">
           <span>{t('Current Price')}</span>

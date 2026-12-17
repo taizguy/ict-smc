@@ -118,6 +118,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             className="w-full bg-transparent text-ink placeholder-[#5f7064] text-sm focus:outline-none font-sans"
           />
           <button 
+            type="button"
             onClick={onClose} 
             className="p-1.5 rounded-lg bg-ink/[0.04] hover:bg-ink/[0.1] text-ink-secondary hover:text-ink transition-colors cursor-pointer"
             title={t('Close Search (Esc)')}

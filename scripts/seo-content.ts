@@ -236,7 +236,7 @@ export function prepareRoutes(routes: RouteMeta[]) {
   mentorshipHub.schemaJson = { '@type':'CollectionPage', name:'ICT mentorship study paths', mainEntity:{ '@type':'ItemList', itemListElement:mentorshipTracks.map((track,index) => ({'@type':'ListItem',position:index+1,name:track.title,url:'https://learnsmc.xyz'+mentorshipPath(track.slug)})) } };
   routes.push(mentorshipHub, ...mentorshipTracks.map(track => {
     const page = route(mentorshipPath(track.slug), `${track.title}: Learning Path`,
-      `Explore ${track.title} with related study notes, original source recordings, preparation guidance and review coverage.`,
+      `Explore ${track.title} with structured study notes, original source recordings, preparation guidance, and review coverage details.`,
       renderToStaticMarkup(createElement(MentorshipsView, { slug:track.slug, embedded:true })));
     page.heading = track.title;
     page.schemaJson = { '@type':'CollectionPage', name:track.title, about:track.focus, isAccessibleForFree:true, dateModified:'2026-10-19' };

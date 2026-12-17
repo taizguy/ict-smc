@@ -93,6 +93,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
           </div>
 
           <button
+            type="button"
             onClick={onClose}
             className="w-8 h-8 rounded-lg bg-ink/[0.04] hover:bg-ink/[0.1] text-ink-muted hover:text-ink flex items-center justify-center transition-colors"
             aria-label="Close legal modal"
@@ -104,6 +105,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
         {/* Tab Navigation */}
         <div className="flex items-center gap-1 px-4 py-2 bg-surface border-b border-ink/[0.06] overflow-x-auto scrollbar-none">
           <button
+            type="button"
             onClick={() => setActiveTab('disclaimer')}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-[color,background-color,border-color,box-shadow,opacity,transform] shrink-0 ${
               activeTab === 'disclaimer'
@@ -116,6 +118,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('privacy')}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-[color,background-color,border-color,box-shadow,opacity,transform] shrink-0 ${
               activeTab === 'privacy'
@@ -128,6 +131,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('terms')}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-[color,background-color,border-color,box-shadow,opacity,transform] shrink-0 ${
               activeTab === 'terms'
@@ -140,6 +144,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('about')}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-[color,background-color,border-color,box-shadow,opacity,transform] shrink-0 ${
               activeTab === 'about'
@@ -152,6 +157,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('adsense')}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-sans tabular-nums transition-[color,background-color,border-color,box-shadow,opacity,transform] shrink-0 ml-auto ${
               activeTab === 'adsense'
@@ -374,6 +380,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-sans tabular-nums text-ink-muted uppercase">Current ads.txt Content:</span>
                   <button
+                    type="button"
                     onClick={handleCopyAdsTxt}
                     className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-ink/[0.06] hover:bg-ink/[0.12] text-xs font-sans tabular-nums text-teal transition-colors"
                   >
@@ -417,6 +424,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
           </div>
 
           <button
+            type="button"
             onClick={onClose}
             className="px-4 py-2 rounded-xl bg-ink/[0.08] hover:bg-ink/[0.14] text-ink text-xs font-semibold tracking-wide transition-colors"
           >

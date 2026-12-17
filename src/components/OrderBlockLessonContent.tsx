@@ -289,10 +289,10 @@ export const OrderBlockLessonContent: React.FC<{ staticOnly?: boolean }> = ({ st
                           setCheckedMap((prev) => ({ ...prev, [item.id]: e.target.checked }))
                         }
                       />
-                      <div className="ob-check-body">
+                      <span className="ob-check-body">
                         <strong>{t(item.label)}</strong>
                         <span>{t(item.detail)}</span>
-                      </div>
+                      </span>
                     </label>
                   );
                 })}

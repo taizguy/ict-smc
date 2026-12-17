@@ -56,14 +56,16 @@ export function ArticleMoment({ kind, index, staticMode = false }: { kind: Sketc
     const timer = window.setTimeout(() => setStep(s => s + 1), 2600);
     return () => window.clearTimeout(timer);
   }, [playing, step]);
-  return <figure className="article-sketch article-moment">
-    <EditorialDrawing series={kind} index={index === 0 ? 0 : index + 1} step={step} title={item.title} description={item.frames[step]} />
-    <figcaption><strong>{item.title}</strong><p aria-live={playing ? 'off' : 'polite'}>{item.frames[step]}</p></figcaption>
-    {!staticMode && <div className="sketch-controls" role="group" aria-label={`${item.title}: illustration controls`}>
-      {item.frames.map((_, i) => <button type="button" key={i} aria-label={`Show illustration step ${i + 1}`} aria-pressed={step === i} onClick={() => { setPlaying(false); setStep(i); }}>{i + 1}</button>)}
-      <button type="button" onClick={() => { if (playing) setPlaying(false); else { setStep(0); setPlaying(true); } }}>{playing ? 'Pause sketch' : 'Play sketch'}</button>
-      <DrawingZoom series={kind} index={index === 0 ? 0 : index + 1} step={step} title={item.title} description={item.frames[step]} />
-    </div>}
+  return <div className="article-sketch article-moment">
+    <figure style={{ margin: 0 }}>
+      <EditorialDrawing series={kind} index={index === 0 ? 0 : index + 1} step={step} title={item.title} description={item.frames[step]} />
+      <figcaption><strong>{item.title}</strong><p aria-live={playing ? 'off' : 'polite'}>{item.frames[step]}</p></figcaption>
+      {!staticMode && <div className="sketch-controls" role="group" aria-label={`${item.title}: illustration controls`}>
+        {item.frames.map((_, i) => <button type="button" key={i} aria-label={`Show illustration step ${i + 1}`} aria-pressed={step === i} onClick={() => { setPlaying(false); setStep(i); }}>{i + 1}</button>)}
+        <button type="button" onClick={() => { if (playing) setPlaying(false); else { setStep(0); setPlaying(true); } }}>{playing ? 'Pause sketch' : 'Play sketch'}</button>
+        <DrawingZoom series={kind} index={index === 0 ? 0 : index + 1} step={step} title={item.title} description={item.frames[step]} />
+      </div>}
+    </figure>
     <details><summary>Read all three steps</summary><ol>{item.frames.map(frame => <li key={frame}>{frame}</li>)}</ol></details>
-  </figure>;
+  </div>;
 }

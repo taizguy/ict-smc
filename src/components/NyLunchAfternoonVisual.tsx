@@ -590,7 +590,7 @@ export const NyLunchAfternoonCalculator: React.FC<{ staticOnly?: boolean }> = ({
         </label>
         <label className="ny-field">
           <span>{t('Lunch Low / High')}</span>
-          <div style={{ display: 'flex', gap: '0.35rem' }}>
+          <span style={{ display: 'flex', gap: '0.35rem' }}>
             <input
               type="number"
               step="0.5"
@@ -607,7 +607,7 @@ export const NyLunchAfternoonCalculator: React.FC<{ staticOnly?: boolean }> = ({
               disabled={staticOnly}
               onChange={(e) => updateNum('lunchHigh', e.target.value)}
             />
-          </div>
+          </span>
         </label>
         <label className="ny-field">
           <span>{t('PM Test Close Price')}</span>
@@ -621,7 +621,7 @@ export const NyLunchAfternoonCalculator: React.FC<{ staticOnly?: boolean }> = ({
         </label>
         <label className="ny-field">
           <span>{t('NY Clock (HH : MM ET)')}</span>
-          <div style={{ display: 'flex', gap: '0.35rem' }}>
+          <span style={{ display: 'flex', gap: '0.35rem' }}>
             <input
               type="number"
               min="12"
@@ -640,7 +640,7 @@ export const NyLunchAfternoonCalculator: React.FC<{ staticOnly?: boolean }> = ({
               disabled={staticOnly}
               onChange={(e) => updateNum('nyMinute', e.target.value)}
             />
-          </div>
+          </span>
         </label>
       </div>
 

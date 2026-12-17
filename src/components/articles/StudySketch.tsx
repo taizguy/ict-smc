@@ -71,14 +71,16 @@ export function StudySketch({ series, index, staticMode = false }: { series: Vis
     const timer = window.setTimeout(() => setStep(s => s + 1), 2600);
     return () => window.clearTimeout(timer);
   }, [playing, step]);
-  return <figure className={`article-sketch study-sketch study-sketch-${series}`}>
-    <StudySketchSvg series={series} index={index} step={step} />
-    <figcaption><strong>{item.title}</strong><p aria-live={playing?'off':'polite'}>{item.steps[step]}</p></figcaption>
-    {!staticMode && <div className="sketch-controls" role="group" aria-label={`${item.title}: illustration controls`}>
-      {item.steps.map((_,i)=><button type="button" key={i} aria-label={`Show illustration step ${i+1}`} aria-pressed={step===i} onClick={()=>{setPlaying(false);setStep(i);}}>{i+1}</button>)}
-      <button type="button" onClick={()=>{if(playing)setPlaying(false);else{setStep(0);setPlaying(true);}}}>{playing?'Pause sketch':'Play sketch'}</button>
-      <DrawingZoom series={series} index={index} step={step} title={item.title} description={item.steps[step]} />
-    </div>}
+  return <div className={`article-sketch study-sketch study-sketch-${series}`}>
+    <figure style={{ margin: 0 }}>
+      <StudySketchSvg series={series} index={index} step={step} />
+      <figcaption><strong>{item.title}</strong><p aria-live={playing?'off':'polite'}>{item.steps[step]}</p></figcaption>
+      {!staticMode && <div className="sketch-controls" role="group" aria-label={`${item.title}: illustration controls`}>
+        {item.steps.map((_,i)=><button type="button" key={i} aria-label={`Show illustration step ${i+1}`} aria-pressed={step===i} onClick={()=>{setPlaying(false);setStep(i);}}>{i+1}</button>)}
+        <button type="button" onClick={()=>{if(playing)setPlaying(false);else{setStep(0);setPlaying(true);}}}>{playing?'Pause sketch':'Play sketch'}</button>
+        <DrawingZoom series={series} index={index} step={step} title={item.title} description={item.steps[step]} />
+      </div>}
+    </figure>
     <details><summary>Read all three steps</summary><ol>{item.steps.map(s=><li key={s}>{s}</li>)}</ol></details>
-  </figure>;
+  </div>;
 }

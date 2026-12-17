@@ -99,7 +99,8 @@ export function localizeHtml(source: string, pathname: string, catalog: Translat
   const document = parse(ensureHeaderLanguage(source.replace(/<nav\b[^>]*data-language-switcher[^>]*>[\s\S]*?<\/nav>/g, ''),pathname,'ur'));
   const translate = (text: string) => {
     const result = t(text, 'ur', catalog);
-    if (result === text && /[a-z]{3}/i.test(text)) options.onMissing?.(text.replace(/\s+/g, ' ').trim());
+    const normalized = text.replace(/\s+/g, ' ').trim();
+    if (result === text && /[a-z]{3}/i.test(text) && !Object.hasOwn(catalog, normalized)) options.onMissing?.(normalized);
     return result;
   };
   const localizedPath = localizedHref(pathname, 'ur');

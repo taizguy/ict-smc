@@ -394,7 +394,6 @@ export const BreadButterScene: React.FC<BreadButterSceneProps> = ({ staticOnly =
             type="button"
             role="tab"
             aria-selected={branch === item.id}
-            aria-pressed={branch === item.id}
             className="bb70-btn"
             onClick={() => {
               setBranch(item.id);

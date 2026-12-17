@@ -101,6 +101,11 @@ export default {
       url.pathname = lowerOriginal === '/ur/index.html' ? '/ur/' : '/';
       return Response.redirect(url.href, 301);
     }
+    if (lowerOriginal === '/404' || lowerOriginal === '/404/' || lowerOriginal === '/ur/404' || lowerOriginal === '/ur/404/') {
+      if (needsHostRedirect) return Response.redirect(url.href, 301);
+      const isUr404 = lowerOriginal.startsWith('/ur/');
+      return fetchStatic404(isUr404 ? '/ur/404' : '/404', url, request, env, isUr404 ? { 'Content-Language': 'ur' } : undefined);
+    }
     const documentPath = !/\.[a-z0-9]{2,12}$/i.test(original);
     if (documentPath) {
       url.pathname = original.replace(/\/{2,}/g, '/').toLowerCase();

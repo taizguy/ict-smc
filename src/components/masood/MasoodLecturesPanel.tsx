@@ -59,6 +59,48 @@ export const MasoodLecturesPanel: React.FC<MasoodLecturesPanelProps> = ({
   if (pageLecture) return <MasoodLecturePage lecture={pageLecture} />;
 
   const displayedLectures = filteredLectures.slice(0, visibleCount);
+  const lectureTable = (
+    <table>
+      <caption className="sr-only">{translateSearch('Masood Academy lecture index')}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{translateSearch('Lec')}</th>
+          <th scope="col">{translateSearch('Lecture title')}</th>
+          <th className="ms-list-collection" scope="col">
+            {translateSearch('Series')}
+          </th>
+          <th scope="col">{translateSearch('Lecture link')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {filteredLectures.map((lecture) => {
+          const lectureHref = href(`/masood/lectures/${lecture.id}/`);
+          const lectureTopic = getLectureTopic(lecture);
+          const seriesLabel = PLAYLIST_SHORT_NAMES[lecture.playlistType] || lecture.playlistType;
+          return (
+            <tr key={lecture.id} data-lecture-row={lecture.id}>
+              <td>
+                <bdi>{String(lecture.lectureNumber).padStart(2, '0')}</bdi>
+              </td>
+              <th scope="row">
+                <a className="ms-row-link" href={lectureHref}>
+                  {lectureTopic}
+                </a>
+                <span className="ms-mobile-collection">{translateSearch(seriesLabel)}</span>
+              </th>
+              <td className="ms-list-collection">{translateSearch(seriesLabel)}</td>
+              <td>
+                <span className="ms-row-read" aria-hidden="true">
+                  {translateSearch('Study')}
+                  <ArrowRight size={17} />
+                </span>
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
 
   return (
     <div className="ms-catalogue-body">
@@ -75,9 +117,9 @@ export const MasoodLecturesPanel: React.FC<MasoodLecturesPanelProps> = ({
           <h3>{translateSearch('No lectures found')}</h3>
           <p>{translateSearch('Try another term or browse all lecture series.')}</p>
         </div>
-      ) : (
+      ) : view === 'grid' ? (
         <>
-          <div className="ms-card-grid" hidden={view !== 'grid'} data-lecture-grid="">
+          <div className="ms-card-grid" data-lecture-grid="">
             {displayedLectures.map((lecture) => {
               const lectureHref = href(`/masood/lectures/${lecture.id}/`);
               const lectureTopic = getLectureTopic(lecture);
@@ -136,49 +178,15 @@ export const MasoodLecturesPanel: React.FC<MasoodLecturesPanelProps> = ({
             })}
           </div>
 
-          <div className="ms-list-view" hidden={view !== 'list'}>
-            <table>
-              <caption className="sr-only">{translateSearch('Masood Academy lecture index')}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{translateSearch('Lec')}</th>
-                  <th scope="col">{translateSearch('Lecture title')}</th>
-                  <th className="ms-list-collection" scope="col">
-                    {translateSearch('Series')}
-                  </th>
-                  <th scope="col">{translateSearch('Lecture link')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredLectures.map((lecture) => {
-                  const lectureHref = href(`/masood/lectures/${lecture.id}/`);
-                  const lectureTopic = getLectureTopic(lecture);
-                  const seriesLabel = PLAYLIST_SHORT_NAMES[lecture.playlistType] || lecture.playlistType;
-                  return (
-                    <tr key={lecture.id} data-lecture-row={lecture.id}>
-                      <td>
-                        <bdi>{String(lecture.lectureNumber).padStart(2, '0')}</bdi>
-                      </td>
-                      <th scope="row">
-                        <a className="ms-row-link" href={lectureHref}>
-                          {lectureTopic}
-                        </a>
-                        <span className="ms-mobile-collection">{translateSearch(seriesLabel)}</span>
-                      </th>
-                      <td className="ms-list-collection">{translateSearch(seriesLabel)}</td>
-                      <td>
-                        <span className="ms-row-read" aria-hidden="true">
-                          {translateSearch('Study')}
-                          <ArrowRight size={17} />
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          <details open className="ms-list-view">
+            <summary>{translateSearch('Masood Academy lecture index')}</summary>
+            {lectureTable}
+          </details>
         </>
+      ) : (
+        <div className="ms-list-view">
+          {lectureTable}
+        </div>
       )}
 
       {filteredLectures.length > visibleCount && (

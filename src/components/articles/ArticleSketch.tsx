@@ -41,14 +41,16 @@ export function SketchStory({ kind, staticMode = false }: { kind: SketchKind; st
     return () => window.clearTimeout(timer);
   }, [playing, step]);
   const story = stories[kind];
-  return <figure className="article-sketch">
-    <SketchSvg kind={kind} step={step} />
-    <figcaption><strong>{story.title}</strong><p aria-live={playing ? 'off' : 'polite'}>{story.frames[step]}</p></figcaption>
-    {!staticMode && <div className="sketch-controls" aria-label="Illustration story controls">
-      {story.frames.map((_, i) => <button key={i} type="button" aria-label={`Show illustration step ${i + 1}`} aria-pressed={step === i} onClick={() => { setPlaying(false); setStep(i); }}>{i + 1}</button>)}
-      <button type="button" onClick={() => { if (playing) setPlaying(false); else { setStep(0); setPlaying(true); } }}>{playing ? 'Pause sketch' : 'Play sketch'}</button>
-      <DrawingZoom series={kind} index={1} step={step} title={story.title} description={story.frames[step]} />
-    </div>}
+  return <div className="article-sketch">
+    <figure style={{ margin: 0 }}>
+      <SketchSvg kind={kind} step={step} />
+      <figcaption><strong>{story.title}</strong><p aria-live={playing ? 'off' : 'polite'}>{story.frames[step]}</p></figcaption>
+      {!staticMode && <div className="sketch-controls" aria-label="Illustration story controls">
+        {story.frames.map((_, i) => <button key={i} type="button" aria-label={`Show illustration step ${i + 1}`} aria-pressed={step === i} onClick={() => { setPlaying(false); setStep(i); }}>{i + 1}</button>)}
+        <button type="button" onClick={() => { if (playing) setPlaying(false); else { setStep(0); setPlaying(true); } }}>{playing ? 'Pause sketch' : 'Play sketch'}</button>
+        <DrawingZoom series={kind} index={1} step={step} title={story.title} description={story.frames[step]} />
+      </div>}
+    </figure>
     <details><summary>Read all three steps</summary><ol>{story.frames.map(frame => <li key={frame}>{frame}</li>)}</ol></details>
-  </figure>;
+  </div>;
 }

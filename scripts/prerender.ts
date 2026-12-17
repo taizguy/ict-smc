@@ -320,7 +320,25 @@ function generatePrerenderedHtml(meta: RouteMeta): string {
   }
   // Optional Schema.org JSON-LD injection
   if (meta.schemaJson) {
-    const jsonLdString = `<script type="application/ld+json">\n${JSON.stringify(meta.schemaJson, null, 2).replace(/</g, '\\u003c')}\n</script>`;
+    const ogImgMatch = html.match(/<meta property="og:image" content="([^"]+)" \/>/);
+    const ogImgUrl = ogImgMatch?.[1];
+    let verifiedOgImage: string | undefined;
+    if (ogImgUrl && ogImgUrl.startsWith('https://learnsmc.xyz/')) {
+      const relAsset = new URL(ogImgUrl).pathname.replace(/^\/+/, '');
+      if (fs.existsSync(path.join(projectRoot, 'public', relAsset)) || fs.existsSync(path.join(distDir, relAsset))) {
+        verifiedOgImage = ogImgUrl;
+      }
+    }
+    const schemaObj = JSON.parse(JSON.stringify(meta.schemaJson));
+    const enrichArticleImage = (node: any) => {
+      if (!node || typeof node !== 'object') return;
+      if ((node['@type'] === 'Article' || node['@type'] === 'BlogPosting') && !node.image && verifiedOgImage) {
+        node.image = [verifiedOgImage];
+      }
+      if (Array.isArray(node['@graph'])) node['@graph'].forEach(enrichArticleImage);
+    };
+    enrichArticleImage(schemaObj);
+    const jsonLdString = `<script type="application/ld+json">\n${JSON.stringify(schemaObj, null, 2).replace(/</g, '\\u003c')}\n</script>`;
     html = html.replace('</head>', () => `  ${jsonLdString}\n  </head>`);
   }
 
@@ -757,7 +775,7 @@ const masoodSubPages: RouteMeta[] = [
     url: 'https://learnsmc.xyz/masood/animations/',
     outputPath: 'masood/animations/index.html',
     title: 'Animated SMC & ICT Explainers — Trader Abdullah Masood | LearnSMC',
-    description: 'Interactive visual animations of PO3, Fair Value Gap formation, Liquidity Sweeps, and Order Blocks by Trader Abdullah Masood.',
+    description: 'Interactive visual animations of PO3, Fair Value Gap formation, Liquidity Sweeps, and Order Blocks from Abdullah Masood notes.',
     canonical: 'https://learnsmc.xyz/masood/animations/',
     heading: 'Animated SMC & ICT Market Mechanics',
     subheading: 'Watch price action unfold step-by-step with interactive institutional diagrams.',
@@ -940,7 +958,7 @@ const workbenchTools: RouteMeta[] = [
     url: 'https://learnsmc.xyz/tools/compare/',
     outputPath: 'tools/compare/index.html',
     title: 'Concept Comparison Matrix — Side-by-Side Analysis | LearnSMC',
-    description: 'Contrast overlapping concepts such as Order Block vs Breaker Block, and BSL vs SSL.',
+    description: 'Contrast overlapping ICT concepts side by side, including Order Block vs Breaker Block, FVG vs IFVG, MSS vs BOS, and BSL vs SSL.',
     canonical: 'https://learnsmc.xyz/tools/compare/',
     heading: 'Concept Comparison Matrix',
     subheading: 'Side-by-side technical breakdown of frequently confused institutional concepts.',

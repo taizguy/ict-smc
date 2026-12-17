@@ -288,10 +288,10 @@ export const BreakerBlockContent: React.FC<{ staticOnly?: boolean }> = ({ static
                           setCheckedMap((prev) => ({ ...prev, [item.id]: e.target.checked }))
                         }
                       />
-                      <div className="bb-check-body">
+                      <span className="bb-check-body">
                         <strong>{t(item.label)}</strong>
                         <span>{t(item.detail)}</span>
-                      </div>
+                      </span>
                     </label>
                   );
                 })}

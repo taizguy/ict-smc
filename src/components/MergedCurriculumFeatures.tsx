@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { TextbookChapter } from '../types';
 import { getRegisteredLegacySupport, hasAbsorbedChapters, loadLegacyChapterSupport } from './legacyChapterSupport';
 
-const SELF_ANCHORED_MERGED_CHAPTERS = new Set([28, 30, 62]);
+const SELF_ANCHORED_MERGED_CHAPTERS = new Set([21, 25, 28, 30, 33, 50, 61, 62]);
 
 /** Retain source fragment anchors without rendering legacy bottom study blocks. */
 export function MergedCurriculumFeatures({chapterId,staticOnly=false}:{chapterId:number;staticOnly?:boolean}){

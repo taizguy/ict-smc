@@ -894,10 +894,10 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
             <label style={{ fontSize: 11 }}>Anchor Low
-              <input type="number" step="0.25" value={oteAnchorA} onChange={(e) => setOteAnchorA(Number(e.target.value))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4 }} />
+              <input type="number" min={0} step="0.25" value={oteAnchorA} onChange={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) setOteAnchorA(Math.max(0, v)); }} onBlur={() => setOteAnchorA((v) => (Number.isFinite(v) ? Math.max(0, v) : 0))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4 }} />
             </label>
             <label style={{ fontSize: 11 }}>Anchor High
-              <input type="number" step="0.25" value={oteAnchorB} onChange={(e) => setOteAnchorB(Number(e.target.value))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4 }} />
+              <input type="number" min={0} step="0.25" value={oteAnchorB} onChange={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) setOteAnchorB(Math.max(0, v)); }} onBlur={() => setOteAnchorB((v) => (Number.isFinite(v) ? Math.max(0, v) : 0))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4 }} />
             </label>
             <label style={{ fontSize: 11 }}>Contract
               <select value={contractSym} onChange={(e) => setContractSym(e.target.value as 'NQ' | 'MNQ')} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4 }}>
@@ -906,12 +906,12 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
               </select>
             </label>
             <label style={{ fontSize: 11 }}>Risk Budget ($)
-              <input type="number" min={25} step={25} value={riskBudget} onChange={(e) => setRiskBudget(Number(e.target.value))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4 }} />
+              <input type="number" min={25} step={25} value={riskBudget} onChange={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) setRiskBudget(Math.max(0, v)); }} onBlur={() => setRiskBudget((v) => (Number.isFinite(v) ? Math.max(25, v) : 25))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4 }} />
             </label>
           </div>
           <div className="studio-num" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 6, padding: 8, display: 'grid', gridTemplateColumns: '1fr auto', gap: 4 }}>
             <span>0.620 Retrace</span><strong>{oteCalc.ote62.toFixed(2)}</strong>
-            <span>0.705 Sweet Spot</span><strong style={{ color: '#16a34a' }}>{oteCalc.ote705.toFixed(2)}</strong>
+            <span>0.705 Sweet Spot</span><strong style={{ color: '#15803d' }}>{oteCalc.ote705.toFixed(2)}</strong>
             <span>0.790 Deep OTE</span><strong>{oteCalc.ote79.toFixed(2)}</strong>
             <span>Stop ({oteCalc.stopPts.toFixed(2)} pts)</span><strong style={{ color: '#dc2626' }}>{oteCalc.stopPrice.toFixed(2)}</strong>
             <span>Whole Contracts</span><strong>{oteCalc.contracts} {contractSym}</strong>

@@ -138,6 +138,7 @@ export const MasoodAnimatedExplainer: React.FC<MasoodAnimatedExplainerProps> = (
         {/* Playback Controls */}
         <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={() => setIsPlaying(!isPlaying)}
             className="flex items-center gap-2 px-4 py-2 rounded-full bg-surface border border-ink/[0.08] text-ink-secondary text-xs font-sans tabular-nums font-bold hover:bg-surface-raised transition-[color,background-color,border-color,box-shadow,opacity,transform] shadow-xs cursor-pointer"
             title={isPlaying ? 'Pause Animation' : 'Play Animation'}
@@ -146,11 +147,13 @@ export const MasoodAnimatedExplainer: React.FC<MasoodAnimatedExplainerProps> = (
             <span>{isPlaying ? 'Pause' : 'Play'}</span>
           </button>
           <button
+            type="button"
             onClick={handleReset}
             className="p-2 rounded-full bg-surface border border-ink/[0.08] text-ink-secondary hover:text-ink hover:bg-surface-raised transition-[color,background-color,border-color,box-shadow,opacity,transform] shadow-xs cursor-pointer"
             title="Restart Animation"
+            aria-label="Restart Animation"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
       </div>

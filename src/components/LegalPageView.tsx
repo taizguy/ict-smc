@@ -103,7 +103,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
           className="inline-flex items-center gap-2 text-xs font-sans tabular-nums text-ink-secondary hover:text-teal transition-colors py-2 px-3 rounded-lg hover:bg-ink/[0.04]"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>&larr; Return to Curriculum Directory</span>
+          <span>Return to Curriculum Directory</span>
         </a>
 
         <div className="flex items-center gap-2 text-xs font-sans tabular-nums text-ink-muted">
@@ -437,8 +437,9 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
                       </p>
                     )}
                     <div>
-                      <label className="block text-xs font-sans tabular-nums text-ink-secondary mb-1">Your Name</label>
+                      <label htmlFor="contact-name" className="block text-xs font-sans tabular-nums text-ink-secondary mb-1">Your Name</label>
                       <input
+                        id="contact-name"
                         type="text"
                         required
                         maxLength={120}
@@ -453,8 +454,9 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
                     </div>
 
                     <div>
-                      <label className="block text-xs font-sans tabular-nums text-ink-secondary mb-1">Your Email</label>
+                      <label htmlFor="contact-email" className="block text-xs font-sans tabular-nums text-ink-secondary mb-1">Your Email</label>
                       <input
+                        id="contact-email"
                         type="email"
                         required
                         maxLength={120}
@@ -469,8 +471,9 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
                     </div>
 
                     <div>
-                      <label className="block text-xs font-sans tabular-nums text-ink-secondary mb-1">Topic</label>
+                      <label htmlFor="contact-topic" className="block text-xs font-sans tabular-nums text-ink-secondary mb-1">Topic</label>
                       <select
+                        id="contact-topic"
                         value={contactForm.subject}
                         onChange={(e) => setContactForm({ ...contactForm, subject: e.target.value })}
                         className="w-full bg-surface border border-ink/[0.1] rounded-lg px-3 py-2 text-xs text-ink focus:border-brand focus:outline-none"
@@ -483,8 +486,9 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
                     </div>
 
                     <div>
-                      <label className="block text-xs font-sans tabular-nums text-ink-secondary mb-1">Message</label>
+                      <label htmlFor="contact-message" className="block text-xs font-sans tabular-nums text-ink-secondary mb-1">Message</label>
                       <textarea
+                        id="contact-message"
                         required
                         rows={4}
                         maxLength={1200}

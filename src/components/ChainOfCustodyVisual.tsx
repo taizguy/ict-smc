@@ -362,10 +362,10 @@ export const ChainOfCustodyCalculator: React.FC<{ staticOnly?: boolean }> = () =
         </label>
         <label className="coc-field">
           <span>{t('Local FVG Low / High')}</span>
-          <div style={{ display: 'flex', gap: '0.35rem' }}>
+          <span style={{ display: 'flex', gap: '0.35rem' }}>
             <input type="number" step="0.5" value={fvgLow} onChange={(e) => setFvgLow(Number(e.target.value))} aria-label={t('Local FVG Low')} />
             <input type="number" step="0.5" value={fvgHigh} onChange={(e) => setFvgHigh(Number(e.target.value))} aria-label={t('Local FVG High')} />
-          </div>
+          </span>
         </label>
         <label className="coc-field">
           <span>{t('Daily Date Tag')}</span>

@@ -122,9 +122,9 @@ export const CompareView: React.FC<CompareViewProps> = ({
           {/* Concept A Card */}
           <div className="bg-surface border border-ink/[0.08] rounded-2xl p-6 sm:p-7 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-ink/[0.07]">
-              <span className="px-3 py-0.5 rounded bg-brand/10 text-brand font-sans tabular-nums text-xs font-medium border border-brand/20 uppercase">
+              <h3 className="text-lg font-semibold text-ink">
                 {comparison.conceptA.name}
-              </span>
+              </h3>
             </div>
 
             <p className="text-ink-secondary text-sm leading-relaxed font-normal">
@@ -156,9 +156,9 @@ export const CompareView: React.FC<CompareViewProps> = ({
           {/* Concept B Card */}
           <div className="bg-surface border border-ink/[0.08] rounded-2xl p-6 sm:p-7 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-ink/[0.07]">
-              <span className="px-3 py-0.5 rounded bg-teal/10 text-teal font-sans tabular-nums text-xs font-medium border border-teal/20 uppercase">
+              <h3 className="text-lg font-semibold text-ink">
                 {comparison.conceptB.name}
-              </span>
+              </h3>
             </div>
 
             <p className="text-ink-secondary text-sm leading-relaxed font-normal">
@@ -190,9 +190,9 @@ export const CompareView: React.FC<CompareViewProps> = ({
 
         {/* The Decisive Separation Rule Card */}
         <div className="bg-surface border border-ink/[0.08] rounded-2xl p-6 sm:p-7 space-y-4">
-          <div className="flex items-center gap-2 text-ink font-sans tabular-nums text-xs uppercase">
+          <div className="flex items-center gap-2 text-ink">
             <Scale className="w-4 h-4 text-brand" />
-            <span className="font-semibold">The Decisive Execution Rule</span>
+            <h3 className="text-lg font-semibold text-ink">The Decisive Execution Rule</h3>
           </div>
 
           <div className="bg-emerald-500/5 p-4 rounded-xl border border-emerald-500/20 font-sans tabular-nums text-xs text-emerald-700 leading-relaxed">

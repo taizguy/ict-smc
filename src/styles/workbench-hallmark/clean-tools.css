@@ -1,0 +1,355 @@
+/* Clean neutral canvas and MD3 / LearnSMC typography hierarchy for Journal, Graph, Compare, and Mastery Profile. */
+
+main:has(.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"])) {
+  background: none;
+}
+
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) {
+  --wb-paper: transparent;
+  --wb-card: transparent;
+  --wb-grain: none;
+  --wb-ink: #121c32;
+  --wb-muted: #4f5d75;
+  --wb-rule: #dce3f0;
+  --wb-edge: #dce3f0;
+  --wb-link: #2453ef;
+  --wb-focus: #2453ef;
+  --wb-shadow: transparent;
+  --wb-glint: transparent;
+  --wb-surface-float: #ffffff;
+  --wb-active-tint: color-mix(in srgb, var(--wb-link) 9%, transparent);
+}
+
+html[data-theme="dark"] .wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) {
+  --wb-paper: transparent;
+  --wb-card: transparent;
+  --wb-grain: none;
+  --wb-ink: #eceef2;
+  --wb-muted: #b7bfc9;
+  --wb-rule: #3b4149;
+  --wb-edge: #3b4149;
+  --wb-link: #55b7ff;
+  --wb-focus: #55b7ff;
+  --wb-shadow: transparent;
+  --wb-glint: transparent;
+  --wb-surface-float: #15171c;
+  --wb-active-tint: color-mix(in srgb, var(--wb-link) 16%, transparent);
+}
+
+/* Shared shell surfaces (4 tools only) */
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) .workbench-header {
+  background: transparent !important;
+  border: 0;
+  border-bottom: 1px solid var(--wb-rule);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0 0 20px;
+}
+
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) .workbench-header nav,
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) .workbench-switcher > nav {
+  background: var(--wb-surface-float);
+  border: 1px solid var(--wb-rule);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.12);
+}
+
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) .workbench-header nav a[aria-current="page"] {
+  background: var(--wb-active-tint);
+  color: var(--wb-link);
+}
+
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) .study-panel,
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) > details {
+  background: transparent;
+  background-image: none;
+  border: 1px solid var(--wb-rule);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) > details {
+  border-top: 1px solid var(--wb-rule);
+}
+
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) button:not(.market-price-handle):not(.sg-stage *),
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) .study-button {
+  background: transparent;
+  background-image: none;
+  border: 1px solid var(--wb-rule);
+  border-radius: 8px;
+  box-shadow: none;
+  color: var(--wb-ink);
+}
+
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) :is(button, .study-button):hover:not(:disabled):not(.market-price-handle):not(.sg-stage *) {
+  background: color-mix(in srgb, var(--wb-ink) 4%, transparent);
+  border-color: var(--wb-link);
+  transform: none;
+}
+
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) :is(button, a)[aria-pressed="true"]:not(.sg-stage *),
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) .study-button[aria-current],
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) :is(button, a)[aria-selected="true"]:not(.sg-stage *) {
+  background: var(--wb-active-tint);
+  color: var(--wb-link);
+  border-color: var(--wb-link);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  background: transparent;
+  border: 1px solid var(--wb-rule);
+  border-radius: 8px;
+  color: var(--wb-ink);
+  font-family: var(--font-sans);
+  font-size: max(1rem, 16px);
+  line-height: 1.5;
+}
+
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) :is(aside.bg-teal\/5, p.bg-teal\/5, [role="status"]:not(:empty)) {
+  background: transparent;
+  border: 1px solid var(--wb-rule);
+  border-inline-start: 3px solid var(--wb-link);
+  border-radius: 8px;
+  color: var(--wb-muted);
+}
+
+/* 1. Trading Journal */
+.wb-suite[data-workbench-tool="journal"] nav a[aria-current="page"]:not(.guided-desk *) {
+  background: var(--wb-active-tint);
+  border-color: var(--wb-link);
+  color: var(--wb-link);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.wb-suite[data-workbench-tool="journal"] fieldset label:has(input:checked) {
+  background: var(--wb-active-tint);
+  border-inline-start: 2px solid var(--wb-link);
+}
+
+.wb-suite[data-workbench-tool="journal"] input[type="file"]::file-selector-button {
+  background: transparent;
+  border: 1px solid var(--wb-rule);
+  color: var(--wb-ink);
+}
+
+.wb-suite[data-workbench-tool="journal"] section:first-child > .grid > p strong {
+  font-family: var(--font-sans);
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--wb-ink);
+}
+
+/* 2. Knowledge Graph (keep .sg-stage dark for 3D WebGL contrast) */
+.wb-suite[data-workbench-tool="graph"] :is(.spatial-graph, .sg-inspector, .sg-search input, .concept-tree, .ct-legacy, .ct-branch, .ct-connections, .ct-toolbar input, .ct-toolbar button, .ct-root),
+.wb-suite[data-workbench-tool="graph"] .ct-sculpture :is(span, i, b) {
+  background: transparent;
+  border: 1px solid var(--wb-rule);
+  box-shadow: none;
+  color: var(--wb-ink);
+}
+
+.wb-suite[data-workbench-tool="graph"] .sg-inspector {
+  border-inline: 0;
+  border-bottom: 0;
+}
+
+.wb-suite[data-workbench-tool="graph"] :is(.ct-branch-toggle, .ct-tone-1 .ct-branch-toggle, .ct-tone-2 .ct-branch-toggle, .ct-tone-3 .ct-branch-toggle) {
+  background: transparent;
+  color: var(--wb-ink);
+  border-bottom: 1px solid var(--wb-rule);
+}
+
+.wb-suite[data-workbench-tool="graph"] .ct-leaves button[aria-pressed="true"] {
+  background: var(--wb-active-tint);
+  color: var(--wb-link);
+}
+
+.wb-suite[data-workbench-tool="graph"] .sg-results {
+  background: var(--wb-surface-float);
+  border: 1px solid var(--wb-rule);
+}
+
+/* 3. Compare Matrix */
+.wb-suite[data-workbench-tool="compare"] .compare-pages > div.bg-surface,
+.wb-suite[data-workbench-tool="compare"] .compare-pages div.bg-surface,
+.wb-suite[data-workbench-tool="compare"] .compare-pages :is(div, p).bg-surface-muted,
+.wb-suite[data-workbench-tool="compare"] .compare-pages div.bg-surface-raised,
+.wb-suite[data-workbench-tool="compare"] .compare-pages :is(div, p, li)[class*="bg-ink/"] {
+  background: transparent;
+  background-image: none;
+  border-color: var(--wb-rule);
+  box-shadow: none;
+}
+
+.wb-suite[data-workbench-tool="compare"] .compare-pages .md\:grid-cols-2 > .bg-surface:first-child,
+.wb-suite[data-workbench-tool="compare"] .compare-pages .md\:grid-cols-2 > .bg-surface:last-child {
+  border-top: 1px solid var(--wb-rule);
+}
+
+.wb-suite[data-workbench-tool="compare"] .compare-pages :is(div, p, li)[class*="bg-emerald-"],
+.wb-suite[data-workbench-tool="compare"] .compare-pages div[class*="bg-positive/"] {
+  background: transparent;
+  border: 1px solid var(--wb-rule);
+  border-inline-start: 3px solid var(--wb-positive);
+  color: var(--wb-ink);
+}
+
+.wb-suite[data-workbench-tool="compare"] .compare-pages :is(div, p, li)[class*="bg-rose-"],
+.wb-suite[data-workbench-tool="compare"] .compare-pages div[class*="bg-negative/"] {
+  background: transparent;
+  border: 1px solid var(--wb-rule);
+  border-inline-start: 3px solid var(--wb-negative);
+  color: var(--wb-ink);
+}
+
+.wb-suite[data-workbench-tool="compare"] .compare-pages p.bg-teal\/10 {
+  background: transparent;
+  border: 1px solid var(--wb-rule);
+  color: var(--wb-link);
+}
+
+.wb-suite[data-workbench-tool="compare"] .compare-pages table,
+.wb-suite[data-workbench-tool="compare"] .compare-pages caption,
+.wb-suite[data-workbench-tool="compare"] .compare-pages th,
+.wb-suite[data-workbench-tool="compare"] .compare-pages thead th,
+.wb-suite[data-workbench-tool="compare"] .compare-pages thead th:nth-child(2),
+.wb-suite[data-workbench-tool="compare"] .compare-pages thead th:nth-child(3) {
+  background: transparent;
+  color: var(--wb-ink);
+}
+
+.wb-suite[data-workbench-tool="compare"] .compare-pages thead th {
+  border-bottom: 2px solid var(--wb-rule);
+}
+
+.wb-suite[data-workbench-tool="compare"] .compare-pages :is(a, button).border {
+  background: transparent;
+  background-image: none;
+  border-color: var(--wb-rule);
+  box-shadow: none;
+}
+
+.wb-suite[data-workbench-tool="compare"] .compare-pages :is(a[aria-current="page"], button[aria-pressed="true"]).border {
+  background: var(--wb-active-tint);
+  border-color: var(--wb-link);
+  color: var(--wb-link);
+  box-shadow: none;
+}
+
+/* 4. Mastery Profile */
+.wb-suite[data-workbench-tool="dashboard"] nav a[aria-current="page"]:not(.guided-desk *) {
+  background: var(--wb-active-tint);
+  border-color: var(--wb-link);
+  color: var(--wb-link);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.wb-suite[data-workbench-tool="dashboard"] fieldset > label {
+  background: transparent;
+  border-color: var(--wb-rule);
+}
+
+.wb-suite[data-workbench-tool="dashboard"] fieldset > label:has(input:checked) {
+  background: var(--wb-active-tint);
+  border-color: var(--wb-link);
+  box-shadow: inset 3px 0 0 var(--wb-link);
+}
+
+.wb-suite[data-workbench-tool="dashboard"] progress,
+.wb-suite[data-workbench-tool="dashboard"] progress::-webkit-progress-bar {
+  background: color-mix(in srgb, var(--wb-ink) 8%, transparent);
+  border-color: var(--wb-rule);
+}
+
+.wb-suite[data-workbench-tool="dashboard"] progress::-webkit-progress-value,
+.wb-suite[data-workbench-tool="dashboard"] progress::-moz-progress-bar {
+  background: var(--wb-link);
+}
+
+/* Typography & Heading Hierarchy (MD3 + LearnSMC guide) */
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) .workbench-header h1 {
+  font-family: var(--md-sys-typescale-headline-large-font);
+  font-size: var(--md-sys-typescale-headline-large-size);
+  font-weight: var(--md-sys-typescale-headline-large-weight);
+  line-height: var(--md-sys-typescale-headline-large-line-height);
+  letter-spacing: var(--md-sys-typescale-headline-large-tracking);
+  text-wrap: balance;
+}
+
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) :is(h2, .sg-intro h2, .ct-intro h2, .compare-pages h2) {
+  font-family: var(--md-sys-typescale-headline-medium-font);
+  font-size: var(--md-sys-typescale-headline-medium-size);
+  font-weight: var(--md-sys-typescale-headline-medium-weight);
+  line-height: var(--md-sys-typescale-headline-medium-line-height) !important;
+  letter-spacing: var(--md-sys-typescale-headline-medium-tracking);
+  text-wrap: balance;
+}
+
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) :is(h3, .compare-pages h3, .sg-inspector h3, .ct-connections h3) {
+  font-family: var(--md-sys-typescale-title-large-font);
+  font-size: var(--md-sys-typescale-title-large-size);
+  font-weight: var(--md-sys-typescale-title-large-weight);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  letter-spacing: var(--md-sys-typescale-title-large-tracking);
+  text-wrap: balance;
+}
+
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) :is(legend, caption, .ct-branch-toggle strong) {
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--wb-ink);
+}
+
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) :is(p, li, dd, td) {
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  font-weight: 400;
+  line-height: 1.75;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) td {
+  line-height: 1.65;
+}
+
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) :is(th, form label) {
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: 600;
+  line-height: 1.43;
+}
+
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) :is(.sg-intro > span, .ct-eyebrow, .compare-pages .tracking-\[0\.16em\]) {
+  font-family: var(--md-sys-typescale-label-medium-font);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--wb-link);
+}
+
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) :is(dt, small) {
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--wb-muted);
+}
+
+/* Urdu parity */
+html:lang(ur) .wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) :is(h1, h2, h3, h4, .sg-intro > span, .ct-eyebrow) {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+html:lang(ur) .wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) :is(p, li, dd, td) {
+  line-height: 1.85;
+}

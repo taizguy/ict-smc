@@ -3,18 +3,32 @@
   --dc-ink: var(--rr-ink);
   --dc-muted: var(--rr-muted);
   --dc-border: var(--rr-line);
+  --dc-paper: var(--rr-paper, #ffffff);
+  --dc-panel: #f8fafc;
+  --dc-grid: #e2e8f0;
+  --dc-slate: #64748b;
   --dc-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
   --dc-emerald: #059669;
   --dc-amber: #d97706;
   --dc-crimson: #e11d48;
   --dc-accent: #059669;
+  --dc-emerald-soft: color-mix(in srgb, var(--dc-emerald) 14%, transparent);
+  --dc-crimson-soft: color-mix(in srgb, var(--dc-crimson) 14%, transparent);
+  --dc-amber-soft: color-mix(in srgb, var(--dc-amber) 14%, transparent);
 }
 
 html[data-theme='dark'] .dc-document {
+  --dc-paper: var(--rr-paper, #151515);
+  --dc-panel: #1c2128;
+  --dc-grid: #2b323b;
+  --dc-slate: #94a3b8;
   --dc-emerald: #34d399;
   --dc-amber: #fbbf24;
   --dc-crimson: #fb7185;
   --dc-accent: #34d399;
+  --dc-emerald-soft: color-mix(in srgb, var(--dc-emerald) 20%, transparent);
+  --dc-crimson-soft: color-mix(in srgb, var(--dc-crimson) 20%, transparent);
+  --dc-amber-soft: color-mix(in srgb, var(--dc-amber) 20%, transparent);
 }
 
 .dc-sec-head {
@@ -160,24 +174,44 @@ html[data-theme='dark'] .dc-document {
 .dc-document .dc-btn.is-primary,
 .dc-btn.is-active,
 .dc-btn.is-primary {
-  background-color: #059669;
-  border-color: #059669;
-  color: #ffffff;
+  background-color: var(--dc-emerald);
+  border-color: var(--dc-emerald);
+  color: var(--rr-on-accent, #ffffff);
 }
 
 .dc-svg {
   width: 100%;
   height: auto;
   display: block;
+  direction: ltr;
+  font-family: var(--font-sans);
+}
+
+.dc-svg text {
+  font-family: var(--font-sans);
+}
+
+.dc-svg .dc-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .dc-canvas-host {
   width: 100%;
-  min-height: 270px;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--dc-border);
-  background: color-mix(in srgb, var(--dc-ink) 3%, var(--rr-paper));
+  background: var(--dc-panel);
+}
+
+.dc-mini-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--dc-border);
+  background: var(--dc-panel);
+  direction: ltr;
 }
 
 .dc-caption {

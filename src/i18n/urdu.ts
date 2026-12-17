@@ -89,6 +89,8 @@ import {precisionOsokTranslations} from '../data/chapters/precisionOsokTranslati
 import {newsVolatilityTranslations} from '../data/chapters/newsVolatilityTranslations';
 import {weeklyOptionsTranslations} from '../data/chapters/weeklyOptionsTranslations';
 import {priceMovementTranslations} from '../data/chapters/priceMovementTranslations';
+import {orderMatchingTranslations} from '../data/chapters/orderMatchingTranslations';
+import {displacementTranslations} from '../data/chapters/displacementTranslations';
 import {curriculumHubUrdu} from '../data/curriculumHubContent';
 import {curriculumPhase1Urdu} from '../data/curriculumPhase1Urdu';
 import claimsReviewUrdu from './claims-review-urdu.json';
@@ -541,7 +543,24 @@ Object.assign(urdu,Object.fromEntries(Object.entries(precisionOsokTranslations).
 Object.assign(urdu,Object.fromEntries(Object.entries(newsVolatilityTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 Object.assign(urdu,Object.fromEntries(Object.entries(weeklyOptionsTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
+Object.assign(urdu,Object.fromEntries(Object.entries(orderMatchingTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(displacementTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
 Object.assign(urdu, {
   'Order Blocks: Boundaries and Mitigation': 'آرڈر بلاکس: حدود اور مٹیگیشن',
   'Breaker Blocks: Failed Order Block Studies': 'بریکر بلاکس: ناکام آرڈر بلاک کے مطالعے',
+  'FVG': 'FVG',
+  'RDRB': 'RDRB',
+  'BOS': 'BOS',
+  'BISI / SIBI': 'BISI / SIBI',
+  'IFVG': 'IFVG',
+  'MSS / CHoCH': 'MSS / CHoCH',
+  'ATR': 'ATR',
+  'OTE': 'OTE',
+  'MSS': 'MSS',
+  'MVRV = 2': 'MVRV = 2',
+  'NUPL = 0.5': 'NUPL = 0.5',
+  'Time and Sessions | LearnSMC': 'وقت اور سیشنز — ICT نصاب | LearnSMC',
+  'Risk Management | LearnSMC': 'رسک مینجمنٹ — ICT نصاب | LearnSMC',
 });

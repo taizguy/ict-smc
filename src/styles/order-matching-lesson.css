@@ -3,20 +3,36 @@
   --om-ink: var(--rr-ink);
   --om-muted: var(--rr-muted);
   --om-border: var(--rr-line);
+  --om-paper: var(--rr-paper, #ffffff);
+  --om-panel: #f8fafc;
+  --om-grid: #e2e8f0;
   --om-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
   --om-accent: #4f46e5;
   --om-cyan: #0891b2;
   --om-emerald: #059669;
   --om-crimson: #e11d48;
   --om-amber: #d97706;
+  --om-wash-accent: color-mix(in srgb, var(--om-accent) 12%, transparent);
+  --om-wash-cyan: color-mix(in srgb, var(--om-cyan) 12%, transparent);
+  --om-wash-emerald: color-mix(in srgb, var(--om-emerald) 12%, transparent);
+  --om-wash-crimson: color-mix(in srgb, var(--om-crimson) 12%, transparent);
+  --om-wash-amber: color-mix(in srgb, var(--om-amber) 12%, transparent);
 }
 
 html[data-theme='dark'] .om-document {
+  --om-paper: var(--rr-paper, #151515);
+  --om-panel: #1c2128;
+  --om-grid: #2b323b;
   --om-accent: #818cf8;
   --om-cyan: #22d3ee;
   --om-emerald: #34d399;
   --om-crimson: #fb7185;
   --om-amber: #fbbf24;
+  --om-wash-accent: color-mix(in srgb, var(--om-accent) 20%, transparent);
+  --om-wash-cyan: color-mix(in srgb, var(--om-cyan) 20%, transparent);
+  --om-wash-emerald: color-mix(in srgb, var(--om-emerald) 20%, transparent);
+  --om-wash-crimson: color-mix(in srgb, var(--om-crimson) 20%, transparent);
+  --om-wash-amber: color-mix(in srgb, var(--om-amber) 20%, transparent);
 }
 
 .om-sec-head {
@@ -172,24 +188,44 @@ html[data-theme='dark'] .om-document {
 .om-document .om-btn.is-primary,
 .om-btn.is-active,
 .om-btn.is-primary {
-  background-color: #4f46e5;
-  border-color: #4f46e5;
-  color: #ffffff;
+  background-color: var(--om-accent);
+  border-color: var(--om-accent);
+  color: var(--rr-on-accent, #ffffff);
 }
 
 .om-svg {
   width: 100%;
   height: auto;
   display: block;
+  direction: ltr;
+  font-family: var(--font-sans);
+}
+
+.om-svg text {
+  font-family: var(--font-sans);
+}
+
+.om-svg .om-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .om-canvas-host {
   width: 100%;
-  min-height: 270px;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--om-border);
-  background: color-mix(in srgb, var(--om-ink) 3%, var(--rr-paper));
+  background: var(--om-panel);
+}
+
+.om-mini-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--om-border);
+  background: var(--om-panel);
+  direction: ltr;
 }
 
 .om-caption {

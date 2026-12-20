@@ -5,6 +5,9 @@ export const theinnercircletradersNewComparisons: ConceptComparison[] = [
   {
     id: 'cisd_vs_mss',
     title: 'CISD (Change in State of Delivery) vs. MSS (Market Structure Shift)',
+    shortTitle: 'CISD vs. MSS',
+    track: 'execution-models',
+    schematicType: 'cisd_vs_mss',
     conceptA: {
       name: 'Change in State of Delivery (CISD)',
       summary: 'In the ICT framework, CISD uses a candle close through a selected delivery-sequence opening price as a possible change-of-state reference. It does not reveal an algorithm or prove that buying has switched to selling.',
@@ -30,13 +33,20 @@ export const theinnercircletradersNewComparisons: ConceptComparison[] = [
     keyDifference: 'CISD is the algorithmic engine shifting gears at the candle level; MSS is the structural confirmation on the swing chart. CISD gives sniper entries with small stops; MSS gives conservative confirmation with larger stops.',
     commonConfusion: 'Thinking an MSS is required before entering. Waiting for the MSS often means entering after half the expansion move has already completed.',
     decisionRule: 'Enter aggressively on CISD at session extremes with SMT divergence; use MSS when trading higher timeframe daily swings or when liquidity was not decisively swept.',
-    diagramSnippet: 'Liquidity Sweep ──> [CISD: Candle Body Closes Through Open] ──(Price Drops 20 pts)──> [MSS: Swing Low Breaks]'
+    diagramSnippet: 'Liquidity Sweep ──> [CISD: Candle Body Closes Through Open] ──(Price Drops 20 pts)──> [MSS: Swing Low Breaks]',
+    relatedChapters: [
+      { slug: 'opening-gap-matrices-ndog-nwog-csod', label: 'Opening Gaps & CSoD' },
+      { slug: 'market-structure-shift-mss-verified-directional-shift', label: 'Market Structure Shift' }
+    ]
   },
 
   // 2. Standard IFVG vs Reaper IFVG
   {
   "id": "standard_ifvg_vs_reaper_ifvg",
   "title": "Standard IFVG & Reaper: Definition and Source Context",
+  "shortTitle": "Standard IFVG vs. Reaper",
+  "track": "pd-arrays",
+  "schematicType": "imbalance_inversion",
   "conceptA": {
     "name": "Standard Inversion FVG (IFVG)",
     "summary": "An IFVG study asks whether a previously defined FVG changes its role after a specified price break. Define the break and retest rules; a later failure is still possible.",
@@ -55,13 +65,20 @@ export const theinnercircletradersNewComparisons: ConceptComparison[] = [
   },
   "keyDifference": "A standard IFVG study concerns a role change in a selected gap. The reviewed Reaper variant combines nested gap references with a breaker context; it is not every failed inversion.",
   "commonConfusion": "A failed IFVG is not an automatic instruction to reverse a live position.",
-  "decisionRule": "A chart label is not an entry instruction or proof of institutional intent. Define the rule, invalidation and costs before replay."
+  "decisionRule": "A chart label is not an entry instruction or proof of institutional intent. Define the rule, invalidation and costs before replay.",
+  "relatedChapters": [
+    { "slug": "inverse-fair-value-gaps-ifvg-role-reversal-imbalances", "label": "Inverse Fair Value Gaps" },
+    { "slug": "reaper-ifvg-and-suspension-block-advancements", "label": "Suspension Blocks & Reaper FVG" }
+  ]
 },
 
   // 3. Suspension Block vs Propulsion Block vs Order Block
   {
   "id": "suspension_vs_propulsion_vs_ob",
   "title": "ICT Suspension Block vs. Propulsion Block vs. Standard Order Block",
+  "shortTitle": "Suspension vs. Propulsion vs. OB",
+  "track": "pd-arrays",
+  "schematicType": "ob_vs_breaker",
   "conceptA": {
     "name": "Suspension Block",
     "summary": "In the reviewed April 2026 explanation, ICT examines separations between adjacent candle bodies while their wicks touch or overlap. These are volume imbalances in his terminology. Mark the actual close/open prices around the selected candle; an isolated counter-trend pause alone is not the definition illustrated here.",
@@ -81,13 +98,20 @@ export const theinnercircletradersNewComparisons: ConceptComparison[] = [
   },
   "keyDifference": "The reviewed Suspension Block example identifies body-price gaps and contract-specific context. A propulsion study refers to interaction with a selected prior order block.",
   "commonConfusion": "A candle suspended in open space alone does not establish a Suspension Block or a safe first-touch entry.",
-  "decisionRule": "A chart label is not an entry instruction or proof of institutional intent. Define the rule, invalidation and costs before replay."
+  "decisionRule": "A chart label is not an entry instruction or proof of institutional intent. Define the rule, invalidation and costs before replay.",
+  "relatedChapters": [
+    { "slug": "order-blocks-ob-and-mitigation", "label": "Order Blocks & Mitigation" },
+    { "slug": "reaper-ifvg-and-suspension-block-advancements", "label": "Suspension Blocks & Reaper FVG" }
+  ]
 },
 
   // 4. Candle Range Theory (CRT) vs Power of 3 (AMD)
   {
     id: 'crt_vs_amd',
     title: 'Candle Range Theory (CRT) vs. Power of 3 (Accumulation, Manipulation, Distribution)',
+    shortTitle: 'CRT vs. Power of 3 (AMD)',
+    track: 'time-narrative',
+    schematicType: 'crt_vs_amd',
     conceptA: {
       name: 'Candle Range Theory (CRT)',
       summary: 'A systematic session-execution framework that uses a specific prior time-container candle (e.g. Asian session or London session) as a mechanical Reference Candle.',
@@ -113,13 +137,20 @@ export const theinnercircletradersNewComparisons: ConceptComparison[] = [
     keyDifference: 'PO3 is the universal algorithmic philosophy (AMD cycle); CRT is the specific session-by-session tactical execution framework that puts exact price levels on the PO3 manipulation and distribution phases.',
     commonConfusion: 'Trying to trade PO3 without reference boundaries. CRT provides the exact lines where PO3 manipulation begins and ends.',
     decisionRule: 'Understand PO3 to know what the algorithm is doing in principle; use CRT to mark the exact Reference Candle lines on your chart for daily execution.',
-    diagramSnippet: 'PO3 Principle: [Accumulate ──> Manipulate ──> Distribute] ===> CRT Tactical Lines: [Asian Low Sweep ──> Ride to Asian High]'
+    diagramSnippet: 'PO3 Principle: [Accumulate ──> Manipulate ──> Distribute] ===> CRT Tactical Lines: [Asian Low Sweep ──> Ride to Asian High]',
+    relatedChapters: [
+      { slug: 'candle-range-theory-crt-strategy', label: 'Candle Range Theory (CRT)' },
+      { slug: 'daily-profiles-and-intraday-power-of-three-po3', label: 'Daily Profiles & PO3' }
+    ]
   },
 
   // 5. Balanced Price Range (BPR) vs. RDRB (Redelivered BPR)
   {
   "id": "bpr_vs_rdrb",
   "title": "Balanced Price Range (BPR) vs. ICT RDRB (Redelivered BPR)",
+  "shortTitle": "BPR vs. RDRB",
+  "track": "pd-arrays",
+  "schematicType": "bpr_vs_rdrb",
   "conceptA": {
     "name": "Balanced Price Range (BPR)",
     "summary": "For this exercise, a BPR is the overlap of explicitly selected opposing FVG intervals. Save the interval boundaries before counting revisits.",
@@ -138,13 +169,19 @@ export const theinnercircletradersNewComparisons: ConceptComparison[] = [
   },
   "keyDifference": "A formation and a later revisit are different observations. The named second-touch rules and improved expectancy have not been authenticated here.",
   "commonConfusion": "A second reaction does not justify increasing risk or deleting failed first tests from a study.",
-  "decisionRule": "A chart label is not an entry instruction or proof of institutional intent. Define the rule, invalidation and costs before replay."
+  "decisionRule": "A chart label is not an entry instruction or proof of institutional intent. Define the rule, invalidation and costs before replay.",
+  "relatedChapters": [
+    { "slug": "rdrb-balanced-price-range-and-enigma-fvg", "label": "BPR, RDRB & Enigma FVG" }
+  ]
 },
 
   // 6. Silver Bullet 60-Minute Precision Window vs 3 AM London Open
   {
   "id": "silver_bullet_vs_3am_london",
   "title": "Silver Bullet 60-Minute Window vs. 3 AM London Open Execution",
+  "shortTitle": "Silver Bullet vs. 3 AM London",
+  "track": "execution-models",
+  "schematicType": "model_vs_window",
   "conceptA": {
     "name": "ICT Silver Bullet Strategy",
     "summary": "The reviewed Silver Bullet lesson uses 03:00–04:00, 10:00–11:00 and 14:00–15:00 New York local entry windows. An entry hour is not a compulsory exit deadline.",
@@ -163,6 +200,10 @@ export const theinnercircletradersNewComparisons: ConceptComparison[] = [
   },
   "keyDifference": "The London Silver Bullet entry hour overlaps part of a broader London-session study. Their entry conditions and exit rules should be stated separately.",
   "commonConfusion": "Do not treat 05:00 New York time as London’s exchange close or assume every time window supplies a trade.",
-  "decisionRule": "A chart label is not an entry instruction or proof of institutional intent. Define the rule, invalidation and costs before replay."
+  "decisionRule": "A chart label is not an entry instruction or proof of institutional intent. Define the rule, invalidation and costs before replay.",
+  "relatedChapters": [
+    { "slug": "silver-bullet-model", "label": "ICT Silver Bullet" },
+    { "slug": "asian-range-london-open", "label": "Asian Range & London Open" }
+  ]
 }
 ];

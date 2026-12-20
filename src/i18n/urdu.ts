@@ -91,6 +91,7 @@ import {weeklyOptionsTranslations} from '../data/chapters/weeklyOptionsTranslati
 import {priceMovementTranslations} from '../data/chapters/priceMovementTranslations';
 import {orderMatchingTranslations} from '../data/chapters/orderMatchingTranslations';
 import {displacementTranslations} from '../data/chapters/displacementTranslations';
+import {compareUrdu} from './compare-urdu';
 import {curriculumHubUrdu} from '../data/curriculumHubContent';
 import {curriculumPhase1Urdu} from '../data/curriculumPhase1Urdu';
 import claimsReviewUrdu from './claims-review-urdu.json';
@@ -563,4 +564,5 @@ Object.assign(urdu, {
   'NUPL = 0.5': 'NUPL = 0.5',
   'Time and Sessions | LearnSMC': 'وقت اور سیشنز — ICT نصاب | LearnSMC',
   'Risk Management | LearnSMC': 'رسک مینجمنٹ — ICT نصاب | LearnSMC',
+  ...compareUrdu,
 });

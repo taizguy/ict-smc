@@ -210,9 +210,58 @@ export interface ICTConcept {
   collectionTags?: ('34_masterclass' | '15_pd_arrays' | '5_entry_models' | '5_opening_ranges' | 'algorithmic_signatures' | 'mentorship_2026')[];
 }
 
+export type CompareTrackId =
+  | 'pd-arrays'
+  | 'structure-liquidity'
+  | 'execution-models'
+  | 'time-narrative'
+  | 'markets-management';
+
+export type CompareSchematicType =
+  | 'imbalance_inversion'
+  | 'ob_vs_breaker'
+  | 'ob_vs_mitigation'
+  | 'bos_vs_mss'
+  | 'sweep_vs_breakout'
+  | 'irl_vs_erl'
+  | 'scalp_vs_osok'
+  | 'model_vs_window'
+  | 'cisd_vs_mss'
+  | 'gap_vs_fvg'
+  | 'bpr_vs_rdrb'
+  | 'crt_vs_amd'
+  | 'ote_vs_fvg'
+  | 'bsl_vs_ssl'
+  | 'divergence'
+  | 'session_windows'
+  | 'market_profiles'
+  | 'trade_management';
+
+export interface CompareSpecRow {
+  dimension: string;
+  conceptAValue: string;
+  conceptBValue: string;
+  diff: boolean;
+}
+
+export interface CompareTapeCheck {
+  prompt: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+export interface CompareRelatedChapter {
+  slug: string;
+  label: string;
+}
+
 export interface ConceptComparison {
   id: string;
   title: string;
+  shortTitle?: string;
+  track?: CompareTrackId;
+  schematicType?: CompareSchematicType;
   conceptA: {
     name: string;
     summary: string;
@@ -229,6 +278,9 @@ export interface ConceptComparison {
   commonConfusion: string;
   decisionRule: string;
   diagramSnippet?: string;
+  specRows?: CompareSpecRow[];
+  tapeCheck?: CompareTapeCheck;
+  relatedChapters?: CompareRelatedChapter[];
 }
 
 export interface JournalEntry {

@@ -204,7 +204,7 @@ export const TradingToolsWorkbench: React.FC<TradingToolsWorkbenchProps> = ({
   return (
     <div data-workbench-tool={activeTool} className="wb-suite workbench-pages academy-surface space-y-8 sm:space-y-12 pb-20 text-ink">
 
-      <WorkbenchHeader activeTool={activeTool} heading={resolvedHeading} />
+      {activeTool !== 'compare' && <WorkbenchHeader activeTool={activeTool} heading={resolvedHeading} />}
 
       {/* Render Active Tool Content */}
       <div className="workbench-content">
@@ -282,7 +282,7 @@ export const TradingToolsWorkbench: React.FC<TradingToolsWorkbenchProps> = ({
         </div>
       </div>
 
-      {(() => { if(activeTool==='chartlab')return null; const guide = toolStudyGuide(documentPath || (typeof window === 'undefined' ? '' : window.location.pathname)); return guide ? <details className="workbench-reading-guide space-y-3 text-sm leading-relaxed"><summary className="cursor-pointer py-3">{t(guide.title)}</summary>{guide.paragraphs.map(p => <p key={p}>{t(p)}</p>)}<p><a href="/curriculum/" className="underline">Study the curriculum</a> and <a href="/about/#editorial-policy" className="underline">editorial policy</a>.</p><FinancialDisclaimer /></details> : null; })()}
+      {(() => { if(activeTool==='chartlab' || activeTool==='compare')return null; const guide = toolStudyGuide(documentPath || (typeof window === 'undefined' ? '' : window.location.pathname)); return guide ? <details className="workbench-reading-guide space-y-3 text-sm leading-relaxed"><summary className="cursor-pointer py-3">{t(guide.title)}</summary>{guide.paragraphs.map(p => <p key={p}>{t(p)}</p>)}<p><a href="/curriculum/" className="underline">Study the curriculum</a> and <a href="/about/#editorial-policy" className="underline">editorial policy</a>.</p><FinancialDisclaimer /></details> : null; })()}
     </div>
   );
 };

@@ -957,13 +957,13 @@ const workbenchTools: RouteMeta[] = [
   {
     url: 'https://learnsmc.xyz/tools/compare/',
     outputPath: 'tools/compare/index.html',
-    title: 'Concept Comparison Matrix — Side-by-Side Analysis | LearnSMC',
-    description: 'Contrast overlapping ICT concepts side by side, including Order Block vs Breaker Block, FVG vs IFVG, MSS vs BOS, and BSL vs SSL.',
+    title: 'Concept Comparison Matrix — 40 SMC & ICT Pairings | LearnSMC',
+    description: 'Contrast 40 curriculum-grounded Smart Money & ICT pairings side by side across PD Arrays, Structure, Execution Models, Time, and Markets.',
     canonical: 'https://learnsmc.xyz/tools/compare/',
-    heading: 'Concept Comparison Matrix',
-    subheading: 'Side-by-side technical breakdown of frequently confused institutional concepts.',
+    heading: 'ICT & Smart Money Concept Comparison Matrix',
+    subheading: 'Side-by-side technical breakdown of 40 frequently confused institutional concepts.',
     badge: 'Side-by-Side Analysis',
-    bodyHtml: '<p style="line-height: 1.7; color: #435b50;">Direct contrast between Order Blocks vs Breaker Blocks, MSS vs BOS, and Liquidity Sweeps vs Real Structural Breaks.</p>'
+    bodyHtml: '<p style="line-height: 1.7; color: #435b50;">Direct contrast across 40 pairings including Fair Value Gap vs IFVG, Order Block vs Breaker, BOS vs MSS, and BSL vs SSL.</p>'
   },
   {
     url: 'https://learnsmc.xyz/tools/profile/',

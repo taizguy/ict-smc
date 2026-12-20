@@ -217,6 +217,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     feedback: WorkspaceFeedback;
   } | null>(null);
   const failedTimersRef = useRef<Map<string, number>>(new Map());
+  const passedDrawingIdsRef = useRef<Set<string>>(new Set());
   const [mastery, setMastery] = useState<MasteryState>(() => readMastery());
 
   // Watch Example (Storyboard) mode
@@ -247,6 +248,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
       window.clearTimeout(timer);
     }
     failedTimersRef.current.clear();
+    passedDrawingIdsRef.current.clear();
   }, [activeSlug, drill.recommendedTf, drill.storyboardId]);
 
   useEffect(() => {
@@ -535,6 +537,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
         return;
       }
       if (fb.status === 'EXACT_MATCH') {
+        passedDrawingIdsRef.current.add(d.id);
         setLastFeedback({
           drawingId: d.id,
           feedback: { ...fb, reason: sanitizeFeedbackText(fb.reason) },
@@ -625,7 +628,9 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
       );
       const timer = window.setTimeout(() => {
         failedTimersRef.current.delete(d.id);
-        setDrawings((prev) => prev.filter((x) => x.id !== d.id));
+        if (!passedDrawingIdsRef.current.has(d.id)) {
+          setDrawings((prev) => prev.filter((x) => x.id !== d.id));
+        }
       }, 1500);
       failedTimersRef.current.set(d.id, timer);
     },
@@ -643,6 +648,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
   const handleDrawingUpdated = useCallback(
     (d: DrawingObject) => {
       setDrawings((prev) => prev.map((x) => (x.id === d.id ? d : x)));
+      if (passedDrawingIdsRef.current.has(d.id)) return;
       evaluateDrawing(d);
     },
     [evaluateDrawing],
@@ -651,6 +657,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
   const handleDrawingDeleted = useCallback(
     (id: string) => {
       clearFailedTimer(id);
+      passedDrawingIdsRef.current.delete(id);
       setDrawings((prev) => prev.filter((x) => x.id !== id));
       setLastFeedback((cur) => (cur?.drawingId === id ? null : cur));
     },
@@ -706,7 +713,10 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
       dashed: true,
       withAnatomy: true,
     });
-    const note = `${nextTarget.label} (${formatEtTime(nextTarget.startEpoch)} → ${formatEtTime(nextTarget.endEpoch)}) · ${sanitizeFeedbackText(nextTarget.detail)}`;
+    const startEt = formatEtTime(nextTarget.startEpoch);
+    const endEt = formatEtTime(nextTarget.endEpoch);
+    const timeRange = startEt === endEt ? startEt : `${startEt} → ${endEt}`;
+    const note = `${nextTarget.label} (${timeRange}) · ${sanitizeFeedbackText(nextTarget.detail)}`;
     setGhostExample({ overlay, note });
 
     const maxEpoch =
@@ -751,6 +761,11 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
   };
 
   const handleRandomWindow = () => {
+    for (const timer of failedTimersRef.current.values()) {
+      window.clearTimeout(timer);
+    }
+    failedTimersRef.current.clear();
+    passedDrawingIdsRef.current.clear();
     setDrawings([]);
     setCaughtIds(new Set());
     setLastFeedback(null);
@@ -1315,7 +1330,16 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
               type="button"
               aria-label={ur ? CHART_LAB_UI_URDU.dismissFeedback : 'Dismiss feedback'}
               onClick={() => setLastFeedback(null)}
-              style={{ border: 0, background: 'transparent', cursor: 'pointer', padding: 2 }}
+              style={{
+                border: 0,
+                background: 'transparent',
+                color: st.fg,
+                cursor: 'pointer',
+                padding: 2,
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
             >
               <X size={13} />
             </button>

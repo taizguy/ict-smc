@@ -1229,10 +1229,13 @@ export class CanvasChartEngine {
           const badgeText = `${circled[(st.step - 1) % 3]} ${st.text}`;
           ctx.font = `600 10px ${this.fontSans}`;
           const bw = ctx.measureText(badgeText).width + 14;
-          const above = st.step !== 2;
+          // Place ② opposite the midpoint Example pill (bear puts pill below -> place ② above; bull puts pill above -> place ② below)
+          const above = st.step === 2 ? ov.direction === 'bear' : true;
           let py = above ? sy - 26 : sy + 26;
           const px = clamp(sx, bw / 2 + 6, Math.max(bw / 2 + 6, pw - bw / 2 - 6));
-          if (collides(px, py, bw, 20)) py += above ? -22 : 22;
+          for (let attempt = 0; attempt < 4 && collides(px, py, bw, 22); attempt++) {
+            py += above ? -24 : 24;
+          }
           py = clamp(py, 14, Math.max(14, this.plotHeight - 14));
 
           // Leader line & candle anchor dot
@@ -2692,9 +2695,9 @@ export class CanvasChartEngine {
   private commitDrawing(obj: DrawingObject) {
     this.pushUndo();
     this.drawings = [...this.drawings, obj];
-    this.selectedId = obj.id;
+    this.selectedId = null;
     this.callbacks.onDrawingsChange?.(this.drawings);
-    this.callbacks.onSelectionChange?.(obj.id);
+    this.callbacks.onSelectionChange?.(null);
     if (!this.keepDrawing) {
       this.setTool('cursor');
     } else {

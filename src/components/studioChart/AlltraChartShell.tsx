@@ -356,7 +356,9 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
           if (!prevIds.has(d.id)) callbacksRef.current.onDrawingCreated?.(d);
           else {
             const old = prev.find((p) => p.id === d.id);
-            if (old && old !== d) callbacksRef.current.onDrawingUpdated?.(d);
+            if (old && JSON.stringify(old) !== JSON.stringify(d)) {
+              callbacksRef.current.onDrawingUpdated?.(d);
+            }
           }
         }
         for (const old of prev) {
@@ -382,7 +384,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
     });
     engine.setSymbolLabel(symbolLabel);
     engine.setDrillMode(drillMode);
-    engine.setTool(drillMode && recommendedTool && recommendedTool !== 'cursor' ? recommendedTool : 'cursor');
+    engine.setTool('cursor');
     engineRef.current = engine;
     return () => {
       engine.destroy();
@@ -448,8 +450,8 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   }, [magnet]);
 
   useEffect(() => {
-    engineRef.current?.setKeepDrawing(keepDrawing || (drillMode && !drillCompleted));
-  }, [keepDrawing, drillMode, drillCompleted]);
+    engineRef.current?.setKeepDrawing(keepDrawing);
+  }, [keepDrawing]);
 
   useEffect(() => {
     engineRef.current?.setHideAllDrawings(hideDrawings);
@@ -469,29 +471,18 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   }, [activeBars, tf]);
 
   useEffect(() => {
-    if (drillMode && recommendedTool && recommendedTool !== 'cursor') {
-      setActiveTool(recommendedTool);
-      engineRef.current?.setTool(recommendedTool);
-    } else {
-      setActiveTool('cursor');
-      engineRef.current?.setTool('cursor');
-    }
+    setActiveTool('cursor');
+    engineRef.current?.setTool('cursor');
     if (!recommendedTool) return;
     const matchingGroup = TOOL_GROUPS.find((g) => g.tools.some((t) => t.id === recommendedTool));
     if (matchingGroup) {
       setGroupLastTool((prev) => ({ ...prev, [matchingGroup.id]: recommendedTool }));
     }
-  }, [recommendedTool, drillMode]);
-
-  useEffect(() => {
-    if (drillMode && drillCompleted) {
-      setActiveTool('cursor');
-      engineRef.current?.setTool('cursor');
-    }
-  }, [drillMode, drillCompleted]);
+  }, [recommendedTool]);
 
   useEffect(() => {
     if (controlledDrawings) {
+      drawingsRef.current = controlledDrawings;
       setDrawings(controlledDrawings);
       engineRef.current?.setDrawings(controlledDrawings, false);
     }

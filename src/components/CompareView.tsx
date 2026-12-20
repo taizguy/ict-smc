@@ -428,11 +428,11 @@ export const CompareView: React.FC<CompareViewProps> = ({
               </div>
             </div>
             <div className="cmp-inset p-3 text-center">
-              <div className="text-lg font-semibold" style={{ color: 'var(--cmp-bull-ink)' }}>
-                Alltra
+              <div className="text-lg font-semibold cmp-tabular" style={{ color: 'var(--cmp-bull-ink)' }}>
+                0px
               </div>
               <div className="text-[0.6875rem] uppercase tracking-[0.06em] font-medium" style={{ color: 'var(--cmp-ink-3)' }}>
-                {t('SVG Charts')}
+                {t('Sharp SVG')}
               </div>
             </div>
           </div>
@@ -492,7 +492,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
               <Search
                 size={15}
                 aria-hidden="true"
-                className="absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="cmp-search-icon absolute top-1/2 -translate-y-1/2 pointer-events-none"
                 style={{ color: 'var(--cmp-ink-3)' }}
               />
               <input
@@ -826,7 +826,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
             <div className="px-6 pb-6 pt-1 space-y-3 text-sm leading-relaxed border-t cmp-divider" style={{ color: 'var(--cmp-ink-2)' }}>
               <p className="pt-3">
                 {t(
-                  'Every pairing in the LearnSMC Comparison Matrix separates overlapping concepts by structural origin, confirmation criterion, and invalidation boundary. Charts use synthetic Alltra-style schematics for educational inspection and do not represent live order-book feeds or profit guarantees.',
+                  'Every pairing in the LearnSMC Comparison Matrix separates overlapping concepts by structural origin, confirmation criterion, and invalidation boundary. Charts use synthetic 0px Sharp SVG schematics for educational inspection and do not represent live order-book feeds or profit guarantees.',
                 )}
               </p>
               <FinancialDisclaimer />
@@ -861,7 +861,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
             <Search
               size={15}
               aria-hidden="true"
-              className="absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="cmp-search-icon absolute top-1/2 -translate-y-1/2 pointer-events-none"
               style={{ color: 'var(--cmp-ink-3)' }}
             />
             <input

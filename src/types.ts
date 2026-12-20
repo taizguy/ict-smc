@@ -237,6 +237,16 @@ export type CompareSchematicType =
   | 'market_profiles'
   | 'trade_management';
 
+export type CompareLabEngine =
+  | 'gap-threshold'
+  | 'switchboard'
+  | 'timing-race'
+  | 'smt-dual'
+  | 'session-clock'
+  | 'cycle-loop'
+  | 'sd-ruler'
+  | 'risk-venue';
+
 export interface CompareSpecRow {
   dimension: string;
   conceptAValue: string;
@@ -262,6 +272,7 @@ export interface ConceptComparison {
   shortTitle?: string;
   track?: CompareTrackId;
   schematicType?: CompareSchematicType;
+  labEngine?: CompareLabEngine;
   conceptA: {
     name: string;
     summary: string;

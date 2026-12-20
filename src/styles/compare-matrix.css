@@ -552,6 +552,18 @@ html:dir(rtl) .wb-suite.workbench-pages.academy-surface .compare-matrix-shell .c
 }
 
 /* Search Inputs — Perfect border wrap + white active fill in Light Mode (defeats global :focus-visible outline-offset) */
+.wb-suite.workbench-pages.academy-surface .compare-matrix-shell .cmp-search-icon {
+  left: 14px;
+  right: auto;
+}
+html[dir='rtl'] .wb-suite.workbench-pages.academy-surface .compare-matrix-shell .cmp-search-icon {
+  left: auto;
+  right: 14px;
+}
+html[dir='rtl'] .wb-suite.workbench-pages.academy-surface .compare-matrix-shell input.cmp-input {
+  padding-left: 14px;
+  padding-right: 38px;
+}
 .wb-suite.workbench-pages.academy-surface .compare-matrix-shell input.cmp-input {
   width: 100%;
   min-height: 0 !important;
@@ -563,8 +575,9 @@ html:dir(rtl) .wb-suite.workbench-pages.academy-surface .compare-matrix-shell .c
   font-family: var(--font-sans);
   font-size: 0.8125rem;
   line-height: 1.25;
-  padding: 6px 14px;
-  padding-inline-start: 36px;
+  padding-block: 6px;
+  padding-inline-start: 38px;
+  padding-inline-end: 14px;
   outline: none !important;
   outline-offset: 0 !important;
   transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
@@ -682,6 +695,10 @@ html:dir(rtl) .wb-suite.workbench-pages.academy-surface .compare-matrix-shell .c
 .wb-suite.workbench-pages.academy-surface .compare-matrix-shell .cmp-status-red {
   background-color: var(--cmp-red-soft);
   color: var(--cmp-red-ink);
+}
+
+.wb-suite.workbench-pages.academy-surface .compare-matrix-shell .cmp-chart-well svg rect {
+  shape-rendering: crispEdges;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -36,9 +36,7 @@ const baseComparisons: ConceptComparison[] = [
     },
     keyDifference: 'An FVG is an active imbalance respecting the original directional thesis; an IFVG is a failed imbalance providing evidence that the directional thesis has reversed.',
     commonConfusion: 'Traders often label a slight wick through an FVG as an IFVG. An IFVG strictly requires decisive candle body closes beyond the zone and structural confirmation.',
-    decisionRule: 'If price bounces from the FVG, trade the FVG. If price destroys the FVG with displacement and closes beyond, flip your bias and watch for the IFVG retest.',
-    diagramSnippet: 'Bullish FVG (Support) ──[Broken with displacement]──> Bearish IFVG (Resistance on retest)',
-    specRows: [
+    decisionRule: 'If price bounces from the FVG, trade the FVG. If price destroys the FVG with displacement and closes beyond, flip your bias and watch for the IFVG retest.',    specRows: [
       { dimension: 'Definition', conceptAValue: 'Fresh 3-candle imbalance acting in its original directional role.', conceptBValue: 'Previously violated FVG whose support/resistance role has inverted.', diff: true },
       { dimension: 'Structural Origin', conceptAValue: 'Aggressive 3-candle displacement leaving an unfilled price gap.', conceptBValue: 'Decisive candle body close beyond an existing FVG boundary.', diff: true },
       { dimension: 'Primary Role', conceptAValue: 'Supports continuation in the direction of the initial displacement.', conceptBValue: 'Marks a regime flip and offers retest entry in the opposite direction.', diff: true },
@@ -91,9 +89,7 @@ const baseComparisons: ConceptComparison[] = [
     },
     keyDifference: 'An Order Block is the primary launchpad of a move; a Breaker Block is a launchpad that got overrun and is now used by the opposing side.',
     commonConfusion: 'Calling any broken support a breaker. A true Breaker Block MUST have created a liquidity sweep (higher high or lower low) prior to its failure.',
-    decisionRule: 'Did the OB make a new high/low and sweep liquidity before failing? If yes, it is a Breaker Block on retest. If no liquidity sweep occurred, it is a Mitigation Block.',
-    diagramSnippet: 'OB -> Sweeps Liquidity -> Fails with Displacement -> Becomes Breaker on Retest',
-    relatedChapters: [
+    decisionRule: 'Did the OB make a new high/low and sweep liquidity before failing? If yes, it is a Breaker Block on retest. If no liquidity sweep occurred, it is a Mitigation Block.',    relatedChapters: [
       { slug: 'order-blocks-ob-and-mitigation', label: 'Order Blocks & Mitigation' },
       { slug: 'breaker-blocks-trading-failed-order-blocks', label: 'Breaker Blocks' }
     ]
@@ -126,9 +122,7 @@ const baseComparisons: ConceptComparison[] = [
     },
     keyDifference: 'Breakers sweep liquidity before failure; Mitigation Blocks FAIL to sweep liquidity before failure (exhaustion).',
     commonConfusion: 'Confusing Breakers and Mitigation Blocks. Remember: Breakers = Liquidity Swept; Mitigation Blocks = Liquidity NOT Swept (Failure Swing).',
-    decisionRule: 'Check the extreme swing: if price took the old high/low before reversing, mark a Breaker. If price formed a lower high or higher low, mark a Mitigation Block.',
-    diagramSnippet: 'Uptrend -> Lower High (Failure Swing) -> Breaks Low -> Mitigation Block on Retest',
-    relatedChapters: [
+    decisionRule: 'Check the extreme swing: if price took the old high/low before reversing, mark a Breaker. If price formed a lower high or higher low, mark a Mitigation Block.',    relatedChapters: [
       { slug: 'order-blocks-ob-and-mitigation', label: 'Order Blocks & Mitigation' },
       { slug: 'mitigation-and-rejection-blocks', label: 'Mitigation & Rejection Blocks' }
     ]
@@ -161,9 +155,7 @@ const baseComparisons: ConceptComparison[] = [
     },
     keyDifference: 'BOS means "the trend continues"; CHoCH is the first warning crack; MSS is the verified transition supported by institutional displacement.',
     commonConfusion: 'Calling every 1-minute internal swing break a trend reversal. Most internal CHoCHs are simply pullbacks delivering price into higher-timeframe discount/premium.',
-    decisionRule: 'Is the break with the trend? -> BOS. Is the break against the trend with weak momentum? -> Warning / Pullback (CHoCH). Is the break against the trend with violent displacement after a sweep? -> MSS.',
-    diagramSnippet: 'Trend -> Higher High (BOS) -> Sweeps BSL -> Violates Protected Low with Displacement (MSS)',
-    relatedChapters: [
+    decisionRule: 'Is the break with the trend? -> BOS. Is the break against the trend with weak momentum? -> Warning / Pullback (CHoCH). Is the break against the trend with violent displacement after a sweep? -> MSS.',    relatedChapters: [
       { slug: 'bos-vs-choch-vs-mss', label: 'BOS vs CHoCH vs MSS' },
       { slug: 'market-structure-shift-mss-verified-directional-shift', label: 'Market Structure Shift (MSS)' }
     ]
@@ -198,9 +190,7 @@ const baseComparisons: ConceptComparison[] = [
     },
     keyDifference: 'A Sweep rejects and reclaims the old range; a Breakout accepts and builds a new range beyond the level.',
     commonConfusion: 'Shorting every time price crosses a high assuming it is a "sweep". Always wait for the market to prove rejection via displacement before entering.',
-    decisionRule: 'Did price close back inside with displacement? -> Sweep. Did price close outside and hold on retest? -> Breakout.',
-    diagramSnippet: 'Sweep = High -> Wick -> Closes Below; Breakout = High -> Body Closes Above -> Retests -> Continues',
-    relatedChapters: [
+    decisionRule: 'Did price close back inside with displacement? -> Sweep. Did price close outside and hold on retest? -> Breakout.',    relatedChapters: [
       { slug: 'liquidity-sweep-vs-stop-hunt', label: 'Liquidity Sweep vs Stop Hunt' }
     ]
   },
@@ -232,9 +222,7 @@ const baseComparisons: ConceptComparison[] = [
     },
     keyDifference: 'ERL defines the macro highway destination; IRL defines the toll booths and gas stations along the road.',
     commonConfusion: 'Expecting price to reverse at every minor internal high. Internal liquidity is frequently consumed as fuel to power the move to the external target.',
-    decisionRule: 'Start top-down: identify the ERL target first, then use IRL sweeps in discount/premium to find your execution entry.',
-    diagramSnippet: 'External BSL [Target] <─── Internal High 1 <─── Internal High 2 <─── Price (Discount)',
-    relatedChapters: [
+    decisionRule: 'Start top-down: identify the ERL target first, then use IRL sweeps in discount/premium to find your execution entry.',    relatedChapters: [
       { slug: 'internal-vs-external-structure', label: 'Internal vs External Structure' },
       { slug: 'draw-on-liquidity', label: 'Draw on Liquidity' }
     ]
@@ -269,9 +257,7 @@ const baseComparisons: ConceptComparison[] = [
     },
     keyDifference: 'Model 1 prioritizes turnover, speed, and intraday precision for 10–30 pips; Model 9 prioritizes patience, low trade frequency, and capturing the complete weekly candle range.',
     commonConfusion: 'Treating an OSOK setup as a fast scalp and taking early profits, or holding a Model 1 intraday scalp hoping it turns into a multi-day swing without HTF confirmation.',
-    decisionRule: 'If your thesis is based on a session liquidity raid and 5m displacement -> Model 1 scalp. If your thesis is based on the weekly candle high/low formation and 4H rebalance -> Model 9 OSOK.',
-    diagramSnippet: 'Model 1: 5m Sweep ──> 20-Pip FVG Target (Intraday) | Model 9: Weekly Low ──> 4H FVG ──> Weekly High (Multi-day)',
-    relatedChapters: [
+    decisionRule: 'If your thesis is based on a session liquidity raid and 5m displacement -> Model 1 scalp. If your thesis is based on the weekly candle high/low formation and 4H rebalance -> Model 9 OSOK.',    relatedChapters: [
       { slug: 'ict-charter-model-1-intraday-scalping', label: 'Charter Model 1: Intraday Scalping' },
       { slug: 'ict-charter-models-8-and-9-precision-and-osok', label: 'Precision & OSOK' }
     ]
@@ -306,9 +292,7 @@ const baseComparisons: ConceptComparison[] = [
     },
     keyDifference: 'The 2022 sources discuss context and structure alongside time. A time-window variant is a separate research specification; neither label guarantees an entry or outcome.',
     commonConfusion: 'Confusing an entry window with an exit deadline, or the source’s potential framework with guaranteed captured profit. Check the original explanation before specifying either rule.',
-    decisionRule: 'Choose the source, observation window and entry variant before replay. For Silver Bullet, consult the original 2023 lecture: the introduction explains framework versus captured range, and around 11:00 it distinguishes entry timing from exit timing.',
-    diagramSnippet: '2022 study: context → reference → displacement → possible FVG | Time-window study: stated clock interval + predefined setup',
-    relatedChapters: [
+    decisionRule: 'Choose the source, observation window and entry variant before replay. For Silver Bullet, consult the original 2023 lecture: the introduction explains framework versus captured range, and around 11:00 it distinguishes entry timing from exit timing.',    relatedChapters: [
       { slug: 'ict-charter-model-13-2022-youtube-model', label: 'ICT 2022 Model' },
       { slug: 'silver-bullet-model', label: 'ICT Silver Bullet' }
     ]
@@ -343,9 +327,7 @@ const baseComparisons: ConceptComparison[] = [
     },
     keyDifference: 'CSoD is the internal order flow gear shift (candle body closing beyond a prior candle open); MSS is the structural confirmation event (candle body breaking a distinct swing high/low).',
     commonConfusion: 'Waiting for an MSS on a 5M chart when the 1M CSoD already offered a pristine 10-point entry with a 5-point stop.',
-    decisionRule: 'Use CSoD for early sniper entry at HTF PD Arrays; use MSS to confirm overall trend continuation or when trading higher timeframes.',
-    diagramSnippet: 'Liquidity Sweep ──> [1M CSoD: Candle closes below prior open] ──> [5M MSS: Breaks structural swing low]',
-    relatedChapters: [
+    decisionRule: 'Use CSoD for early sniper entry at HTF PD Arrays; use MSS to confirm overall trend continuation or when trading higher timeframes.',    relatedChapters: [
       { slug: 'opening-gap-matrices-ndog-nwog-csod', label: 'Opening Gaps & CSoD' },
       { slug: 'market-structure-shift-mss-verified-directional-shift', label: 'Market Structure Shift' }
     ]
@@ -380,9 +362,7 @@ const baseComparisons: ConceptComparison[] = [
     },
     keyDifference: 'An NDOG is an inter-session settlement gap that anchors the daily template regardless of overnight candle overlap; an FVG is a continuous 3-candle imbalance that seeks prompt rebalancing.',
     commonConfusion: 'Deleting an NDOG because overnight price traded through it. The CME algorithm permanently logs the 17:00-18:00 coordinates as a primary intraday reference.',
-    decisionRule: 'Frame your macro session bias and Judas swing reaction using NDOG 50% CE; use intraday FVGs for precise limit order entry timing.',
-    diagramSnippet: 'NDOG: 17:00 Close ──[1 Hour Settlement Gap]──> 18:00 Open | FVG: Candle 1 ──[Candle 2 Displacement]──> Candle 3',
-    relatedChapters: [
+    decisionRule: 'Frame your macro session bias and Judas swing reaction using NDOG 50% CE; use intraday FVGs for precise limit order entry timing.',    relatedChapters: [
       { slug: 'opening-gap-matrices-ndog-nwog-csod', label: 'Opening Gaps: NDOG & NWOG' },
       { slug: 'fair-value-gaps-fvg-and-consequent-encroachment', label: 'Fair Value Gaps' }
     ]

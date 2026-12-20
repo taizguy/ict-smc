@@ -61,3 +61,21 @@
 - **Replace 3D bloat & stick-figure comics with varied 2D editorial SVGs:** Do not introduce Three.js `BoxGeometry` / 3D concept scenes, stick-figure cartoons, or bare 3–4 segment polylines. Use crisp 2D flat-vector candlesticks, range bands, session ribbons, state-machine blueprints, and workbook study cards—rotating visual styles across chapters so the site never looks template-generated or "AI-slop".
 - **Strict SVG text & collision discipline:** Never use `.slice(0, N)` on SVG `<text>` strings (causes mid-word truncation/wrapping); always use explicit 2-line tuples with `>= 12px` container padding and clear vertical zoning so labels never collide with candles or lines.
 - **Mandatory live-browser QA:** Live chapters render at `/learn/<slug>/` (not `/chapter/<slug>`). After `npx tsc --noEmit` and chapter verification scripts pass, inspect rendered SVGs in the live browser to confirm zero clipping, zero text overlaps, and zero runtime errors.
+
+## Practice Lab & Interactive Tool Standard — confirmed 20 December 2026
+- **Color & Surface Standard (Apple Light + Grok Dark):** Scope tool surfaces to the page shell and bind strictly to the site's existing Light/Dark/Device toggle (`html[data-theme='dark']`; never add a demo palette switcher):
+  - **Light:** Edge-to-edge `#F6F6F4` ground, borderless `#FFFFFF` cards (`20px` radius, diffused shadow), `#1D1D1F` / `#6E6E73` ink, flat `#0071E3` (`#0077ED` hover, `#FFFFFF` ink) `9999px` primary pills, borderless soft secondary pills (`rgba(29,29,31,0.055)`), and bare `#0066CC` text links.
+  - **Dark:** Edge-to-edge `#08090A` ground, matte `#141414` cards (`1px solid #2A2A2A`, `box-shadow: none`), `#1F1F1F` secondary pills, flat Grok `#FFFFFF` (`#08090A` ink) primary pills, and bare `#2997FF` links and focus rings.
+  - **Status colors:** Reserve Apple HIG status colors (`#34C759`/`#30D158`, `#FF3B30`/`#FF453A`, `#FF9500`/`#FF9F0A`) strictly for charts, zones, and verdict states—never page chrome.
+- **Buttons, Links, Typography & Cascade Hygiene:**
+  - Never use hard-layered `inset` bevel buttons, stacked border rings, or bordered boxes around links. Always inherit global `AGENTS.md` fonts and headings (zero new font imports).
+  - Always check for legacy `clean-tools.css` / `.wb-suite` `<button>` and `table th` cascade overrides inside the tool's scoped shell.
+  - Always use logical RTL CSS (`inset-inline-start`, `padding-inline-start`, plus `html[dir='rtl']` overrides where needed) so `/ur/` mirrors cleanly without icon or placeholder clipping.
+- **Interactive & Animation Freedom (Match the Causal Variable):**
+  - Never force one generic candle-box template onto unrelated concepts—pick the visual and interaction mechanic that fits the concept:
+    - Vertical close scrubbers for gaps/thresholds; boolean switchboards for structural preconditions; horizontal bar-by-bar steppers for timing races; dual-pane comparators for SMT/correlation.
+    - Horizontal time clocks for sessions/macros/PO3; multi-phase steppers for cycles; interactive rulers for projections; live metric/R-multiple bars for risk and venue comparisons.
+  - Co-locate native Side-by-Side plates inside each engine so no pairing falls back to a generic template.
+  - Always code-split heavy interactive engines via `React.lazy()` with fixed-height `<Suspense>` skeletons (zero CLS) instead of raising `scripts/performance-budgets.json`, and read live `--cmp-*` / theme CSS variables inside SVGs (zero hardcoded hexes).
+- **Mandatory Visual QA Rule:**
+  - Never treat CLI lint/build alone as visual proof—always verify Light, Dark, and `/ur/` RTL rendering in a live browser (including zero overlapping SVG labels, zero console errors, and working interactive toggles) before reporting done.

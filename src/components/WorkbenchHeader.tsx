@@ -3,7 +3,7 @@ import {ChevronDown} from 'lucide-react';
 import {useTranslation} from '../i18n/TranslationProvider';
 import {workbenchNavigation} from '../data/workbenchNavigation';
 import {RoleLine,LoopStrip} from './practice/PracticeLoop';
-export function WorkbenchHeader({activeTool,heading,hideHeading=false,extraControls}:{activeTool:string;heading:string;hideHeading?:boolean;extraControls?:ReactNode}){
+export function WorkbenchHeader({activeTool,heading,hideHeading=false,extraControls,rightControls}:{activeTool:string;heading:string;hideHeading?:boolean;extraControls?:ReactNode;rightControls?:ReactNode}){
  const {t,href}=useTranslation(),switcher=useRef<HTMLDetailsElement>(null);
  useEffect(()=>{
   const dismiss=(event:PointerEvent)=>{if(switcher.current?.open&&!switcher.current.contains(event.target as Node))switcher.current.open=false;};
@@ -14,12 +14,16 @@ export function WorkbenchHeader({activeTool,heading,hideHeading=false,extraContr
  return <header className="workbench-header rounded-2xl border border-ink/10 bg-surface p-4 sm:p-5 space-y-3">
   <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
    <div className="flex items-center gap-4">
-    <a href={href('/tools/')} className="underline text-teal">{t('All tools')}</a>
+    <a href={href('/tools/')} className={hideHeading ? 'cmp-all-tools' : 'underline text-teal'}>← {t('All tools')}</a>
     {extraControls}
    </div>
-   <details ref={switcher} className="workbench-switcher relative"><summary className="cursor-pointer rounded-lg border border-ink/20 px-3 py-2">{t('Switch tool')}<ChevronDown size={16} strokeWidth={1.5} aria-hidden="true"/></summary>
-    <nav aria-label={t('Switch tool')} className="absolute end-0 top-full mt-2 z-30 flex flex-col gap-2 w-64 max-w-[80vw] max-h-[65vh] overflow-y-auto rounded-xl border border-ink/20 bg-surface p-3 shadow-2xl">{workbenchNavigation.map(tool=><a key={tool.id} href={href('/tools/'+tool.slug+'/')} aria-current={activeTool===tool.id?'page':undefined} className="rounded-lg border border-ink/15 px-3 py-2 text-sm hover:bg-ink/10">{t(tool.name)}</a>)}</nav>
-   </details></div>
+   <div className="flex flex-wrap items-center gap-3">
+    {rightControls}
+    <details ref={switcher} className="workbench-switcher relative"><summary className="cursor-pointer rounded-lg border border-ink/20 px-3 py-2 whitespace-nowrap">{t('Switch tool')}<ChevronDown size={15} strokeWidth={1.75} aria-hidden="true"/></summary>
+     <nav aria-label={t('Switch tool')} className="absolute end-0 top-full mt-2 z-30 flex flex-col gap-2 w-64 max-w-[80vw] max-h-[65vh] overflow-y-auto rounded-xl border border-ink/20 bg-surface p-3 shadow-2xl">{workbenchNavigation.map(tool=><a key={tool.id} href={href('/tools/'+tool.slug+'/')} aria-current={activeTool===tool.id?'page':undefined} className="rounded-lg border border-ink/15 px-3 py-2 text-sm hover:bg-ink/10">{t(tool.name)}</a>)}</nav>
+    </details>
+   </div>
+  </div>
   {!hideHeading&&<h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{heading}</h1>}
   {activeTool==='chartlab'&&<><RoleLine tool="chartlab"/><LoopStrip tool="chartlab"/></>}
  </header>;

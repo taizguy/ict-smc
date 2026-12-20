@@ -10,6 +10,7 @@ import type {
   ChartOverlay,
   DrawingObject,
   DrawingToolId,
+  OverlayAnatomyStep,
 } from '../../components/studioChart/types';
 
 export type DrillSlug =
@@ -59,6 +60,12 @@ export interface DetectedPattern {
   barIndex: number;
   startIndex: number;
   endIndex: number;
+  originBarIndex?: number;
+  triggerBarIndex?: number;
+  endPrice?: number;
+  runRange?: [number, number];
+  markerType?: ChartOverlay['markerType'];
+  anatomySteps?: OverlayAnatomyStep[];
   label: string;
   detail: string;
 }
@@ -112,8 +119,8 @@ export const CHART_LAB_DRILLS: readonly ChartLabDrillMeta[] = [
     missionPrompt: 'Mark 3 confirmed 3-bar fractal Swing Highs or Swing Lows on the visible 15m chart.',
     missionBarText: 'MISSION: Select Horizontal Ray [Alt+J] or H-Line [Alt+H] -> Mark 3 confirmed 3-bar Swing Highs or Lows (15m) | Auto-grades on release',
     guide: {
-      definition: 'A 3-bar swing high has a center candle high strictly above both adjacent candles; a 3-bar swing low has a center low strictly below both neighbors.',
-      checklist: ['Center high > left high AND center high > right high.', 'Center low < left low AND center low < right low.', 'Wait for the 3rd candle to close before confirming.'],
+      definition: 'A 3-bar swing high has a center wick high strictly above the right candle and at or above the left candle (marking the rightmost candle on flat plateaus); a 3-bar swing low is the inverse.',
+      checklist: ['Swing High: center high >= left high AND center high > right high.', 'Swing Low: center low <= left low AND center low < right low.', 'Wait for the 3rd candle to close before confirming.'],
       commonTraps: ['Marking an unconfirmed live candle.', 'Anchoring on the body instead of the wick extreme.'],
       chapterUrl: '/learn/what-is-a-swing-the-atom-of-structure/',
     },
@@ -127,12 +134,12 @@ export const CHART_LAB_DRILLS: readonly ChartLabDrillMeta[] = [
     recommendedTf: '5m',
     recommendedTool: 'ray',
     goalCount: 3,
-    missionPrompt: 'Mark 3 Breaks of Structure (BOS) where a candle body closes strictly beyond a confirmed prior swing.',
-    missionBarText: 'MISSION: Select Horizontal Ray [Alt+J] or H-Line [Alt+H] -> Mark 3 prior swings broken by a candle body close (5m) | Auto-grades on release',
+    missionPrompt: 'Mark 3 trend-continuation Breaks of Structure (BOS) where a candle body closes strictly beyond a prior same-direction swing.',
+    missionBarText: 'MISSION: Select Horizontal Ray [Alt+J] or H-Line [Alt+H] -> Mark 3 with-trend swings broken by a candle body close (5m) | Auto-grades on release',
     guide: {
-      definition: 'A Break of Structure (BOS) requires a candle body close beyond a confirmed prior swing high (bullish) or swing low (bearish) in trend direction.',
-      checklist: ['Anchor at a confirmed 3-bar swing high/low.', 'Verify a subsequent candle body closes strictly beyond the level.', 'Separate body-close breaks from wick-only sweeps.'],
-      commonTraps: ['Counting a wick poke as a BOS when the body closes back inside.', 'Using minor 1-bar noise instead of 3-bar swings.'],
+      definition: 'A Break of Structure (BOS) requires a candle body close strictly beyond an unbroken prior swing high (in an uptrend) or swing low (in a downtrend).',
+      checklist: ['Anchor at a confirmed, unbroken 3-bar swing high/low in trend direction.', 'Verify a subsequent candle body closes strictly beyond the level.', 'Separate body-close breaks from wick-only Liquidity Sweeps.'],
+      commonTraps: ['Counting a wick poke as a BOS when the body closes back inside (Liquidity Sweep).', 'Marking an opposing trend-flip break (MSS) instead of a with-trend BOS.'],
       chapterUrl: '/learn/break-of-structure-bos-trend-continuation/',
     },
   },
@@ -145,12 +152,12 @@ export const CHART_LAB_DRILLS: readonly ChartLabDrillMeta[] = [
     recommendedTf: '5m',
     recommendedTool: 'ray',
     goalCount: 2,
-    missionPrompt: 'Mark 2 Market Structure Shifts (MSS / CHoCH) where energetic displacement closes through an opposing swing.',
-    missionBarText: 'MISSION: Select Horizontal Ray [Alt+J] or H-Line [Alt+H] -> Mark 2 opposing swings broken with displacement body-close (5m)',
+    missionPrompt: 'Mark 2 Market Structure Shifts (MSS / CHoCH) where a displacement body close (>= 1.3x ATR or immediate FVG) breaks an opposing 3-bar swing and flips trend.',
+    missionBarText: 'MISSION: Select Horizontal Ray [Alt+J] or H-Line [Alt+H] -> Mark 2 opposing swings broken with >= 1.3x ATR / FVG displacement (5m) | Auto-grades on release',
     guide: {
-      definition: 'An MSS / CHoCH occurs when price shifts order flow via an energetic displacement candle closing through a key opposing swing.',
-      checklist: ['Locate the opposing swing high (in a down move) or swing low (in an up move).', 'Confirm an energetic displacement body close beyond that swing.', 'Look for an FVG left behind by the shift leg.'],
-      commonTraps: ['Calling a slow overlapping drift an MSS.', 'Ignoring prior swing context.'],
+      definition: 'An MSS / CHoCH occurs when price flips trend by closing a displacement candle body (>= 1.3x ATR(14) body or forming an immediate 3-candle FVG) strictly beyond an opposing 3-bar swing.',
+      checklist: ['Locate the opposing 3-bar swing high (in a downtrend) or swing low (in an uptrend).', 'Confirm a body close beyond it with >= 1.3x ATR(14) body OR an immediate 3-candle FVG.', 'Confirm it flips the active trend state rather than continuing it.'],
+      commonTraps: ['Marking a slow, low-displacement close without >= 1.3x ATR body or FVG.', 'Marking a same-direction BOS instead of an opposing trend-flipping MSS.'],
       chapterUrl: '/learn/market-structure-shift-mss-verified-directional-shift/',
     },
   },
@@ -163,12 +170,12 @@ export const CHART_LAB_DRILLS: readonly ChartLabDrillMeta[] = [
     recommendedTf: '5m',
     recommendedTool: 'ray',
     goalCount: 2,
-    missionPrompt: 'Mark 2 Change in State of Delivery (CISD) levels at the opening price of an opposing candle series broken by a close.',
-    missionBarText: 'MISSION: Select Horizontal Ray [Alt+J] or H-Line [Alt+H] -> Mark 2 opposing delivery candle opens closed through by a reversal candle (5m)',
+    missionPrompt: 'Mark 2 Change in State of Delivery (CISD) levels at the 1st-candle Open of an opposing delivery run (>= 2 non-doji candles or 1 candle >= 50% of prior body) closed through by a reversal.',
+    missionBarText: 'MISSION: Select Horizontal Ray [Alt+J] or H-Line [Alt+H] -> Mark 2 opposing delivery runs (>= 2 candles or >= 50% body) closed through at 1st Open (5m) | Auto-grades on release',
     guide: {
-      definition: 'Change in State of Delivery (CISD) occurs when price closes cleanly through the opening price of the last opposing delivery candle series.',
-      checklist: ['Find the first candle of the opposing up-close or down-close delivery run.', 'Mark its opening price.', 'Confirm a subsequent candle body closes cleanly across that open.'],
-      commonTraps: ['Marking the wick instead of the delivery candle open.', 'Using an inside consolidation bar with no directional run.'],
+      definition: 'Change in State of Delivery (CISD) anchors on the opening price of the first candle in an opposing delivery run (>= 2 consecutive non-doji candles into a 3-bar extreme, or 1 opposing candle with body >= 50% of the prior bar body) and triggers when a subsequent candle body closes strictly beyond that open.',
+      checklist: ['Locate a >= 2-candle opposing run (or >= 50% body single candle) forming a local extreme.', 'Anchor on the 1st candle Open (not the wick).', 'Confirm a subsequent candle body closes strictly beyond that open.'],
+      commonTraps: ['Marking the wick instead of the 1st delivery candle Open.', 'Using an inside consolidation doji with no directional run.'],
       chapterUrl: '/learn/change-of-character-choch-the-first-warning/',
     },
   },
@@ -181,12 +188,12 @@ export const CHART_LAB_DRILLS: readonly ChartLabDrillMeta[] = [
     recommendedTf: '15m',
     recommendedTool: 'trend',
     goalCount: 2,
-    missionPrompt: 'Mark 2 Equal Highs (EQH) or Equal Lows (EQL) liquidity pools where two swings align within tight tolerance.',
-    missionBarText: 'MISSION: Select Trend Line [Alt+T] -> Connect 2 Equal Highs or Equal Lows clusters (15m)',
+    missionPrompt: 'Connect 2 unobstructed Equal Highs (EQH) or Equal Lows (EQL) 3-bar swings separated by 2–60 bars within <= 0.15x ATR(14).',
+    missionBarText: 'MISSION: Select Trend Line [Alt+T] -> Connect 2 unobstructed Equal Highs/Lows (2–60 bars apart, <= 0.15x ATR) (15m) | Auto-grades on release',
     guide: {
-      definition: 'Equal Highs (EQH) and Equal Lows (EQL) are distinct swing extremes aligned at nearly the same price, signaling resting stop liquidity.',
-      checklist: ['Find two 3-bar swings separated by at least 2 candles.', 'Verify their highs or lows sit within tight tolerance.', 'Expect resting liquidity sweeps above EQH or below EQL.'],
-      commonTraps: ['Connecting sloped higher-highs as EQH.', 'Connecting adjacent candles of the same swing.'],
+      definition: 'Equal Highs (EQH) and Equal Lows (EQL) are two unobstructed 3-bar swings separated by 2–60 bars whose extremes align within <= 0.15x ATR(14), signaling resting stop liquidity.',
+      checklist: ['Find two 3-bar swings separated by 2–60 bars within <= 0.15x ATR(14).', 'Verify no intervening bar already pierced above EQH or below EQL.', 'Connect both pivots with a Trend Line [Alt+T].'],
+      commonTraps: ['Connecting sloped higher-highs as EQH.', 'Connecting obstructed swings already swept in between, or adjacent bars (< 2 apart).'],
       chapterUrl: '/learn/equal-highs-equal-lows/',
     },
   },
@@ -199,12 +206,12 @@ export const CHART_LAB_DRILLS: readonly ChartLabDrillMeta[] = [
     recommendedTf: '5m',
     recommendedTool: 'ray',
     goalCount: 2,
-    missionPrompt: 'Mark 2 swing levels pierced by a wick that closed back inside the prior range (Liquidity Sweep).',
-    missionBarText: 'MISSION: Select Horizontal Ray [Alt+J] or H-Line [Alt+H] -> Mark 2 swing extremes pierced by a wick with body close back inside (5m)',
+    missionPrompt: 'Mark 2 unobstructed 3-bar swing levels pierced by a wick where the candle opened and closed back inside (Liquidity Sweep).',
+    missionBarText: 'MISSION: Select Horizontal Ray [Alt+J] or H-Line [Alt+H] -> Mark 2 swings pierced by a wick with body closing back inside (5m) | Auto-grades on release',
     guide: {
-      definition: 'A liquidity sweep pierces a prior swing extreme with a wick and closes back inside the range, distinguishing a stop raid from a breakout.',
-      checklist: ['Locate a confirmed prior swing high or low.', 'Verify a later candle wick pierces past it.', 'Confirm the candle body closes back inside the range.'],
-      commonTraps: ['Marking a decisive body-close breakout as a sweep.', 'Marking untouched levels.'],
+      definition: 'A Liquidity Sweep occurs on the first pierce of an unobstructed 3-bar swing: BSL Sweep (wick high > swingHigh, open <= swingHigh, close < swingHigh) or SSL Sweep (wick low < swingLow, open >= swingLow, close > swingLow).',
+      checklist: ['Locate an unbroken 3-bar swing high or low.', 'Verify the first piercing candle wick exceeds the swing.', 'Confirm its body opens and closes back inside the range.'],
+      commonTraps: ['Marking a decisive body-close breakout (BOS) as a sweep.', 'Marking levels already invalidated earlier.'],
       chapterUrl: '/learn/liquidity-sweep-vs-stop-hunt/',
     },
   },
@@ -687,18 +694,144 @@ function computeAtr14(bars: readonly OhlcvBar[]): number {
   return Math.max(1, sum / Math.max(1, count));
 }
 
+function computeRollingAtr14(bars: readonly OhlcvBar[]): number[] {
+  const out = new Array<number>(bars.length).fill(10);
+  if (!bars.length) return out;
+  const trs: number[] = [];
+  let trSum = 0;
+  for (let i = 0; i < bars.length; i++) {
+    const prevClose = i > 0 ? bars[i - 1].close : bars[i].open;
+    const tr = Math.max(
+      bars[i].high - bars[i].low,
+      Math.abs(bars[i].high - prevClose),
+      Math.abs(bars[i].low - prevClose),
+    );
+    trs.push(tr);
+    trSum += tr;
+    if (trs.length > 14) trSum -= trs.shift() ?? 0;
+    out[i] = Math.max(1, trSum / trs.length);
+  }
+  return out;
+}
+
 function findSwings(bars: readonly OhlcvBar[]) {
   const highs: Array<{ idx: number; price: number; time: number }> = [];
   const lows: Array<{ idx: number; price: number; time: number }> = [];
   for (let i = 1; i < bars.length - 1; i++) {
-    if (bars[i].high > bars[i - 1].high && bars[i].high > bars[i + 1].high) {
+    if (bars[i].high > bars[i + 1].high && bars[i].high >= bars[i - 1].high) {
       highs.push({ idx: i, price: bars[i].high, time: bars[i].time });
     }
-    if (bars[i].low < bars[i - 1].low && bars[i].low < bars[i + 1].low) {
+    if (bars[i].low < bars[i + 1].low && bars[i].low <= bars[i - 1].low) {
       lows.push({ idx: i, price: bars[i].low, time: bars[i].time });
     }
   }
   return { highs, lows };
+}
+
+interface StructureEvent {
+  dir: 'bull' | 'bear';
+  swingBar: number;
+  breakBar: number;
+  price: number;
+  close: number;
+  swingTime: number;
+  breakTime: number;
+}
+
+function analyzeStructureEvents(
+  bars: readonly OhlcvBar[],
+  highs: ReadonlyArray<{ idx: number; price: number; time: number }>,
+  lows: ReadonlyArray<{ idx: number; price: number; time: number }>,
+  fvgs: ReadonlyArray<{ idx: number; dir: 'bull' | 'bear' }>,
+) {
+  const atrAt = computeRollingAtr14(bars);
+  const bullFvgBars = new Set<number>();
+  const bearFvgBars = new Set<number>();
+  for (const f of fvgs) {
+    const target = f.dir === 'bull' ? bullFvgBars : bearFvgBars;
+    target.add(f.idx);
+    target.add(f.idx + 1);
+  }
+
+  const shState = highs.map((h) => ({ ...h, broken: false }));
+  const slState = lows.map((l) => ({ ...l, broken: false }));
+  const bosEvents: StructureEvent[] = [];
+  const mssEvents: StructureEvent[] = [];
+  const opposingNoDisp: StructureEvent[] = [];
+
+  let trend: 1 | -1 | 0 = 0;
+
+  for (let j = 2; j < bars.length; j++) {
+    const bar = bars[j];
+    const body = Math.abs(bar.close - bar.open);
+    const hasDispBull = body >= 1.3 * atrAt[j] || bullFvgBars.has(j);
+    const hasDispBear = body >= 1.3 * atrAt[j] || bearFvgBars.has(j);
+
+    let brokenHigh: (typeof shState)[number] | null = null;
+    for (let k = 0; k < shState.length; k++) {
+      const sh = shState[k];
+      if (sh.idx + 1 >= j) break;
+      if (!sh.broken && bar.close > sh.price) {
+        sh.broken = true;
+        brokenHigh = sh;
+      }
+    }
+    if (brokenHigh) {
+      const ev: StructureEvent = {
+        dir: 'bull',
+        swingBar: brokenHigh.idx,
+        breakBar: j,
+        price: brokenHigh.price,
+        close: bar.close,
+        swingTime: brokenHigh.time,
+        breakTime: bar.time,
+      };
+      if (trend === 1 || trend === 0) {
+        trend = 1;
+        bosEvents.push(ev);
+      } else {
+        trend = 1;
+        if (hasDispBull) mssEvents.push(ev);
+        else opposingNoDisp.push(ev);
+      }
+    }
+
+    let brokenLow: (typeof slState)[number] | null = null;
+    for (let k = 0; k < slState.length; k++) {
+      const sl = slState[k];
+      if (sl.idx + 1 >= j) break;
+      if (!sl.broken && bar.close < sl.price) {
+        sl.broken = true;
+        brokenLow = sl;
+      }
+    }
+    if (brokenLow) {
+      const ev: StructureEvent = {
+        dir: 'bear',
+        swingBar: brokenLow.idx,
+        breakBar: j,
+        price: brokenLow.price,
+        close: bar.close,
+        swingTime: brokenLow.time,
+        breakTime: bar.time,
+      };
+      if (trend === -1 || trend === 0) {
+        trend = -1;
+        bosEvents.push(ev);
+      } else {
+        trend = -1;
+        if (hasDispBear) mssEvents.push(ev);
+        else opposingNoDisp.push(ev);
+      }
+    }
+  }
+
+  const unbrokenSwings = [
+    ...shState.filter((s) => !s.broken).map((s) => ({ ...s, dir: 'bear' as const })),
+    ...slState.filter((s) => !s.broken).map((s) => ({ ...s, dir: 'bull' as const })),
+  ];
+
+  return { bosEvents, mssEvents, opposingNoDisp, unbrokenSwings };
 }
 
 function findFvgs(bars: readonly OhlcvBar[]) {
@@ -768,12 +901,20 @@ function findSweeps(
   const sweeps: Array<{ dir: 'bull' | 'bear'; sweepIdx: number; swingIdx: number; level: number; time: number }> = [];
   const scan = (pivots: typeof highs, isHigh: boolean) => {
     for (const p of pivots) {
-      for (let j = p.idx + 1; j < bars.length; j++) {
-        const pierced = isHigh ? bars[j].high > p.price : bars[j].low < p.price;
+      for (let j = p.idx + 2; j < bars.length; j++) {
+        const b = bars[j];
+        const pierced = isHigh ? b.high > p.price : b.low < p.price;
         if (!pierced) continue;
-        const closedIn = (idx: number) => (isHigh ? bars[idx].close <= p.price : bars[idx].close >= p.price);
-        if (closedIn(j)) sweeps.push({ dir: isHigh ? 'bear' : 'bull', sweepIdx: j, swingIdx: p.idx, level: p.price, time: bars[j].time });
-        else if (j + 1 < bars.length && closedIn(j + 1)) sweeps.push({ dir: isHigh ? 'bear' : 'bull', sweepIdx: j + 1, swingIdx: p.idx, level: p.price, time: bars[j + 1].time });
+        // One-shot invalidation: only the first piercing bar can qualify as a sweep
+        if (isHigh) {
+          if (b.open <= p.price && b.close < p.price) {
+            sweeps.push({ dir: 'bear', sweepIdx: j, swingIdx: p.idx, level: p.price, time: b.time });
+          }
+        } else {
+          if (b.open >= p.price && b.close > p.price) {
+            sweeps.push({ dir: 'bull', sweepIdx: j, swingIdx: p.idx, level: p.price, time: b.time });
+          }
+        }
         break;
       }
     }
@@ -784,7 +925,16 @@ function findSweeps(
 }
 
 function findCisdEvents(bars: readonly OhlcvBar[]) {
-  const events: Array<{ idx: number; breakIdx: number; dir: 'bull' | 'bear'; price: number; startEpoch: number; endEpoch: number }> = [];
+  const events: Array<{
+    idx: number;
+    extremeIdx: number;
+    breakIdx: number;
+    dir: 'bull' | 'bear';
+    price: number;
+    wickExtreme: number;
+    startEpoch: number;
+    endEpoch: number;
+  }> = [];
   let i = 1;
   while (i < bars.length - 1) {
     const isDown = bars[i].close < bars[i].open;
@@ -801,22 +951,56 @@ function findCisdEvents(bars: readonly OhlcvBar[]) {
     ) {
       runEnd += 1;
     }
-    // Require the delivery run to reach a local 3-bar extreme (swing low for bull CISD, swing high for bear CISD)
-    const extremeBar = bars[runEnd];
-    const isLocalExtreme = isDown
-      ? extremeBar.low <= bars[Math.max(0, runEnd - 1)].low && extremeBar.low <= bars[Math.min(bars.length - 1, runEnd + 1)].low
-      : extremeBar.high >= bars[Math.max(0, runEnd - 1)].high && extremeBar.high >= bars[Math.min(bars.length - 1, runEnd + 1)].high;
-    if (isLocalExtreme) {
-      const anchorOpen = bars[runStart].open;
-      const limit = Math.min(bars.length, runEnd + 6);
-      for (let j = runEnd + 1; j < limit; j++) {
-        if (isDown && bars[j].close > anchorOpen) {
-          events.push({ idx: runStart, breakIdx: j, dir: 'bull', price: anchorOpen, startEpoch: bars[runStart].time, endEpoch: bars[j].time });
-          break;
+    const runLen = runEnd - runStart + 1;
+    const prevBody = Math.abs(bars[runStart - 1].close - bars[runStart - 1].open);
+    const firstBody = Math.abs(bars[runStart].close - bars[runStart].open);
+    const qualifiesRun = runLen >= 2 || (runLen === 1 && prevBody > 0 && firstBody >= 0.5 * prevBody);
+
+    if (qualifiesRun) {
+      let extremeIdx = runStart;
+      for (let k = runStart + 1; k <= runEnd; k++) {
+        if (isDown ? bars[k].low < bars[extremeIdx].low : bars[k].high > bars[extremeIdx].high) {
+          extremeIdx = k;
         }
-        if (isUp && bars[j].close < anchorOpen) {
-          events.push({ idx: runStart, breakIdx: j, dir: 'bear', price: anchorOpen, startEpoch: bars[runStart].time, endEpoch: bars[j].time });
-          break;
+      }
+      const extremeBar = bars[extremeIdx];
+      const isLocalExtreme = isDown
+        ? extremeBar.low <= bars[Math.max(0, extremeIdx - 1)].low &&
+          extremeBar.low <= bars[Math.min(bars.length - 1, extremeIdx + 1)].low
+        : extremeBar.high >= bars[Math.max(0, extremeIdx - 1)].high &&
+          extremeBar.high >= bars[Math.min(bars.length - 1, extremeIdx + 1)].high;
+
+      if (isLocalExtreme) {
+        const anchorOpen = bars[runStart].open;
+        const wickExtreme = isDown ? bars[runStart].high : bars[runStart].low;
+        const limit = Math.min(bars.length, runEnd + 6);
+        for (let j = runEnd + 1; j < limit; j++) {
+          if (isDown && bars[j].close > anchorOpen) {
+            events.push({
+              idx: runStart,
+              extremeIdx,
+              breakIdx: j,
+              dir: 'bull',
+              price: anchorOpen,
+              wickExtreme,
+              startEpoch: bars[runStart].time,
+              endEpoch: bars[j].time,
+            });
+            break;
+          }
+          if (isUp && bars[j].close < anchorOpen) {
+            events.push({
+              idx: runStart,
+              extremeIdx,
+              breakIdx: j,
+              dir: 'bear',
+              price: anchorOpen,
+              wickExtreme,
+              startEpoch: bars[runStart].time,
+              endEpoch: bars[j].time,
+            });
+            break;
+          }
         }
       }
     }
@@ -892,6 +1076,10 @@ export function detectPatternsForDrill(
     label: string,
     detail: string,
     barIdx = eIdx,
+    extra?: Pick<
+      DetectedPattern,
+      'originBarIndex' | 'triggerBarIndex' | 'endPrice' | 'runRange' | 'markerType' | 'anatomySteps'
+    >,
   ) => {
     out.push({
       id,
@@ -908,80 +1096,213 @@ export function detectPatternsForDrill(
       endIndex: eIdx,
       label,
       detail,
+      ...extra,
     });
   };
 
   switch (drillSlug) {
     case 'swing-high-low': {
-      for (const sh of highs) add(`sh_${bars[sh.idx].time}`, 'level', 'bear', sh.idx, sh.idx, sh.price, sh.price, sh.price, 'Swing High', `3-bar Swing High at ${sh.price.toFixed(2)}`);
-      for (const sl of lows) add(`sl_${bars[sl.idx].time}`, 'level', 'bull', sl.idx, sl.idx, sl.price, sl.price, sl.price, 'Swing Low', `3-bar Swing Low at ${sl.price.toFixed(2)}`);
+      for (const sh of highs) {
+        add(
+          `sh_${bars[sh.idx].time}`,
+          'level',
+          'bear',
+          sh.idx,
+          sh.idx,
+          sh.price,
+          sh.price,
+          sh.price,
+          'Swing High',
+          `3-bar Swing High at ${sh.price.toFixed(2)}`,
+          sh.idx,
+          {
+            originBarIndex: sh.idx,
+            triggerBarIndex: sh.idx,
+            markerType: 'tick',
+            anatomySteps: [
+              { barIndex: sh.idx - 1, price: bars[sh.idx - 1].high, step: 1, text: 'Left neighbor <= center' },
+              { barIndex: sh.idx, price: sh.price, step: 2, text: 'Center candle wick extreme' },
+              { barIndex: sh.idx + 1, price: bars[sh.idx + 1].high, step: 3, text: 'Right candle closes confirming 3-bar fractal' },
+            ],
+          },
+        );
+      }
+      for (const sl of lows) {
+        add(
+          `sl_${bars[sl.idx].time}`,
+          'level',
+          'bull',
+          sl.idx,
+          sl.idx,
+          sl.price,
+          sl.price,
+          sl.price,
+          'Swing Low',
+          `3-bar Swing Low at ${sl.price.toFixed(2)}`,
+          sl.idx,
+          {
+            originBarIndex: sl.idx,
+            triggerBarIndex: sl.idx,
+            markerType: 'tick',
+            anatomySteps: [
+              { barIndex: sl.idx - 1, price: bars[sl.idx - 1].low, step: 1, text: 'Left neighbor >= center' },
+              { barIndex: sl.idx, price: sl.price, step: 2, text: 'Center candle wick extreme' },
+              { barIndex: sl.idx + 1, price: bars[sl.idx + 1].low, step: 3, text: 'Right candle closes confirming 3-bar fractal' },
+            ],
+          },
+        );
+      }
       break;
     }
 
     case 'bos-close': {
-      const cands: Array<{ dir: 'bull' | 'bear'; sIdx: number; bIdx: number; price: number; sEp: number; eEp: number; close: number }> = [];
-      const addBreaks = (pivots: typeof highs, dir: 'bull' | 'bear') => {
-        for (const p of pivots) {
-          for (let j = p.idx + 1; j < bars.length; j++) {
-            if (dir === 'bull' ? bars[j].close > p.price : bars[j].close < p.price) {
-              cands.push({ dir, sIdx: p.idx, bIdx: j, price: p.price, sEp: p.time, eEp: bars[j].time, close: bars[j].close });
-              break;
-            }
-          }
-        }
-      };
-      addBreaks(highs, 'bull');
-      addBreaks(lows, 'bear');
-      cands.sort((a, b) => a.bIdx - b.bIdx);
-      let trend: 'bull' | 'bear' | 'neutral' = 'neutral';
-      for (const c of cands) {
-        if (trend === c.dir || trend === 'neutral') {
-          add(`bos_${c.dir[0]}_${bars[c.sIdx].time}`, 'level', c.dir, c.sIdx, c.bIdx, c.price, c.price, c.price, c.dir === 'bull' ? 'Bull BOS' : 'Bear BOS', `Body close ${c.close.toFixed(2)} ${c.dir === 'bull' ? '>' : '<'} Swing ${c.dir === 'bull' ? 'High' : 'Low'} ${c.price.toFixed(2)}`, c.sIdx);
-        }
-        trend = c.dir;
+      const { bosEvents } = analyzeStructureEvents(bars, highs, lows, fvgs);
+      for (const c of bosEvents) {
+        const lbl = c.dir === 'bull' ? 'Bull BOS' : 'Bear BOS';
+        add(
+          `bos_${c.dir[0]}_${bars[c.swingBar].time}`,
+          'level',
+          c.dir,
+          c.swingBar,
+          c.breakBar,
+          c.price,
+          c.price,
+          c.price,
+          lbl,
+          `Body close ${c.close.toFixed(2)} ${c.dir === 'bull' ? '>' : '<'} Swing ${c.dir === 'bull' ? 'High' : 'Low'} ${c.price.toFixed(2)}`,
+          c.swingBar,
+          {
+            originBarIndex: c.swingBar,
+            triggerBarIndex: c.breakBar,
+            markerType: 'dot',
+            anatomySteps: [
+              { barIndex: c.swingBar, price: c.price, step: 1, text: 'Prior 3-bar Swing' },
+              { barIndex: c.breakBar, price: c.close, step: 2, text: 'Candle body closes strictly beyond' },
+              { barIndex: c.breakBar, price: c.price, step: 3, text: `Confirmed ${lbl}` },
+            ],
+          },
+        );
       }
       break;
     }
 
     case 'mss-choch': {
-      const scanMss = (pivots: typeof highs, opp: typeof highs, dir: 'bull' | 'bear') => {
-        for (const p of pivots) {
-          const hadSweep = sweeps.some((s) => s.dir === dir && s.sweepIdx <= p.idx + 16 && s.sweepIdx >= Math.max(0, p.idx - 16));
-          for (let j = p.idx + 2; j < Math.min(bars.length, p.idx + 24); j++) {
-            const body = Math.abs(bars[j].close - bars[j].open);
-            const range = Math.max(0.25, bars[j].high - bars[j].low);
-            const broke = dir === 'bull' ? bars[j].close > p.price : bars[j].close < p.price;
-            if (broke && body / range >= 0.45 && (hadSweep || opp.some((o) => o.idx > p.idx && o.idx < j))) {
-              add(`mss_${dir[0]}_${bars[p.idx].time}`, 'level', dir, p.idx, j, p.price, p.price, p.price, dir === 'bull' ? 'Bullish MSS' : 'Bearish MSS', `Displacement close ${dir === 'bull' ? 'above' : 'below'} ${p.price.toFixed(2)}`);
-              break;
-            }
-          }
-        }
-      };
-      scanMss(highs, lows, 'bull');
-      scanMss(lows, highs, 'bear');
+      const { mssEvents } = analyzeStructureEvents(bars, highs, lows, fvgs);
+      for (const c of mssEvents) {
+        const lbl = c.dir === 'bull' ? 'Bullish MSS' : 'Bearish MSS';
+        add(
+          `mss_${c.dir[0]}_${bars[c.swingBar].time}`,
+          'level',
+          c.dir,
+          c.swingBar,
+          c.breakBar,
+          c.price,
+          c.price,
+          c.price,
+          lbl,
+          `Displacement close ${c.dir === 'bull' ? 'above' : 'below'} ${c.price.toFixed(2)}`,
+          c.swingBar,
+          {
+            originBarIndex: c.swingBar,
+            triggerBarIndex: c.breakBar,
+            markerType: 'dot',
+            anatomySteps: [
+              { barIndex: c.swingBar, price: c.price, step: 1, text: 'Opposing 3-bar Swing' },
+              { barIndex: c.breakBar, price: c.close, step: 2, text: 'Displacement body close flips trend' },
+              { barIndex: c.breakBar, price: c.price, step: 3, text: 'Confirmed MSS / CHoCH' },
+            ],
+          },
+        );
+      }
       break;
     }
 
     case 'cisd-delivery': {
-      for (const ev of cisds) add(`cisd_${ev.dir}_${bars[ev.idx].time}`, 'level', ev.dir, ev.idx, ev.breakIdx, ev.price, ev.price, ev.price, ev.dir === 'bull' ? 'Bull CISD' : 'Bear CISD', `Series open ${ev.price.toFixed(2)} closed through at bar ${ev.breakIdx}`, ev.idx);
+      for (const ev of cisds) {
+        const lbl = ev.dir === 'bull' ? 'Bull CISD' : 'Bear CISD';
+        const etTime = formatEpochInTz(bars[ev.breakIdx].time, 'ET');
+        const extPrice = ev.dir === 'bull' ? bars[ev.extremeIdx].low : bars[ev.extremeIdx].high;
+        add(
+          `cisd_${ev.dir}_${bars[ev.idx].time}`,
+          'level',
+          ev.dir,
+          ev.idx,
+          ev.breakIdx,
+          ev.price,
+          ev.price,
+          ev.price,
+          lbl,
+          `Series open ${ev.price.toFixed(2)} closed through at ${etTime} ET`,
+          ev.idx,
+          {
+            originBarIndex: ev.idx,
+            triggerBarIndex: ev.breakIdx,
+            runRange: [ev.idx, ev.extremeIdx],
+            markerType: 'dot',
+            anatomySteps: [
+              { barIndex: ev.extremeIdx, price: extPrice, step: 1, text: 'Opposing delivery run' },
+              { barIndex: ev.idx, price: ev.price, step: 2, text: 'Anchor: 1st candle Open' },
+              { barIndex: ev.breakIdx, price: bars[ev.breakIdx].close, step: 3, text: 'Reversal body closes through' },
+            ],
+          },
+        );
+      }
       break;
     }
 
     case 'eqh-eql': {
-      const tol = Math.max(1.5, atr * 0.25);
+      const atrAt = computeRollingAtr14(bars);
+      const isRollGap = (k: number) => bars[k].high - bars[k].low > 10 * atrAt[k];
       const scanEq = (pivots: typeof highs, isHigh: boolean) => {
         for (let i = 0; i < pivots.length; i++) {
+          if (isRollGap(pivots[i].idx)) continue;
           for (let j = i + 1; j < pivots.length; j++) {
             const sep = pivots[j].idx - pivots[i].idx;
-            if (sep < 3) continue;
+            if (sep < 2) continue;
             if (sep > 60) break;
+            if (isRollGap(pivots[j].idx)) continue;
+            const tol = 0.15 * atrAt[pivots[j].idx];
             if (Math.abs(pivots[j].price - pivots[i].price) > tol) continue;
             const hi = Math.max(pivots[i].price, pivots[j].price);
             const lo = Math.min(pivots[i].price, pivots[j].price);
-            if (bars.slice(pivots[i].idx + 1, pivots[j].idx).some((b) => (isHigh ? b.high > hi + tol * 0.5 : b.low < lo - tol * 0.5))) continue;
+            let obstructed = false;
+            for (let k = pivots[i].idx + 1; k < pivots[j].idx; k++) {
+              if (isRollGap(k)) continue;
+              if (isHigh ? bars[k].high > hi : bars[k].low < lo) {
+                obstructed = true;
+                break;
+              }
+            }
+            if (obstructed) continue;
+            const p1 = pivots[i].price;
+            const p2 = pivots[j].price;
             const avg = (hi + lo) / 2;
-            add(`${isHigh ? 'eqh' : 'eql'}_${bars[pivots[i].idx].time}_${bars[pivots[j].idx].time}`, 'level', isHigh ? 'bear' : 'bull', pivots[i].idx, pivots[j].idx, hi, lo, avg, isHigh ? 'EQH' : 'EQL', `${isHigh ? 'Equal Highs' : 'Equal Lows'} ~${avg.toFixed(2)}`);
+            const midIdx = Math.round((pivots[i].idx + pivots[j].idx) / 2);
+            const lbl = isHigh ? 'EQH' : 'EQL';
+            add(
+              `${isHigh ? 'eqh' : 'eql'}_${bars[pivots[i].idx].time}_${bars[pivots[j].idx].time}`,
+              'level',
+              isHigh ? 'bear' : 'bull',
+              pivots[i].idx,
+              pivots[j].idx,
+              hi,
+              lo,
+              p1,
+              lbl,
+              `${isHigh ? 'Equal Highs' : 'Equal Lows'} ~${avg.toFixed(2)}`,
+              pivots[i].idx,
+              {
+                originBarIndex: pivots[i].idx,
+                triggerBarIndex: pivots[j].idx,
+                endPrice: p2,
+                markerType: 'dot',
+                anatomySteps: [
+                  { barIndex: pivots[i].idx, price: p1, step: 1, text: 'First 3-bar Swing' },
+                  { barIndex: pivots[j].idx, price: p2, step: 2, text: 'Unobstructed Equal Swing within 0.15× ATR' },
+                  { barIndex: midIdx, price: avg, step: 3, text: `Resting ${lbl} Liquidity Pool` },
+                ],
+              },
+            );
             break;
           }
         }
@@ -992,7 +1313,32 @@ export function detectPatternsForDrill(
     }
 
     case 'sweep-vs-breakout': {
-      for (const s of sweeps) add(`swp_${s.dir}_${bars[s.swingIdx].time}`, 'level', s.dir, s.swingIdx, s.sweepIdx, s.level, s.level, s.level, s.dir === 'bear' ? 'BSL Sweep' : 'SSL Sweep', `Wick pierced ${s.level.toFixed(2)} and body closed back inside`);
+      for (const s of sweeps) {
+        const ext = s.dir === 'bear' ? bars[s.sweepIdx].high : bars[s.sweepIdx].low;
+        add(
+          `swp_${s.dir}_${bars[s.swingIdx].time}`,
+          'level',
+          s.dir,
+          s.swingIdx,
+          s.sweepIdx,
+          s.level,
+          s.level,
+          s.level,
+          s.dir === 'bear' ? 'BSL Sweep' : 'SSL Sweep',
+          `Wick pierced ${s.level.toFixed(2)} and body closed back inside`,
+          s.swingIdx,
+          {
+            originBarIndex: s.swingIdx,
+            triggerBarIndex: s.sweepIdx,
+            markerType: s.dir === 'bear' ? 'tri-down' : 'tri-up',
+            anatomySteps: [
+              { barIndex: s.swingIdx, price: s.level, step: 1, text: 'Prior 3-bar Swing' },
+              { barIndex: s.sweepIdx, price: ext, step: 2, text: 'Wick pierces level' },
+              { barIndex: s.sweepIdx, price: bars[s.sweepIdx].close, step: 3, text: 'Body closes back inside' },
+            ],
+          },
+        );
+      }
       break;
     }
 
@@ -1353,18 +1699,100 @@ export function gradeUserDrawing(
     }
   }
   const lvlTol = Math.max(2, computeAtr14(bars) * 0.15);
-  const matchesValidLvl = detected.some((d) => Math.abs(userMidP - d.price) <= lvlTol);
+  const matchesValidLvl = detected.some(
+    (d) =>
+      Math.abs(userMidP - d.price) <= lvlTol &&
+      userMinE >= d.startEpoch - barIntervalSec * 2 &&
+      userMinE <= d.endEpoch + barIntervalSec * 2,
+  );
   if (drillSlug === 'bos-close' && !matchesValidLvl) {
-    if (detectPatternsForDrill('sweep-vs-breakout', bars).some((sw) => Math.abs(userMidP - sw.price) <= lvlTol)) {
-      return { status: 'MISSING_PREREQUISITE', reason: "Wick-only pierce without body close—that's a sweep, not a BOS." };
+    if (
+      detectPatternsForDrill('sweep-vs-breakout', bars).some(
+        (sw) =>
+          Math.abs(userMidP - sw.price) <= lvlTol &&
+          userMinE >= sw.startEpoch - barIntervalSec * 2 &&
+          userMinE <= sw.endEpoch + barIntervalSec * 2,
+      )
+    ) {
+      return {
+        status: 'MISSING_PREREQUISITE',
+        reason: 'Wick poked through, but the body closed back inside — that\'s a Liquidity Sweep, not a BOS.',
+      };
     }
-    if (detectPatternsForDrill('mss-choch', bars).some((ms) => Math.abs(userMidP - ms.price) <= lvlTol)) {
+    if (
+      detectPatternsForDrill('mss-choch', bars).some(
+        (ms) =>
+          Math.abs(userMidP - ms.price) <= lvlTol &&
+          userMinE >= ms.startEpoch - barIntervalSec * 2 &&
+          userMinE <= ms.endEpoch + barIntervalSec * 2,
+      )
+    ) {
       return { status: 'WRONG_DIRECTION', reason: "Against-trend break—that's an MSS, not a with-trend BOS." };
+    }
+    const { highs, lows } = findSwings(bars);
+    const { unbrokenSwings } = analyzeStructureEvents(bars, highs, lows, findFvgs(bars));
+    if (
+      unbrokenSwings.some(
+        (s) => Math.abs(userMidP - s.price) <= lvlTol && Math.abs(userMinE - s.time) <= barIntervalSec * 4,
+      )
+    ) {
+      return { status: 'MISSING_PREREQUISITE', reason: 'Swing was never broken by a candle body close.' };
+    }
+  }
+  if (drillSlug === 'mss-choch' && !matchesValidLvl) {
+    if (
+      detectPatternsForDrill('bos-close', bars).some(
+        (bs) =>
+          Math.abs(userMidP - bs.price) <= lvlTol &&
+          userMinE >= bs.startEpoch - barIntervalSec * 2 &&
+          userMinE <= bs.endEpoch + barIntervalSec * 2,
+      )
+    ) {
+      return { status: 'WRONG_DIRECTION', reason: "That's a trend-continuation BOS, not an opposing MSS / CHoCH." };
+    }
+    const { highs, lows } = findSwings(bars);
+    const { opposingNoDisp } = analyzeStructureEvents(bars, highs, lows, findFvgs(bars));
+    if (
+      opposingNoDisp.some(
+        (ev) =>
+          Math.abs(userMidP - ev.price) <= lvlTol &&
+          userMinE >= ev.swingTime - barIntervalSec * 2 &&
+          userMinE <= ev.breakTime + barIntervalSec * 2,
+      )
+    ) {
+      return {
+        status: 'MISSING_PREREQUISITE',
+        reason: 'Body closed through the opposing swing, but lacked displacement (needs >= 1.3× ATR body or FVG).',
+      };
+    }
+  }
+  if (drillSlug === 'cisd-delivery' && !matchesValidLvl) {
+    const cisds = findCisdEvents(bars);
+    if (
+      cisds.some(
+        (ev) =>
+          Math.abs(userMidP - ev.wickExtreme) <= lvlTol &&
+          Math.abs(userMidP - ev.price) > lvlTol &&
+          userMinE >= ev.startEpoch - barIntervalSec * 2 &&
+          userMinE <= ev.endEpoch + barIntervalSec * 2,
+      )
+    ) {
+      return {
+        status: 'MISSING_PREREQUISITE',
+        reason: 'You marked the candle wick — CISD anchors on the opening price of the first candle in the opposing delivery run.',
+      };
     }
   }
   if (drillSlug === 'sweep-vs-breakout' && !matchesValidLvl) {
-    if (detectPatternsForDrill('bos-close', bars).some((bs) => Math.abs(userMidP - bs.price) <= lvlTol)) {
-      return { status: 'MISSING_PREREQUISITE', reason: "Body closed outside—that's a BOS, not a sweep." };
+    if (
+      detectPatternsForDrill('bos-close', bars).some(
+        (bs) =>
+          Math.abs(userMidP - bs.price) <= lvlTol &&
+          userMinE >= bs.startEpoch - barIntervalSec * 2 &&
+          userMinE <= bs.endEpoch + barIntervalSec * 2,
+      )
+    ) {
+      return { status: 'MISSING_PREREQUISITE', reason: "Body closed beyond the swing — that's a BOS breakout, not a wick sweep." };
     }
   }
   if (drillSlug === 'ifvg-reversal' && !matchesValidBox) {
@@ -1390,6 +1818,12 @@ export function gradeUserDrawing(
     if (pts.length < 2) {
       return { status: 'WRONG_TOOL', reason: 'Equal Highs / Lows requires a 2-point Trend Line [Alt+T] connecting both pivots.' };
     }
+    if (userMaxE - userMinE < barIntervalSec * 2) {
+      return {
+        status: 'MISSING_PREREQUISITE',
+        reason: 'Pivots are too close (< 2 bars apart) — connect two distinct 3-bar swings separated by 2–60 bars.',
+      };
+    }
     const maxSlope = Math.max(closeTol * 1.8, atr * 0.65);
     if (Math.abs(pts[0].price - pts[1].price) > maxSlope) {
       return { status: 'MISSING_PREREQUISITE', reason: 'Line is too steep/diagonal — connect two horizontal Equal Highs or Equal Lows at nearly the same price.' };
@@ -1412,12 +1846,27 @@ export function gradeUserDrawing(
         const polarityOk = pat.direction === 'bear' ? distToHigh <= distToLow + 0.25 : distToLow <= distToHigh + 0.25;
         timeOk = polarityOk;
       }
-    } else if (drillSlug === 'bos-close' || drillSlug === 'mss-choch' || drillSlug === 'cisd-delivery' || drillSlug === 'sweep-vs-breakout') {
+    } else if (drillSlug === 'bos-close') {
+      if (userMinE >= pat.startEpoch - barIntervalSec * 2 && userMinE <= pat.endEpoch + barIntervalSec * 2) {
+        if (Math.abs(userMinE - pat.startEpoch) <= barIntervalSec * 1.5 && bars[pat.startIndex]) {
+          const bar = bars[pat.startIndex];
+          const distToHigh = Math.abs(userMidP - bar.high);
+          const distToLow = Math.abs(userMidP - bar.low);
+          timeOk = pat.direction === 'bull' ? distToHigh <= distToLow + 0.25 : distToLow <= distToHigh + 0.25;
+        } else {
+          timeOk = true;
+        }
+      }
+    } else if (drillSlug === 'mss-choch' || drillSlug === 'cisd-delivery' || drillSlug === 'sweep-vs-breakout') {
       timeOk = userMinE >= pat.startEpoch - barIntervalSec * 2 && userMinE <= pat.endEpoch + barIntervalSec * 2;
     } else if (drillSlug === 'eqh-eql') {
       const epTol = barIntervalSec * 3;
-      const p0Match = Math.abs(userMinE - pat.startEpoch) <= epTol && Math.abs(userMaxE - pat.endEpoch) <= epTol;
-      const p0PriceOk = Math.abs(pts[0].price - pat.price) <= closeTol * 1.5 && Math.abs(pts[1].price - pat.price) <= closeTol * 1.5;
+      const [uLeft, uRight] = pts[0].epoch <= pts[1].epoch ? [pts[0], pts[1]] : [pts[1], pts[0]];
+      const p0Match = Math.abs(uLeft.epoch - pat.startEpoch) <= epTol && Math.abs(uRight.epoch - pat.endEpoch) <= epTol;
+      const p2Target = pat.endPrice ?? pat.price;
+      const p0PriceOk =
+        Math.abs(uLeft.price - pat.price) <= closeTol * 1.5 &&
+        Math.abs(uRight.price - p2Target) <= closeTol * 1.5;
       timeOk = p0Match && p0PriceOk;
     } else if (pat.kind === 'fib') {
       const patSpanSec = Math.max(barIntervalSec * 4, pat.endEpoch - pat.startEpoch);
@@ -1465,6 +1914,34 @@ export function gradeUserDrawing(
   }
 
   if (!best) {
+    if (drillSlug === 'eqh-eql') {
+      const { highs, lows } = findSwings(bars);
+      const atrAt = computeRollingAtr14(bars);
+      const epTol = barIntervalSec * 3;
+      const checkObstructed = (pivots: typeof highs, isHigh: boolean) => {
+        for (let i = 0; i < pivots.length; i++) {
+          if (Math.abs(userMinE - pivots[i].time) > epTol) continue;
+          for (let j = i + 1; j < pivots.length; j++) {
+            if (Math.abs(userMaxE - pivots[j].time) > epTol) continue;
+            const sep = pivots[j].idx - pivots[i].idx;
+            if (sep < 2 || sep > 60) continue;
+            if (Math.abs(pivots[j].price - pivots[i].price) > 0.15 * atrAt[pivots[j].idx]) continue;
+            const hi = Math.max(pivots[i].price, pivots[j].price);
+            const lo = Math.min(pivots[i].price, pivots[j].price);
+            if (bars.slice(pivots[i].idx + 1, pivots[j].idx).some((b) => (isHigh ? b.high > hi : b.low < lo))) {
+              return true;
+            }
+          }
+        }
+        return false;
+      };
+      if (checkObstructed(highs, true) || checkObstructed(lows, false)) {
+        return {
+          status: 'MISSING_PREREQUISITE',
+          reason: 'An intervening candle already pierced between those two swings — EQH/EQL must be unobstructed.',
+        };
+      }
+    }
     return {
       status: 'MISSING_PREREQUISITE',
       reason:
@@ -1565,21 +2042,10 @@ export function gradeUserDrawing(
   };
 }
 
-function lowerBoundEpoch(bars: readonly OhlcvBar[], epoch: number): number {
-  let lo = 0;
-  let hi = bars.length - 1;
-  while (lo < hi) {
-    const mid = (lo + hi) >> 1;
-    if (bars[mid].time < epoch) lo = mid + 1;
-    else hi = mid;
-  }
-  return lo;
-}
-
 /**
- * Universal whole-chart on-the-fly grading: extracts the local context window
- * `[startBarIdx - 50 .. endBarIdx + 15]` around the user's drawing timestamps from
- * the full continuous chart bars, runs the active concept's detector, and grades immediately.
+ * Universal whole-chart on-the-fly grading: runs the active concept's detector
+ * on `fullBars` so state-machine drills (`bos-close`, `mss-choch`) share the
+ * exact same trend state as `1 Example` and `X-Ray`, and grades immediately.
  */
 export function evaluateDrawingOnChart(
   rawSlug: string,
@@ -1604,20 +2070,12 @@ export function evaluateDrawingOnChart(
     };
   }
 
-  const minE = Math.min(...drawing.points.map((p) => p.epoch));
-  const maxE = Math.max(...drawing.points.map((p) => p.epoch));
-  const startBarIdx = lowerBoundEpoch(fullBars, minE);
-  const endBarIdx = lowerBoundEpoch(fullBars, maxE);
-  const sliceStart = Math.max(0, startBarIdx - 120);
-  const sliceEnd = Math.min(fullBars.length, endBarIdx + 120);
-  const localBars = fullBars.slice(sliceStart, sliceEnd);
-
   if (meta.isTrapDrill) {
-    return gradeUserDrawing(drillSlug, drawing, [], localBars, tfMins);
+    return gradeUserDrawing(drillSlug, drawing, [], fullBars, tfMins);
   }
 
-  const localDetected = detectPatternsForDrill(drillSlug, localBars, tfMins);
-  return gradeUserDrawing(drillSlug, drawing, localDetected, localBars, tfMins);
+  const detected = detectPatternsForDrill(drillSlug, fullBars, tfMins);
+  return gradeUserDrawing(drillSlug, drawing, detected, fullBars, tfMins);
 }
 
 export function buildXrayOverlays(
@@ -1642,7 +2100,8 @@ export function buildXrayOverlays(
   }
   const overlays: ChartOverlay[] = visible.map((p) => {
     const isCaught = caughtIds.has(p.id);
-    const color = isCaught ? '#16a34a' : '#d97706';
+    const semColor = p.direction === 'bear' ? '#dc2626' : p.direction === 'bull' ? '#16a34a' : '#d97706';
+    const color = p.originBarIndex !== undefined ? semColor : isCaught ? '#16a34a' : '#d97706';
     if (p.kind === 'box') {
       return {
         id: `xray_${p.id}`,
@@ -1651,17 +2110,26 @@ export function buildXrayOverlays(
         endEpoch: p.endEpoch,
         high: p.high,
         low: p.low,
+        direction: p.direction === 'neutral' ? undefined : p.direction,
         label: isCaught ? `[OK] ${p.label}` : p.label,
         color,
         fill: isCaught ? 'rgba(22, 163, 74, 0.14)' : 'rgba(217, 119, 6, 0.12)',
         dashed: !isCaught,
         showMidline: true,
+        anatomySteps: p.anatomySteps,
       };
     }
     return {
       id: `xray_${p.id}`,
       kind: 'hline',
       price: p.price,
+      endPrice: p.endPrice ?? p.price,
+      originBarIndex: p.originBarIndex,
+      triggerBarIndex: p.triggerBarIndex,
+      runRange: p.runRange,
+      direction: p.direction === 'neutral' ? undefined : p.direction,
+      markerType: p.markerType,
+      anatomySteps: p.anatomySteps,
       label: isCaught ? `[OK] ${p.label}` : p.label,
       color,
       dashed: !isCaught,
@@ -1680,6 +2148,8 @@ export function buildGhostExampleOverlay(
   if (!nextTarget) {
     return { overlay: null, note: 'No pattern example available on this slice.' };
   }
+  const dir = nextTarget.direction === 'neutral' ? undefined : nextTarget.direction;
+  const semColor = dir === 'bear' ? '#dc2626' : dir === 'bull' ? '#16a34a' : '#2563eb';
   const overlay: ChartOverlay =
     nextTarget.kind === 'box'
       ? {
@@ -1689,18 +2159,27 @@ export function buildGhostExampleOverlay(
           endEpoch: nextTarget.endEpoch,
           high: nextTarget.high,
           low: nextTarget.low,
+          direction: dir,
           label: `Example: ${nextTarget.label}`,
-          color: '#2563eb',
+          color: semColor,
           fill: 'rgba(37, 99, 235, 0.10)',
           dashed: true,
           showMidline: true,
+          anatomySteps: nextTarget.anatomySteps,
         }
       : {
           id: `ghost_${nextTarget.id}`,
           kind: 'hline',
           price: nextTarget.price,
+          endPrice: nextTarget.endPrice ?? nextTarget.price,
+          originBarIndex: nextTarget.originBarIndex,
+          triggerBarIndex: nextTarget.triggerBarIndex,
+          runRange: nextTarget.runRange,
+          direction: dir,
+          markerType: nextTarget.markerType,
+          anatomySteps: nextTarget.anatomySteps,
           label: `Example: ${nextTarget.label}`,
-          color: '#2563eb',
+          color: semColor,
           dashed: true,
         };
   return {

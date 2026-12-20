@@ -207,6 +207,9 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   onVisibleRangeChange,
   focusEpoch,
   recommendedTool,
+  symbolLabel = 'NQ=F',
+  drillMode = false,
+  drillCompleted = false,
 }) => {
   const { locale } = useTranslation();
   const ur = locale === 'ur';
@@ -377,7 +380,9 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
       onVisibleRangeChange: (range) => callbacksRef.current.onVisibleRangeChange?.(range),
       onCandleClick: (payload) => setClickedCandle(payload),
     });
-    engine.setTool('cursor');
+    engine.setSymbolLabel(symbolLabel);
+    engine.setDrillMode(drillMode);
+    engine.setTool(drillMode && recommendedTool && recommendedTool !== 'cursor' ? recommendedTool : 'cursor');
     engineRef.current = engine;
     return () => {
       engine.destroy();
@@ -398,9 +403,21 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
 
   useEffect(() => {
     if (focusEpoch) {
-      engineRef.current?.scrollToEpoch(focusEpoch.epoch);
+      if (focusEpoch.endEpoch !== undefined) {
+        engineRef.current?.scrollToSpan(focusEpoch.epoch, focusEpoch.endEpoch);
+      } else {
+        engineRef.current?.scrollToEpoch(focusEpoch.epoch);
+      }
     }
   }, [focusEpoch]);
+
+  useEffect(() => {
+    engineRef.current?.setSymbolLabel(symbolLabel);
+  }, [symbolLabel]);
+
+  useEffect(() => {
+    engineRef.current?.setDrillMode(drillMode);
+  }, [drillMode]);
 
   useEffect(() => {
     engineRef.current?.setTimeframe(tf);
@@ -431,8 +448,8 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   }, [magnet]);
 
   useEffect(() => {
-    engineRef.current?.setKeepDrawing(keepDrawing);
-  }, [keepDrawing]);
+    engineRef.current?.setKeepDrawing(keepDrawing || (drillMode && !drillCompleted));
+  }, [keepDrawing, drillMode, drillCompleted]);
 
   useEffect(() => {
     engineRef.current?.setHideAllDrawings(hideDrawings);
@@ -452,14 +469,26 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   }, [activeBars, tf]);
 
   useEffect(() => {
-    setActiveTool('cursor');
-    engineRef.current?.setTool('cursor');
+    if (drillMode && recommendedTool && recommendedTool !== 'cursor') {
+      setActiveTool(recommendedTool);
+      engineRef.current?.setTool(recommendedTool);
+    } else {
+      setActiveTool('cursor');
+      engineRef.current?.setTool('cursor');
+    }
     if (!recommendedTool) return;
     const matchingGroup = TOOL_GROUPS.find((g) => g.tools.some((t) => t.id === recommendedTool));
     if (matchingGroup) {
       setGroupLastTool((prev) => ({ ...prev, [matchingGroup.id]: recommendedTool }));
     }
-  }, [recommendedTool]);
+  }, [recommendedTool, drillMode]);
+
+  useEffect(() => {
+    if (drillMode && drillCompleted) {
+      setActiveTool('cursor');
+      engineRef.current?.setTool('cursor');
+    }
+  }, [drillMode, drillCompleted]);
 
   useEffect(() => {
     if (controlledDrawings) {
@@ -588,7 +617,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
     const url = engineRef.current.exportPng();
     const a = document.createElement('a');
     a.href = url;
-    a.download = `ndx100-${tf}-${sessionDate || 'chart'}.png`;
+    a.download = `${symbolLabel.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${tf}-${sessionDate || 'chart'}.png`;
     a.click();
   };
 
@@ -679,7 +708,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
       {/* Tier 2 Chart Toolbar (42px) */}
       <div className="chart-toolbar">
         <div className="chart-toolbar-group">
-          <span className="studio-symbol-pill studio-num">NDX100</span>
+          <span className="studio-symbol-pill studio-num">{symbolLabel}</span>
           <span className="chart-toolbar-sep" />
           {TIMEFRAMES.map((item) => (
             <button
@@ -942,7 +971,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
           {/* Status Line (OHLC row + stacked indicator pills row) */}
           <div className="studio-status-line studio-num">
             <div className="studio-status-ohlc">
-              <strong>NDX100 · {tf.toUpperCase()}</strong>
+              <strong>{symbolLabel} · {tf.toUpperCase()}</strong>
               {statusBar && (
                 <>
                   <span>O {statusBar.open.toFixed(2)}</span>
@@ -1115,9 +1144,9 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
               ))}
 
               <select
-                value={selectedDrawing.lineStyle}
+                className="studio-line-style-select"
+                value={selectedDrawing.lineStyle || 'solid'}
                 aria-label="Line style"
-                style={{ height: 24, fontSize: 11, border: '1px solid #cbd5e1', borderRadius: 4, background: '#ffffff', color: '#0f172a' }}
                 onChange={(e) =>
                   engineRef.current?.updateDrawing(selectedDrawing.id, { lineStyle: e.target.value as LineStyle })
                 }

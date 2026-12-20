@@ -67,6 +67,13 @@ export interface ChartSettings {
   tz: DisplayTimezone;
 }
 
+export interface OverlayAnatomyStep {
+  barIndex: number;
+  price: number;
+  step: 1 | 2 | 3;
+  text: string;
+}
+
 export interface ChartOverlay {
   id: string;
   kind: 'box' | 'hline' | 'marker';
@@ -75,7 +82,14 @@ export interface ChartOverlay {
   high?: number;
   low?: number;
   price?: number;
+  endPrice?: number;
   epoch?: number;
+  originBarIndex?: number;
+  triggerBarIndex?: number;
+  direction?: 'bull' | 'bear';
+  markerType?: 'dot' | 'check' | 'tri-up' | 'tri-down' | 'tick';
+  runRange?: [number, number];
+  anatomySteps?: OverlayAnatomyStep[];
   label?: string;
   color: string;
   fill?: string;
@@ -224,6 +238,9 @@ export interface AlltraChartShellProps {
   onBracketUpdated?: (id: string, patch: { entryPrice?: number; stopPrice?: number; targetPrice?: number }) => void;
   canvasContextMenuItems?: (payload: CanvasContextMenuPayload, close: () => void) => ReactNode;
   onVisibleRangeChange?: (range: VisibleChartRange) => void;
-  focusEpoch?: { epoch: number; nonce: number } | null;
+  focusEpoch?: { epoch: number; endEpoch?: number; nonce: number } | null;
   recommendedTool?: DrawingToolId;
+  symbolLabel?: string;
+  drillMode?: boolean;
+  drillCompleted?: boolean;
 }

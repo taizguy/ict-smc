@@ -8,6 +8,10 @@
   overflow-x: clip;
 }
 
+#practice-workspace {
+  scroll-margin-top: 88px;
+}
+
 .chartlab-hub:has(#practice-workspace) .chartlab-hub-hero {
   display: none !important;
 }
@@ -110,9 +114,28 @@
 .studio-portal-popover input[type='text'],
 .studio-portal-popover input[type='number'],
 .studio-portal-popover input[type='date'] {
-  background: #ffffff !important;
+  background-color: #ffffff !important;
   color: #0f172a !important;
   border: 1px solid #cbd5e1;
+}
+
+.studio-shell .obj-toolbar .studio-line-style-select {
+  height: 26px;
+  min-height: 26px;
+  min-width: 78px;
+  width: auto;
+  flex-shrink: 0;
+  padding: 0 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: normal;
+  appearance: auto;
+  -webkit-appearance: menulist;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  cursor: pointer;
 }
 
 .studio-shell option,

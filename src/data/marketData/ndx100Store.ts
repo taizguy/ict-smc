@@ -264,6 +264,40 @@ interface PracticeDatasetJson {
   bars: Array<{ time: number; open: number; high: number; low: number; close: number; volume?: number }>;
 }
 
+export function sanitizeRollGapBars(
+  bars: readonly OhlcvBar[],
+  atrPeriod = 14,
+  maxRangeAtrMult = 10,
+): OhlcvBar[] {
+  if (!bars.length) return [];
+  const clean: OhlcvBar[] = [];
+  const trWindow: number[] = [];
+  let trSum = 0;
+
+  for (let i = 0; i < bars.length; i++) {
+    const b = bars[i];
+    const range = b.high - b.low;
+    const prevClose = clean.length > 0 ? clean[clean.length - 1].close : b.open;
+    const tr = Math.max(range, Math.abs(b.high - prevClose), Math.abs(b.low - prevClose));
+
+    if (trWindow.length >= atrPeriod) {
+      const atr = trSum / trWindow.length;
+      if (atr > 0 && range > maxRangeAtrMult * atr) {
+        continue;
+      }
+    }
+
+    clean.push(b);
+    trWindow.push(tr);
+    trSum += tr;
+    if (trWindow.length > atrPeriod) {
+      trSum -= trWindow.shift() ?? 0;
+    }
+  }
+
+  return clean;
+}
+
 function normalizeDatasetBars(raw: PracticeDatasetJson['bars']): OhlcvBar[] {
   const out = raw
     .map((b) => ({
@@ -283,7 +317,7 @@ function normalizeDatasetBars(raw: PracticeDatasetJson['bars']): OhlcvBar[] {
       last = b.time;
     }
   }
-  return deduped;
+  return sanitizeRollGapBars(deduped);
 }
 
 function buildFallbackBookmarks(bars: readonly OhlcvBar[], limit = 12): SessionBookmark[] {
@@ -375,7 +409,7 @@ async function buildFallbackManifest(): Promise<NdxManifest> {
   const firstTime = refBars[0]?.time ?? 0;
   const lastTime = refBars[refBars.length - 1]?.time ?? 0;
   return {
-    symbol: 'NDX100',
+    symbol: 'NQ=F',
     feedSymbol: 'NQ=F (Dev Seed)',
     source: 'Yahoo Finance NQ=F practice-v2 datasets (dev fallback)',
     generatedAt: new Date().toISOString(),
@@ -442,7 +476,7 @@ export async function loadNdxBars(
     }
   }
   filtered.sort((a, b) => a[0] - b[0]);
-  return unpackTuples(filtered);
+  return sanitizeRollGapBars(unpackTuples(filtered));
 }
 
 export async function loadContinuousNdxHistory(tf: NdxTimeframe): Promise<{
@@ -484,7 +518,7 @@ export async function loadContinuousNdxHistory(tf: NdxTimeframe): Promise<{
       lastT = t[0];
     }
   }
-  const bars = unpackTuples(deduped);
+  const bars = sanitizeRollGapBars(unpackTuples(deduped));
   return { bars, earliestLoadedEpoch: bars[0]?.time ?? 0, hasMoreEarlier, manifest };
 }
 
@@ -508,7 +542,7 @@ export async function loadEarlierNdxChunk(
   try {
     const tuples = await fetchJsonCached<OhlcvTuple[]>(earlier[earlier.length - 1].path, true);
     return {
-      bars: unpackTuples(tuples.filter((t) => t[0] < beforeEpoch).sort((a, b) => a[0] - b[0])),
+      bars: sanitizeRollGapBars(unpackTuples(tuples.filter((t) => t[0] < beforeEpoch).sort((a, b) => a[0] - b[0]))),
       hasMoreEarlier: earlier.length > 1,
     };
   } catch {

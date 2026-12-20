@@ -24,6 +24,16 @@ export function ChartLabHub(){
  const [mounted,setMounted]=useState(false);
  useEffect(()=>{setMounted(true);},[]);
  useEffect(()=>{const sync=()=>setActiveDrillSlug(readDrillParam());window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync);},[]);
+ useEffect(()=>{
+  if(!mounted||!activeDrillSlug)return;
+  const raf=window.requestAnimationFrame(()=>{
+   document.getElementById('practice-workspace')?.scrollIntoView({
+    behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',
+    block:'start',
+   });
+  });
+  return()=>window.cancelAnimationFrame(raf);
+ },[mounted,activeDrillSlug]);
  const activeDrill = activeDrillSlug ? CHART_LAB_DRILL_CATALOG.find(d => d.slug === activeDrillSlug) : undefined;
  const activeTrackGroup = activeDrill ? CHART_LAB_TRACKS.find(g => g.track === activeDrill.track) : undefined;
  const seoTag = <SEO exactMetadata title={P(chartLabHubMeta.title)} description={P(chartLabHubMeta.description)} canonicalPath={(ur?'/ur':'')+CHARTLAB_HUB_PATH} schema={chartLabHubSchema(ur?'ur':'en')} image={{url:`https://learnsmc.xyz/images/social/chartlab-hub-${ur?'ur':'en'}.png`,alt:P(chartLabHubMeta.h1)}}/>;

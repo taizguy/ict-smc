@@ -26,15 +26,20 @@ import {
 } from '../../data/marketData/ndx100Store';
 import { getNyDateIso } from '../../data/marketData/sessionWindows';
 import { AlltraChartShell } from '../studioChart/AlltraChartShell';
-import type { ChartOverlay, DrawingObject, StudioMode, VisibleChartRange } from '../studioChart/types';
+import type {
+  ChartOverlay,
+  DrawingObject,
+  OverlayAnatomyStep,
+  StudioMode,
+  VisibleChartRange,
+} from '../studioChart/types';
 import {
-  buildGhostExampleOverlay,
-  buildXrayOverlays,
   CHART_LAB_DRILLS,
   detectPatternsForDrill,
   evaluateDrawingOnChart,
   findNoTradeTrapEpochs,
   getDrillMeta,
+  type DetectedPattern,
   type DrillSlug,
   type GradeFeedback,
 } from '../../utils/studioChart/smcRuleEngine';
@@ -131,6 +136,40 @@ function renderUrduBidi(text: string): React.ReactNode {
   );
 }
 
+type WorkspaceFeedbackStatus = GradeFeedback['status'] | 'EXAMPLE';
+interface WorkspaceFeedback {
+  status: WorkspaceFeedbackStatus;
+  matchedId?: string;
+  reason: string;
+  snapTarget?: GradeFeedback['snapTarget'];
+}
+
+function formatEtTime(epochSec: number): string {
+  const d = new Date(epochSec * 1000);
+  const hhmm = d.toLocaleTimeString('en-US', {
+    timeZone: 'America/New_York',
+    hour12: false,
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+  return `${hhmm} ET`;
+}
+
+function sanitizeFeedbackText(text: string): string {
+  return text
+    .replace(/\bbar\s*#?\d+\b/gi, 'candle')
+    .replace(/\bindex\s*#?\d+\b/gi, 'candle')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+const FINITE_CLAMP_DRILLS = new Set<DrillSlug>([
+  'bos-close',
+  'mss-choch',
+  'cisd-delivery',
+  'sweep-vs-breakout',
+]);
+
 function readInitialStoryboardParam(): StoryboardModelId | null {
   if (typeof window === 'undefined') return null;
   const raw = new URLSearchParams(window.location.search).get('storyboard');
@@ -163,7 +202,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
   const [hasMoreEarlier, setHasMoreEarlier] = useState<boolean>(false);
   const loadingEarlierRef = useRef<boolean>(false);
   const [visibleRange, setVisibleRange] = useState<VisibleChartRange | null>(null);
-  const [focusEpoch, setFocusEpoch] = useState<{ epoch: number; nonce: number } | null>(null);
+  const [focusEpoch, setFocusEpoch] = useState<{ epoch: number; endEpoch?: number; nonce: number } | null>(null);
   const [isNoTradeSession, setIsNoTradeSession] = useState<boolean>(false);
 
   const [blindMode, setBlindMode] = useState(false);
@@ -175,8 +214,9 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
   const [caughtIds, setCaughtIds] = useState<Set<string>>(() => new Set());
   const [lastFeedback, setLastFeedback] = useState<{
     drawingId: string;
-    feedback: GradeFeedback;
+    feedback: WorkspaceFeedback;
   } | null>(null);
+  const failedTimersRef = useRef<Map<string, number>>(new Map());
   const [mastery, setMastery] = useState<MasteryState>(() => readMastery());
 
   // Watch Example (Storyboard) mode
@@ -203,7 +243,20 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     setBlindMode(false);
     setXrayOn(false);
     setWindowPickIdx(0);
+    for (const timer of failedTimersRef.current.values()) {
+      window.clearTimeout(timer);
+    }
+    failedTimersRef.current.clear();
   }, [activeSlug, drill.recommendedTf, drill.storyboardId]);
+
+  useEffect(() => {
+    return () => {
+      for (const timer of failedTimersRef.current.values()) {
+        window.clearTimeout(timer);
+      }
+      failedTimersRef.current.clear();
+    };
+  }, []);
 
   // Load continuous multi-year / full available history for active timeframe (no trapped mini-slices)
   useEffect(() => {
@@ -327,18 +380,104 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     [activeSlug, viewportBars, tf],
   );
 
+  const epochToBarIndex = useMemo(() => {
+    const map = new Map<number, number>();
+    for (let i = 0; i < visibleBars.length; i++) {
+      map.set(visibleBars[i].time, i);
+    }
+    return map;
+  }, [visibleBars]);
+
+  const toOverlayFromPattern = useCallback(
+    (
+      p: DetectedPattern,
+      opts: { id: string; label: string; dashed: boolean; isCaught?: boolean; withAnatomy?: boolean },
+    ): ChartOverlay => {
+      const dir: 'bull' | 'bear' = p.direction === 'bear' ? 'bear' : 'bull';
+      const semColor = dir === 'bear' ? '#dc2626' : '#16a34a';
+      const originIdx = epochToBarIndex.get(p.startEpoch);
+      const triggerIdx = epochToBarIndex.get(p.endEpoch);
+      const remapIdx = (vpIdx: number) => {
+        const bar = viewportBars[vpIdx];
+        return bar ? (epochToBarIndex.get(bar.time) ?? vpIdx) : vpIdx;
+      };
+      const anatomySteps: OverlayAnatomyStep[] | undefined = opts.withAnatomy
+        ? p.anatomySteps?.length
+          ? p.anatomySteps.map((s) => ({ ...s, barIndex: remapIdx(s.barIndex) }))
+          : originIdx !== undefined && triggerIdx !== undefined
+            ? [
+                { barIndex: originIdx, price: p.kind === 'box' ? p.high : p.price, step: 1, text: `Origin (${formatEtTime(p.startEpoch)})` },
+                { barIndex: Math.round((originIdx + triggerIdx) / 2), price: p.kind === 'box' ? (p.high + p.low) / 2 : p.price, step: 2, text: p.label },
+                { barIndex: triggerIdx, price: p.kind === 'box' ? p.low : (p.endPrice ?? p.price), step: 3, text: `Confirmed (${formatEtTime(p.endEpoch)})` },
+              ]
+            : undefined
+        : undefined;
+
+      if (p.kind === 'box') {
+        return {
+          id: opts.id,
+          kind: 'box',
+          startEpoch: p.startEpoch,
+          endEpoch: p.endEpoch,
+          high: p.high,
+          low: p.low,
+          direction: dir,
+          label: opts.label,
+          color: semColor,
+          fill: dir === 'bear' ? 'rgba(220, 38, 38, 0.12)' : 'rgba(22, 163, 74, 0.12)',
+          dashed: opts.dashed,
+          showMidline: true,
+          anatomySteps,
+        };
+      }
+      return {
+        id: opts.id,
+        kind: 'hline',
+        price: p.price,
+        endPrice: p.endPrice ?? p.price,
+        originBarIndex: originIdx,
+        triggerBarIndex: triggerIdx,
+        direction: dir,
+        markerType: p.markerType ?? 'dot',
+        runRange: p.runRange ? [remapIdx(p.runRange[0]), remapIdx(p.runRange[1])] : undefined,
+        anatomySteps,
+        label: opts.label,
+        color: semColor,
+        dashed: opts.dashed,
+      };
+    },
+    [epochToBarIndex, viewportBars],
+  );
+
   const xrayResult = useMemo(() => {
-    if (!xrayOn || !viewportBars.length) return { overlays: [], caught: 0, total: detected.length };
+    if (!xrayOn || !viewportBars.length) {
+      return { overlays: [] as ChartOverlay[], caught: 0, shown: 0, totalInWindow: detected.length };
+    }
     const startEp = visibleRange?.startEpoch ?? viewportBars[0].time;
     const endEp = visibleRange?.endEpoch ?? viewportBars[viewportBars.length - 1].time;
-    return buildXrayOverlays(
-      activeSlug,
-      detected,
-      caughtIds,
-      startEp,
-      endEp,
-    );
-  }, [xrayOn, activeSlug, detected, caughtIds, viewportBars, visibleRange]);
+    const allVisible = detected.filter((p) => p.endEpoch >= startEp && p.startEpoch <= endEp);
+    let visible = allVisible;
+    if (activeSlug === 'pd-array-matrix' && visible.length > 4) {
+      visible = [...visible].sort((a, b) => b.high - b.low - (a.high - a.low)).slice(0, 4);
+    } else if (visible.length > 12) {
+      const caughtItems = visible.filter((p) => caughtIds.has(p.id));
+      const uncaughtItems = visible.filter((p) => !caughtIds.has(p.id));
+      const step = Math.max(1, Math.ceil(uncaughtItems.length / Math.max(1, 12 - caughtItems.length)));
+      const sampled = uncaughtItems.filter((_, i) => i % step === 0).slice(0, Math.max(0, 12 - caughtItems.length));
+      visible = [...caughtItems, ...sampled];
+    }
+    const overlays: ChartOverlay[] = visible.map((p) => {
+      const isCaught = caughtIds.has(p.id);
+      return toOverlayFromPattern(p, {
+        id: `xray_${p.id}`,
+        label: isCaught ? `✔ ${p.label}` : p.label,
+        dashed: !isCaught,
+        isCaught,
+      });
+    });
+    const caught = visible.filter((p) => caughtIds.has(p.id)).length;
+    return { overlays, caught, shown: visible.length, totalInWindow: allVisible.length };
+  }, [xrayOn, activeSlug, detected, caughtIds, viewportBars, visibleRange, toOverlayFromPattern]);
 
   const storyboardVisuals = useMemo(() => {
     if (!watchExampleMode) return null;
@@ -356,6 +495,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     tf,
     visibleBars,
     visibleRange,
+    detected,
     goalCount: effectiveGoalCount,
   });
   liveEvalRef.current = {
@@ -363,43 +503,134 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     tf,
     visibleBars,
     visibleRange,
+    detected,
     goalCount: effectiveGoalCount,
   };
 
-  const evaluateDrawing = useCallback((d: DrawingObject) => {
-    const snap = liveEvalRef.current;
-    const fb = evaluateDrawingOnChart(
-      snap.activeSlug,
-      d,
-      snap.visibleBars,
-      tfMinutes(snap.tf),
-      snap.visibleRange,
-    );
-    setLastFeedback({ drawingId: d.id, feedback: fb });
-    if (fb.status === 'WRONG_TOOL') {
-      setDrawings((prev) => prev.filter((x) => x.id !== d.id));
-      return;
+  const clearFailedTimer = useCallback((id: string) => {
+    const existing = failedTimersRef.current.get(id);
+    if (existing !== undefined) {
+      window.clearTimeout(existing);
+      failedTimersRef.current.delete(id);
     }
-    if (fb.status === 'EXACT_MATCH') {
+  }, []);
+
+  const evaluateDrawing = useCallback(
+    (d: DrawingObject) => {
+      clearFailedTimer(d.id);
+      const snap = liveEvalRef.current;
+      const fb = evaluateDrawingOnChart(
+        snap.activeSlug,
+        d,
+        snap.visibleBars,
+        tfMinutes(snap.tf),
+        snap.visibleRange,
+      );
+      if (fb.status === 'WRONG_TOOL') {
+        setLastFeedback({
+          drawingId: d.id,
+          feedback: { ...fb, reason: sanitizeFeedbackText(fb.reason) },
+        });
+        setDrawings((prev) => prev.filter((x) => x.id !== d.id));
+        return;
+      }
+      if (fb.status === 'EXACT_MATCH') {
+        setLastFeedback({
+          drawingId: d.id,
+          feedback: { ...fb, reason: sanitizeFeedbackText(fb.reason) },
+        });
+        const matchedPattern = fb.matchedId
+          ? snap.detected.find((p) => p.id === fb.matchedId)
+          : undefined;
+        const shouldClamp = FINITE_CLAMP_DRILLS.has(snap.activeSlug) && matchedPattern;
+        const semColor = matchedPattern?.direction === 'bear' ? '#dc2626' : '#16a34a';
+        setDrawings((prev) =>
+          prev.map((x) => {
+            if (x.id !== d.id) return x;
+            if (shouldClamp && matchedPattern) {
+              return {
+                ...x,
+                tool: 'trend',
+                points: [
+                  { epoch: matchedPattern.startEpoch, price: matchedPattern.price },
+                  { epoch: matchedPattern.endEpoch, price: matchedPattern.price },
+                ],
+                borderColor: semColor,
+                fillColor: semColor,
+                lineWidth: 2,
+                lineStyle: 'solid',
+                label: matchedPattern.label,
+              };
+            }
+            return { ...x, borderColor: semColor, fillColor: semColor };
+          }),
+        );
+        if (fb.matchedId) {
+          setCaughtIds((prev) => {
+            const next = new Set(prev);
+            next.add(fb.matchedId!);
+            if (next.size >= snap.goalCount) {
+              setMastery(recordMasteredDrill(snap.activeSlug));
+            }
+            return next;
+          });
+        }
+        return;
+      }
+
+      // Invalid / close attempt: flash soft red with price delta pill & auto-clear after ~1.5s
+      const drawnPrice =
+        d.points.length >= 2
+          ? (d.points[0].price + d.points[1].price) / 2
+          : (d.points[0]?.price ?? 0);
+      let refPrice = fb.snapTarget?.price;
+      if (refPrice === undefined && snap.detected.length > 0 && d.points.length > 0) {
+        let bestDist = Infinity;
+        for (const p of snap.detected) {
+          const cand = p.kind === 'box' ? (p.high + p.low) / 2 : p.price;
+          const dist = Math.abs(drawnPrice - cand);
+          if (dist < bestDist) {
+            bestDist = dist;
+            refPrice = cand;
+          }
+        }
+      }
+      const delta = refPrice !== undefined ? drawnPrice - refPrice : undefined;
+      const deltaTag =
+        delta !== undefined && Math.abs(delta) >= 0.01
+          ? `${delta > 0 ? '+' : ''}${delta.toFixed(2)} pts`
+          : '';
+      const cleanReason = sanitizeFeedbackText(fb.reason);
+      const fullReason =
+        deltaTag && !cleanReason.includes('pts')
+          ? `${cleanReason} (Δ ${deltaTag} from nearest target)`
+          : cleanReason;
+
+      setLastFeedback({
+        drawingId: d.id,
+        feedback: { ...fb, reason: fullReason },
+      });
       setDrawings((prev) =>
         prev.map((x) =>
           x.id === d.id
-            ? { ...x, borderColor: '#16a34a', fillColor: '#16a34a' }
+            ? {
+                ...x,
+                borderColor: '#f87171',
+                fillColor: '#f87171',
+                lineStyle: 'dashed',
+                label: deltaTag ? `Miss · ${deltaTag}` : 'Miss',
+              }
             : x,
         ),
       );
-      if (fb.matchedId) {
-        setCaughtIds((prev) => {
-          const next = new Set(prev);
-          next.add(fb.matchedId!);
-          if (next.size >= snap.goalCount) {
-            setMastery(recordMasteredDrill(snap.activeSlug));
-          }
-          return next;
-        });
-      }
-    }
-  }, []);
+      const timer = window.setTimeout(() => {
+        failedTimersRef.current.delete(d.id);
+        setDrawings((prev) => prev.filter((x) => x.id !== d.id));
+      }, 1500);
+      failedTimersRef.current.set(d.id, timer);
+    },
+    [clearFailedTimer],
+  );
 
   const handleDrawingCreated = useCallback(
     (d: DrawingObject) => {
@@ -417,15 +648,20 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     [evaluateDrawing],
   );
 
-  const handleDrawingDeleted = useCallback((id: string) => {
-    setDrawings((prev) => prev.filter((x) => x.id !== id));
-    setLastFeedback((cur) => (cur?.drawingId === id ? null : cur));
-  }, []);
+  const handleDrawingDeleted = useCallback(
+    (id: string) => {
+      clearFailedTimer(id);
+      setDrawings((prev) => prev.filter((x) => x.id !== id));
+      setLastFeedback((cur) => (cur?.drawingId === id ? null : cur));
+    },
+    [clearFailedTimer],
+  );
 
   const handleSnapExact = () => {
     if (!lastFeedback?.feedback.snapTarget) return;
     const snap = lastFeedback.feedback.snapTarget;
     const id = lastFeedback.drawingId;
+    clearFailedTimer(id);
     const target = drawings.find((d) => d.id === id);
     if (!target) return;
     const nextPoints =
@@ -455,24 +691,37 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     if (!pool.length && visibleBars.length) {
       pool = detectPatternsForDrill(activeSlug, visibleBars, tfMinutes(tf));
     }
-    const ex = buildGhostExampleOverlay(pool, caughtIds);
-    setGhostExample(ex);
-    if (ex.overlay) {
-      const targetEpoch = ex.overlay.startEpoch ?? ex.overlay.epoch;
-      if (targetEpoch !== undefined) {
-        const clampedEpoch =
-          blindMode && allBars.length
-            ? Math.min(targetEpoch, allBars[Math.max(14, Math.min(allBars.length - 1, blindCount - 1))].time)
-            : targetEpoch;
-        setFocusEpoch({ epoch: clampedEpoch, nonce: Date.now() });
-      }
-    }
-    if (ex.note) {
+    const nextTarget = pool.find((d) => !caughtIds.has(d.id)) ?? pool[0];
+    if (!nextTarget) {
+      setGhostExample({ overlay: null, note: '' });
       setLastFeedback({
         drawingId: 'ghost',
-        feedback: { status: 'CLOSE_EDGES', reason: ex.note },
+        feedback: { status: 'EXAMPLE', reason: 'No qualifying target found on this slice.' },
       });
+      return;
     }
+    const overlay = toOverlayFromPattern(nextTarget, {
+      id: `ghost_${nextTarget.id}`,
+      label: `Example: ${nextTarget.label}`,
+      dashed: true,
+      withAnatomy: true,
+    });
+    const note = `${nextTarget.label} (${formatEtTime(nextTarget.startEpoch)} → ${formatEtTime(nextTarget.endEpoch)}) · ${sanitizeFeedbackText(nextTarget.detail)}`;
+    setGhostExample({ overlay, note });
+
+    const maxEpoch =
+      blindMode && allBars.length
+        ? allBars[Math.max(14, Math.min(allBars.length - 1, blindCount - 1))].time
+        : Infinity;
+    setFocusEpoch({
+      epoch: Math.min(nextTarget.startEpoch, maxEpoch),
+      endEpoch: Math.min(nextTarget.endEpoch, maxEpoch),
+      nonce: Date.now(),
+    });
+    setLastFeedback({
+      drawingId: 'ghost',
+      feedback: { status: 'EXAMPLE', reason: note },
+    });
   };
 
   const handleNoTradeDecision = () => {
@@ -774,7 +1023,8 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     </div>
   );
 
-  const feedbackStyle = (status: GradeFeedback['status']) => {
+  const feedbackStyle = (status: WorkspaceFeedbackStatus) => {
+    if (status === 'EXAMPLE') return { bg: '#eff6ff', fg: '#1d4ed8', tag: ur ? 'مثال' : 'EXAMPLE' };
     if (status === 'EXACT_MATCH') return { bg: '#dcfce7', fg: '#15803d', tag: ur ? CHART_LAB_UI_URDU.tags.EXACT_MATCH : 'EXACT MATCH' };
     if (status === 'CLOSE_EDGES') return { bg: '#fef3c7', fg: '#92400e', tag: ur ? CHART_LAB_UI_URDU.tags.CLOSE_EDGES : 'CLOSE EDGES' };
     if (status === 'WRONG_DIRECTION') return { bg: '#fee2e2', fg: '#b91c1c', tag: ur ? CHART_LAB_UI_URDU.tags.WRONG_DIRECTION : 'WRONG DIRECTION' };
@@ -907,7 +1157,16 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
               className={ur ? undefined : 'studio-num'}
               style={{ color: '#64748b', fontSize: 11, whiteSpace: 'nowrap', marginInlineEnd: 4 }}
             >
-              {ur ? (
+              {xrayOn && xrayResult.totalInWindow > xrayResult.shown ? (
+                ur ? (
+                  <>
+                    ونڈو میں <bdi dir="ltr">{xrayResult.totalInWindow}</bdi> میں سے سرفہرست{' '}
+                    <bdi dir="ltr">{xrayResult.shown}</bdi>
+                  </>
+                ) : (
+                  `Showing top ${xrayResult.shown} of ${xrayResult.totalInWindow} in window`
+                )
+              ) : ur ? (
                 <>
                   {CHART_LAB_UI_URDU.targetsInWindow}{' '}
                   <bdi dir="ltr" className="studio-num">
@@ -1013,7 +1272,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
             dir={ur ? 'rtl' : 'ltr'}
             style={{
               position: 'absolute',
-              bottom: 54,
+              bottom: 118,
               left: '50%',
               transform: 'translateX(-50%)',
               zIndex: 40,
@@ -1028,7 +1287,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
               color: st.fg,
               border: '1px solid rgba(15, 23, 42, 0.12)',
               boxShadow: '0 4px 12px rgba(15, 23, 42, 0.12)',
-              maxWidth: '90vw',
+              maxWidth: 'min(90vw, 680px)',
             }}
           >
             <span style={{ whiteSpace: 'nowrap' }}>{st.tag}</span>
@@ -1082,6 +1341,8 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
         brackets={storyboardVisuals ? storyboardVisuals.brackets : []}
         drawings={watchExampleMode ? [] : drawings}
         recommendedTool={watchExampleMode ? 'cursor' : drill.recommendedTool}
+        drillMode={!watchExampleMode}
+        drillCompleted={caughtIds.size >= effectiveGoalCount}
         onVisibleRangeChange={handleVisibleRangeChange}
         focusEpoch={focusEpoch}
         onDrawingCreated={handleDrawingCreated}

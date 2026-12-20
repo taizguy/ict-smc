@@ -1,13 +1,16 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { aggregate1mBars, type NdxTimeframe, type OhlcvBar } from '../src/data/marketData/ndx100Store';
+import { aggregate1mBars, sanitizeRollGapBars, type NdxTimeframe, type OhlcvBar } from '../src/data/marketData/ndx100Store';
 import type { DrawingObject } from '../src/components/studioChart/types';
 import {
+  buildGhostExampleOverlay,
+  buildXrayOverlays,
   CHART_LAB_DRILLS,
   detectPatternsForDrill,
   evaluateDrawingOnChart,
   findNoTradeTrapEpochs,
   resolveDrillSlug,
+  type DrillSlug,
 } from '../src/utils/studioChart/smcRuleEngine';
 
 function loadRealBars(filePath: string): OhlcvBar[] {
@@ -414,3 +417,229 @@ for (const [tfKey, mins] of [['1h', 60], ['4h', 240], ['1d', 1440]] as const) {
 }
 
 console.log(`All ${report.length} Chart Lab drills + adversarial tests verified on full continuous NQ=F datasets.`);
+
+// --- Track 1 Deep Invariants, 100% Example/X-Ray Pass Rate & Trap Diagnostics ---
+{
+  const clean5m = sanitizeRollGapBars(bars5m);
+  const clean15m = sanitizeRollGapBars(bars15m);
+  const CLEAN_BY_TF: Record<'5m' | '15m', OhlcvBar[]> = { '5m': clean5m, '15m': clean15m };
+
+  // Invariant: MSS count < BOS count on the same 5m window
+  const bosCount5m = detectPatternsForDrill('bos-close', clean5m, 5).length;
+  const mssCount5m = detectPatternsForDrill('mss-choch', clean5m, 5).length;
+  assert.ok(
+    mssCount5m > 0 && mssCount5m < bosCount5m,
+    `Expected MSS count (${mssCount5m}) < BOS count (${bosCount5m}) on 5m`,
+  );
+
+  const checkNoRollGaps = (pool: readonly OhlcvBar[], idx: number, context: string) => {
+    const start = Math.max(0, idx - 14);
+    let trSum = 0;
+    let count = 0;
+    for (let k = start; k < idx; k++) {
+      const pc = k > 0 ? pool[k - 1].close : pool[k].open;
+      trSum += Math.max(pool[k].high - pool[k].low, Math.abs(pool[k].high - pc), Math.abs(pool[k].low - pc));
+      count++;
+    }
+    if (count >= 14) {
+      const atr = trSum / count;
+      const rng = pool[idx].high - pool[idx].low;
+      assert.ok(rng <= 10 * atr, `${context}: roll-gap spike detected at idx=${idx} (range=${rng.toFixed(2)}, atr=${atr.toFixed(2)})`);
+    }
+  };
+
+  const TRACK1_SLUGS: readonly DrillSlug[] = [
+    'swing-high-low',
+    'bos-close',
+    'mss-choch',
+    'cisd-delivery',
+    'eqh-eql',
+    'sweep-vs-breakout',
+  ];
+
+  let overlayChecksPassed = 0;
+
+  for (const slug of TRACK1_SLUGS) {
+    const meta = CHART_LAB_DRILLS.find((d) => d.slug === slug)!;
+    const tfKey = meta.recommendedTf as '5m' | '15m';
+    const tfMin = TF_MINS[tfKey];
+    const pool = CLEAN_BY_TF[tfKey];
+    const allTargets = detectPatternsForDrill(slug, pool, tfMin);
+    assert.ok(allTargets.length >= 3, `${slug}: expected >= 3 targets on sanitized ${tfKey}`);
+
+    // Structural & visual-data invariants on all targets
+    for (const t of allTargets) {
+      assert.ok(t.originBarIndex !== undefined && t.triggerBarIndex !== undefined, `${slug}: missing originBarIndex/triggerBarIndex on ${t.id}`);
+      if (slug !== 'swing-high-low') {
+        assert.ok(t.originBarIndex! < t.triggerBarIndex!, `${slug}: originBarIndex (${t.originBarIndex}) must be < triggerBarIndex (${t.triggerBarIndex})`);
+      }
+      checkNoRollGaps(pool, t.originBarIndex!, `${slug} origin`);
+      checkNoRollGaps(pool, t.triggerBarIndex!, `${slug} trigger`);
+    }
+
+    // Window around midpoint target
+    const midTarget = allTargets[Math.floor(allTargets.length / 2)];
+    const wStart = Math.max(0, midTarget.startIndex - 70);
+    const wEnd = Math.min(pool.length, midTarget.endIndex + 70);
+    const winBars = pool.slice(wStart, wEnd);
+    const winTargets = detectPatternsForDrill(slug, winBars, tfMin);
+    assert.ok(winTargets.length >= 1, `${slug}: window has 0 targets`);
+
+    const ghost = buildGhostExampleOverlay(winTargets, new Set());
+    assert.ok(ghost.overlay, `${slug}: 1 Example overlay is null`);
+    assert.ok(ghost.overlay!.anatomySteps && ghost.overlay!.anatomySteps.length === 3, `${slug}: 1 Example must have 3 anatomySteps`);
+    for (const st of ghost.overlay!.anatomySteps!) {
+      assert.ok(st.text.trim().length > 0, `${slug}: empty anatomyStep text`);
+      assert.ok(!/\bbar\s+\d+\b/i.test(st.text), `${slug}: raw bar index leaked into anatomyStep: ${st.text}`);
+    }
+    assert.ok(!/\bbar\s+\d+\b/i.test(ghost.note), `${slug}: raw bar index leaked into 1 Example note: ${ghost.note}`);
+    assert.ok(!/\bbar\s+\d+\b/i.test(ghost.overlay!.label ?? ''), `${slug}: raw bar index leaked into 1 Example label: ${ghost.overlay!.label}`);
+
+    const xray = buildXrayOverlays(slug, winTargets, new Set(), winBars[0].time, winBars[winBars.length - 1].time);
+    assert.ok(xray.overlays.length >= 1, `${slug}: X-Ray returned 0 overlays`);
+
+    // Simulate user drawing on EVERY 1 Example & X-Ray target (exact + ±0.5pt jitter)
+    const overlaysToTest = [ghost.overlay!, ...xray.overlays];
+    for (const ov of overlaysToTest) {
+      assert.ok(ov.originBarIndex !== undefined && ov.triggerBarIndex !== undefined, `${slug}: overlay ${ov.id} missing bar indices`);
+      const ep1 = winBars[ov.originBarIndex!].time;
+      const ep2 = winBars[ov.triggerBarIndex!].time;
+      const p1 = ov.price!;
+      const p2 = ov.endPrice ?? p1;
+      const tool: DrawingObject['tool'] = slug === 'eqh-eql' ? 'trend' : 'ray';
+
+      const makeDraw = (id: string, pts: DrawingObject['points']): DrawingObject => ({
+        id,
+        tool,
+        points: pts,
+        fillColor: '#2563eb',
+        fillOpacity: 0.14,
+        borderColor: '#2563eb',
+        lineWidth: 1,
+        lineStyle: 'solid',
+      });
+
+      const exactPts = tool === 'trend' ? [{ epoch: ep1, price: p1 }, { epoch: ep2, price: p2 }] : [{ epoch: ep1, price: p1 }];
+      const fbExact = evaluateDrawingOnChart(slug, makeDraw(`ex_${ov.id}`, exactPts), winBars, tfMin);
+      assert.equal(fbExact.status, 'EXACT_MATCH', `${slug}: exact overlay ${ov.id} failed (${fbExact.status}: ${fbExact.reason})`);
+      overlayChecksPassed++;
+
+      for (const delta of [0.5, -0.5]) {
+        const jitPts =
+          tool === 'trend'
+            ? [{ epoch: ep1, price: p1 + delta }, { epoch: ep2, price: p2 + delta }]
+            : [{ epoch: ep1, price: p1 + delta }];
+        const fbJit = evaluateDrawingOnChart(slug, makeDraw(`jit_${delta}_${ov.id}`, jitPts), winBars, tfMin);
+        assert.ok(
+          fbJit.status === 'EXACT_MATCH' || fbJit.status === 'CLOSE_EDGES',
+          `${slug}: ±0.5pt jitter on ${ov.id} failed (${fbJit.status}: ${fbJit.reason})`,
+        );
+        overlayChecksPassed++;
+      }
+
+      if (slug === 'eqh-eql') {
+        const rtlPts = [{ epoch: ep2, price: p2 }, { epoch: ep1, price: p1 }];
+        const fbRtl = evaluateDrawingOnChart(slug, makeDraw(`rtl_${ov.id}`, rtlPts), winBars, tfMin);
+        assert.equal(fbRtl.status, 'EXACT_MATCH', `eqh-eql: right-to-left Trend Line failed (${fbRtl.status}: ${fbRtl.reason})`);
+        overlayChecksPassed++;
+      }
+    }
+  }
+
+  // Trap-specific diagnostic assertions
+  const makeRay = (id: string, epoch: number, price: number): DrawingObject => ({
+    id,
+    tool: 'ray',
+    points: [{ epoch, price }],
+    fillColor: '#2563eb',
+    fillOpacity: 0.14,
+    borderColor: '#2563eb',
+    lineWidth: 1,
+    lineStyle: 'solid',
+  });
+
+  // 1. bos-close traps: unbroken swing + wick-only sweep
+  {
+    // Unbroken swing: last 3-bar swing high in clean5m that is never broken by close
+    const bosTargets = detectPatternsForDrill('bos-close', clean5m, 5);
+    const bosPrices = new Set(bosTargets.map((b) => `${b.startEpoch}_${b.price}`));
+    const swings = detectPatternsForDrill('swing-high-low', clean5m, 5);
+    const unbroken = [...swings].reverse().find(
+      (s) =>
+        s.startIndex < clean5m.length - 2 &&
+        !bosPrices.has(`${s.startEpoch}_${s.price}`) &&
+        !clean5m.slice(s.startIndex + 2).some((b) => (s.direction === 'bear' ? b.close > s.price : b.close < s.price)),
+    );
+    assert.ok(unbroken, 'bos-close trap test: could not find an unbroken 3-bar swing');
+    const fbUnbroken = evaluateDrawingOnChart('bos-close', makeRay('trap_unbroken', unbroken!.startEpoch, unbroken!.price), clean5m, 5);
+    assert.match(fbUnbroken.reason, /never broken/i, `bos-close unbroken swing returned: ${fbUnbroken.reason}`);
+
+    const sweeps = detectPatternsForDrill('sweep-vs-breakout', clean5m, 5);
+    const pureSweep = sweeps.find((sw) => !bosTargets.some((b) => Math.abs(b.price - sw.price) < 4 && Math.abs(b.startEpoch - sw.startEpoch) < 3600));
+    assert.ok(pureSweep, 'bos-close trap test: could not find pure sweep');
+    const fbSweep = evaluateDrawingOnChart('bos-close', makeRay('trap_sweep', pureSweep!.startEpoch, pureSweep!.price), clean5m, 5);
+    assert.match(fbSweep.reason, /Liquidity Sweep/i, `bos-close sweep trap returned: ${fbSweep.reason}`);
+  }
+
+  // 2. mss-choch trap: same-direction BOS
+  {
+    const bosTargets = detectPatternsForDrill('bos-close', clean5m, 5);
+    const mssTargets = detectPatternsForDrill('mss-choch', clean5m, 5);
+    const pureBos = bosTargets.find((b) => !mssTargets.some((m) => Math.abs(m.price - b.price) < 4 && Math.abs(m.startEpoch - b.startEpoch) < 3600));
+    assert.ok(pureBos, 'mss-choch trap test: could not find pure BOS');
+    const fbBos = evaluateDrawingOnChart('mss-choch', makeRay('trap_bos_on_mss', pureBos!.startEpoch, pureBos!.price), clean5m, 5);
+    assert.match(fbBos.reason, /trend-continuation BOS/i, `mss-choch BOS trap returned: ${fbBos.reason}`);
+  }
+
+  // 3. cisd-delivery trap: candle wick click instead of Open
+  {
+    const cisdTargets = detectPatternsForDrill('cisd-delivery', clean5m, 5);
+    const cTarget = cisdTargets.find((c) => {
+      const bar = clean5m[c.startIndex];
+      const wick = c.direction === 'bull' ? bar.high : bar.low;
+      return Math.abs(wick - c.price) > 4;
+    });
+    assert.ok(cTarget, 'cisd-delivery trap test: could not find CISD target with distinct wick');
+    const bar = clean5m[cTarget!.startIndex];
+    const wickPrice = cTarget!.direction === 'bull' ? bar.high : bar.low;
+    const fbWick = evaluateDrawingOnChart('cisd-delivery', makeRay('trap_cisd_wick', cTarget!.startEpoch, wickPrice), clean5m, 5);
+    assert.match(fbWick.reason, /candle wick/i, `cisd-delivery wick trap returned: ${fbWick.reason}`);
+  }
+
+  // 4. eqh-eql traps: steep diagonal AND < 2 bars apart
+  {
+    const eqTarget = detectPatternsForDrill('eqh-eql', clean15m, 15)[2];
+    const diagMark: DrawingObject = {
+      id: 'trap_eq_diag',
+      tool: 'trend',
+      points: [{ epoch: eqTarget.startEpoch, price: eqTarget.price }, { epoch: eqTarget.endEpoch, price: eqTarget.price + 80 }],
+      fillColor: '#2563eb',
+      fillOpacity: 0.14,
+      borderColor: '#2563eb',
+      lineWidth: 1,
+      lineStyle: 'solid',
+    };
+    const fbDiag = evaluateDrawingOnChart('eqh-eql', diagMark, clean15m, 15);
+    assert.match(fbDiag.reason, /steep\/diagonal/i, `eqh-eql diagonal trap returned: ${fbDiag.reason}`);
+
+    const adjMark: DrawingObject = {
+      ...diagMark,
+      id: 'trap_eq_adj',
+      points: [{ epoch: clean15m[50].time, price: clean15m[50].high }, { epoch: clean15m[51].time, price: clean15m[50].high }],
+    };
+    const fbAdj = evaluateDrawingOnChart('eqh-eql', adjMark, clean15m, 15);
+    assert.match(fbAdj.reason, /< 2 bars apart/i, `eqh-eql < 2 bars trap returned: ${fbAdj.reason}`);
+  }
+
+  // 5. sweep-vs-breakout trap: body-close BOS
+  {
+    const bosTargets = detectPatternsForDrill('bos-close', clean5m, 5);
+    const sweeps = detectPatternsForDrill('sweep-vs-breakout', clean5m, 5);
+    const pureBos = bosTargets.find((b) => !sweeps.some((s) => Math.abs(s.price - b.price) < 4 && Math.abs(s.startEpoch - b.startEpoch) < 3600));
+    assert.ok(pureBos, 'sweep-vs-breakout trap test: could not find pure BOS');
+    const fbBosOnSweep = evaluateDrawingOnChart('sweep-vs-breakout', makeRay('trap_bos_on_sweep', pureBos!.startEpoch, pureBos!.price), clean5m, 5);
+    assert.match(fbBosOnSweep.reason, /BOS breakout/i, `sweep-vs-breakout BOS trap returned: ${fbBosOnSweep.reason}`);
+  }
+
+  console.log(`Track 1 deep verification passed: ${overlayChecksPassed} Example/X-Ray overlay checks (100% pass), MSS (${mssCount5m}) < BOS (${bosCount5m}), all invariants & 7 trap diagnostics verified.`);
+}

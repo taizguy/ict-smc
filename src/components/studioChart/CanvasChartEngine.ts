@@ -123,6 +123,9 @@ export class CanvasChartEngine {
   private viewPriceMax = 100;
 
   // Interaction state
+  private symbolLabel = 'NQ=F';
+  private drillMode = false;
+  private panAnimId = 0;
   private activeTool: DrawingToolId = 'cursor';
   private magnetMode: MagnetMode = 'off';
   private keepDrawing = false;
@@ -139,7 +142,7 @@ export class CanvasChartEngine {
   private mouseY = -1;
   private shiftHeld = false;
   private spaceHeld = false;
-  private snappedPoint: { x: number; y: number; epoch: number; price: number } | null = null;
+  private snappedPoint: { x: number; y: number; epoch: number; price: number; ohlcPart?: string } | null = null;
   private panMoved = false;
 
   private isPanning = false;
@@ -270,6 +273,16 @@ export class CanvasChartEngine {
 
   public setSettings(settings: ChartSettings) {
     this.settings = { ...settings };
+    this.scheduleRender();
+  }
+
+  public setSymbolLabel(symbol: string) {
+    this.symbolLabel = symbol || 'NQ=F';
+    this.scheduleRender();
+  }
+
+  public setDrillMode(active: boolean) {
+    this.drillMode = active;
     this.scheduleRender();
   }
 
@@ -428,6 +441,10 @@ export class CanvasChartEngine {
 
   public scrollToEpoch(epochSec: number) {
     if (!this.bars.length) return;
+    if (this.panAnimId) {
+      cancelAnimationFrame(this.panAnimId);
+      this.panAnimId = 0;
+    }
     const rawIdx = this.epochToFloatIndex(epochSec);
     const idx = clamp(rawIdx, 0, this.bars.length - 1);
     const barsOnScreen = this.plotWidth / this.barSpacing;
@@ -441,6 +458,55 @@ export class CanvasChartEngine {
     this.scheduleRender();
   }
 
+  public scrollToSpan(startEpoch: number, endEpoch?: number) {
+    if (!this.bars.length) return;
+    if (this.panAnimId) {
+      cancelAnimationFrame(this.panAnimId);
+      this.panAnimId = 0;
+    }
+    const idx1 = clamp(this.epochToFloatIndex(startEpoch), 0, this.bars.length - 1);
+    const idx2 = clamp(this.epochToFloatIndex(endEpoch ?? startEpoch), 0, this.bars.length - 1);
+    const spanBars = Math.abs(idx2 - idx1);
+    const barsOnScreen = this.plotWidth / this.barSpacing;
+    if (spanBars > barsOnScreen * 0.7 && this.plotWidth > 0) {
+      this.barSpacing = clamp(this.plotWidth / (spanBars * 1.65), 3, 28);
+    }
+    const midIdx = (idx1 + idx2) / 2;
+    const nextBarsOnScreen = this.plotWidth / this.barSpacing;
+    const targetRight = clamp(
+      midIdx + nextBarsOnScreen * 0.5,
+      Math.min(this.bars.length - 1, 5),
+      this.bars.length - 1 + this.rightOffsetBars,
+    );
+    const reduceMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || Math.abs(targetRight - this.rightEdgeFloatIndex) < 0.25) {
+      this.rightEdgeFloatIndex = targetRight;
+      this.priceAutoFit = true;
+      this.computeVisiblePriceRange();
+      this.scheduleRender();
+      return;
+    }
+    const startRight = this.rightEdgeFloatIndex;
+    const startTime = performance.now();
+    const duration = 240;
+    const step = (now: number) => {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      this.rightEdgeFloatIndex = startRight + (targetRight - startRight) * eased;
+      this.priceAutoFit = true;
+      this.computeVisiblePriceRange();
+      this.render();
+      if (t < 1) {
+        this.panAnimId = requestAnimationFrame(step);
+      } else {
+        this.panAnimId = 0;
+      }
+    };
+    this.panAnimId = requestAnimationFrame(step);
+  }
+
   public exportPng(): string {
     this.render();
     return this.canvas.toDataURL('image/png');
@@ -448,6 +514,7 @@ export class CanvasChartEngine {
 
   public destroy() {
     if (this.rafId) cancelAnimationFrame(this.rafId);
+    if (this.panAnimId) cancelAnimationFrame(this.panAnimId);
     if (this.countdownTimer) clearInterval(this.countdownTimer);
     this.ro.disconnect();
     this.unbindEvents();
@@ -538,7 +605,26 @@ export class CanvasChartEngine {
     return { x: this.epochToX(pt.epoch), y: this.priceToY(pt.price) };
   }
 
-  private computeSnapPoint(x: number, y: number): { x: number; y: number; epoch: number; price: number; snapped: boolean } {
+  private computeLocalAtr14(barIdx: number): number {
+    if (!this.bars.length) return 0;
+    const end = clamp(barIdx, 0, this.bars.length - 1);
+    const start = Math.max(0, end - 13);
+    let sum = 0;
+    let count = 0;
+    for (let i = start; i <= end; i++) {
+      const b = this.bars[i];
+      const prevClose = i > 0 ? this.bars[i - 1].close : b.open;
+      const tr = Math.max(b.high - b.low, Math.abs(b.high - prevClose), Math.abs(b.low - prevClose));
+      sum += tr;
+      count++;
+    }
+    return count > 0 ? sum / count : 0;
+  }
+
+  private computeSnapPoint(
+    x: number,
+    y: number,
+  ): { x: number; y: number; epoch: number; price: number; snapped: boolean; ohlcPart?: string } {
     const rawIdx = this.xToFloatIndex(x);
     const rawEpoch = this.floatIndexToEpoch(rawIdx);
     const rawPrice = this.yToPrice(y);
@@ -547,23 +633,67 @@ export class CanvasChartEngine {
       ? (this.magnetMode === 'off' ? 'weak' : 'off')
       : this.magnetMode;
 
-    if (effectiveMode === 'off' || !this.bars.length) {
+    if (effectiveMode === 'off') {
+      if (this.drillMode && this.activeTool !== 'cursor' && this.activeTool !== 'measure' && this.bars.length) {
+        const barIdx = clamp(Math.round(rawIdx), 0, this.bars.length - 1);
+        const bar = this.bars[barIdx];
+        const barX = this.indexToX(barIdx);
+        if (Math.abs(x - barX) <= Math.max(10, this.barSpacing * 0.6)) {
+          const atrTol = this.computeLocalAtr14(barIdx) * 0.12;
+          const candidates: Array<{ price: number; tag: string }> = [
+            { price: bar.high, tag: `H ${bar.high.toFixed(2)} · Wick` },
+            { price: bar.low, tag: `L ${bar.low.toFixed(2)} · Wick` },
+            { price: bar.open, tag: `O ${bar.open.toFixed(2)} · Open` },
+            { price: bar.close, tag: `C ${bar.close.toFixed(2)} · Close` },
+          ];
+          let best: { price: number; tag: string } | null = null;
+          let bestDy = Infinity;
+          for (const c of candidates) {
+            const py = this.priceToY(c.price);
+            const dy = Math.abs(y - py);
+            const dp = Math.abs(rawPrice - c.price);
+            if ((dy <= 10 || (atrTol > 0 && dp <= atrTol)) && dy < bestDy) {
+              bestDy = dy;
+              best = c;
+            }
+          }
+          if (best) {
+            return {
+              x: barX,
+              y: this.priceToY(best.price),
+              epoch: bar.time,
+              price: best.price,
+              snapped: true,
+              ohlcPart: best.tag,
+            };
+          }
+        }
+      }
+      return { x, y, epoch: rawEpoch, price: rawPrice, snapped: false };
+    }
+
+    if (!this.bars.length) {
       return { x, y, epoch: rawEpoch, price: rawPrice, snapped: false };
     }
 
     const barIdx = clamp(Math.round(rawIdx), 0, this.bars.length - 1);
     const bar = this.bars[barIdx];
     const barX = this.indexToX(barIdx);
-    const candidates = [bar.open, bar.high, bar.low, bar.close];
+    const candidates: Array<{ price: number; tag: string }> = [
+      { price: bar.open, tag: `O ${bar.open.toFixed(2)} · Open` },
+      { price: bar.high, tag: `H ${bar.high.toFixed(2)} · Wick` },
+      { price: bar.low, tag: `L ${bar.low.toFixed(2)} · Wick` },
+      { price: bar.close, tag: `C ${bar.close.toFixed(2)} · Close` },
+    ];
 
-    let bestPrice = rawPrice;
+    let best = candidates[0];
     let bestDist = Infinity;
-    for (const p of candidates) {
-      const py = this.priceToY(p);
+    for (const c of candidates) {
+      const py = this.priceToY(c.price);
       const d = Math.hypot(x - barX, y - py);
       if (d < bestDist) {
         bestDist = d;
-        bestPrice = p;
+        best = c;
       }
     }
 
@@ -573,10 +703,11 @@ export class CanvasChartEngine {
 
     return {
       x: barX,
-      y: this.priceToY(bestPrice),
+      y: this.priceToY(best.price),
       epoch: bar.time,
-      price: bestPrice,
+      price: best.price,
       snapped: true,
+      ohlcPart: best.tag,
     };
   }
 
@@ -733,6 +864,20 @@ export class CanvasChartEngine {
         ctx.beginPath();
         ctx.arc(this.snappedPoint.x, this.snappedPoint.y, 4.5, 0, Math.PI * 2);
         ctx.stroke();
+        if (this.drillMode && this.snappedPoint.ohlcPart && this.activeTool !== 'cursor') {
+          ctx.font = `600 10px ${this.fontMono}`;
+          const tw = ctx.measureText(this.snappedPoint.ohlcPart).width + 12;
+          const rx = clamp(this.snappedPoint.x + 10, 6, Math.max(6, pw - tw - 6));
+          const ry = clamp(this.snappedPoint.y - 22, 6, Math.max(6, ph - 22));
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+          ctx.beginPath();
+          ctx.roundRect(rx, ry, tw, 18, 4);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(this.snappedPoint.ohlcPart, rx + 6, ry + 9);
+        }
         ctx.restore();
       }
     }
@@ -754,7 +899,7 @@ export class CanvasChartEngine {
     ctx.font = `700 42px ${this.fontSans}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(`NDX100 · ${this.timeframe.toUpperCase()}`, pw / 2, ph / 2);
+    ctx.fillText(`${this.symbolLabel} · ${this.timeframe.toUpperCase()}`, pw / 2, ph / 2);
     ctx.restore();
   }
 
@@ -884,12 +1029,52 @@ export class CanvasChartEngine {
     ctx.restore();
   }
 
+  private drawPillBadge(
+    ctx: CanvasRenderingContext2D,
+    text: string,
+    cx: number,
+    cy: number,
+    bgColor: string,
+    textColor: string,
+    borderColor?: string,
+  ): { x: number; y: number; w: number; h: number } {
+    ctx.save();
+    ctx.font = `600 10px ${this.fontSans}`;
+    const tw = ctx.measureText(text).width;
+    const w = tw + 12;
+    const h = 18;
+    const x = cx - w / 2;
+    const y = cy - h / 2;
+    ctx.fillStyle = bgColor;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 4);
+    ctx.fill();
+    if (borderColor) {
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    ctx.fillStyle = textColor;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, cx, cy);
+    ctx.restore();
+    return { x, y, w, h };
+  }
+
   private drawExternalOverlays(ctx: CanvasRenderingContext2D, pw: number, _ph: number) {
-    const drawnHlineYs: number[] = [];
-    const drawnBoxLabels: Array<{ x: number; y: number }> = [];
+    const drawnLabelRects: Array<{ x: number; y: number; w: number; h: number }> = [];
+    const collides = (cx: number, cy: number, w = 84, h = 18) =>
+      drawnLabelRects.some(
+        (r) => Math.abs(cx - (r.x + r.w / 2)) < (w + r.w) * 0.48 && Math.abs(cy - (r.y + r.h / 2)) < h + 2,
+      );
+
     for (const ov of this.overlays) {
       ctx.save();
       if (ov.opacity !== undefined) ctx.globalAlpha = ov.opacity;
+      const semColor =
+        ov.direction === 'bull' ? '#16a34a' : ov.direction === 'bear' ? '#dc2626' : ov.color;
+
       if (ov.kind === 'box' && ov.startEpoch !== undefined && ov.endEpoch !== undefined && ov.high !== undefined && ov.low !== undefined) {
         const x1 = this.epochToX(ov.startEpoch);
         const x2 = this.epochToX(ov.endEpoch);
@@ -899,9 +1084,9 @@ export class CanvasChartEngine {
         const by = Math.min(y1, y2);
         const bw = Math.max(2, Math.abs(x2 - x1));
         const bh = Math.max(2, Math.abs(y2 - y1));
-        ctx.fillStyle = ov.fill || hexToRgba(ov.color, 0.14);
+        ctx.fillStyle = ov.fill || hexToRgba(semColor, 0.14);
         ctx.fillRect(bx, by, bw, bh);
-        ctx.strokeStyle = ov.color;
+        ctx.strokeStyle = semColor;
         ctx.lineWidth = 1;
         if (ov.dashed) ctx.setLineDash([4, 4]);
         ctx.strokeRect(bx, by, bw, bh);
@@ -915,40 +1100,158 @@ export class CanvasChartEngine {
           ctx.restore();
         }
         if (ov.label) {
-          const lx = clamp(bx + 4, 4, Math.max(4, pw - 90));
-          const ly = Math.max(12, by - 4);
-          if (!drawnBoxLabels.some((p) => Math.abs(p.y - ly) < 16 && Math.abs(p.x - lx) < 60)) {
-            drawnBoxLabels.push({ x: lx, y: ly });
-            ctx.fillStyle = ov.color;
-            ctx.font = `600 10px ${this.fontSans}`;
-            ctx.fillText(ov.label, lx, ly);
-          }
+          const midX = clamp(bx + bw / 2, 46, Math.max(46, pw - 46));
+          let ly = ov.direction === 'bear' ? by + bh + 12 : Math.max(12, by - 12);
+          if (collides(midX, ly)) ly += ov.direction === 'bear' ? 20 : -20;
+          drawnLabelRects.push(this.drawPillBadge(ctx, ov.label, midX, ly, semColor, '#ffffff'));
         }
       } else if (ov.kind === 'hline' && ov.price !== undefined) {
-        const y = this.priceToY(ov.price);
-        ctx.strokeStyle = ov.color;
-        ctx.lineWidth = 1.25;
-        if (ov.dashed) ctx.setLineDash([5, 4]);
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(pw, y);
-        ctx.stroke();
-        if (ov.label && !drawnHlineYs.some((py) => Math.abs(py - y) < 16)) {
-          drawnHlineYs.push(y);
-          ctx.fillStyle = ov.color;
-          ctx.font = `600 10px ${this.fontSans}`;
-          ctx.fillText(ov.label, 8, Math.max(12, y - 4));
+        if (ov.originBarIndex !== undefined && ov.triggerBarIndex !== undefined && this.bars.length > 0) {
+          const x1 = this.indexToX(ov.originBarIndex);
+          const x2 = this.indexToX(ov.triggerBarIndex);
+          const y1 = this.priceToY(ov.price);
+          const y2 = this.priceToY(ov.endPrice ?? ov.price);
+
+          if (ov.runRange) {
+            const r0 = clamp(Math.min(ov.runRange[0], ov.runRange[1]), 0, this.bars.length - 1);
+            const r1 = clamp(Math.max(ov.runRange[0], ov.runRange[1]), 0, this.bars.length - 1);
+            let rHigh = -Infinity;
+            let rLow = Infinity;
+            for (let ri = r0; ri <= r1; ri++) {
+              if (this.bars[ri].high > rHigh) rHigh = this.bars[ri].high;
+              if (this.bars[ri].low < rLow) rLow = this.bars[ri].low;
+            }
+            if (rHigh > -Infinity && rLow < Infinity) {
+              const rx1 = this.indexToX(r0) - this.barSpacing * 0.4;
+              const rx2 = this.indexToX(r1) + this.barSpacing * 0.4;
+              const ry1 = this.priceToY(rHigh);
+              const ry2 = this.priceToY(rLow);
+              ctx.fillStyle = hexToRgba(semColor, 0.08);
+              ctx.fillRect(rx1, Math.min(ry1, ry2), Math.max(4, rx2 - rx1), Math.max(4, Math.abs(ry2 - ry1)));
+            }
+          }
+
+          ctx.strokeStyle = semColor;
+          ctx.lineWidth = 1.75;
+          if (ov.dashed) ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // 3px origin anchor dot
+          ctx.fillStyle = semColor;
+          ctx.beginPath();
+          ctx.arc(x1, y1, 3, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Trigger marker
+          const mType = ov.markerType ?? 'dot';
+          if (mType === 'check') {
+            ctx.beginPath();
+            ctx.arc(x2, y2, 7, 0, Math.PI * 2);
+            ctx.fillStyle = semColor;
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `700 9px ${this.fontSans}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('✔', x2, y2 + 0.5);
+          } else if (mType === 'tri-up') {
+            ctx.beginPath();
+            ctx.moveTo(x2, y2 - 5);
+            ctx.lineTo(x2 - 4.5, y2 + 3.5);
+            ctx.lineTo(x2 + 4.5, y2 + 3.5);
+            ctx.closePath();
+            ctx.fill();
+          } else if (mType === 'tri-down') {
+            ctx.beginPath();
+            ctx.moveTo(x2, y2 + 5);
+            ctx.lineTo(x2 - 4.5, y2 - 3.5);
+            ctx.lineTo(x2 + 4.5, y2 - 3.5);
+            ctx.closePath();
+            ctx.fill();
+          } else if (mType === 'tick') {
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(x2, y2 - 5);
+            ctx.lineTo(x2, y2 + 5);
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(x2, y2, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (ov.label) {
+            const mx = clamp((x1 + x2) / 2, 48, Math.max(48, pw - 48));
+            let ly = ov.direction === 'bear' ? Math.max(y1, y2) + 14 : Math.min(y1, y2) - 14;
+            if (collides(mx, ly)) ly += ov.direction === 'bear' ? 20 : -20;
+            ly = clamp(ly, 12, Math.max(12, this.plotHeight - 12));
+            drawnLabelRects.push(this.drawPillBadge(ctx, ov.label, mx, ly, semColor, '#ffffff'));
+          }
+        } else {
+          const y = this.priceToY(ov.price);
+          ctx.strokeStyle = semColor;
+          ctx.lineWidth = 1.25;
+          if (ov.dashed) ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(pw, y);
+          ctx.stroke();
+          if (ov.label) {
+            const lx = clamp(pw - 96, 48, Math.max(48, pw - 48));
+            const ly = clamp(y - 12, 12, Math.max(12, this.plotHeight - 12));
+            if (!collides(lx, ly)) {
+              drawnLabelRects.push(this.drawPillBadge(ctx, ov.label, lx, ly, semColor, '#ffffff'));
+            }
+          }
         }
       } else if (ov.kind === 'marker' && ov.epoch !== undefined && ov.price !== undefined) {
         const x = this.epochToX(ov.epoch);
         const y = this.priceToY(ov.price);
-        ctx.fillStyle = ov.color;
+        ctx.fillStyle = semColor;
         ctx.beginPath();
         ctx.arc(x, y, 4.5, 0, Math.PI * 2);
         ctx.fill();
         if (ov.label) {
+          drawnLabelRects.push(this.drawPillBadge(ctx, ov.label, clamp(x + 36, 44, Math.max(44, pw - 44)), clamp(y - 12, 12, Math.max(12, this.plotHeight - 12)), semColor, '#ffffff'));
+        }
+      }
+
+      if (ov.anatomySteps?.length && this.bars.length > 0) {
+        const circled = ['①', '②', '③'] as const;
+        for (let si = 0; si < ov.anatomySteps.length; si++) {
+          const st = ov.anatomySteps[si];
+          const sx = this.indexToX(st.barIndex);
+          const sy = this.priceToY(st.price);
+          const badgeText = `${circled[(st.step - 1) % 3]} ${st.text}`;
           ctx.font = `600 10px ${this.fontSans}`;
-          ctx.fillText(ov.label, x + 7, y + 3);
+          const bw = ctx.measureText(badgeText).width + 14;
+          const above = st.step !== 2;
+          let py = above ? sy - 26 : sy + 26;
+          const px = clamp(sx, bw / 2 + 6, Math.max(bw / 2 + 6, pw - bw / 2 - 6));
+          if (collides(px, py, bw, 20)) py += above ? -22 : 22;
+          py = clamp(py, 14, Math.max(14, this.plotHeight - 14));
+
+          // Leader line & candle anchor dot
+          ctx.save();
+          ctx.strokeStyle = '#2563eb';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([2, 2]);
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(px, py);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#2563eb';
+          ctx.beginPath();
+          ctx.arc(sx, sy, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          drawnLabelRects.push(this.drawPillBadge(ctx, badgeText, px, py, '#ffffff', '#0f172a', '#2563eb'));
         }
       }
       ctx.restore();
@@ -1476,9 +1779,9 @@ export class CanvasChartEngine {
           ctx.stroke();
         }
         if (d.label) {
-          ctx.fillStyle = d.borderColor;
-          ctx.font = `600 11px ${this.fontSans}`;
-          ctx.fillText(d.label, (p0.x + p1.x) / 2, Math.min(p0.y, p1.y) - 6);
+          const mx = clamp((p0.x + p1.x) / 2, 46, Math.max(46, pw - 46));
+          const my = clamp(Math.min(p0.y, p1.y) - 13, 12, Math.max(12, ph - 12));
+          this.drawPillBadge(ctx, d.label, mx, my, d.borderColor, '#ffffff');
         }
         break;
       }
@@ -2036,7 +2339,9 @@ export class CanvasChartEngine {
     }
 
     const snap = this.computeSnapPoint(x, y);
-    this.snappedPoint = snap.snapped ? { x: snap.x, y: snap.y, epoch: snap.epoch, price: snap.price } : null;
+    this.snappedPoint = snap.snapped
+      ? { x: snap.x, y: snap.y, epoch: snap.epoch, price: snap.price, ohlcPart: snap.ohlcPart }
+      : null;
     const pt: DrawingPoint = { epoch: snap.epoch, price: snap.price };
 
     if (this.bars.length && x <= this.plotWidth) {

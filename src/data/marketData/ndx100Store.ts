@@ -581,6 +581,38 @@ export async function loadNdxSession(dateIso: string, tf: NdxTimeframe): Promise
   return loadNdxBars(tf, startEpoch, endEpoch);
 }
 
+export async function listValidIntradaySessionDates(): Promise<string[]> {
+  const manifest = await loadNdxManifest();
+  let bars5m: readonly OhlcvBar[] = [];
+  if (usingFallback) {
+    bars5m = fallbackDatasets['5m'] ?? fallbackDatasets['15m'] ?? [];
+  } else if (manifest.months.length > 0) {
+    const first = manifest.months[0].firstEpoch;
+    const last = manifest.months[manifest.months.length - 1].lastEpoch;
+    bars5m = await loadNdxBars('5m', first, last);
+  }
+
+  const nyCounts = new Map<string, number>();
+  for (let i = 0; i < bars5m.length; i++) {
+    const b = bars5m[i];
+    const min = getNyMinutesOfDay(b.time);
+    if (min < 8 * 60 + 30 || min >= 16 * 60) continue;
+    const dateIso = getNyDateIso(b.time);
+    const [y, m, d] = dateIso.split('-').map(Number);
+    const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    if (dow === 0 || dow === 6) continue;
+    nyCounts.set(dateIso, (nyCounts.get(dateIso) ?? 0) + 1);
+  }
+
+  const valid = Array.from(nyCounts.entries())
+    .filter(([, count]) => count >= 24)
+    .map(([dateIso]) => dateIso)
+    .sort();
+
+  if (valid.length > 0) return valid;
+  return manifest.bookmarks.map((b) => b.dateIso).filter(Boolean).sort();
+}
+
 export async function pickRandomNdxSession(
   tf: NdxTimeframe,
   excludeDate?: string,

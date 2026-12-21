@@ -159,7 +159,16 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Tier 1 Header (44px, single row on desktop, wraps below 1024px) */
+html:lang(ur) .studio-num {
+  font-family: var(--font-urdu), var(--font-mono);
+  letter-spacing: 0;
+}
+
+html:lang(ur) .studio-num bdi[dir='ltr'] {
+  font-family: var(--font-mono);
+}
+
+/* Tier 1 Header (44px, single row on wide desktop, wraps cleanly <= 1400px) */
 .studio-header {
   min-height: 44px;
   flex: 0 0 auto;
@@ -175,8 +184,14 @@
   overflow: hidden;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1400px) {
   .studio-header {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    overflow: visible;
+  }
+
+  .studio-header-left {
     flex-wrap: wrap;
   }
 }
@@ -1221,12 +1236,12 @@ html:lang(ur) .studio-guide-body {
 /* Backtest Lab Collapsible Lesson Drawer (Apple Light + Grok Dark, RTL-safe) */
 .bt-lesson-drawer {
   position: fixed;
-  inset-block-start: 48px;
+  inset-block-start: var(--site-header-height, 64px);
   inset-block-end: 38px;
   inset-inline-end: 0;
   width: 360px;
   max-width: 100vw;
-  z-index: 30;
+  z-index: 60;
   background: #ffffff;
   color: #1d1d1f;
   border-inline-start: 1px solid rgba(29, 29, 31, 0.1);
@@ -1356,6 +1371,37 @@ html[data-theme='dark'] .bt-lesson-drawer-link {
 html[data-theme='dark'] .bt-lesson-drawer-primary {
   background: #ffffff;
   color: #08090a;
+}
+
+.bt-lesson-drawer-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid rgba(29, 29, 31, 0.18);
+  border-radius: 9999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #ffffff;
+  color: #1d1d1f;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.bt-lesson-drawer-secondary:hover {
+  background: rgba(29, 29, 31, 0.055);
+}
+
+html[data-theme='dark'] .bt-lesson-drawer-secondary {
+  background: #1f1f1f;
+  border-color: #2a2a2a;
+  color: #f5f5f7;
+}
+
+html[data-theme='dark'] .bt-lesson-drawer-secondary:hover {
+  background: #2a2a2a;
 }
 
 .bt-lesson-drawer-list {

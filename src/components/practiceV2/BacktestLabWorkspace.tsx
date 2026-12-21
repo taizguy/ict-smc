@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from '../../i18n/TranslationProvider';
 import {
+  listValidIntradaySessionDates,
   loadNdxBars,
   loadNdxManifest,
   loadNdxSession,
@@ -130,6 +131,7 @@ interface ClosedTrade {
   rMultiple: number;
   netPnl: number;
   grossPnl?: number;
+  grossR?: number;
   commissionUsd?: number;
   slippageUsd?: number;
   netR?: number;
@@ -225,6 +227,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   const [importStatus, setImportStatus] = useState<string | null>(null);
   const [lessonDrawerOpen, setLessonDrawerOpen] = useState<boolean>(false);
   const importFileRef = useRef<HTMLInputElement>(null);
+  const preBlindSessionDateRef = useRef<string>('');
 
   const activeGuide = useMemo(() => getPlaybookGuide(playbookId), [playbookId]);
   const startMinEtRef = useRef<number>(activeGuide.startMinEt);
@@ -402,6 +405,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       const rMultiple = Math.round((ptsDiff / riskDist) * 100) / 100;
       const riskUsd = riskDist * sp.pointValue * qty;
       const netR = riskUsd > 0 ? Math.round((net / riskUsd) * 100) / 100 : 0;
+      const grossR = riskUsd > 0 ? Math.round((grossPnl / riskUsd) * 100) / 100 : rMultiple;
       const maeR = Math.round((trade.maePts / riskDist) * 100) / 100;
       const mfeR = Math.round((trade.mfePts / riskDist) * 100) / 100;
       setClosedTrades((prev) => [
@@ -419,6 +423,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           rMultiple,
           netPnl: net,
           grossPnl,
+          grossR,
           commissionUsd,
           slippageUsd,
           netR,
@@ -743,21 +748,11 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
   const pickRandomIntradayDate = async (excludeDate?: string): Promise<string> => {
     try {
-      const all5m = await loadNdxBars(
-        '5m',
-        Date.UTC(2026, 8, 28, 0, 0, 0) / 1000,
-        Date.UTC(2026, 11, 8, 0, 0, 0) / 1000,
-      );
-      const counts = new Map<string, number>();
-      for (const b of all5m) {
-        const d = getNyDateIso(b.time);
-        counts.set(d, (counts.get(d) ?? 0) + 1);
-      }
-      const validDates = Array.from(counts.entries())
-        .filter(([d, n]) => n >= 40 && d !== excludeDate)
-        .map(([d]) => d);
-      if (validDates.length > 0) {
-        return validDates[Math.floor(Math.random() * validDates.length)];
+      const validDates = await listValidIntradaySessionDates();
+      const pool = validDates.filter((d) => d !== excludeDate);
+      const source = pool.length > 0 ? pool : validDates;
+      if (source.length > 0) {
+        return source[Math.floor(Math.random() * source.length)];
       }
     } catch {
       // Fallback below
@@ -769,7 +764,14 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   const handleToggleBlindMode = async () => {
     if (blindMode) {
       setBlindMode(false);
+      const restoreDate = preBlindSessionDateRef.current || manifest?.bookmarks[0]?.dateIso || '';
+      if (restoreDate && restoreDate !== sessionDate) {
+        setSessionDate(restoreDate);
+      }
       return;
+    }
+    if (sessionDate) {
+      preBlindSessionDateRef.current = sessionDate;
     }
     const nextDate = await pickRandomIntradayDate(sessionDate);
     setSessionStore((prev) => ({ ...prev, blindSessionCount: prev.blindSessionCount + 1 }));
@@ -1121,7 +1123,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   );
 
   const headerMetricsSlot = (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'nowrap' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
       <select
         aria-label="Select Execution Playbook"
         value={playbookId}
@@ -1140,7 +1142,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       >
         {BACKTEST_PLAYBOOKS.map((p) => (
           <option key={p.id} value={p.id}>
-            {p.shortLabel}
+            {t(p.shortLabel)}
           </option>
         ))}
       </select>
@@ -1158,7 +1160,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         }}
         title={`Watch a 5-step ${activeGuide.shortLabel} example in Chart Lab`}
       >
-        Watch 1 Example →
+        {t('Watch 1 Example →')}
       </a>
 
       <span className="studio-num" style={{ fontSize: 11.5, padding: '2px 7px', borderRadius: 5, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
@@ -1217,7 +1219,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         title={replayMode === 'prop' ? 'Disabled in $50k Prop Eval mode' : 'Click any bar on chart to cut replay start'}
       >
         <Scissors size={12} />
-        Select bar
+        {t('Select bar')}
       </button>
       {replayMode === 'free' && (
         <button
@@ -1264,24 +1266,38 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         <FastForward size={12} />
       </button>
       <div style={{ display: 'inline-flex', gap: 2 }} role="group" aria-label="Step granularity">
-        <button
-          type="button"
-          className={`studio-btn studio-num${stepMode === 'base' ? ' is-active' : ''}`}
-          style={{ fontSize: 10.5, padding: '0 6px' }}
-          onClick={() => setStepMode('base')}
-          title={`Step 1 Base Bar (${baseTf})`}
-        >
-          Step {baseTf}
-        </button>
-        <button
-          type="button"
-          className={`studio-btn studio-num${stepMode === 'active-tf' ? ' is-active' : ''}`}
-          style={{ fontSize: 10.5, padding: '0 6px' }}
-          onClick={() => setStepMode('active-tf')}
-          title={`Step 1 Active TF Bar (${mtfResult.effectiveTf})`}
-        >
-          Step {mtfResult.effectiveTf}
-        </button>
+        {mtfResult.effectiveTf !== baseTf ? (
+          <>
+            <button
+              type="button"
+              className={`studio-btn studio-num${stepMode === 'base' ? ' is-active' : ''}`}
+              style={{ fontSize: 10.5, padding: '0 6px' }}
+              onClick={() => setStepMode('base')}
+              title={`Step 1 Base Bar (${baseTf})`}
+            >
+              {t('Step')} <bdi dir="ltr">{baseTf}</bdi>
+            </button>
+            <button
+              type="button"
+              className={`studio-btn studio-num${stepMode === 'active-tf' ? ' is-active' : ''}`}
+              style={{ fontSize: 10.5, padding: '0 6px' }}
+              onClick={() => setStepMode('active-tf')}
+              title={`Step 1 Active TF Bar (${mtfResult.effectiveTf})`}
+            >
+              {t('Step')} <bdi dir="ltr">{mtfResult.effectiveTf}</bdi>
+            </button>
+          </>
+        ) : (
+          <button
+            type="button"
+            disabled
+            className="studio-btn studio-num is-active"
+            style={{ fontSize: 10.5, padding: '0 6px', opacity: 0.9 }}
+            title={`Step 1 Base Bar (${baseTf})`}
+          >
+            {t('Step')} <bdi dir="ltr">{baseTf}</bdi>
+          </button>
+        )}
       </div>
       {baseTf === '5m' && (
         <span
@@ -1326,7 +1342,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
             style={{ fontSize: 10.5, height: 24, padding: '0 6px' }}
             onClick={() => setReplayMode('free')}
           >
-            Free Replay
+            {t('Free Replay')}
           </button>
           <button
             type="button"
@@ -1334,7 +1350,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
             style={{ fontSize: 10.5, height: 24, padding: '0 6px' }}
             onClick={() => setReplayMode('prop')}
           >
-            $50k Prop Eval
+            <bdi dir="ltr">$50k Prop Eval</bdi>
           </button>
         </div>
         <button
@@ -1344,7 +1360,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           onClick={() => setOneTradePerSession((v) => !v)}
           title="Enforce 1 trade per session discipline"
         >
-          1 Trade/Sess
+          {t('1 Trade/Sess')}
         </button>
       </div>
 
@@ -1382,7 +1398,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
                     setChecklistState((prev) => prev.map((v, idx) => (idx === i ? e.target.checked : v)))
                   }
                 />
-                <span>{step}</span>
+                <span>{t(step)}</span>
               </label>
             ))}
           </div>
@@ -1419,7 +1435,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         </div>
       )}
 
-      <div style={{ fontWeight: 700, fontSize: 13, color: '#0f172a' }}>Execution Ticket</div>
+      <div style={{ fontWeight: 700, fontSize: 13, color: '#0f172a' }}>{t('Execution Ticket')}</div>
 
       <div style={{ display: 'flex', gap: 4 }}>
         {(['MNQ', 'NQ'] as const).map((sym) => (
@@ -1430,19 +1446,19 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
             style={{ flex: 1, justifyContent: 'center', fontSize: 11 }}
             onClick={() => setInstrument(sym)}
           >
-            {CONTRACT_SPECS[sym].label}
+            <bdi dir="ltr">{CONTRACT_SPECS[sym].label}</bdi>
           </button>
         ))}
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6 }}>
-        <label style={{ fontSize: 11 }}>Risk ($)
+        <label style={{ fontSize: 11 }}>{t('Risk ($)')}
           <input type="number" min={25} step={25} value={riskBudget} onChange={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) setRiskBudget(Math.max(0, v)); }} onBlur={() => setRiskBudget((v) => (Number.isFinite(v) ? Math.max(25, v) : 25))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4, background: '#ffffff' }} />
         </label>
-        <label style={{ fontSize: 11 }}>Stop (pts)
+        <label style={{ fontSize: 11 }}>{t('Stop (pts)')}
           <input type="number" min={2} step={1} value={stopPts} onChange={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) setStopPts(Math.max(0, v)); }} onBlur={() => setStopPts((v) => (Number.isFinite(v) ? Math.max(2, v) : 2))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4, background: '#ffffff' }} />
         </label>
-        <label style={{ fontSize: 11 }}>Target (R)
+        <label style={{ fontSize: 11 }}>{t('Target (R)')}
           <input type="number" min={1} max={5} step={0.5} value={rrRatio} onChange={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) setRrRatio(Math.min(5, Math.max(0, v))); }} onBlur={() => setRrRatio((v) => (Number.isFinite(v) ? Math.min(5, Math.max(1, v)) : 1))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4, background: '#ffffff' }} />
         </label>
       </div>
@@ -1492,7 +1508,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
               style={{ flex: 1, justifyContent: 'center' }}
               onClick={() => openMarketOrder('LONG')}
             >
-              <ArrowUpRight size={14} /> Buy Market
+              <ArrowUpRight size={14} /> {t('Buy Market')}
             </button>
             <button
               type="button"
@@ -1501,7 +1517,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
               style={{ flex: 1, justifyContent: 'center' }}
               onClick={() => openMarketOrder('SHORT')}
             >
-              <ArrowDownRight size={14} /> Sell Market
+              <ArrowDownRight size={14} /> {t('Sell Market')}
             </button>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: 6, background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 5 }}>
@@ -1540,7 +1556,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
                 {pendingOrder.direction} {pendingOrder.orderType} @ {pendingOrder.entryPrice.toFixed(2)}
               </span>
               <button type="button" className="studio-btn" style={{ height: 22, fontSize: 10.5 }} onClick={() => setPendingOrder(null)}>
-                Cancel
+                {t('Cancel')}
               </button>
             </div>
           )}
@@ -1557,7 +1573,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
               style={{ flex: 1, justifyContent: 'center', fontSize: 11 }}
               onClick={() => setOpenTrade((t) => (t ? { ...t, stopPrice: t.entryPrice } : null))}
             >
-              <Shield size={12} /> BE
+              <Shield size={12} /> {t('BE')}
             </button>
             {openTrade.contracts >= 2 && (
               <button
@@ -1566,7 +1582,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
                 style={{ flex: 1, justifyContent: 'center', fontSize: 11 }}
                 onClick={handleTakePartial}
               >
-                50% Partial
+                {t('50% Partial')}
               </button>
             )}
             <button
@@ -1585,30 +1601,30 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
                 });
               }}
             >
-              Close
+              {t('Close')}
             </button>
           </div>
         </div>
       )}
 
-      <div style={{ fontWeight: 700, fontSize: 12.5, marginTop: 4 }}>Performance Scorecard</div>
+      <div style={{ fontWeight: 700, fontSize: 12.5, marginTop: 4 }}>{t('Performance Scorecard')}</div>
       <div className="studio-num" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 5, padding: 6 }}>
-          <div style={{ fontSize: 10.5, color: '#64748b' }}>Win Rate</div>
-          <strong>{stats.winRate.toFixed(0)}%</strong>
+          <div style={{ fontSize: 10.5, color: '#64748b' }}>{t('Win Rate')}</div>
+          <strong><bdi dir="ltr">{stats.winRate.toFixed(0)}%</bdi></strong>
         </div>
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 5, padding: 6 }}>
-          <div style={{ fontSize: 10.5, color: '#64748b' }}>Profit Factor</div>
-          <strong>{stats.pf.toFixed(2)}</strong>
+          <div style={{ fontSize: 10.5, color: '#64748b' }}>{t('Profit Factor')}</div>
+          <strong><bdi dir="ltr">{stats.pf.toFixed(2)}</bdi></strong>
         </div>
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 5, padding: 6 }}>
-          <div style={{ fontSize: 10.5, color: '#64748b' }}>Expectancy</div>
-          <strong>{stats.expR >= 0 ? '+' : ''}{stats.expR.toFixed(2)}R</strong>
+          <div style={{ fontSize: 10.5, color: '#64748b' }}>{t('Expectancy')}</div>
+          <strong><bdi dir="ltr">{stats.expR >= 0 ? '+' : ''}{stats.expR.toFixed(2)}R</bdi></strong>
         </div>
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 5, padding: 6 }}>
-          <div style={{ fontSize: 10.5, color: '#64748b' }}>Net P&amp;L</div>
+          <div style={{ fontSize: 10.5, color: '#64748b' }}>{t('Net P&L')}</div>
           <strong style={{ color: stats.net >= 0 ? '#16a34a' : '#dc2626' }}>
-            {stats.net >= 0 ? '+' : ''}${stats.net.toFixed(2)}
+            <bdi dir="ltr">{stats.net >= 0 ? '+' : ''}${stats.net.toFixed(2)}</bdi>
           </strong>
         </div>
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 5, padding: 6, gridColumn: '1 / -1', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -1627,7 +1643,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       )}
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ fontWeight: 700, fontSize: 12.5 }}>Execution Log ({closedTrades.length})</div>
+        <div style={{ fontWeight: 700, fontSize: 12.5 }}>{t('Execution Log')} (<bdi dir="ltr">{closedTrades.length}</bdi>)</div>
         {closedTrades.length > 0 && (
           <button
             type="button"
@@ -1635,7 +1651,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
             style={{ height: 22, fontSize: 10.5 }}
             onClick={() => setClosedTrades([])}
           >
-            <Trash2 size={11} /> Clear
+            <Trash2 size={11} /> {t('Clear')}
           </button>
         )}
       </div>
@@ -1645,13 +1661,13 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
             Right-click chart for Limit/Stop orders, draw a Position (Alt+L / Alt+S), or use Buy/Sell Market.
           </div>
         )}
-        {closedTrades.map((t) => {
-          const maeVal = t.maeR ?? 0;
-          const mfeVal = t.mfeR ?? 0;
+        {closedTrades.map((trade) => {
+          const maeVal = trade.maeR ?? 0;
+          const mfeVal = trade.mfeR ?? 0;
           const totalExc = Math.max(0.5, maeVal + mfeVal);
           return (
             <div
-              key={t.id}
+              key={trade.id}
               style={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -1669,7 +1685,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
                 onClick={() => {
                   setIsPlaying(false);
                   if (baseBars.length > 0) {
-                    const idx = Math.min(baseBars.length - 1, Math.max(14, t.entryBarIdx - 1));
+                    const idx = Math.min(baseBars.length - 1, Math.max(14, trade.entryBarIdx - 1));
                     setCursorTs(baseBars[idx].time);
                   }
                 }}
@@ -1684,9 +1700,16 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
                   color: '#0f172a',
                 }}
               >
-                <span>{t.direction} · {t.exitReason} ({t.rMultiple >= 0 ? '+' : ''}{t.rMultiple.toFixed(2)}R)</span>
-                <strong style={{ color: t.netPnl >= 0 ? '#16a34a' : '#dc2626' }}>
-                  {t.netPnl >= 0 ? '+' : ''}${t.netPnl.toFixed(2)}
+                <span>
+                  <bdi dir="ltr">{trade.direction} · {trade.exitReason} ({(trade.netR ?? trade.rMultiple) >= 0 ? '+' : ''}{(trade.netR ?? trade.rMultiple).toFixed(2)}R)</bdi>
+                  {((trade.commissionUsd ?? 0) > 0 || (trade.slippageUsd ?? 0) > 0) && (
+                    <span style={{ fontSize: 10, color: '#64748b', marginInlineStart: 5 }}>
+                      ({t('Gross')} <bdi dir="ltr">{(trade.grossR ?? trade.rMultiple) >= 0 ? '+' : ''}{(trade.grossR ?? trade.rMultiple).toFixed(2)}R</bdi>)
+                    </span>
+                  )}
+                </span>
+                <strong style={{ color: trade.netPnl >= 0 ? '#16a34a' : '#dc2626' }}>
+                  <bdi dir="ltr">{trade.netPnl >= 0 ? '+' : ''}${trade.netPnl.toFixed(2)}</bdi>
                 </strong>
               </button>
 
@@ -1702,10 +1725,10 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
               <div style={{ display: 'flex', gap: 4 }}>
                 <select
                   aria-label="Setup quality"
-                  value={t.quality ?? 'A+'}
+                  value={trade.quality ?? 'A+'}
                   onChange={(e) =>
                     setClosedTrades((prev) =>
-                      prev.map((x) => (x.id === t.id ? { ...x, quality: e.target.value as TradeQuality } : x)),
+                      prev.map((x) => (x.id === trade.id ? { ...x, quality: e.target.value as TradeQuality } : x)),
                     )
                   }
                   style={{ flex: 1, fontSize: 10.5, padding: '2px 4px', borderRadius: 4 }}
@@ -1716,10 +1739,10 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
                 </select>
                 <select
                   aria-label="Mistake tag"
-                  value={t.mistake ?? 'None'}
+                  value={trade.mistake ?? 'None'}
                   onChange={(e) =>
                     setClosedTrades((prev) =>
-                      prev.map((x) => (x.id === t.id ? { ...x, mistake: e.target.value as MistakeTag } : x)),
+                      prev.map((x) => (x.id === trade.id ? { ...x, mistake: e.target.value as MistakeTag } : x)),
                     )
                   }
                   style={{ flex: 1.5, fontSize: 10.5, padding: '2px 4px', borderRadius: 4 }}
@@ -1833,7 +1856,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
             setCursorTs(baseBars[Math.min(baseBars.length - 1, Math.max(14, targetIdx))].time);
           }
         }}
-        guideTitle="Playbook Guide"
+        guideTitle={t('Playbook Guide')}
         guideContent={guideContent}
         topBannerSlot={topBannerSlot}
         headerMetricsSlot={headerMetricsSlot}
@@ -1846,7 +1869,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         <aside className="bt-lesson-drawer" aria-label={t('Lesson Drawer')}>
           <div className="bt-lesson-drawer-head">
             <div>
-              <h2 className="bt-lesson-drawer-title">{activeGuide.title}</h2>
+              <h2 className="bt-lesson-drawer-title">{t(activeGuide.title)}</h2>
               <span className="bt-lesson-drawer-kz">
                 <bdi dir="ltr">{activeGuide.defaultKillzone}</bdi>
               </span>
@@ -1875,7 +1898,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
             <div className="bt-lesson-drawer-section">
               <div className="bt-lesson-drawer-label">{t('Concept Cue')}</div>
-              <p style={{ margin: 0, lineHeight: 1.55 }}>{activeGuide.cue}</p>
+              <p style={{ margin: 0, lineHeight: 1.55 }}>{t(activeGuide.cue)}</p>
             </div>
 
             <div className="bt-lesson-drawer-section">
@@ -1892,7 +1915,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
                         setChecklistState((prev) => prev.map((v, idx) => (idx === i ? e.target.checked : v)))
                       }
                     />
-                    <span>{step}</span>
+                    <span>{t(step)}</span>
                   </label>
                 ))}
               </div>
@@ -1902,13 +1925,12 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
               <div className="bt-lesson-drawer-label">{t('Skip / No-Trade If...')}</div>
               <ul className="bt-lesson-drawer-list">
                 {activeGuide.invalidations.map((inv) => (
-                  <li key={inv} style={{ marginBottom: 4 }}>{inv}</li>
+                  <li key={inv} style={{ marginBottom: 4 }}>{t(inv)}</li>
                 ))}
               </ul>
               <button
                 type="button"
-                className="studio-btn"
-                style={{ marginTop: 8, width: '100%', justifyContent: 'center' }}
+                className="bt-lesson-drawer-secondary"
                 onClick={() => handleLogSkippedSetup(false)}
               >
                 {t('Log Skipped Setup')}
@@ -1920,14 +1942,14 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {activeGuide.remedialChapters.map((rem) => (
                   <div key={rem.chapterSlug} style={{ fontSize: 12 }}>
-                    <span style={{ opacity: 0.75 }}>{rem.mistakeTag}: </span>
+                    <span style={{ opacity: 0.75 }}>{t(rem.mistakeTag)}: </span>
                     <a
                       href={href(`/learn/${rem.chapterSlug}/`)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="bt-lesson-drawer-link"
                     >
-                      {rem.title} ↗
+                      {t(rem.title)} ↗
                     </a>
                   </div>
                 ))}

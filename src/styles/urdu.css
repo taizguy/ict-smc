@@ -86,3 +86,5 @@ html:lang(ur) svg text { font-family: var(--font-sans); letter-spacing: 0; }
 html:lang(ur) :is(.text-left, [data-text-start]) { text-align: start; }
 html:lang(ur) .fieldnotes :is(p, li) { font-size: clamp(1.125rem, 1.05rem + .3vw, 1.3rem); line-height: 1.85; }
 html:lang(ur) :is(.chartlab-drill-meta, .chartlab-drill-tag, .chartlab-drill-modes) { font-family: var(--font-urdu) !important; }
+html:lang(ur) .studio-num { font-family: var(--font-urdu), var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+html:lang(ur) .studio-num bdi[dir='ltr'] { font-family: var(--font-mono); }

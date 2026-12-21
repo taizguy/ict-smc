@@ -1,0 +1,758 @@
+/* Scoped styles for /tools/journal/ — Apple Light + Grok Dark.
+   Inherits typography (--font-sans, --font-editorial, --font-mono, --md-sys-typescale-*) from typography.css & urdu.css. */
+
+/* 1. Edge-to-Edge Page Ground */
+body:has(.journal-v2-shell),
+.min-h-screen:has(.journal-v2-shell),
+#main-content:has(.journal-v2-shell),
+main:has(.journal-v2-shell) {
+  background-color: #F6F6F4 !important;
+  background-image: none !important;
+}
+
+html[data-theme="dark"] body:has(.journal-v2-shell),
+html[data-theme="dark"] .min-h-screen:has(.journal-v2-shell),
+html[data-theme="dark"] #main-content:has(.journal-v2-shell),
+html[data-theme="dark"] main:has(.journal-v2-shell) {
+  background-color: #08090A !important;
+  background-image: none !important;
+}
+
+/* 2. Theme Tokens (Apple Light default + Grok Dark override) */
+.journal-v2-shell,
+.wb-suite.workbench-pages.academy-surface .journal-v2-shell {
+  --jrn-bg: #F6F6F4;
+  --jrn-card: #FFFFFF;
+  --jrn-card-2: #FAFAF9;
+  --jrn-card-border: rgba(29, 29, 31, 0.08);
+  --jrn-card-shadow: 0 2px 18px rgba(0, 0, 0, 0.042), 0 1px 2px rgba(0, 0, 0, 0.024);
+  --jrn-radius: 20px;
+  --jrn-ink: #1D1D1F;
+  --jrn-ink-2: #6E6E73;
+  --jrn-ink-3: #86868B;
+  --jrn-divider: rgba(29, 29, 31, 0.08);
+  --jrn-cta-bg: #0071E3;
+  --jrn-cta-hover: #0077ED;
+  --jrn-cta-ink: #FFFFFF;
+  --jrn-pill-bg: rgba(29, 29, 31, 0.055);
+  --jrn-pill-hover: rgba(29, 29, 31, 0.095);
+  --jrn-pill-border: transparent;
+  --jrn-pill-ink: #1D1D1F;
+  --jrn-pill-active-bg: rgba(0, 113, 227, 0.11);
+  --jrn-pill-active-ink: #0066CC;
+  --jrn-link: #0066CC;
+  --jrn-focus: #0071E3;
+  --jrn-win: #34C759;
+  --jrn-win-text: #15803D;
+  --jrn-win-soft: rgba(52, 199, 89, 0.13);
+  --jrn-loss: #FF3B30;
+  --jrn-loss-text: #C42B1C;
+  --jrn-loss-soft: rgba(255, 59, 48, 0.12);
+  --jrn-amber: #FF9500;
+  --jrn-amber-text: #B45309;
+  --jrn-amber-soft: rgba(255, 149, 0, 0.14);
+
+  color: var(--jrn-ink);
+  font-family: var(--font-sans);
+  display: grid;
+  gap: 20px;
+}
+
+html[data-theme="dark"] .journal-v2-shell,
+html[data-theme="dark"] .wb-suite.workbench-pages.academy-surface .journal-v2-shell {
+  --jrn-bg: #08090A;
+  --jrn-card: #141414;
+  --jrn-card-2: #1F1F1F;
+  --jrn-card-border: #2A2A2A;
+  --jrn-card-shadow: none;
+  --jrn-ink: #F5F5F7;
+  --jrn-ink-2: #86868B;
+  --jrn-ink-3: #6E6E73;
+  --jrn-divider: #2A2A2A;
+  --jrn-cta-bg: #FFFFFF;
+  --jrn-cta-hover: #E5E5E5;
+  --jrn-cta-ink: #08090A;
+  --jrn-pill-bg: #1F1F1F;
+  --jrn-pill-hover: #2A2A2A;
+  --jrn-pill-border: #2A2A2A;
+  --jrn-pill-ink: #F5F5F7;
+  --jrn-pill-active-bg: rgba(41, 151, 255, 0.15);
+  --jrn-pill-active-ink: #2997FF;
+  --jrn-link: #2997FF;
+  --jrn-focus: #2997FF;
+  --jrn-win: #30D158;
+  --jrn-win-text: #30D158;
+  --jrn-win-soft: rgba(48, 209, 88, 0.15);
+  --jrn-loss: #FF453A;
+  --jrn-loss-text: #FF453A;
+  --jrn-loss-soft: rgba(255, 69, 58, 0.15);
+  --jrn-amber: #FF9F0A;
+  --jrn-amber-text: #FF9F0A;
+  --jrn-amber-soft: rgba(255, 159, 10, 0.16);
+}
+
+/* Override clean-tools.css cascade inside Journal v2 */
+.wb-suite.workbench-pages.academy-surface[data-workbench-tool="journal"] .workbench-header {
+  border-bottom-color: var(--jrn-divider, rgba(29, 29, 31, 0.08));
+}
+
+.wb-suite.workbench-pages.academy-surface .journal-v2-shell .jrn-tabular,
+.journal-v2-shell .jrn-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.journal-v2-shell .jrn-blur-usd {
+  filter: blur(6px);
+  user-select: none;
+  transition: filter 160ms ease;
+}
+
+/* 3. Cards */
+.wb-suite.workbench-pages.academy-surface .journal-v2-shell .jrn-card,
+.journal-v2-shell .jrn-card {
+  background: var(--jrn-card);
+  border: 1px solid var(--jrn-card-border);
+  border-radius: var(--jrn-radius);
+  box-shadow: var(--jrn-card-shadow);
+  padding: 20px 24px;
+  min-width: 0;
+}
+
+/* 4. Buttons, Pills & Segmented Controls */
+.wb-suite.workbench-pages.academy-surface .journal-v2-shell .jrn-pill,
+.journal-v2-shell .jrn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--jrn-pill-border);
+  background: var(--jrn-pill-bg);
+  color: var(--jrn-pill-ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.wb-suite.workbench-pages.academy-surface .journal-v2-shell .jrn-pill:hover:not(:disabled),
+.journal-v2-shell .jrn-pill:hover:not(:disabled) {
+  background: var(--jrn-pill-hover);
+  border-color: var(--jrn-pill-border);
+}
+
+.wb-suite.workbench-pages.academy-surface .journal-v2-shell .jrn-pill[aria-pressed="true"],
+.wb-suite.workbench-pages.academy-surface .journal-v2-shell .jrn-pill[aria-current="page"],
+.journal-v2-shell .jrn-pill[aria-pressed="true"],
+.journal-v2-shell .jrn-pill[aria-current="page"] {
+  background: var(--jrn-pill-active-bg);
+  color: var(--jrn-pill-active-ink);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.wb-suite.workbench-pages.academy-surface .journal-v2-shell .jrn-cta,
+.journal-v2-shell .jrn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: 0;
+  background: var(--jrn-cta-bg);
+  color: var(--jrn-cta-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.wb-suite.workbench-pages.academy-surface .journal-v2-shell .jrn-cta:hover:not(:disabled),
+.journal-v2-shell .jrn-cta:hover:not(:disabled) {
+  background: var(--jrn-cta-hover);
+  border-color: transparent;
+}
+
+.wb-suite.workbench-pages.academy-surface .journal-v2-shell .jrn-cta:disabled,
+.journal-v2-shell .jrn-cta:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.journal-v2-shell :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--jrn-focus);
+  outline-offset: 2px;
+}
+
+/* 5. Top Command Bar */
+.jrn-command-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 20px;
+}
+
+.jrn-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.jrn-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.jrn-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9999px;
+  background: var(--jrn-pill-bg);
+  border: 1px solid var(--jrn-pill-border);
+}
+
+.wb-suite.workbench-pages.academy-surface .journal-v2-shell .jrn-seg-btn,
+.journal-v2-shell .jrn-seg-btn {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 0;
+  background: transparent;
+  color: var(--jrn-ink-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wb-suite.workbench-pages.academy-surface .journal-v2-shell .jrn-seg-btn[aria-pressed="true"],
+.journal-v2-shell .jrn-seg-btn[aria-pressed="true"] {
+  background: var(--jrn-card);
+  color: var(--jrn-ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.jrn-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 0.6875rem;
+  font-family: var(--font-mono);
+  background: rgba(128, 128, 128, 0.22);
+  color: inherit;
+}
+
+/* 6. $50k Prop Eval Guardrail HUD */
+.jrn-prop-hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 16px 22px;
+  border-inline-start: 3px solid var(--jrn-link);
+}
+
+.jrn-prop-metric {
+  display: grid;
+  gap: 6px;
+}
+
+.jrn-prop-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--jrn-ink-2);
+  letter-spacing: 0.02em;
+}
+
+.jrn-prop-val {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--jrn-ink);
+}
+
+.jrn-prop-sub {
+  font-size: 0.75rem;
+  color: var(--jrn-ink-2);
+}
+
+.jrn-progress-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--jrn-pill-bg);
+  overflow: hidden;
+}
+
+.jrn-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--jrn-win);
+  transition: width 220ms ease;
+}
+
+.jrn-progress-fill.is-warn {
+  background: var(--jrn-amber);
+}
+
+.jrn-progress-fill.is-danger {
+  background: var(--jrn-loss);
+}
+
+/* 7. 5-KPI Stripe-Style Header Strip */
+.jrn-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.jrn-kpi-card {
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px;
+}
+
+.jrn-kpi-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--jrn-ink-2);
+}
+
+.jrn-kpi-value {
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--jrn-ink);
+}
+
+.jrn-kpi-sub {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--jrn-ink-2);
+}
+
+.jrn-text-win { color: var(--jrn-win-text); }
+.jrn-text-loss { color: var(--jrn-loss-text); }
+.jrn-text-amber { color: var(--jrn-amber-text); }
+
+/* 8. Canvas Equity & Drawdown Card */
+.jrn-canvas-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.jrn-canvas-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--jrn-ink);
+  margin: 0;
+}
+
+.jrn-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 280px;
+}
+
+.jrn-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.jrn-canvas-tooltip {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 12px;
+  pointer-events: none;
+  background: var(--jrn-card);
+  border: 1px solid var(--jrn-card-border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 0.75rem;
+  color: var(--jrn-ink);
+  box-shadow: var(--jrn-card-shadow);
+  display: grid;
+  gap: 2px;
+}
+
+.jrn-figcaption {
+  margin-top: 10px;
+  font-size: 0.75rem;
+  color: var(--jrn-ink-2);
+}
+
+/* 9. Monthly Calendar Heatmap + W1-W5 Rail + Session Inspector */
+.jrn-calendar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.jrn-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.jrn-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) 74px;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--jrn-ink-2);
+  text-align: center;
+}
+
+.jrn-cal-week-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) 74px;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.wb-suite.workbench-pages.academy-surface .journal-v2-shell .jrn-cal-cell,
+.journal-v2-shell .jrn-cal-cell {
+  min-height: 62px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid var(--jrn-divider);
+  background: var(--jrn-card-2);
+  color: var(--jrn-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.journal-v2-shell .jrn-cal-cell.is-outside {
+  opacity: 0.38;
+}
+
+.journal-v2-shell .jrn-cal-cell.is-win {
+  background: var(--jrn-win-soft);
+  border-color: color-mix(in srgb, var(--jrn-win) 35%, transparent);
+}
+
+.journal-v2-shell .jrn-cal-cell.is-loss {
+  background: var(--jrn-loss-soft);
+  border-color: color-mix(in srgb, var(--jrn-loss) 35%, transparent);
+}
+
+.journal-v2-shell .jrn-cal-cell.is-selected {
+  border-color: var(--jrn-focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--jrn-focus) 25%, transparent);
+}
+
+.jrn-cal-day {
+  font-size: 0.6875rem;
+  color: var(--jrn-ink-2);
+}
+
+.jrn-cal-pnl {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.jrn-cal-cnt {
+  font-size: 0.625rem;
+  color: var(--jrn-ink-2);
+}
+
+.jrn-week-cell {
+  min-height: 62px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--jrn-divider);
+  background: var(--jrn-card-2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.6875rem;
+}
+
+.jrn-inspector {
+  display: grid;
+  gap: 12px;
+}
+
+.jrn-inspector-item {
+  border: 1px solid var(--jrn-divider);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: var(--jrn-card-2);
+  display: grid;
+  gap: 8px;
+}
+
+.jrn-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  background: var(--jrn-pill-bg);
+  color: var(--jrn-ink);
+}
+
+.jrn-badge.is-win { background: var(--jrn-win-soft); color: var(--jrn-win-text); }
+.jrn-badge.is-loss { background: var(--jrn-loss-soft); color: var(--jrn-loss-text); }
+.jrn-badge.is-amber { background: var(--jrn-amber-soft); color: var(--jrn-amber-text); }
+
+/* 10. Slide-Over Trade Logger Drawer */
+.jrn-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.42);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.jrn-drawer {
+  width: min(560px, 100vw);
+  height: 100%;
+  background: var(--jrn-card);
+  color: var(--jrn-ink);
+  border-inline-start: 1px solid var(--jrn-card-border);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+html[dir="rtl"] .jrn-drawer {
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.18);
+}
+
+.jrn-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--jrn-divider);
+}
+
+.jrn-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.jrn-drawer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--jrn-divider);
+  background: var(--jrn-card);
+}
+
+.jrn-guardrail-warn {
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--jrn-amber-soft);
+  color: var(--jrn-amber-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.wb-suite.workbench-pages.academy-surface .journal-v2-shell :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+.journal-v2-shell :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--jrn-divider);
+  border-radius: 10px;
+  background: var(--jrn-card-2);
+  color: var(--jrn-ink);
+  padding: 9px 12px;
+  font-size: 0.875rem;
+}
+
+/* 11. Bottom-Center Toast (Never overlaps drawer Save Execution button) */
+.jrn-toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(92vw, 560px);
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background: var(--jrn-ink);
+  color: var(--jrn-bg);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+/* 12. Ledger & Analytics Tables */
+.jrn-table-wrap {
+  overflow-x: auto;
+}
+
+.jrn-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.jrn-table th,
+.jrn-table td {
+  padding: 10px 12px;
+  text-align: start;
+  border-bottom: 1px solid var(--jrn-divider);
+  white-space: nowrap;
+}
+
+.jrn-table th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--jrn-ink-2);
+}
+
+/* 13. Wave 3 Workspaces: 2x2 Matrix, 3-Stat Grid, Remediation Links & YMYL Notice */
+.jrn-stat-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.jrn-matrix-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.jrn-quadrant {
+  border: 1px solid var(--jrn-divider);
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--jrn-card-2);
+  display: grid;
+  gap: 10px;
+}
+
+.jrn-quadrant.is-earned {
+  border-inline-start: 3px solid var(--jrn-win);
+}
+
+.jrn-quadrant.is-variance {
+  border-inline-start: 3px solid var(--jrn-ink-2);
+}
+
+.jrn-quadrant.is-lucky {
+  border-inline-start: 3px solid var(--jrn-amber);
+}
+
+.jrn-quadrant.is-leak {
+  border-inline-start: 3px solid var(--jrn-loss);
+}
+
+.wb-suite.workbench-pages.academy-surface .journal-v2-shell .jrn-remediation-link,
+.journal-v2-shell .jrn-remediation-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--jrn-link);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.journal-v2-shell .jrn-remediation-link:hover {
+  text-decoration: underline;
+}
+
+.journal-v2-shell .jrn-remediation-link.is-urgent {
+  color: var(--jrn-amber-text);
+  font-weight: 600;
+}
+
+.journal-v2-shell .ymyl-disclaimer {
+  font-size: 0.8125rem;
+  color: var(--jrn-ink-2);
+  line-height: 1.6;
+}
+
+.journal-v2-shell .ymyl-disclaimer a {
+  color: var(--jrn-link);
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .jrn-matrix-2x2,
+  .jrn-stat-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .jrn-kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .jrn-prop-hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jrn-calendar-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .jrn-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jrn-prop-hud {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jrn-cal-weekdays,
+  .jrn-cal-week-row {
+    grid-template-columns: repeat(7, minmax(0, 1fr)) 58px;
+    gap: 4px;
+  }
+  .jrn-cal-cell,
+  .jrn-week-cell {
+    min-height: 52px;
+    padding: 4px;
+  }
+}

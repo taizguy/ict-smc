@@ -31,6 +31,7 @@ const ROUTE_CSS_MAP: Record<string, string[]> = {
   'src/components/practice/PracticeLoopPage.tsx': ['/src/styles/workbench-hallmark/page.css', '/src/styles/practice-loop.css', '/src/styles/visual-lab.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css', '/src/styles/lesson-semantics.css', '/src/styles/lab-hero.css'],
   'src/components/TradingToolsOverview.tsx': ['/src/styles/study-workbench.css', '/src/styles/workbench-hallmark/page.css'],
   'src/components/CompareView.tsx': ['/src/styles/compare-matrix.css'],
+  'src/components/TradingJournal.tsx': ['/src/styles/trading-journal.css', '/src/styles/practice-loop.css'],
   'src/components/TradingToolsWorkbench.tsx': ['/src/styles/study-workbench.css', '/src/styles/workbench-hallmark/page.css', '/src/styles/visual-lab.css', '/src/styles/chapter-diagrams.css', '/src/styles/lab-desk.css', '/src/styles/guided-lab.css', '/src/styles/guided-market.css', '/src/styles/market-workspace.css'],
   'src/components/ChapterRoom.tsx': [
     '/src/styles/chapter-learning.css',

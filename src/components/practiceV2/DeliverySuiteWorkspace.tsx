@@ -25,6 +25,8 @@ import {
 } from '../../data/studioChart/deliveryCurriculum';
 import { AlltraChartShell } from '../studioChart/AlltraChartShell';
 import type { ChartOverlay, DrawingObject, StudioMode } from '../studioChart/types';
+import { writeDeliverySuitePlan } from '../../utils/journal/crossLabBridge';
+import type { JournalKillzone } from '../../utils/journal/types';
 
 export type DeliverySuiteTab = DeliveryModuleId | 'macro-clock';
 
@@ -364,6 +366,38 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = ({
   const activeGuide = useMemo(() => getDeliveryModuleGuide(activeMod), [activeMod]);
   const activeSessions = getActiveSessions(nowEpoch);
   const activeMacro = getActiveMacro(nowEpoch);
+
+  useEffect(() => {
+    const kzMap: Record<KillzoneJumpId, JournalKillzone> = {
+      asia: 'Asia',
+      london: 'London',
+      'ny-am': 'NY AM',
+      'ny-sb-am': 'NY Silver Bullet AM',
+    };
+    writeDeliverySuitePlan({
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      sessionDate: sessionDate || new Date().toLocaleDateString('en-CA'),
+      htfBias,
+      dol: dolTarget,
+      weeklyProfile,
+      newsRisk,
+      oteLevel: `${oteDir.toUpperCase()} 0.705=${oteCalc.ote705.toFixed(2)} (SL ${oteCalc.stopPrice.toFixed(2)})`,
+      killzone: activeKillzoneId ? kzMap[activeKillzoneId] : 'NY AM',
+      pdZone: pdClassification?.zone,
+    });
+  }, [
+    sessionDate,
+    htfBias,
+    dolTarget,
+    weeklyProfile,
+    newsRisk,
+    oteDir,
+    oteCalc.ote705,
+    oteCalc.stopPrice,
+    activeKillzoneId,
+    pdClassification?.zone,
+  ]);
 
   const handleCopySessionPlan = async () => {
     const lines = [

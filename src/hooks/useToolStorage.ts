@@ -1,42 +1,79 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+export type StorageStatus = 'hydrating' | 'ready' | 'corrupt';
 
 /** Invalid or inaccessible storage is never overwritten automatically. */
 export function useToolStorage<T>(key: string, fallback: T, validate: (value: unknown) => value is T) {
-  const [loaded] = useState(() => {
+  const [status, setStatus] = useState<StorageStatus>('hydrating');
+  const [value, setValue] = useState<T>(fallback);
+  const [error, setError] = useState('');
+  const lastRaw = useRef<string | null>(null);
+  const fallbackRef = useRef(fallback);
+  const validateRef = useRef(validate);
+  fallbackRef.current = fallback;
+  validateRef.current = validate;
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    let raw: string | null = null;
     try {
-      const raw = localStorage.getItem(key);
-      if (!raw) return { value: fallback, error: '', raw: null };
-      const envelope = JSON.parse(raw);
-      if (envelope.version !== 1 || !validate(envelope.value)) throw new Error('invalid');
-      return { value: envelope.value as T, error: '', raw };
+      raw = window.localStorage.getItem(key);
     } catch {
-      return { value: fallback, error: 'Saved data could not be read. It has not been overwritten. Export a backup before resetting this browser’s data.', raw: null };
+      setValue(fallbackRef.current);
+      setError('');
+      lastRaw.current = null;
+      setStatus('ready');
+      return;
     }
-  });
-  const [value, setValue] = useState<T>(loaded.value);
-  const [error, setError] = useState(loaded.error);
-  const lastRaw = useRef(loaded.raw);
-  const save = useCallback((next: T): boolean => {
-    if (loaded.error) return false;
+
+    if (!raw) {
+      setValue(fallbackRef.current);
+      setError('');
+      lastRaw.current = null;
+      setStatus('ready');
+      return;
+    }
+
     try {
-      if (localStorage.getItem(key) !== lastRaw.current) {
+      const envelope = JSON.parse(raw);
+      if (envelope?.version !== 1 || !validateRef.current(envelope.value)) {
+        throw new Error('invalid');
+      }
+      setValue(envelope.value as T);
+      setError('');
+      lastRaw.current = raw;
+      setStatus('ready');
+    } catch {
+      setValue(fallbackRef.current);
+      setError('Saved data could not be read. It has not been overwritten. Export a backup before resetting this browser’s data.');
+      lastRaw.current = null;
+      setStatus('corrupt');
+    }
+  }, [key]);
+
+  const save = useCallback((next: T): boolean => {
+    if (status === 'corrupt' || typeof window === 'undefined') return false;
+    try {
+      if (window.localStorage.getItem(key) !== lastRaw.current) {
         setError('Saved data changed in another tab. Export your current work, then reload to use the latest copy. No stored data was overwritten.');
         setValue(next);
         return false;
       }
       const serialized = JSON.stringify({ version: 1, value: next });
-      localStorage.setItem(key, serialized);
+      window.localStorage.setItem(key, serialized);
       lastRaw.current = serialized;
       setValue(next);
       setError('');
+      setStatus('ready');
       return true;
     } catch {
       setError('This browser could not save your changes. Keep this page open and export a backup before leaving.');
       setValue(next);
       return false;
     }
-  }, [key, loaded.error]);
-  return { value, save, error, unreadable: Boolean(loaded.error) };
+  }, [key, status]);
+
+  return { value, save, error, unreadable: status === 'corrupt', status };
 }
 
 export const isBooleanRecord = (value: unknown): value is Record<string, boolean> => Boolean(value) && typeof value === 'object' && !Array.isArray(value) && Object.values(value).every(v => typeof v === 'boolean');

@@ -25,6 +25,6 @@ export function WorkbenchHeader({activeTool,heading,hideHeading=false,extraContr
    </div>
   </div>
   {!hideHeading&&<h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{heading}</h1>}
-  {activeTool==='chartlab'&&<><RoleLine tool="chartlab"/><LoopStrip tool="chartlab"/></>}
+  {(activeTool==='chartlab'||activeTool==='journal')&&<><RoleLine tool={activeTool}/><LoopStrip tool={activeTool}/></>}
  </header>;
 }

@@ -137,6 +137,7 @@
 .wb-suite[data-workbench-tool="ict_suite"] li:has(> input[type="checkbox"]):not(.guided-desk *) { padding: 12px; border-block-end: 1px solid var(--wb-rule); }
 .wb-suite[data-workbench-tool="ict_suite"] li:has(> input:checked):not(.guided-desk *) { background: var(--wb-mint); border-radius: 10px; }
 .wb-suite:is([data-workbench-tool="journal"],[data-workbench-tool="dashboard"],[data-workbench-tool="ict_suite"]) :is(input[type="radio"],input[type="checkbox"]):not(.guided-desk *) { flex-shrink: 0; inline-size: 18px; block-size: 18px; accent-color: var(--wb-focus); margin-block-start: 4px; }
+.wb-suite[data-workbench-tool="journal"] input[type="checkbox"]:not(.guided-desk *) { margin-block-start: 0; }
 .wb-suite:is([data-workbench-tool="journal"],[data-workbench-tool="dashboard"],[data-workbench-tool="ict_suite"]) :is(summary,input,progress,[tabindex="0"]):focus-visible:not(.guided-desk *) { outline: 3px solid var(--wb-focus); outline-offset: 4px; }
 .wb-suite:is([data-workbench-tool="journal"],[data-workbench-tool="dashboard"],[data-workbench-tool="ict_suite"]) [role="status"]:not(:empty):not(.guided-desk *) { background: var(--wb-mint); padding: 16px 16px; border-inline-start: 1px solid var(--wb-mint-edge); border-radius: var(--wb-control); }
 @media (hover: hover) {

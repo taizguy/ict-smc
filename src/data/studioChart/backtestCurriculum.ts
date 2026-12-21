@@ -2,12 +2,14 @@ import type { NdxTimeframe } from '../marketData/ndx100Store';
 import type { StoryboardModelId } from './entryModelStoryboards';
 
 export type BacktestPlaybookId =
+  | 'htf-bias-daily-dol'
+  | 'opening-range-judas'
   | 'ict-2022-model'
   | 'silver-bullet'
-  | 'breaker-unicorn'
-  | 'judas-venom-mmxm'
-  | 'precision-osok-expansion'
-  | 'risk-prop-journaling';
+  | 'ote-pullback'
+  | 'breaker-ifvg'
+  | 'smt-multi-session'
+  | 'trade-management-partials';
 
 export interface BacktestChapterRef {
   slug: string;
@@ -15,15 +17,27 @@ export interface BacktestChapterRef {
   role: string;
 }
 
+export interface RemedialChapterRef {
+  mistakeTag: string;
+  chapterSlug: string;
+  title: string;
+}
+
 export interface BacktestPlaybookGuide {
   id: BacktestPlaybookId;
   shortLabel: string;
   title: string;
   subtitle: string;
+  chapterSlug: string;
+  defaultKillzone: string;
   defaultTf: NdxTimeframe;
   startMinEt: number;
   storyboardId: StoryboardModelId;
   missionBarText: string;
+  cue: string;
+  checklist: [string, string, string];
+  invalidations: string[];
+  remedialChapters: RemedialChapterRef[];
   mechanism: string;
   entryProtocol: string[];
   riskAndManagement: string[];
@@ -33,257 +47,482 @@ export interface BacktestPlaybookGuide {
 
 export const BACKTEST_PLAYBOOKS: readonly BacktestPlaybookGuide[] = [
   {
+    id: 'htf-bias-daily-dol',
+    shortLabel: 'HTF Bias & DOL',
+    title: 'HTF Bias & Daily Draw on Liquidity',
+    subtitle: 'Anchor intraday direction to prior-day highs/lows and higher-timeframe PD arrays',
+    chapterSlug: 'daily-bias',
+    defaultKillzone: 'NY AM (08:30–11:00 ET)',
+    defaultTf: '15m',
+    startMinEt: 8 * 60 + 25,
+    storyboardId: 'ict-2022',
+    missionBarText:
+      'HTF BIAS & DOL (08:30–11:00 ET) · Check 15m/1h/4h PDH/PDL draw → Wait for displacement in bias direction → Execute with clear invalidation.',
+    cue: 'Daily bias is a conditional directional hypothesis derived from where higher-timeframe liquidity rests (PDH/PDL, weekly highs/lows, or unmitigated 1H/4H imbalances). Instead of forcing trades in both directions, wait for lower-timeframe price action to confirm alignment with the higher-timeframe Draw on Liquidity.',
+    checklist: [
+      'Prior Day High/Low and nearest 1H/4H Draw on Liquidity marked before 08:30 ET.',
+      'Intraday structure aligns with the active HTF bias rather than fading it mid-range.',
+      'Clear invalidation level and >= 1.5R path to the opposing liquidity target exist.',
+    ],
+    invalidations: [
+      'Price sits directly inside equilibrium (45–55% of prior day range) with no sweep.',
+      'Major red-folder news (CPI, NFP, FOMC) is scheduled within the next 15 minutes.',
+      'HTF 1H/4H structure conflicts directly with your intraday entry direction.',
+    ],
+    remedialChapters: [
+      {
+        mistakeTag: 'HTF Conflict / Early Entry',
+        chapterSlug: 'draw-on-liquidity',
+        title: 'Draw on Liquidity: Choosing the Next Target',
+      },
+      {
+        mistakeTag: 'Bias Flip / Overtraded',
+        chapterSlug: 'daily-bias',
+        title: 'Daily Bias: Building a Directional Plan',
+      },
+    ],
+    mechanism:
+      'Higher-timeframe bias frames where liquidity is most likely to draw over the session, while lower-timeframe structure provides the execution trigger. Keeping bias conditional—defining what price action would negate it—prevents stubbornly holding losing trades.',
+    entryProtocol: [
+      'Mark Prior Day High (PDH), Prior Day Low (PDL), and nearest 1H/4H swing liquidity before 08:30 ET.',
+      'Determine whether price is expanding away from a HTF PD array toward external liquidity.',
+      'Drop to 5m/15m and wait for a clean sweep + displacement aligned with your HTF draw.',
+      'Enter on the retracement FVG or Order Block with stop beyond the structural origin.',
+    ],
+    riskAndManagement: [
+      'Keep per-trade risk capped at <= $250 on a $50k evaluation account.',
+      'Scale whole MNQ contracts if 15m structural stop distance exceeds NQ budget.',
+    ],
+    invalidation: [
+      'Price sits directly inside equilibrium (45–55% of prior day range) with no sweep.',
+      'Major red-folder news (CPI, NFP, FOMC) is scheduled within the next 15 minutes.',
+      'HTF 1H/4H structure conflicts directly with your intraday entry direction.',
+    ],
+    chapters: [
+      { slug: 'daily-bias', title: 'Daily Bias: Building a Directional Plan', role: 'Conditional bias rules' },
+      { slug: 'draw-on-liquidity', title: 'Draw on Liquidity: Choosing the Next Target', role: 'ERL/IRL targeting' },
+      { slug: 'htf-liquidity-maps', title: 'Higher-Timeframe Liquidity Maps', role: 'Multi-day liquidity context' },
+    ],
+  },
+  {
+    id: 'opening-range-judas',
+    shortLabel: 'OR & Judas Swing',
+    title: 'Opening Range & Judas Swing',
+    subtitle: 'First-30-minute range and manipulation sweep before the true session expansion',
+    chapterSlug: '0930-am-opening-range-theory',
+    defaultKillzone: 'NY Open (09:30–10:30 ET)',
+    defaultTf: '5m',
+    startMinEt: 9 * 60 + 25,
+    storyboardId: 'judas-swing',
+    missionBarText:
+      'OR & JUDAS SWING (09:30–10:30 ET) · Mark 09:30–10:00 range or Asia H/L → Wait for false-move Judas sweep + MSS → Execute reversal.',
+    cue: 'Around the London or 09:30 ET New York cash open, price often drives sharply in one direction to clear nearby stops (a Judas Swing) before reversing toward the true session draw. Waiting for the opening sweep and a confirming Market Structure Shift separates genuine reversals from catching a falling knife.',
+    checklist: [
+      'Overnight Asia range (20:00–00:00 ET) or 09:30–10:00 Opening Range marked on chart.',
+      'One side of the range is swept into a HTF reference level, followed by an opposing MSS.',
+      'Entry is placed on the post-MSS FVG/OB with stop beyond the Judas sweep extreme.',
+    ],
+    invalidations: [
+      'Price breaks out cleanly from 09:30 ET with continuous displacement and no opposing MSS.',
+      'Both sides of the Opening Range are repeatedly wicked (Seek & Destroy chop).',
+      'Attempting to fade the opening drive before a candle body closes through a short-term swing.',
+    ],
+    remedialChapters: [
+      {
+        mistakeTag: 'Early Entry / Caught Knife',
+        chapterSlug: 'judas-swing',
+        title: 'Judas Swing: The Fake Move Before the Real One',
+      },
+      {
+        mistakeTag: 'Chased Breakout',
+        chapterSlug: '0930-am-opening-range-theory',
+        title: 'ICT Opening Range: 9:30 to 10:00',
+      },
+    ],
+    mechanism:
+      'The Judas Swing describes an engineered liquidity sweep against the intended session direction right after an open. Pairing Opening Range boundaries with a confirmed MSS prevents premature counter-trend entries.',
+    entryProtocol: [
+      'Mark the Asia range (20:00–00:00 ET) or 09:30–10:00 ET Opening Range.',
+      'Wait for one extreme to be swept without sustained continuation.',
+      'Confirm reversal via an energetic opposing Market Structure Shift.',
+      'Enter on the retracement FVG/OB targeting the opposite range extreme.',
+    ],
+    riskAndManagement: [
+      'Never widen your stop beyond the Judas sweep extreme.',
+      'Take partials or move to break-even once price crosses the 50% range midpoint.',
+    ],
+    invalidation: [
+      'Price breaks out cleanly from 09:30 ET with continuous displacement and no opposing MSS.',
+      'Both sides of the Opening Range are repeatedly wicked (Seek & Destroy chop).',
+    ],
+    chapters: [
+      { slug: '0930-am-opening-range-theory', title: 'ICT Opening Range: 9:30 to 10:00', role: 'Opening range mechanics' },
+      { slug: 'judas-swing', title: 'Judas Swing: The Fake Move Before the Real One', role: 'Manipulation sweep rules' },
+      { slug: 'the-ict-venom-model-five-stage-delivery', title: 'Venom Model: Opening Range, Sweep & Two Fangs', role: 'OR sweep delivery' },
+    ],
+  },
+  {
     id: 'ict-2022-model',
     shortLabel: '2022 Model',
-    title: 'ICT 2022 Model (Sweep → MSS → FVG)',
-    subtitle: 'Liquidity purge followed by energetic Market Structure Shift and 3-candle FVG retracement',
+    title: 'ICT 2022 Mentorship Model',
+    subtitle: 'Liquidity sweep followed by energetic Market Structure Shift and 3-candle FVG retracement',
+    chapterSlug: 'ict-charter-model-13-2022-youtube-model',
+    defaultKillzone: 'NY AM (08:30–11:00 ET)',
     defaultTf: '5m',
     startMinEt: 8 * 60 + 25,
     storyboardId: 'ict-2022',
     missionBarText:
-      '2022 MODEL (08:30–11:00 ET) · Press Play ▶ or +1 → Wait for Liquidity Sweep + MSS + FVG → Right-click chart or draw [Alt+L]/[Alt+S] to execute.',
+      '2022 MODEL (08:30–11:00 ET) · Wait for Liquidity Sweep + MSS + FVG → Right-click chart or draw [Alt+L]/[Alt+S] to execute.',
+    cue: 'The 2022 Mentorship Model waits for an external Buyside or Sellside liquidity pool to be swept inside an active Killzone, followed by an energetic displacement leg that closes through an opposing swing (MSS) and leaves a Fair Value Gap. Entry occurs on the retracement into that FVG with invalidation beyond the sweep extreme.',
+    checklist: [
+      'Active Killzone window confirmed (London 02:00–05:00 ET or NY AM 08:30–11:00 ET).',
+      'Clean liquidity sweep of a prior swing high/low followed by a body-close MSS.',
+      'Unmitigated 3-candle FVG in Discount (longs) or Premium (shorts) with >= 2.0R target.',
+    ],
+    invalidations: [
+      'Price reaches the target liquidity pool before returning to fill your FVG limit.',
+      'Slow, overlapping grind through the swing with no displacement Fair Value Gap.',
+      'Scheduled red-folder CPI, NFP, or FOMC release within the entry window.',
+    ],
+    remedialChapters: [
+      {
+        mistakeTag: 'Early Entry / No FVG',
+        chapterSlug: 'fair-value-gaps-fvg-and-consequent-encroachment',
+        title: 'Fair Value Gaps (FVG): Formation, CE and Examples',
+      },
+      {
+        mistakeTag: 'Moved SL / Chased',
+        chapterSlug: 'ict-charter-model-13-2022-youtube-model',
+        title: 'ICT 2022 Model: A Time-Based Entry Framework',
+      },
+    ],
     mechanism:
-      'The ICT 2022 Model pairs higher-timeframe liquidity targeting with lower-timeframe structural confirmation. Rather than predicting a reversal before a sweep occurs, the model waits for an external Buyside or Sellside liquidity pool (session high/low or PDH/PDL) to be pierced inside an active Killzone, followed by an energetic displacement leg that closes through a prior opposing swing (MSS) and leaves an unmitigated Fair Value Gap.',
+      'The ICT 2022 Model pairs higher-timeframe liquidity targeting with lower-timeframe structural confirmation. Rather than predicting a reversal before a sweep occurs, the model waits for a sweep, displacement MSS, and FVG retracement.',
     entryProtocol: [
       'Confirm session timing inside London (02:00–05:00 ET) or NY AM Indices (08:30–11:00 ET).',
-      'Observe a clean liquidity sweep (wick or shallow run) above a prior swing high (for shorts) or below a prior swing low (for longs).',
-      'Wait for an energetic displacement leg to close a candle body through the opposing short-term swing (Market Structure Shift).',
-      'Identify the 3-candle Fair Value Gap created by the displacement leg in Discount (longs) or Premium (shorts).',
-      'Place a limit order at the FVG boundary or 50% Consequent Encroachment with invalidation beyond the sweep extreme.',
-      'Target the opposing external liquidity pool or minimum 2.0R structural objective.',
+      'Observe a clean liquidity sweep above a prior swing high (shorts) or below a prior swing low (longs).',
+      'Wait for displacement to close a candle body through the opposing short-term swing (MSS).',
+      'Enter on the 3-candle FVG boundary or 50% CE with stop beyond the sweep extreme.',
     ],
     riskAndManagement: [
-      'Place the stop loss strictly beyond the sweep swing extreme (or behind the FVG/OB origin) so routine wicks do not stop out the trade.',
-      'Size whole contracts (MNQ $2/pt · $1.20 RT or NQ $20/pt · $4.00 RT) so cash risk + round-turn commission never exceeds your per-trade cap.',
-      'Consider taking a partial or moving the stop to break-even only after price clears the MSS swing or reaches +1.0R.',
-      'Never widen a stop loss or average down once the replay candle closes beyond invalidation.',
+      'Place the stop loss strictly beyond the sweep swing extreme.',
+      'Consider moving to break-even only after price clears the MSS swing or reaches +1.0R.',
     ],
     invalidation: [
-      'If price reaches the target liquidity pool before returning to your FVG, cancel the unfilled limit order—do not chase.',
-      'A slow, overlapping grind through the opposing swing without an FVG does not qualify as displacement.',
-      'Stand aside during scheduled red-folder CPI, NFP, or FOMC releases when spreads and slippage expand.',
+      'Price reaches the target liquidity pool before returning to fill your FVG limit.',
+      'Slow, overlapping grind through the swing with no displacement Fair Value Gap.',
     ],
     chapters: [
       { slug: 'ict-charter-model-13-2022-youtube-model', title: 'ICT 2022 Model: A Time-Based Entry Framework', role: 'Core 2022 sequence' },
-      { slug: 'entry-model-anatomy', title: 'What Is an Entry Model? Anatomy of a Setup', role: 'Context, trigger & invalidation' },
-      { slug: 'market-structure-shift-mss-verified-directional-shift', title: 'Market Structure Shift: Context and Rules', role: 'Displacement MSS verification' },
-      { slug: 'fair-value-gaps-fvg-and-consequent-encroachment', title: 'Fair Value Gaps (FVG): Formation, CE and Examples', role: 'FVG & 50% CE entry mechanics' },
-      { slug: 'liquidity-sweep-vs-stop-hunt', title: 'Liquidity Sweep or Stop Hunt? What You Can Observe', role: 'Sweep vs. breakout distinction' },
+      { slug: 'fair-value-gaps-fvg-and-consequent-encroachment', title: 'Fair Value Gaps (FVG): Formation, CE and Examples', role: 'FVG & 50% CE mechanics' },
+      { slug: 'market-structure-shift-mss-verified-directional-shift', title: 'Market Structure Shift: Context and Rules', role: 'MSS verification' },
     ],
   },
   {
     id: 'silver-bullet',
     shortLabel: 'Silver Bullet',
-    title: 'Silver Bullet Execution (10:00–11:00 & 14:00–15:00 ET)',
-    subtitle: 'Time-windowed 1-hour algorithmic FVG entries aligned with the nearest liquidity draw',
+    title: 'ICT Silver Bullet (10:00–11:00 ET)',
+    subtitle: 'Time-windowed 60-minute FVG entries aligned with the nearest morning liquidity draw',
+    chapterSlug: 'silver-bullet-model',
+    defaultKillzone: 'Silver Bullet (10:00–11:00 ET)',
     defaultTf: '1m',
     startMinEt: 9 * 60 + 55,
     storyboardId: 'silver-bullet',
     missionBarText:
-      'SILVER BULLET (10:00–11:00 ET) · Press Play ▶ or +1 → Wait for 9 AM H/L sweep + FVG → Right-click chart or draw [Alt+L]/[Alt+S] to execute.',
+      'SILVER BULLET (10:00–11:00 ET) · Wait for 10:00 ET boundary + nearby sweep + clean FVG → Execute toward nearest liquidity draw.',
+    cue: 'The Silver Bullet restricts execution to specific 60-minute New York windows—most commonly 10:00–11:00 ET (AM) and 14:00–15:00 ET (PM). After the 09:30 ET open clears initial liquidity, the first clean displacement FVG inside the hour offers a structured entry toward the nearest opposing liquidity pool.',
+    checklist: [
+      'Clock is strictly inside 10:00–11:00 ET (AM) or 14:00–15:00 ET (PM) window.',
+      'Nearby pre-market or 09:30–10:00 OR high/low has been swept.',
+      'First clean 1m/5m FVG inside the hour points toward an unobstructed 2.0R liquidity draw.',
+    ],
+    invalidations: [
+      'No clean Fair Value Gap forms inside the 60-minute Silver Bullet window.',
+      'Morning expansion prior to 10:00 ET already exhausted the daily range.',
+      'Candle body closes completely through the entry FVG before fill.',
+    ],
+    remedialChapters: [
+      {
+        mistakeTag: 'Early Entry / Outside Window',
+        chapterSlug: 'intraday-macro-windows',
+        title: 'Intraday Macros: Short Time Windows Inside Sessions',
+      },
+      {
+        mistakeTag: 'Overtraded',
+        chapterSlug: 'silver-bullet-model',
+        title: 'ICT Silver Bullet: Time-Windowed FVG Entries',
+      },
+    ],
     mechanism:
-      'The Silver Bullet is a strict time-windowed execution framework operating during three 60-minute New York windows: London (03:00–04:00 ET), NY AM (10:00–11:00 ET), and NY PM (14:00–15:00 ET). Because the 09:30 ET cash open frequently sweeps pre-market or Opening Range liquidity first, the 10:00–11:00 ET window captures the cleaner secondary displacement leg and FVG delivery toward the morning draw on liquidity.',
+      'Because the 09:30 ET cash open frequently sweeps pre-market or Opening Range liquidity first, the 10:00–11:00 ET window captures the cleaner secondary displacement leg and FVG delivery toward the morning draw on liquidity.',
     entryProtocol: [
       'Wait for the 10:00 ET (AM) or 14:00 ET (PM) clock boundary before looking for an entry.',
-      'Verify that a nearby liquidity pool (09:30–10:00 OR high/low, pre-market extreme, or session swing) was recently swept.',
-      'Mark the first clean 3-candle Fair Value Gap printed inside the 60-minute Silver Bullet window in the direction of the draw.',
-      'Enter on a retracement into the FVG boundary or 50% CE with the stop beyond the displacement origin.',
-      'Target the opposing internal/external liquidity pool or 2.0R objective, closing or managing risk before the window ends.',
+      'Verify a nearby liquidity pool (09:30–10:00 OR or session swing) was recently swept.',
+      'Mark the first clean 3-candle FVG printed inside the window and enter on retracement.',
+      'Target the opposing liquidity pool or 2.0R before NY Lunch (12:00 ET).',
     ],
     riskAndManagement: [
-      'Cap risk per Silver Bullet attempt and limit frequency to 1–2 high-quality setups per window.',
-      'Subtract round-turn fees ($1.20/contract MNQ, $4.00/contract NQ) from realized P&L when evaluating tight 1m/5m stops.',
-      'If an entry fills late in the hour without momentum, manage risk tightly rather than holding into NY Lunch (12:00–13:30 ET).',
+      'Limit frequency to 1–2 high-quality setups per 60-minute window.',
+      'Account for round-turn fees ($1.24 MNQ, $4.50 NQ) and 1-tick slippage on tight 1m stops.',
     ],
     invalidation: [
-      'Do not force a trade if no clean FVG forms inside the 60-minute window.',
-      'Skip the 10:00–11:00 ET window if morning range expansion has already exhausted the daily average range.',
-      'A candle body close completely through the entry FVG invalidates the setup.',
+      'No clean Fair Value Gap forms inside the 60-minute Silver Bullet window.',
+      'Morning expansion prior to 10:00 ET already exhausted the daily range.',
     ],
     chapters: [
       { slug: 'silver-bullet-model', title: 'ICT Silver Bullet: Time-Windowed FVG Entries', role: '60-minute window rules' },
-      { slug: 'the-1st-presented-fvg-the-0931-rule', title: 'ICT First Presented FVG and First-Hour Range', role: 'Post-open FVG context' },
-      { slug: 'ict-charter-model-1-intraday-scalping', title: 'Intraday Scalping: Session Frameworks', role: 'Intraday targeting & limits' },
-      { slug: 'nq-es-session-playbook', title: 'Index Futures: NQ and ES Session Playbook', role: 'Index futures execution nuances' },
+      { slug: 'intraday-macro-windows', title: 'Intraday Macros: Short Time Windows Inside Sessions', role: 'Time-window precision' },
     ],
   },
   {
-    id: 'breaker-unicorn',
-    shortLabel: 'Breaker & Unicorn',
-    title: 'Breaker Block & Unicorn Model',
-    subtitle: 'Failed Order Blocks that invert role, reinforced by overlapping Fair Value Gaps',
+    id: 'ote-pullback',
+    shortLabel: 'OTE Pullback',
+    title: 'OTE Pullback Continuation',
+    subtitle: 'Optimal Trade Entry (61.8%–79% Fibonacci retracement) inside a verified dealing range',
+    chapterSlug: 'optimal-trade-entry-ote',
+    defaultKillzone: 'NY AM (08:30–11:00 ET)',
+    defaultTf: '5m',
+    startMinEt: 8 * 60 + 25,
+    storyboardId: 'ote-continuation',
+    missionBarText:
+      'OTE PULLBACK (08:30–11:00 ET) · Confirm BOS + Dealing Range → Pull Fib [Alt+F] → Enter 61.8%–79% (70.5% sweet spot) with stop below origin.',
+    cue: 'Optimal Trade Entry (OTE) targets continuation pullbacks into the 61.8%–79% Fibonacci zone (70.5% midpoint) of a confirmed impulse leg. Anchoring the Fibonacci tool strictly to a verified Break of Structure dealing range ensures you enter in Discount for longs or Premium for shorts rather than chasing extended candles.',
+    checklist: [
+      'Clear Break of Structure (BOS) impulse leg identified with an unbroken origin.',
+      'Entry limit sits inside the 61.8%–79% OTE pocket (Discount for longs, Premium for shorts).',
+      'Stop is placed beyond the 100% swing origin with target at -0.27 or opposing liquidity.',
+    ],
+    invalidations: [
+      'Price closes cleanly beyond the 100% swing origin, breaking the dealing range.',
+      'Pullback stalls shallowly above 50% equilibrium without reaching OTE (do not chase).',
+      'Impulse leg occurred during low-volume NY Lunch consolidation (12:00–13:30 ET).',
+    ],
+    remedialChapters: [
+      {
+        mistakeTag: 'Chased / Wrong Zone',
+        chapterSlug: 'dealing-range-marking',
+        title: 'Dealing Ranges: Marking the Range That Matters',
+      },
+      {
+        mistakeTag: 'Early Entry',
+        chapterSlug: 'optimal-trade-entry-ote',
+        title: 'Optimal Trade Entry (OTE): Fib Zones Inside a Range',
+      },
+    ],
+    mechanism:
+      'OTE combines Premium/Discount pricing with Fibonacci retracement confluence (62%, 70.5%, 79%) inside an established trend leg, offering favorable risk-to-reward when paired with an overlapping FVG or Order Block.',
+    entryProtocol: [
+      'Confirm directional trend continuation via a clean Break of Structure.',
+      'Anchor Fibonacci from swing low to swing high (bullish) or swing high to swing low (bearish).',
+      'Place limit entry at 70.5% (or FVG/OB inside 61.8%–79%) with stop beyond the 100% origin.',
+    ],
+    riskAndManagement: [
+      'Size contracts based on exact distance from 70.5% entry to 100% origin.',
+      'Scale out at 0% swing extreme (first target) and trail remainder to -0.27 / opposing ERL.',
+    ],
+    invalidation: [
+      'Price closes cleanly beyond the 100% swing origin, breaking the dealing range.',
+      'Pullback stalls shallowly above 50% equilibrium without reaching OTE.',
+    ],
+    chapters: [
+      { slug: 'optimal-trade-entry-ote', title: 'Optimal Trade Entry (OTE): Fib Zones Inside a Range', role: 'OTE 62/70.5/79 rules' },
+      { slug: 'dealing-range-marking', title: 'Dealing Ranges: Marking the Range That Matters', role: 'Range & EQ anchoring' },
+    ],
+  },
+  {
+    id: 'breaker-ifvg',
+    shortLabel: 'Breaker & IFVG',
+    title: 'Breaker & IFVG Reversal',
+    subtitle: 'Failed Order Blocks and inverted Fair Value Gaps that flip polarity on decisive body close',
+    chapterSlug: 'breaker-blocks-trading-failed-order-blocks',
+    defaultKillzone: 'NY AM (08:30–11:00 ET)',
     defaultTf: '5m',
     startMinEt: 8 * 60 + 25,
     storyboardId: 'unicorn',
     missionBarText:
-      'BREAKER & UNICORN (08:30–11:00 ET) · Press Play ▶ or +1 → Wait for failed OB + overlapping FVG → Right-click chart or draw [Alt+L]/[Alt+S] to execute.',
+      'BREAKER & IFVG (08:30–11:00 ET) · Wait for failed OB or inverted FVG body close → Enter retest of flipped zone.',
+    cue: 'When a supporting Order Block or Fair Value Gap fails and candle bodies close decisively through it, that zone flips polarity into a Breaker Block or Inverse FVG (IFVG). Retests of the flipped zone—especially when a Breaker overlaps an FVG—provide structured reversal entries with tight invalidation.',
+    checklist: [
+      'Prior liquidity sweep occurred before the opposing Order Block or FVG failed.',
+      'Candle body closed cleanly beyond the outer boundary (not a wick-only pierce).',
+      'Retest entry sits at the Breaker / IFVG boundary with stop beyond the breaker swing.',
+    ],
+    invalidations: [
+      'Wick-only pierce of the Order Block or FVG that closes back inside the original zone.',
+      'Price closes back through the entire Breaker/IFVG body after your entry.',
+      'Setup forms in the wrong half of the Dealing Range (buying Premium / selling Discount).',
+    ],
+    remedialChapters: [
+      {
+        mistakeTag: 'Early Entry / Wick Fakeout',
+        chapterSlug: 'inverse-fair-value-gaps-ifvg-role-reversal-imbalances',
+        title: 'Inverse Fair Value Gaps: Role Reversal',
+      },
+      {
+        mistakeTag: 'Moved SL',
+        chapterSlug: 'breaker-blocks-trading-failed-order-blocks',
+        title: 'Breaker Blocks: Trading Failed Order Blocks',
+      },
+    ],
     mechanism:
-      'When an Order Block fails to hold price and is decisively closed through by an opposing displacement leg, it flips polarity into a Breaker Block—turning trapped buyers into overhead supply or trapped sellers into underlying support. When a Fair Value Gap overlaps directly with that failed Order Block (the Unicorn Model), the confluence zone provides a high-clarity reference for retest execution.',
+      'Failed PD arrays reveal trapped positioning: when buyers at a bullish OB or sellers at a bearish FVG are forced offside by a displacement close, their exit orders turn the failed level into resistance or support on retest.',
     entryProtocol: [
-      'Identify a swing high/low liquidity sweep followed by a sharp reversal that breaks through the prior opposing Order Block.',
-      'Confirm that candle bodies close cleanly beyond the failed Order Block rather than merely wicking through it.',
-      'Check for an overlapping Fair Value Gap (Unicorn) or Inverse FVG sitting across the Breaker Block range.',
-      'Place the entry at the Breaker Block / overlapping FVG boundary when price retests the zone.',
-      'Set the stop loss beyond the Breaker swing extreme and target opposing HTF liquidity.',
+      'Identify a sweep followed by a sharp reversal that closes through a prior opposing OB or FVG.',
+      'Confirm body-close inversion rather than a temporary wick.',
+      'Enter on the first retest of the Breaker/IFVG zone with stop beyond the swing extreme.',
     ],
     riskAndManagement: [
-      'Use the outer wick of the Breaker Block (or the swing high/low that created it) as structural invalidation.',
-      'Scale whole contracts strictly by stop distance in points so wider Breaker ranges never inflate dollar risk.',
-      'Monitor the first retest; repeated taps into the same Breaker weaken its structural edge.',
+      'Use the outer wick of the Breaker Block as hard invalidation.',
+      'Avoid trading second or third retests once the flipped zone has already reacted.',
     ],
     invalidation: [
-      'A wick-only pierce of an Order Block that closes back inside is not a confirmed Breaker.',
-      'If price closes back through the entire Breaker Block body after your entry, exit immediately.',
-      'Avoid trading Breakers located in the wrong half of the Dealing Range (buying in Premium or selling in Discount).',
+      'Wick-only pierce of the Order Block or FVG that closes back inside the original zone.',
+      'Price closes back through the entire Breaker/IFVG body after your entry.',
     ],
     chapters: [
-      { slug: 'unicorn-model', title: 'Unicorn Model: Breaker and FVG Overlap', role: 'Breaker + FVG confluence' },
       { slug: 'breaker-blocks-trading-failed-order-blocks', title: 'Breaker Blocks: Trading Failed Order Blocks', role: 'Failed-OB role reversal' },
-      { slug: 'order-blocks-ob-and-mitigation', title: 'Order Blocks: Selection, Boundaries & Mitigation', role: 'Parent OB identification' },
-      { slug: 'inverse-fair-value-gaps-ifvg-role-reversal-imbalances', title: 'Inverse Fair Value Gaps: Role Reversal', role: 'IFVG inversion confirmation' },
-      { slug: 'mitigation-and-rejection-blocks', title: 'Mitigation Blocks and Rejection Blocks', role: 'Mitigation vs. Breaker contrast' },
+      { slug: 'inverse-fair-value-gaps-ifvg-role-reversal-imbalances', title: 'Inverse Fair Value Gaps: Role Reversal', role: 'IFVG inversion rules' },
+      { slug: 'unicorn-model', title: 'Unicorn Model: Breaker and FVG Overlap', role: 'Confluence setup' },
     ],
   },
   {
-    id: 'judas-venom-mmxm',
-    shortLabel: 'Judas & MMXM',
-    title: 'Judas Swing, Venom & Market Maker Models',
-    subtitle: 'Two-sided liquidity purges, Opening Range sweeps, and full MMBM/MMSM curves',
+    id: 'smt-multi-session',
+    shortLabel: 'SMT & Session Sweep',
+    title: 'SMT & Multi-Session Sweep',
+    subtitle: 'Cross-session liquidity sweeps (Asia/London) paired with NQ/ES divergence confirmation',
+    chapterSlug: 'smt-divergence-mechanics',
+    defaultKillzone: 'London / NY AM',
     defaultTf: '5m',
     startMinEt: 8 * 60 + 25,
     storyboardId: 'judas-swing',
     missionBarText:
-      'JUDAS & MMXM (08:30–11:00 ET) · Press Play ▶ or +1 → Wait for Asia/OR sweep + MSS reversal → Right-click chart or draw [Alt+L]/[Alt+S] to execute.',
+      'SMT & SESSION SWEEP · Check Asia/London highs & lows → Confirm sweep + MSS reversal → Target opposing session pool.',
+    cue: 'Multi-session setups track how Asia (20:00–00:00 ET) and London (02:00–05:00 ET) highs and lows act as resting liquidity for the New York open. When one correlated index sweeps a session extreme while the other fails to confirm (SMT divergence) and prints an MSS, reversal probability increases.',
+    checklist: [
+      'Asia High/Low and London High/Low marked cleanly before New York AM.',
+      'Session extreme swept into a HTF level with a confirmed MSS reversal.',
+      'Target set at the opposing un-swept session extreme or >= 2.0R.',
+    ],
+    invalidations: [
+      'Both Asia High and Asia Low were already swept prior to 08:30 ET (choppy Seek & Destroy).',
+      'No MSS follows the session sweep—price continues trending in the breakout direction.',
+      'Entering solely on divergence without waiting for price structure confirmation.',
+    ],
+    remedialChapters: [
+      {
+        mistakeTag: 'Chased / Wrong Session',
+        chapterSlug: 'asian-range-london-open',
+        title: 'The Asian Range and the London Open',
+      },
+      {
+        mistakeTag: 'Early Entry',
+        chapterSlug: 'smt-divergence-mechanics',
+        title: 'SMT Divergence: Bullish, Bearish, NQ and ES',
+      },
+    ],
     mechanism:
-      'Market Maker Buy and Sell Models (MMBM / MMSM) describe complete price curves from initial consolidation through a stop-run manipulation leg (Judas Swing or Venom sweep) into Smart Money Reversal, followed by low-risk re-accumulation/re-distribution toward the original consolidation high/low. Double-purge and Turtle Soup setups capture failed breakouts where both sides of a short-term range are cleared before expansion.',
+      'Session highs and lows concentrate stop orders from overnight participants. Sweeping one side during London or NY AM into a HTF PD array—especially alongside SMT divergence—sets up a clean rotation toward the opposite session extreme.',
     entryProtocol: [
-      'Mark the overnight consolidation (Asia 20:00–00:00 ET) or pre-market Opening Range before the London/NY open.',
-      'Wait for the Judas Swing or Venom sweep to purge one side of the range into a higher-timeframe PD array.',
-      'Confirm the Smart Money Reversal via a strong MSS body close and FVG displacement.',
-      'Enter on the first re-accumulation/re-distribution FVG or Order Block along the curve.',
-      'Target the original consolidation extreme (external liquidity) or -2.0× / -2.5× SD projection.',
+      'Mark Asia (20:00–00:00 ET) and London (02:00–05:00 ET) session highs and lows.',
+      'Wait for NY AM to sweep one session extreme and reject with a body-close MSS.',
+      'Enter on the retracement FVG/OB targeting the opposing session extreme.',
     ],
     riskAndManagement: [
-      'Keep initial size conservative on counter-trend reversal legs until the MSS is fully confirmed.',
-      'Trail stops behind successive structural swing lows (in MMBM) or swing highs (in MMSM) as distribution unfolds.',
-      'Protect evaluation Trailing Max Loss Limit (MLL) by locking +1R partials at the first opposing liquidity pool.',
+      'Reduce size or stand aside if both sides of Asia/London are already cleared.',
+      'Protect evaluation MLL by taking a partial at 1.0R or opposing internal swing.',
     ],
     invalidation: [
-      'Do not fade a range breakout if displacement continues cleanly without an opposing MSS.',
-      'In Sick Sister / Seek & Destroy conditions where both highs and lows are repeatedly swept, reduce target expectations or stand aside.',
-      'Never assume a Judas Swing solely from a clock time without a confirmed structural shift.',
+      'Both Asia High and Asia Low were already swept prior to 08:30 ET.',
+      'No MSS follows the session sweep—price continues trending in the breakout direction.',
     ],
     chapters: [
-      { slug: 'judas-swing', title: 'Judas Swing: The Fake Move Before the Real One', role: 'Session manipulation leg' },
-      { slug: 'the-ict-venom-model-five-stage-delivery', title: 'Venom Model: Opening Range, Sweep & Two Fangs', role: 'Five-stage OR delivery' },
-      { slug: 'ict-charter-models-6-and-7-universal-models', title: 'Market Maker Models: MMBM and MMSM', role: 'Full curve anatomy' },
-      { slug: 'ict-liquidity-turtle-soup-rejection-blocks', title: 'Turtle Soup: Failed Breakouts and Rejections', role: 'Sweep reversal mechanics' },
-      { slug: 'sick-sister-strategy-and-double-purge-framework', title: 'Sick Sister: Market Selection and Two-Sided Sweeps', role: 'Double-purge filtering' },
+      { slug: 'smt-divergence-mechanics', title: 'SMT Divergence: Bullish, Bearish, NQ and ES', role: 'Correlated divergence' },
+      { slug: 'asian-range-london-open', title: 'The Asian Range and the London Open', role: 'Session sweep mechanics' },
     ],
   },
   {
-    id: 'precision-osok-expansion',
-    shortLabel: 'OSOK & Expansion',
-    title: 'Precision Entries, OSOK & Range Expansion',
-    subtitle: 'One Shot One Kill weekly swings, Balanced Price Ranges, and advanced PD arrays',
-    defaultTf: '15m',
-    startMinEt: 8 * 60,
-    storyboardId: 'ote-continuation',
-    missionBarText:
-      'OSOK & EXPANSION (15m · 08:00 ET) · Press Play ▶ or +1 → Wait for HTF liquidity sweep + BPR/FVG → Right-click chart or draw [Alt+L]/[Alt+S] to execute.',
-    mechanism:
-      'Higher-objective frameworks such as One Shot One Kill (OSOK), Weekly Range Expansion, and Balanced Price Range (BPR) / Suspension Block setups focus on fewer, higher-conviction trades aligned with the weekly profile. Instead of scalping every 1m fluctuation, the trader waits for a weekly or multi-day liquidity pool to be swept and enters at overlapping imbalances (BPR, RDRB, Suspension Blocks) to ride a larger expansion leg.',
-    entryProtocol: [
-      'Establish the weekly Draw on Liquidity and identify whether Monday–Wednesday has formed a classic weekly pivot.',
-      'Wait for price to purge an external weekly/daily high or low into a 1H/4H PD array.',
-      'Refine the entry on 15m/5m using a Balanced Price Range (overlapping opposite FVGs) or Suspension Block.',
-      'Use wider structural stops anchored behind the weekly/daily swing invalidation point.',
-      'Hold for multi-session expansion targets rather than exiting prematurely at minor 1m swings.',
-    ],
-    riskAndManagement: [
-      'Switch from NQ to MNQ when wider 30–60 point structural stops are required so dollar risk remains constant.',
-      'Avoid over-leveraging swing positions across overnight settlements or major FOMC/CPI announcements.',
-      'Journal every partial and trailing-stop decision separately from the original entry thesis.',
-    ],
-    invalidation: [
-      'If the weekly expansion leg stalls mid-week and closes back inside the prior range, exit or flatten before Thursday/Friday.',
-      'Do not force an OSOK swing trade during tight summer/holiday consolidations.',
-      'Repeated mitigation of a BPR or Suspension Block signals absorption rather than clean expansion.',
-    ],
-    chapters: [
-      { slug: 'ict-charter-models-8-and-9-precision-and-osok', title: 'Precision Entries and One Shot One Kill', role: 'OSOK weekly framework' },
-      { slug: 'ict-charter-model-2-weekly-range-expansion', title: 'Weekly Range: Expansion and Reversal Studies', role: 'Weekly expansion profiles' },
-      { slug: 'ict-charter-model-3-swing-trading-cot', title: 'Swing and Position Trading: Study Frameworks', role: 'Multi-day swing context' },
-      { slug: 'core-content-month-9-consolidations-and-bread-and-butter', title: 'Bread-and-Butter Setups: Ranges & Consolidations', role: 'Consolidation breakouts' },
-      { slug: 'ict-2026-enigma-reaper-reflection-fvg', title: 'Enigma, Reaper and Reflection FVG Studies', role: 'Advanced FVG variations' },
-      { slug: 'ict-2026-obsidian-model', title: 'Obsidian Model: Context and Anchors', role: 'Context-anchored execution' },
-      { slug: 'reaper-ifvg-and-suspension-block-advancements', title: 'Suspension Blocks and Reaper FVG', role: 'Suspension block mechanics' },
-      { slug: 'rdrb-balanced-price-range-and-enigma-fvg', title: 'Balanced Price Range (BPR), RDRB & Enigma FVG', role: 'BPR & revisit rules' },
-    ],
-  },
-  {
-    id: 'risk-prop-journaling',
-    shortLabel: 'Prop Risk & Log',
-    title: 'Prop-Firm Risk, Trade Management & Journaling',
-    subtitle: 'Evaluation drawdown survival (MLL), fee-aware sizing, psychology, and replay review',
+    id: 'trade-management-partials',
+    shortLabel: 'Trade Mgmt & Partials',
+    title: 'Trade Management & Partials',
+    subtitle: 'Rule-based stop placement, 50% partials at +1.0R, break-even timing, and drawdown math',
+    chapterSlug: 'trade-management',
+    defaultKillzone: 'NY AM (08:30–11:00 ET)',
     defaultTf: '5m',
     startMinEt: 8 * 60 + 25,
     storyboardId: 'ict-2022',
     missionBarText:
-      'PROP RISK & LOG ($50k MLL) · Check risk cap ($250) → Press Play ▶ or +1 → Execute A+ setup with [Alt+L]/[Alt+S] & tag in Journal.',
+      'TRADE MGMT & PARTIALS ($50k MLL) · Size <= $250 risk → Execute A+ setup → Take 50% partial at +1R & move SL to BE.',
+    cue: 'Consistent expectancy comes from protecting downside first and managing open risk mechanically rather than moving stops emotionally. Taking a 50% partial at +1.0R and moving the remaining stop to break-even only after structural confirmation prevents winning trades from turning into full losses.',
+    checklist: [
+      'Position sized in whole MNQ/NQ contracts so stop + commission <= $250 risk cap.',
+      'Pre-defined partial (+1.0R) and final target (>= 2.0R) set before entry.',
+      'Written rule to never widen the stop loss or average down once filled.',
+    ],
+    invalidations: [
+      'Moving a stop loss further away after entry to avoid taking a planned 1R loss.',
+      'Moving stop to break-even prematurely before price clears a structural swing.',
+      'Taking a revenge trade immediately after a full-R stop-out.',
+    ],
+    remedialChapters: [
+      {
+        mistakeTag: 'Moved SL',
+        chapterSlug: 'stop-placement-invalidation',
+        title: 'Stop Placement and Trade Invalidation',
+      },
+      {
+        mistakeTag: 'Overtraded / Low R',
+        chapterSlug: 'risk-reward-expectancy',
+        title: 'Risk-to-Reward and Expectancy: The Math of a Setup',
+      },
+    ],
     mechanism:
-      'Passing and keeping a prop-firm evaluation depends more on drawdown math and behavioral discipline than on entry accuracy. A $50,000 evaluation with a $2,000 trailing Max Loss Limit (MLL) fails if a trader risks $500–$1,000 per trade and hits a routine 3-loss streak. Keeping risk per trade at 0.5%–1.0% ($250–$500 max, or $100–$250 conservatively), deducting round-turn fees, and logging every decision in a structured journal builds verifiable expectancy.',
+      'A $50,000 evaluation with a $2,000 trailing Max Loss Limit survives routine losing streaks only when per-trade risk is capped (<= $250), commissions/slippage are deducted, and partials/BE rules are applied consistently.',
     entryProtocol: [
-      'Define your maximum daily loss and per-trade risk budget before stepping the first replay bar.',
-      'Verify market conditions and economic calendar (no-trade rules around CPI/NFP/FOMC) before looking for a setup.',
-      'Execute only setups that match your single written playbook; skip ambiguous or late entries.',
-      'Use the chart bracket tool (Long/Short Position) to verify Risk:Reward >= 1.5R before clicking Execute.',
-      'Review every closed trade in the Execution Log—recording rule adherence separately from P&L outcome.',
+      'Set Risk ($), Stop (pts), and Target (R) before stepping the replay bar.',
+      'Verify whole-contract sizing keeps cash risk + round-turn commission within cap.',
+      'Execute only after checking all 3 Pre-Trade Checklist items.',
+      'Take 50% partial at +1.0R and move stop to entry; let runner target >= 2.0R.',
     ],
     riskAndManagement: [
-      'Protect the $48,000 MLL floor on a $50,000 account by capping per-trade risk at <= $250 (12.5% of total drawdown buffer).',
-      'Always use whole-contract MNQ sizing when NQ would exceed your dollar risk cap.',
-      'Stop trading for the session after 2 consecutive full-R losses to prevent tilt and revenge trading.',
+      'Never widen a stop loss or add contracts to a losing position.',
+      'Stop trading for the session after 2 consecutive full-R losses.',
     ],
     invalidation: [
-      'Moving a stop loss further away after entry invalidates the experiment and breaks prop-firm risk rules.',
-      'A profitable trade taken outside your written playbook rules is a process failure, not a repeatable edge.',
-      'Never trade when fatigued, tilted, or trying to recover a prior session loss.',
+      'Moving a stop loss further away after entry to avoid taking a planned 1R loss.',
+      'Taking a revenge trade immediately after a full-R stop-out.',
     ],
     chapters: [
-      { slug: 'risk-management-basics', title: 'Risk Management: Risk per Trade, Size and Drawdown', role: 'Position sizing & drawdown math' },
-      { slug: 'risk-reward-expectancy', title: 'Risk-to-Reward and Expectancy: The Math of a Setup', role: 'Expectancy & profit factor' },
-      { slug: 'stop-placement-invalidation', title: 'Stop Placement and Trade Invalidation', role: 'Mechanical stop discipline' },
-      { slug: 'trade-management', title: 'Trade Management: Partials, Break-Even, Trailing', role: 'Active trade management' },
-      { slug: 'core-content-month-1-elements-of-trade-setup', title: 'Market Conditions: When Not to Trade', role: 'No-trade condition filter' },
-      { slug: 'ict-news-volatility-no-trade-framework', title: 'News Trading: CPI, NFP, FOMC and Volatility', role: 'News risk & standing aside' },
-      { slug: 'trading-psychology', title: 'Trading Psychology: Fear, Greed and FOMO', role: 'Emotional bias control' },
-      { slug: 'patience-discipline-rules', title: 'Patience, Discipline and Written Rules', role: 'Rule-based patience' },
-      { slug: 'building-a-trading-plan', title: 'Building a Trading Plan', role: 'Written playbook structure' },
-      { slug: 'ict-replay-journaling-one-model-study', title: 'Trade Journaling: Replay and One-Model Review', role: 'One-model replay logging' },
-      { slug: 'ict-2026-backtesting-journaling-trade-management', title: 'Backtesting: Samples, Hindsight and Management', role: 'Avoiding hindsight bias' },
-      { slug: '2026-onboarding-from-vision-to-execution', title: 'Beginner Study Plan: A Trading Roadmap', role: 'Structured progression' },
+      { slug: 'trade-management', title: 'Trade Management: Partials, Break-Even, Trailing', role: 'Partials & BE rules' },
+      { slug: 'stop-placement-invalidation', title: 'Stop Placement and Trade Invalidation', role: 'Mechanical invalidation' },
+      { slug: 'risk-reward-expectancy', title: 'Risk-to-Reward and Expectancy: The Math of a Setup', role: 'Expectancy math' },
     ],
   },
 ] as const;
 
 const SLUG_MAP: Record<string, BacktestPlaybookId> = {
+  'htf-bias-daily-dol': 'htf-bias-daily-dol',
+  'daily-bias': 'htf-bias-daily-dol',
+  'opening-range-judas': 'opening-range-judas',
+  'judas-venom-mmxm': 'opening-range-judas',
+  'london-judas-swing': 'opening-range-judas',
   'ict-2022-model': 'ict-2022-model',
   '2022-mentorship-model': 'ict-2022-model',
   'silver-bullet': 'silver-bullet',
   'silver-bullet-short': 'silver-bullet',
   'charter-model-1': 'silver-bullet',
-  'breaker-unicorn': 'breaker-unicorn',
-  'breaker-reversal': 'breaker-unicorn',
-  'failed-ob-breaker': 'breaker-unicorn',
-  'judas-venom-mmxm': 'judas-venom-mmxm',
-  'london-judas-swing': 'judas-venom-mmxm',
-  'precision-osok-expansion': 'precision-osok-expansion',
-  'charter-model-8': 'precision-osok-expansion',
-  'charter-model-9': 'precision-osok-expansion',
-  'ote-expansion-long': 'precision-osok-expansion',
-  'risk-prop-journaling': 'risk-prop-journaling',
-  'news-driver-reversal': 'risk-prop-journaling',
+  'ote-pullback': 'ote-pullback',
+  'precision-osok-expansion': 'ote-pullback',
+  'charter-model-8': 'ote-pullback',
+  'charter-model-9': 'ote-pullback',
+  'ote-expansion-long': 'ote-pullback',
+  'breaker-ifvg': 'breaker-ifvg',
+  'breaker-unicorn': 'breaker-ifvg',
+  'breaker-reversal': 'breaker-ifvg',
+  'failed-ob-breaker': 'breaker-ifvg',
+  'smt-multi-session': 'smt-multi-session',
+  'trade-management-partials': 'trade-management-partials',
+  'risk-prop-journaling': 'trade-management-partials',
+  'news-driver-reversal': 'trade-management-partials',
 };
 
 export function resolvePlaybookId(slug?: string): BacktestPlaybookId {

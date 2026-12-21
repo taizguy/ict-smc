@@ -208,6 +208,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   focusEpoch,
   recommendedTool,
   symbolLabel = 'NQ=F',
+  blindMode = false,
   drillMode = false,
   drillCompleted = false,
 }) => {
@@ -383,6 +384,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
       onCandleClick: (payload) => setClickedCandle(payload),
     });
     engine.setSymbolLabel(symbolLabel);
+    engine.setBlindMode(blindMode);
     engine.setDrillMode(drillMode);
     engine.setTool('cursor');
     engineRef.current = engine;
@@ -416,6 +418,10 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   useEffect(() => {
     engineRef.current?.setSymbolLabel(symbolLabel);
   }, [symbolLabel]);
+
+  useEffect(() => {
+    engineRef.current?.setBlindMode(blindMode);
+  }, [blindMode]);
 
   useEffect(() => {
     engineRef.current?.setDrillMode(drillMode);
@@ -1245,7 +1251,11 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
             type="button"
             data-popover-trigger="true"
             className="studio-btn studio-num"
-            onClick={(e) => toggleMenu('date', e.currentTarget)}
+            disabled={blindMode}
+            title={blindMode ? 'Date picker hidden in Blind Mode' : 'Select session date'}
+            onClick={(e) => {
+              if (!blindMode) toggleMenu('date', e.currentTarget);
+            }}
           >
             <Calendar size={13} />
             {sessionDate || 'Select Session'}

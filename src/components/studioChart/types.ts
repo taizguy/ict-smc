@@ -241,6 +241,7 @@ export interface AlltraChartShellProps {
   focusEpoch?: { epoch: number; endEpoch?: number; nonce: number } | null;
   recommendedTool?: DrawingToolId;
   symbolLabel?: string;
+  blindMode?: boolean;
   drillMode?: boolean;
   drillCompleted?: boolean;
 }

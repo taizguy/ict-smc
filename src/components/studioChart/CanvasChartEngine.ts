@@ -124,6 +124,7 @@ export class CanvasChartEngine {
 
   // Interaction state
   private symbolLabel = 'NQ=F';
+  private blindMode = false;
   private drillMode = false;
   private panAnimId = 0;
   private activeTool: DrawingToolId = 'cursor';
@@ -330,6 +331,28 @@ export class CanvasChartEngine {
     this.selectBarCutMode = active;
     this.canvas.style.cursor = active ? 'col-resize' : 'crosshair';
     this.scheduleRender();
+  }
+
+  public setBlindMode(blind: boolean) {
+    if (this.blindMode === blind) return;
+    this.blindMode = blind;
+    this.scheduleRender();
+  }
+
+  private getBlindDayNumber(epoch: number): number {
+    if (!this.bars.length) return 1;
+    const targetDate = getNyDateIso(epoch);
+    let dayNum = 0;
+    let prevDate = '';
+    for (let i = 0; i < this.bars.length; i++) {
+      const d = getNyDateIso(this.bars[i].time);
+      if (d !== prevDate) {
+        dayNum += 1;
+        prevDate = d;
+      }
+      if (d === targetDate) return dayNum;
+    }
+    return Math.max(1, dayNum);
   }
 
   public setDrawings(drawings: DrawingObject[], recordHistory = false) {
@@ -1547,6 +1570,16 @@ export class CanvasChartEngine {
     ctx.textBaseline = 'middle';
 
     if (this.timeframe === '1d') {
+      if (this.blindMode) {
+        const regularFont = `400 11px ${this.fontMono}`;
+        const step = Math.max(1, Math.ceil(64 / Math.max(1, this.barSpacing)));
+        for (let i = leftIdx; i <= rightIdx; i++) {
+          if (i % step !== 0) continue;
+          tryDrawLabel(`Day ${i + 1}`, this.indexToX(i), regularFont, MUTED_TEXT);
+        }
+        ctx.restore();
+        return;
+      }
       const MONTHS = 'JanFebMarAprMayJunJulAugSepOctNovDec';
       const boldFont = `700 11px ${this.fontMono}`;
       const regularFont = `400 11px ${this.fontMono}`;
@@ -1604,12 +1637,15 @@ export class CanvasChartEngine {
 
     // Pass 1: draw date boundaries first so adjacent HH:MM labels never collide with them
     let lastDate = '';
+    let blindDayCount = 0;
     for (let i = leftIdx; i <= rightIdx; i++) {
       const nyDate = getNyDateIso(this.bars[i].time);
       const isDateBoundary = lastDate !== '' && nyDate !== lastDate;
+      if (nyDate !== lastDate) blindDayCount += 1;
       lastDate = nyDate;
       if (!isDateBoundary) continue;
-      tryDrawLabel(nyDate.slice(5), this.indexToX(i), boldIntradayFont, DARK_TEXT);
+      const boundaryLabel = this.blindMode ? `Day ${blindDayCount}` : nyDate.slice(5);
+      tryDrawLabel(boundaryLabel, this.indexToX(i), boldIntradayFont, DARK_TEXT);
     }
 
     // Pass 2: draw intraday HH:MM ticks respecting dynamic width + 22px padding
@@ -1692,7 +1728,9 @@ export class CanvasChartEngine {
   ): { bx: number; boxW: number; label: string } | null {
     const target = this.getCrosshairTarget();
     if (!target) return null;
-    const label = formatCrosshairTimestamp(target.epoch, this.settings.tz, this.timeframe);
+    const label = this.blindMode
+      ? `Day ${this.getBlindDayNumber(target.epoch)} · ${formatEpochInTz(target.epoch, this.settings.tz, false)} ${this.settings.tz}`
+      : formatCrosshairTimestamp(target.epoch, this.settings.tz, this.timeframe);
     ctx.save();
     ctx.font = `600 10.5px ${this.fontMono}`;
     const boxW = Math.max(96, Math.ceil(ctx.measureText(label).width) + 16);

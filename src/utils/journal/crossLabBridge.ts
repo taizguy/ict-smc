@@ -30,12 +30,19 @@ interface RawBacktestClosedTrade {
 }
 
 const PLAYBOOK_MAP: Record<string, JournalPlaybook> = {
-  'ict-2022-model': '2022 Model',
-  'silver-bullet': 'Silver Bullet',
-  'breaker-unicorn': 'Breaker & Unicorn',
-  'judas-venom-mmxm': 'Judas & MMXM',
-  'precision-osok-expansion': 'OSOK & Expansion',
-  'risk-prop-journaling': 'Prop Risk & Log',
+  'htf-bias-daily-dol': 'HTF Bias & Daily DOL',
+  'opening-range-judas': 'Opening Range & Judas',
+  'ict-2022-model': '2022 Mentorship Model',
+  'silver-bullet': 'ICT Silver Bullet',
+  'ote-pullback': 'OTE Pullback Continuation',
+  'breaker-ifvg': 'Breaker & IFVG Reversal',
+  'smt-multi-session': 'SMT & Session Sweep',
+  'trade-management-partials': 'Trade Management & Partials',
+  // Legacy playbook ID fallbacks
+  'breaker-unicorn': 'Breaker & IFVG Reversal',
+  'judas-venom-mmxm': 'Opening Range & Judas',
+  'precision-osok-expansion': 'OTE Pullback Continuation',
+  'risk-prop-journaling': 'Trade Management & Partials',
 };
 
 function formatNyDateAndTime(epochSec: number): { date: string; time: string; minutesOfDay: number } {

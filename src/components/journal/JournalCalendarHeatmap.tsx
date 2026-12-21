@@ -6,7 +6,7 @@ import {
   formatSignedR,
   formatSignedUsd,
 } from '../../utils/journal/analyticsMath';
-import { formatTradeCount, type JournalTrade } from '../../utils/journal/types';
+import type { JournalTrade } from '../../utils/journal/types';
 
 export interface JournalCalendarHeatmapProps {
   trades: JournalTrade[];
@@ -106,59 +106,67 @@ export const JournalCalendarHeatmap: React.FC<JournalCalendarHeatmapProps> = ({
           </div>
         </div>
 
-        <div className="jrn-cal-weekdays">
-          {WEEKDAYS.map((w) => (
-            <div key={w}>{t(w)}</div>
-          ))}
-          <div>{t('Week')}</div>
-        </div>
-
-        {weeks.map((week) => (
-          <div key={week.label} className="jrn-cal-week-row">
-            {week.days.map((day) => {
-              const isSelected = day.dateIso === selectedDateIso;
-              const toneClass =
-                day.count === 0 ? '' : day.netR > 0 ? 'is-win' : day.netR < 0 ? 'is-loss' : '';
-              return (
-                <button
-                  key={day.dateIso}
-                  type="button"
-                  onClick={() => setSelectedDateIso(day.dateIso)}
-                  className={`jrn-cal-cell jrn-tabular ${!day.inMonth ? 'is-outside' : ''} ${toneClass} ${
-                    isSelected ? 'is-selected' : ''
-                  }`}
-                  aria-label={`${day.dateIso}: ${formatTradeCount(day.count)}, ${formatSignedR(day.netR)}`}
-                >
-                  <span className="jrn-cal-day">{day.dayNum}</span>
-                  {day.count > 0 && (
-                    <>
-                      <span
-                        className={`jrn-cal-pnl ${
-                          day.netR > 0 ? 'jrn-text-win' : day.netR < 0 ? 'jrn-text-loss' : ''
-                        } ${unit === 'usd' && privacyMode ? 'jrn-blur-usd' : ''}`}
-                      >
-                        <bdi dir="ltr">{unit === 'usd' ? formatSignedUsd(day.netUsd) : formatSignedR(day.netR)}</bdi>
-                      </span>
-                      <span className="jrn-cal-cnt">{formatTradeCount(day.count)}</span>
-                    </>
-                  )}
-                </button>
-              );
-            })}
-
-            <div className="jrn-week-cell jrn-tabular">
-              <span className="jrn-cal-day">{week.label}</span>
-              <span
-                className={`jrn-cal-pnl ${
-                  week.netR > 0 ? 'jrn-text-win' : week.netR < 0 ? 'jrn-text-loss' : ''
-                } ${unit === 'usd' && privacyMode ? 'jrn-blur-usd' : ''}`}
-              >
-                <bdi dir="ltr">{unit === 'usd' ? formatSignedUsd(week.netUsd) : formatSignedR(week.netR)}</bdi>
-              </span>
-              <span className="jrn-cal-cnt">{formatTradeCount(week.count)}</span>
+        <div className="jrn-cal-scroll">
+          <div className="jrn-cal-inner">
+            <div className="jrn-cal-weekdays">
+              {WEEKDAYS.map((w) => (
+                <div key={w}>{t(w)}</div>
+              ))}
+              <div>{t('Week')}</div>
             </div>
+
+            {weeks.map((week) => (
+              <div key={week.label} className="jrn-cal-week-row">
+                {week.days.map((day) => {
+                  const isSelected = day.dateIso === selectedDateIso;
+                  const toneClass =
+                    day.count === 0 ? '' : day.netR > 0 ? 'is-win' : day.netR < 0 ? 'is-loss' : '';
+                  return (
+                    <button
+                      key={day.dateIso}
+                      type="button"
+                      onClick={() => setSelectedDateIso(day.dateIso)}
+                      className={`jrn-cal-cell jrn-tabular ${!day.inMonth ? 'is-outside' : ''} ${toneClass} ${
+                        isSelected ? 'is-selected' : ''
+                      }`}
+                      aria-label={`${day.dateIso}: ${day.count} ${t(day.count === 1 ? 'trade' : 'trades')}, ${formatSignedR(day.netR)}`}
+                    >
+                      <span className="jrn-cal-day">{day.dayNum}</span>
+                      {day.count > 0 && (
+                        <>
+                          <span
+                            className={`jrn-cal-pnl ${
+                              day.netR > 0 ? 'jrn-text-win' : day.netR < 0 ? 'jrn-text-loss' : ''
+                            } ${unit === 'usd' && privacyMode ? 'jrn-blur-usd' : ''}`}
+                          >
+                            <bdi dir="ltr">{unit === 'usd' ? formatSignedUsd(day.netUsd) : formatSignedR(day.netR)}</bdi>
+                          </span>
+                          <span className="jrn-cal-cnt">
+                            <bdi dir="ltr">{day.count}</bdi> {t(day.count === 1 ? 'trade' : 'trades')}
+                          </span>
+                        </>
+                      )}
+                    </button>
+                  );
+                })}
+
+                <div className="jrn-week-cell jrn-tabular">
+                  <span className="jrn-cal-day">{week.label}</span>
+                  <span
+                    className={`jrn-cal-pnl ${
+                      week.netR > 0 ? 'jrn-text-win' : week.netR < 0 ? 'jrn-text-loss' : ''
+                    } ${unit === 'usd' && privacyMode ? 'jrn-blur-usd' : ''}`}
+                  >
+                    <bdi dir="ltr">{unit === 'usd' ? formatSignedUsd(week.netUsd) : formatSignedR(week.netR)}</bdi>
+                  </span>
+                  <span className="jrn-cal-cnt">
+                    <bdi dir="ltr">{week.count}</bdi> {t(week.count === 1 ? 'trade' : 'trades')}
+                  </span>
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
       </section>
 
       <aside className="jrn-card jrn-inspector" aria-label={t('Session Inspector')}>
@@ -166,7 +174,7 @@ export const JournalCalendarHeatmap: React.FC<JournalCalendarHeatmapProps> = ({
           <div>
             <h2 className="jrn-canvas-title">{t('Session Inspector')}</h2>
             <p className="jrn-prop-sub jrn-tabular">
-              <bdi dir="ltr">{selectedDateIso}</bdi> · {formatTradeCount(selectedTrades.length)}
+              <bdi dir="ltr">{selectedDateIso}</bdi> · <bdi dir="ltr">{selectedTrades.length}</bdi> {t(selectedTrades.length === 1 ? 'trade' : 'trades')}
             </p>
           </div>
           {selectedTrades.length > 0 && (
@@ -203,7 +211,7 @@ export const JournalCalendarHeatmap: React.FC<JournalCalendarHeatmapProps> = ({
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="jrn-badge">{t(trade.playbook || trade.modelUsed || 'Manual')}</span>
                 {trade.killzone && <span className="jrn-badge">{t(trade.killzone)}</span>}
-                <span className="jrn-badge jrn-tabular">{t('Audit')} <bdi dir="ltr">{trade.checklistScore}/7</bdi></span>
+                <span className="jrn-badge jrn-tabular">{t('Audit')}{' '}<bdi dir="ltr">{trade.checklistScore}/7</bdi></span>
                 {trade.pnl !== undefined && (
                   <span className={`jrn-badge jrn-tabular ${privacyMode ? 'jrn-blur-usd' : ''}`}>
                     <bdi dir="ltr">{formatSignedUsd(trade.pnl)}</bdi>

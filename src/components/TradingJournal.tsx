@@ -15,11 +15,10 @@ import { useTranslation } from '../i18n/TranslationProvider';
 import { currentDocumentHref } from '../i18n/navigation';
 import { useToolStorage } from '../hooks/useToolStorage';
 import { Notice } from './ToolUI';
-import {
-  formatTradeCount,
-  type DeliverySuitePlan,
-  type JournalAccountType,
-  type JournalTrade,
+import type {
+  DeliverySuitePlan,
+  JournalAccountType,
+  JournalTrade,
 } from '../utils/journal/types';
 import {
   JOURNAL_DRAFT_KEY_PREFIX,
@@ -94,6 +93,7 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
   const draft = useToolStorage<TradeLoggerFormState>(draftKey, createFreshLoggerForm(), isDraftForm);
   const [form, setForm] = useState<TradeLoggerFormState>(createFreshLoggerForm);
   const [toast, setToast] = useState<string>('');
+  const [toastAction, setToastAction] = useState<{ label: string; href: string } | null>(null);
   const [deleted, setDeleted] = useState<JournalTrade | null>(null);
   const [csvPreview, setCsvPreview] = useState<CsvImportPreview | null>(null);
   const [deliveryPlan, setDeliveryPlan] = useState<DeliverySuitePlan | null>(null);
@@ -109,7 +109,10 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
 
   useEffect(() => {
     if (!toast) return;
-    const timer = window.setTimeout(() => setToast(''), 5000);
+    const timer = window.setTimeout(() => {
+      setToast('');
+      setToastAction(null);
+    }, 5500);
     return () => window.clearTimeout(timer);
   }, [toast]);
 
@@ -185,10 +188,18 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
     setDrawerOpen(true);
   };
 
+  const showToast = (message: string, action: { label: string; href: string } | null = null) => {
+    setToast(message);
+    setToastAction(action);
+  };
+
   const handleApplyDeliveryPlan = () => {
     const plan = deliveryPlan || readDeliverySuitePlan();
     if (!plan) {
-      setToast('No Delivery Suite session plan found yet. Open Delivery Suite to set one.');
+      showToast(
+        t('No saved Delivery Suite plan found yet. Open ICT Delivery Suite to create one.'),
+        { label: t('Open ICT Delivery Suite'), href: currentDocumentHref('/tools/delivery-suite/') },
+      );
       return;
     }
     setDeliveryPlan(plan);
@@ -205,31 +216,31 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
     setForm(next);
     draft.save(next);
     setDrawerOpen(true);
-    setToast('Pre-filled from Delivery Suite session plan.');
+    showToast(t('Pre-filled from Delivery Suite session plan.'));
   };
 
   const handleSyncBacktest = () => {
     const { importedEntries, importedCount, skippedCount } = syncFromBacktestLab(records.entries);
     if (importedCount === 0) {
-      setToast(
+      showToast(
         skippedCount > 0
-          ? `Backtest Lab already synced (${skippedCount} existing).`
-          : 'No closed trades found in Backtest Lab.',
+          ? `${t('Backtest Lab already synced')} (${skippedCount}).`
+          : t('No closed trades found in Backtest Lab.'),
       );
       return;
     }
     const res = records.mergeEntries(importedEntries);
-    setToast(
+    showToast(
       res.ok
-        ? `Synced ${formatTradeCount(res.importedCount)} from Backtest Lab (${skippedCount} skipped).`
-        : 'Backtest sync could not be saved.',
+        ? `${t('Synced')} ${res.importedCount} ${t(res.importedCount === 1 ? 'trade' : 'trades')} (${skippedCount} ${t('skipped')}).`
+        : t('Backtest sync could not be saved.'),
     );
   };
 
   const handleDeleteTrade = (trade: JournalTrade) => {
     if (records.saveEntries(records.entries.filter((v) => v.id !== trade.id))) {
       setDeleted(trade);
-      setToast(`Deleted ${trade.asset} (${formatSignedR(trade.rRealized)}).`);
+      showToast(`${t('Deleted')} ${trade.asset} (${formatSignedR(trade.rRealized)}).`);
     }
   };
 
@@ -470,7 +481,7 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
               <bdi dir="ltr">${propMetrics.balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</bdi>
             </strong>
             <span className="jrn-prop-sub jrn-tabular">
-              {formatTradeCount(propMetrics.tradeCount)} · {t('Peak')}{' '}
+              <bdi dir="ltr">{propMetrics.tradeCount}</bdi> {t(propMetrics.tradeCount === 1 ? 'trade' : 'trades')} · {t('Peak')}{' '}
               <span className={privacyMode ? 'jrn-blur-usd' : undefined}>
                 <bdi dir="ltr">${propMetrics.peakBalance.toLocaleString('en-US', { maximumFractionDigits: 0 })}</bdi>
               </span>
@@ -536,13 +547,25 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
           <span className="jrn-kpi-label">{t('Net Performance')}</span>
           <strong
             className={`jrn-kpi-value jrn-tabular ${
-              metrics.netR > 0 ? 'jrn-text-win' : metrics.netR < 0 ? 'jrn-text-loss' : ''
-            }`}
+              (unit === 'usd' ? metrics.netUsd : metrics.netR) > 0
+                ? 'jrn-text-win'
+                : (unit === 'usd' ? metrics.netUsd : metrics.netR) < 0
+                  ? 'jrn-text-loss'
+                  : ''
+            } ${unit === 'usd' && privacyMode ? 'jrn-blur-usd' : ''}`}
           >
-            <bdi dir="ltr">{formatSignedR(metrics.netR)}</bdi>
+            <bdi dir="ltr">
+              {unit === 'usd' ? formatSignedUsd(metrics.netUsd) : formatSignedR(metrics.netR)}
+            </bdi>
           </strong>
-          <span className={`jrn-kpi-sub jrn-tabular ${privacyMode ? 'jrn-blur-usd' : ''}`}>
-            {metrics.hasUsd ? <bdi dir="ltr">{formatSignedUsd(metrics.netUsd)}</bdi> : t('No USD recorded')}
+          <span className={`jrn-kpi-sub jrn-tabular ${unit === 'r' && privacyMode ? 'jrn-blur-usd' : ''}`}>
+            {unit === 'usd' ? (
+              <bdi dir="ltr">{formatSignedR(metrics.netR)}</bdi>
+            ) : metrics.hasUsd ? (
+              <bdi dir="ltr">{formatSignedUsd(metrics.netUsd)}</bdi>
+            ) : (
+              t('No USD recorded')
+            )}
           </span>
         </div>
 
@@ -552,7 +575,14 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
             <bdi dir="ltr">{metrics.totalTrades ? `${metrics.winRate.toFixed(1)}%` : '—'}</bdi>
           </strong>
           <span className="jrn-kpi-sub jrn-tabular">
-            <bdi dir="ltr">{metrics.wins}W-{metrics.losses}L-{metrics.breakevens}BE</bdi> · {t('Avg')} <bdi dir="ltr">{formatSignedR(metrics.avgWinR)} / {formatSignedR(metrics.avgLossR)}</bdi>
+            <bdi dir="ltr">{metrics.wins}W-{metrics.losses}L-{metrics.breakevens}BE</bdi> · {t('Avg')}{' '}
+            {unit === 'usd' ? (
+              <span className={privacyMode ? 'jrn-blur-usd' : undefined}>
+                <bdi dir="ltr">{formatSignedUsd(metrics.avgWinUsd)} / {formatSignedUsd(metrics.avgLossUsd)}</bdi>
+              </span>
+            ) : (
+              <bdi dir="ltr">{formatSignedR(metrics.avgWinR)} / {formatSignedR(metrics.avgLossR)}</bdi>
+            )}
           </span>
         </div>
 
@@ -560,12 +590,21 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
           <span className="jrn-kpi-label">{t('Expectancy')}</span>
           <strong
             className={`jrn-kpi-value jrn-tabular ${
-              metrics.expectancyR > 0 ? 'jrn-text-win' : metrics.expectancyR < 0 ? 'jrn-text-loss' : ''
-            }`}
+              (unit === 'usd' ? metrics.netUsd : metrics.expectancyR) > 0
+                ? 'jrn-text-win'
+                : (unit === 'usd' ? metrics.netUsd : metrics.expectancyR) < 0
+                  ? 'jrn-text-loss'
+                  : ''
+            } ${unit === 'usd' && privacyMode ? 'jrn-blur-usd' : ''}`}
           >
             {metrics.totalTrades ? (
               <>
-                <bdi dir="ltr">{formatSignedR(metrics.expectancyR)}</bdi>/{t('trade')}
+                <bdi dir="ltr">
+                  {unit === 'usd'
+                    ? formatSignedUsd(metrics.netUsd / metrics.totalTrades)
+                    : formatSignedR(metrics.expectancyR)}
+                </bdi>
+                /{t('trade')}
               </>
             ) : (
               '—'
@@ -580,6 +619,9 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
                   ? '∞'
                   : metrics.profitFactor.toFixed(2)}
             </bdi>
+            {unit === 'usd' && metrics.totalTrades > 0 && (
+              <> · <bdi dir="ltr">{formatSignedR(metrics.expectancyR)}/{t('trade')}</bdi></>
+            )}
           </span>
         </div>
 
@@ -587,12 +629,17 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
           <span className="jrn-kpi-label">{t('Max Drawdown')}</span>
           <strong
             className={`jrn-kpi-value jrn-tabular ${
-              metrics.maxDrawdownR < 0 ? 'jrn-text-loss' : ''
-            }`}
+              (unit === 'usd' ? metrics.maxDrawdownUsd : metrics.maxDrawdownR) < 0 ? 'jrn-text-loss' : ''
+            } ${unit === 'usd' && privacyMode ? 'jrn-blur-usd' : ''}`}
           >
-            <bdi dir="ltr">{formatSignedR(metrics.maxDrawdownR)}</bdi>
+            <bdi dir="ltr">
+              {unit === 'usd' ? formatSignedUsd(metrics.maxDrawdownUsd) : formatSignedR(metrics.maxDrawdownR)}
+            </bdi>
           </strong>
           <span className="jrn-kpi-sub jrn-tabular">
+            {unit === 'usd' && (
+              <><bdi dir="ltr">{formatSignedR(metrics.maxDrawdownR)}</bdi> · </>
+            )}
             {t('Stop-widening')}: <bdi dir="ltr">{metrics.stopWideningCount}</bdi>
           </span>
         </div>
@@ -603,7 +650,14 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
             <bdi dir="ltr">{metrics.totalTrades ? `${metrics.avgChecklist.toFixed(1)}/7` : '—'}</bdi>
           </strong>
           <span className="jrn-kpi-sub jrn-tabular">
-            {t('On-Plan')} <bdi dir="ltr">{metrics.onPlanPct.toFixed(0)}%</bdi> · {t('Off-Plan')} <bdi dir="ltr">{formatSignedR(metrics.offPlanCostR)}</bdi>
+            {t('On-Plan')} <bdi dir="ltr">{metrics.onPlanPct.toFixed(0)}%</bdi> · {t('Off-Plan')}{' '}
+            {unit === 'usd' ? (
+              <span className={privacyMode ? 'jrn-blur-usd' : undefined}>
+                <bdi dir="ltr">{formatSignedUsd(metrics.offPlanCostUsd)}</bdi>
+              </span>
+            ) : (
+              <bdi dir="ltr">{formatSignedR(metrics.offPlanCostR)}</bdi>
+            )}
           </span>
         </div>
       </section>
@@ -626,7 +680,9 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
       {activeTab === 'log-book' && (
         <section className="jrn-card space-y-4">
           <div className="jrn-canvas-header" style={{ marginBottom: 0 }}>
-            <h2 className="jrn-canvas-title">{t('Execution Ledger')} ({formatTradeCount(orderedDesc.length)})</h2>
+            <h2 className="jrn-canvas-title">
+              {t('Execution Ledger')} (<bdi dir="ltr">{orderedDesc.length}</bdi> {t(orderedDesc.length === 1 ? 'trade' : 'trades')})
+            </h2>
           </div>
           {orderedDesc.length === 0 ? (
             <p className="jrn-prop-sub">{t('No executions match the current account filter.')}</p>
@@ -732,13 +788,13 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
                 if (!file) return;
                 const incoming = parseBackupJson(await file.text());
                 const res = records.mergeEntries(incoming);
-                setToast(
+                showToast(
                   res.ok
-                    ? `Restored ${formatTradeCount(res.importedCount)} (${res.skippedCount} existing preserved).`
-                    : 'Restore not saved.',
+                    ? `${t('Restored')} ${res.importedCount} ${t(res.importedCount === 1 ? 'trade' : 'trades')} (${res.skippedCount} ${t('existing preserved')}).`
+                    : t('Restore not saved.'),
                 );
               } catch {
-                setToast('Invalid backup. Records were not changed.');
+                showToast(t('Invalid backup. Records were not changed.'));
               }
               e.target.value = '';
             }}
@@ -766,9 +822,12 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
         {csvPreview && csvPreview.trades.length > 0 && (
           <div className="jrn-inspector-item">
             <p style={{ margin: 0 }}>
-              Ready to import <strong>{formatTradeCount(csvPreview.trades.length)}</strong> detected as{' '}
-              <strong>{csvPreview.format}</strong>
-              {csvPreview.skippedRows > 0 ? ` (${csvPreview.skippedRows} skipped)` : ''}.
+              {t('Ready to import')}{' '}
+              <strong>
+                <bdi dir="ltr">{csvPreview.trades.length}</bdi> {t(csvPreview.trades.length === 1 ? 'trade' : 'trades')}
+              </strong>{' '}
+              ({csvPreview.format}
+              {csvPreview.skippedRows > 0 ? `, ${csvPreview.skippedRows} ${t('skipped')}` : ''}).
             </p>
             <div className="flex flex-wrap gap-2.5">
               <button
@@ -776,18 +835,18 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
                 className="jrn-cta"
                 onClick={() => {
                   const res = records.mergeEntries(csvPreview.trades);
-                  setToast(
+                  showToast(
                     res.ok
-                      ? `Imported ${formatTradeCount(res.importedCount)} (${res.skippedCount} duplicates skipped).`
-                      : 'CSV import could not be saved.',
+                      ? `${t('Imported')} ${res.importedCount} ${t(res.importedCount === 1 ? 'trade' : 'trades')} (${res.skippedCount} ${t('duplicates skipped')}).`
+                      : t('CSV import could not be saved.'),
                   );
                   setCsvPreview(null);
                 }}
               >
-                Commit import
+                {t('Commit import')}
               </button>
               <button type="button" className="jrn-pill" onClick={() => setCsvPreview(null)}>
-                Cancel
+                {t('Cancel')}
               </button>
             </div>
           </div>
@@ -828,7 +887,12 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
       {/* Bottom-Center Toast (Never overlaps drawer Save Execution button) */}
       {(toast || deleted) && (
         <div className="jrn-toast" role="status" aria-live="polite">
-          <span>{toast || (deleted ? `Deleted ${deleted.asset}.` : '')}</span>
+          <span>{toast || (deleted ? `${t('Deleted')} ${deleted.asset}.` : '')}</span>
+          {toastAction && (
+            <a className="jrn-toast-link" href={toastAction.href}>
+              {toastAction.label}
+            </a>
+          )}
           {deleted && (
             <button
               type="button"
@@ -836,11 +900,11 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
               onClick={() => {
                 if (records.saveEntries([deleted, ...records.entries])) {
                   setDeleted(null);
-                  setToast('Entry restored.');
+                  showToast(t('Entry restored.'));
                 }
               }}
             >
-              Undo
+              {t('Undo')}
             </button>
           )}
         </div>

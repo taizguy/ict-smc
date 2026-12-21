@@ -519,6 +519,7 @@ html[data-theme="dark"] .wb-suite.workbench-pages.academy-surface .journal-v2-sh
 .jrn-badge {
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   padding: 2px 8px;
   border-radius: 9999px;
   font-size: 0.6875rem;
@@ -531,11 +532,16 @@ html[data-theme="dark"] .wb-suite.workbench-pages.academy-surface .journal-v2-sh
 .jrn-badge.is-loss { background: var(--jrn-loss-soft); color: var(--jrn-loss-text); }
 .jrn-badge.is-amber { background: var(--jrn-amber-soft); color: var(--jrn-amber-text); }
 
-/* 10. Slide-Over Trade Logger Drawer */
+/* 10. Slide-Over Trade Logger Drawer (Portaled to body) */
+.jrn-drawer-portal {
+  display: contents;
+}
+
 .jrn-drawer-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 80;
+  height: 100dvh;
+  z-index: 1000;
   background: rgba(0, 0, 0, 0.42);
   display: flex;
   justify-content: flex-end;
@@ -543,7 +549,7 @@ html[data-theme="dark"] .wb-suite.workbench-pages.academy-surface .journal-v2-sh
 
 .jrn-drawer {
   width: min(560px, 100vw);
-  height: 100%;
+  height: 100dvh;
   background: var(--jrn-card);
   color: var(--jrn-ink);
   border-inline-start: 1px solid var(--jrn-card-border);
@@ -584,13 +590,24 @@ html[dir="rtl"] .jrn-drawer {
   background: var(--jrn-card);
 }
 
-.jrn-guardrail-warn {
+.wb-suite.workbench-pages.academy-surface .journal-v2-shell .jrn-guardrail-warn,
+.journal-v2-shell .jrn-guardrail-warn {
   border-radius: 12px;
   padding: 10px 12px;
-  background: var(--jrn-amber-soft);
-  color: var(--jrn-amber-text);
+  background: var(--jrn-amber-soft) !important;
+  color: var(--jrn-amber-text) !important;
+  border: 1px solid color-mix(in srgb, var(--jrn-amber) 40%, transparent) !important;
+  border-inline-start: 3px solid var(--jrn-amber) !important;
   font-size: 0.8125rem;
   font-weight: 500;
+}
+
+.wb-suite.workbench-pages.academy-surface .journal-v2-shell .jrn-guardrail-warn.is-severe,
+.journal-v2-shell .jrn-guardrail-warn.is-severe {
+  background: var(--jrn-loss-soft) !important;
+  color: var(--jrn-loss-text) !important;
+  border-color: color-mix(in srgb, var(--jrn-loss) 40%, transparent) !important;
+  border-inline-start-color: var(--jrn-loss) !important;
 }
 
 .wb-suite.workbench-pages.academy-surface .journal-v2-shell :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
@@ -611,11 +628,12 @@ html[dir="rtl"] .jrn-drawer {
   bottom: 22px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 95;
+  z-index: 1050;
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  max-width: min(92vw, 560px);
+  gap: 10px;
+  max-width: min(92vw, 600px);
   padding: 10px 16px;
   border-radius: 9999px;
   background: var(--jrn-ink);
@@ -623,6 +641,25 @@ html[dir="rtl"] .jrn-drawer {
   font-size: 0.8125rem;
   font-weight: 500;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+.jrn-toast-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.jrn-cal-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.jrn-cal-inner {
+  width: 100%;
 }
 
 /* 12. Ledger & Analytics Tables */
@@ -745,14 +782,17 @@ html[dir="rtl"] .jrn-drawer {
   .jrn-prop-hud {
     grid-template-columns: minmax(0, 1fr);
   }
+  .jrn-cal-inner {
+    min-width: 520px;
+  }
   .jrn-cal-weekdays,
   .jrn-cal-week-row {
-    grid-template-columns: repeat(7, minmax(0, 1fr)) 58px;
-    gap: 4px;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) 64px;
+    gap: 5px;
   }
   .jrn-cal-cell,
   .jrn-week-cell {
-    min-height: 52px;
-    padding: 4px;
+    min-height: 56px;
+    padding: 5px;
   }
 }

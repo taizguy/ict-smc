@@ -93,12 +93,21 @@ export function isJournalTrades(v: unknown): v is JournalTrade[] {
   return true;
 }
 
+export function normalizePlaybookName(name?: string): string {
+  const trimmed = (name || '').trim();
+  if (!trimmed) return '2022 Model';
+  if (trimmed.toLowerCase() === 'ict 2022 model') return '2022 Model';
+  return trimmed;
+}
+
 export function migrateV1EntryToV2(entry: JournalEntry): JournalTrade {
+  const playbook = normalizePlaybookName(entry.modelUsed);
   return {
     ...entry,
+    modelUsed: playbook,
     accountType: 'live',
     source: 'manual',
-    playbook: entry.modelUsed || '2022 Model',
+    playbook,
   };
 }
 
@@ -139,7 +148,13 @@ export function useJournalStore() {
         if (envelope?.version !== 2 || !isJournalTrades(envelope.entries)) {
           throw new Error('invalid v2');
         }
-        setEntries(envelope.entries);
+        const normalizedEntries = envelope.entries.map((entry) => {
+          const playbook = normalizePlaybookName(entry.playbook || entry.modelUsed);
+          return playbook !== entry.playbook || playbook !== entry.modelUsed
+            ? { ...entry, playbook, modelUsed: playbook }
+            : entry;
+        });
+        setEntries(normalizedEntries);
         setError('');
         lastRaw.current = rawV2;
         corruptKey.current = null;
@@ -342,7 +357,10 @@ export function getJournalReadinessSummary(): JournalReadinessSummary {
     if (rawV2 && rawV2.trim()) {
       const env = JSON.parse(rawV2) as Partial<JournalV2Envelope>;
       if (env?.version === 2 && isJournalTrades(env.entries)) {
-        entries = env.entries;
+        entries = env.entries.map((entry) => {
+          const playbook = normalizePlaybookName(entry.playbook || entry.modelUsed);
+          return { ...entry, playbook, modelUsed: playbook };
+        });
         updatedAt = typeof env.updatedAt === 'string' ? env.updatedAt : null;
       }
     } else {

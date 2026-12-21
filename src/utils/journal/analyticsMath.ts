@@ -21,6 +21,7 @@ export interface JournalMetrics {
   avgChecklist: number;
   onPlanPct: number;
   offPlanCostR: number;
+  offPlanCostUsd: number;
 }
 
 export interface EquityPoint {
@@ -133,6 +134,7 @@ export function computeJournalMetrics(trades: JournalTrade[]): JournalMetrics {
       avgChecklist: 0,
       onPlanPct: 0,
       offPlanCostR: 0,
+      offPlanCostUsd: 0,
     };
   }
 
@@ -183,6 +185,7 @@ export function computeJournalMetrics(trades: JournalTrade[]): JournalMetrics {
     avgChecklist,
     onPlanPct: (onPlanTrades.length / totalTrades) * 100,
     offPlanCostR: offPlanTrades.reduce((acc, t) => acc + t.rRealized, 0),
+    offPlanCostUsd: offPlanTrades.reduce((acc, t) => acc + (t.pnl ?? 0), 0),
   };
 }
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Camera, Sparkles, X } from 'lucide-react';
 import { useTranslation } from '../../i18n/TranslationProvider';
 import {
@@ -289,20 +290,21 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
     );
   };
 
-  return (
-    <div
-      className="jrn-drawer-backdrop"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <form
-        className="jrn-drawer"
-        role="dialog"
-        aria-modal="true"
-        aria-label={isEditing ? 'Edit execution' : 'Record new execution'}
-        onSubmit={onSubmit}
+  const drawerNode = (
+    <div className="journal-v2-shell jrn-drawer-portal">
+      <div
+        className="jrn-drawer-backdrop"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) onClose();
+        }}
       >
+        <form
+          className="jrn-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t(isEditing ? 'Edit Execution' : 'Log Execution')}
+          onSubmit={onSubmit}
+        >
         <div className="jrn-drawer-head">
           <div>
             <h2 className="jrn-canvas-title" style={{ margin: 0 }}>
@@ -499,7 +501,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
           </div>
 
           {hasStopWideningWarning && (
-            <div className="jrn-guardrail-warn" role="status">
+            <div className={`jrn-guardrail-warn ${rNum <= -1.5 ? 'is-severe' : ''}`} role="status">
               {t('Stop-Widening Guardrail: Realized loss exceeds -1.0R')} (<bdi dir="ltr">{rNum.toFixed(2)}R</bdi>). {t('Verify whether the stop was moved or slippage occurred.')}
             </div>
           )}
@@ -676,6 +678,12 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
           </button>
         </div>
       </form>
+      </div>
     </div>
   );
+
+  if (typeof document !== 'undefined') {
+    return createPortal(drawerNode, document.body);
+  }
+  return drawerNode;
 };

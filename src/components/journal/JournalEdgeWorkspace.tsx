@@ -14,7 +14,7 @@ import {
   getMistakeRemediation,
   getPlaybookRemediation,
 } from '../../utils/journal/curriculumRemediation';
-import { formatTradeCount, type JournalTrade } from '../../utils/journal/types';
+import type { JournalTrade } from '../../utils/journal/types';
 
 export interface JournalEdgeWorkspaceProps {
   trades: JournalTrade[];
@@ -57,7 +57,7 @@ export const JournalEdgeWorkspace: React.FC<JournalEdgeWorkspaceProps> = ({
               {killzones.map((row) => (
                 <tr key={row.id}>
                   <td>{t(row.label)}</td>
-                  <td>{formatTradeCount(row.count)}</td>
+                  <td><bdi dir="ltr">{row.count}</bdi> {t(row.count === 1 ? 'trade' : 'trades')}</td>
                   <td>{row.count ? <bdi dir="ltr">{row.winRate.toFixed(1)}%</bdi> : '—'}</td>
                   <td
                     className={
@@ -133,7 +133,7 @@ export const JournalEdgeWorkspace: React.FC<JournalEdgeWorkspaceProps> = ({
                   maeMfe.stopWidenedTrades.length > 0 ? 'is-loss' : 'is-win'
                 }`}
               >
-                <bdi dir="ltr">{maeMfe.stopWidenedTrades.length}</bdi> {t('flagged')}
+                <bdi dir="ltr">{maeMfe.stopWidenedTrades.length}</bdi>{' '}{t('flagged')}
               </span>
             </div>
 
@@ -249,7 +249,7 @@ export const JournalEdgeWorkspace: React.FC<JournalEdgeWorkspaceProps> = ({
                         <strong>{t(row.name)}</strong>
                       </td>
                       <td>
-                        <span>{formatTradeCount(row.count)}</span>{' '}
+                        <span><bdi dir="ltr">{row.count}</bdi> {t(row.count === 1 ? 'trade' : 'trades')}</span>{' '}
                         {row.isProvisional && (
                           <span className="jrn-badge is-amber" title={t('Small sample size: fewer than 50 trades')}>
                             <bdi dir="ltr">Provisional (n &lt; 50)</bdi>

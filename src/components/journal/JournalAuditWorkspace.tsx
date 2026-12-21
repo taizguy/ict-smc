@@ -9,7 +9,7 @@ import {
   formatSignedUsd,
 } from '../../utils/journal/analyticsMath';
 import { getChecklistRemediation } from '../../utils/journal/curriculumRemediation';
-import { formatTradeCount, type JournalTrade } from '../../utils/journal/types';
+import type { JournalTrade } from '../../utils/journal/types';
 import { SEVEN_POINT_CHECKS } from './TradeLoggerDrawer';
 
 export interface JournalAuditWorkspaceProps {
@@ -75,7 +75,7 @@ export const JournalAuditWorkspace: React.FC<JournalAuditWorkspaceProps> = ({
             </p>
           </div>
           <span className="jrn-prop-sub jrn-tabular">
-            {formatTradeCount(matrix.totalDecided)}
+            <bdi dir="ltr">{matrix.totalDecided}</bdi> {t(matrix.totalDecided === 1 ? 'trade' : 'trades')}
           </span>
         </div>
 
@@ -85,7 +85,7 @@ export const JournalAuditWorkspace: React.FC<JournalAuditWorkspaceProps> = ({
               <div className="flex items-center justify-between gap-2">
                 <strong>{t(q.title)}</strong>
                 <span className="jrn-badge jrn-tabular">
-                  {formatTradeCount(q.data.count)} (<bdi dir="ltr">{q.data.pct.toFixed(0)}%</bdi>)
+                  <bdi dir="ltr">{q.data.count}</bdi> {t(q.data.count === 1 ? 'trade' : 'trades')} (<bdi dir="ltr">{q.data.pct.toFixed(0)}%</bdi>)
                 </span>
               </div>
               <p className="jrn-prop-sub" style={{ margin: 0 }}>

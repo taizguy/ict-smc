@@ -96,7 +96,8 @@ export const JournalEquityCanvas: React.FC<JournalEquityCanvasProps> = ({
       const yFor = (val: number) =>
         padT + ((maxY - val) / Math.max(0.0001, maxY - minY)) * plotH;
 
-      // Horizontal grid + Y labels
+      // Horizontal grid + Y labels (force LTR so +/- signs never flip on RTL Urdu pages)
+      (ctx as CanvasRenderingContext2D & { direction?: string }).direction = 'ltr';
       ctx.strokeStyle = divider;
       ctx.lineWidth = 1;
       ctx.font = `500 11px ${fontSans}`;
@@ -113,13 +114,13 @@ export const JournalEquityCanvas: React.FC<JournalEquityCanvasProps> = ({
         ctx.lineTo(width - padR, y);
         ctx.stroke();
 
-        const label =
+        const rawLabel =
           unit === 'usd'
             ? privacyMode
               ? '•••'
-              : `$${Math.round(val)}`
-            : `${val >= 0 ? '+' : ''}${val.toFixed(1)}R`;
-        ctx.fillText(label, padL - 8, y);
+              : `${val < 0 ? '-' : val > 0 ? '+' : ''}$${Math.abs(Math.round(val)).toLocaleString('en-US')}`
+            : `${val > 0 ? '+' : ''}${val.toFixed(1)}R`;
+        ctx.fillText(`\u2066${rawLabel}\u2069`, padL - 8, y);
       }
 
       // Zero baseline

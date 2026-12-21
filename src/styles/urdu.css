@@ -70,6 +70,8 @@ html:lang(ur) {
   --font-hand: var(--font-urdu);
   --wb-font: var(--font-urdu);
   --pg-hand: var(--font-urdu);
+  --md-ref-typeface-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Monaco, Consolas, var(--font-urdu), monospace;
+  --font-mono: var(--md-ref-typeface-mono);
 }
 html:lang(ur) body { text-align: start; line-height: 1.85; letter-spacing: 0; }
 html:lang(ur) svg { direction: ltr; }

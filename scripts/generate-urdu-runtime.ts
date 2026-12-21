@@ -148,6 +148,7 @@ function toolsGroupForPath(pathname: string): Group {
   return 'tools';
 }
 function groupFor(file: string): Group {
+  if (/data\/studioChart\/backtestCurriculum/.test(file)) return 'tools';
   if (/RouteStud(?:y|ies)/.test(file)) return 'tools-chartlab';
   if (/history-(?:art|paths|sources)|articles/i.test(file)) return 'articles';
   if (SINGLE_CHAPTER_COMPONENT_RE.test(file)) return 'chapters';

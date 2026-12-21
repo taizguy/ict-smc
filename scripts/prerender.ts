@@ -925,13 +925,13 @@ const workbenchTools: RouteMeta[] = [
   {
     url: 'https://learnsmc.xyz/tools/knowledge-graph/',
     outputPath: 'tools/knowledge-graph/index.html',
-    title: '3D ICT & SMC Knowledge Graph | LearnSMC',
-    description: 'Explore an interactive 3D tree of ICT and smart money concepts. Expand topic branches, find related concepts, and open their explanations.',
+    title: 'ICT & SMC Knowledge Graph | LearnSMC',
+    description: 'Explore the 6-stage ICT and smart money curriculum map. Trace entry models, inspect dependencies, check recall, and open chapter lessons.',
     canonical: 'https://learnsmc.xyz/tools/knowledge-graph/',
-    heading: 'SMC Interactive Knowledge Graph',
-    subheading: 'See how smart money concepts fit together.',
-    badge: 'Concept Matrix',
-    bodyHtml: '<p style="line-height: 1.7; color: #435b50;">Explore topic branches for market foundations, liquidity, structure, gaps, order blocks, sessions and models. Expand nodes, search for a concept, and follow its explanation. Lines show topic grouping, not a guaranteed trading sequence.</p>'
+    heading: 'ICT & SMC Knowledge Graph',
+    subheading: 'Structured 6-stage trading pipeline and skill-tree map.',
+    badge: '6-Stage Pipeline',
+    bodyHtml: '<p style="line-height: 1.7; color: #435b50;">Explore all 6 stages from market foundations, structure, liquidity, and PD arrays to timing, entry models, and risk management. Trace entry setups step-by-step and open mapped chapters, glossary pages, comparisons, and Chart Lab drills.</p>'
   },
   {
     url: 'https://learnsmc.xyz/tools/glossary/',

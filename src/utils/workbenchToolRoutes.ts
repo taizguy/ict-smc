@@ -775,8 +775,8 @@ export function resolveWorkbenchRoute(pathname: string): ResolvedWorkbenchRoute 
         tool: 'graph',
         canonicalUrl: '/tools/knowledge-graph/',
         cleanPath: `/${segments.join('/')}/`,
-        metaTitle: '3D ICT & SMC Knowledge Graph | LearnSMC',
-        metaDescription: 'Explore an interactive 3D tree of ICT and smart money concepts. Expand topic branches, find related concepts, and open their explanations.',
+        metaTitle: 'ICT & SMC Knowledge Graph | LearnSMC',
+        metaDescription: 'Explore the 6-stage ICT and smart money curriculum map. Trace entry models, inspect dependencies, check recall, and open chapter lessons.',
         badge: 'Concept Matrix',
         isCanonical: isCanonicalToolSlug,
         graphViewMode: 'network'

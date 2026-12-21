@@ -96,10 +96,10 @@ export const workbenchToolCatalog: WorkbenchToolData[] = [
     name: 'Knowledge Graph',
     category: 'reference',
     categoryLabel: 'Concept Map',
-    badge: '3D Concept Tree',
+    badge: '6-Stage Pipeline',
     number: '06',
-    desc: 'Explore an interactive 3D tree of ICT and smart money concepts. Expand topic branches, find related concepts, and open their explanations.',
-    features: ['Interactive 3D concept tree', 'Expand topic branches', 'Accessible text tree and concept links'],
+    desc: 'Explore the 6-stage ICT and smart money curriculum map. Trace entry models, inspect dependencies, check recall, and open chapter lessons.',
+    features: ['6-stage trading pipeline', 'Trace Setup step-by-step', 'Unified study progress'],
     icon: 'GitFork',
     accentColor: 'var(--wb-ink)'
   },

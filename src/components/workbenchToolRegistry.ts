@@ -85,7 +85,7 @@ export interface WorkbenchToolRegistryMap {
     onNavigateUrl?: (url: string) => void;
   }>;
   dashboard: ComponentType<{
-    initialSubTab?: 'roadmap' | 'quiz';
+    initialSubTab?: 'cockpit' | 'roadmap' | 'quiz';
     initialExamSlug?: string;
     onSelectTab?: (tab: string) => void;
     onNavigateUrl?: (url: string) => void;

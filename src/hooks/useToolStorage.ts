@@ -26,23 +26,41 @@ export function useToolStorage<T>(key: string, fallback: T, validate: (value: un
       return;
     }
 
-    if (!raw) {
+    const trimmed = raw ? raw.trim() : '';
+    if (!trimmed || trimmed === 'null' || trimmed === '{}') {
       setValue(fallbackRef.current);
       setError('');
-      lastRaw.current = null;
+      lastRaw.current = raw;
       setStatus('ready');
       return;
     }
 
     try {
-      const envelope = JSON.parse(raw);
-      if (envelope?.version !== 1 || !validateRef.current(envelope.value)) {
-        throw new Error('invalid');
+      const parsed: unknown = JSON.parse(trimmed);
+      if (
+        parsed &&
+        typeof parsed === 'object' &&
+        !Array.isArray(parsed) &&
+        (parsed as { version?: unknown }).version === 1 &&
+        validateRef.current((parsed as { value?: unknown }).value)
+      ) {
+        setValue((parsed as { value: T }).value);
+        setError('');
+        lastRaw.current = raw;
+        setStatus('ready');
+        return;
       }
-      setValue(envelope.value as T);
-      setError('');
-      lastRaw.current = raw;
-      setStatus('ready');
+
+      // Accept legacy flat format if it passes validation directly.
+      if (validateRef.current(parsed)) {
+        setValue(parsed);
+        setError('');
+        lastRaw.current = raw;
+        setStatus('ready');
+        return;
+      }
+
+      throw new Error('invalid');
     } catch {
       setValue(fallbackRef.current);
       setError('Saved data could not be read. It has not been overwritten. Export a backup before resetting this browser’s data.');
@@ -54,7 +72,8 @@ export function useToolStorage<T>(key: string, fallback: T, validate: (value: un
   const save = useCallback((next: T): boolean => {
     if (status === 'corrupt' || typeof window === 'undefined') return false;
     try {
-      if (window.localStorage.getItem(key) !== lastRaw.current) {
+      const currentRaw = window.localStorage.getItem(key);
+      if (status === 'ready' && currentRaw !== lastRaw.current) {
         setError('Saved data changed in another tab. Export your current work, then reload to use the latest copy. No stored data was overwritten.');
         setValue(next);
         return false;
@@ -73,7 +92,45 @@ export function useToolStorage<T>(key: string, fallback: T, validate: (value: un
     }
   }, [key, status]);
 
-  return { value, save, error, unreadable: status === 'corrupt', status };
+  const replace = useCallback((next: T): boolean => {
+    if (typeof window === 'undefined') return false;
+    try {
+      const serialized = JSON.stringify({ version: 1, value: next });
+      window.localStorage.setItem(key, serialized);
+      lastRaw.current = serialized;
+      setValue(next);
+      setError('');
+      setStatus('ready');
+      return true;
+    } catch {
+      setError('This browser could not save your changes. Keep this page open and export a backup before leaving.');
+      return false;
+    }
+  }, [key]);
+
+  const reset = useCallback((): boolean => {
+    if (typeof window === 'undefined') return false;
+    try {
+      window.localStorage.removeItem(key);
+      lastRaw.current = null;
+      setValue(fallbackRef.current);
+      setError('');
+      setStatus('ready');
+      return true;
+    } catch {
+      return false;
+    }
+  }, [key]);
+
+  return {
+    value,
+    save,
+    replace,
+    reset,
+    error: status === 'hydrating' ? '' : error,
+    unreadable: status === 'corrupt',
+    status,
+  };
 }
 
 export const isBooleanRecord = (value: unknown): value is Record<string, boolean> => Boolean(value) && typeof value === 'object' && !Array.isArray(value) && Object.values(value).every(v => typeof v === 'boolean');

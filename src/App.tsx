@@ -132,7 +132,7 @@ export const App: React.FC = () => {
   const [graphStep, setGraphStep] = useState<number | undefined>(undefined);
   const [graphNodeId, setGraphNodeId] = useState<string | undefined>(undefined);
   const [comparisonSlug, setComparisonSlug] = useState<string | undefined>(undefined);
-  const [profileSubTab, setProfileSubTab] = useState<'roadmap' | 'quiz' | undefined>(undefined);
+  const [profileSubTab, setProfileSubTab] = useState<'cockpit' | 'roadmap' | 'quiz' | undefined>(undefined);
   const [profileExamSlug, setProfileExamSlug] = useState<string | undefined>(undefined);
   const [deliveryModuleSlug, setDeliveryModuleSlug] = useState<string | undefined>(undefined);
   const [masoodSubTab, setMasoodSubTab] = useState<'lectures' | 'animations' | 'bias_calc' | 'rules'>('lectures');

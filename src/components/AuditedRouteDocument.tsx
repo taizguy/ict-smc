@@ -42,7 +42,7 @@ export function AuditedRouteBody({ pathname, heading }: { pathname: string; head
   if (kind === 'journal') return <TradingToolsWorkbench documentPath={path} documentHeading={heading} initialTool="journal" journalSectionSlug={path.split('/')[3] || undefined} />;
   if (kind === 'graph') return <TradingToolsWorkbench documentPath={path} documentHeading={heading} initialTool="graph" />;
   if (kind === 'profile') {
-    const subTab = path.startsWith('/tools/profile/roadmap/') ? 'roadmap' : path.startsWith('/tools/profile/exams/') ? 'quiz' : undefined;
+    const subTab = path.startsWith('/tools/profile/roadmap/') ? 'roadmap' : path.startsWith('/tools/profile/exams/') ? 'quiz' : 'cockpit';
     const examSlug = path.split('/')[4] || undefined;
     return <TradingToolsWorkbench documentPath={path} documentHeading={heading} initialTool="dashboard" profileSubTab={subTab} profileExamSlug={examSlug} />;
   }

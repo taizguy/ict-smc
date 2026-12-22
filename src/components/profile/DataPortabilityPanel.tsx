@@ -1,0 +1,68 @@
+import React, { useEffect, useState } from 'react';
+import type { MpStrings } from '../../data/masteryProfileI18n';
+
+export interface DataPortabilityPanelProps {
+  L: MpStrings;
+  onDownload: () => void;
+  onCopy: () => Promise<boolean>;
+  onImport: (raw: string) => { ok: true; chapters: number; exams: number; error?: undefined } | { ok: false; error: string; chapters?: undefined; exams?: undefined };
+  onResetAll: () => boolean;
+}
+
+export const DataPortabilityPanel: React.FC<DataPortabilityPanelProps> = ({ L, onDownload, onCopy, onImport, onResetAll }) => {
+  const [text, setText] = useState('');
+  const [msg, setMsg] = useState('');
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const doneMsg = (r: { chapters: number; exams: number }) => `${r.chapters}/${r.exams}`;
+
+  return (
+    <section className="op-card">
+      <h3 className="op-h3">{L.dp}</h3>
+      <div className="op-row-wrap">
+        <button type="button" className="op-pill-secondary" onClick={onDownload}>{L.ej}</button>
+        <button type="button" className="op-pill-secondary" onClick={async () => setMsg(L[(await onCopy()) ? 'cp' : 'cf'])}>{L.cj}</button>
+        <label className="op-pill-secondary cursor-pointer">
+          {L.ij}
+          <input type="file" accept="application/json,.json" className="sr-only" onChange={async (e) => {
+            const f = e.target.files?.[0];
+            if (!f) return;
+            const r = onImport(await f.text());
+            setMsg(r.ok ? doneMsg(r) : r.error);
+            e.target.value = '';
+          }} />
+        </label>
+      </div>
+      <div className="op-sp2">
+        <textarea aria-label={L.ij} rows={2} value={text} onChange={(e) => setText(e.target.value)} placeholder={L.pp} className="op-textarea" />
+        <div className="op-row-between">
+          <button type="button" className="op-pill-secondary" disabled={!text.trim()} onClick={() => {
+            const r = onImport(text);
+            if (r.ok) { setText(''); setMsg(doneMsg(r)); } else setMsg(r.error);
+          }}>{L.rj}</button>
+          <button type="button" className="op-pill-secondary op-rd-btn" onClick={() => setOpen(true)}>{L.ra}</button>
+        </div>
+      </div>
+      {msg && <p role="status" className="op-xs-m">{msg}</p>}
+      {open && (
+        <div role="dialog" aria-modal="true" aria-labelledby="op-reset-dialog-title" className="op-modal-bg">
+          <div className="op-card op-modal-card">
+            <h4 id="op-reset-dialog-title" className="op-h2">{L.rT}</h4>
+            <p className="op-m">{L.rB}</p>
+            <div className="op-row-wrap op-end">
+              <button type="button" className="op-pill-secondary" onClick={() => setOpen(false)}>{L.cC}</button>
+              <button type="button" className="op-pill-primary" onClick={() => { onResetAll(); setOpen(false); setMsg(L.rn); }}>{L.cF}</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+};

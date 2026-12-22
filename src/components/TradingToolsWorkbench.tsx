@@ -43,7 +43,7 @@ export interface TradingToolsWorkbenchProps {
   // Compare
   comparisonSlug?: string;
   // Profile
-  profileSubTab?: 'roadmap' | 'quiz';
+  profileSubTab?: 'cockpit' | 'roadmap' | 'quiz';
   profileExamSlug?: string;
   // Delivery Suite
   deliveryModuleSlug?: string;

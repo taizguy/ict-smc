@@ -479,7 +479,7 @@ export interface ResolvedWorkbenchRoute {
   graphStep?: number;
   graphNodeId?: string;
   comparisonSlug?: string;
-  profileSubTab?: 'roadmap' | 'quiz';
+  profileSubTab?: 'cockpit' | 'roadmap' | 'quiz';
   profileExamSlug?: string;
   deliveryModuleSlug?: string;
 }
@@ -849,7 +849,7 @@ export function resolveWorkbenchRoute(pathname: string): ResolvedWorkbenchRoute 
         metaDescription: 'Device-local curriculum completion and fixed practice quizzes. Educational study only; no professional certification.',
         badge: 'Diagnostics',
         isCanonical: isCanonicalToolSlug,
-        profileSubTab: 'roadmap'
+        profileSubTab: 'cockpit'
       };
     }
 

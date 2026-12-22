@@ -8,11 +8,11 @@ export const quizQuestions: QuizQuestion[] = [
     question: 'In a continuous limit-order book, which mechanism can move executed prices upward when aggressive buying consumes available asks?',
     options: [
       'Because the number of registered buyers exceeds the number of registered sellers.',
-      'Because aggressive market buy orders exhaust the available resting limit sell orders (asks) across consecutive price queues.',
       'Because the exchange algorithm recalculates the fair asset value based on moving averages.',
+      'Because aggressive market buy orders exhaust the available resting limit sell orders (asks) across consecutive price queues.',
       'Because market makers are required by law to mark prices higher.'
     ],
-    correctIndex: 1,
+    correctIndex: 2,
     explanation: 'In every executed trade, buyers and sellers are equal in volume. Price rises because aggressive market orders consume all available limit sell orders at lower prices, forcing the next trade to execute at higher asks.',
     difficulty: 'beginner'
   },
@@ -22,12 +22,12 @@ export const quizQuestions: QuizQuestion[] = [
     type: 'definition',
     question: 'Why is liquidity resting above an old swing high called "Buy Side Liquidity" (BSL)?',
     options: [
-      'Because it consists of limit buy orders from dip buyers.',
       'Because short sellers place buy stop-loss orders above the high, and breakout traders place buy stop-entry orders there.',
+      'Because it consists of limit buy orders from dip buyers.',
       'Because buyers have already bought that level.',
       'Because price automatically reverses to buy that area.'
     ],
-    correctIndex: 1,
+    correctIndex: 0,
     explanation: 'In this framework, stops above a high are a hypothesis about potential buying interest. Stop-market orders become market orders on triggering; stop-limit orders become limit orders and may not fill. Actual order concentration cannot be established from candles alone.',
     difficulty: 'beginner'
   },
@@ -38,11 +38,11 @@ export const quizQuestions: QuizQuestion[] = [
     question: 'In a Bullish Fair Value Gap, which two candle boundaries define the imbalance zone?',
     options: [
       'Candle 1 Low and Candle 2 High',
-      'Candle 1 High and Candle 3 Low',
       'Candle 2 Open and Candle 3 Close',
-      'Candle 1 Close and Candle 3 Open'
+      'Candle 1 Close and Candle 3 Open',
+      'Candle 1 High and Candle 3 Low'
     ],
-    correctIndex: 1,
+    correctIndex: 3,
     explanation: 'A Bullish FVG exists in the gap where Candle 1 High is lower than Candle 3 Low. The space between them is the un-overlapped imbalance created by Candle 2 displacement.',
     difficulty: 'beginner'
   },

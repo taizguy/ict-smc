@@ -85,13 +85,20 @@ function readExternalSnapshot(): ExternalProgressSnapshot {
       : [],
   );
 
-  const examsRaw = safeReadJson<Record<string, { score?: number; submitted?: boolean }>>(
-    PRACTICE_EXAMS_KEY,
-    {},
+  const examsRaw = safeReadJson<unknown>(PRACTICE_EXAMS_KEY, {});
+  const examsMap = (
+    examsRaw &&
+    typeof examsRaw === 'object' &&
+    !Array.isArray(examsRaw) &&
+    (examsRaw as { version?: unknown; value?: unknown }).version === 1 &&
+    (examsRaw as { value?: unknown }).value &&
+    typeof (examsRaw as { value?: unknown }).value === 'object'
+      ? (examsRaw as { value: Record<string, { score?: number; submitted?: boolean }> }).value
+      : (examsRaw as Record<string, { score?: number; submitted?: boolean }>)
   );
   const passedExamsCount =
-    examsRaw && typeof examsRaw === 'object'
-      ? Object.values(examsRaw).filter((a) => a && a.submitted && (a.score ?? 0) >= 80).length
+    examsMap && typeof examsMap === 'object' && !Array.isArray(examsMap)
+      ? Object.values(examsMap).filter((a) => a && a.submitted && (a.score ?? 0) >= 80).length
       : 0;
 
   return { chartLabDrills, completedChapterIds, passedExamsCount };

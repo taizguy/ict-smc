@@ -6,7 +6,6 @@ import { PASS_THRESHOLD, useOperatorProgress } from '../hooks/useOperatorProgres
 import { MASTERY_EXAMS } from '../utils/workbenchToolRoutes';
 import { DataPortabilityPanel } from './profile/DataPortabilityPanel';
 import { ReadinessGauge } from './profile/ReadinessGauge';
-import { Notice } from './ToolUI';
 
 export interface MasteryDashboardProps {
   initialSubTab?: 'cockpit' | 'roadmap' | 'quiz';
@@ -24,10 +23,11 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
   const { href, locale } = useTranslation();
   const L = getMpStrings(locale);
   const op = useOperatorProgress();
+  const { partSummaries: parts, examSummaries: exams, telemetry: tel } = op;
   const tab: 'cockpit' | 'roadmap' | 'quiz' = initialExamSlug ? 'quiz' : initialSubTab;
   const examIdx = Math.max(0, MASTERY_EXAMS.findIndex((e) => e.slug === initialExamSlug));
   const quiz = quizzes[examIdx];
-  const prior = op.examSummaries[examIdx]?.attempt;
+  const prior = exams[examIdx]?.attempt;
 
   const [partFilter, setPartFilter] = useState<PartFilter>('all');
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -49,33 +49,41 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
   const answeredCount = Object.keys(answers).length;
   const canReset = answeredCount > 0 || submitted;
 
-  const counts = { all: op.partSummaries.length, in_progress: 0, completed: 0, not_started: 0, exam_ready: 0 };
-  for (const p of op.partSummaries) {
+  const counts = { all: parts.length, in_progress: 0, completed: 0, not_started: 0, exam_ready: 0 };
+  for (const p of parts) {
     counts[p.status]++;
     if (p.isExamReady) counts.exam_ready++;
   }
-  const filteredParts = op.partSummaries.filter((p) => (partFilter === 'all' ? true : partFilter === 'exam_ready' ? p.isExamReady : p.status === partFilter));
+  const filteredParts = parts.filter((p) => (partFilter === 'all' ? true : partFilter === 'exam_ready' ? p.isExamReady : p.status === partFilter));
 
   const diagnostics: { id: string; title: string; detail: string; route: string }[] = [];
-  op.examSummaries.forEach((ex) => {
-    if (ex.submitted && !ex.passed && ex.score !== null) diagnostics.push({ id: ex.meta.id, title: ex.meta.title, detail: `${L.rr} (${ex.score.toFixed(0)}%)`, route: ex.route });
+  exams.forEach((ex) => {
+    if (ex.submitted && !ex.passed && ex.score !== null) diagnostics.push({ id: ex.meta.id, title: L[`x${ex.idx}`], detail: `${L.rr} (${ex.score.toFixed(0)}%)`, route: ex.route });
   });
-  op.partSummaries.forEach((p) => {
+  parts.forEach((p) => {
     if (p.status === 'completed' && !p.examPassed) diagnostics.push({ id: `r-${p.slug}`, title: p.part, detail: L.rx, route: p.mappedExam.route });
     else if (p.status === 'in_progress' && p.nextUnfinishedChapter) diagnostics.push({ id: `n-${p.slug}`, title: p.part, detail: `${L.nm}: ${p.nextUnfinishedChapter.title}`, route: `/learn/${p.nextUnfinishedChapter.slug}/` });
   });
+  if (!diagnostics.length && (op.completedChaptersCount < op.totalChapters || op.passedExamsCount < exams.length)) {
+    if (op.nextUnfinishedChapter) diagnostics.push({ id: 'd-ch', title: op.nextUnfinishedChapter.title, detail: L.nm, route: `/learn/${op.nextUnfinishedChapter.slug}/` });
+    const nextExam = exams.find((e) => !e.passed);
+    if (nextExam) diagnostics.push({ id: 'd-ex', title: L[`x${nextExam.idx}`], detail: L.st, route: nextExam.route });
+  }
 
   const ctaHref = op.nextUnfinishedChapter ? href(`/learn/${op.nextUnfinishedChapter.slug}/`) : href('/tools/profile/exams/foundations-mechanics/');
   const ctaLabel = op.isZeroState ? L.c1 : op.nextUnfinishedChapter ? `${L.rs}: ${op.nextUnfinishedChapter.title}` : L.fn;
+  const { chartLab: cL, knowledgeGraph: kG, backtestLab: bT } = tel;
   const crossLabs = [
-    ['/tools/chartlab/', L.cl, '', `${op.telemetry.chartLab.masteredCount}/${op.telemetry.chartLab.totalCount}`, L.sk, `${op.telemetry.chartLab.streakDays}d`],
-    ['/tools/knowledge-graph/', L.kg, L.rc, op.telemetry.knowledgeGraph.recallPassedCount, L.du, op.telemetry.knowledgeGraph.reviewDueCount],
-    ['/tools/backtest/', L.bt, L.td, op.telemetry.backtestLab.closedTradesCount, L.pr, `${op.telemetry.backtestLab.processScore}%`],
+    ['/tools/chartlab/', L.cl, '', `${cL.masteredCount}/${cL.totalCount}`, L.sk, `${cL.streakDays}d`],
+    ['/tools/knowledge-graph/', L.kg, L.rc, kG.recallPassedCount, L.du, kG.reviewDueCount],
+    ['/tools/backtest/', L.bt, L.td, bT.closedTradesCount, L.pr, `${bT.processScore}%`],
   ] as const;
+  const SM = { completed: ['pass', L.cm], in_progress: ['warn', L.ip], not_started: ['neutral', L.ns] } as const;
+  const P = 'op-pill-secondary';
 
-  const eb = (att: { submitted: boolean; score: number } | null, pass: boolean, fallback: string) => (
-    <span className={`op-badge ${att?.submitted ? (pass ? 'op-badge--pass' : 'op-badge--fail') : 'op-badge--neutral'}`}>
-      {att?.submitted ? <><B c={`${att.score.toFixed(0)}%`} /> · {pass ? L.ps : L.rt}</> : fallback}
+  const eb = (sc: number | null, pass: boolean, fallback: string) => (
+    <span className={`op-badge ${sc !== null ? (pass ? 'op-badge--pass' : 'op-badge--fail') : 'op-badge--neutral'}`}>
+      {sc !== null ? <><B c={`${sc.toFixed(0)}%`} /> · {pass ? L.ps : L.rt}</> : fallback}
     </span>
   );
 
@@ -89,20 +97,18 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
           </div>
           <nav className="op-row-wrap" aria-label={L.nv}>
             {([['cockpit', '/tools/profile/', L.tc], ['roadmap', '/tools/profile/roadmap/', L.tr], ['quiz', '/tools/profile/exams/', L.te]] as const).map(([k, path, lbl]) => (
-              <a key={k} className="op-pill-secondary" aria-current={tab === k ? 'page' : undefined} href={href(path)}>{lbl}</a>
+              <a key={k} className={P} aria-current={tab === k ? 'page' : undefined} href={href(path)}>{lbl}</a>
             ))}
           </nav>
         </div>
-        <Notice>
-          These are fixed educational practice questions, not a professional certification or a test of live-trading readiness. Scores and answers stay on this device. The practice pass threshold is 80%; complete every answer before submitting.
-        </Notice>
+        <p className="op-notice">{L.ntc}</p>
         {op.mounted && op.storageError && <p role="alert" className="op-badge op-badge--fail">{op.storageError}</p>}
       </header>
 
       {tab === 'cockpit' && (
         <>
           <section className="op-hero-bento">
-            <div className="op-card op-between">
+            <div className="op-card">
               <div className="op-row-between">
                 <span className="op-badge op-badge--neutral">{L[`t${op.operatorTierLevel}` as keyof MpStrings]}</span>
                 {op.isZeroState && <span className="op-badge op-badge--warn">{L.zs}</span>}
@@ -112,14 +118,14 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
                 curriculumDone={op.completedChaptersCount}
                 curriculumTotal={op.totalChapters}
                 examsPassed={op.passedExamsCount}
-                examsTotal={MASTERY_EXAMS.length}
-                chartLabDone={op.telemetry.chartLab.masteredCount}
-                chartLabTotal={op.telemetry.chartLab.totalCount}
+                examsTotal={exams.length}
+                chartLabDone={cL.masteredCount}
+                chartLabTotal={cL.totalCount}
               />
               {op.isZeroState && <p className="op-m">{L.zi}</p>}
               <div className="op-row-wrap">
                 <a className="op-pill-primary" href={ctaHref}><span>{ctaLabel}</span>{AR}</a>
-                {op.isZeroState && <a className="op-pill-secondary" href={href('/tools/profile/exams/foundations-mechanics/')}>{L.e1}</a>}
+                {op.isZeroState && <a className={P} href={href('/tools/profile/exams/foundations-mechanics/')}>{L.e1}</a>}
               </div>
             </div>
 
@@ -130,10 +136,10 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
                   <span className="op-xs-m op-num">{L.av}: <B c={op.averageExamScore !== null ? `${op.averageExamScore}%` : '—'} /></span>
                 </div>
                 <div className="op-sp2">
-                  {op.examSummaries.map((item) => (
+                  {exams.map((item) => (
                     <a key={item.meta.id} href={href(item.route)} className="op-row-link">
-                      <span className="op-s">{item.meta.title}</span>
-                      {eb(item.attempt, item.passed, L.st)}
+                      <span className="op-s">{L[`x${item.idx}`]}</span>
+                      {eb(item.score, item.passed, L.st)}
                     </a>
                   ))}
                 </div>
@@ -172,39 +178,38 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
               {filteredParts.length === 0 ? (
                 <div className="op-card op-row-between">
                   <p className="op-m">{L.nf}</p>
-                  <button type="button" className="op-pill-secondary" onClick={() => setPartFilter('all')}>{L.sa}</button>
+                  <button type="button" className={P} onClick={() => setPartFilter('all')}>{L.sa}</button>
                 </div>
               ) : (
                 <div className="op-grid-2">
                   {filteredParts.map((part) => {
                     const nxt = part.nextUnfinishedChapter;
+                    const [sc, sl] = SM[part.status];
                     return (
-                    <article className="op-card op-between" key={part.slug}>
-                      <div className="op-sp2">
-                        <div className="op-row-between">
-                          <span className={`op-badge ${part.status === 'completed' ? 'op-badge--pass' : part.status === 'in_progress' ? 'op-badge--warn' : 'op-badge--neutral'}`}>
-                            {part.status === 'completed' ? L.cm : part.status === 'in_progress' ? L.ip : L.ns}
-                          </span>
-                          {eb(part.examAttempt, part.examPassed, L.nt)}
+                      <article className="op-card op-between" key={part.slug}>
+                        <div className="op-sp2">
+                          <div className="op-row-between">
+                            <span className={`op-badge op-badge--${sc}`}>{sl}</span>
+                            {eb(part.examScore, part.examPassed, L.nt)}
+                          </div>
+                          <h4 className="op-h3">{part.part}</h4>
+                          <p className="op-m op-num"><B c={`${part.completedCount}/${part.totalCount}`} /> {L.ld} (<B c={`${part.percent}%`} />)</p>
+                          <div className="op-progress-track" role="progressbar" aria-label={part.part} aria-valuemin={0} aria-valuemax={part.totalCount} aria-valuenow={part.completedCount}>
+                            <div className={`op-progress-fill ${part.status === 'completed' ? 'op-progress-fill--complete' : ''}`} data-nz={part.completedCount > 0} style={{ width: `${part.completedCount > 0 ? Math.max(4, part.percent) : 0}%` }} />
+                            {part.percent < 100 && <span className="op-progress-stop" aria-hidden="true" />}
+                          </div>
                         </div>
-                        <h4 className="op-h3">{part.part}</h4>
-                        <p className="op-m op-num"><B c={`${part.completedCount}/${part.totalCount}`} /> {L.ld} (<B c={`${part.percent}%`} />)</p>
-                        <div className="op-progress-track" role="progressbar" aria-label={part.part} aria-valuemin={0} aria-valuemax={part.totalCount} aria-valuenow={part.completedCount}>
-                          <div className={`op-progress-fill ${part.status === 'completed' ? 'op-progress-fill--complete' : ''}`} style={{ width: `${part.completedCount > 0 ? Math.max(4, part.percent) : 0}%` }} />
-                          {part.percent < 98 && <span className="op-progress-stop" aria-hidden="true" />}
+                        <div className="op-sp2">
+                          <a className={`${P} op-between`} href={nxt ? href(`/learn/${nxt.slug}/`) : href(`/curriculum/${part.slug}/`)}>
+                            <span className="op-trunc">{nxt ? `${L.cn}: ${nxt.title}` : L.rv}</span>
+                            {AR}
+                          </a>
+                          <a className="op-link op-link-sm" href={href(part.mappedExam.route)}>
+                            <span>{L.mx}: {L[`x${part.examIndex}`]}</span>
+                            {AR}
+                          </a>
                         </div>
-                      </div>
-                      <div className="op-sp2">
-                        <a className="op-pill-secondary op-between" href={nxt ? href(`/learn/${nxt.slug}/`) : href(`/curriculum/${part.slug}/`)}>
-                          <span className="op-trunc">{nxt ? `${L.cn}: ${nxt.title}` : L.rv}</span>
-                          {AR}
-                        </a>
-                        <a className="op-link op-link-sm" href={href(part.mappedExam.route)}>
-                          <span>{L.mx}: {part.mappedExam.exam.title}</span>
-                          {AR}
-                        </a>
-                      </div>
-                    </article>
+                      </article>
                     );
                   })}
                 </div>
@@ -231,15 +236,18 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
               <section className="op-card">
                 <h3 className="op-h3">{L.ts}</h3>
                 <ol className="op-sp1">
-                  {TIER_MINS.map((minPct, level) => (
-                    <li key={level} className={`op-tier-row ${op.operatorTierLevel === level ? 'op-tier-row--current' : ''}`}>
-                      <span className="op-flex-min">
-                        <span aria-hidden="true" className={op.curriculumPercent >= minPct ? 'op-ok' : 'op-dim'}>✓</span>
-                        <span className="op-trunc">{L[`t${level}` as keyof MpStrings]}</span>
-                      </span>
-                      <span className="op-num op-xs-m shrink-0"><B c={`${minPct}%+`} /></span>
-                    </li>
-                  ))}
+                  {TIER_MINS.map((minPct, level) => {
+                    const unlocked = op.curriculumPercent >= minPct;
+                    return (
+                      <li key={level} className={`op-tier-row ${op.operatorTierLevel === level ? 'op-tier-row--current' : ''}`}>
+                        <span className="op-flex-min">
+                          <span aria-hidden="true" className={unlocked ? 'op-ok' : 'op-dim'}>{unlocked ? '✓' : '○'}</span>
+                          <span className="op-trunc">{L[`t${level}` as keyof MpStrings]}</span>
+                        </span>
+                        <span className="op-num op-xs-m shrink-0"><B c={`${minPct}%+`} /></span>
+                      </li>
+                    );
+                  })}
                 </ol>
               </section>
 
@@ -255,7 +263,7 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
             <h3 className="op-h2">{L.mT}</h3>
             <p className="op-m">{L.mL}</p>
           </div>
-          {op.partSummaries.map((part, idx) => (
+          {parts.map((part, idx) => (
             <React.Fragment key={part.slug}>
               <article className="op-card">
                 <div className="op-row-between">
@@ -272,13 +280,13 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
                 </ol>
               </article>
               {idx % 2 === 1 && (
-                <div className="op-card op-row-between">
+                <div className="op-card op-checkpoint-card">
                   <div>
                     <p className="op-xs-m">{L.ck}</p>
-                    <p className="op-h3">{part.mappedExam.exam.title}</p>
+                    <p className="op-h3">{L[`x${part.examIndex}`]}</p>
                   </div>
                   <a className="op-pill-primary" href={href(part.mappedExam.route)}>
-                    <span>{part.examAttempt?.submitted ? `${part.examAttempt.score.toFixed(0)}% · ${part.examPassed ? L.ps : L.rt}` : L.oc}</span>
+                    <span>{part.examScore !== null ? `${part.examScore.toFixed(0)}% · ${part.examPassed ? L.ps : L.rt}` : L.oc}</span>
                     {AR}
                   </a>
                 </div>
@@ -292,22 +300,17 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
         <>
           <section className="op-card">
             <nav aria-label={L.te} className="op-row-wrap">
-              {op.examSummaries.map((ex, i) => (
-                <a className="op-pill-secondary" key={ex.meta.slug} aria-current={examIdx === i ? 'page' : undefined} href={href(ex.route)}>
-                  <span>{ex.meta.title}</span>
-                  {ex.submitted && ex.score !== null && <span className="op-num op-xs"><B c={`${ex.score.toFixed(0)}%`} /> {ex.passed ? L.ps : L.rt}</span>}
+              {exams.map((ex, i) => (
+                <a className={P} key={ex.meta.slug} aria-current={examIdx === i ? 'page' : undefined} href={href(ex.route)}>
+                  <span>{L[`x${ex.idx}`]}</span>
+                  {ex.score !== null && <span className="op-num op-xs"><B c={`${ex.score.toFixed(0)}%`} /> {ex.passed ? L.ps : L.rt}</span>}
                 </a>
               ))}
             </nav>
-            <div className="op-row-between">
-              <div>
-                <h2 className="op-h2">{quiz.title}</h2>
-                <p className="op-m">{quiz.description}</p>
-                <p className="op-sm op-num"><B c={quiz.questions.length} /> {L.fq} · <B c={answeredCount} /> {L.an}</p>
-              </div>
-              <button type="button" className="op-pill-secondary" disabled={!canReset} onClick={() => { setAnswers({}); setSubmitted(false); op.saveExamAttempt(quiz.id, {}, false, 0); setStatusMsg(L.aR); }}>
-                {L.rA}
-              </button>
+            <div>
+              <h2 className="op-h2">{quiz.title}</h2>
+              <p className="op-m">{quiz.description}</p>
+              <p className="op-sm op-num"><B c={quiz.questions.length} /> {L.fq} · <B c={answeredCount} /> {L.an}</p>
             </div>
           </section>
 
@@ -326,9 +329,9 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
                   <div className="op-sp2">
                     {q.options.map((opt, j) => {
                       const isSel = sel === j;
-                      const stateCls = submitted ? (q.correctIndex === j ? 'op-option-card--correct' : isSel ? 'op-option-card--wrong' : '') : isSel ? 'op-option-card--selected' : '';
+                      const st = submitted ? (q.correctIndex === j ? 'correct' : isSel ? 'wrong' : '') : isSel ? 'selected' : '';
                       return (
-                        <label key={j} className={`op-option-card ${stateCls}`}>
+                        <label key={j} className={`op-option-card ${st ? `op-option-card--${st}` : ''}`}>
                           <input type="radio" name={q.id} value={j} checked={isSel} readOnly={submitted} onChange={() => {
                             if (submitted) return;
                             const next = { ...answers, [q.id]: j };
@@ -349,7 +352,12 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
                 </fieldset>
               );
             })}
-            <div><button type="submit" className="op-pill-primary" disabled={submitted || !allAnswered || op.storageUnreadable}>{L.sE}</button></div>
+            <div className="op-row-wrap">
+              <button type="submit" className="op-pill-primary" disabled={submitted || !allAnswered || op.storageUnreadable}>{L.sE}</button>
+              <button type="button" className={P} disabled={!canReset} onClick={() => { setAnswers({}); setSubmitted(false); op.saveExamAttempt(quiz.id, {}, false, 0); setStatusMsg(L.aR); }}>
+                {L.rA}
+              </button>
+            </div>
           </form>
 
           {submitted && (

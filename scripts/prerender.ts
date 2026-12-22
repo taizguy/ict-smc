@@ -156,6 +156,8 @@ function collectRouteCss(routePath: string, chapterId?: number): string[] {
     markers.push('src/components/practice/PracticeLoopPage.tsx', 'src/components/TradingToolsWorkbench.tsx', 'src/components/TradeSimulator.tsx', 'src/components/BacktestLab.tsx', 'src/components/InstitutionalToolsSuite.tsx');
   } else if (routePath.startsWith('/tools/journal/')) {
     markers.push('src/components/TradingToolsWorkbench.tsx', 'src/components/TradingJournal.tsx');
+  } else if (routePath.startsWith('/tools/profile/')) {
+    markers.push('src/components/TradingToolsWorkbench.tsx', 'src/components/MasteryDashboard.tsx');
   } else if (routePath.startsWith('/tools/') || routePath.startsWith('/workbench/')) {
     markers.push('src/components/TradingToolsWorkbench.tsx', 'src/components/TradingToolsOverview.tsx');
   }

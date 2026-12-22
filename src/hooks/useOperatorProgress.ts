@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { quizzes } from '../data/quizzesData';
 import { topicClusters } from '../utils/topicClusters';
 import { MASTERY_EXAMS, type MasteryExamMeta } from '../utils/workbenchToolRoutes';
 import { computeProcessScore, type BacktestSessionStoreData } from '../utils/practiceV2/backtestSessionStore';
@@ -35,13 +36,15 @@ export interface PartProgressSummary {
   status: 'completed' | 'in_progress' | 'not_started';
   chapters: { id: number; slug: string; title: string }[];
   nextUnfinishedChapter: { id: number; slug: string; title: string } | null;
+  examIndex: number;
   mappedExam: { exam: MasteryExamMeta; route: string };
-  examAttempt: ExamAttempt | null;
+  examScore: number | null;
   examPassed: boolean;
   isExamReady: boolean;
 }
 
 export interface ExamStatusSummary {
+  idx: number;
   meta: MasteryExamMeta;
   attempt: ExamAttempt | null;
   submitted: boolean;
@@ -67,31 +70,27 @@ function readJson<T>(key: string, fb: T): T {
 
 function readTelemetry() {
   if (typeof window === 'undefined') return EMPTY_TEL;
-  const ch = readJson<{ masteredDrillIds?: unknown; streakDays?: unknown }>('learnsmc_chartlab_v2', {});
-  const masteredCount = Math.min(CHART_LAB_TOTAL_DRILLS, Array.isArray(ch.masteredDrillIds) ? new Set(ch.masteredDrillIds.filter((v): v is string => typeof v === 'string')).size : 0);
+  const ch = readJson<Record<string, unknown>>('learnsmc_chartlab_v2', {});
+  const masteredCount = Math.min(24, Array.isArray(ch.masteredDrillIds) ? new Set(ch.masteredDrillIds.filter((v): v is string => typeof v === 'string')).size : 0);
   const streakDays = typeof ch.streakDays === 'number' && Number.isFinite(ch.streakDays) ? Math.max(0, Math.floor(ch.streakDays)) : 0;
 
   const kg = readJson<{ version?: unknown; nodes?: Record<string, { recallPassed?: boolean; manualMastered?: boolean; masteredAt?: string }> }>('learnsmc_kg_v1', {});
-  const nodes = kg?.version === 1 && kg.nodes ? Object.values(kg.nodes) : [];
   const now = Date.now();
   let recallPassedCount = 0;
   let reviewDueCount = 0;
-  for (const n of nodes) {
+  for (const n of kg?.version === 1 && kg.nodes ? Object.values(kg.nodes) : []) {
     if (!n || typeof n !== 'object') continue;
     if (n.recallPassed) recallPassedCount++;
-    if ((n.manualMastered || n.recallPassed) && n.masteredAt) {
-      const t = Date.parse(n.masteredAt);
-      if (Number.isFinite(t) && now - t > REVIEW_MS) reviewDueCount++;
-    }
+    if ((n.manualMastered || n.recallPassed) && n.masteredAt && now - Date.parse(n.masteredAt) > REVIEW_MS) reviewDueCount++;
   }
 
   const btRaw = readJson<unknown>('learnsmc_backtest_journal_v2', []);
-  const trades = Array.isArray(btRaw) ? btRaw.filter((t): t is { entryEpoch: number; netPnl: number; quality?: string; mistake?: string } => Boolean(t && typeof t === 'object' && typeof (t as { netPnl?: unknown }).netPnl === 'number')) : [];
+  const trades = Array.isArray(btRaw) ? btRaw.filter((t): t is { entryEpoch: number; netPnl: number; quality?: string; mistake?: string } => typeof (t as { netPnl?: unknown })?.netPnl === 'number') : [];
   const bts = readJson<Partial<BacktestSessionStoreData> | null>('learnsmc_backtest_sessions_v1', null);
   return {
-    chartLab: { masteredCount, totalCount: CHART_LAB_TOTAL_DRILLS, streakDays },
+    chartLab: { masteredCount, totalCount: 24, streakDays },
     knowledgeGraph: { recallPassedCount, reviewDueCount },
-    backtestLab: { closedTradesCount: trades.length, blindSessionsCount: bts && typeof bts.blindSessionCount === 'number' ? Math.max(0, Math.floor(bts.blindSessionCount)) : 0, processScore: computeProcessScore(trades, bts && Array.isArray(bts.skippedSetups) ? bts.skippedSetups : [], true).score },
+    backtestLab: { closedTradesCount: trades.length, blindSessionsCount: typeof bts?.blindSessionCount === 'number' ? Math.max(0, Math.floor(bts.blindSessionCount)) : 0, processScore: computeProcessScore(trades, Array.isArray(bts?.skippedSetups) ? bts.skippedSetups : [], true).score },
   };
 }
 
@@ -116,10 +115,14 @@ export function useOperatorProgress() {
   }, []);
 
   const completedSet = new Set(completedChapterIds);
-  const examSummaries: ExamStatusSummary[] = MASTERY_EXAMS.map((meta) => {
+  const examSummaries: ExamStatusSummary[] = MASTERY_EXAMS.map((meta, idx) => {
     const attempt = attemptsStorage.value[meta.id] || null;
     const submitted = Boolean(attempt?.submitted);
-    return { meta, attempt, submitted, passed: submitted && (attempt!.score ?? 0) >= PASS_THRESHOLD, score: submitted ? attempt!.score : null, route: `/tools/profile/exams/${meta.slug}/` };
+    const qs = quizzes[idx]?.questions || [];
+    const score = submitted && qs.length
+      ? (qs.filter((q) => attempt!.answers[q.id] === q.correctIndex).length / qs.length) * 100
+      : null;
+    return { idx, meta, attempt, submitted, passed: score !== null && score >= PASS_THRESHOLD, score, route: `/tools/profile/exams/${meta.slug}/` };
   });
 
   const partSummaries: PartProgressSummary[] = PUBLISHED_CLUSTERS.map((cluster, idx) => {
@@ -128,9 +131,10 @@ export function useOperatorProgress() {
     const totalCount = chapters.length;
     const percent = totalCount ? Math.round((completedCount / totalCount) * 100) : 0;
     const status = completedCount >= totalCount && totalCount ? 'completed' : completedCount ? 'in_progress' : 'not_started';
-    const exam = MASTERY_EXAMS[+('0011223344'[idx]) || 0];
+    const examIndex = idx >> 1;
+    const exam = MASTERY_EXAMS[examIndex];
     const mappedExam = { exam, route: `/tools/profile/exams/${exam.slug}/` };
-    const ex = examSummaries.find((e) => e.meta.slug === exam.slug);
+    const ex = examSummaries[examIndex];
     const examPassed = Boolean(ex?.passed);
     return {
       slug: cluster.slug,
@@ -141,8 +145,9 @@ export function useOperatorProgress() {
       status,
       chapters,
       nextUnfinishedChapter: chapters.find((ch) => !completedSet.has(ch.id)) || null,
+      examIndex,
       mappedExam,
-      examAttempt: ex?.attempt || null,
+      examScore: ex?.score ?? null,
       examPassed,
       isExamReady: !examPassed && (status === 'completed' || completedCount > 0),
     };
@@ -158,7 +163,8 @@ export function useOperatorProgress() {
   const isZeroState = mounted && !completedChaptersCount && !submittedExams.length && !telemetry.chartLab.masteredCount;
   const operatorTierLevel = curriculumPercent >= 90 ? 5 : curriculumPercent >= 70 ? 4 : curriculumPercent >= 45 ? 3 : curriculumPercent >= 25 ? 2 : curriculumPercent >= 10 ? 1 : 0;
 
-  const backupPayload = () => ({ schema: 'learnsmc-operator-backup-v1', version: 1, exportedAt: new Date().toISOString(), completedChapterIds, examAttempts: attemptsStorage.value });
+  const iso = () => new Date().toISOString();
+  const backupPayload = () => ({ schema: 'learnsmc-operator-backup-v1', version: 1, exportedAt: iso(), completedChapterIds, examAttempts: attemptsStorage.value });
 
   return {
     mounted,
@@ -177,8 +183,8 @@ export function useOperatorProgress() {
     storageError: attemptsStorage.error,
     storageUnreadable: attemptsStorage.unreadable,
     saveExamAttempt: (examId: string, answers: Record<string, number>, submitted: boolean, score: number) =>
-      attemptsStorage.save({ ...attemptsStorage.value, [examId]: { answers, submitted, score, passed: submitted && score >= PASS_THRESHOLD, date: new Date().toISOString() } }),
-    downloadBackup: () => downloadJson(`learnsmc-operator-backup-${new Date().toISOString().slice(0, 10)}.json`, backupPayload()),
+      attemptsStorage.save({ ...attemptsStorage.value, [examId]: { answers, submitted, score, passed: submitted && score >= PASS_THRESHOLD, date: iso() } }),
+    downloadBackup: () => downloadJson(`learnsmc-operator-backup-${iso().slice(0, 10)}.json`, backupPayload()),
     copyBackup: async () => {
       try { await navigator.clipboard.writeText(JSON.stringify(backupPayload(), null, 2)); return true; } catch { return false; }
     },
@@ -186,16 +192,16 @@ export function useOperatorProgress() {
       try {
         const obj = JSON.parse(rawJson) as Record<string, unknown>;
         if (obj?.schema !== 'learnsmc-operator-backup-v1' || obj.version !== 1 || !Array.isArray(obj.completedChapterIds) || !isExamAttemptsMap(obj.examAttempts)) {
-          return { ok: false, error: 'Invalid backup.' };
+          return { ok: false, error: 'Invalid.' };
         }
         const ids = Array.from(new Set(obj.completedChapterIds.filter((id): id is number => typeof id === 'number' && PUBLISHED_IDS.has(id))));
         window.localStorage.setItem(K_DONE, JSON.stringify(ids));
-        if (!attemptsStorage.replace(obj.examAttempts)) return { ok: false, error: 'Write failed.' };
+        if (!attemptsStorage.replace(obj.examAttempts)) return { ok: false, error: 'Failed.' };
         setCompletedChapterIds(ids);
         refresh();
         return { ok: true, chapters: ids.length, exams: Object.keys(obj.examAttempts).length };
       } catch {
-        return { ok: false, error: 'Invalid JSON.' };
+        return { ok: false, error: 'Bad JSON.' };
       }
     },
     resetAllProgress: () => {

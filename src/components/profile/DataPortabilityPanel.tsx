@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { MpStrings } from '../../data/masteryProfileI18n';
 
 export interface DataPortabilityPanelProps {
@@ -21,15 +22,30 @@ export const DataPortabilityPanel: React.FC<DataPortabilityPanelProps> = ({ L, o
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
+  const P = 'op-pill-secondary';
   const doneMsg = (r: { chapters: number; exams: number }) => `${r.chapters}/${r.exams}`;
+
+  const modal = open && typeof document !== 'undefined' ? createPortal(
+    <div role="dialog" aria-modal="true" aria-labelledby="op-reset-dialog-title" className="op-modal-bg">
+      <div className="op-modal-card">
+        <h4 id="op-reset-dialog-title" className="op-h2">{L.rT}</h4>
+        <p className="op-m">{L.rB}</p>
+        <div className="op-row-wrap op-end">
+          <button type="button" className="op-modal-btn-sec" onClick={() => setOpen(false)}>{L.cC}</button>
+          <button type="button" className="op-modal-btn-pri" onClick={() => { onResetAll(); setOpen(false); setMsg(L.rn); }}>{L.cF}</button>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  ) : null;
 
   return (
     <section className="op-card">
       <h3 className="op-h3">{L.dp}</h3>
       <div className="op-row-wrap">
-        <button type="button" className="op-pill-secondary" onClick={onDownload}>{L.ej}</button>
-        <button type="button" className="op-pill-secondary" onClick={async () => setMsg(L[(await onCopy()) ? 'cp' : 'cf'])}>{L.cj}</button>
-        <label className="op-pill-secondary cursor-pointer">
+        <button type="button" className={P} onClick={onDownload}>{L.ej}</button>
+        <button type="button" className={P} onClick={async () => setMsg(L[(await onCopy()) ? 'cp' : 'cf'])}>{L.cj}</button>
+        <label className={`${P} cursor-pointer`}>
           {L.ij}
           <input type="file" accept="application/json,.json" className="sr-only" onChange={async (e) => {
             const f = e.target.files?.[0];
@@ -43,26 +59,15 @@ export const DataPortabilityPanel: React.FC<DataPortabilityPanelProps> = ({ L, o
       <div className="op-sp2">
         <textarea aria-label={L.ij} rows={2} value={text} onChange={(e) => setText(e.target.value)} placeholder={L.pp} className="op-textarea" />
         <div className="op-row-between">
-          <button type="button" className="op-pill-secondary" disabled={!text.trim()} onClick={() => {
+          <button type="button" className={P} disabled={!text.trim()} onClick={() => {
             const r = onImport(text);
             if (r.ok) { setText(''); setMsg(doneMsg(r)); } else setMsg(r.error);
           }}>{L.rj}</button>
-          <button type="button" className="op-pill-secondary op-rd-btn" onClick={() => setOpen(true)}>{L.ra}</button>
+          <button type="button" className={`${P} op-rd-btn`} onClick={() => setOpen(true)}>{L.ra}</button>
         </div>
       </div>
       {msg && <p role="status" className="op-xs-m">{msg}</p>}
-      {open && (
-        <div role="dialog" aria-modal="true" aria-labelledby="op-reset-dialog-title" className="op-modal-bg">
-          <div className="op-card op-modal-card">
-            <h4 id="op-reset-dialog-title" className="op-h2">{L.rT}</h4>
-            <p className="op-m">{L.rB}</p>
-            <div className="op-row-wrap op-end">
-              <button type="button" className="op-pill-secondary" onClick={() => setOpen(false)}>{L.cC}</button>
-              <button type="button" className="op-pill-primary" onClick={() => { onResetAll(); setOpen(false); setMsg(L.rn); }}>{L.cF}</button>
-            </div>
-          </div>
-        </div>
-      )}
+      {modal}
     </section>
   );
 };

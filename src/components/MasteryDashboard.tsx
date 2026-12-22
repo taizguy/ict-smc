@@ -57,21 +57,24 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
   const filteredParts = parts.filter((p) => (partFilter === 'all' ? true : partFilter === 'exam_ready' ? p.isExamReady : p.status === partFilter));
 
   const diagnostics: { id: string; title: string; detail: string; route: string }[] = [];
+  const pushD = (id: string, title: string, detail: string, route: string) => diagnostics.push({ id, title, detail, route });
   exams.forEach((ex) => {
-    if (ex.submitted && !ex.passed && ex.score !== null) diagnostics.push({ id: ex.meta.id, title: L[`x${ex.idx}`], detail: `${L.rr} (${ex.score.toFixed(0)}%)`, route: ex.route });
+    if (ex.submitted && !ex.passed && ex.score !== null) pushD(ex.meta.id, L[`x${ex.idx}`], `${L.rr} (${ex.score.toFixed(0)}%)`, ex.route);
   });
   parts.forEach((p) => {
-    if (p.status === 'completed' && !p.examPassed) diagnostics.push({ id: `r-${p.slug}`, title: p.part, detail: L.rx, route: p.mappedExam.route });
-    else if (p.status === 'in_progress' && p.nextUnfinishedChapter) diagnostics.push({ id: `n-${p.slug}`, title: p.part, detail: `${L.nm}: ${p.nextUnfinishedChapter.title}`, route: `/learn/${p.nextUnfinishedChapter.slug}/` });
+    if (p.status === 'completed' && !p.examPassed) pushD(`r-${p.slug}`, p.part, L.rx, p.mappedExam.route);
+    else if (p.status === 'in_progress' && p.nextUnfinishedChapter) pushD(`n-${p.slug}`, p.part, `${L.nm}: ${p.nextUnfinishedChapter.title}`, `/learn/${p.nextUnfinishedChapter.slug}/`);
   });
-  if (!diagnostics.length && (op.completedChaptersCount < op.totalChapters || op.passedExamsCount < exams.length)) {
-    if (op.nextUnfinishedChapter) diagnostics.push({ id: 'd-ch', title: op.nextUnfinishedChapter.title, detail: L.nm, route: `/learn/${op.nextUnfinishedChapter.slug}/` });
+  const nxtCh = op.nextUnfinishedChapter;
+  if (nxtCh && !diagnostics.some((d) => d.id[0] === 'n')) pushD('d-ch', nxtCh.title, L.nm, `/learn/${nxtCh.slug}/`);
+  if (!diagnostics.length && op.passedExamsCount < exams.length) {
     const nextExam = exams.find((e) => !e.passed);
-    if (nextExam) diagnostics.push({ id: 'd-ex', title: L[`x${nextExam.idx}`], detail: L.st, route: nextExam.route });
+    if (nextExam) pushD('d-ex', L[`x${nextExam.idx}`], L.st, nextExam.route);
   }
 
-  const ctaHref = op.nextUnfinishedChapter ? href(`/learn/${op.nextUnfinishedChapter.slug}/`) : href('/tools/profile/exams/foundations-mechanics/');
-  const ctaLabel = op.isZeroState ? L.c1 : op.nextUnfinishedChapter ? `${L.rs}: ${op.nextUnfinishedChapter.title}` : L.fn;
+  const ctaHref = nxtCh ? href(`/learn/${nxtCh.slug}/`) : href('/tools/profile/exams/foundations-mechanics/');
+  const ctaLabel = op.isZeroState ? L.c1 : nxtCh ? `${L.rs}: ${nxtCh.title}` : L.fn;
+  const ar = locale === 'ur' ? '←' : '→';
   const { chartLab: cL, knowledgeGraph: kG, backtestLab: bT } = tel;
   const crossLabs = [
     ['/tools/chartlab/', L.cl, '', `${cL.masteredCount}/${cL.totalCount}`, L.sk, `${cL.streakDays}d`],
@@ -144,19 +147,19 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
                   ))}
                 </div>
               </section>
+            </div>
+          </section>
 
-              <section className="op-card">
-                <h3 className="op-h3">{L.xl}</h3>
-                <div className="op-grid-3">
-                  {crossLabs.map(([to, title, l1, v1, l2, v2]) => (
-                    <a key={to} href={href(to)} className="op-card-tight op-plain-card-link op-sp1">
-                      <span className="op-xs-m">{title}</span>
-                      <span className="op-s op-num">{l1 ? `${l1}: ` : ''}<B c={v1} /></span>
-                      <span className="op-xs-m op-num">{l2}: <B c={v2} /></span>
-                    </a>
-                  ))}
-                </div>
-              </section>
+          <section className="op-card">
+            <h3 className="op-h3">{L.xl}</h3>
+            <div className="op-grid-3">
+              {crossLabs.map(([to, title, l1, v1, l2, v2]) => (
+                <a key={to} href={href(to)} className="op-card-tight op-plain-card-link op-sp1">
+                  <span className="op-xs-m">{title}</span>
+                  <span className="op-s op-num">{l1 ? `${l1}: ` : ''}<B c={v1} /></span>
+                  <span className="op-xs-m op-num">{l2}: <B c={v2} /></span>
+                </a>
+              ))}
             </div>
           </section>
 
@@ -196,18 +199,21 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
                           <p className="op-m op-num"><B c={`${part.completedCount}/${part.totalCount}`} /> {L.ld} (<B c={`${part.percent}%`} />)</p>
                           <div className="op-progress-track" role="progressbar" aria-label={part.part} aria-valuemin={0} aria-valuemax={part.totalCount} aria-valuenow={part.completedCount}>
                             <div className={`op-progress-fill ${part.status === 'completed' ? 'op-progress-fill--complete' : ''}`} data-nz={part.completedCount > 0} style={{ width: `${part.completedCount > 0 ? Math.max(4, part.percent) : 0}%` }} />
-                            {part.percent < 100 && <span className="op-progress-stop" aria-hidden="true" />}
+                            {part.percent > 0 && part.percent < 100 && <span className="op-progress-stop" aria-hidden="true" />}
                           </div>
                         </div>
                         <div className="op-sp2">
-                          <a className={`${P} op-between`} href={nxt ? href(`/learn/${nxt.slug}/`) : href(`/curriculum/${part.slug}/`)}>
-                            <span className="op-trunc">{nxt ? `${L.cn}: ${nxt.title}` : L.rv}</span>
-                            {AR}
-                          </a>
-                          <a className="op-link op-link-sm" href={href(part.mappedExam.route)}>
-                            <span>{L.mx}: {L[`x${part.examIndex}`]}</span>
-                            {AR}
-                          </a>
+                          {nxt && <p className="op-xs-m op-trunc"><B c={nxt.title} /></p>}
+                          <div className="op-part-foot">
+                            <a className="op-link op-link-sm" href={nxt ? href(`/learn/${nxt.slug}/`) : href(`/curriculum/${part.slug}/`)}>
+                              <span>{nxt ? `${part.completedCount ? L.cn : L.st} ${part.part.split(' - ')[0]}` : L.rv}</span>
+                              <span aria-hidden="true">{ar}</span>
+                            </a>
+                            <a className="op-link op-link-sm" href={href(part.mappedExam.route)}>
+                              <span>{L[`x${part.examIndex}`]}</span>
+                              {AR}
+                            </a>
+                          </div>
                         </div>
                       </article>
                     );

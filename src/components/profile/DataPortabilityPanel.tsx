@@ -23,7 +23,7 @@ export const DataPortabilityPanel: React.FC<DataPortabilityPanelProps> = ({ L, o
   }, [open]);
 
   const P = 'op-pill-secondary';
-  const doneMsg = (r: { chapters: number; exams: number }) => `${r.chapters}/${r.exams}`;
+  const doneMsg = (r: { chapters: number; exams: number }) => `${L.rOk} ${r.chapters} ${L.chW}, ${r.exams} ${L.ex.toLowerCase()}.`;
 
   const modal = open && typeof document !== 'undefined' ? createPortal(
     <div role="dialog" aria-modal="true" aria-labelledby="op-reset-dialog-title" className="op-modal-bg">

@@ -44,8 +44,8 @@ export function PracticeLoopPage({ tool }: { tool: Exclude<PracticeTool, 'chartl
           <div className="pv2-loading">
             {tool === 'delivery'
               ? T(
-                  'Interactive ICT Delivery Suite terminal (Daily Bias, NY Killzone & Macro Clock, 09:30 OR & Judas Extensions, OTE & Position Sizer) activates when JavaScript runs.',
-                  'انٹرایکٹو ICT ڈیلیوری سوئٹ ٹرمینل JavaScript کے ساتھ لوڈ ہوتا ہے۔',
+                  'Interactive ICT Delivery Suite live pre-market desk (NY ET/PKT/UTC Clock, Fee-Aware OTE Risk Calculator, and 60-Second Daily Bias Plan) activates when JavaScript runs.',
+                  'انٹرایکٹو ICT ڈیلیوری سوئٹ لائیو پری مارکیٹ ڈیسک JavaScript کے ساتھ لوڈ ہوتا ہے۔',
                 )
               : T(
                   'Interactive NQ=F Backtest Lab & Execution Simulator activates when JavaScript runs.',
@@ -107,7 +107,7 @@ export function PracticeLoopPage({ tool }: { tool: Exclude<PracticeTool, 'chartl
         <LabHero
           variant={heroVariant}
           kicker={stage.name[n]}
-          meta={tool === 'delivery' ? '4 STEPS · NY ET' : 'NQ=F · BAR REPLAY'}
+          meta={tool === 'delivery' ? '3 MODULES · NY ET' : 'NQ=F · BAR REPLAY'}
           eyebrow={page.tagline[n]}
           title={page.h1[n]}
           description={page.intro[n]}

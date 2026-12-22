@@ -10,35 +10,22 @@ export function PracticeReading({ tool }: { tool: PracticeTool }) {
     return (
       <div className="practice-reading">
         <section>
-          <h3>{T('Step 1: 1D / 4H Daily Bias & News Filter', 'مرحلہ 1: 1D / 4H ڈیلی بائس اور نیوز فلٹر')}</h3>
+          <h3>{T('01. Live Session & Macro Clock (ET / PKT / UTC)', '01. لائیو سیشن اور میکرو کلاک (ET / PKT / UTC)')}</h3>
           <p>
             {T(
-              'Start on the higher timeframes before inspecting intraday entries. Record your directional bias (Bullish, Bearish, or Neutral), weekly profile context, and high-impact CPI/NFP/FOMC caution status.',
-              'انٹرا ڈے انٹری دیکھنے سے پہلے بڑے ٹائم فریم پر سمت طے کریں۔ روزانہ کا بائس، ہفتہ وار پروفائل اور اہم CPI/NFP/FOMC خبروں کی احتیاط درج کریں۔',
+              'Track America/New_York (EST/EDT), Asia/Karachi (PKT), and UTC side by side with a live countdown to the next Indices Killzone or Silver Bullet and exact intraday macro durations.',
+              'America/New_York (EST/EDT)، Asia/Karachi (PKT) اور UTC اوقات کو اگلے انڈیکس کل زون یا سلور بُلٹ کے لائیو کاؤنٹ ڈاؤن اور درست انٹرا ڈے میکرو دورانیے کے ساتھ دیکھیں۔',
             )}
           </p>
-          <a href="#practice-workspace">{T('Open Step 1 in Delivery Suite', 'ڈیلیوری سوئٹ میں مرحلہ 1 کھولیں')}</a>
+          <a href="#practice-workspace">{T('Open Live Session Clock', 'لائیو سیشن کلاک کھولیں')}</a>
         </section>
 
         <section>
-          <h3>{T('Step 2: 15m / 5m Killzones & 09:30–10:00 ET Opening Range', 'مرحلہ 2: 15m / 5m کل زون اور 09:30–10:00 ET اوپننگ رینج')}</h3>
+          <h3>{T('02. Fee-Aware OTE & Whole-Contract Risk Sizing', '02. فیس سمیت OTE اور مکمل کنٹریکٹ رسک سائزنگ')}</h3>
           <p>
             {T(
-              'Align your observation window with America/New_York (ET) killzones and macros, with automatic EST/EDT conversion to UTC and Asia/Karachi (PKT), then mark the 09:30–10:00 ET equities opening range.',
-              'اپنا مشاہدہ America/New_York (ET) کل زون اور میکرو ونڈوز کے مطابق رکھیں، جو خودکار طور پر UTC اور پاکستان کے وقت میں تبدیل ہوتے ہیں، اور 09:30–10:00 ET اوپننگ رینج نشان زد کریں۔',
-            )}
-          </p>
-          <a href={href('/learn/0930-am-opening-range-theory/')}>
-            {T('Read 09:30 Opening Range Theory', '09:30 اوپننگ رینج تھیوری پڑھیں')}
-          </a>
-        </section>
-
-        <section>
-          <h3>{T('Step 3: OTE Fib (62%–79%) & Judas Range Projections', 'مرحلہ 3: OTE فبوناکی (62%–79%) اور جوڈاس رینج تخمینے')}</h3>
-          <p>
-            {T(
-              'Measure retracement depth between chosen swing anchors (61.8%, 70.5%, 79%) and compare Judas opening excursions as measured range multiples rather than directional guarantees.',
-              'منتخب سوئنگ اینکرز کے درمیان واپسی کی گہرائی (61.8%، 70.5%، 79%) ناپیں اور جوڈاس حرکت کو سمت کی ضمانت کے بجائے رینج کی پیمائش کے طور پر دیکھیں۔',
+              'Enter your Bullish or Bearish swing anchors and risk budget (in dollars or account percentage) to compute 0.620, 0.705, and 0.790 OTE levels, whole MNQ/NQ/MES/ES contracts, and net 1R/2R/3R targets after round-turn commissions.',
+              'اپنے بُلش یا بیئرش سوئنگ اینکرز اور رسک بجٹ (ڈالر یا اکاؤنٹ فیصد) درج کریں تاکہ کمیشن منہا کر کے 0.620، 0.705 اور 0.790 OTE لیولز، مکمل MNQ/NQ/MES/ES کنٹریکٹس اور خالص 1R/2R/3R اہداف نکالے جا سکیں۔',
             )}
           </p>
           <a href={href('/learn/optimal-trade-entry-ote/')}>
@@ -47,14 +34,14 @@ export function PracticeReading({ tool }: { tool: PracticeTool }) {
         </section>
 
         <section>
-          <h3>{T('Step 4: Whole-Contract Risk Sizing & Reveal Next 2 Hours', 'مرحلہ 4: مکمل کنٹریکٹ رسک سائزنگ اور اگلے 2 گھنٹے')}</h3>
+          <h3>{T('03. 60-Second Daily Bias & Session Plan', '03. 60 سیکنڈ کا ڈیلی بائس اور سیشن پلان')}</h3>
           <p>
             {T(
-              'Compute fee-aware whole NQ or MNQ contract counts from your account balance, risk percentage, and stop distance, then click Reveal Next 2 Hours to test your pre-session plan against unfolding candles.',
-              'اکاؤنٹ بیلنس، رسک فیصد اور اسٹاپ فاصلے سے فیس سمیت مکمل NQ یا MNQ کنٹریکٹس نکالیں، پھر اگلی کینڈلز پر منصوبہ جانچنے کے لیے Reveal Next 2 Hours استعمال کریں۔',
+              'Save your directional bias, Draw on Liquidity (DOL), watch level (09:30–10:00 OR, NDOG/NWOG, or Asia/London H/L), news caution filter, and Backtest Lab playbook locally, then copy your plan or launch Backtest Lab directly.',
+              'اپنا ڈیلی بائس، لیکویڈیٹی ہدف (DOL)، واچ لیول، خبروں کی احتیاط اور بیک ٹیسٹ لیب پلے بُک مقامی طور پر محفوظ کریں، پھر پلان کاپی کریں یا براہِ راست بیک ٹیسٹ لیب کھولیں۔',
             )}
           </p>
-          <a href="#practice-workspace">{T('Run the 4-Step Delivery Walkthrough', '4 مرحلوں کا ڈیلیوری ورک فلو چلائیں')}</a>
+          <a href={href('/tools/backtest/')}>{T('Practice in Backtest Lab', 'بیک ٹیسٹ لیب میں مشق کریں')}</a>
         </section>
       </div>
     );

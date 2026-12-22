@@ -25,7 +25,7 @@ for(const [route,meta]of Object.entries(legacyPracticeMetadata))for(const n of [
  const path=(n?'/ur':'')+route;
  assert.ok(!fs.existsSync('dist'+path+'index.html'),path+' retired sub-page should not be emitted');
 }
-assert.equal(practicePages.delivery.title[0],'ICT Delivery Suite: Bias, Killzones & OTE | LearnSMC');assert.ok(practicePages.delivery.title[0].length<=60);
+assert.equal(practicePages.delivery.title[0],'ICT Delivery Suite: Pre-Market Clock & Risk | LearnSMC');assert.ok(practicePages.delivery.title[0].length<=60);
 for(const [language,locale]of [['en','en-GB'],['ur','ur-PK']] as const)assert.deepEqual(tables.sessions[language],JSON.parse(JSON.stringify(sessionRows(locale))));
 assert.deepEqual(tables.backtest,learningCases.map(c=>{const r=evaluateCase(c,1.5,.05),o=r.order;return {id:c.id,reason:r.reason||null,order:o?{status:o.status,filledAt:o.filledAt??null,r:o.r??null}:null};}));
 for(const summary of practiceCaseSummaries){const source=practiceCaseFiles.find(c=>c.id===summary.id)!;assert.ok(source);for(const key of Object.keys(summary))assert.deepEqual(summary[key as keyof typeof summary],JSON.parse(JSON.stringify(source[key as keyof typeof source])));assert.ok(!('candles'in summary)&&!('variants'in summary));}

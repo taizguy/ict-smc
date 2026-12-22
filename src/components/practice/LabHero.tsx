@@ -61,10 +61,10 @@ export function LabHero({
             {variant === 'chartlab'
               ? 'NQ=F · FVG / SWEEP'
               : variant === 'delivery'
-                ? 'NY ET · 09:30 OR & OTE'
+                ? 'NY ET · PKT · UTC'
                 : 'NQ=F · REPLAY & BRACKET'}
           </span>
-          <span>{variant === 'chartlab' ? '4 TRACKS' : variant === 'delivery' ? '4 STEPS' : 'SL / TP'}</span>
+          <span>{variant === 'chartlab' ? '4 TRACKS' : variant === 'delivery' ? '3 MODULES' : 'SL / TP'}</span>
         </div>
 
         {variant === 'chartlab' && (
@@ -149,7 +149,7 @@ export function LabHero({
             <rect x="92" y="42" width="52" height="62" rx="2" fill="none" stroke="var(--lh-muted)" strokeWidth="1.2" strokeDasharray="3 3" />
             {/* OTE Zone */}
             <rect className="lh-anim-zone" x="154" y="68" width="104" height="24" rx="2" fill="var(--lh-zone)" stroke="var(--lh-accent)" strokeWidth="1" />
-            <text x="162" y="84" className="lab-hero-svg-label">
+            <text x="160" y="108" className="lab-hero-svg-label">
               OTE 62–79%
             </text>
             {/* Delivery curve */}

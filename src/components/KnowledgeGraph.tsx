@@ -160,6 +160,13 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
     if (hasExtended && scope === 'core') setScope('all');
   }, [traceRecipeIds, scope]);
 
+  const clearTimer = useCallback(() => {
+    if (traceTimerRef.current !== null) {
+      window.clearInterval(traceTimerRef.current);
+      traceTimerRef.current = null;
+    }
+  }, []);
+
   useEffect(() => {
     if (!tracePlaying || !traceRecipeIds || traceRecipeIds.length === 0) return;
     const reduced =
@@ -169,14 +176,13 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
       setTracePlaying(false);
       return;
     }
-    traceTimerRef.current = window.setInterval(() => {
+    const id = window.setInterval(() => {
       setTraceStepIndex((prev) => (prev + 1) % traceRecipeIds.length);
     }, 2200);
+    traceTimerRef.current = id;
     return () => {
-      if (traceTimerRef.current !== null) {
-        window.clearInterval(traceTimerRef.current);
-        traceTimerRef.current = null;
-      }
+      window.clearInterval(id);
+      if (traceTimerRef.current === id) traceTimerRef.current = null;
     };
   }, [tracePlaying, traceRecipeIds]);
 
@@ -188,10 +194,7 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
   const handleStartTrace = useCallback((modelId: string) => {
     const model = KNOWLEDGE_NODES.find((n) => n.id === modelId && n.stage === 5 && n.recipe);
     if (!model) return;
-    if (traceTimerRef.current !== null) {
-      window.clearInterval(traceTimerRef.current);
-      traceTimerRef.current = null;
-    }
+    clearTimer();
     setTraceModelId(model.id);
     setTraceStepIndex(0);
     setTracePlaying(false);
@@ -199,13 +202,10 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
     setInspectorOpen(false);
     setBuilderOpen(false);
     setModelsMenuOpen(false);
-  }, []);
+  }, [clearTimer]);
 
   const handleStopTrace = useCallback(() => {
-    if (traceTimerRef.current !== null) {
-      window.clearInterval(traceTimerRef.current);
-      traceTimerRef.current = null;
-    }
+    clearTimer();
     setTracePlaying(false);
     setTraceModelId(null);
     setTraceStepIndex(0);
@@ -217,7 +217,7 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
         window.history.replaceState({}, '', `${window.location.pathname}${q ? `?${q}` : ''}${window.location.hash}`);
       }
     }
-  }, []);
+  }, [clearTimer]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

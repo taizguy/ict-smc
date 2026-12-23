@@ -81,8 +81,9 @@ export const SetupBuilderDrawer: React.FC<SetupBuilderDrawerProps> = ({
             type="button"
             className="kg-pill-secondary is-compact"
             onClick={onClose}
+            aria-label={ui?.closeBtn || 'Close'}
           >
-            ✕
+            ×
           </button>
         </div>
       </div>
@@ -94,6 +95,8 @@ export const SetupBuilderDrawer: React.FC<SetupBuilderDrawerProps> = ({
             {ui?.setupWarningBanner ||
               'Ch. 85 Condition Warning: Active conflict clues (NY Lunch, Red-Folder News, Choppy HRLR, or Counter-HTF Bias) degrade setup quality.'}{' '}
             <a
+              target="_blank"
+              rel="noopener noreferrer"
               href={href('/learn/core-content-month-1-elements-of-trade-setup/')}
               className="kg-text-link"
             >
@@ -135,59 +138,68 @@ export const SetupBuilderDrawer: React.FC<SetupBuilderDrawerProps> = ({
         </div>
 
         <div className="kg-builder-results">
-          {results.slice(0, 6).map((res) => {
-            const title = urdu?.nodes[res.node.id]?.shortTitle || res.node.shortTitle;
-            return (
-              <div key={res.node.id} className="kg-score-card">
-                <div className="kg-score-top">
-                  <strong>{title}</strong>
-                  <span className="kg-score-pct">
-                    <bdi dir="ltr">{res.scorePercent}%</bdi>
-                  </span>
-                </div>
-                <div className="kg-score-meta">
-                  <span>
-                    {ui?.setupRequiredMet || 'Required'}:{' '}
-                    <bdi dir="ltr">
-                      {res.requiredMet.length}/{res.node.requiredClues?.length ?? 0}
-                    </bdi>
-                  </span>
-                  {res.bonusMet.length > 0 && (
-                    <span>
-                      · +{res.bonusMet.length} {ui?.setupBonusMet || 'Bonus'}
+          {selectedClues.length === 0 ? (
+            <p className="kg-builder-empty">
+              {ui?.setupEmptyPrompt || 'Select 2+ chart clues to match Stage 05 entry models'}
+            </p>
+          ) : (
+            results.slice(0, 6).map((res) => {
+              const title = urdu?.nodes[res.node.id]?.shortTitle || res.node.shortTitle;
+              const isFullCore = res.requiredMissing.length === 0 && res.activeWarnings.length === 0;
+              return (
+                <div key={res.node.id} className="kg-score-card">
+                  <div className="kg-score-top">
+                    <strong>{title}</strong>
+                    <span className="kg-score-pct">
+                      <bdi dir="ltr">
+                        {isFullCore ? `100% ${ui?.setupCoreMatch || 'Core'}` : `${res.scorePercent}%`}
+                      </bdi>
                     </span>
+                  </div>
+                  <div className="kg-score-meta">
+                    <span>
+                      {ui?.setupRequiredMet || 'Required'}:{' '}
+                      <bdi dir="ltr">
+                        {res.requiredMet.length}/{res.node.requiredClues?.length ?? 0}
+                      </bdi>
+                    </span>
+                    {res.bonusMet.length > 0 && (
+                      <span>
+                        {' '}· +{res.bonusMet.length} {ui?.setupBonusMet || 'Bonus'}
+                      </span>
+                    )}
+                  </div>
+                  {res.requiredMissing.length > 0 && (
+                    <p className="kg-score-missing">
+                      {ui?.setupMissing || 'Missing:'}{' '}
+                      {res.requiredMissing.map(clueLabel).join(', ')}
+                    </p>
                   )}
+                  {res.activeWarnings.length > 0 && (
+                    <p className="kg-score-warn">
+                      ⚠ {res.activeWarnings.map(clueLabel).join(', ')}
+                    </p>
+                  )}
+                  <div className="kg-score-actions">
+                    <button
+                      type="button"
+                      className="kg-pill-primary is-compact"
+                      onClick={() => onTraceModel(res.node.id)}
+                    >
+                      {ui?.setupTraceAction || 'Trace ▶'}
+                    </button>
+                    <button
+                      type="button"
+                      className="kg-text-link"
+                      onClick={() => onSelectModel(res.node.id)}
+                    >
+                      {ui?.setupInspectAction || 'Inspect'}
+                    </button>
+                  </div>
                 </div>
-                {res.requiredMissing.length > 0 && (
-                  <p className="kg-score-missing">
-                    {ui?.setupMissing || 'Missing:'}{' '}
-                    {res.requiredMissing.map(clueLabel).join(', ')}
-                  </p>
-                )}
-                {res.activeWarnings.length > 0 && (
-                  <p className="kg-score-warn">
-                    ⚠ {res.activeWarnings.map(clueLabel).join(', ')}
-                  </p>
-                )}
-                <div className="kg-score-actions">
-                  <button
-                    type="button"
-                    className="kg-pill-primary is-compact"
-                    onClick={() => onTraceModel(res.node.id)}
-                  >
-                    {ui?.setupTraceAction || 'Trace ▶'}
-                  </button>
-                  <button
-                    type="button"
-                    className="kg-text-link"
-                    onClick={() => onSelectModel(res.node.id)}
-                  >
-                    {ui?.setupInspectAction || 'Inspect'}
-                  </button>
-                </div>
-              </div>
-            );
-          })}
+              );
+            })
+          )}
         </div>
       </div>
     </section>

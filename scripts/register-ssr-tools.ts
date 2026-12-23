@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { registerWorkbenchTool } from '../src/components/workbenchToolRegistry';
 import { TradingToolsOverview } from '../src/components/TradingToolsOverview';
 import { MasterclassHub } from '../src/components/MasterclassHub';
@@ -15,7 +16,7 @@ import { breakerMeta } from '../src/data/breakerStudy';
 import { TradeSimulator } from '../src/components/TradeSimulator';
 import { BacktestLab } from '../src/components/BacktestLab';
 import { TradingJournal } from '../src/components/TradingJournal';
-import { KnowledgeGraph } from '../src/components/KnowledgeGraph';
+import { KnowledgeGraph, setKnowledgeGraphUrdu } from '../src/components/KnowledgeGraph';
 import { ConceptExplorer } from '../src/components/ConceptExplorer';
 import { CompareView } from '../src/components/CompareView';
 import { MasteryDashboard } from '../src/components/MasteryDashboard';
@@ -49,6 +50,7 @@ registerWorkbenchTool('chartlab', {
 registerWorkbenchTool('simulator', TradeSimulator);
 registerWorkbenchTool('backtest', BacktestLab);
 registerWorkbenchTool('journal', TradingJournal);
+setKnowledgeGraphUrdu(JSON.parse(fs.readFileSync('public/data/knowledge-graph-ur.json', 'utf8')));
 registerWorkbenchTool('graph', KnowledgeGraph);
 registerWorkbenchTool('concepts', ConceptExplorer);
 registerWorkbenchTool('compare', CompareView);

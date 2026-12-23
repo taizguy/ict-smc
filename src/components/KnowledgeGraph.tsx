@@ -19,7 +19,10 @@ export interface KnowledgeGraphProps {
   onNavigateUrl?: (url: string) => void;
 }
 
-const DEFAULT_NODE_ID = 'ict-2022-model';
+let cachedUrdu: KnowledgeGraphUrduBundle | null = null;
+export function setKnowledgeGraphUrdu(bundle: KnowledgeGraphUrduBundle | null) {
+  cachedUrdu = bundle;
+}
 
 export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
   initialNodeId,
@@ -27,18 +30,27 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
   const { locale } = useTranslation();
   const isUr = locale === 'ur';
 
-  const [urdu, setUrdu] = useState<KnowledgeGraphUrduBundle | null>(null);
+  const [urdu, setUrdu] = useState<KnowledgeGraphUrduBundle | null>(() =>
+    isUr ? cachedUrdu : null,
+  );
 
   useEffect(() => {
     if (!isUr) {
       setUrdu(null);
       return;
     }
+    if (cachedUrdu) {
+      setUrdu(cachedUrdu);
+      return;
+    }
     let cancelled = false;
     fetch('/data/knowledge-graph-ur.json')
       .then((r) => (r.ok ? r.json() : null))
       .then((data: KnowledgeGraphUrduBundle | null) => {
-        if (!cancelled && data) setUrdu(data);
+        if (!cancelled && data) {
+          cachedUrdu = data;
+          setUrdu(data);
+        }
       })
       .catch(() => {});
     return () => {
@@ -66,7 +78,7 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
 
   const [inspectorOpen, setInspectorOpen] = useState<boolean>(hasUrlNode);
 
-  const [selectedId, setSelectedId] = useState<string>(() => {
+  const [selectedId, setSelectedId] = useState<string | null>(() => {
     if (typeof window !== 'undefined') {
       const qNode = new URLSearchParams(window.location.search).get('node');
       if (qNode && KNOWLEDGE_NODES.some((n) => n.id === qNode)) return qNode;
@@ -74,7 +86,7 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
     if (initialNodeId && KNOWLEDGE_NODES.some((n) => n.id === initialNodeId)) {
       return initialNodeId;
     }
-    return DEFAULT_NODE_ID;
+    return null;
   });
 
   const [traceModelId, setTraceModelId] = useState<string | null>(() => {
@@ -90,6 +102,7 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
   const [tracePlaying, setTracePlaying] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const traceTimerRef = useRef<number | null>(null);
 
   const {
     getNodeState,
@@ -118,12 +131,12 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
   }, [inspectorOpen, selectedId, traceModelId]);
 
   const activeNode = useMemo(
-    () => KNOWLEDGE_NODES.find((n) => n.id === selectedId) || KNOWLEDGE_NODES[0],
+    () => (selectedId ? KNOWLEDGE_NODES.find((n) => n.id === selectedId) || null : null),
     [selectedId],
   );
 
   useEffect(() => {
-    if (inspectorOpen && !activeNode.core && scope === 'core') {
+    if (inspectorOpen && activeNode && !activeNode.core && scope === 'core') {
       setScope('all');
     }
   }, [inspectorOpen, activeNode, scope]);
@@ -156,26 +169,16 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
       setTracePlaying(false);
       return;
     }
-    const timer = window.setInterval(() => {
+    traceTimerRef.current = window.setInterval(() => {
       setTraceStepIndex((prev) => (prev + 1) % traceRecipeIds.length);
     }, 2200);
-    return () => window.clearInterval(timer);
-  }, [tracePlaying, traceRecipeIds]);
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      if (modelsMenuOpen) setModelsMenuOpen(false);
-      else if (progressOpen) setProgressOpen(false);
-      else if (inspectorOpen) setInspectorOpen(false);
-      else if (traceModelId) {
-        setTraceModelId(null);
-        setTracePlaying(false);
+    return () => {
+      if (traceTimerRef.current !== null) {
+        window.clearInterval(traceTimerRef.current);
+        traceTimerRef.current = null;
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [modelsMenuOpen, progressOpen, inspectorOpen, traceModelId]);
+  }, [tracePlaying, traceRecipeIds]);
 
   const handleSelectNode = useCallback((id: string) => {
     setSelectedId(id);
@@ -185,6 +188,10 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
   const handleStartTrace = useCallback((modelId: string) => {
     const model = KNOWLEDGE_NODES.find((n) => n.id === modelId && n.stage === 5 && n.recipe);
     if (!model) return;
+    if (traceTimerRef.current !== null) {
+      window.clearInterval(traceTimerRef.current);
+      traceTimerRef.current = null;
+    }
     setTraceModelId(model.id);
     setTraceStepIndex(0);
     setTracePlaying(false);
@@ -195,10 +202,34 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
   }, []);
 
   const handleStopTrace = useCallback(() => {
-    setTraceModelId(null);
+    if (traceTimerRef.current !== null) {
+      window.clearInterval(traceTimerRef.current);
+      traceTimerRef.current = null;
+    }
     setTracePlaying(false);
+    setTraceModelId(null);
     setTraceStepIndex(0);
+    if (typeof window !== 'undefined') {
+      const p = new URLSearchParams(window.location.search);
+      if (p.has('trace')) {
+        p.delete('trace');
+        const q = p.toString();
+        window.history.replaceState({}, '', `${window.location.pathname}${q ? `?${q}` : ''}${window.location.hash}`);
+      }
+    }
   }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (modelsMenuOpen) setModelsMenuOpen(false);
+      else if (progressOpen) setProgressOpen(false);
+      else if (inspectorOpen) setInspectorOpen(false);
+      else if (traceModelId) handleStopTrace();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [modelsMenuOpen, progressOpen, inspectorOpen, traceModelId, handleStopTrace]);
 
   const visibleNodes = useMemo(
     () => (scope === 'core' ? KNOWLEDGE_NODES.filter((n) => n.core) : KNOWLEDGE_NODES),
@@ -316,7 +347,7 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
                       type="button"
                       className="kg-popover-close"
                       onClick={() => setProgressOpen(false)}
-                      aria-label="Close"
+                      aria-label={ui?.closeBtn || 'Close'}
                     >
                       ×
                     </button>
@@ -388,7 +419,7 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={ui?.searchPlaceholder || 'Search concepts (e.g., FVG, Silver Bullet)…'}
+              placeholder={ui?.searchPlaceholder || 'Search concepts (FVG, Silver Bullet...)'}
             />
             {searchQuery.trim() && (
               <div className="kg-search-results" role="listbox">
@@ -523,7 +554,10 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
             type="button"
             className={`${builderOpen ? 'kg-pill-primary' : 'kg-pill-secondary'} is-compact`}
             aria-expanded={builderOpen}
-            onClick={() => setBuilderOpen((v) => !v)}
+            onClick={() => {
+              setModelsMenuOpen(false);
+              setBuilderOpen((v) => !v);
+            }}
           >
             {ui?.buildSetupBtn || 'Build a Setup'}
           </button>
@@ -617,9 +651,9 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
       </div>
 
       <NodeInspector
-        open={inspectorOpen}
-        node={activeNode}
-        state={getNodeState(activeNode)}
+        open={inspectorOpen && Boolean(activeNode)}
+        node={activeNode || KNOWLEDGE_NODES[0]}
+        state={getNodeState(activeNode || KNOWLEDGE_NODES[0])}
         urdu={urdu}
         statusLabels={statusLabels}
         onClose={() => setInspectorOpen(false)}

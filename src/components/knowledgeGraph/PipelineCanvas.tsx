@@ -16,7 +16,7 @@ interface PipelineCanvasProps {
   nodes: KnowledgeNode[];
   viewMode: 'pipeline' | 'index';
   wireLens: WireLens;
-  selectedId: string;
+  selectedId: string | null;
   hoveredId: string | null;
   traceRecipeIds: string[] | null;
   activeTraceStep: number;
@@ -99,6 +99,7 @@ export const PipelineCanvas: React.FC<PipelineCanvasProps> = ({
       for (const id of traceRecipeIds) set.add(id);
       return set;
     }
+    if (!focusId) return set;
     set.add(focusId);
     for (const edge of KNOWLEDGE_EDGES) {
       if (wireLens !== 'all' && edge.type !== wireLens) continue;
@@ -164,7 +165,7 @@ export const PipelineCanvas: React.FC<PipelineCanvasProps> = ({
         d = buildGutterElbow(x1, a.cy, x2, b.cy);
       }
 
-      const isRelevant = isTraceEdge || (!traceSet && (fromId === focusId || toId === focusId));
+      const isRelevant = isTraceEdge || (!traceSet && Boolean(focusId) && (fromId === focusId || toId === focusId));
       const dimmed = traceSet ? !isTraceEdge : !isRelevant && Boolean(focusId);
 
       nextWires.push({

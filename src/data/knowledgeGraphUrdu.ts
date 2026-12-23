@@ -55,6 +55,7 @@ export interface KnowledgeGraphUrduBundle {
     recallIncorrect: string;
     connectionsHeading: string;
     prereqGroup: string;
+    downstreamGroup?: string;
     combinesGroup: string;
     confusedGroup: string;
     ecosystemHeading: string;
@@ -71,6 +72,8 @@ export interface KnowledgeGraphUrduBundle {
     setupBuilderTitle: string;
     setupBuilderSubtitle: string;
     setupClearAll: string;
+    setupEmptyPrompt?: string;
+    setupCoreMatch?: string;
     setupWarningBanner: string;
     setupWarningLink: string;
     setupRequiredMet: string;
@@ -79,6 +82,7 @@ export interface KnowledgeGraphUrduBundle {
     setupTraceAction: string;
     setupInspectAction: string;
     closeInspector: string;
+    closeBtn?: string;
     nyTimeLabel: string;
     footerNote: string;
     groupContext: string;

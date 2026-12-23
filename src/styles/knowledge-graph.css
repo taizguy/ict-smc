@@ -45,6 +45,7 @@ html[data-theme="dark"] main:has(.kg-root) {
 
   /* Apple HIG Status Colors (micro-candles & 6px dots only) */
   --kg-bull: #34C759;
+  --kg-ok: var(--kg-bull);
   --kg-red: #FF3B30;
   --kg-orange: #FF9500;
   --kg-yellow: #FFCC00;
@@ -657,6 +658,17 @@ html:lang(ur) .kg-root select {
 .kg-score-warn { color: var(--kg-orange); }
 .kg-score-actions { display: flex; align-items: center; gap: 12px; margin-block-start: 2px; }
 
+.kg-builder-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--kg-well);
+  color: var(--kg-ink-2);
+  font-size: 13px;
+  text-align: center;
+}
+
 /* 2. Full-Width 6-Stage Workspace */
 .kg-workspace {
   margin-block-start: 20px;
@@ -732,6 +744,8 @@ html:lang(ur) .kg-root select {
 /* Single-line Compact Stage Column Headers */
 .kg-stage-head {
   display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
   align-items: baseline;
   gap: 6px;
   padding-block-end: 8px;
@@ -995,7 +1009,18 @@ html:lang(ur) .kg-root select {
   outline: 1.5px solid var(--kg-red);
 }
 
-.kg-recall-feedback { font-size: 12.5px !important; color: var(--kg-ink-2) !important; }
+.kg-recall-feedback {
+  font-size: 12.5px !important;
+  color: var(--kg-ink-2) !important;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--kg-divider);
+  background: var(--kg-well);
+}
+.kg-recall-feedback.is-correct { border-color: var(--kg-ok); }
+.kg-recall-feedback.is-correct strong { color: var(--kg-ok); }
+.kg-recall-feedback.is-wrong { border-color: var(--kg-red); }
+.kg-recall-feedback.is-wrong strong { color: var(--kg-red); }
 .kg-conn-groups { display: grid; gap: 8px; }
 .kg-conn-group { display: grid; gap: 4px; }
 .kg-conn-label { font-size: 11.5px; color: var(--kg-ink-3); }

@@ -24,6 +24,8 @@ interface NodeInspectorProps {
   onMarkChapterOpened: (nodeId: string) => void;
 }
 
+const EXT = { target: '_blank', rel: 'noopener noreferrer' } as const;
+
 export const NodeInspector: React.FC<NodeInspectorProps> = ({
   open,
   node,
@@ -55,6 +57,7 @@ export const NodeInspector: React.FC<NodeInspectorProps> = ({
   const connections = useMemo(() => {
     const byId = new Map(KNOWLEDGE_NODES.map((n) => [n.id, n]));
     const prereq: KnowledgeNode[] = [];
+    const downstream: KnowledgeNode[] = [];
     const combines: KnowledgeNode[] = [];
     const confused: KnowledgeNode[] = [];
 
@@ -63,12 +66,14 @@ export const NodeInspector: React.FC<NodeInspectorProps> = ({
       const otherId = edge.from === node.id ? edge.to : edge.from;
       const other = byId.get(otherId);
       if (!other) continue;
-      if (edge.type === 'prereq') prereq.push(other);
-      else if (edge.type === 'combines') combines.push(other);
+      if (edge.type === 'prereq') {
+        if (edge.to === node.id) prereq.push(other);
+        else downstream.push(other);
+      } else if (edge.type === 'combines') combines.push(other);
       else confused.push(other);
     }
 
-    return { prereq, combines, confused };
+    return { prereq, downstream, combines, confused };
   }, [node.id]);
 
   if (!open) return null;
@@ -172,7 +177,10 @@ export const NodeInspector: React.FC<NodeInspectorProps> = ({
             })}
           </div>
           {pickedOption !== null && (
-            <p className="kg-recall-feedback" role="status">
+            <p
+              className={`kg-recall-feedback ${pickedOption === recall.correctIndex ? 'is-correct' : 'is-wrong'}`}
+              role="status"
+            >
               <strong>
                 {pickedOption === recall.correctIndex
                   ? ui?.recallCorrect || 'Correct.'
@@ -184,6 +192,7 @@ export const NodeInspector: React.FC<NodeInspectorProps> = ({
         </div>
 
         {(connections.prereq.length > 0 ||
+          connections.downstream.length > 0 ||
           connections.combines.length > 0 ||
           connections.confused.length > 0) && (
           <div className="kg-inspector-section">
@@ -192,6 +201,7 @@ export const NodeInspector: React.FC<NodeInspectorProps> = ({
               {(
                 [
                   [connections.prereq, ui?.prereqGroup || 'Prerequisites'],
+                  [connections.downstream, ui?.downstreamGroup || 'Next Step'],
                   [connections.combines, ui?.combinesGroup || 'Combines With'],
                   [connections.confused, ui?.confusedGroup || 'Commonly Confused'],
                 ] as const
@@ -229,6 +239,7 @@ export const NodeInspector: React.FC<NodeInspectorProps> = ({
             <nav className="kg-eco-links" aria-label={ui?.ecosystemHeading || 'Study & Practice'}>
               {node.chapterSlug && node.chapterNumber !== null && (
                 <a
+                  {...EXT}
                   href={href(`/learn/${node.chapterSlug}/`)}
                   className="kg-text-link"
                   onClick={() => onMarkChapterOpened(node.id)}
@@ -237,17 +248,18 @@ export const NodeInspector: React.FC<NodeInspectorProps> = ({
                 </a>
               )}
               {node.glossaryPath && (
-                <a href={href(node.glossaryPath)} className="kg-text-link">
+                <a {...EXT} href={href(node.glossaryPath)} className="kg-text-link">
                   {ui?.openGlossary || 'Glossary ↗'}
                 </a>
               )}
               {node.comparePath && (
-                <a href={href(node.comparePath)} className="kg-text-link">
+                <a {...EXT} href={href(node.comparePath)} className="kg-text-link">
                   {ui?.openCompare || 'Compare Matrix ↗'}
                 </a>
               )}
               {node.chartLabDrillSlug && (
                 <a
+                  {...EXT}
                   href={href(`/tools/chartlab/?drill=${node.chartLabDrillSlug}`)}
                   className="kg-text-link"
                 >
@@ -255,7 +267,7 @@ export const NodeInspector: React.FC<NodeInspectorProps> = ({
                 </a>
               )}
               {node.toolLink && (
-                <a href={href(node.toolLink.path)} className="kg-text-link">
+                <a {...EXT} href={href(node.toolLink.path)} className="kg-text-link">
                   {node.toolLink.label} ↗
                 </a>
               )}

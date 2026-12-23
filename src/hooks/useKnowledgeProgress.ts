@@ -224,10 +224,7 @@ export function useKnowledgeProgress() {
       const recallAttempted = Boolean(entry.recallAttempted);
       const manualMastered = Boolean(entry.manualMastered);
 
-      const hasExternalRequirement = node.chapterId !== null || node.chartLabDrillSlug !== null;
-      const isMastered =
-        manualMastered ||
-        (recallPassed && (chapterDone || drillDone || !hasExternalRequirement));
+      const isMastered = manualMastered || recallPassed;
 
       const isInProgress =
         !isMastered &&
@@ -259,7 +256,9 @@ export function useKnowledgeProgress() {
         status = 'in_progress';
       } else {
         const prereqs = prereqsByTarget.get(node.id) || [];
-        const allPrereqsMet = prereqs.every((pid) => preliminary.get(pid)?.isMastered);
+        const allPrereqsMet = prereqs.length > 0
+          ? prereqs.every((pid) => preliminary.get(pid)?.isMastered)
+          : node.id === 'market-mechanics';
         status = allPrereqsMet ? 'ready' : 'unstarted';
       }
       result.set(node.id, {

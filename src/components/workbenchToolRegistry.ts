@@ -234,7 +234,13 @@ export async function loadWorkbenchTool<K extends WorkbenchRegistryKey>(key: K):
         return TradingJournal;
       }
       case 'graph': {
-        const { KnowledgeGraph } = await import('./KnowledgeGraph');
+        const [{ KnowledgeGraph, setKnowledgeGraphUrdu }, ur] = await Promise.all([
+          import('./KnowledgeGraph'),
+          typeof document !== 'undefined' && document.documentElement.lang === 'ur'
+            ? fetch('/data/knowledge-graph-ur.json').then(r => (r.ok ? r.json() : null)).catch(() => null)
+            : null,
+        ]);
+        if (ur) setKnowledgeGraphUrdu(ur);
         registry.set(key, KnowledgeGraph);
         return KnowledgeGraph;
       }

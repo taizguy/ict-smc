@@ -1,226 +1,255 @@
-import React, { useEffect, useRef, useState } from 'react';
-import type * as ThreeNS from 'three';
-import { Compass, Pause, Play, RotateCcw, Sparkles } from 'lucide-react';
-import { useInViewOnce } from '../hooks/useInViewOnce';
+import React, { useEffect, useId, useState } from 'react';
+import { Pause, Play, RotateCcw, SkipBack, SkipForward, Sparkles } from 'lucide-react';
 import { useTranslation } from '../i18n/TranslationProvider';
 
 type RangeBranch = 'external' | 'internal' | 'breakout';
-type CameraMode = 'orbit' | 'profile';
 
-const branchConfig: Record<
+interface RangePt {
+  x: number;
+  y: number;
+  tag: string;
+}
+
+const BRANCH_CONFIG: Record<
   RangeBranch,
-  { label: string; badge: string; summary: string; pathY: number[]; color: number }
+  {
+    label: string;
+    badge: string;
+    summary: string;
+    color: string;
+    soft: string;
+    points: RangePt[];
+    steps: string[];
+  }
 > = {
   external: {
     label: 'External Bullish Range',
     badge: '0% -> 100% -> 50% EQ',
     summary: 'Price displaces from 0% SSL to 100% BSL, pulls back below 50% EQ, and expands.',
-    pathY: [-1.5, -0.4, 0.75, 1.5, 0.65, -0.35, -0.6, 0.75, 1.65],
-    color: 0x0891b2,
+    color: 'var(--dr-accent)',
+    soft: 'var(--dr-accent-soft)',
+    points: [
+      { x: 120, y: 206, tag: '0% SSL' },
+      { x: 250, y: 44, tag: '100% BSL' },
+      { x: 350, y: 125, tag: '50% EQ' },
+      { x: 430, y: 168, tag: '25% Disc' },
+      { x: 540, y: 96, tag: 'Rally' },
+      { x: 656, y: 38, tag: 'Target' },
+    ],
+    steps: [
+      '1 / 4 · Sweep low anchors 0% SSL; displacement rallies to 100% BSL.',
+      '2 / 4 · 50% Equilibrium divides Discount below from Premium above.',
+      '3 / 4 · Pullback dips below 50% EQ into 25% Deep Discount.',
+      '4 / 4 · Expansion resumes from Discount toward 100% BSL.',
+    ],
   },
   internal: {
     label: 'Internal Sub-Range',
     badge: 'Nested Inside 4H',
     summary: 'A smaller internal dealing range rotates inside the larger 4H external range.',
-    pathY: [-0.8, 0.45, -0.25, 0.55, -0.15, 0.65, 0.05, 0.75, 0.2],
-    color: 0x059669,
+    color: 'var(--dr-emerald)',
+    soft: 'var(--dr-emerald-soft)',
+    points: [
+      { x: 120, y: 196, tag: '4H 0%' },
+      { x: 240, y: 54, tag: '4H 100%' },
+      { x: 326, y: 146, tag: '15m 0%' },
+      { x: 420, y: 84, tag: '15m 100%' },
+      { x: 500, y: 124, tag: '15m Disc' },
+      { x: 636, y: 68, tag: '15m BSL' },
+    ],
+    steps: [
+      '1 / 4 · 4H External Dealing Range frames the macro 0%–100% boundary.',
+      '2 / 4 · A smaller 15m sub-range forms inside the 4H pullback.',
+      '3 / 4 · 15m retraces into its own Discount below internal 50% EQ.',
+      '4 / 4 · Internal expansion aligns with the 4H external draw.',
+    ],
   },
   breakout: {
     label: 'Range Expansion Break',
     badge: 'Re-Anchor Required',
     summary: 'Candle bodies close above 100%, requiring a fresh dealing-range anchor.',
-    pathY: [-1.2, -0.2, 0.85, 0.15, 1.15, 1.45, 1.68, 1.88, 2.05],
-    color: 0xd97706,
+    color: 'var(--dr-amber)',
+    soft: 'var(--dr-amber-soft)',
+    points: [
+      { x: 120, y: 196, tag: 'Old 0%' },
+      { x: 246, y: 74, tag: 'Old 100%' },
+      { x: 344, y: 138, tag: '50% EQ' },
+      { x: 454, y: 56, tag: 'Close > 100%' },
+      { x: 556, y: 78, tag: 'New Retrace' },
+      { x: 656, y: 26, tag: 'New 100%' },
+    ],
+    steps: [
+      '1 / 4 · Old Dealing Range spans 0% low to 100% high.',
+      '2 / 4 · Price pulls back to 50% EQ before surging.',
+      '3 / 4 · Candle bodies close decisively above Old 100% boundary.',
+      '4 / 4 · Old anchors expire; re-anchor the ruler to the new leg.',
+    ],
   },
 };
 
 export function DealingRangeScene({ staticOnly = false }: { staticOnly?: boolean }) {
   const { t } = useTranslation();
-  const mountRef = useRef<HTMLDivElement | null>(null);
-  const inView = useInViewOnce(mountRef, staticOnly);
+  const uid = useId().replace(/:/g, '');
   const [branch, setBranch] = useState<RangeBranch>('external');
-  const [cameraMode, setCameraMode] = useState<CameraMode>('orbit');
-  const [playing, setPlaying] = useState(false);
-  const [progress, setProgress] = useState(0.78);
-
-  const branchRef = useRef(branch);
-  const camRef = useRef(cameraMode);
-  const playingRef = useRef(playing);
-  const progRef = useRef(progress);
-
-  branchRef.current = branch;
-  camRef.current = cameraMode;
-  playingRef.current = playing;
-  progRef.current = progress;
+  const [stepIdx, setStepIdx] = useState(staticOnly ? 3 : 0);
+  const [playing, setPlaying] = useState(!staticOnly);
+  const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
-    if (staticOnly || !inView || !mountRef.current) return;
-    const container = mountRef.current;
-    const height = 270;
-    let cancelled = false;
-    let rafId = 0;
-    let renderer: ThreeNS.WebGLRenderer | null = null;
-    let onResize: (() => void) | undefined;
-
-    import('three').then((THREE) => {
-      if (cancelled || !mountRef.current) return;
-      const width = container.clientWidth || 680;
-      try {
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      } catch {
-        return;
+    if (staticOnly) return;
+    const q = matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => {
+      setReduced(q.matches);
+      if (q.matches) {
+        setPlaying(false);
+        setStepIdx(3);
       }
-
-      renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      container.innerHTML = '';
-      container.appendChild(renderer.domElement);
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-      camera.position.set(4.5, 2.0, 6.8);
-      camera.lookAt(0, 0, 0);
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-      const dir = new THREE.DirectionalLight(0xffffff, 0.9);
-      dir.position.set(5, 8, 6);
-      scene.add(dir);
-
-      const eqPlane = new THREE.Mesh(
-        new THREE.BoxGeometry(7.2, 0.06, 1.5),
-        new THREE.MeshStandardMaterial({ color: 0x0891b2, transparent: true, opacity: 0.6 }),
-      );
-      scene.add(eqPlane);
-
-      const nodes: ThreeNS.Mesh[] = [];
-      for (let i = 0; i < 9; i++) {
-        const node = new THREE.Mesh(
-          new THREE.SphereGeometry(0.14, 16, 16),
-          new THREE.MeshStandardMaterial({ color: 0x0891b2 }),
-        );
-        scene.add(node);
-        nodes.push(node);
-      }
-
-      const lineMat = new THREE.LineBasicMaterial({ color: 0x0891b2 });
-      const lineGeo = new THREE.BufferGeometry().setFromPoints(
-        new Array(9).fill(0).map((_, i) => new THREE.Vector3(-3.2 + i * 0.8, 0, 0)),
-      );
-      scene.add(new THREE.Line(lineGeo, lineMat));
-
-      let lastTime = performance.now();
-
-      const animate = (now: number) => {
-        if (cancelled) return;
-        const dt = Math.min((now - lastTime) / 1000, 0.05);
-        lastTime = now;
-        if (playingRef.current) {
-          const next = (progRef.current + dt * 0.28) % 1.05;
-          progRef.current = next;
-          setProgress(next);
-        }
-        const cfg = branchConfig[branchRef.current];
-        lineMat.color.setHex(cfg.color);
-
-        const activeCount = Math.max(1, Math.min(9, Math.round(progRef.current * 9)));
-        const pts: ThreeNS.Vector3[] = [];
-        for (let i = 0; i < 9; i++) {
-          const x = -3.2 + i * 0.8;
-          const y = cfg.pathY[i];
-          (nodes[i].material as ThreeNS.MeshStandardMaterial).color.setHex(cfg.color);
-          nodes[i].visible = i < activeCount;
-          nodes[i].position.set(x, y, 0);
-          pts.push(new THREE.Vector3(x, i < activeCount ? y : cfg.pathY[activeCount - 1], 0));
-        }
-        lineGeo.setFromPoints(pts);
-
-        const targetCam =
-          camRef.current === 'profile'
-            ? new THREE.Vector3(0, 0.1, 7.6)
-            : new THREE.Vector3(4.5, 2.0, 6.8);
-        camera.position.lerp(targetCam, 0.08);
-        camera.lookAt(0, 0, 0);
-
-        renderer!.render(scene, camera);
-        rafId = requestAnimationFrame(animate);
-      };
-
-      rafId = requestAnimationFrame(animate);
-
-      onResize = () => {
-        if (!container || !renderer) return;
-        const w = container.clientWidth || 680;
-        camera.aspect = w / height;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, height);
-      };
-      window.addEventListener('resize', onResize);
-    });
-
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(rafId);
-      if (onResize) window.removeEventListener('resize', onResize);
-      renderer?.dispose();
     };
-  }, [staticOnly, inView]);
+    update();
+    q.addEventListener('change', update);
+    return () => q.removeEventListener('change', update);
+  }, [staticOnly]);
 
-  const active = branchConfig[branch];
+  useEffect(() => {
+    if (staticOnly || !playing || reduced) return;
+    const timer = setInterval(() => setStepIdx((s) => (s + 1) % 4), 1550);
+    return () => clearInterval(timer);
+  }, [staticOnly, playing, reduced]);
+
+  const activeStep = staticOnly ? 3 : stepIdx;
+  const cfg = BRANCH_CONFIG[branch];
+  const shown = cfg.points.slice(0, [2, 3, 4, 6][activeStep]);
+  const poly = shown.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x} ${p.y}`).join(' ');
 
   return (
     <figure className="dr-figure" data-dr-figure="dr-3d-cube">
       <div className="dr-figure-head">
         <span className="dr-head-title">
           <Sparkles size={16} aria-hidden="true" />
-          <span>{t('3D Dealing-Range Equilibrium Cube')}</span>
+          <span>{t('Dealing-Range Quadrant & Equilibrium Engine')}</span>
         </span>
-        <span className="dr-badge">{t(active.badge)}</span>
+        <span className="dr-badge">{t(cfg.badge)}</span>
       </div>
 
-      <div className="dr-controls-row">
-        {(Object.keys(branchConfig) as RangeBranch[]).map((key) => (
+      {!staticOnly && (
+        <div className="dr-controls-row">
+          {(Object.keys(BRANCH_CONFIG) as RangeBranch[]).map((key) => (
+            <button
+              key={key}
+              type="button"
+              className={`dr-btn ${branch === key ? 'is-active' : ''}`}
+              onClick={() => {
+                setBranch(key);
+                setStepIdx(0);
+              }}
+            >
+              {t(BRANCH_CONFIG[key].label)}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="dr-canvas-host" aria-label={t('Dealing-Range Quadrant & Equilibrium Engine')}>
+        <svg viewBox="0 0 720 248" className="dr-svg" role="img" aria-labelledby={`dr-scene-${uid}`}>
+          <title id={`dr-scene-${uid}`}>{t('Dealing-Range Quadrant & Equilibrium Engine')}</title>
+          <rect x="10" y="10" width="700" height="228" rx="10" fill="var(--dr-paper)" stroke="var(--dr-border)" />
+
+          {/* Shaded Premium (top) & Discount (bottom) bands */}
+          <rect x="90" y="44" width="600" height="81" fill="var(--dr-crimson-soft)" opacity="0.25" />
+          <rect x="90" y="125" width="600" height="81" fill="var(--dr-emerald-soft)" opacity="0.25" />
+
+          {/* Quadrant ruler ticks on left */}
+          {[
+            { y: 44, label: '100%', col: 'var(--dr-crimson)' },
+            { y: 84, label: '75%', col: 'var(--dr-muted)' },
+            { y: 125, label: '50% EQ', col: 'var(--dr-accent)' },
+            { y: 166, label: '25%', col: 'var(--dr-muted)' },
+            { y: 206, label: '0%', col: 'var(--dr-emerald)' },
+          ].map((tk) => (
+            <g key={tk.label}>
+              <line
+                x1="90"
+                y1={tk.y}
+                x2="690"
+                y2={tk.y}
+                stroke={tk.col}
+                strokeDasharray={tk.label === '50% EQ' ? '6 4' : '3 4'}
+                strokeWidth={tk.label === '50% EQ' ? 2 : 1.1}
+              />
+              <text x="80" y={tk.y + 4} textAnchor="end" fill={tk.col} fontSize="10" fontWeight="700" className="dr-mono">
+                {tk.label}
+              </text>
+            </g>
+          ))}
+
+          {/* Delivery Path */}
+          <path d={poly} fill="none" stroke={cfg.color} strokeWidth="3.2" strokeLinejoin="round" strokeLinecap="round" />
+          {shown.map((p) => (
+            <g key={`${p.x}-${p.tag}`}>
+              <circle cx={p.x} cy={p.y} r="5.5" fill="var(--dr-paper)" stroke={cfg.color} strokeWidth="2.5" />
+              <text
+                x={p.x}
+                y={p.y < 120 ? p.y - 13 : p.y + 22}
+                textAnchor="middle"
+                fill={cfg.color}
+                fontSize="10.5"
+                fontWeight="700"
+                className="dr-mono"
+              >
+                {t(p.tag)}
+              </text>
+            </g>
+          ))}
+        </svg>
+      </div>
+
+      {!staticOnly && (
+        <div className="dr-controls-row" style={{ marginTop: '0.75rem', marginBottom: 0, alignItems: 'center' }}>
+          <button type="button" className="dr-btn is-primary" onClick={() => setPlaying((p) => !p)} disabled={reduced}>
+            {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
+            <span>{t(playing ? 'Pause' : 'Play')}</span>
+          </button>
           <button
-            key={key}
             type="button"
-            className={`dr-btn ${branch === key ? 'is-active' : ''}`}
+            className="dr-btn"
             onClick={() => {
-              setBranch(key);
-              setProgress(0.78);
+              setPlaying(false);
+              setStepIdx((s) => (s + 3) % 4);
             }}
           >
-            {t(branchConfig[key].label)}
+            <SkipBack size={14} aria-hidden="true" />
+            <span>{t('Prev')}</span>
           </button>
-        ))}
-        <button
-          type="button"
-          className="dr-btn"
-          onClick={() => setCameraMode((m) => (m === 'orbit' ? 'profile' : 'orbit'))}
-        >
-          <Compass size={14} aria-hidden="true" />
-          <span>{cameraMode === 'orbit' ? t('Side Profile') : t('Cube Orbit')}</span>
-        </button>
-        <button type="button" className="dr-btn is-primary" onClick={() => setPlaying((p) => !p)}>
-          {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-          <span>{playing ? t('Pause') : t('Play')}</span>
-        </button>
-        <button type="button" className="dr-btn" onClick={() => { setPlaying(false); setProgress(0.12); }}>
-          <RotateCcw size={14} aria-hidden="true" />
-          <span>{t('Reset')}</span>
-        </button>
-      </div>
-
-      {staticOnly ? (
-        <svg viewBox="0 0 720 200" className="dr-svg" role="img" aria-label={t('3D Dealing-Range Equilibrium Cube')}>
-          <rect x="14" y="14" width="692" height="172" rx="10" fill="var(--rr-paper)" stroke="var(--dr-border)" />
-          <line x1="48" y1="100" x2="672" y2="100" stroke="#0891b2" strokeWidth="2" strokeDasharray="6 4" />
-          <path d="M65 156 L220 44 L390 124 L595 36" fill="none" stroke="#059669" strokeWidth="3" />
-        </svg>
-      ) : (
-        <div ref={mountRef} className="dr-canvas-host" />
+          <button
+            type="button"
+            className="dr-btn"
+            onClick={() => {
+              setPlaying(false);
+              setStepIdx((s) => (s + 1) % 4);
+            }}
+          >
+            <SkipForward size={14} aria-hidden="true" />
+            <span>{t('Step')}</span>
+          </button>
+          <button
+            type="button"
+            className="dr-btn"
+            onClick={() => {
+              setPlaying(false);
+              setStepIdx(0);
+            }}
+          >
+            <RotateCcw size={14} aria-hidden="true" />
+            <span>{t('Reset')}</span>
+          </button>
+          <span style={{ fontSize: '0.84rem', color: 'var(--dr-muted)', marginInlineStart: 'auto' }}>
+            {t(cfg.steps[activeStep])}
+          </span>
+        </div>
       )}
 
       <figcaption className="dr-caption">
-        <span>{t(active.summary)}</span> — <em>{t('Synthetic illustration — not live quotes.')}</em>
+        <span>{t(cfg.summary)}</span> — <em>{t('Synthetic illustration — not live quotes.')}</em>
       </figcaption>
     </figure>
   );

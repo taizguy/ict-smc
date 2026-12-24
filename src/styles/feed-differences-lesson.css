@@ -3,16 +3,34 @@
   --fd-ink: var(--rr-ink);
   --fd-muted: var(--rr-muted);
   --fd-border: var(--rr-line);
+  --fd-paper: var(--rr-paper, #ffffff);
+  --fd-panel: #f8fafc;
+  --fd-grid: #e2e8f0;
+  --fd-slate: #64748b;
   --fd-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
   --fd-blue: #2563eb;
   --fd-orange: #ea580c;
   --fd-emerald: #059669;
+  --fd-crimson: #e11d48;
+  --fd-blue-soft: color-mix(in srgb, var(--fd-blue) 14%, transparent);
+  --fd-orange-soft: color-mix(in srgb, var(--fd-orange) 14%, transparent);
+  --fd-emerald-soft: color-mix(in srgb, var(--fd-emerald) 14%, transparent);
+  --fd-crimson-soft: color-mix(in srgb, var(--fd-crimson) 14%, transparent);
 }
 
 html[data-theme='dark'] .fd-document {
+  --fd-paper: var(--rr-paper, #151515);
+  --fd-panel: #1c2128;
+  --fd-grid: #2b323b;
+  --fd-slate: #94a3b8;
   --fd-blue: #60a5fa;
   --fd-orange: #fb923c;
   --fd-emerald: #34d399;
+  --fd-crimson: #fb7185;
+  --fd-blue-soft: color-mix(in srgb, var(--fd-blue) 22%, transparent);
+  --fd-orange-soft: color-mix(in srgb, var(--fd-orange) 22%, transparent);
+  --fd-emerald-soft: color-mix(in srgb, var(--fd-emerald) 22%, transparent);
+  --fd-crimson-soft: color-mix(in srgb, var(--fd-crimson) 22%, transparent);
 }
 
 .fd-sec-head {
@@ -158,24 +176,55 @@ html[data-theme='dark'] .fd-document {
 .fd-document .fd-btn.is-primary,
 .fd-btn.is-active,
 .fd-btn.is-primary {
-  background-color: #2563eb;
-  border-color: #2563eb;
-  color: #ffffff;
+  background-color: var(--fd-blue);
+  border-color: var(--fd-blue);
+  color: var(--rr-on-accent, #ffffff);
 }
 
 .fd-svg {
   width: 100%;
   height: auto;
   display: block;
+  direction: ltr;
+  font-family: var(--font-sans);
+}
+
+.fd-svg text {
+  font-family: var(--font-sans);
+  unicode-bidi: plaintext;
+}
+
+.fd-svg .fd-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .fd-canvas-host {
   width: 100%;
-  min-height: 270px;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--fd-border);
-  background: color-mix(in srgb, var(--fd-ink) 3%, var(--rr-paper));
+  background: var(--fd-panel);
+}
+
+.fd-mini-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--fd-border);
+  background: var(--fd-panel);
+  direction: ltr;
+}
+
+.fd-mini-svg text {
+  font-family: var(--font-sans);
+  unicode-bidi: plaintext;
+}
+
+.fd-mini-svg .fd-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .fd-caption {

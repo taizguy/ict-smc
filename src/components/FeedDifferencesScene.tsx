@@ -1,157 +1,239 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Box, Play, RotateCcw } from 'lucide-react';
+import React, { useEffect, useId, useState } from 'react';
+import { Globe, Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
 import { useTranslation } from '../i18n/TranslationProvider';
 
 type FeedMode = 'normal' | 'spread' | 'rollover';
 
+const MODE_NOTES: Record<FeedMode, string[]> = {
+  normal: [
+    '1 / 4 · Steady London/NY session: all three feeds track the same directional wave.',
+    '2 / 4 · NQ1! trades +120 pts above Cash NAS100 due to cost-of-carry basis.',
+    '3 / 4 · Spot FX & OTC CFD maintain tight 1–2 tick dealer spreads.',
+    '4 / 4 · Same structure, shifted vertical price scale—never copy levels raw.',
+  ],
+  spread: [
+    '1 / 4 · Pre-news: Short Stop sits cleanly above Bid & Ask on all feeds.',
+    '2 / 4 · 08:30 CPI release hits: OTC CFD dealers widen Ask spread aggressively.',
+    '3 / 4 · Bid candle never reaches the stop line, but widened Ask triggers Short Stop.',
+    '4 / 4 · Centralized Futures Last-Trade tape prints tighter execution without dealer markup.',
+  ],
+  rollover: [
+    '1 / 4 · Front-month H contract approaches quarterly expiration.',
+    '2 / 4 · Volume migrates to next M contract trading +115 pts higher on carry.',
+    '3 / 4 · Unadjusted 1! chart prints a sudden vertical rollover gap on roll day.',
+    '4 / 4 · Back-Adjusted (B-Adj) shifts prior history up, altering historical price levels.',
+  ],
+};
+
 export const FeedDifferencesScene: React.FC<{ staticOnly?: boolean }> = ({ staticOnly = false }) => {
   const { t } = useTranslation();
-  const hostRef = useRef<HTMLDivElement>(null);
+  const uid = useId().replace(/:/g, '');
   const [mode, setMode] = useState<FeedMode>('normal');
-  const [playing, setPlaying] = useState(true);
-  const [resetTick, setResetTick] = useState(0);
-  const modeRef = useRef(mode);
-  const playingRef = useRef(playing);
-  const stepRef = useRef(0);
-  modeRef.current = mode;
-  playingRef.current = playing;
+  const [stepIdx, setStepIdx] = useState(staticOnly ? 3 : 0);
+  const [playing, setPlaying] = useState(!staticOnly);
+  const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
-    if (staticOnly || !hostRef.current) return;
-    let disposed = false;
-    let raf = 0;
-    let renderer: any = null;
-
-    (async () => {
-      const THREE = await import('three');
-      if (disposed || !hostRef.current) return;
-      const el = hostRef.current;
-      const w = el.clientWidth || 640;
-      const h = 280;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
-      camera.position.set(0, 3.6, 8.2);
-      camera.lookAt(0, 0.9, 0);
-
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setSize(w, h);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      el.innerHTML = '';
-      el.appendChild(renderer.domElement);
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-      const dir = new THREE.DirectionalLight(0xffffff, 0.9);
-      dir.position.set(5, 8, 6);
-      scene.add(dir);
-
-      const grid = new THREE.GridHelper(10, 10, 0x2563eb, 0x334155);
-      (grid.material as any).opacity = 0.25;
-      (grid.material as any).transparent = true;
-      scene.add(grid);
-
-      const futuresTower = new THREE.Mesh(
-        new THREE.BoxGeometry(1.1, 2.2, 1.1),
-        new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.35 }),
-      );
-      const spotTower = new THREE.Mesh(
-        new THREE.BoxGeometry(1.1, 1.8, 1.1),
-        new THREE.MeshStandardMaterial({ color: 0x059669, roughness: 0.35 }),
-      );
-      const cfdTower = new THREE.Mesh(
-        new THREE.BoxGeometry(1.1, 1.8, 1.1),
-        new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.35 }),
-      );
-      const spreadBand = new THREE.Mesh(
-        new THREE.BoxGeometry(1.3, 0.25, 1.3),
-        new THREE.MeshStandardMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.45 }),
-      );
-      scene.add(futuresTower, spotTower, cfdTower, spreadBand);
-
-      let clock = 0;
-      const tick = () => {
-        if (disposed) return;
-        if (playingRef.current) clock += 0.016; else if (stepRef.current > 0) { clock += 0.45 * stepRef.current; stepRef.current = 0; }
-        const m = modeRef.current;
-
-        futuresTower.position.set(-2.1, 1.1, 0);
-        spotTower.position.set(0, 0.9, 0);
-        cfdTower.position.set(2.1, 0.9, 0);
-
-        if (m === 'normal') {
-          futuresTower.scale.y = 1.1;
-          spotTower.scale.y = 0.95;
-          cfdTower.scale.y = 0.95;
-          spreadBand.scale.y = 0.7;
-          spreadBand.position.set(2.1, 1.85, 0);
-        } else if (m === 'spread') {
-          const pulse = 1 + Math.abs(Math.sin(clock * 2)) * 1.8;
-          spreadBand.scale.y = pulse;
-          spreadBand.position.set(2.1, 1.85 + pulse * 0.14, 0);
-        } else {
-          futuresTower.scale.y = 1.1 + Math.abs(Math.sin(clock * 1.4)) * 0.45;
-          futuresTower.position.y = futuresTower.scale.y;
-          spreadBand.scale.y = 0.7;
-          spreadBand.position.set(2.1, 1.85, 0);
-        }
-
-        scene.rotation.y = Math.sin(clock * 0.25) * 0.16;
-        renderer.render(scene, camera);
-        raf = requestAnimationFrame(tick);
-      };
-      tick();
-    })();
-
-    return () => {
-      disposed = true;
-      cancelAnimationFrame(raf);
-      if (renderer) renderer.dispose();
+    if (staticOnly) return;
+    const q = matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => {
+      setReduced(q.matches);
+      if (q.matches) {
+        setPlaying(false);
+        setStepIdx(3);
+      }
     };
-  }, [staticOnly, resetTick]);
+    update();
+    q.addEventListener('change', update);
+    return () => q.removeEventListener('change', update);
+  }, [staticOnly]);
+
+  useEffect(() => {
+    if (staticOnly || !playing || reduced) return;
+    const timer = setInterval(() => {
+      setStepIdx((s) => (s + 1) % 4);
+    }, 1550);
+    return () => clearInterval(timer);
+  }, [staticOnly, playing, reduced]);
+
+  const active = staticOnly ? 3 : stepIdx;
+
+  // Spread height in Spread Spike mode
+  const spreadH = mode === 'spread' ? [8, 22, 34, 28][active] : 8;
+  const futuresY = mode === 'rollover' && active >= 2 ? 44 : 62;
+  const bAdjShift = mode === 'rollover' && active >= 3;
 
   return (
     <figure className="fd-card" data-fd-figure="scene">
       <div className="fd-card-head">
         <div className="fd-card-title">
-          <Box size={16} aria-hidden="true" />
-          <span>{t('3D Three-Feed Comparison Tower')}</span>
+          <Globe size={16} aria-hidden="true" />
+          <span>{t('Three-Feed Price & Spread Telemetry Board')}</span>
         </div>
         {!staticOnly && (
           <div className="fd-btn-row">
-            <button type="button" className={`fd-btn ${mode === 'normal' ? 'is-active' : ''}`} onClick={() => setMode('normal')}>
+            <button
+              type="button"
+              className={`fd-btn ${mode === 'normal' ? 'is-active' : ''}`}
+              onClick={() => {
+                setMode('normal');
+                setStepIdx(0);
+              }}
+            >
               {t('Basis Offset')}
             </button>
-            <button type="button" className={`fd-btn ${mode === 'spread' ? 'is-active' : ''}`} onClick={() => setMode('spread')}>
+            <button
+              type="button"
+              className={`fd-btn ${mode === 'spread' ? 'is-active' : ''}`}
+              onClick={() => {
+                setMode('spread');
+                setStepIdx(0);
+              }}
+            >
               {t('Spread Spike')}
             </button>
-            <button type="button" className={`fd-btn ${mode === 'rollover' ? 'is-active' : ''}`} onClick={() => setMode('rollover')}>
+            <button
+              type="button"
+              className={`fd-btn ${mode === 'rollover' ? 'is-active' : ''}`}
+              onClick={() => {
+                setMode('rollover');
+                setStepIdx(0);
+              }}
+            >
               {t('Quarterly Rollover')}
-            </button>
-            <button type="button" className="fd-btn" onClick={() => setPlaying((p) => !p)}>
-              <Play size={13} aria-hidden="true" />
-              <span>{t(playing ? 'Pause' : 'Play')}</span>
-            </button>
-            <button type="button" className="fd-btn" onClick={() => { setPlaying(false); stepRef.current += 1; }}><span>{t('Step')}</span></button>
-            <button type="button" className="fd-btn" onClick={() => setResetTick((v) => v + 1)}>
-              <RotateCcw size={13} aria-hidden="true" />
-              <span>{t('Reset')}</span>
             </button>
           </div>
         )}
       </div>
-      <div ref={hostRef} className="fd-canvas-host" aria-label={t('3D three-feed comparison tower')}>
-        {staticOnly && (
-          <svg viewBox="0 0 640 200" className="fd-svg" role="img" aria-label={t('3D three-feed comparison tower')}>
-            <rect width="640" height="200" rx="8" fill="#0f172a" />
-            <rect x="120" y="45" width="90" height="115" rx="6" fill="#2563eb" />
-            <text x="165" y="108" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">Futures</text>
-            <rect x="275" y="65" width="90" height="95" rx="6" fill="#059669" />
-            <text x="320" y="116" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">Spot FX</text>
-            <rect x="430" y="65" width="90" height="95" rx="6" fill="#ea580c" />
-            <text x="475" y="116" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">OTC CFD</text>
-          </svg>
-        )}
+
+      <div className="fd-canvas-host" aria-label={t('Three-feed price and spread telemetry')}>
+        <svg viewBox="0 0 720 268" className="fd-svg" role="img" aria-labelledby={`fd-scene-${uid}`}>
+          <title id={`fd-scene-${uid}`}>{t('Three-Feed Price & Spread Telemetry Board')}</title>
+
+          {/* Lane 1: CME Futures */}
+          <rect x="12" y="12" width="696" height="74" rx="8" fill="var(--fd-paper)" stroke="var(--fd-border)" />
+          <rect x="12" y="12" width="170" height="74" rx="8" fill="var(--fd-blue-soft)" />
+          <text x="97" y="42" textAnchor="middle" fill="var(--fd-blue)" fontSize="12" fontWeight="700">
+            {t('CME Futures (NQ1!)')}
+          </text>
+          <text x="97" y="60" textAnchor="middle" fill="var(--fd-muted)" fontSize="10" className="fd-mono">
+            {t('Centralized CLOB')}
+          </text>
+          <line x1="196" y1="62" x2="694" y2="62" stroke="var(--fd-grid)" strokeDasharray="3 3" />
+          {mode === 'rollover' ? (
+            <g>
+              <path
+                d={`M205 ${bAdjShift ? 44 : 62} H440 L440 ${futuresY} H685`}
+                fill="none"
+                stroke="var(--fd-blue)"
+                strokeWidth="3"
+              />
+              {active >= 2 && (
+                <text x="452" y="34" fill="var(--fd-blue)" fontSize="10" fontWeight="700" className="fd-mono">
+                  {bAdjShift ? t('B-Adj History Shifted') : t('Unadjusted Roll Gap (+115)')}
+                </text>
+              )}
+            </g>
+          ) : (
+            <path d="M205 56 L295 44 L385 52 L485 38 L585 46 L685 34" fill="none" stroke="var(--fd-blue)" strokeWidth="2.8" />
+          )}
+          <text x="688" y="28" textAnchor="end" fill="var(--fd-blue)" fontSize="10.5" fontWeight="700" className="fd-mono">
+            21,120.00
+          </text>
+
+          {/* Lane 2: Spot FX */}
+          <rect x="12" y="96" width="696" height="74" rx="8" fill="var(--fd-paper)" stroke="var(--fd-border)" />
+          <rect x="12" y="96" width="170" height="74" rx="8" fill="var(--fd-emerald-soft)" />
+          <text x="97" y="126" textAnchor="middle" fill="var(--fd-emerald)" fontSize="12" fontWeight="700">
+            {t('Spot FX (OTC)')}
+          </text>
+          <text x="97" y="144" textAnchor="middle" fill="var(--fd-muted)" fontSize="10" className="fd-mono">
+            {t('Dealer / ECN Feed')}
+          </text>
+          <path d="M205 140 L295 128 L385 136 L485 122 L585 130 L685 118" fill="none" stroke="var(--fd-emerald)" strokeWidth="2.8" />
+          <text x="688" y="114" textAnchor="end" fill="var(--fd-emerald)" fontSize="10.5" fontWeight="700" className="fd-mono">
+            {t('Tick Volume Only')}
+          </text>
+
+          {/* Lane 3: OTC CFD */}
+          <rect x="12" y="180" width="696" height="76" rx="8" fill="var(--fd-paper)" stroke="var(--fd-border)" />
+          <rect x="12" y="180" width="170" height="76" rx="8" fill="var(--fd-orange-soft)" />
+          <text x="97" y="212" textAnchor="middle" fill="var(--fd-orange)" fontSize="12" fontWeight="700">
+            {t('OTC CFD (NAS100)')}
+          </text>
+          <text x="97" y="230" textAnchor="middle" fill="var(--fd-muted)" fontSize="10" className="fd-mono">
+            21,000.00 (-120)
+          </text>
+
+          {/* Short Stop Line */}
+          <line x1="196" y1="202" x2="694" y2="202" stroke="var(--fd-crimson)" strokeDasharray="5 4" strokeWidth="1.5" />
+          <text x="202" y="196" fill="var(--fd-crimson)" fontSize="9.5" fontWeight="700">
+            {t('Short Stop Level (Ask Trigger)')}
+          </text>
+
+          {/* Spread envelope above Bid line */}
+          <rect
+            x="205"
+            y={224 - spreadH}
+            width="480"
+            height={spreadH}
+            rx="3"
+            fill="var(--fd-crimson-soft)"
+            stroke="var(--fd-crimson)"
+            strokeWidth="1"
+          />
+          <line x1="205" y1="224" x2="685" y2="224" stroke="var(--fd-orange)" strokeWidth="2.8" />
+          <text x="685" y="242" textAnchor="end" fill="var(--fd-orange)" fontSize="10" fontWeight="700" className="fd-mono">
+            {mode === 'spread' && active >= 2 ? t('Ask Crossed Stop!') : t('Bid Price Line')}
+          </text>
+        </svg>
       </div>
+
+      {!staticOnly && (
+        <div className="fd-btn-row" style={{ marginTop: '0.75rem', alignItems: 'center' }}>
+          <button type="button" className="fd-btn is-primary" onClick={() => setPlaying((p) => !p)} disabled={reduced}>
+            {playing ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
+            <span>{t(playing ? 'Pause' : 'Play')}</span>
+          </button>
+          <button
+            type="button"
+            className="fd-btn"
+            onClick={() => {
+              setPlaying(false);
+              setStepIdx((s) => (s + 3) % 4);
+            }}
+          >
+            <SkipBack size={13} aria-hidden="true" />
+            <span>{t('Prev')}</span>
+          </button>
+          <button
+            type="button"
+            className="fd-btn"
+            onClick={() => {
+              setPlaying(false);
+              setStepIdx((s) => (s + 1) % 4);
+            }}
+          >
+            <SkipForward size={13} aria-hidden="true" />
+            <span>{t('Step')}</span>
+          </button>
+          <button
+            type="button"
+            className="fd-btn"
+            onClick={() => {
+              setPlaying(false);
+              setStepIdx(0);
+            }}
+          >
+            <RotateCcw size={13} aria-hidden="true" />
+            <span>{t('Reset')}</span>
+          </button>
+          <span style={{ fontSize: '0.84rem', color: 'var(--fd-muted)', marginInlineStart: 'auto' }}>
+            {t(MODE_NOTES[mode][active])}
+          </span>
+        </div>
+      )}
+
       <figcaption className="fd-caption">
         {t('Blue: Centralized Futures (includes basis). Emerald: Spot FX. Orange: OTC CFD with variable spread band (crimson) on top.')}
       </figcaption>

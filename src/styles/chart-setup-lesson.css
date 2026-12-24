@@ -3,16 +3,40 @@
   --cs-ink: var(--rr-ink);
   --cs-muted: var(--rr-muted);
   --cs-border: var(--rr-line);
+  --cs-paper: var(--rr-paper, #ffffff);
+  --cs-panel: #f8fafc;
+  --cs-grid: #e2e8f0;
+  --cs-slate: #64748b;
   --cs-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
   --cs-gold: #ca8a04;
   --cs-indigo: #4f46e5;
+  --cs-teal: #0d9488;
   --cs-emerald: #059669;
+  --cs-crimson: #e11d48;
+  --cs-gold-soft: color-mix(in srgb, var(--cs-gold) 15%, transparent);
+  --cs-indigo-soft: color-mix(in srgb, var(--cs-indigo) 14%, transparent);
+  --cs-teal-soft: color-mix(in srgb, var(--cs-teal) 14%, transparent);
+  --cs-emerald-soft: color-mix(in srgb, var(--cs-emerald) 14%, transparent);
+  --cs-slate-soft: color-mix(in srgb, var(--cs-slate) 14%, transparent);
+  --cs-crimson-soft: color-mix(in srgb, var(--cs-crimson) 14%, transparent);
 }
 
 html[data-theme='dark'] .cs-document {
+  --cs-paper: var(--rr-paper, #151515);
+  --cs-panel: #1c2128;
+  --cs-grid: #2b323b;
+  --cs-slate: #94a3b8;
   --cs-gold: #facc15;
   --cs-indigo: #818cf8;
+  --cs-teal: #2dd4bf;
   --cs-emerald: #34d399;
+  --cs-crimson: #fb7185;
+  --cs-gold-soft: color-mix(in srgb, var(--cs-gold) 22%, transparent);
+  --cs-indigo-soft: color-mix(in srgb, var(--cs-indigo) 22%, transparent);
+  --cs-teal-soft: color-mix(in srgb, var(--cs-teal) 22%, transparent);
+  --cs-emerald-soft: color-mix(in srgb, var(--cs-emerald) 22%, transparent);
+  --cs-slate-soft: color-mix(in srgb, var(--cs-slate) 22%, transparent);
+  --cs-crimson-soft: color-mix(in srgb, var(--cs-crimson) 22%, transparent);
 }
 
 .cs-sec-head {
@@ -158,24 +182,62 @@ html[data-theme='dark'] .cs-document {
 .cs-document .cs-btn.is-primary,
 .cs-btn.is-active,
 .cs-btn.is-primary {
-  background-color: #a16207;
-  border-color: #a16207;
-  color: #ffffff;
+  background-color: var(--cs-gold);
+  border-color: var(--cs-gold);
+  color: var(--rr-on-accent, #ffffff);
+}
+
+html[data-theme='dark'] .cs-document .cs-btn.is-active,
+html[data-theme='dark'] .cs-document .cs-btn.is-primary,
+html[data-theme='dark'] .cs-btn.is-active,
+html[data-theme='dark'] .cs-btn.is-primary {
+  color: #111827;
 }
 
 .cs-svg {
   width: 100%;
   height: auto;
   display: block;
+  direction: ltr;
+  font-family: var(--font-sans);
+}
+
+.cs-svg text {
+  font-family: var(--font-sans);
+  unicode-bidi: plaintext;
+}
+
+.cs-svg .cs-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .cs-canvas-host {
   width: 100%;
-  min-height: 270px;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--cs-border);
-  background: color-mix(in srgb, var(--cs-ink) 3%, var(--rr-paper));
+  background: var(--cs-panel);
+}
+
+.cs-mini-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--cs-border);
+  background: var(--cs-panel);
+  direction: ltr;
+}
+
+.cs-mini-svg text {
+  font-family: var(--font-sans);
+  unicode-bidi: plaintext;
+}
+
+.cs-mini-svg .cs-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .cs-caption {

@@ -1,219 +1,253 @@
-import React, { useEffect, useRef, useState } from 'react';
-import type * as ThreeNS from 'three';
-import { Compass, Pause, Play, RotateCcw, Sparkles } from 'lucide-react';
-import { useInViewOnce } from '../hooks/useInViewOnce';
+import React, { useEffect, useId, useState } from 'react';
+import { Compass, Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
 import { useTranslation } from '../i18n/TranslationProvider';
 
 type PhaseBranch = 'bullish' | 'range' | 'transition';
-type CameraMode = 'orbit' | 'profile';
 
-const branchConfig: Record<
+interface PhasePoint {
+  x: number;
+  y: number;
+  tag: string;
+}
+
+const BRANCH_CONFIG: Record<
   PhaseBranch,
-  { label: string; badge: string; summary: string; pathY: number[]; color: number }
+  {
+    label: string;
+    badge: string;
+    summary: string;
+    color: string;
+    soft: string;
+    points: PhasePoint[];
+    steps: string[];
+  }
 > = {
   bullish: {
     label: 'Bullish Trend Staircase',
     badge: 'HH / HL Sequence',
     summary: 'Higher highs and higher lows step upward cleanly along the trend channel.',
-    pathY: [-1.45, -0.65, -0.95, -0.05, -0.35, 0.55, 0.25, 1.15, 1.65],
-    color: 0x059669,
+    color: 'var(--tr-emerald)',
+    soft: 'var(--tr-emerald-soft)',
+    points: [
+      { x: 64, y: 204, tag: 'HL 1' },
+      { x: 146, y: 142, tag: 'HH 1' },
+      { x: 222, y: 168, tag: 'HL 2' },
+      { x: 314, y: 104, tag: 'HH 2' },
+      { x: 394, y: 132, tag: 'HL 3' },
+      { x: 486, y: 66, tag: 'HH 3' },
+      { x: 566, y: 94, tag: 'HL 4' },
+      { x: 654, y: 42, tag: 'HH 4' },
+    ],
+    steps: [
+      '1 / 4 · Initial swing sets HL 1 and HH 1.',
+      '2 / 4 · Higher Low (HL 2) holds above prior base before HH 2.',
+      '3 / 4 · Pullback into HL 3 respects ascending trend channel.',
+      '4 / 4 · Expansion prints HH 4, confirming intact bullish staircase.',
+    ],
   },
   range: {
     label: 'Consolidation Box',
     badge: 'EQH / EQL Box',
     summary: 'Price rotates horizontally between fixed resistance and support shelves.',
-    pathY: [-0.8, 0.85, -0.75, 0.82, -0.78, 0.84, -0.72, 0.8, -0.7],
-    color: 0xd97706,
+    color: 'var(--tr-amber)',
+    soft: 'var(--tr-amber-soft)',
+    points: [
+      { x: 64, y: 184, tag: 'EQL' },
+      { x: 152, y: 74, tag: 'EQH' },
+      { x: 238, y: 182, tag: 'EQL' },
+      { x: 326, y: 76, tag: 'EQH' },
+      { x: 414, y: 180, tag: 'EQL' },
+      { x: 502, y: 74, tag: 'EQH' },
+      { x: 588, y: 184, tag: 'EQL' },
+      { x: 656, y: 122, tag: 'Mid' },
+    ],
+    steps: [
+      '1 / 4 · Initial swing establishes range floor and ceiling.',
+      '2 / 4 · Price rejects ceiling and rotates back to equal lows.',
+      '3 / 4 · Liquidity builds above EQH and below EQL shelves.',
+      '4 / 4 · Oscillation continues inside the box until a close breaks out.',
+    ],
   },
   transition: {
     label: 'Transition Break',
     badge: 'Box -> Breakout',
     summary: 'Price compresses inside a box, breaks above the ceiling, and retests it.',
-    pathY: [-0.6, 0.35, -0.55, 0.38, -0.5, 1.15, 0.45, 1.45, 1.85],
-    color: 0x0f766e,
+    color: 'var(--tr-accent)',
+    soft: 'var(--tr-accent-soft)',
+    points: [
+      { x: 64, y: 186, tag: 'L1' },
+      { x: 138, y: 118, tag: 'H1' },
+      { x: 212, y: 182, tag: 'L2' },
+      { x: 286, y: 120, tag: 'H2' },
+      { x: 360, y: 178, tag: 'L3' },
+      { x: 462, y: 68, tag: 'Break' },
+      { x: 544, y: 116, tag: 'Retest' },
+      { x: 654, y: 42, tag: 'HH' },
+    ],
+    steps: [
+      '1 / 4 · Price compresses horizontally inside a tight box.',
+      '2 / 4 · Equilibrium tightens as swings coil beneath ceiling.',
+      '3 / 4 · Displacement candle closes decisively above box ceiling.',
+      '4 / 4 · Broken ceiling holds on retest and expands into a new HH.',
+    ],
   },
 };
 
 export function TrendRangeScene({ staticOnly = false }: { staticOnly?: boolean }) {
   const { t } = useTranslation();
-  const mountRef = useRef<HTMLDivElement | null>(null);
-  const inView = useInViewOnce(mountRef, staticOnly);
+  const uid = useId().replace(/:/g, '');
   const [branch, setBranch] = useState<PhaseBranch>('bullish');
-  const [cameraMode, setCameraMode] = useState<CameraMode>('orbit');
-  const [playing, setPlaying] = useState(false);
-  const [progress, setProgress] = useState(0.78);
-
-  const branchRef = useRef(branch);
-  const camRef = useRef(cameraMode);
-  const playingRef = useRef(playing);
-  const progRef = useRef(progress);
-
-  branchRef.current = branch;
-  camRef.current = cameraMode;
-  playingRef.current = playing;
-  progRef.current = progress;
+  const [stepIdx, setStepIdx] = useState(staticOnly ? 3 : 0);
+  const [playing, setPlaying] = useState(!staticOnly);
+  const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
-    if (staticOnly || !inView || !mountRef.current) return;
-    const container = mountRef.current;
-    const height = 270;
-    let cancelled = false;
-    let rafId = 0;
-    let renderer: ThreeNS.WebGLRenderer | null = null;
-    let onResize: (() => void) | undefined;
-
-    import('three').then((THREE) => {
-      if (cancelled || !mountRef.current) return;
-      const width = container.clientWidth || 680;
-      try {
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      } catch {
-        return;
+    if (staticOnly) return;
+    const q = matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => {
+      setReduced(q.matches);
+      if (q.matches) {
+        setPlaying(false);
+        setStepIdx(3);
       }
-
-      renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      container.innerHTML = '';
-      container.appendChild(renderer.domElement);
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-      camera.position.set(4.5, 2.0, 6.8);
-      camera.lookAt(0, 0.1, 0);
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-      const dir = new THREE.DirectionalLight(0xffffff, 0.9);
-      dir.position.set(5, 8, 6);
-      scene.add(dir);
-
-      const nodes: ThreeNS.Mesh[] = [];
-      for (let i = 0; i < 9; i++) {
-        const node = new THREE.Mesh(
-          new THREE.SphereGeometry(0.14, 16, 16),
-          new THREE.MeshStandardMaterial({ color: 0x059669 }),
-        );
-        scene.add(node);
-        nodes.push(node);
-      }
-
-      const lineMat = new THREE.LineBasicMaterial({ color: 0x059669 });
-      const lineGeo = new THREE.BufferGeometry().setFromPoints(
-        new Array(9).fill(0).map((_, i) => new THREE.Vector3(-3.2 + i * 0.8, 0, 0)),
-      );
-      scene.add(new THREE.Line(lineGeo, lineMat));
-
-      let lastTime = performance.now();
-
-      const animate = (now: number) => {
-        if (cancelled) return;
-        const dt = Math.min((now - lastTime) / 1000, 0.05);
-        lastTime = now;
-        if (playingRef.current) {
-          const next = (progRef.current + dt * 0.28) % 1.05;
-          progRef.current = next;
-          setProgress(next);
-        }
-        const cfg = branchConfig[branchRef.current];
-        lineMat.color.setHex(cfg.color);
-
-        const activeCount = Math.max(1, Math.min(9, Math.round(progRef.current * 9)));
-        const pts: ThreeNS.Vector3[] = [];
-        for (let i = 0; i < 9; i++) {
-          const x = -3.2 + i * 0.8;
-          const y = cfg.pathY[i];
-          (nodes[i].material as ThreeNS.MeshStandardMaterial).color.setHex(cfg.color);
-          nodes[i].visible = i < activeCount;
-          nodes[i].position.set(x, y, 0);
-          pts.push(new THREE.Vector3(x, i < activeCount ? y : cfg.pathY[activeCount - 1], 0));
-        }
-        lineGeo.setFromPoints(pts);
-
-        const targetCam =
-          camRef.current === 'profile'
-            ? new THREE.Vector3(0, 0.15, 7.6)
-            : new THREE.Vector3(4.5, 2.0, 6.8);
-        camera.position.lerp(targetCam, 0.08);
-        camera.lookAt(0, 0.1, 0);
-
-        renderer!.render(scene, camera);
-        rafId = requestAnimationFrame(animate);
-      };
-
-      rafId = requestAnimationFrame(animate);
-
-      onResize = () => {
-        if (!container || !renderer) return;
-        const w = container.clientWidth || 680;
-        camera.aspect = w / height;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, height);
-      };
-      window.addEventListener('resize', onResize);
-    });
-
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(rafId);
-      if (onResize) window.removeEventListener('resize', onResize);
-      renderer?.dispose();
     };
-  }, [staticOnly, inView]);
+    update();
+    q.addEventListener('change', update);
+    return () => q.removeEventListener('change', update);
+  }, [staticOnly]);
 
-  const active = branchConfig[branch];
+  useEffect(() => {
+    if (staticOnly || !playing || reduced) return;
+    const timer = setInterval(() => setStepIdx((s) => (s + 1) % 4), 1550);
+    return () => clearInterval(timer);
+  }, [staticOnly, playing, reduced]);
+
+  const activeStep = staticOnly ? 3 : stepIdx;
+  const cfg = BRANCH_CONFIG[branch];
+  const visibleCount = [2, 4, 6, 8][activeStep];
+  const shown = cfg.points.slice(0, visibleCount);
+  const poly = shown.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x} ${p.y}`).join(' ');
 
   return (
     <figure className="tr-figure" data-tr-figure="tr-3d-state">
       <div className="tr-figure-head">
         <span className="tr-head-title">
-          <Sparkles size={16} aria-hidden="true" />
-          <span>{t('3D Market-Phase State Machine')}</span>
+          <Compass size={16} aria-hidden="true" />
+          <span>{t('Market-Phase State Machine')}</span>
         </span>
-        <span className="tr-badge">{t(active.badge)}</span>
+        <span className="tr-badge">{t(cfg.badge)}</span>
       </div>
 
-      <div className="tr-controls-row">
-        {(Object.keys(branchConfig) as PhaseBranch[]).map((key) => (
+      {!staticOnly && (
+        <div className="tr-controls-row">
+          {(Object.keys(BRANCH_CONFIG) as PhaseBranch[]).map((key) => (
+            <button
+              key={key}
+              type="button"
+              className={`tr-btn ${branch === key ? 'is-active' : ''}`}
+              onClick={() => {
+                setBranch(key);
+                setStepIdx(0);
+              }}
+            >
+              {t(BRANCH_CONFIG[key].label)}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="tr-canvas-host" aria-label={t('Market-Phase State Machine')}>
+        <svg viewBox="0 0 720 248" className="tr-svg" role="img" aria-labelledby={`tr-scene-${uid}`}>
+          <title id={`tr-scene-${uid}`}>{t('Market-Phase State Machine')}</title>
+          <rect x="10" y="10" width="700" height="228" rx="10" fill="var(--tr-paper)" stroke="var(--tr-border)" />
+
+          {/* Background phase zone */}
+          {branch === 'bullish' && (
+            <polygon points="48,176 668,24 668,94 48,220" fill={cfg.soft} opacity="0.45" />
+          )}
+          {branch === 'range' && (
+            <>
+              <rect x="48" y="74" width="620" height="110" rx="6" fill={cfg.soft} opacity="0.4" />
+              <line x1="48" y1="74" x2="668" y2="74" stroke={cfg.color} strokeDasharray="5 4" />
+              <line x1="48" y1="184" x2="668" y2="184" stroke={cfg.color} strokeDasharray="5 4" />
+            </>
+          )}
+          {branch === 'transition' && (
+            <>
+              <rect x="48" y="118" width="350" height="68" rx="5" fill="var(--tr-amber-soft)" opacity="0.45" />
+              <line x1="48" y1="118" x2="668" y2="118" stroke="var(--tr-amber)" strokeDasharray="5 4" />
+              <rect x="408" y="34" width="260" height="84" rx="5" fill={cfg.soft} opacity="0.35" />
+            </>
+          )}
+
+          {/* Structural path & pivot nodes */}
+          <path d={poly} fill="none" stroke={cfg.color} strokeWidth="3.2" strokeLinejoin="round" strokeLinecap="round" />
+          {shown.map((p) => (
+            <g key={`${p.x}-${p.tag}`}>
+              <circle cx={p.x} cy={p.y} r="5.5" fill="var(--tr-paper)" stroke={cfg.color} strokeWidth="2.5" />
+              <text
+                x={p.x}
+                y={p.y < 120 ? p.y - 12 : p.y + 18}
+                textAnchor="middle"
+                fill={cfg.color}
+                fontSize="10.5"
+                fontWeight="700"
+                className="tr-mono"
+              >
+                {p.tag}
+              </text>
+            </g>
+          ))}
+        </svg>
+      </div>
+
+      {!staticOnly && (
+        <div className="tr-controls-row" style={{ marginTop: '0.75rem', marginBottom: 0, alignItems: 'center' }}>
+          <button type="button" className="tr-btn is-primary" onClick={() => setPlaying((p) => !p)} disabled={reduced}>
+            {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
+            <span>{t(playing ? 'Pause' : 'Play')}</span>
+          </button>
           <button
-            key={key}
             type="button"
-            className={`tr-btn ${branch === key ? 'is-active' : ''}`}
+            className="tr-btn"
             onClick={() => {
-              setBranch(key);
-              setProgress(0.78);
+              setPlaying(false);
+              setStepIdx((s) => (s + 3) % 4);
             }}
           >
-            {t(branchConfig[key].label)}
+            <SkipBack size={14} aria-hidden="true" />
+            <span>{t('Prev')}</span>
           </button>
-        ))}
-        <button
-          type="button"
-          className="tr-btn"
-          onClick={() => setCameraMode((m) => (m === 'orbit' ? 'profile' : 'orbit'))}
-        >
-          <Compass size={14} aria-hidden="true" />
-          <span>{cameraMode === 'orbit' ? t('Side Profile') : t('State Orbit')}</span>
-        </button>
-        <button type="button" className="tr-btn is-primary" onClick={() => setPlaying((p) => !p)}>
-          {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-          <span>{playing ? t('Pause') : t('Play')}</span>
-        </button>
-        <button type="button" className="tr-btn" onClick={() => { setPlaying(false); setProgress(0.12); }}>
-          <RotateCcw size={14} aria-hidden="true" />
-          <span>{t('Reset')}</span>
-        </button>
-      </div>
-
-      {staticOnly ? (
-        <svg viewBox="0 0 720 200" className="tr-svg" role="img" aria-label={t('3D Market-Phase State Machine')}>
-          <rect x="14" y="14" width="692" height="172" rx="10" fill="var(--rr-paper)" stroke="var(--tr-border)" />
-          <path d="M60 154 L155 112 L215 130 L325 78 L385 98 L510 48 L630 34" fill="none" stroke="#059669" strokeWidth="3" />
-        </svg>
-      ) : (
-        <div ref={mountRef} className="tr-canvas-host" />
+          <button
+            type="button"
+            className="tr-btn"
+            onClick={() => {
+              setPlaying(false);
+              setStepIdx((s) => (s + 1) % 4);
+            }}
+          >
+            <SkipForward size={14} aria-hidden="true" />
+            <span>{t('Step')}</span>
+          </button>
+          <button
+            type="button"
+            className="tr-btn"
+            onClick={() => {
+              setPlaying(false);
+              setStepIdx(0);
+            }}
+          >
+            <RotateCcw size={14} aria-hidden="true" />
+            <span>{t('Reset')}</span>
+          </button>
+          <span style={{ fontSize: '0.84rem', color: 'var(--tr-muted)', marginInlineStart: 'auto' }}>
+            {t(cfg.steps[activeStep])}
+          </span>
+        </div>
       )}
 
       <figcaption className="tr-caption">
-        <span>{t(active.summary)}</span> — <em>{t('Synthetic illustration — not live quotes.')}</em>
+        <span>{t(cfg.summary)}</span> — <em>{t('Synthetic illustration — not live quotes.')}</em>
       </figcaption>
     </figure>
   );

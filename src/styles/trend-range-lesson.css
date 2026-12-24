@@ -3,18 +3,34 @@
   --tr-ink: var(--rr-ink);
   --tr-muted: var(--rr-muted);
   --tr-border: var(--rr-line);
+  --tr-paper: var(--rr-paper, #ffffff);
+  --tr-panel: #f8fafc;
+  --tr-grid: #e2e8f0;
+  --tr-slate: #64748b;
   --tr-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
   --tr-accent: #0f766e;
   --tr-emerald: #059669;
   --tr-crimson: #e11d48;
   --tr-amber: #d97706;
+  --tr-accent-soft: color-mix(in srgb, var(--tr-accent) 14%, transparent);
+  --tr-emerald-soft: color-mix(in srgb, var(--tr-emerald) 14%, transparent);
+  --tr-crimson-soft: color-mix(in srgb, var(--tr-crimson) 14%, transparent);
+  --tr-amber-soft: color-mix(in srgb, var(--tr-amber) 14%, transparent);
 }
 
 html[data-theme='dark'] .tr-document {
+  --tr-paper: var(--rr-paper, #151515);
+  --tr-panel: #1c2128;
+  --tr-grid: #2b323b;
+  --tr-slate: #94a3b8;
   --tr-accent: #2dd4bf;
   --tr-emerald: #34d399;
   --tr-crimson: #fb7185;
   --tr-amber: #fbbf24;
+  --tr-accent-soft: color-mix(in srgb, var(--tr-accent) 22%, transparent);
+  --tr-emerald-soft: color-mix(in srgb, var(--tr-emerald) 22%, transparent);
+  --tr-crimson-soft: color-mix(in srgb, var(--tr-crimson) 22%, transparent);
+  --tr-amber-soft: color-mix(in srgb, var(--tr-amber) 22%, transparent);
 }
 
 .tr-sec-head {
@@ -192,22 +208,58 @@ html[data-theme='dark'] .tr-document {
 .tr-btn.is-primary {
   background: var(--tr-accent);
   border-color: var(--tr-accent);
-  color: #ffffff;
+  color: var(--rr-on-accent, #ffffff);
+}
+
+html[data-theme='dark'] .tr-btn.is-active,
+html[data-theme='dark'] .tr-btn.is-primary {
+  color: #071421;
 }
 
 .tr-svg {
   width: 100%;
   height: auto;
   display: block;
+  direction: ltr;
+  font-family: var(--font-sans);
+}
+
+.tr-svg text {
+  font-family: var(--font-sans);
+  unicode-bidi: plaintext;
+}
+
+.tr-svg .tr-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .tr-canvas-host {
   width: 100%;
-  min-height: 270px;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--tr-border);
-  background: color-mix(in srgb, var(--tr-ink) 3%, var(--rr-paper));
+  background: var(--tr-panel);
+}
+
+.tr-mini-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--tr-border);
+  background: var(--tr-panel);
+  direction: ltr;
+}
+
+.tr-mini-svg text {
+  font-family: var(--font-sans);
+  unicode-bidi: plaintext;
+}
+
+.tr-mini-svg .tr-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .tr-caption {

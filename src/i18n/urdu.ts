@@ -91,6 +91,9 @@ import {weeklyOptionsTranslations} from '../data/chapters/weeklyOptionsTranslati
 import {priceMovementTranslations} from '../data/chapters/priceMovementTranslations';
 import {orderMatchingTranslations} from '../data/chapters/orderMatchingTranslations';
 import {displacementTranslations} from '../data/chapters/displacementTranslations';
+import {candlestickBasicsTranslations} from '../data/chapters/candlestickBasicsTranslations';
+import {feedDifferencesTranslations} from '../data/chapters/feedDifferencesTranslations';
+import {chartSetupTranslations} from '../data/chapters/chartSetupTranslations';
 import {compareUrdu} from './compare-urdu';
 import {curriculumHubUrdu} from '../data/curriculumHubContent';
 import {curriculumPhase1Urdu} from '../data/curriculumPhase1Urdu';
@@ -547,6 +550,12 @@ Object.assign(urdu,Object.fromEntries(Object.entries(weeklyOptionsTranslations).
 Object.assign(urdu,Object.fromEntries(Object.entries(orderMatchingTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu,Object.fromEntries(Object.entries(displacementTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(candlestickBasicsTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(feedDifferencesTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
+
+Object.assign(urdu,Object.fromEntries(Object.entries(chartSetupTranslations).filter(([key])=>!Object.hasOwn(urdu,key))));
 
 Object.assign(urdu, {
   'Order Blocks: Boundaries and Mitigation': 'آرڈر بلاکس: حدود اور مٹیگیشن',

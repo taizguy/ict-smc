@@ -1,219 +1,251 @@
-import React, { useEffect, useRef, useState } from 'react';
-import type * as ThreeNS from 'three';
-import { Compass, Pause, Play, RotateCcw, Sparkles } from 'lucide-react';
-import { useInViewOnce } from '../hooks/useInViewOnce';
+import React, { useEffect, useId, useState } from 'react';
+import { Pause, Play, RotateCcw, SkipBack, SkipForward, Sparkles } from 'lucide-react';
 import { useTranslation } from '../i18n/TranslationProvider';
 
 type CompareBranch = 'bos' | 'choch' | 'mss';
-type CameraMode = 'orbit' | 'profile';
 
-const branchConfig: Record<
+interface NodePt {
+  x: number;
+  y: number;
+  tag: string;
+}
+
+const BRANCH_CONFIG: Record<
   CompareBranch,
-  { label: string; badge: string; summary: string; pathY: number[]; color: number }
+  {
+    label: string;
+    badge: string;
+    summary: string;
+    color: string;
+    soft: string;
+    refY: number;
+    points: NodePt[];
+    steps: string[];
+  }
 > = {
   bos: {
     label: 'BOS Continuation',
     badge: 'With-Trend Break',
     summary: 'Price breaks above the prior swing high in the direction of the trend.',
-    pathY: [-1.4, -0.5, -0.85, 0.25, -0.15, 0.95, 0.55, 1.45, 1.85],
-    color: 0x059669,
+    color: 'var(--bcm-emerald)',
+    soft: 'var(--bcm-emerald-soft)',
+    refY: 96,
+    points: [
+      { x: 64, y: 200, tag: 'HL 1' },
+      { x: 162, y: 142, tag: 'HH 1' },
+      { x: 256, y: 168, tag: 'HL 2' },
+      { x: 364, y: 96, tag: 'HH 2' },
+      { x: 468, y: 126, tag: 'HL 3' },
+      { x: 584, y: 54, tag: 'BOS' },
+      { x: 656, y: 42, tag: 'HH 3' },
+    ],
+    steps: [
+      '1 / 4 · Active bullish trend establishes HH 2 and HL 3.',
+      '2 / 4 · Pre-marked swing high sits at HH 2 reference line.',
+      '3 / 4 · Candle body closes cleanly above HH 2 (with-trend BOS).',
+      '4 / 4 · Momentum continues toward HH 3.',
+    ],
   },
   choch: {
     label: 'CHoCH Early Warning',
     badge: 'First Counter-Trend',
     summary: 'Price closes below the most recent internal Higher Low—flashing an early warning.',
-    pathY: [-0.8, 0.35, -0.1, 1.1, 0.55, 1.35, 0.15, -0.35, -0.6],
-    color: 0xd97706,
+    color: 'var(--bcm-amber)',
+    soft: 'var(--bcm-amber-soft)',
+    refY: 138,
+    points: [
+      { x: 64, y: 200, tag: 'HL 1' },
+      { x: 162, y: 134, tag: 'HH 1' },
+      { x: 256, y: 158, tag: 'HL 2' },
+      { x: 364, y: 78, tag: 'HH 2' },
+      { x: 454, y: 138, tag: 'HL 3' },
+      { x: 536, y: 96, tag: 'LH' },
+      { x: 648, y: 184, tag: 'CHoCH' },
+    ],
+    steps: [
+      '1 / 4 · Bullish leg prints HH 2 and internal HL 3.',
+      '2 / 4 · Lower High fails to reach HH 2.',
+      '3 / 4 · First counter-trend close below HL 3 triggers CHoCH warning.',
+      '4 / 4 · Reassess bullish bias; watch for follow-through or reclaim.',
+    ],
   },
   mss: {
     label: 'MSS Sweep + Displacement',
     badge: 'Sweep + Displaced Shift',
     summary: 'Price sweeps BSL, then displaces sharply below the opposing swing low.',
-    pathY: [-0.4, 0.75, 0.25, 1.35, 1.85, 0.45, -0.85, -1.45, -1.85],
-    color: 0x9333ea,
+    color: 'var(--bcm-accent)',
+    soft: 'var(--bcm-accent-soft)',
+    refY: 136,
+    points: [
+      { x: 64, y: 186, tag: 'HL' },
+      { x: 164, y: 88, tag: 'BSL' },
+      { x: 266, y: 136, tag: 'Swing Low' },
+      { x: 374, y: 48, tag: 'Sweep' },
+      { x: 492, y: 182, tag: 'MSS' },
+      { x: 574, y: 136, tag: 'FVG' },
+      { x: 656, y: 208, tag: 'LL' },
+    ],
+    steps: [
+      '1 / 4 · Resting Buy-Side Liquidity (BSL) sits above prior high.',
+      '2 / 4 · Sweep spikes above BSL and rejects sharply.',
+      '3 / 4 · Energetic displacement closes below Swing Low (MSS + FVG).',
+      '4 / 4 · Retest of FVG launches expansion into Lower Low.',
+    ],
   },
 };
 
 export function BosChochMssScene({ staticOnly = false }: { staticOnly?: boolean }) {
   const { t } = useTranslation();
-  const mountRef = useRef<HTMLDivElement | null>(null);
-  const inView = useInViewOnce(mountRef, staticOnly);
+  const uid = useId().replace(/:/g, '');
   const [branch, setBranch] = useState<CompareBranch>('bos');
-  const [cameraMode, setCameraMode] = useState<CameraMode>('orbit');
-  const [playing, setPlaying] = useState(false);
-  const [progress, setProgress] = useState(0.78);
-
-  const branchRef = useRef(branch);
-  const camRef = useRef(cameraMode);
-  const playingRef = useRef(playing);
-  const progRef = useRef(progress);
-
-  branchRef.current = branch;
-  camRef.current = cameraMode;
-  playingRef.current = playing;
-  progRef.current = progress;
+  const [stepIdx, setStepIdx] = useState(staticOnly ? 3 : 0);
+  const [playing, setPlaying] = useState(!staticOnly);
+  const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
-    if (staticOnly || !inView || !mountRef.current) return;
-    const container = mountRef.current;
-    const height = 270;
-    let cancelled = false;
-    let rafId = 0;
-    let renderer: ThreeNS.WebGLRenderer | null = null;
-    let onResize: (() => void) | undefined;
-
-    import('three').then((THREE) => {
-      if (cancelled || !mountRef.current) return;
-      const width = container.clientWidth || 680;
-      try {
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      } catch {
-        return;
+    if (staticOnly) return;
+    const q = matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => {
+      setReduced(q.matches);
+      if (q.matches) {
+        setPlaying(false);
+        setStepIdx(3);
       }
-
-      renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      container.innerHTML = '';
-      container.appendChild(renderer.domElement);
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-      camera.position.set(4.5, 2.0, 6.8);
-      camera.lookAt(0, 0, 0);
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-      const dir = new THREE.DirectionalLight(0xffffff, 0.9);
-      dir.position.set(5, 8, 6);
-      scene.add(dir);
-
-      const nodes: ThreeNS.Mesh[] = [];
-      for (let i = 0; i < 9; i++) {
-        const node = new THREE.Mesh(
-          new THREE.SphereGeometry(0.14, 16, 16),
-          new THREE.MeshStandardMaterial({ color: 0x059669 }),
-        );
-        scene.add(node);
-        nodes.push(node);
-      }
-
-      const lineMat = new THREE.LineBasicMaterial({ color: 0x059669 });
-      const lineGeo = new THREE.BufferGeometry().setFromPoints(
-        new Array(9).fill(0).map((_, i) => new THREE.Vector3(-3.2 + i * 0.8, 0, 0)),
-      );
-      scene.add(new THREE.Line(lineGeo, lineMat));
-
-      let lastTime = performance.now();
-
-      const animate = (now: number) => {
-        if (cancelled) return;
-        const dt = Math.min((now - lastTime) / 1000, 0.05);
-        lastTime = now;
-        if (playingRef.current) {
-          const next = (progRef.current + dt * 0.28) % 1.05;
-          progRef.current = next;
-          setProgress(next);
-        }
-        const cfg = branchConfig[branchRef.current];
-        lineMat.color.setHex(cfg.color);
-
-        const activeCount = Math.max(1, Math.min(9, Math.round(progRef.current * 9)));
-        const pts: ThreeNS.Vector3[] = [];
-        for (let i = 0; i < 9; i++) {
-          const x = -3.2 + i * 0.8;
-          const y = cfg.pathY[i];
-          (nodes[i].material as ThreeNS.MeshStandardMaterial).color.setHex(cfg.color);
-          nodes[i].visible = i < activeCount;
-          nodes[i].position.set(x, y, 0);
-          pts.push(new THREE.Vector3(x, i < activeCount ? y : cfg.pathY[activeCount - 1], 0));
-        }
-        lineGeo.setFromPoints(pts);
-
-        const targetCam =
-          camRef.current === 'profile'
-            ? new THREE.Vector3(0, 0.1, 7.6)
-            : new THREE.Vector3(4.5, 2.0, 6.8);
-        camera.position.lerp(targetCam, 0.08);
-        camera.lookAt(0, 0, 0);
-
-        renderer!.render(scene, camera);
-        rafId = requestAnimationFrame(animate);
-      };
-
-      rafId = requestAnimationFrame(animate);
-
-      onResize = () => {
-        if (!container || !renderer) return;
-        const w = container.clientWidth || 680;
-        camera.aspect = w / height;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, height);
-      };
-      window.addEventListener('resize', onResize);
-    });
-
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(rafId);
-      if (onResize) window.removeEventListener('resize', onResize);
-      renderer?.dispose();
     };
-  }, [staticOnly, inView]);
+    update();
+    q.addEventListener('change', update);
+    return () => q.removeEventListener('change', update);
+  }, [staticOnly]);
 
-  const active = branchConfig[branch];
+  useEffect(() => {
+    if (staticOnly || !playing || reduced) return;
+    const timer = setInterval(() => setStepIdx((s) => (s + 1) % 4), 1550);
+    return () => clearInterval(timer);
+  }, [staticOnly, playing, reduced]);
+
+  const activeStep = staticOnly ? 3 : stepIdx;
+  const cfg = BRANCH_CONFIG[branch];
+  const shown = cfg.points.slice(0, [3, 4, 5, 7][activeStep]);
+  const poly = shown.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x} ${p.y}`).join(' ');
 
   return (
     <figure className="bcm-figure" data-bcm-figure="bcm-3d-compare">
       <div className="bcm-figure-head">
         <span className="bcm-head-title">
           <Sparkles size={16} aria-hidden="true" />
-          <span>{t('3D Structural Break Comparator')}</span>
+          <span>{t('Structural Break Comparator')}</span>
         </span>
-        <span className="bcm-badge">{t(active.badge)}</span>
+        <span className="bcm-badge">{t(cfg.badge)}</span>
       </div>
 
-      <div className="bcm-controls-row">
-        {(Object.keys(branchConfig) as CompareBranch[]).map((key) => (
+      {!staticOnly && (
+        <div className="bcm-controls-row">
+          {(Object.keys(BRANCH_CONFIG) as CompareBranch[]).map((key) => (
+            <button
+              key={key}
+              type="button"
+              className={`bcm-btn ${branch === key ? 'is-active' : ''}`}
+              onClick={() => {
+                setBranch(key);
+                setStepIdx(0);
+              }}
+            >
+              {t(BRANCH_CONFIG[key].label)}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="bcm-canvas-host" aria-label={t('Structural Break Comparator')}>
+        <svg viewBox="0 0 720 248" className="bcm-svg" role="img" aria-labelledby={`bcm-scene-${uid}`}>
+          <title id={`bcm-scene-${uid}`}>{t('Structural Break Comparator')}</title>
+          <rect x="10" y="10" width="700" height="228" rx="10" fill="var(--bcm-paper)" stroke="var(--bcm-border)" />
+
+          {/* Reference Rail */}
+          <line x1="38" y1={cfg.refY} x2="682" y2={cfg.refY} stroke={cfg.color} strokeDasharray="6 4" strokeWidth="1.8" />
+          <text
+            x={branch === 'mss' ? 676 : 44}
+            y={cfg.refY - 8}
+            textAnchor={branch === 'mss' ? 'end' : 'start'}
+            fill={cfg.color}
+            fontSize="10.5"
+            fontWeight="700"
+          >
+            {t('Selected Reference')}
+          </text>
+
+          {/* MSS BSL Sweep Halo */}
+          {branch === 'mss' && activeStep >= 1 && (
+            <circle cx="374" cy="48" r="16" fill="var(--bcm-crimson-soft)" stroke="var(--bcm-crimson)" strokeDasharray="3 2" />
+          )}
+
+          <path d={poly} fill="none" stroke={cfg.color} strokeWidth="3.2" strokeLinejoin="round" strokeLinecap="round" />
+          {shown.map((p) => (
+            <g key={`${p.x}-${p.tag}`}>
+              <circle cx={p.x} cy={p.y} r="5.5" fill="var(--bcm-paper)" stroke={cfg.color} strokeWidth="2.5" />
+              <text
+                x={p.x}
+                y={p.y < 120 ? p.y - 12 : p.y + 18}
+                textAnchor="middle"
+                fill={cfg.color}
+                fontSize="10.5"
+                fontWeight="700"
+                className="bcm-mono"
+              >
+                {p.tag}
+              </text>
+            </g>
+          ))}
+        </svg>
+      </div>
+
+      {!staticOnly && (
+        <div className="bcm-controls-row" style={{ marginTop: '0.75rem', marginBottom: 0, alignItems: 'center' }}>
+          <button type="button" className="bcm-btn is-primary" onClick={() => setPlaying((p) => !p)} disabled={reduced}>
+            {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
+            <span>{t(playing ? 'Pause' : 'Play')}</span>
+          </button>
           <button
-            key={key}
             type="button"
-            className={`bcm-btn ${branch === key ? 'is-active' : ''}`}
+            className="bcm-btn"
             onClick={() => {
-              setBranch(key);
-              setProgress(0.78);
+              setPlaying(false);
+              setStepIdx((s) => (s + 3) % 4);
             }}
           >
-            {t(branchConfig[key].label)}
+            <SkipBack size={14} aria-hidden="true" />
+            <span>{t('Prev')}</span>
           </button>
-        ))}
-        <button
-          type="button"
-          className="bcm-btn"
-          onClick={() => setCameraMode((m) => (m === 'orbit' ? 'profile' : 'orbit'))}
-        >
-          <Compass size={14} aria-hidden="true" />
-          <span>{cameraMode === 'orbit' ? t('Side Profile') : t('Comparator Orbit')}</span>
-        </button>
-        <button type="button" className="bcm-btn is-primary" onClick={() => setPlaying((p) => !p)}>
-          {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-          <span>{playing ? t('Pause') : t('Play')}</span>
-        </button>
-        <button type="button" className="bcm-btn" onClick={() => { setPlaying(false); setProgress(0.12); }}>
-          <RotateCcw size={14} aria-hidden="true" />
-          <span>{t('Reset')}</span>
-        </button>
-      </div>
-
-      {staticOnly ? (
-        <svg viewBox="0 0 720 200" className="bcm-svg" role="img" aria-label={t('3D Structural Break Comparator')}>
-          <rect x="14" y="14" width="692" height="172" rx="10" fill="var(--rr-paper)" stroke="var(--bcm-border)" />
-          <path d="M60 148 L175 94 L250 116 L385 52 L525 32" fill="none" stroke="#059669" strokeWidth="3" />
-        </svg>
-      ) : (
-        <div ref={mountRef} className="bcm-canvas-host" />
+          <button
+            type="button"
+            className="bcm-btn"
+            onClick={() => {
+              setPlaying(false);
+              setStepIdx((s) => (s + 1) % 4);
+            }}
+          >
+            <SkipForward size={14} aria-hidden="true" />
+            <span>{t('Step')}</span>
+          </button>
+          <button
+            type="button"
+            className="bcm-btn"
+            onClick={() => {
+              setPlaying(false);
+              setStepIdx(0);
+            }}
+          >
+            <RotateCcw size={14} aria-hidden="true" />
+            <span>{t('Reset')}</span>
+          </button>
+          <span style={{ fontSize: '0.84rem', color: 'var(--bcm-muted)', marginInlineStart: 'auto' }}>
+            {t(cfg.steps[activeStep])}
+          </span>
+        </div>
       )}
 
       <figcaption className="bcm-caption">
-        <span>{t(active.summary)}</span> — <em>{t('Synthetic illustration — not live quotes.')}</em>
+        <span>{t(cfg.summary)}</span> — <em>{t('Synthetic illustration — not live quotes.')}</em>
       </figcaption>
     </figure>
   );

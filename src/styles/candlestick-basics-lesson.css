@@ -3,16 +3,34 @@
   --cb-ink: var(--rr-ink);
   --cb-muted: var(--rr-muted);
   --cb-border: var(--rr-line);
+  --cb-paper: var(--rr-paper, #ffffff);
+  --cb-panel: #f8fafc;
+  --cb-grid: #e2e8f0;
+  --cb-slate: #64748b;
   --cb-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
   --cb-teal: #0d9488;
   --cb-emerald: #059669;
   --cb-crimson: #e11d48;
+  --cb-amber: #d97706;
+  --cb-teal-soft: color-mix(in srgb, var(--cb-teal) 14%, transparent);
+  --cb-emerald-soft: color-mix(in srgb, var(--cb-emerald) 14%, transparent);
+  --cb-crimson-soft: color-mix(in srgb, var(--cb-crimson) 14%, transparent);
+  --cb-amber-soft: color-mix(in srgb, var(--cb-amber) 14%, transparent);
 }
 
 html[data-theme='dark'] .cb-document {
+  --cb-paper: var(--rr-paper, #151515);
+  --cb-panel: #1c2128;
+  --cb-grid: #2b323b;
+  --cb-slate: #94a3b8;
   --cb-teal: #2dd4bf;
   --cb-emerald: #34d399;
   --cb-crimson: #fb7185;
+  --cb-amber: #fbbf24;
+  --cb-teal-soft: color-mix(in srgb, var(--cb-teal) 22%, transparent);
+  --cb-emerald-soft: color-mix(in srgb, var(--cb-emerald) 22%, transparent);
+  --cb-crimson-soft: color-mix(in srgb, var(--cb-crimson) 22%, transparent);
+  --cb-amber-soft: color-mix(in srgb, var(--cb-amber) 22%, transparent);
 }
 
 .cb-sec-head {
@@ -158,24 +176,55 @@ html[data-theme='dark'] .cb-document {
 .cb-document .cb-btn.is-primary,
 .cb-btn.is-active,
 .cb-btn.is-primary {
-  background-color: #0d9488;
-  border-color: #0d9488;
-  color: #ffffff;
+  background-color: var(--cb-teal);
+  border-color: var(--cb-teal);
+  color: var(--rr-on-accent, #ffffff);
 }
 
 .cb-svg {
   width: 100%;
   height: auto;
   display: block;
+  direction: ltr;
+  font-family: var(--font-sans);
+}
+
+.cb-svg text {
+  font-family: var(--font-sans);
+  unicode-bidi: plaintext;
+}
+
+.cb-svg .cb-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .cb-canvas-host {
   width: 100%;
-  min-height: 270px;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--cb-border);
-  background: color-mix(in srgb, var(--cb-ink) 3%, var(--rr-paper));
+  background: var(--cb-panel);
+}
+
+.cb-mini-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--cb-border);
+  background: var(--cb-panel);
+  direction: ltr;
+}
+
+.cb-mini-svg text {
+  font-family: var(--font-sans);
+  unicode-bidi: plaintext;
+}
+
+.cb-mini-svg .cb-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .cb-caption {

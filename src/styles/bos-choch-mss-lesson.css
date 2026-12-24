@@ -3,18 +3,34 @@
   --bcm-ink: var(--rr-ink);
   --bcm-muted: var(--rr-muted);
   --bcm-border: var(--rr-line);
+  --bcm-paper: var(--rr-paper, #ffffff);
+  --bcm-panel: #f8fafc;
+  --bcm-grid: #e2e8f0;
+  --bcm-slate: #64748b;
   --bcm-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
   --bcm-accent: #9333ea;
   --bcm-emerald: #059669;
   --bcm-crimson: #e11d48;
   --bcm-amber: #d97706;
+  --bcm-accent-soft: color-mix(in srgb, var(--bcm-accent) 14%, transparent);
+  --bcm-emerald-soft: color-mix(in srgb, var(--bcm-emerald) 14%, transparent);
+  --bcm-crimson-soft: color-mix(in srgb, var(--bcm-crimson) 14%, transparent);
+  --bcm-amber-soft: color-mix(in srgb, var(--bcm-amber) 14%, transparent);
 }
 
 html[data-theme='dark'] .bcm-document {
+  --bcm-paper: var(--rr-paper, #151515);
+  --bcm-panel: #1c2128;
+  --bcm-grid: #2b323b;
+  --bcm-slate: #94a3b8;
   --bcm-accent: #c084fc;
   --bcm-emerald: #34d399;
   --bcm-crimson: #fb7185;
   --bcm-amber: #fbbf24;
+  --bcm-accent-soft: color-mix(in srgb, var(--bcm-accent) 22%, transparent);
+  --bcm-emerald-soft: color-mix(in srgb, var(--bcm-emerald) 22%, transparent);
+  --bcm-crimson-soft: color-mix(in srgb, var(--bcm-crimson) 22%, transparent);
+  --bcm-amber-soft: color-mix(in srgb, var(--bcm-amber) 22%, transparent);
 }
 
 .bcm-sec-head {
@@ -188,26 +204,66 @@ html[data-theme='dark'] .bcm-document {
   cursor: pointer;
 }
 
+.bcm-document .bcm-btn.is-active,
+.bcm-document .bcm-btn.is-primary,
 .bcm-btn.is-active,
 .bcm-btn.is-primary {
-  background: var(--bcm-accent);
+  background-color: var(--bcm-accent);
   border-color: var(--bcm-accent);
   color: #ffffff;
+}
+
+html[data-theme='dark'] .bcm-document .bcm-btn.is-active,
+html[data-theme='dark'] .bcm-document .bcm-btn.is-primary,
+html[data-theme='dark'] .bcm-btn.is-active,
+html[data-theme='dark'] .bcm-btn.is-primary {
+  color: #110b1c;
 }
 
 .bcm-svg {
   width: 100%;
   height: auto;
   display: block;
+  direction: ltr;
+  font-family: var(--font-sans);
+}
+
+.bcm-svg text {
+  font-family: var(--font-sans);
+  unicode-bidi: plaintext;
+}
+
+.bcm-svg .bcm-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .bcm-canvas-host {
   width: 100%;
-  min-height: 270px;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--bcm-border);
-  background: color-mix(in srgb, var(--bcm-ink) 3%, var(--rr-paper));
+  background: var(--bcm-panel);
+}
+
+.bcm-mini-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--bcm-border);
+  background: var(--bcm-panel);
+  direction: ltr;
+}
+
+.bcm-mini-svg text {
+  font-family: var(--font-sans);
+  unicode-bidi: plaintext;
+}
+
+.bcm-mini-svg .bcm-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .bcm-caption {

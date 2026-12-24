@@ -3,16 +3,34 @@
   --mss-ink: var(--rr-ink);
   --mss-muted: var(--rr-muted);
   --mss-border: var(--rr-line);
+  --mss-paper: var(--rr-paper, #ffffff);
+  --mss-panel: #f8fafc;
+  --mss-grid: #e2e8f0;
+  --mss-slate: #64748b;
   --mss-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
   --mss-accent: #2563eb;
   --mss-emerald: #059669;
   --mss-crimson: #e11d48;
+  --mss-amber: #d97706;
+  --mss-accent-soft: color-mix(in srgb, var(--mss-accent) 14%, transparent);
+  --mss-emerald-soft: color-mix(in srgb, var(--mss-emerald) 14%, transparent);
+  --mss-crimson-soft: color-mix(in srgb, var(--mss-crimson) 14%, transparent);
+  --mss-amber-soft: color-mix(in srgb, var(--mss-amber) 14%, transparent);
 }
 
 html[data-theme='dark'] .mss-document {
+  --mss-paper: var(--rr-paper, #151515);
+  --mss-panel: #1c2128;
+  --mss-grid: #2b323b;
+  --mss-slate: #94a3b8;
   --mss-accent: #60a5fa;
   --mss-emerald: #34d399;
   --mss-crimson: #fb7185;
+  --mss-amber: #fbbf24;
+  --mss-accent-soft: color-mix(in srgb, var(--mss-accent) 22%, transparent);
+  --mss-emerald-soft: color-mix(in srgb, var(--mss-emerald) 22%, transparent);
+  --mss-crimson-soft: color-mix(in srgb, var(--mss-crimson) 22%, transparent);
+  --mss-amber-soft: color-mix(in srgb, var(--mss-amber) 22%, transparent);
 }
 
 .mss-sec-head {
@@ -190,22 +208,58 @@ html[data-theme='dark'] .mss-document {
 .mss-btn.is-primary {
   background: var(--mss-accent);
   border-color: var(--mss-accent);
-  color: #ffffff;
+  color: var(--rr-on-accent, #ffffff);
+}
+
+html[data-theme='dark'] .mss-btn.is-active,
+html[data-theme='dark'] .mss-btn.is-primary {
+  color: #071421;
 }
 
 .mss-svg {
   width: 100%;
   height: auto;
   display: block;
+  direction: ltr;
+  font-family: var(--font-sans);
+}
+
+.mss-svg text {
+  font-family: var(--font-sans);
+  unicode-bidi: plaintext;
+}
+
+.mss-svg .mss-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .mss-canvas-host {
   width: 100%;
-  min-height: 270px;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--mss-border);
-  background: color-mix(in srgb, var(--mss-ink) 3%, var(--rr-paper));
+  background: var(--mss-panel);
+}
+
+.mss-mini-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--mss-border);
+  background: var(--mss-panel);
+  direction: ltr;
+}
+
+.mss-mini-svg text {
+  font-family: var(--font-sans);
+  unicode-bidi: plaintext;
+}
+
+.mss-mini-svg .mss-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .mss-caption {

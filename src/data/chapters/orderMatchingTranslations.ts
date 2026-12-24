@@ -250,4 +250,7 @@ export const orderMatchingTranslations: Record<string, string> = {
   'Complete': 'مکمل',
   'Fresh market sells': 'تازہ مارکیٹ فروخت',
   'can still break bids': 'اب بھی بِڈز توڑ سکتی ہے',
+  'Order A Size (1st in line)': 'آرڈر A سائز (قطار میں اول)',
+  'Order B Size (2nd in line)': 'آرڈر B سائز (قطار میں دوم)',
+  'Incoming Marketable Size': 'آنے والا مارکیٹ ایبل سائز',
 };

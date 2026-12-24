@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/",
+  "title": "ICT Masterclass: Visual Lessons on Smart Money Concepts",
+  "contentHash": "6f0890aaf54c6128757ab13b047d229ed7ce67bb4d572d1723c25a0d9a4783f5",
+  "learnedAt": "2026-12-24T12:57:27.284Z",
+  "rawTextLength": 6400,
+  "headings": [
+    "ICT Masterclass: Visual Lessons on Smart Money Concepts",
+    "Build the foundations first.",
+    "Find your next study",
+    "How Smart Money Engineers a Weekly Move",
+    "The Draw on Liquidity (DOL) Masterclass",
+    "ICT 2022 Mentorship Model Framework",
+    "Change In State of Delivery (C.I.S.D) Masterclass",
+    "Inversion Fair Value Gap (I.F.V.G) Masterclass",
+    "ICT Silver Bullet Model Masterclass",
+    "The ICT Unicorn Model (Breaker and FVG Confluence)",
+    "The Opening Range Gap (ORG) & Octant Grid",
+    "MMXM Second Stage Distribution / Reaccumulation",
+    "The 5 Algorithmic Opening Ranges",
+    "ICT Propulsion Block Masterclass",
+    "ICT Implied Fair Value Gap Masterclass",
+    "ICT Rejection Block Masterclass",
+    "ICT Mitigation Block Masterclass",
+    "ICT Standard Deviations for Algorithmic Projections",
+    "The New York Session: Continuation vs Reversal Framework",
+    "The 1st Presentation FVG Model",
+    "ICT Optimal Trade Entry (OTE) Model",
+    "The ICT 3-Day Rule Masterclass",
+    "Smart Money Technique (SMT) Masterclass",
+    "ICT Venom Model: The 2025 Opening-Session Example",
+    "Reaper FVG: A Sourced Nested-Gap Variant",
+    "Suspension Block: Body Gaps and Contract Context",
+    "RDRB: A Later Balanced-Range Visit",
+    "Candle Range Theory (CRT) Strategy Masterclass",
+    "Sick Sister: Contextual Relative Performance",
+    "The ICT Double Purge Masterclass",
+    "The ICT Hangman PD Array Masterclass",
+    "The 8 Institutional Macro Windows Masterclass",
+    "Frequently Asked Questions",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ref-tools-masterclass-ict-masterclass-visual-lessons-on-smart-mo",
+      "term": "ICT Masterclass: Visual Lessons on Smart Money Concepts",
+      "summary": "ICT Masterclass: Visual Lessons on Smart Money Concepts\n\nLess memorising. More understanding.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/",
+          "heading": "ICT Masterclass: Visual Lessons on Smart Money Concepts",
+          "quote": "ICT Masterclass: Visual Lessons on Smart Money Concepts\n\nLess memorising. More understanding.",
+          "capturedAt": "2026-12-24T12:57:27.284Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-vis-1",
+      "route": "/tools/masterclass/",
+      "type": "interactive",
+      "selector": "figure.mc-stage-front",
+      "caption": "The ICT Unicorn Model (Breaker and FVG Confluence)Illustrative concept animation",
+      "domHash": "3c870dca9c93eb4f",
+      "hasStepControls": true
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-03-the-order-book-in-depth",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/the-order-book-in-depth/",
+  "title": "Order Book Explained: Bids, Depth, DOM & Liquidity",
+  "contentHash": "59da06c2a70e4e7d4eaf89b70c9828949ddcb6d9e5e5a6acf95df76ede16fbe1",
+  "learnedAt": "2026-12-24T12:57:21.517Z",
+  "rawTextLength": 32881,
+  "headings": [
+    "Order Book Explained: Bids, Depth, DOM & Liquidity",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. What Is an Order Book? Plain-English Foundation",
+    "2. Anatomy of a Resting Order: Price, Quantity, Side & Time Priority",
+    "3. Live Matching Mechanics: How Orders Cross the Spread",
+    "4. How to Read Depth of Market (DOM) and Depth Charts",
+    "5. Level 1 vs. Level 2 (MBP) vs. Level 3 (MBO) Data Feeds",
+    "6. Queue Priority Mechanics: Strict FIFO vs. Pro-Rata Matching",
+    "7. Slippage Math: Walking the Order Book Tier by Tier",
+    "8. Order Book Imbalance (OBI) and Weighted Microprice",
+    "9. Heatmaps & Liquidity History Over Time (Price × Time × Resting Size)",
+    "10. Absorption, Exhaustion & Liquidity Sweeps on the Tape",
+    "11. Hidden Liquidity: Iceberg Orders, Reserves, Midpoint Pegs & Dark Venues",
+    "12. Reading Time & Sales (Tape) Alongside the Order Book",
+    "13. Liquidity Pulls, Flash Cancels & Spoofing vs. Normal Market Making",
+    "14. Opening & Closing Call Auctions: Maximum-Volume Uncross Matching",
+    "15. Order Books Across Asset Classes: Futures, Stocks, Crypto & Spot FX",
+    "16. Bridging Order Book Microstructure to Candlestick & SMC Charts",
+    "17. Seven Costly Mistakes When Reading Depth Charts and DOM Ladders",
+    "18. Step-by-Step Routine for Studying Order Flow Safely",
+    "19. Complete Order Book Glossary (20 Essential Terms)",
+    "20. Frequently Asked Questions (Order Book Explained)",
+    "What is an order book in simple words?+",
+    "Can price move in the order book without any trades happening?+",
+    "What is the difference between a DOM ladder and a cumulative depth chart?+",
+    "Why is Level 3 (MBO) better than Level 2 (MBP) for reading queues?+",
+    "What is an iceberg order and can you spot it on Level 2?+",
+    "Does a large disappearing order always mean illegal spoofing?+",
+    "Do stop-loss orders appear inside the public order book?+",
+    "Does Spot Forex have a centralized order book?+",
+    "21. Technical Exchange References & Next Study Steps",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "chapter-03-the-order-book-in-depth-weighted-avg-fill",
+      "term": "Weighted Avg Fill",
+      "summary": "$100.9417",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-order-book-in-depth/",
+          "heading": "7. Slippage Math: Walking the Order Book Tier by Tier",
+          "quote": "Weighted Avg Fill $100.9417",
+          "capturedAt": "2026-12-24T12:57:21.517Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-03-the-order-book-in-depth-last-print",
+      "term": "Last Print",
+      "summary": "$101.50",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-order-book-in-depth/",
+          "heading": "7. Slippage Math: Walking the Order Book Tier by Tier",
+          "quote": "Last Print $101.50",
+          "capturedAt": "2026-12-24T12:57:21.517Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-03-the-order-book-in-depth-book-walk-slippage",
+      "term": "Book-Walk Slippage",
+      "summary": "$0.9417 (3.77 ticks)",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-order-book-in-depth/",
+          "heading": "7. Slippage Math: Walking the Order Book Tier by Tier",
+          "quote": "Book-Walk Slippage $0.9417 (3.77 ticks)",
+          "capturedAt": "2026-12-24T12:57:21.517Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-03-the-order-book-in-depth-mid-price",
+      "term": "Mid-Price",
+      "summary": "$99.8750",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-order-book-in-depth/",
+          "heading": "8. Order Book Imbalance (OBI) and Weighted Microprice",
+          "quote": "Mid-Price $99.8750",
+          "capturedAt": "2026-12-24T12:57:21.517Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-03-the-order-book-in-depth-weighted-microprice",
+      "term": "Weighted Microprice",
+      "summary": "$99.9375",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-order-book-in-depth/",
+          "heading": "8. Order Book Imbalance (OBI) and Weighted Microprice",
+          "quote": "Weighted Microprice $99.9375",
+          "capturedAt": "2026-12-24T12:57:21.517Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-03-the-order-book-in-depth-pressure-skew",
+      "term": "Pressure Skew",
+      "summary": "Bid-heavy",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-order-book-in-depth/",
+          "heading": "8. Order Book Imbalance (OBI) and Weighted Microprice",
+          "quote": "Pressure Skew Bid-heavy",
+          "capturedAt": "2026-12-24T12:57:21.517Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-03-the-order-book-in-depth-visible-ask-peak-100-00",
+      "term": "Visible Ask Peak @ $100.00",
+      "summary": "100 units",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-order-book-in-depth/",
+          "heading": "11. Hidden Liquidity: Iceberg Orders, Reserves, Midpoint Pegs & Dark Venues",
+          "quote": "Visible Ask Peak @ $100.00 100 units",
+          "capturedAt": "2026-12-24T12:57:21.517Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-03-the-order-book-in-depth-hidden-reserve-remaining",
+      "term": "Hidden Reserve Remaining",
+      "summary": "700 units",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-order-book-in-depth/",
+          "heading": "11. Hidden Liquidity: Iceberg Orders, Reserves, Midpoint Pegs & Dark Venues",
+          "quote": "Hidden Reserve Remaining 700 units",
+          "capturedAt": "2026-12-24T12:57:21.517Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-03-the-order-book-in-depth-total-executed-on-tape",
+      "term": "Total Executed on Tape",
+      "summary": "200 units",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-order-book-in-depth/",
+          "heading": "11. Hidden Liquidity: Iceberg Orders, Reserves, Midpoint Pegs & Dark Venues",
+          "quote": "Total Executed on Tape 200 units",
+          "capturedAt": "2026-12-24T12:57:21.517Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-03-the-order-book-in-depth-takeaway-1",
+      "term": "Key Takeaway 1",
+      "summary": "Bids represent resting passive buyers below the spread; asks represent resting passive sellers above the spread. Passive limit orders supply liquidity as makers, whereas aggressive market orders cross the spread as takers.",
+      "rules": [
+        "Bids represent resting passive buyers below the spread; asks represent resting passive sellers above the spread. Passive limit orders supply liquidity as makers, whereas aggressive market orders cross the spread as takers."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-order-book-in-depth/",
+          "heading": "Key Takeaways",
+          "quote": "Bids represent resting passive buyers below the spread; asks represent resting passive sellers above the spread. Passive limit orders supply liquidity as makers, whereas aggressive market orders cross the spread as takers.",
+          "capturedAt": "2026-12-24T12:57:21.517Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-03-the-order-book-in-depth-takeaway-2",
+      "term": "Key Takeaway 2",
+      "summary": "Price moves when aggressive volume clears a price level OR when passive liquidity providers cancel or step their quotes away-you do not need a single trade for the Best Bid or Best Ask to shift.",
+      "rules": [
+        "Price moves when aggressive volume clears a price level OR when passive liquidity providers cancel or step their quotes away-you do not need a single trade for the Best Bid or Best Ask to shift."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-order-book-in-depth/",
+          "heading": "Key Takeaways",
+          "quote": "Price moves when aggressive volume clears a price level OR when passive liquidity providers cancel or step their quotes away-you do not need a single trade for the Best Bid or Best Ask to shift.",
+          "capturedAt": "2026-12-24T12:57:21.517Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-03-the-order-book-in-depth-takeaway-3",
+      "term": "Key Takeaway 3",
+      "summary": "Level 1 shows only the top quote, Level 2 aggregates total volume per price tier (MBP), and Level 3 exposes every individual Order ID and FIFO queue slot (MBO).",
+      "rules": [
+        "Level 1 shows only the top quote, Level 2 aggregates total volume per price tier (MBP), and Level 3 exposes every individual Order ID and FIFO queue slot (MBO)."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-order-book-in-depth/",
+          "heading": "Key Takeaways",
+          "quote": "Level 1 shows only the top quote, Level 2 aggregates total volume per price tier (MBP), and Level 3 exposes every individual Order ID and FIFO queue slot (MBO).",
+          "capturedAt": "2026-12-24T12:57:21.517Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-03-the-order-book-in-depth-takeaway-4",
+      "term": "Key Takeaway 4",
+      "summary": "Displayed depth is conditional and temporary: market makers regularly amend quotes, while iceberg reserves, hidden midpoint pegs, and dark venues keep true resting supply unobservable on a public ladder.",
+      "rules": [
+        "Displayed depth is conditional and temporary: market makers regularly amend quotes, while iceberg reserves, hidden midpoint pegs, and dark venues keep true resting supply unobservable on a public ladder."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-order-book-in-depth/",
+          "heading": "Key Takeaways",
+          "quote": "Displayed depth is conditional and temporary: market makers regularly amend quotes, while iceberg reserves, hidden midpoint pegs, and dark venues keep true resting supply unobservable on a public ladder.",
+          "capturedAt": "2026-12-24T12:57:21.517Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-03-the-order-book-in-depth-takeaway-5",
+      "term": "Key Takeaway 5",
+      "summary": "Spot Forex charts lack a unified global central limit order book (CLOB); MT4/MT5 DOM windows display only localized broker or liquidity-bridge streams.",
+      "rules": [
+        "Spot Forex charts lack a unified global central limit order book (CLOB); MT4/MT5 DOM windows display only localized broker or liquidity-bridge streams."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-order-book-in-depth/",
+          "heading": "Key Takeaways",
+          "quote": "Spot Forex charts lack a unified global central limit order book (CLOB); MT4/MT5 DOM windows display only localized broker or liquidity-bridge streams.",
+          "capturedAt": "2026-12-24T12:57:21.517Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-order-book-figure-anatomy",
+      "route": "/learn/the-order-book-in-depth/",
+      "type": "svg",
+      "selector": "figure[data-order-book-figure=\"anatomy\"]",
+      "caption": "Resting asks stack upward from the lowest offer ($100.00), while bids stack downward from the highest bid ($99.75). The inside gap is the quoted spread.",
+      "domHash": "9a6465827916e485",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Resting asks stack upward from the lowest offer ($100.00), while bids stack downward from the highest bid ($99.75). The inside gap is the quoted spread. on \"Order Book Explained: Bids, Depth, DOM & Liquidity\". Resting asks stack upward from the lowest offer ($100.00), while bids stack downward from the highest bid ($99.75). The inside gap is the quoted spread.",
+        "keyElements": [
+          "ASKS (Resting Sell Limits)",
+          "$100.50",
+          "650",
+          "$100.25",
+          "420",
+          "$100.00",
+          "250",
+          "Best Ask (Inside Offer)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-24T12:58:06.773Z"
+      }
+    },
+    {
+      "elementId": "data-order-book-figure-matching-animation",
+      "route": "/learn/the-order-book-in-depth/",
+      "type": "interactive",
+      "selector": "figure[data-order-book-figure=\"matching-animation\"]",
+      "caption": "A 150-unit market buy empties the entire $100.00 ask queue (100 units) and walks into $100.25 (50 units), leaving $100.25 as the new Best Ask at 50 remaining units.",
+      "domHash": "6215a89b914b5c1b",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "A 150-unit market buy empties the entire $100.00 ask queue (100 units) and walks into $100.25 (50 units), leaving $100.25 as the new Best Ask at 50 remaining units. on \"Order Book Explained: Bids, Depth, DOM & Liquidity\". A 150-unit market buy empties the entire $100.00 ask queue (100 units) and walks into $100.25 (50 units), leaving $100.25 as the new Best Ask at 50 remaining units. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Market Buy: 150 units",
+          "Waiting to cross spread",
+          "150 left",
+          "Ask $100.25",
+          "100 / 100",
+          "Ask $100.00",
+          "Current Best Ask: $100.00"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-24T12:58:07.921Z"
+      }
+    },
+    {
+      "elementId": "data-order-book-figure-depth-dom-pair",
+      "route": "/learn/the-order-book-in-depth/",
+      "type": "svg",
+      "selector": "figure[data-order-book-figure=\"depth-dom-pair\"]",
+      "caption": "Switch between the Deep and Thin presets to see how a thin book leaves empty price gaps on the DOM ladder and creates flat shelves on the cumulative depth curve.",
+      "domHash": "1bf693e2d410a79c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Switch between the Deep and Thin presets to see how a thin book leaves empty price gaps on the DOM ladder and creates flat shelves on the cumulative depth curve. on \"Order Book Explained: Bids, Depth, DOM & Liquidity\". Switch between the Deep and Thin presets to see how a thin book leaves empty price gaps on the DOM ladder and creates flat shelves on the cumulative depth curve.",
+        "keyElements": [
+          "Cumulative Bids",
+          "Cumulative Asks"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-24T12:58:08.061Z"
+      }
+    },
+    {
+      "elementId": "data-order-book-figure-data-tiers",
+      "route": "/learn/the-order-book-in-depth/",
+      "type": "svg",
+      "selector": "figure[data-order-book-figure=\"data-tiers\"]",
+      "caption": "Level 2 compresses three separate resting sellers at $100.00 into one 2,000-unit number, while Level 3 MBO exposes individual Order IDs and timestamps.",
+      "domHash": "d8cee5725e42b5a2",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-order-book-figure-queue-simulator",
+      "route": "/learn/the-order-book-in-depth/",
+      "type": "svg",
+      "selector": "figure[data-order-book-figure=\"queue-simulator\"]",
+      "caption": "Under FIFO, earliest ticket #A1 fills completely before #C3 receives a single unit. Under Pro-Rata, #C3 captures a proportional share immediately despite arriving last.",
+      "domHash": "8e52ea359d34373d",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-order-book-figure-book-walker",
+      "route": "/learn/the-order-book-in-depth/",
+      "type": "svg",
+      "selector": "figure[data-order-book-figure=\"book-walker\"]",
+      "caption": "Experiment with Deep vs. Thin liquidity and order size to observe how average execution deviates from the screen inside quote.",
+      "domHash": "2f7764ee49e383a7",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-order-book-figure-obi-sandbox",
+      "route": "/learn/the-order-book-in-depth/",
+      "type": "svg",
+      "selector": "figure[data-order-book-figure=\"obi-sandbox\"]",
+      "caption": "OBI is normalized between −1.0 and +1.0, pulling Microprice away from Mid-Price toward the thinner side—yet displayed quotes can cancel instantly.",
+      "domHash": "355624d1b0c42ec7",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-order-book-figure-heatmap-playback",
+      "route": "/learn/the-order-book-in-depth/",
+      "type": "svg",
+      "selector": "figure[data-order-book-figure=\"heatmap-playback\"]",
+      "caption": "Notice how genuine absorption retains bright intensity and prints heavy volume at $100.00, whereas a pulled wall goes dark right before touch without proving illegal intent.",
+      "domHash": "baac081a161ab064",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-order-book-figure-iceberg-reload",
+      "route": "/learn/the-order-book-in-depth/",
+      "type": "interactive",
+      "selector": "figure[data-order-book-figure=\"iceberg-reload\"]",
+      "caption": "Displayed DOM only shows 100 units at a time, yet repeated 100-unit buys exhaust 1,000 contracts because the engine reloads from hidden reserve until reserve hits zero.",
+      "domHash": "e37da7ad7b8c0800",
+      "hasStepControls": true
+    },
+    {
+      "elementId": "data-order-book-figure-auction-uncross",
+      "route": "/learn/the-order-book-in-depth/",
+      "type": "svg",
+      "selector": "figure[data-order-book-figure=\"auction-uncross\"]",
+      "caption": "At $100.00, cumulative buy interest (410) and cumulative sell interest (400) maximize matched volume at 400 shares with minimum remaining imbalance (10 shares).",
+      "domHash": "4dfeaf39a4d2ffb6",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-order-book-figure-smc-bridge",
+      "route": "/learn/the-order-book-in-depth/",
+      "type": "svg",
+      "selector": "figure[data-order-book-figure=\"smc-bridge\"]",
+      "caption": "Thin resting ask depth can accelerate an OHLC displacement candle, yet candlestick geometry alone cannot reconstruct cancelled quotes or prove resting stop counts.",
+      "domHash": "5e1787558b2465a5",
+      "hasStepControls": false
+    }
+  ]
+}

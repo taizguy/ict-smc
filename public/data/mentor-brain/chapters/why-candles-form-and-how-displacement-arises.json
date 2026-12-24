@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-05-why-candles-form-and-how-displacement-arises",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/why-candles-form-and-how-displacement-arises/",
+  "title": "Displacement Candles: How Price Moves",
+  "contentHash": "e45369adbe17f9f159e5bb4e5671c3d54eb385aab807462d5a03c6219d48eccf",
+  "learnedAt": "2026-12-24T10:21:44.474Z",
+  "rawTextLength": 8759,
+  "headings": [
+    "Displacement Candles: How Price Moves",
+    "Key Takeaways",
+    "1. Candlesticks as Time Containers: Wicks vs. Bodies",
+    "2. The Anatomy of Displacement vs. Retail Momentum & Lazy Drift",
+    "3. 3D Displacement Expansion Prism",
+    "4. The 4-Step Chronology: Sweep → Displacement → MSS → FVG",
+    "5. Animated Sequence: How Displacement Creates an FVG",
+    "6. Interactive Displacement Body-Ratio & ATR Analyzer",
+    "7. 6-Point Displacement Verification Checklist",
+    "8. Frequently Asked Questions (FAQ)",
+    "What is a displacement candle in ICT and SMC trading?+",
+    "How is displacement different from a Break of Structure (BOS) or MSS?+",
+    "Does every displacement candle create a Fair Value Gap (FVG)?+",
+    "What body percentage makes a candle look like displacement?+",
+    "Does a body close beyond a swing always prove institutional intent?+",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Continue Studying Displacement",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "chapter-05-why-candles-form-and-how-displacement-arises-takeaway",
+      "term": "Key Takeaway 1",
+      "summary": "A displacement candle is a relatively strong, one-sided directional expansion-typically featuring a dominant candle body, minimal opposing wicks, and an aggressive range expansion compared to recent candles-that often leaves behind a Fair Value Gap (FVG) and confirms commitment behind a Market Structure Shift (MSS).",
+      "rules": [
+        "A displacement candle is a relatively strong, one-sided directional expansion-typically featuring a dominant candle body, minimal opposing wicks, and an aggressive range expansion compared to recent candles-that often leaves behind a Fair Value Gap (FVG) and confirms commitment behind a Market Structure Shift (MSS)."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/why-candles-form-and-how-displacement-arises/",
+          "heading": "Key Takeaways",
+          "quote": "A displacement candle is a relatively strong, one-sided directional expansion-typically featuring a dominant candle body, minimal opposing wicks, and an aggressive range expansion compared to recent candles-that often leaves behind a Fair Value Gap (FVG) and confirms commitment behind a Market Structure Shift (MSS).",
+          "capturedAt": "2026-12-24T10:21:44.474Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-05-why-candles-form-and-how-displacement-arises-takeaway",
+      "term": "Key Takeaway 2",
+      "summary": "Candlesticks as Time Containers: Wicks vs. Bodies",
+      "rules": [
+        "Candlesticks as Time Containers: Wicks vs. Bodies"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/why-candles-form-and-how-displacement-arises/",
+          "heading": "Key Takeaways",
+          "quote": "Candlesticks as Time Containers: Wicks vs. Bodies",
+          "capturedAt": "2026-12-24T10:21:44.474Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-05-why-candles-form-and-how-displacement-arises-takeaway",
+      "term": "Key Takeaway 3",
+      "summary": "The Anatomy of Displacement vs. Retail Momentum & Lazy Drift",
+      "rules": [
+        "The Anatomy of Displacement vs. Retail Momentum & Lazy Drift"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/why-candles-form-and-how-displacement-arises/",
+          "heading": "Key Takeaways",
+          "quote": "The Anatomy of Displacement vs. Retail Momentum & Lazy Drift",
+          "capturedAt": "2026-12-24T10:21:44.474Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-05-why-candles-form-and-how-displacement-arises-takeaway",
+      "term": "Key Takeaway 4",
+      "summary": "3D Displacement Expansion Prism",
+      "rules": [
+        "3D Displacement Expansion Prism"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/why-candles-form-and-how-displacement-arises/",
+          "heading": "Key Takeaways",
+          "quote": "3D Displacement Expansion Prism",
+          "capturedAt": "2026-12-24T10:21:44.474Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-05-why-candles-form-and-how-displacement-arises-takeaway",
+      "term": "Key Takeaway 5",
+      "summary": "The 4-Step Chronology: Sweep → Displacement → MSS → FVG",
+      "rules": [
+        "The 4-Step Chronology: Sweep → Displacement → MSS → FVG"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/why-candles-form-and-how-displacement-arises/",
+          "heading": "Key Takeaways",
+          "quote": "The 4-Step Chronology: Sweep → Displacement → MSS → FVG",
+          "capturedAt": "2026-12-24T10:21:44.474Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-dc-figure-hero",
+      "route": "/learn/why-candles-form-and-how-displacement-arises/",
+      "type": "svg",
+      "selector": "figure[data-dc-figure=\"hero\"]",
+      "domHash": "c2c28a65a7e66886",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-dc-figure-anatomy",
+      "route": "/learn/why-candles-form-and-how-displacement-arises/",
+      "type": "svg",
+      "selector": "figure[data-dc-figure=\"anatomy\"]",
+      "domHash": "4f343f6f378ea161",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-dc-figure-scene",
+      "route": "/learn/why-candles-form-and-how-displacement-arises/",
+      "type": "interactive",
+      "selector": "figure[data-dc-figure=\"scene\"]",
+      "caption": "Compare energetic one-sided displacement leaving an unmitigated amber Fair Value Gap against slow, overlapping drift candles.",
+      "domHash": "dab72e8a517cd7f5",
+      "hasStepControls": true
+    },
+    {
+      "elementId": "data-dc-figure-sequence",
+      "route": "/learn/why-candles-form-and-how-displacement-arises/",
+      "type": "svg",
+      "selector": "figure[data-dc-figure=\"sequence\"]",
+      "domHash": "c27b6dc8df16d115",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-dc-figure-comics",
+      "route": "/learn/why-candles-form-and-how-displacement-arises/",
+      "type": "svg",
+      "selector": "figure[data-dc-figure=\"comics\"]",
+      "domHash": "cffee92d95771f78",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-dc-figure-animated",
+      "route": "/learn/why-candles-form-and-how-displacement-arises/",
+      "type": "interactive",
+      "selector": "figure[data-dc-figure=\"animated\"]",
+      "domHash": "57c62c7a4d102bed",
+      "hasStepControls": true
+    },
+    {
+      "elementId": "data-dc-figure-calculator",
+      "route": "/learn/why-candles-form-and-how-displacement-arises/",
+      "type": "svg",
+      "selector": "figure[data-dc-figure=\"calculator\"]",
+      "domHash": "38788cb32ee29e07",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-dc-figure-checklist",
+      "route": "/learn/why-candles-form-and-how-displacement-arises/",
+      "type": "svg",
+      "selector": "figure[data-dc-figure=\"checklist\"]",
+      "domHash": "f8450ce4153c7ce0",
+      "hasStepControls": false
+    }
+  ]
+}

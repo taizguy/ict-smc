@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-fvg-vs-ifvg",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/fvg-vs-ifvg/",
+  "title": "Fair Value Gap (FVG) vs. Inverse Fair Value Gap (IFVG)",
+  "contentHash": "828c79ac798978d61b535bf7a0ee0ec49651268cdfad373ccc585fbc74d34732",
+  "learnedAt": "2026-12-24T12:57:34.006Z",
+  "rawTextLength": 5169,
+  "headings": [
+    "Fair Value Gap (FVG) vs. Inverse Fair Value Gap (IFVG)",
+    "Key Operational Distinction",
+    "Test the Body-Close Threshold Live",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "ref-tools-compare-fvg-vs-ifvg-fair-value-gap-fvg-vs-inverse-fair",
+      "term": "Fair Value Gap (FVG) vs. Inverse Fair Value Gap (IFVG)",
+      "summary": "Practice Lab · Microstructure Reference · 40 ICT Pairings\n\nFair Value Gap (FVG) vs. Inverse Fair Value Gap (IFVG)\n\nPinpoint the exact structural line between setups that look alike on the surface-body close vs.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/fvg-vs-ifvg/",
+          "heading": "Fair Value Gap (FVG) vs. Inverse Fair Value Gap (IFVG)",
+          "quote": "Practice Lab · Microstructure Reference · 40 ICT Pairings\n\nFair Value Gap (FVG) vs. Inverse Fair Value Gap (IFVG)\n\nPinpoint the exact structural line between setups that look alike on the surface-body close vs.",
+          "capturedAt": "2026-12-24T12:57:34.006Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/fvg-vs-ifvg/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Test the Body-Close Threshold Live",
+      "domHash": "23ebd95a592a0daf",
+      "hasStepControls": false
+    }
+  ]
+}

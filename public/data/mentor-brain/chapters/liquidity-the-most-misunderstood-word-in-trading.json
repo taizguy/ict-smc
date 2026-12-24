@@ -1,0 +1,641 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+  "title": "What Is Liquidity in Trading? A Precise Definition",
+  "contentHash": "c76292024fd9678533ec5e522c897f40f0495a4f4fbac7abc046e6b0cfff5ffd",
+  "learnedAt": "2026-12-24T10:21:33.220Z",
+  "rawTextLength": 46927,
+  "headings": [
+    "What Is Liquidity in Trading? A Precise Definition",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. The Precise Definition",
+    "Three consequences",
+    "2. A Picture in Your Head",
+    "3. Two Meanings of Liquidity in Trading",
+    "4. How a Market Creates Liquidity",
+    "The order book in one minute",
+    "Who adds liquidity and who removes it",
+    "Market makers and liquidity providers",
+    "Why spreads are not arbitrary",
+    "5. The Five Dimensions of Liquidity",
+    "6. How to Measure Liquidity (With Worked Numbers)",
+    "The measures",
+    "Worked example: the same order in a deep book and a thin book",
+    "A pre-trade liquidity check",
+    "7. What Makes Liquidity High or Low",
+    "8. Liquidity vs Volume vs Volatility vs Spread",
+    "Four situations that show the difference",
+    "Liquidity and volatility",
+    "9. Liquidity Across Markets",
+    "10. Liquidity Through the Day, the Week and the News",
+    "11. When Liquidity Disappears: Liquidity Risk",
+    "What it looks like",
+    "Orders in thin markets",
+    "The liquidity spiral (advanced)",
+    "Managing liquidity risk",
+    "12. Chart-Based Liquidity in Detail",
+    "Reference points people watch",
+    "Buy-side and sell-side liquidity (the usual SMC meaning)",
+    "The sequence traders describe",
+    "Observable versus inferred",
+    "The usual explanation, and its limits",
+    "How to test chart liquidity honestly",
+    "13. Names That Collide",
+    "14. Other Kinds of Liquidity",
+    "15. How Traders Use Liquidity",
+    "Execution",
+    "The cost in risk units",
+    "Using chart liquidity (as a hypothesis)",
+    "A pre-trade liquidity checklist",
+    "16. Tools That Show Liquidity (and Their Limits)",
+    "Which question needs which tool?",
+    "17. Advanced Corner",
+    "18. What Is Solid and What Is Claimed",
+    "19. Common Mistakes",
+    "20. Myths, Pros and Cons",
+    "21. Learning Roadmap",
+    "22. Glossary",
+    "23. Frequently Asked Questions",
+    "What is liquidity in trading?+",
+    "What is liquidity in simple terms?+",
+    "What is the difference between high and low liquidity?+",
+    "Why is liquidity important in trading?+",
+    "How do you measure liquidity?+",
+    "Is liquidity the same as volume?+",
+    "What is the difference between liquidity and volatility?+",
+    "What is the bid-ask spread?+",
+    "What is slippage?+",
+    "What is a liquidity provider or market maker?+",
+    "Which markets are the most liquid?+",
+    "What does liquidity mean in smart money concepts?+",
+    "What are buy-side and sell-side liquidity?+",
+    "What is a liquidity sweep or grab? Is it a stop hunt?+",
+    "Can you see stop losses in the order book?+",
+    "Do smart money players really hunt stops?+",
+    "What is liquidity risk?+",
+    "What is the difference between market liquidity and funding liquidity?+",
+    "What is a liquidity pool in crypto?+",
+    "How can a beginner check liquidity before trading?+",
+    "24. Final Thoughts",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue learning",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-aver",
+      "term": "Average price",
+      "summary": "50.04",
+      "rules": [
+        "Fills: 100 at 50.00, 100 at 50.05, 50 at 50.10. Cost = 5,000 + 5,005 + 2,505 = 12,510. Average price = 12,510 ÷ 250 = 50.04.",
+        "Fills: 30 at 50.00, 30 at 50.30, 100 at 50.80, 90 at 51.50. Cost = 1,500 + 1,509 + 5,080 + 4,635 = 12,724. Average price = 12,724 ÷ 250 = 50.896."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "6. How to Measure Liquidity (With Worked Numbers)",
+          "quote": "Average price 50.04",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-last",
+      "term": "Last fill price",
+      "summary": "50.1",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "6. How to Measure Liquidity (With Worked Numbers)",
+          "quote": "Last fill price 50.1",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-slip",
+      "term": "Slippage versus best price",
+      "summary": "10",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "6. How to Measure Liquidity (With Worked Numbers)",
+          "quote": "Slippage versus best price 10",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-rela",
+      "term": "Relative spread",
+      "summary": "0.1%",
+      "rules": [
+        "Spread = 50.00 − 49.95 = 0.05. Mid = 49.975. Relative spread = 0.05 ÷ 49.975 ≈ 0.10%.",
+        "Spread = 50.00 − 49.50 = 0.50. Mid = 49.75. Relative spread ≈ 1.0%."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "15. How Traders Use Liquidity",
+          "quote": "Relative spread 0.1%",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-spre",
+      "term": "Spread in R",
+      "summary": "0.05R",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "15. How Traders Use Liquidity",
+          "quote": "Spread in R 0.05R",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-roun",
+      "term": "Round-trip cost per unit",
+      "summary": "0.05",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "15. How Traders Use Liquidity",
+          "quote": "Round-trip cost per unit 0.05",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-roun",
+      "term": "Round-trip cost in R",
+      "summary": "0.05R",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "15. How Traders Use Liquidity",
+          "quote": "Round-trip cost in R 0.05R",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-exec",
+      "term": "Executable liquidity.",
+      "summary": "Can I trade this size now, cheaply? Executable liquidity Chart liquidity Accounting liquidity Funding liquidity Pool liquidity Explanation",
+      "rules": [
+        "If the sentence mentions spread, depth, slippage or order size, it is executable liquidity.",
+        "Can I trade this size now, cheaply? Executable liquidity Chart liquidity Accounting liquidity Funding liquidity Pool liquidity Explanation"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "3. Two Meanings of Liquidity in Trading",
+          "quote": "Can I trade this size now, cheaply? Executable liquidity Chart liquidity Accounting liquidity Funding liquidity Pool liquidity Explanation",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-char",
+      "term": "Chart liquidity.",
+      "summary": "Where are orders believed to be resting that price might run into? Executable liquidity Chart liquidity Accounting liquidity Funding liquidity Pool liquidity Explanation",
+      "rules": [
+        "If it mentions highs, lows, stops, sweeps or 'smart money', it is chart liquidity.",
+        "Where are orders believed to be resting that price might run into? Executable liquidity Chart liquidity Accounting liquidity Funding liquidity Pool liquidity Explanation"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "3. Two Meanings of Liquidity in Trading",
+          "quote": "Where are orders believed to be resting that price might run into? Executable liquidity Chart liquidity Accounting liquidity Funding liquidity Pool liquidity Explanation",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-acco",
+      "term": "Accounting liquidity.",
+      "summary": "A company's ability to meet short-term obligations Executable liquidity Chart liquidity Accounting liquidity Funding liquidity Pool liquidity Explanation",
+      "rules": [
+        "A company's ability to meet short-term obligations Executable liquidity Chart liquidity Accounting liquidity Funding liquidity Pool liquidity Explanation"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "3. Two Meanings of Liquidity in Trading",
+          "quote": "A company's ability to meet short-term obligations Executable liquidity Chart liquidity Accounting liquidity Funding liquidity Pool liquidity Explanation",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-fund",
+      "term": "Funding liquidity.",
+      "summary": "Ease of raising cash against assets Executable liquidity Chart liquidity Accounting liquidity Funding liquidity Pool liquidity Explanation",
+      "rules": [
+        "Ease of raising cash against assets Executable liquidity Chart liquidity Accounting liquidity Funding liquidity Pool liquidity Explanation"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "3. Two Meanings of Liquidity in Trading",
+          "quote": "Ease of raising cash against assets Executable liquidity Chart liquidity Accounting liquidity Funding liquidity Pool liquidity Explanation",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-pool",
+      "term": "Pool liquidity.",
+      "summary": "Tokens locked in a contract that traders swap against Executable liquidity Chart liquidity Accounting liquidity Funding liquidity Pool liquidity Explanation",
+      "rules": [
+        "Tokens locked in a contract that traders swap against Executable liquidity Chart liquidity Accounting liquidity Funding liquidity Pool liquidity Explanation"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "3. Two Meanings of Liquidity in Trading",
+          "quote": "Tokens locked in a contract that traders swap against Executable liquidity Chart liquidity Accounting liquidity Funding liquidity Pool liquidity Explanation",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-quot",
+      "term": "Quote",
+      "summary": "01 Quote Best price each side and the spread",
+      "rules": [
+        "01 Quote Best price each side and the spread"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "16. Tools That Show Liquidity (and Their Limits)",
+          "quote": "01 Quote Best price each side and the spread",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-dom",
+      "term": "DOM",
+      "summary": "02 DOM Displayed resting orders at each price level",
+      "rules": [
+        "Compare outcomes at these levels with outcomes at randomly chosen levels at similar distances.",
+        "02 DOM Displayed resting orders at each price level"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "16. Tools That Show Liquidity (and Their Limits)",
+          "quote": "02 DOM Displayed resting orders at each price level",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-dept",
+      "term": "Depth chart",
+      "summary": "03 Depth chart Cumulative displayed quantity on each side",
+      "rules": [
+        "03 Depth chart Cumulative displayed quantity on each side"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "16. Tools That Show Liquidity (and Their Limits)",
+          "quote": "03 Depth chart Cumulative displayed quantity on each side",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-heat",
+      "term": "Heatmap",
+      "summary": "04 Heatmap A history of displayed resting orders over time",
+      "rules": [
+        "04 Heatmap A history of displayed resting orders over time"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "16. Tools That Show Liquidity (and Their Limits)",
+          "quote": "04 Heatmap A history of displayed resting orders over time",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-tape",
+      "term": "Tape",
+      "summary": "05 Tape Trades as they happen, with size",
+      "rules": [
+        "05 Tape Trades as they happen, with size"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "16. Tools That Show Liquidity (and Their Limits)",
+          "quote": "05 Tape Trades as they happen, with size",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-prof",
+      "term": "Profile",
+      "summary": "06 Profile Where and when trading occurred",
+      "rules": [
+        "06 Profile Where and when trading occurred"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "16. Tools That Show Liquidity (and Their Limits)",
+          "quote": "06 Profile Where and when trading occurred",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-take",
+      "term": "Key Takeaway 1",
+      "summary": "Liquidity is not a property of an asset alone. It depends on order size, time, venue and conditions.",
+      "rules": [
+        "Liquidity is not a property of an asset alone. It depends on order size, time, venue and conditions."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "Key Takeaways",
+          "quote": "Liquidity is not a property of an asset alone. It depends on order size, time, venue and conditions.",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-take",
+      "term": "Key Takeaway 2",
+      "summary": "It has several dimensions: tightness, immediacy, depth, breadth and resiliency.",
+      "rules": [
+        "It has several dimensions: tightness, immediacy, depth, breadth and resiliency."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "Key Takeaways",
+          "quote": "It has several dimensions: tightness, immediacy, depth, breadth and resiliency.",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-take",
+      "term": "Key Takeaway 3",
+      "summary": "Volume is not liquidity. A market can trade a lot and still be thin near the current price.",
+      "rules": [
+        "Volume is not liquidity. A market can trade a lot and still be thin near the current price."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "Key Takeaways",
+          "quote": "Volume is not liquidity. A market can trade a lot and still be thin near the current price.",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-take",
+      "term": "Key Takeaway 4",
+      "summary": "You can measure it: spread, depth, slippage and price impact all have simple formulas.",
+      "rules": [
+        "You can measure it: spread, depth, slippage and price impact all have simple formulas."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "Key Takeaways",
+          "quote": "You can measure it: spread, depth, slippage and price impact all have simple formulas.",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-take",
+      "term": "Key Takeaway 5",
+      "summary": "In smart money concepts, 'liquidity' also means resting orders at obvious highs and lows. That use is an inference about orders you usually cannot see.",
+      "rules": [
+        "In smart money concepts, 'liquidity' also means resting orders at obvious highs and lows. That use is an inference about orders you usually cannot see."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "Key Takeaways",
+          "quote": "In smart money concepts, 'liquidity' also means resting orders at obvious highs and lows. That use is an inference about orders you usually cannot see.",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-04-liquidity-the-most-misunderstood-word-in-trading-take",
+      "term": "Key Takeaway 6",
+      "summary": "Liquidity can disappear quickly. 'Liquid' assets can become hard to trade at the moment you most need to.",
+      "rules": [
+        "Liquidity can disappear quickly. 'Liquid' assets can become hard to trade at the moment you most need to."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+          "heading": "Key Takeaways",
+          "quote": "Liquidity can disappear quickly. 'Liquid' assets can become hard to trade at the moment you most need to.",
+          "capturedAt": "2026-12-24T10:21:33.220Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-liquidity-figure-water",
+      "route": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+      "type": "svg",
+      "selector": "figure[data-liquidity-figure=\"water\"]",
+      "caption": "Same order, different market. The same stone creates a large splash in a shallow puddle and a small ripple in a deep lake.Schematic, not market data",
+      "domHash": "9de6bdc3ed6f55c5",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-liquidity-figure-meanings",
+      "route": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+      "type": "svg",
+      "selector": "figure[data-liquidity-figure=\"meanings\"]",
+      "caption": "Two meanings, two different questions. An order-book ladder measures executable liquidity; a chart marks reference highs where stops are inferred.Schematic, not market data",
+      "domHash": "c405e3a6b1526ee3",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-liquidity-figure-sort",
+      "route": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+      "type": "interactive",
+      "selector": "figure[data-liquidity-figure=\"sort\"]",
+      "caption": "Which meaning of liquidity?. Classify ten statements by their context: executable, chart, accounting, funding or pool liquidity.Schematic, not market data",
+      "domHash": "d7416781fcc5d9f4",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-liquidity-figure-book",
+      "route": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+      "type": "svg",
+      "selector": "figure[data-liquidity-figure=\"book\"]",
+      "caption": "Inside the displayed book. Four ask levels and two bid levels from the invented deep book, with the best-quote spread marked.Schematic, not market data",
+      "domHash": "985111975df90b5a",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-liquidity-figure-dimensions",
+      "route": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+      "type": "svg",
+      "selector": "figure[data-liquidity-figure=\"dimensions\"]",
+      "caption": "Five dimensions, not one score. Tightness, immediacy, depth, breadth and resiliency describe different aspects of liquidity.Schematic, not market data",
+      "domHash": "e4b8e0a1f0473453",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-liquidity-figure-resiliency",
+      "route": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+      "type": "interactive",
+      "selector": "figure[data-liquidity-figure=\"resiliency\"]",
+      "caption": "Watch the depth refill. Displayed ask quantities are consumed and then replenished. This is a schematic sequence, not measured recovery time.Schematic, not market data",
+      "domHash": "4b45719171a6f766",
+      "hasStepControls": true
+    },
+    {
+      "elementId": "data-liquidity-figure-walk",
+      "route": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+      "type": "interactive",
+      "selector": "figure[data-liquidity-figure=\"walk\"]",
+      "caption": "Follow the same 250-unit order. A 250-unit buy fills across three ask levels in the deep book and four in the thin book.Schematic, not market data",
+      "domHash": "673e5381d07c86fb",
+      "hasStepControls": true
+    },
+    {
+      "elementId": "data-liquidity-figure-walker",
+      "route": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+      "type": "interactive",
+      "selector": "figure[data-liquidity-figure=\"walker\"]",
+      "caption": "Order book walker. Change the side, size and displayed levels to calculate a weighted average fill and any unfilled quantity.Schematic, not market data",
+      "domHash": "daba090a7fa462e2",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-liquidity-figure-checklist",
+      "route": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+      "type": "interactive",
+      "selector": "figure[data-liquidity-figure=\"checklist\"]",
+      "caption": "A pre-trade liquidity checklist. Six questions organise a pre-trade check. Completing them does not establish an entry signal.Schematic, not market data",
+      "domHash": "f9143d2fe649fbf3",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-liquidity-figure-volume",
+      "route": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+      "type": "svg",
+      "selector": "figure[data-liquidity-figure=\"volume\"]",
+      "caption": "Same volume, different available size. Identical past-volume bars sit above different displayed order books. Past activity is not available size now.Schematic, not market data",
+      "domHash": "3573f7321ec33e0c",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-liquidity-figure-clock",
+      "route": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+      "type": "svg",
+      "selector": "figure[data-liquidity-figure=\"clock\"]",
+      "caption": "Liquidity changes with time. A schematic 24-hour ring contrasts busier and quieter periods. Actual patterns depend on instrument, venue and time zone.Schematic, not market data",
+      "domHash": "adbc25e9cce3b69e",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-liquidity-figure-stop",
+      "route": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+      "type": "svg",
+      "selector": "figure[data-liquidity-figure=\"stop\"]",
+      "caption": "The trigger is not the fill. A sell stop-market order triggers, consumes resting bids and can fill below the stop level in a thin book.Schematic, not market data",
+      "domHash": "a8181a6755871b9d",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-liquidity-figure-spiral",
+      "route": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+      "type": "interactive",
+      "selector": "figure[data-liquidity-figure=\"spiral\"]",
+      "caption": "The liquidity spiral. Tighter funding can force selling into thin markets; falling prices can tighten funding further.Schematic, not market data",
+      "domHash": "1ec096c30276ba40",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-liquidity-figure-sweep",
+      "route": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+      "type": "interactive",
+      "selector": "figure[data-liquidity-figure=\"sweep\"]",
+      "caption": "Observed price, inferred orders. A trade-through and return is observable. Resting stops and the motives of participants are not visible in the candles.Schematic, not market data",
+      "domHash": "d8d2736586c2c623",
+      "hasStepControls": true
+    },
+    {
+      "elementId": "data-liquidity-figure-cost",
+      "route": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+      "type": "interactive",
+      "selector": "figure[data-liquidity-figure=\"cost\"]",
+      "caption": "Spread and cost in R. Calculate quoted spread and explicit fees relative to a chosen stop distance.Schematic, not market data",
+      "domHash": "e674b936ff41c69a",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-liquidity-figure-tools",
+      "route": "/learn/liquidity-the-most-misunderstood-word-in-trading/",
+      "type": "interactive",
+      "selector": "figure[data-liquidity-figure=\"tools\"]",
+      "caption": "Which question needs which tool?. Quote, DOM, depth chart, heatmap, tape and profile answer different questions.Schematic, not market data",
+      "domHash": "a346052434b3865a",
+      "hasStepControls": false
+    }
+  ]
+}

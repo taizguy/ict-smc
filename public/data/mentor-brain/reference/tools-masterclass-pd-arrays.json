@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-pd-arrays",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/pd-arrays/",
+  "title": "ICT PD Arrays: Gaps, Blocks and Their Boundaries",
+  "contentHash": "09e9fe72c06bbbdec339f87a5e5999baee4042ebc046ef910e2327909e9ec668",
+  "learnedAt": "2026-12-24T12:57:28.829Z",
+  "rawTextLength": 2673,
+  "headings": [
+    "ICT PD Arrays: Gaps, Blocks and Their Boundaries",
+    "Find your next study",
+    "ICT Propulsion Block Masterclass",
+    "ICT Implied Fair Value Gap Masterclass",
+    "ICT Rejection Block Masterclass",
+    "ICT Mitigation Block Masterclass",
+    "Reaper FVG: A Sourced Nested-Gap Variant",
+    "Suspension Block: Body Gaps and Contract Context",
+    "RDRB: A Later Balanced-Range Visit",
+    "The ICT Hangman PD Array Masterclass",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ref-tools-masterclass-pd-arrays-ict-pd-arrays-gaps-blocks-and-th",
+      "term": "ICT PD Arrays: Gaps, Blocks and Their Boundaries",
+      "summary": "ICT PD Arrays: Gaps, Blocks and Their Boundaries\n\nSee the reference. Check its boundaries.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/pd-arrays/",
+          "heading": "ICT PD Arrays: Gaps, Blocks and Their Boundaries",
+          "quote": "ICT PD Arrays: Gaps, Blocks and Their Boundaries\n\nSee the reference. Check its boundaries.",
+          "capturedAt": "2026-12-24T12:57:28.829Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-pd-arrays-vis-1",
+      "route": "/tools/masterclass/pd-arrays/",
+      "type": "interactive",
+      "selector": "figure.mc-stage-front",
+      "caption": "ICT Propulsion Block MasterclassIllustrative concept animation",
+      "domHash": "cf0f40e534cb3dae",
+      "hasStepControls": true
+    }
+  ]
+}

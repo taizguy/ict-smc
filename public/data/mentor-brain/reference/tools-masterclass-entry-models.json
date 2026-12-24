@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-entry-models",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/entry-models/",
+  "title": "ICT Entry Models: Conditions Before Execution",
+  "contentHash": "666583f732f07808f78eb542f24f824a430e39b36600de069aa7b8d04e819013",
+  "learnedAt": "2026-12-24T12:57:29.540Z",
+  "rawTextLength": 2319,
+  "headings": [
+    "ICT Entry Models: Conditions Before Execution",
+    "Find your next study",
+    "The 1st Presentation FVG Model",
+    "ICT Optimal Trade Entry (OTE) Model",
+    "ICT Venom Model: The 2025 Opening-Session Example",
+    "Sick Sister: Contextual Relative Performance",
+    "The ICT Double Purge Masterclass",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ref-tools-masterclass-entry-models-ict-entry-models-conditions-b",
+      "term": "ICT Entry Models: Conditions Before Execution",
+      "summary": "ICT Entry Models: Conditions Before Execution\n\nA sequence to examine, not a signal to follow. Choose between first-presented FVG, Optimal Trade Entry, Venom, Sick Sister and Double Purge studies.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/entry-models/",
+          "heading": "ICT Entry Models: Conditions Before Execution",
+          "quote": "ICT Entry Models: Conditions Before Execution\n\nA sequence to examine, not a signal to follow. Choose between first-presented FVG, Optimal Trade Entry, Venom, Sick Sister and Double Purge studies.",
+          "capturedAt": "2026-12-24T12:57:29.540Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-entry-models-vis-1",
+      "route": "/tools/masterclass/entry-models/",
+      "type": "interactive",
+      "selector": "figure.mc-stage-front",
+      "caption": "The 1st Presentation FVG ModelIllustrative concept animation",
+      "domHash": "99ab4c238aeafc20",
+      "hasStepControls": true
+    }
+  ]
+}

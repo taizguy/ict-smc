@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-01-what-actually-moves-price",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/what-actually-moves-price/",
+  "title": "What Actually Moves Price?",
+  "contentHash": "6946a810e246a637cc55e9a0e4d552e8db27c9907d20c6fde67ec6ef0be53393",
+  "learnedAt": "2026-12-24T12:56:57.524Z",
+  "rawTextLength": 25881,
+  "headings": [
+    "What Actually Moves Price?",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. What Is Price, Really?",
+    "2. The Engine Room: Supply, Demand and the Order Book",
+    "How a single large order moves price",
+    "3. The Three Layers of Price Movement",
+    "4. Expectations: Why Good News Can Drop a Market",
+    "5. The Core Drivers, One by One",
+    "5.1 Order flow and liquidity",
+    "5.2 Interest rates and central banks",
+    "5.3 Inflation and economic data",
+    "5.4 Earnings and company fundamentals (stocks)",
+    "5.5 Supply and demand fundamentals (commodities)",
+    "5.6 Capital flows and institutional activity",
+    "5.7 Sentiment and positioning",
+    "5.8 News, narratives and geopolitics",
+    "5.9 Leverage and forced trading",
+    "5.10 Algorithms and market makers",
+    "5.11 Currency, cross-market and correlation effects",
+    "Driver summary",
+    "6. Stocks vs Forex vs Crypto vs Commodities",
+    "What this means in practice",
+    "7. Time Frame: What Matters at Each Speed",
+    "8. Advanced: Positioning, Leverage and Reflexivity",
+    "Positioning and crowding",
+    "Reflexivity",
+    "Leverage cascades",
+    "Carry and funding",
+    "Volatility regimes",
+    "9. Advanced: Market Structure and Dealer Flows",
+    "Options and hedging flows",
+    "Index and ETF mechanics",
+    "Liquidity provision and fragmentation",
+    "Auction and close dynamics",
+    "Information asymmetry",
+    "10. A Practical Framework to Analyse Any Move",
+    "11. Common Myths",
+    "12. Worked Examples",
+    "Example A: Stock falls after strong earnings",
+    "Example B: Currency jumps on a central bank statement",
+    "Example C: Crypto drops 10% in an hour with no headline",
+    "Example D: Oil rises on a supply headline",
+    "Example E: Gold falls while fear is high",
+    "13. Glossary",
+    "14. Frequently Asked Questions",
+    "What moves price in markets?+",
+    "Does news really move prices?+",
+    "Why do prices drop on good news?+",
+    "What is the single biggest driver of price?+",
+    "What moves stock prices?+",
+    "What moves forex prices?+",
+    "What moves crypto prices?+",
+    "What moves commodity prices?+",
+    "How do big institutions move price?+",
+    "Can retail traders move price?+",
+    "What is the difference between price action and fundamentals?+",
+    "Why do markets sometimes move for no obvious reason?+",
+    "How can a beginner learn to understand price movement?+",
+    "Is price movement predictable?+",
+    "15. Final Thoughts and Next Steps",
+    "Suggested next reads",
+    "Chapter Review Checklist",
+    "Risk Management & Sizing Protocols",
+    "Before acting on an explanation",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "chapter-01-what-actually-moves-price-takeaway-1",
+      "term": "Key Takeaway 1",
+      "summary": "A price is simply the last agreed trade between a buyer and a seller. It is not a verdict on \"true value.\"",
+      "rules": [
+        "A price is simply the last agreed trade between a buyer and a seller. It is not a verdict on \"true value.\""
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/what-actually-moves-price/",
+          "heading": "Key Takeaways",
+          "quote": "A price is simply the last agreed trade between a buyer and a seller. It is not a verdict on \"true value.\"",
+          "capturedAt": "2026-12-24T12:56:57.524Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-01-what-actually-moves-price-takeaway-2",
+      "term": "Key Takeaway 2",
+      "summary": "Aggressive orders (market orders) push price; patient orders (limit orders) absorb it.",
+      "rules": [
+        "Aggressive orders (market orders) push price; patient orders (limit orders) absorb it."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/what-actually-moves-price/",
+          "heading": "Key Takeaways",
+          "quote": "Aggressive orders (market orders) push price; patient orders (limit orders) absorb it.",
+          "capturedAt": "2026-12-24T12:56:57.524Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-01-what-actually-moves-price-takeaway-3",
+      "term": "Key Takeaway 3",
+      "summary": "Markets react to surprise relative to expectation, not to good or bad news by itself.",
+      "rules": [
+        "Markets react to surprise relative to expectation, not to good or bad news by itself."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/what-actually-moves-price/",
+          "heading": "Key Takeaways",
+          "quote": "Markets react to surprise relative to expectation, not to good or bad news by itself.",
+          "capturedAt": "2026-12-24T12:56:57.524Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-01-what-actually-moves-price-takeaway-4",
+      "term": "Key Takeaway 4",
+      "summary": "The dominant driver changes with time frame: order flow dominates minutes, news and data dominate days, and money flows and fundamentals dominate months and years.",
+      "rules": [
+        "The dominant driver changes with time frame: order flow dominates minutes, news and data dominate days, and money flows and fundamentals dominate months and years."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/what-actually-moves-price/",
+          "heading": "Key Takeaways",
+          "quote": "The dominant driver changes with time frame: order flow dominates minutes, news and data dominate days, and money flows and fundamentals dominate months and years.",
+          "capturedAt": "2026-12-24T12:56:57.524Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-01-what-actually-moves-price-takeaway-5",
+      "term": "Key Takeaway 5",
+      "summary": "Stocks, forex, crypto and commodities share the same mechanics but weigh the drivers very differently.",
+      "rules": [
+        "Stocks, forex, crypto and commodities share the same mechanics but weigh the drivers very differently."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/what-actually-moves-price/",
+          "heading": "Key Takeaways",
+          "quote": "Stocks, forex, crypto and commodities share the same mechanics but weigh the drivers very differently.",
+          "capturedAt": "2026-12-24T12:56:57.524Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-01-what-actually-moves-price-takeaway-6",
+      "term": "Key Takeaway 6",
+      "summary": "Leverage and crowded positioning explain many of the sharpest, most \"irrational\" moves.",
+      "rules": [
+        "Leverage and crowded positioning explain many of the sharpest, most \"irrational\" moves."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/what-actually-moves-price/",
+          "heading": "Key Takeaways",
+          "quote": "Leverage and crowded positioning explain many of the sharpest, most \"irrational\" moves.",
+          "capturedAt": "2026-12-24T12:56:57.524Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-price-figure-balance",
+      "route": "/learn/what-actually-moves-price/",
+      "type": "interactive",
+      "selector": "figure[data-price-figure=\"balance\"]",
+      "caption": "Equal traded quantity, different urgencyA buyer and a seller exchange the same quantity; their urgency and the available quotes can differ. The mango analogy is not a participant-count model.",
+      "domHash": "d0a2cf301bb087f7",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Equal traded quantity, different urgencyA buyer and a seller exchange the same quantity; their urgency and the available quotes can differ. The mango analogy is not a participant-count model. on \"What Actually Moves Price?\". Equal traded quantity, different urgency A buyer and a seller exchange the same quantity; their urgency and the available quotes can differ. The mango analogy is not a participant-count model. Includes interactive step/playba",
+        "keyElements": [
+          "MATCHED COUNTERPARTY LEDGER",
+          "Equal traded units",
+          "Bought quantity",
+          "50",
+          "units",
+          "Urgent taker lifts ask",
+          "50 = 50",
+          "Every trade balances",
+          "A buyer and a seller exchange the same quantity; their urgency and the available quotes can differ. The mango analogy is not a participant-count model."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-24T12:57:46.977Z"
+      }
+    },
+    {
+      "elementId": "data-price-figure-book",
+      "route": "/learn/what-actually-moves-price/",
+      "type": "interactive",
+      "selector": "figure[data-price-figure=\"book\"]",
+      "caption": "Walk the fictional ask bookInvented book: 100 at 50.00, 100 at 50.05, 100 at 50.10. Buying 250 ends at 50.10 with average 50.04; a 50.05 limit fills only 200 immediately.",
+      "domHash": "c4713ea69e35ee52",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Walk the fictional ask bookInvented book: 100 at 50.00, 100 at 50.05, 100 at 50.10. Buying 250 ends at 50.10 with average 50.04; a 50.05 limit fills only 200 immediately. on \"What Actually Moves Price?\". Walk the fictional ask book Invented book: 100 at 50.00, 100 at 50.05, 100 at 50.10. Buying 250 ends at 50.10 with average 50.04; a 50.05 limit fills only 200 immediately. Includes interactive step/playback controls.",
+        "keyElements": [
+          "L2 ASK LADDER CONSUMPTION",
+          "Frozen illustrative book",
+          "Ask price",
+          "Available units",
+          "50.00",
+          "100",
+          "100 / 100",
+          "50.05",
+          "Invented book: 100 at 50.00, 100 at 50.05, 100 at 50.10. Buying 250 ends at 50.10 with average 50.04; a 50.05 limit fills only 200 immediately."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-24T12:57:48.183Z"
+      }
+    },
+    {
+      "elementId": "data-price-figure-layers",
+      "route": "/learn/what-actually-moves-price/",
+      "type": "interactive",
+      "selector": "figure[data-price-figure=\"layers\"]",
+      "caption": "One market, three lensesOrders and quotes, information, and structural conditions interact. The waves are conceptual, not measured contributions or an additive price formula.",
+      "domHash": "5f968a390fd18c21",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "One market, three lensesOrders and quotes, information, and structural conditions interact. The waves are conceptual, not measured contributions or an additive price formula. on \"What Actually Moves Price?\". One market, three lenses Orders and quotes, information, and structural conditions interact. The waves are conceptual, not measured contributions or an additive price formula. Includes interactive step/playback controls.",
+        "keyElements": [
+          "THREE INTERACTING LAYERS",
+          "Micro path inside macro trend",
+          "Orders / quotes",
+          "Seconds to hours",
+          "Information",
+          "Minutes to weeks",
+          "Structural",
+          "Months to years",
+          "Orders and quotes, information, and structural conditions interact. The waves are conceptual, not measured contributions or an additive price formula."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-24T12:57:49.339Z"
+      }
+    },
+    {
+      "elementId": "data-price-figure-expectations",
+      "route": "/learn/what-actually-moves-price/",
+      "type": "interactive",
+      "selector": "figure[data-price-figure=\"expectations\"]",
+      "caption": "A beat is not a directionInvented growth: 10% forecast, 12% reported. Change the outlook assumption; neither branch supplies a price prediction.",
+      "domHash": "f4f33d8e1d346e96",
+      "hasStepControls": true
+    },
+    {
+      "elementId": "data-price-figure-markets",
+      "route": "/learn/what-actually-moves-price/",
+      "type": "interactive",
+      "selector": "figure[data-price-figure=\"markets\"]",
+      "caption": "Four markets, different questionsStocks: cash flows. Forex: relative currencies. Crypto: token and venue. Commodities: physical supply and delivery. These are lenses, not rankings.",
+      "domHash": "c41a2b7d54ff7bb5",
+      "hasStepControls": true
+    },
+    {
+      "elementId": "data-price-figure-timeframes",
+      "route": "/learn/what-actually-moves-price/",
+      "type": "interactive",
+      "selector": "figure[data-price-figure=\"timeframes\"]",
+      "caption": "Change the question with the horizonShort and long horizons call for different evidence, but their drivers overlap. The ladder does not assign an exclusive cause to a time frame.",
+      "domHash": "c0b63962fdef692c",
+      "hasStepControls": true
+    },
+    {
+      "elementId": "data-price-figure-leverage",
+      "route": "/learn/what-actually-moves-price/",
+      "type": "interactive",
+      "selector": "figure[data-price-figure=\"leverage\"]",
+      "caption": "A smaller buffer absorbs the lossInvented arithmetic: asset 100, debt 80, equity 20. At asset value 90, equity is 10 before costs. No real margin permission, liquidation level or historical trade is implied.",
+      "domHash": "e82a191f957c617e",
+      "hasStepControls": true
+    },
+    {
+      "elementId": "data-price-figure-hedging",
+      "route": "/learn/what-actually-moves-price/",
+      "type": "interactive",
+      "selector": "figure[data-price-figure=\"hedging\"]",
+      "caption": "Hedging can lean against or with a moveSimplified net-gamma hedge: long gamma buys after falls and sells after rises; short gamma does the opposite. Actual exposure and hedges may be unknown.",
+      "domHash": "27cbd663a8d6014c",
+      "hasStepControls": true
+    },
+    {
+      "elementId": "data-price-figure-flow",
+      "route": "/learn/what-actually-moves-price/",
+      "type": "interactive",
+      "selector": "figure[data-price-figure=\"flow\"]",
+      "caption": "Five questions, honest confidenceSpecify the observation, catalyst, positioning evidence, liquidity evidence and related markets. Finish with explained, partly explained or unexplained; this is not a signal.",
+      "domHash": "47c3679631851fae",
+      "hasStepControls": true
+    },
+    {
+      "elementId": "data-price-figure-myths",
+      "route": "/learn/what-actually-moves-price/",
+      "type": "interactive",
+      "selector": "figure[data-price-figure=\"myths\"]",
+      "caption": "Each claim has a visible text alternative and a counterpoint. Explanations should preserve uncertainty instead of promising direction.",
+      "domHash": "836f469041df406e",
+      "hasStepControls": false
+    }
+  ]
+}

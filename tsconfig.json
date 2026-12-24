@@ -25,5 +25,5 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "exclude": ["node_modules", "dist", "outputs"]
+  "exclude": ["node_modules", "dist", "outputs", "agents"]
 }

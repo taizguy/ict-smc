@@ -4,6 +4,7 @@ Allow: /
 Disallow: /data/practice-v2/
 Disallow: /data/ndx100/
 Disallow: /data/ict-2025-replays/
+Disallow: /data/mentor-brain/
 
 # Google AdSense Crawler
 User-agent: Mediapartners-Google

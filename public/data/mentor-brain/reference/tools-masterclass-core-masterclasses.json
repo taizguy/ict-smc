@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-core-masterclasses",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/core-masterclasses/",
+  "title": "Core ICT Concepts: Visual Masterclasses",
+  "contentHash": "3e628949150247033cf40e36cc28b65fc01df7e5f1e87965b81b616c97390bc4",
+  "learnedAt": "2026-12-24T12:57:28.078Z",
+  "rawTextLength": 3516,
+  "headings": [
+    "Core ICT Concepts: Visual Masterclasses",
+    "Find your next study",
+    "How Smart Money Engineers a Weekly Move",
+    "The Draw on Liquidity (DOL) Masterclass",
+    "ICT 2022 Mentorship Model Framework",
+    "Change In State of Delivery (C.I.S.D) Masterclass",
+    "Inversion Fair Value Gap (I.F.V.G) Masterclass",
+    "ICT Silver Bullet Model Masterclass",
+    "The ICT Unicorn Model (Breaker and FVG Confluence)",
+    "The Opening Range Gap (ORG) & Octant Grid",
+    "MMXM Second Stage Distribution / Reaccumulation",
+    "ICT Standard Deviations for Algorithmic Projections",
+    "The New York Session: Continuation vs Reversal Framework",
+    "Smart Money Technique (SMT) Masterclass",
+    "Candle Range Theory (CRT) Strategy Masterclass",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ref-tools-masterclass-core-masterclasses-core-ict-concepts-visua",
+      "term": "Core ICT Concepts: Visual Masterclasses",
+      "summary": "Core ICT Concepts: Visual Masterclasses\n\nThe frameworks behind the setup. Begin here when you can read candles and identify swing structure.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/",
+          "heading": "Core ICT Concepts: Visual Masterclasses",
+          "quote": "Core ICT Concepts: Visual Masterclasses\n\nThe frameworks behind the setup. Begin here when you can read candles and identify swing structure.",
+          "capturedAt": "2026-12-24T12:57:28.078Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-core-masterclasses-vis-1",
+      "route": "/tools/masterclass/core-masterclasses/",
+      "type": "interactive",
+      "selector": "figure.mc-stage-front",
+      "caption": "How Smart Money Engineers a Weekly MoveIllustrative concept animation",
+      "domHash": "801a6ec8322809a6",
+      "hasStepControls": true
+    }
+  ]
+}

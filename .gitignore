@@ -11,3 +11,6 @@ coverage/
 # Local artifact delivery copies; production downloads live in public/downloads.
 /output/
 data-archive/
+
+# Student-mentor agent transient run artifacts
+agents/student-mentor/runs/

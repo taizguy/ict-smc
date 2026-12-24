@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-ob-vs-breaker",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/ob-vs-breaker/",
+  "title": "Order Block (OB) vs. Breaker Block",
+  "contentHash": "0894d70744223d183dcff0f26d7fd80d4da848e773ecda625d215a3b2bddf2d7",
+  "learnedAt": "2026-12-24T12:57:32.993Z",
+  "rawTextLength": 5373,
+  "headings": [
+    "Order Block (OB) vs. Breaker Block",
+    "Key Operational Distinction",
+    "Test Structural Preconditions Live",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "ref-tools-compare-ob-vs-breaker-order-block-ob-vs-breaker-block",
+      "term": "Order Block (OB) vs. Breaker Block",
+      "summary": "Practice Lab · Microstructure Reference · 40 ICT Pairings\n\nOrder Block (OB) vs. Breaker Block\n\nPinpoint the exact structural line between setups that look alike on the surface-body close vs.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/ob-vs-breaker/",
+          "heading": "Order Block (OB) vs. Breaker Block",
+          "quote": "Practice Lab · Microstructure Reference · 40 ICT Pairings\n\nOrder Block (OB) vs. Breaker Block\n\nPinpoint the exact structural line between setups that look alike on the surface-body close vs.",
+          "capturedAt": "2026-12-24T12:57:32.993Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/ob-vs-breaker/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Test Structural Preconditions Live",
+      "domHash": "ddde9d68134756b3",
+      "hasStepControls": false
+    }
+  ]
+}

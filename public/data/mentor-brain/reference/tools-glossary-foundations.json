@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-foundations",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/foundations/",
+  "title": "Market foundations",
+  "contentHash": "52cb43caa27b08b2f11b1ff3596840446b6b39ec2befc71eb9d6c295687ef0bf",
+  "learnedAt": "2026-12-24T12:57:35.510Z",
+  "rawTextLength": 1662,
+  "headings": [
+    "Market foundations",
+    "Find your next concept",
+    "Order book & liquidity",
+    "Buy-side liquidity",
+    "Sell-side liquidity",
+    "BOS, MSS & CHoCH",
+    "Displacement",
+    "Fair value gap",
+    "Consequent encroachment",
+    "Order block",
+    "Breaker block",
+    "Inverse fair value gap",
+    "ICT 2022 model",
+    "Silver Bullet",
+    "Power of Three",
+    "Sessions & killzones",
+    "SMT divergence",
+    "Daily bias",
+    "Gold Legacy model",
+    "Inducement & external liquidity",
+    "ICT opening range (09:30-10:00)",
+    "Propulsion & reclaimed blocks",
+    "Interest rate triad",
+    "IPDA lookbacks & quarterly shifts",
+    "Low & high resistance runs",
+    "Pricing Levels (00, 20, 50, 80)",
+    "Multi-asset trade framework",
+    "Vision to execution",
+    "Market Alchemy & ATH",
+    "NDOG & NWOG",
+    "Changing state of delivery",
+    "Intraday macro windows",
+    "Event calendars & resistance",
+    "Venom model",
+    "Reaper FVG",
+    "Suspension block",
+    "RDRB",
+    "Candle range theory",
+    "Sick Sister",
+    "Double purge",
+    "Hangman PD array",
+    "Enigma FVG",
+    "CISD vs MSS"
+  ],
+  "concepts": [
+    {
+      "id": "ref-tools-glossary-foundations-find-your-next-concept",
+      "term": "Market foundations",
+      "summary": "Find your next concept\n\n2 concepts\n\nGrid\nList\nAll concepts\n41\nMarket Foundations & Microstructure\n2\nLiquidity Pools & Stop Runs\n6\nMarket Structure & Delivery Shift\n3\nImbalances & Fair Value Gaps\n8\nOrder Blocks & Mitigation Breakers\n5\nTime, Macros & Session Killzones\n5\nInstitutional Trade Models & Setups\n12\nOrder book & liquidity\n\nDisplayed bids and offers describe available quoted liquidity at a venue. A candle chart does not reveal the complete order book or hidden orders.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/foundations/",
+          "heading": "Find your next concept",
+          "quote": "Find your next concept\n\n2 concepts\n\nGrid\nList\nAll concepts\n41\nMarket Foundations & Microstructure\n2\nLiquidity Pools & Stop Runs\n6\nMarket Structure & Delivery Shift\n3\nImbalances & Fair Value Gaps\n8\nOrder Blocks & Mitigation Breakers\n5\nTime, Macros & Session Killzones\n5\nInstitutional Trade Models & Setups\n12\nOrder book & liquidity\n\nDisplayed bids and offers describe available quoted liquidity at a venue. A candle chart does not reveal the complete order book or hidden orders.",
+          "capturedAt": "2026-12-24T12:57:35.510Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-foundations-vis-1",
+      "route": "/tools/glossary/foundations/",
+      "type": "svg",
+      "selector": "figure.gr-hero-figure.gr-hero-index",
+      "caption": "One term, its meaning, its boundaries—and the ideas connected to it.",
+      "domHash": "8b6767c91c107a36",
+      "hasStepControls": false
+    }
+  ]
+}

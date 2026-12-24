@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-scalping-vs-swing-position",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/scalping-vs-swing-position/",
+  "title": "Intraday Scalping vs. Swing & Position Trading",
+  "contentHash": "a708c70f4538d22cf2ffa0a9db4cfa33373489c80b7b541e87a091723cbbf242",
+  "learnedAt": "2026-12-24T12:57:31.950Z",
+  "rawTextLength": 4557,
+  "headings": [
+    "Intraday Scalping vs. Swing & Position Trading",
+    "Key Operational Distinction",
+    "Step 4-Stage IRL ↔ ERL Liquidity Loop",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "ref-tools-compare-scalping-vs-swing-position-intraday-scalping-v",
+      "term": "Intraday Scalping vs. Swing & Position Trading",
+      "summary": "Practice Lab · Microstructure Reference · 40 ICT Pairings\n\nIntraday Scalping vs. Swing & Position Trading\n\nPinpoint the exact structural line between setups that look alike on the surface-body close vs.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/scalping-vs-swing-position/",
+          "heading": "Intraday Scalping vs. Swing & Position Trading",
+          "quote": "Practice Lab · Microstructure Reference · 40 ICT Pairings\n\nIntraday Scalping vs. Swing & Position Trading\n\nPinpoint the exact structural line between setups that look alike on the surface-body close vs.",
+          "capturedAt": "2026-12-24T12:57:31.950Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/scalping-vs-swing-position/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Step 4-Stage IRL ↔ ERL Liquidity Loop",
+      "domHash": "1b7e6ef0890b286a",
+      "hasStepControls": false
+    }
+  ]
+}

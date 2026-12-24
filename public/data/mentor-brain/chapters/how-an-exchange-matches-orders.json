@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-02-how-an-exchange-matches-orders",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/how-an-exchange-matches-orders/",
+  "title": "Order Matching: How Exchanges Execute Trades",
+  "contentHash": "e1d398be92c116fa44f9b1436fb6bbc9cc12070aedaf0c1b283266b346b9bbde",
+  "learnedAt": "2026-12-24T12:57:08.486Z",
+  "rawTextLength": 12099,
+  "headings": [
+    "Order Matching: How Exchanges Execute Trades",
+    "Key Takeaways",
+    "1. The Two Fundamental Matching Engine Rules: FIFO vs. Pro-Rata",
+    "2. Maker vs. Taker Economics & Exchange Incentives",
+    "3. 3D Matching Engine Queue & Allocation Visualizer",
+    "4. Visualizing Order Matching & Queue Priority",
+    "5. Animated Sequence: From Order Submission to Partial Fill",
+    "6. Interactive FIFO vs. Pro-Rata & Fee Calculator",
+    "7. Institutional Absorption and Cumulative Volume Delta (CVD)",
+    "8. 6-Point Order Execution & Queue Checklist",
+    "9. Frequently Asked Questions (FAQ)",
+    "Why did my limit order not fill even when price touched my level?+",
+    "What is the main difference between FIFO and Pro-Rata matching?+",
+    "Does increasing my limit order size keep my place in line?+",
+    "Do all makers get paid rebates on every exchange?+",
+    "Can Cumulative Volume Delta (CVD) prove an institution is absorbing orders?+",
+    "Is spot Forex volume the same as CME Futures exchange volume?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Order Matching",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "chapter-02-how-an-exchange-matches-orders-takeaway-1",
+      "term": "Key Takeaway 1",
+      "summary": "An exchange matching engine pairs resting limit orders (liquidity suppliers) with incoming marketable orders (liquidity takers) using strict allocation rules-most commonly Price-Time Priority (FIFO) or Pro-Rata-meaning queue position, order amendments, fee models, and volume delta dictate who gets filled and at what price.",
+      "rules": [
+        "An exchange matching engine pairs resting limit orders (liquidity suppliers) with incoming marketable orders (liquidity takers) using strict allocation rules-most commonly Price-Time Priority (FIFO) or Pro-Rata-meaning queue position, order amendments, fee models, and volume delta dictate who gets filled and at what price."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/how-an-exchange-matches-orders/",
+          "heading": "Key Takeaways",
+          "quote": "An exchange matching engine pairs resting limit orders (liquidity suppliers) with incoming marketable orders (liquidity takers) using strict allocation rules-most commonly Price-Time Priority (FIFO) or Pro-Rata-meaning queue position, order amendments, fee models, and volume delta dictate who gets filled and at what price.",
+          "capturedAt": "2026-12-24T12:57:08.486Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-02-how-an-exchange-matches-orders-takeaway-2",
+      "term": "Key Takeaway 2",
+      "summary": "The Two Fundamental Matching Engine Rules: FIFO vs. Pro-Rata",
+      "rules": [
+        "The Two Fundamental Matching Engine Rules: FIFO vs. Pro-Rata"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/how-an-exchange-matches-orders/",
+          "heading": "Key Takeaways",
+          "quote": "The Two Fundamental Matching Engine Rules: FIFO vs. Pro-Rata",
+          "capturedAt": "2026-12-24T12:57:08.486Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-02-how-an-exchange-matches-orders-takeaway-3",
+      "term": "Key Takeaway 3",
+      "summary": "Maker vs. Taker Economics & Exchange Incentives",
+      "rules": [
+        "Maker vs. Taker Economics & Exchange Incentives"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/how-an-exchange-matches-orders/",
+          "heading": "Key Takeaways",
+          "quote": "Maker vs. Taker Economics & Exchange Incentives",
+          "capturedAt": "2026-12-24T12:57:08.486Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-02-how-an-exchange-matches-orders-takeaway-4",
+      "term": "Key Takeaway 4",
+      "summary": "3D Matching Engine Queue & Allocation Visualizer",
+      "rules": [
+        "3D Matching Engine Queue & Allocation Visualizer"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/how-an-exchange-matches-orders/",
+          "heading": "Key Takeaways",
+          "quote": "3D Matching Engine Queue & Allocation Visualizer",
+          "capturedAt": "2026-12-24T12:57:08.486Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-02-how-an-exchange-matches-orders-takeaway-5",
+      "term": "Key Takeaway 5",
+      "summary": "Visualizing Order Matching & Queue Priority",
+      "rules": [
+        "Visualizing Order Matching & Queue Priority"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/how-an-exchange-matches-orders/",
+          "heading": "Key Takeaways",
+          "quote": "Visualizing Order Matching & Queue Priority",
+          "capturedAt": "2026-12-24T12:57:08.486Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-om-figure-hero",
+      "route": "/learn/how-an-exchange-matches-orders/",
+      "type": "svg",
+      "selector": "figure[data-om-figure=\"hero\"]",
+      "caption": "Every trade requires one passive Maker (resting limit) and one active Taker (marketable order) paired by the engine.",
+      "domHash": "099f8872d6524ee8",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Every trade requires one passive Maker (resting limit) and one active Taker (marketable order) paired by the engine. on \"Order Matching: How Exchanges Execute Trades\". Every trade requires one passive Maker (resting limit) and one active Taker (marketable order) paired by the engine.",
+        "keyElements": [
+          "Resting Limit Orders",
+          "Bid 100.00: A(20) → B(80)",
+          "Supplies passive liquidity",
+          "Maker Side",
+          "Matching Engine",
+          "1. Best Price First",
+          "2. FIFO or Pro-Rata",
+          "Deterministic Rules"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-24T12:57:56.420Z"
+      }
+    },
+    {
+      "elementId": "data-om-figure-fees",
+      "route": "/learn/how-an-exchange-matches-orders/",
+      "type": "svg",
+      "selector": "figure[data-om-figure=\"fees\"]",
+      "domHash": "c6fedc92cc6a2bbb",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-om-figure-fees on \"Order Matching: How Exchanges Execute Trades\".",
+        "keyElements": [
+          "Standard Maker–Taker",
+          "Maker: +Rebate / Lower Fee",
+          "Taker: Pays Removal Fee",
+          "Incentivizes deep resting quotes",
+          "Inverted (Taker–Maker)",
+          "Maker: Pays Fee to Post",
+          "Taker: Receives Rebate",
+          "Attracts aggressive marketable flow"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-24T12:57:56.529Z"
+      }
+    },
+    {
+      "elementId": "data-om-figure-scene",
+      "route": "/learn/how-an-exchange-matches-orders/",
+      "type": "interactive",
+      "selector": "figure[data-om-figure=\"scene\"]",
+      "caption": "Incoming marketable sell order (crimson) consumes resting limit orders competing by arrival time (FIFO), size weight (Pro-Rata), or queue-reset rules.",
+      "domHash": "9ed8a90350840b2e",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Incoming marketable sell order (crimson) consumes resting limit orders competing by arrival time (FIFO), size weight (Pro-Rata), or queue-reset rules. on \"Order Matching: How Exchanges Execute Trades\". Incoming marketable sell order (crimson) consumes resting limit orders competing by arrival time (FIFO), size weight (Pro-Rata), or queue-reset rules. Includes interactive step/playback controls.",
+        "keyElements": [
+          "FIFO Queue (Price-Time Priority)",
+          "Incoming 60-lot market sell fills earliest timestamp first",
+          "1 / 4 · Resting Book",
+          "Incoming Taker",
+          "SELL 60 LOTS",
+          "Market Order",
+          "Crosses spread to Bid 100.00",
+          "Bid 100.00 Resting Queue"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-24T12:57:57.724Z"
+      }
+    },
+    {
+      "elementId": "data-om-figure-algo",
+      "route": "/learn/how-an-exchange-matches-orders/",
+      "type": "svg",
+      "selector": "figure[data-om-figure=\"algo\"]",
+      "caption": "With 100 resting lots (A=20, B=80) and a 60-lot market sell, FIFO rewards arrival speed while Pro-Rata rewards resting size.",
+      "domHash": "4861e2a61f01da3d",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-om-figure-comics",
+      "route": "/learn/how-an-exchange-matches-orders/",
+      "type": "svg",
+      "selector": "figure[data-om-figure=\"comics\"]",
+      "domHash": "ed011ec1cf662852",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-om-figure-sequence",
+      "route": "/learn/how-an-exchange-matches-orders/",
+      "type": "interactive",
+      "selector": "figure[data-om-figure=\"sequence\"]",
+      "domHash": "3c0d21517cd8bec2",
+      "hasStepControls": true
+    },
+    {
+      "elementId": "data-om-figure-calculator",
+      "route": "/learn/how-an-exchange-matches-orders/",
+      "type": "svg",
+      "selector": "figure[data-om-figure=\"calculator\"]",
+      "domHash": "dbb3780fa1f09af5",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-om-figure-cvd",
+      "route": "/learn/how-an-exchange-matches-orders/",
+      "type": "svg",
+      "selector": "figure[data-om-figure=\"cvd\"]",
+      "domHash": "063fbbc1ff1aba6b",
+      "hasStepControls": false
+    },
+    {
+      "elementId": "data-om-figure-checklist",
+      "route": "/learn/how-an-exchange-matches-orders/",
+      "type": "svg",
+      "selector": "figure[data-om-figure=\"checklist\"]",
+      "domHash": "fc4d313bd07c6694",
+      "hasStepControls": false
+    }
+  ]
+}

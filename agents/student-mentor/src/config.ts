@@ -1,0 +1,195 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { AgentConfig, AgentMode, CrawlScope, Locale } from './types.ts';
+
+export const CHAPTER_READ_BUTTON_SELECTOR = '.mentorship-read-action button.rr-primary';
+export const COMPLETED_CHAPTERS_STORAGE_KEY = 'ict_academy_completed_chapters';
+export const VISUAL_INVENTORY_SELECTOR =
+  'main .rr-chapter-body figure, main .rr-chapter-body svg[role="img"]:not([aria-hidden="true"]), main .rr-chapter-body canvas, main .rr-chapter-body [data-scene-ready]';
+
+const VALID_SCOPES: readonly CrawlScope[] = [
+  'curriculum',
+  'reference',
+  'visuals',
+  'kg',
+  'delivery',
+  'chartlab',
+  'backtest',
+  'journal',
+  'exams',
+  'all',
+];
+
+function formatDefaultRunId(date = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const y = date.getUTCFullYear();
+  const m = pad(date.getUTCMonth() + 1);
+  const d = pad(date.getUTCDate());
+  const hh = pad(date.getUTCHours());
+  const mm = pad(date.getUTCMinutes());
+  const ss = pad(date.getUTCSeconds());
+  return `run-${y}${m}${d}-${hh}${mm}${ss}`;
+}
+
+function normalizeTargetUrl(raw: string): string {
+  const trimmed = raw.trim().replace(/\/+$/, '');
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    throw new Error(`Invalid --target URL: "${raw}"`);
+  }
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    throw new Error(`Unsupported --target protocol "${parsed.protocol}"; expected http: or https:`);
+  }
+  return trimmed;
+}
+
+export function parseAgentConfig(argv: string[] = process.argv.slice(2)): AgentConfig {
+  let targetUrl = 'http://localhost:3000';
+  let mode: AgentMode = 'deterministic';
+  let locale: Locale = 'en';
+  let runId = '';
+  let resume = false;
+  let incremental = false;
+  let only: CrawlScope = 'all';
+  let chapter: string | undefined;
+  let limit: number | undefined;
+  let headed = false;
+  let failOnCritical = false;
+
+  const takeValue = (flag: string, inline: string | undefined, i: number): [string, number] => {
+    if (inline !== undefined) {
+      if (!inline.length) throw new Error(`Flag ${flag} requires a non-empty value.`);
+      return [inline, i];
+    }
+    const next = argv[i + 1];
+    if (next === undefined || next.startsWith('--')) {
+      throw new Error(`Flag ${flag} requires a value.`);
+    }
+    return [next, i + 1];
+  };
+
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (!arg.startsWith('--')) {
+      throw new Error(`Unexpected positional argument: "${arg}"`);
+    }
+    const eqIdx = arg.indexOf('=');
+    const flag = eqIdx >= 0 ? arg.slice(0, eqIdx) : arg;
+    const inlineVal = eqIdx >= 0 ? arg.slice(eqIdx + 1) : undefined;
+
+    switch (flag) {
+      case '--target': {
+        const [val, nextI] = takeValue(flag, inlineVal, i);
+        targetUrl = normalizeTargetUrl(val);
+        i = nextI;
+        break;
+      }
+      case '--mode': {
+        const [val, nextI] = takeValue(flag, inlineVal, i);
+        if (val !== 'deterministic' && val !== 'gemini') {
+          throw new Error(`Invalid --mode "${val}". Expected "deterministic" or "gemini".`);
+        }
+        mode = val;
+        i = nextI;
+        break;
+      }
+      case '--locale': {
+        const [val, nextI] = takeValue(flag, inlineVal, i);
+        if (val !== 'en' && val !== 'ur') {
+          throw new Error(`Invalid --locale "${val}". Expected "en" or "ur".`);
+        }
+        locale = val;
+        i = nextI;
+        break;
+      }
+      case '--run-id': {
+        const [val, nextI] = takeValue(flag, inlineVal, i);
+        if (!/^[a-zA-Z0-9._-]+$/.test(val)) {
+          throw new Error(`Invalid --run-id "${val}". Use alphanumeric, dot, underscore, or hyphen characters.`);
+        }
+        runId = val;
+        i = nextI;
+        break;
+      }
+      case '--resume':
+        if (inlineVal !== undefined) throw new Error(`Flag --resume does not take a value.`);
+        resume = true;
+        break;
+      case '--incremental':
+        if (inlineVal !== undefined) throw new Error(`Flag --incremental does not take a value.`);
+        incremental = true;
+        break;
+      case '--only': {
+        const [val, nextI] = takeValue(flag, inlineVal, i);
+        if (!VALID_SCOPES.includes(val as CrawlScope)) {
+          throw new Error(`Invalid --only "${val}". Expected one of: ${VALID_SCOPES.join(', ')}.`);
+        }
+        only = val as CrawlScope;
+        i = nextI;
+        break;
+      }
+      case '--chapter': {
+        const [val, nextI] = takeValue(flag, inlineVal, i);
+        chapter = val.trim();
+        i = nextI;
+        break;
+      }
+      case '--limit': {
+        const [val, nextI] = takeValue(flag, inlineVal, i);
+        const parsed = Number(val);
+        if (!Number.isInteger(parsed) || parsed <= 0) {
+          throw new Error(`Invalid --limit "${val}". Expected a positive integer.`);
+        }
+        limit = parsed;
+        i = nextI;
+        break;
+      }
+      case '--headed':
+        if (inlineVal !== undefined) throw new Error(`Flag --headed does not take a value.`);
+        headed = true;
+        break;
+      case '--fail-on-critical':
+        if (inlineVal !== undefined) throw new Error(`Flag --fail-on-critical does not take a value.`);
+        failOnCritical = true;
+        break;
+      default:
+        throw new Error(`Unknown CLI flag: "${flag}"`);
+    }
+  }
+
+  if (resume && !runId) {
+    throw new Error('--resume requires --run-id=<id> so the prior run directory can be located.');
+  }
+
+  const resolvedRunId = runId || formatDefaultRunId();
+  const agentRoot = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
+  const runsDir = path.join(agentRoot, 'runs');
+  const runDir = path.join(runsDir, resolvedRunId);
+
+  return {
+    targetUrl,
+    mode,
+    locale,
+    runId: resolvedRunId,
+    resume,
+    incremental,
+    only,
+    chapter,
+    limit,
+    headed,
+    failOnCritical,
+    agentRoot,
+    runsDir,
+    runDir,
+    checkpointPath: path.join(runDir, 'checkpoint.json'),
+    storageStatePath: path.join(runDir, 'storageState.json'),
+    localStorageDumpPath: path.join(runDir, 'localStorage.json'),
+    screenshotsDir: path.join(runDir, 'screenshots'),
+    visualsDir: path.join(runDir, 'visuals'),
+    visitedCorpusPath: path.join(runDir, 'visited-corpus.json'),
+    findingsPath: path.join(runDir, 'findings.json'),
+    brainDir: path.join(agentRoot, 'mentor-brain'),
+  };
+}

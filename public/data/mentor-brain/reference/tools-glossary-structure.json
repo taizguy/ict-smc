@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-structure",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/structure/",
+  "title": "Market structure",
+  "contentHash": "c80c2a50cc811a6dbb778f20fb0dd5d5784fa8b4609fce2aab3a011b745318c9",
+  "learnedAt": "2026-12-24T12:57:36.928Z",
+  "rawTextLength": 1953,
+  "headings": [
+    "Market structure",
+    "Find your next concept",
+    "Order book & liquidity",
+    "Buy-side liquidity",
+    "Sell-side liquidity",
+    "BOS, MSS & CHoCH",
+    "Displacement",
+    "Fair value gap",
+    "Consequent encroachment",
+    "Order block",
+    "Breaker block",
+    "Inverse fair value gap",
+    "ICT 2022 model",
+    "Silver Bullet",
+    "Power of Three",
+    "Sessions & killzones",
+    "SMT divergence",
+    "Daily bias",
+    "Gold Legacy model",
+    "Inducement & external liquidity",
+    "ICT opening range (09:30-10:00)",
+    "Propulsion & reclaimed blocks",
+    "Interest rate triad",
+    "IPDA lookbacks & quarterly shifts",
+    "Low & high resistance runs",
+    "Pricing Levels (00, 20, 50, 80)",
+    "Multi-asset trade framework",
+    "Vision to execution",
+    "Market Alchemy & ATH",
+    "NDOG & NWOG",
+    "Changing state of delivery",
+    "Intraday macro windows",
+    "Event calendars & resistance",
+    "Venom model",
+    "Reaper FVG",
+    "Suspension block",
+    "RDRB",
+    "Candle range theory",
+    "Sick Sister",
+    "Double purge",
+    "Hangman PD array",
+    "Enigma FVG",
+    "CISD vs MSS"
+  ],
+  "concepts": [
+    {
+      "id": "ref-tools-glossary-structure-find-your-next-concept",
+      "term": "Market structure",
+      "summary": "Find your next concept\n\n3 concepts\n\nGrid\nList\nAll concepts\n41\nMarket Foundations & Microstructure\n2\nLiquidity Pools & Stop Runs\n6\nMarket Structure & Delivery Shift\n3\nImbalances & Fair Value Gaps\n8\nOrder Blocks & Mitigation Breakers\n5\nTime, Macros & Session Killzones\n5\nInstitutional Trade Models & Setups\n12\nBOS, MSS & CHoCH\n\nBOS confirms trend continuation with the active trend, CHoCH marks the first counter-trend warning break, and MSS marks a counter-trend shift commonly paired with a prior liquidity sweep, displacement, and an FVG. No label alone confirms a lasting reversal.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/structure/",
+          "heading": "Find your next concept",
+          "quote": "Find your next concept\n\n3 concepts\n\nGrid\nList\nAll concepts\n41\nMarket Foundations & Microstructure\n2\nLiquidity Pools & Stop Runs\n6\nMarket Structure & Delivery Shift\n3\nImbalances & Fair Value Gaps\n8\nOrder Blocks & Mitigation Breakers\n5\nTime, Macros & Session Killzones\n5\nInstitutional Trade Models & Setups\n12\nBOS, MSS & CHoCH\n\nBOS confirms trend continuation with the active trend, CHoCH marks the first counter-trend warning break, and MSS marks a counter-trend shift commonly paired with a prior liquidity sweep, displacement, and an FVG. No label alone confirms a lasting reversal.",
+          "capturedAt": "2026-12-24T12:57:36.928Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-structure-vis-1",
+      "route": "/tools/glossary/structure/",
+      "type": "svg",
+      "selector": "figure.gr-hero-figure.gr-hero-index",
+      "caption": "One term, its meaning, its boundaries—and the ideas connected to it.",
+      "domHash": "8b6767c91c107a36",
+      "hasStepControls": false
+    }
+  ]
+}

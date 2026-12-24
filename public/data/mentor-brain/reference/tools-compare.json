@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/",
+  "title": "ICT & Smart Money Concept Comparison Matrix",
+  "contentHash": "374eafc259ff0ec65d5666b0a63ab4268d9fdf83b72472d1366c151eef3010c4",
+  "learnedAt": "2026-12-24T12:57:30.893Z",
+  "rawTextLength": 5185,
+  "headings": [
+    "ICT & Smart Money Concept Comparison Matrix",
+    "Fair Value Gap (FVG) vs. Inverse Fair Value Gap (IFVG)",
+    "Test the Body-Close Threshold Live",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "ref-tools-compare-ict-smart-money-concept-comparison-matrix",
+      "term": "ICT & Smart Money Concept Comparison Matrix",
+      "summary": "Practice Lab · Microstructure Reference · 40 ICT Pairings\n\nICT & Smart Money Concept Comparison Matrix\n\nPinpoint the exact structural line between setups that look alike on the surface-body close vs. wick, sweep vs.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/",
+          "heading": "ICT & Smart Money Concept Comparison Matrix",
+          "quote": "Practice Lab · Microstructure Reference · 40 ICT Pairings\n\nICT & Smart Money Concept Comparison Matrix\n\nPinpoint the exact structural line between setups that look alike on the surface-body close vs. wick, sweep vs.",
+          "capturedAt": "2026-12-24T12:57:30.893Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Test the Body-Close Threshold Live",
+      "domHash": "23ebd95a592a0daf",
+      "hasStepControls": false
+    }
+  ]
+}

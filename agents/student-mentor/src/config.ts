@@ -17,6 +17,7 @@ const VALID_SCOPES: readonly CrawlScope[] = [
   'backtest',
   'journal',
   'exams',
+  'capstone',
   'all',
 ];
 
@@ -57,6 +58,9 @@ export function parseAgentConfig(argv: string[] = process.argv.slice(2)): AgentC
   let limit: number | undefined;
   let headed = false;
   let failOnCritical = false;
+  let capstoneDays = 49;
+  let capstoneStart: string | undefined;
+  let withCapstone = false;
 
   const takeValue = (flag: string, inline: string | undefined, i: number): [string, number] => {
     if (inline !== undefined) {
@@ -154,6 +158,30 @@ export function parseAgentConfig(argv: string[] = process.argv.slice(2)): AgentC
         if (inlineVal !== undefined) throw new Error(`Flag --fail-on-critical does not take a value.`);
         failOnCritical = true;
         break;
+      case '--capstone-days': {
+        const [val, nextI] = takeValue(flag, inlineVal, i);
+        const parsed = Number(val);
+        if (!Number.isInteger(parsed) || parsed <= 0) {
+          throw new Error(`Invalid --capstone-days "${val}". Expected a positive integer.`);
+        }
+        capstoneDays = parsed;
+        i = nextI;
+        break;
+      }
+      case '--capstone-start': {
+        const [val, nextI] = takeValue(flag, inlineVal, i);
+        const trimmed = val.trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+          throw new Error(`Invalid --capstone-start "${val}". Expected YYYY-MM-DD.`);
+        }
+        capstoneStart = trimmed;
+        i = nextI;
+        break;
+      }
+      case '--with-capstone':
+        if (inlineVal !== undefined) throw new Error(`Flag --with-capstone does not take a value.`);
+        withCapstone = true;
+        break;
       default:
         throw new Error(`Unknown CLI flag: "${flag}"`);
     }
@@ -180,6 +208,9 @@ export function parseAgentConfig(argv: string[] = process.argv.slice(2)): AgentC
     limit,
     headed,
     failOnCritical,
+    capstoneDays,
+    capstoneStart,
+    withCapstone,
     agentRoot,
     runsDir,
     runDir,

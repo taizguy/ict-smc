@@ -12,6 +12,7 @@ export type CrawlScope =
   | 'backtest'
   | 'journal'
   | 'exams'
+  | 'capstone'
   | 'all';
 
 export interface VerbatimCitation {
@@ -129,6 +130,9 @@ export interface RunCheckpoint {
     labSummaries?: LabRunSummary[];
     examSummaries?: ExamRunSummary[];
   };
+  wave3?: {
+    capstoneSummary?: CapstoneRunSummary;
+  };
 }
 
 export interface AgentConfig {
@@ -143,6 +147,9 @@ export interface AgentConfig {
   limit?: number;
   headed: boolean;
   failOnCritical: boolean;
+  capstoneDays: number;
+  capstoneStart?: string;
+  withCapstone: boolean;
   agentRoot: string;
   runsDir: string;
   runDir: string;
@@ -256,15 +263,153 @@ export interface ExamRunSummary {
   attempts?: ExamQuestionAttempt[];
 }
 
-// Reserved Wave 3 extension interfaces
+// Wave 3 Prop Firm Capstone contracts
+export type PropChallengeArchetypeId =
+  | 'intraday-trailing-50k'
+  | 'eod-trailing-50k'
+  | 'static-1step-100k'
+  | 'classic-2step-100k'
+  | 'micro-consistency-25k';
+
+export type PropInstrument = 'MNQ' | 'NQ' | 'MES' | 'ES';
+export type PropDrawdownMode = 'intraday_trailing' | 'eod_trailing' | 'static';
+export type PropChallengeStatus = 'ACTIVE' | 'PHASE_2' | 'PASSED' | 'BREACHED';
+
+export interface PropScalingTier {
+  minProfitUsd: number;
+  maxContracts: number;
+}
+
 export interface PropChallengeRulebook {
+  id: PropChallengeArchetypeId;
+  name: string;
   firm: string;
   accountSizeUsd: number;
   profitTargetPct: number;
-  maxDailyLossPct: number;
+  profitTargetUsd: number;
+  phase2ProfitTargetPct?: number;
+  phase2ProfitTargetUsd?: number;
+  drawdownMode: PropDrawdownMode;
   maxTotalDrawdownPct: number;
-  minTradingDays?: number;
+  maxTotalDrawdownUsd: number;
+  trailingLockBalanceUsd?: number;
+  maxDailyLossPct: number;
+  maxDailyLossUsd: number;
+  minTradingDays: number;
+  consistencyCapPct?: number;
+  allowedInstruments: PropInstrument[];
+  maxRiskPerTradeUsd?: number;
+  scalingLadder?: PropScalingTier[];
+  mandatoryFlatMinuteEt?: number;
+  requireStopLoss: boolean;
   rules: string[];
+}
+
+export interface PropRuleEvent {
+  timestamp: string;
+  date: string;
+  type:
+    | 'ORDER_REJECTED'
+    | 'DAILY_LOCKOUT'
+    | 'FORCE_FLATTEN'
+    | 'FLOOR_LOCKED'
+    | 'PHASE_ADVANCED'
+    | 'PASSED'
+    | 'BREACHED';
+  reason: string;
+  details?: Record<string, unknown>;
+}
+
+export interface PropChallengeState {
+  rulebook: PropChallengeRulebook;
+  phase: 1 | 2;
+  status: PropChallengeStatus;
+  breachReason?: string;
+  breachedAt?: string;
+  passedAt?: string;
+  phase1CompletedAt?: string;
+  balanceUsd: number;
+  equityUsd: number;
+  highWaterMarkUsd: number;
+  drawdownFloorUsd: number;
+  remainingDrawdownUsd: number;
+  currentDate: string;
+  dailyStartBalanceUsd: number;
+  dailyRealizedPnlUsd: number;
+  dailyLockedOut: boolean;
+  dailyLockoutDate?: string;
+  tradingDays: string[];
+  dailyPnlByDate: Record<string, number>;
+  bestDaySharePct: number;
+  totalTrades: number;
+  events: PropRuleEvent[];
+}
+
+export interface CapstoneTradeRecord {
+  id: string;
+  challengeId: PropChallengeArchetypeId;
+  phase: 1 | 2;
+  date: string;
+  entryTimeEt: string;
+  exitTimeEt: string;
+  instrument: PropInstrument;
+  contracts: number;
+  direction: 'LONG' | 'SHORT';
+  playbook: string;
+  killzone: string;
+  entryPrice: number;
+  stopPrice: number;
+  targetPrice: number;
+  exitPrice: number;
+  exitReason: 'TP' | 'SL' | 'FORCE_FLAT' | 'EOD';
+  tieBreaker?: 'conservative_sl';
+  grossPnlUsd: number;
+  commissionUsd: number;
+  slippageUsd: number;
+  netPnlUsd: number;
+  rRealized: number;
+  maeR: number;
+  mfeR: number;
+  checklistScore: number;
+  checklistPassed: string[];
+  citedConcepts: string[];
+  reviewNotes: string;
+}
+
+export interface CapstoneSkippedRecord {
+  date: string;
+  challengeId: PropChallengeArchetypeId;
+  reason: string;
+  playbook?: string;
+  killzone?: string;
+}
+
+export interface MonthlyOutcomeSummary {
+  month: string;
+  tradingDays: number;
+  trades: number;
+  wins: number;
+  losses: number;
+  netPnlUsd: number;
+  netR: number;
+  maxDrawdownUsd: number;
+}
+
+export interface CapstoneRunSummary {
+  challengeId: PropChallengeArchetypeId;
+  firm: string;
+  status: PropChallengeStatus;
+  phaseReached: 1 | 2;
+  finalBalanceUsd: number;
+  netPnlUsd: number;
+  totalTrades: number;
+  skippedSetups: number;
+  winRatePct: number;
+  bestDaySharePct: number;
+  remainingDrawdownUsd: number;
+  breachReason?: string;
+  monthlySummaries: MonthlyOutcomeSummary[];
+  journalExportPath?: string;
 }
 
 export interface CapstoneJournalEntry {

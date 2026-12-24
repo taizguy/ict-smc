@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { atomicWriteJson } from './checkpoint.ts';
+import type { CapstonePhaseResult } from './phases/capstone.ts';
 import type { FinalMasteryAudit } from './phases/exams.ts';
 import type { VisualInspectorPhaseResult } from './phases/visualInspector.ts';
 import type {
@@ -10,6 +11,7 @@ import type {
   AuditSeverity,
   BrainIndex,
   BrainShard,
+  CapstoneRunSummary,
   ExamRunSummary,
   LabRunSummary,
   RunCheckpoint,
@@ -31,6 +33,10 @@ export interface Wave2ReportPayload {
   labSummaries?: LabRunSummary[];
   examSummaries?: ExamRunSummary[];
   finalMastery?: FinalMasteryAudit;
+}
+
+export interface Wave3ReportPayload {
+  capstoneResult?: CapstonePhaseResult;
 }
 
 export interface RunReportData {
@@ -61,6 +67,17 @@ export interface RunReportData {
     examSummaries: ExamRunSummary[];
     finalMastery?: FinalMasteryAudit;
   };
+  wave3?: {
+    brainHash: string;
+    startDate: string;
+    endDate: string;
+    tradingDays: number;
+    journalImportVerified: boolean;
+    importedTradeCount: number;
+    summaryMdPath: string;
+    summaryJsonPath: string;
+    challenges: CapstoneRunSummary[];
+  };
   findingsByCategory: Record<AuditCategory, AuditFinding[]>;
   findings: AuditFinding[];
   brainIndex?: BrainIndex;
@@ -73,8 +90,9 @@ export async function writeRunReports(params: {
   shards: BrainShard[];
   brainIndex?: BrainIndex;
   wave2?: Wave2ReportPayload;
+  wave3?: Wave3ReportPayload;
 }): Promise<{ reportJsonPath: string; reportMdPath: string }> {
-  const { config, checkpoint, findings, shards, brainIndex, wave2 } = params;
+  const { config, checkpoint, findings, shards, brainIndex, wave2, wave3 } = params;
   const generatedAt = new Date().toISOString();
 
   const findingsBySeverity: Record<AuditSeverity, number> = {
@@ -147,6 +165,21 @@ export async function writeRunReports(params: {
             labSummaries: wave2.labSummaries ?? [],
             examSummaries: wave2.examSummaries ?? [],
             ...(wave2.finalMastery ? { finalMastery: wave2.finalMastery } : {}),
+          },
+        }
+      : {}),
+    ...(wave3?.capstoneResult
+      ? {
+          wave3: {
+            brainHash: wave3.capstoneResult.brainHash,
+            startDate: wave3.capstoneResult.startDate,
+            endDate: wave3.capstoneResult.endDate,
+            tradingDays: wave3.capstoneResult.tradingDays,
+            journalImportVerified: wave3.capstoneResult.journalImportVerified,
+            importedTradeCount: wave3.capstoneResult.importedTradeCount,
+            summaryMdPath: wave3.capstoneResult.exportResult.summaryMdPath,
+            summaryJsonPath: wave3.capstoneResult.exportResult.summaryJsonPath,
+            challenges: wave3.capstoneResult.summaries,
           },
         }
       : {}),
@@ -225,6 +258,27 @@ export async function writeRunReports(params: {
     );
     if (fm.blockers.length > 0) {
       lines.push(`- **100% Blockers:** ${fm.blockers.join('; ')}`);
+    }
+  }
+
+  if (wave3?.capstoneResult) {
+    const cap = wave3.capstoneResult;
+    lines.push(
+      '',
+      '## Capstone 5-Prop-Firm Challenge Scoreboard',
+      '',
+      `- **Frozen Brain Hash:** \`${cap.brainHash}\``,
+      `- **Locked Window:** \`${cap.startDate}\` → \`${cap.endDate}\` (${cap.tradingDays} valid NY weekday sessions)`,
+      `- **Live \`/tools/journal/\` Import Verified:** ${cap.journalImportVerified ? 'YES' : 'NO'} (${cap.importedTradeCount} trades imported)`,
+      `- **Full Capstone Report:** \`${cap.exportResult.summaryMdPath}\``,
+      '',
+      '| Challenge | Status | Phase | Net USD | Trades | Skipped | Win Rate | Best Day % | Remaining DD | Breach Reason |',
+      '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |',
+    );
+    for (const c of cap.summaries) {
+      lines.push(
+        `| ${c.firm} | **${c.status}** | P${c.phaseReached} | $${c.netPnlUsd.toFixed(2)} | ${c.totalTrades} | ${c.skippedSetups} | ${c.winRatePct.toFixed(1)}% | ${c.bestDaySharePct.toFixed(1)}% | $${c.remainingDrawdownUsd.toFixed(2)} | ${c.breachReason ?? '—'} |`,
+      );
     }
   }
 

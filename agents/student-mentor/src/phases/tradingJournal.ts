@@ -66,38 +66,35 @@ export async function runTradingJournalPhase(params: {
   const submitBtn = session.page.locator('.jrn-drawer-foot button[type="submit"].jrn-cta').first();
   await submitBtn.waitFor({ state: 'visible', timeout: 5000 });
 
-  const drawer = session.page.locator('.jrn-drawer-foot').locator('..');
-  await drawer.locator('input').nth(0).fill('MNQ');
+  const form = session.page.locator('.jrn-drawer-foot').locator('xpath=ancestor::form');
+  await form.locator('input[name="asset"]').fill('MNQ');
+  await form.locator('input[name="time"]').fill('09:45');
+  await form.locator('input[name="r"]').fill('2.5');
+  await form.locator('input[name="pnl"]').fill('250');
 
-  // Fill required time (HH:MM) and signed R-multiple (>0 for WIN)
   const fieldUpdates = await session.page.evaluate(() => {
     const formEl = document.querySelector('.jrn-drawer-foot')?.closest('form');
     if (!formEl) return { ok: false, hasAsset: false, hasTime: false, hasR: false };
-    const labels = Array.from(formEl.querySelectorAll('label'));
-    const hasAsset = labels.some((l) => /Asset|Symbol/i.test(l.textContent || '') && Boolean(l.querySelector('input, select')));
-    const hasTime = labels.some((l) => /Time/i.test(l.textContent || '') && Boolean(l.querySelector('input, select')));
-    const hasR = labels.some((l) => /Realized R|R-Multiple/i.test(l.textContent || '') && Boolean(l.querySelector('input, select')));
-    return { ok: true, hasAsset, hasTime, hasR };
+    const hasAsset = Boolean(formEl.querySelector('input[name="asset"]'));
+    const hasTime = Boolean(formEl.querySelector('input[name="time"]'));
+    const hasR = Boolean(formEl.querySelector('input[name="r"]'));
+    return { ok: hasAsset && hasTime && hasR, hasAsset, hasTime, hasR };
   });
-
-  // Use Playwright fill on specific inputs inside the drawer form
-  const form = session.page.locator('.jrn-drawer-foot').locator('xpath=ancestor::form');
-  const timeInput = form.locator('input[type="time"], label:has-text("Time") input').first();
-  if ((await timeInput.count()) > 0) {
-    await timeInput.fill('09:45');
-  }
-  const rInput = form.locator('label:has-text("R") input[type="number"], label:has-text("R-Multiple") input').first();
-  if ((await rInput.count()) > 0) {
-    await rInput.fill('2.5');
-  }
-  const pnlInput = form.locator('label:has-text("P&L") input, label:has-text("USD") input').first();
-  if ((await pnlInput.count()) > 0) {
-    await pnlInput.fill('250');
-  }
 
   if (!(await submitBtn.isDisabled().catch(() => true))) {
     await submitBtn.click({ timeout: 4000 });
-    await session.page.waitForTimeout(300);
+    try {
+      await session.page.locator('.jrn-drawer-backdrop').waitFor({ state: 'hidden', timeout: 5000 });
+    } catch {
+      session.findings.push(
+        makeFinding(
+          'high',
+          'ui_bug',
+          route,
+          'Trade logger drawer (.jrn-drawer-backdrop) remained visible after clicking Save Execution',
+        ),
+      );
+    }
   }
 
   // Check for "1 trades" singular/plural typo

@@ -14,6 +14,7 @@ import {
 import { parseAgentConfig } from './config.ts';
 import { CorpusStore } from './corpusStore.ts';
 import { runBacktestLabPhase } from './phases/backtestLab.ts';
+import { runCapstonePhase, type CapstonePhaseResult } from './phases/capstone.ts';
 import { runChartLabPhase } from './phases/chartLab.ts';
 import {
   EXPECTED_CURRICULUM_CHAPTER_COUNT,
@@ -53,6 +54,7 @@ async function main(): Promise<void> {
   const labSummaries: LabRunSummary[] = [];
   let examSummaries: ExamRunSummary[] = [];
   let finalMastery: FinalMasteryAudit | undefined;
+  let capstoneResult: CapstonePhaseResult | undefined;
 
   const shouldRun = (scope: typeof config.only) => config.only === 'all' || config.only === scope;
 
@@ -168,6 +170,29 @@ async function main(): Promise<void> {
       }
     }
 
+    if (config.only === 'capstone' || (config.only === 'all' && config.withCapstone)) {
+      try {
+        capstoneResult = await runCapstonePhase({
+          session,
+          config,
+          checkpoint,
+          corpus,
+        });
+      } catch (err) {
+        const shot = await session.captureFailureScreenshot('capstone-phase-error').catch(() => undefined);
+        session.findings.push({
+          id: crypto.randomUUID(),
+          severity: 'critical',
+          category: 'ui_bug',
+          route: '/tools/journal/',
+          message: `Capstone phase failed: ${(err as Error).message}`,
+          details: { stack: (err as Error).stack },
+          ...(shot ? { screenshotPath: shot } : {}),
+          timestamp: new Date().toISOString(),
+        });
+      }
+    }
+
     await corpus.save(config.visitedCorpusPath);
     await session.persistState();
   } finally {
@@ -201,6 +226,7 @@ async function main(): Promise<void> {
       examSummaries,
       finalMastery,
     },
+    ...(capstoneResult ? { wave3: { capstoneResult } } : {}),
   });
 
   const criticalCount = session.findings.filter((f) => f.severity === 'critical').length;
@@ -217,6 +243,13 @@ async function main(): Promise<void> {
         labsCompleted: labSummaries.length,
         examsAttempted: examSummaries.length,
         finalMasteryPercent: finalMastery?.displayedOverallPercent ?? null,
+        ...(capstoneResult
+          ? {
+              capstoneChallenges: capstoneResult.summaries.length,
+              capstoneJournalVerified: capstoneResult.journalImportVerified,
+              capstoneSummaryMdPath: capstoneResult.exportResult.summaryMdPath,
+            }
+          : {}),
         findings: session.findings.length,
         criticalFindings: criticalCount,
         reportMdPath,

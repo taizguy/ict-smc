@@ -13,6 +13,7 @@ export type CrawlScope =
   | 'journal'
   | 'exams'
   | 'capstone'
+  | 'mentor'
   | 'all';
 
 export interface VerbatimCitation {

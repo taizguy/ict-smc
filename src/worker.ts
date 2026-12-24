@@ -17,6 +17,226 @@ interface R2BucketLike {
 interface Env {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
   MARKET_DATA?: R2BucketLike;
+  GEMINI_API_KEY?: string;
+  MENTOR_DAILY_LIMIT?: string;
+}
+
+const MENTOR_WINDOW_MS = 86_400_000;
+const mentorIpHits = new Map<string, number[]>();
+
+function jsonResponse(payload: unknown, status = 200, extraHeaders?: Record<string, string>): Response {
+  const headers = new Headers({
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+  });
+  if (extraHeaders) {
+    for (const [k, v] of Object.entries(extraHeaders)) headers.set(k, v);
+  }
+  applySecurityHeaders(headers, false);
+  return new Response(JSON.stringify(payload), { status, headers });
+}
+
+function checkMentorRateLimit(ip: string, dailyLimitRaw?: string): boolean {
+  const parsed = Number(dailyLimitRaw);
+  const limit = Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 15;
+  const now = Date.now();
+  const cutoff = now - MENTOR_WINDOW_MS;
+
+  if (mentorIpHits.size > 500) {
+    for (const [key, stamps] of mentorIpHits.entries()) {
+      const fresh = stamps.filter((ts) => ts > cutoff);
+      if (fresh.length === 0) mentorIpHits.delete(key);
+      else mentorIpHits.set(key, fresh);
+    }
+  }
+
+  const recent = (mentorIpHits.get(ip) || []).filter((ts) => ts > cutoff);
+  if (recent.length >= limit) {
+    mentorIpHits.set(ip, recent);
+    return false;
+  }
+  recent.push(now);
+  mentorIpHits.set(ip, recent);
+  return true;
+}
+
+interface MentorSnippetInput {
+  title?: string;
+  route?: string;
+  snippet?: string;
+  quote?: string;
+  heading?: string;
+}
+
+async function handleMentorApi(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') {
+    return jsonResponse({ error: 'POST required' }, 400, { Allow: 'POST' });
+  }
+
+  let body: {
+    question?: unknown;
+    context?: {
+      route?: unknown;
+      locale?: unknown;
+      pageKind?: unknown;
+      pageTitle?: unknown;
+      examLocked?: unknown;
+      socraticOnly?: unknown;
+      blindModeActive?: unknown;
+    };
+    contextChunks?: unknown;
+    snippets?: unknown;
+    history?: unknown;
+  };
+  try {
+    body = (await request.json()) as typeof body;
+  } catch {
+    return jsonResponse({ error: 'Invalid JSON payload' }, 400);
+  }
+
+  if (!body || typeof body.question !== 'string') {
+    return jsonResponse({ error: 'Invalid request payload' }, 400);
+  }
+  const question = body.question.trim();
+  if (!question || question.length > 400) {
+    return jsonResponse({ error: 'Question must be between 1 and 400 characters' }, 400);
+  }
+
+  const rawChunks = Array.isArray(body.contextChunks)
+    ? body.contextChunks
+    : Array.isArray(body.snippets)
+      ? body.snippets
+      : [];
+  const serializedChunks = JSON.stringify(rawChunks);
+  if (serializedChunks.length > 6000) {
+    return jsonResponse({ error: 'Context payload exceeds 6000 characters' }, 400);
+  }
+
+  if (body.context?.examLocked === true) {
+    return jsonResponse({ fallback: true, reason: 'exam_locked' });
+  }
+
+  const apiKey = env.GEMINI_API_KEY?.trim();
+  if (!apiKey) {
+    return jsonResponse({ fallback: true, reason: 'static_only' });
+  }
+
+  const clientIp =
+    request.headers.get('CF-Connecting-IP') ||
+    request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
+    'unknown';
+  if (!checkMentorRateLimit(clientIp, env.MENTOR_DAILY_LIMIT)) {
+    return jsonResponse({ fallback: true, reason: 'rate_limited' });
+  }
+
+  const locale = body.context?.locale === 'ur' ? 'ur' : 'en';
+  const socraticOnly = body.context?.socraticOnly === true;
+  const blindModeActive = body.context?.blindModeActive === true;
+  const pageRoute = typeof body.context?.route === 'string' ? body.context.route : '/';
+  const pageTitle = typeof body.context?.pageTitle === 'string' ? body.context.pageTitle : 'LearnSMC';
+
+  const sanitizedSnippets: MentorSnippetInput[] = rawChunks.slice(0, 6).map((item) => {
+    const s = (item && typeof item === 'object' ? item : {}) as MentorSnippetInput;
+    return {
+      title: typeof s.title === 'string' ? s.title.slice(0, 140) : '',
+      route: typeof s.route === 'string' ? s.route.slice(0, 180) : '',
+      heading: typeof s.heading === 'string' ? s.heading.slice(0, 140) : '',
+      snippet: typeof s.snippet === 'string' ? s.snippet.slice(0, 500) : '',
+      quote: typeof s.quote === 'string' ? s.quote.slice(0, 300) : '',
+    };
+  });
+
+  const systemRules = [
+    'You are the LearnSMC Educational Study Mentor.',
+    'Answer ONLY using the provided LearnSMC curriculum and visual context chunks below.',
+    'Cite the exact LearnSMC chapter/page title and route in every answer.',
+    'Strictly refuse live trade signals, buy/sell calls, price predictions, or personalized financial advice.',
+    socraticOnly
+      ? 'CHART LAB SOCRATIC MODE: Guide strictly with chapter rules and Socratic questions. Never spoil No Trade traps or exact bar/price coordinates.'
+      : '',
+    blindModeActive
+      ? 'BACKTEST BLIND MODE: Never mention dates, years, ticker symbols, or future bars.'
+      : '',
+    locale === 'ur'
+      ? 'Reply in natural, clear Urdu, keeping standard ICT/SMC acronyms (FVG, OB, BOS, MSS, OTE, SMT) in English.'
+      : 'Reply in clear, concise English.',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const historyLines = Array.isArray(body.history)
+    ? body.history
+        .slice(-4)
+        .map((h) => {
+          const item = (h && typeof h === 'object' ? h : {}) as { role?: unknown; text?: unknown };
+          const role = item.role === 'assistant' ? 'Mentor' : 'Student';
+          const text = typeof item.text === 'string' ? item.text.slice(0, 300) : '';
+          return text ? `${role}: ${text}` : '';
+        })
+        .filter(Boolean)
+        .join('\n')
+    : '';
+
+  const userPrompt = [
+    `Current page: ${pageTitle} (${pageRoute})`,
+    `Context chunks:\n${JSON.stringify(sanitizedSnippets)}`,
+    historyLines ? `Recent turns:\n${historyLines}` : '',
+    `Question: ${question}`,
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+
+  try {
+    const upstream = await fetch(
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey,
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemRules }] },
+          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+          generationConfig: {
+            temperature: 0.2,
+            maxOutputTokens: 512,
+          },
+        }),
+      },
+    );
+
+    if (!upstream.ok) {
+      return jsonResponse({ fallback: true, reason: 'upstream_unavailable' });
+    }
+
+    const data = (await upstream.json()) as {
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    };
+    const answer =
+      data.candidates?.[0]?.content?.parts
+        ?.map((p) => p.text || '')
+        .join('')
+        .trim() || '';
+
+    if (!answer) {
+      return jsonResponse({ fallback: true, reason: 'upstream_unavailable' });
+    }
+
+    const citations = sanitizedSnippets
+      .filter((s) => s.route && s.title)
+      .slice(0, 3)
+      .map((s) => ({
+        route: s.route as string,
+        title: s.title as string,
+        quote: s.quote || s.snippet || '',
+        heading: s.heading || undefined,
+      }));
+
+    return jsonResponse({ ok: true, fallback: false, answer, citations });
+  } catch {
+    return jsonResponse({ fallback: true, reason: 'upstream_unavailable' });
+  }
 }
 
 const SECURITY_CSP =
@@ -62,6 +282,9 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     try {
       const url = new URL(request.url);
+      if (url.pathname === '/api/mentor' || url.pathname === '/api/mentor/') {
+        return handleMentorApi(request, env);
+      }
       const needsHostRedirect = url.hostname === 'www.learnsmc.xyz' || (url.hostname === 'learnsmc.xyz' && url.protocol !== 'https:');
       if (needsHostRedirect) {
         url.hostname = 'learnsmc.xyz';

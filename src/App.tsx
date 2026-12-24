@@ -11,6 +11,7 @@ import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { AdsenseLoader } from './components/AdsenseLoader';
 import { AnalyticsLoader } from './components/AnalyticsLoader';
 import { Header, MainTabType } from './components/Header';
+import { MentorLauncher } from './components/mentor/MentorLauncher';
 
 import {
   type TradingToolId,
@@ -676,6 +677,7 @@ export const App: React.FC = () => {
 
       <AdsenseLoader />
       <AnalyticsLoader />
+      <MentorLauncher />
     </div>
   );
 };

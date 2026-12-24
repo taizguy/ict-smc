@@ -18,6 +18,7 @@ const VALID_SCOPES: readonly CrawlScope[] = [
   'journal',
   'exams',
   'capstone',
+  'mentor',
   'all',
 ];
 

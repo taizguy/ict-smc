@@ -13,6 +13,7 @@
       "!/fonts/*",
       "!/images/*",
       "!/data/practice-v2/*",
+      "!/data/mentor-brain/*",
       "!/downloads/*",
       "!/resources/*",
       "!/manifest.webmanifest"

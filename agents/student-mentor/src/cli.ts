@@ -23,6 +23,7 @@ import {
 import { runDeliverySuitePhase } from './phases/deliverySuite.ts';
 import { runExamsAndMasteryPhase, type FinalMasteryAudit } from './phases/exams.ts';
 import { runKnowledgeGraphPhase } from './phases/knowledgeGraph.ts';
+import { runMentorUiPhase, type MentorUiPhaseResult } from './phases/mentorUi.ts';
 import { runReferencePagesPhase } from './phases/referencePages.ts';
 import { runTradingJournalPhase } from './phases/tradingJournal.ts';
 import {
@@ -55,6 +56,7 @@ async function main(): Promise<void> {
   let examSummaries: ExamRunSummary[] = [];
   let finalMastery: FinalMasteryAudit | undefined;
   let capstoneResult: CapstonePhaseResult | undefined;
+  let mentorUiResult: MentorUiPhaseResult | undefined;
 
   const shouldRun = (scope: typeof config.only) => config.only === 'all' || config.only === scope;
 
@@ -193,6 +195,28 @@ async function main(): Promise<void> {
       }
     }
 
+    if (shouldRun('mentor')) {
+      try {
+        mentorUiResult = await runMentorUiPhase({
+          session,
+          config,
+          checkpoint,
+        });
+      } catch (err) {
+        const shot = await session.captureFailureScreenshot('mentor-phase-error').catch(() => undefined);
+        session.findings.push({
+          id: crypto.randomUUID(),
+          severity: 'critical',
+          category: 'ui_bug',
+          route: '/learn/what-actually-moves-price/',
+          message: `Mentor UI phase failed: ${(err as Error).message}`,
+          details: { stack: (err as Error).stack },
+          ...(shot ? { screenshotPath: shot } : {}),
+          timestamp: new Date().toISOString(),
+        });
+      }
+    }
+
     await corpus.save(config.visitedCorpusPath);
     await session.persistState();
   } finally {
@@ -250,6 +274,7 @@ async function main(): Promise<void> {
               capstoneSummaryMdPath: capstoneResult.exportResult.summaryMdPath,
             }
           : {}),
+        ...(mentorUiResult ? { mentorUiResult } : {}),
         findings: session.findings.length,
         criticalFindings: criticalCount,
         reportMdPath,

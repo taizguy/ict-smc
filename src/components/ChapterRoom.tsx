@@ -71,6 +71,7 @@ import type { TextbookChapter } from '../types';
 import { ContextualInternalLinker } from './ContextualInternalLinker';
 import { ChapterTakeaways } from './ChapterTakeaways';
 import { applyDefaultHighlights, linkClassForUrl } from '../utils/lessonRichText';
+import { useVisualExplainBridge } from './mentor/useVisualExplainBridge';
 
 const OWN_TAKEAWAY_CHAPTER_IDS = new Set([
   1, 3, 4, 7, 9, 10, 11, 13, 18, 28, 29, 30, 33, 34, 36, 55, 56, 59, 60, 62, 63, 68, 69,
@@ -168,6 +169,8 @@ export const ChapterRoom: React.FC<ChapterRoomProps> = ({
   const chapter = useMemo(() => {
     return textbookChapters.find(c => c.id === chapterId) || textbookChapters[0];
   }, [chapterId]);
+
+  useVisualExplainBridge(`/learn/${chapter.slug}/`, staticOnly);
 
   const needsLegacyChapter = !hasRebuiltChapterContent(chapter.id) && chapter.status !== 'in-progress';
   const [loadedChapter, setLoadedChapter] = useState<LoadedChapterModule | undefined>(() =>

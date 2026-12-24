@@ -247,6 +247,15 @@ function legacyRedirectsPlugin() {
       return;
     }
 
+    if (pathname === '/api/mentor' || pathname === '/api/mentor/') {
+      res.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+      });
+      res.end('{"fallback":true,"reason":"static_only"}');
+      return;
+    }
+
     const chapterMatch = pathname.match(/^\/chapter[-/](\d+)/i);
     if (chapterMatch) {
       const cid = parseInt(chapterMatch[1], 10);

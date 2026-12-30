@@ -14,3 +14,6 @@ data-archive/
 
 # Student-mentor agent transient run artifacts
 agents/student-mentor/runs/
+
+# Raw Cyber-Fox source sheets (sliced WebPs live in public/mentor-fox/)
+public/mentor-fox/raw/

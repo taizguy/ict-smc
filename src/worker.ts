@@ -88,6 +88,8 @@ async function handleMentorApi(request: Request, env: Env): Promise<Response> {
     contextChunks?: unknown;
     snippets?: unknown;
     history?: unknown;
+    activeScreen?: unknown;
+    activeVisual?: unknown;
   };
   try {
     body = (await request.json()) as typeof body;
@@ -108,7 +110,17 @@ async function handleMentorApi(request: Request, env: Env): Promise<Response> {
     : Array.isArray(body.snippets)
       ? body.snippets
       : [];
-  const serializedChunks = JSON.stringify(rawChunks);
+  const extraScreenChunks: MentorSnippetInput[] = [];
+  if (body.activeScreen && typeof body.activeScreen === 'object') {
+    const s = body.activeScreen as MentorSnippetInput;
+    extraScreenChunks.push({ title: '[ACTIVE_SCREEN]', route: s.route || '', heading: s.heading || '', snippet: s.snippet || '' });
+  }
+  if (body.activeVisual && typeof body.activeVisual === 'object') {
+    const v = body.activeVisual as MentorSnippetInput;
+    extraScreenChunks.push({ title: '[ACTIVE_VISUAL]', route: v.route || '', heading: v.heading || '', snippet: v.snippet || '' });
+  }
+  const combinedRawChunks = [...extraScreenChunks, ...rawChunks];
+  const serializedChunks = JSON.stringify(combinedRawChunks);
   if (serializedChunks.length > 6000) {
     return jsonResponse({ error: 'Context payload exceeds 6000 characters' }, 400);
   }
@@ -136,7 +148,7 @@ async function handleMentorApi(request: Request, env: Env): Promise<Response> {
   const pageRoute = typeof body.context?.route === 'string' ? body.context.route : '/';
   const pageTitle = typeof body.context?.pageTitle === 'string' ? body.context.pageTitle : 'LearnSMC';
 
-  const sanitizedSnippets: MentorSnippetInput[] = rawChunks.slice(0, 6).map((item) => {
+  const sanitizedSnippets: MentorSnippetInput[] = combinedRawChunks.slice(0, 8).map((item) => {
     const s = (item && typeof item === 'object' ? item : {}) as MentorSnippetInput;
     return {
       title: typeof s.title === 'string' ? s.title.slice(0, 140) : '',
@@ -150,6 +162,7 @@ async function handleMentorApi(request: Request, env: Env): Promise<Response> {
   const systemRules = [
     'You are the LearnSMC Educational Study Mentor.',
     'Answer ONLY using the provided LearnSMC curriculum and visual context chunks below.',
+    'When the student asks about "this", "here", "this image", or "this diagram", prioritize the [ACTIVE_VISUAL] and [ACTIVE_SCREEN] context blocks first.',
     'Cite the exact LearnSMC chapter/page title and route in every answer.',
     'Strictly refuse live trade signals, buy/sell calls, price predictions, or personalized financial advice.',
     socraticOnly
@@ -226,7 +239,7 @@ async function handleMentorApi(request: Request, env: Env): Promise<Response> {
     }
 
     const citations = sanitizedSnippets
-      .filter((s) => s.route && s.title)
+      .filter((s) => s.route && s.title && s.title !== '[ACTIVE_SCREEN]' && s.title !== '[ACTIVE_VISUAL]')
       .slice(0, 3)
       .map((s) => ({
         route: s.route as string,

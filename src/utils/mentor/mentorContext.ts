@@ -32,7 +32,20 @@ export interface MentorChatTurn {
   text: string;
   createdAt: number;
   mode?: 'static' | 'live';
+  engineBadge?: string;
+  intent?: string;
   citations?: MentorChatCitation[];
+  relatedConcepts?: Array<{
+    label: string;
+    route: string;
+    relation: 'prereq' | 'combines' | 'confused';
+  }>;
+  quiz?: {
+    prompt: string;
+    options?: string[];
+    answer: string;
+    explanation?: string;
+  };
 }
 
 export interface MentorPageContext {
@@ -173,37 +186,88 @@ function isValidTurn(value: unknown): value is MentorChatTurn {
   );
 }
 
-/** Read Mentor chat history from sessionStorage (capped at 20 turns). */
-export function loadMentorSession(): MentorChatTurn[] {
-  if (typeof window === 'undefined') return [];
+interface MentorSessionEnvelope {
+  turns: MentorChatTurn[];
+  foxParked?: boolean;
+}
+
+function readRawSessionEnvelope(): MentorSessionEnvelope {
+  if (typeof window === 'undefined') return { turns: [] };
   try {
     const raw = window.sessionStorage.getItem(MENTOR_SESSION_KEY);
-    if (!raw) return [];
+    if (!raw) return { turns: [] };
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter(isValidTurn).slice(-MAX_MENTOR_TURNS);
+    if (Array.isArray(parsed)) {
+      return { turns: parsed.filter(isValidTurn).slice(-MAX_MENTOR_TURNS) };
+    }
+    if (parsed && typeof parsed === 'object') {
+      const env = parsed as Partial<MentorSessionEnvelope>;
+      const turns = Array.isArray(env.turns)
+        ? env.turns.filter(isValidTurn).slice(-MAX_MENTOR_TURNS)
+        : [];
+      return {
+        turns,
+        ...(typeof env.foxParked === 'boolean' ? { foxParked: env.foxParked } : {}),
+      };
+    }
+    return { turns: [] };
   } catch {
-    return [];
+    return { turns: [] };
   }
 }
 
-/** Persist Mentor chat history to sessionStorage only (never localStorage), capped at 20 turns. */
-export function saveMentorSession(turns: MentorChatTurn[]): void {
+function writeRawSessionEnvelope(env: MentorSessionEnvelope): void {
   if (typeof window === 'undefined') return;
   try {
-    const capped = turns.slice(-MAX_MENTOR_TURNS);
+    const capped: MentorSessionEnvelope = {
+      turns: env.turns.slice(-MAX_MENTOR_TURNS),
+      ...(typeof env.foxParked === 'boolean' ? { foxParked: env.foxParked } : {}),
+    };
     window.sessionStorage.setItem(MENTOR_SESSION_KEY, JSON.stringify(capped));
   } catch {
     // Ignore storage quota or private-browsing errors
   }
 }
 
-/** Clear Mentor chat history from sessionStorage. */
+/** Read Mentor chat history from sessionStorage (capped at 20 turns). */
+export function loadMentorSession(): MentorChatTurn[] {
+  return readRawSessionEnvelope().turns;
+}
+
+/** Persist Mentor chat history to sessionStorage only (never localStorage), capped at 20 turns. */
+export function saveMentorSession(turns: MentorChatTurn[]): void {
+  const existing = readRawSessionEnvelope();
+  writeRawSessionEnvelope({
+    turns: turns.slice(-MAX_MENTOR_TURNS),
+    ...(typeof existing.foxParked === 'boolean' ? { foxParked: existing.foxParked } : {}),
+  });
+}
+
+/** Clear Mentor chat history from sessionStorage (preserving foxParked preference). */
 export function clearMentorSession(): void {
   if (typeof window === 'undefined') return;
+  const existing = readRawSessionEnvelope();
+  if (existing.foxParked) {
+    writeRawSessionEnvelope({ turns: [], foxParked: true });
+    return;
+  }
   try {
     window.sessionStorage.removeItem(MENTOR_SESSION_KEY);
   } catch {
     // Ignore storage errors
   }
+}
+
+/** Read persisted foxParked state from sessionStorage (never localStorage). */
+export function loadFoxParked(): boolean {
+  return Boolean(readRawSessionEnvelope().foxParked);
+}
+
+/** Persist foxParked state inside learnsmc_mentor_session_v1 in sessionStorage. */
+export function saveFoxParked(parked: boolean): void {
+  const existing = readRawSessionEnvelope();
+  writeRawSessionEnvelope({
+    turns: existing.turns,
+    foxParked: parked,
+  });
 }

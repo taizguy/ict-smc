@@ -4,13 +4,24 @@ import type { AgentConfig, AuditFinding, RunCheckpoint } from '../types.ts';
 
 export interface MentorUiPhaseResult {
   launcherVisible: boolean;
+  foxCompanionLoaded: boolean;
+  foxInitialState: string | null;
+  perchedFoxLoaded: boolean;
+  viewportContextPopulated: boolean;
   visualsCount: number;
   lookupCitationCount: number;
   offlineFallbackOk: boolean;
+  offlineEngineBadge: string | null;
+  offlineKgPillCount: number;
+  offlineCitationCount: number;
+  explainVisualOk: boolean;
   darkModeBg: string | null;
   urduRtlDir: string | null;
   examLockedBeforeSubmit: boolean;
   examUnlockedAfterSubmit: boolean;
+  examFoxLockedBeforeSubmit: boolean;
+  examFoxUnlockedAfterSubmit: boolean;
+  zeroOverflowAndNoTofu: boolean;
   storageIsolated: boolean;
   sessionPersisted: boolean;
 }
@@ -21,6 +32,7 @@ const PROTECTED_LOCAL_STORAGE_EXACT = new Set([
   'learnsmc_kg_v1',
   'learnsmc_journal_v2',
 ]);
+const VALID_FOX_STATES = new Set(['perched', 'thinking', 'walking', 'running', 'laying', 'locked']);
 
 function makeCriticalFinding(route: string, message: string, screenshotPath?: string): AuditFinding {
   return {
@@ -52,9 +64,9 @@ async function readProtectedStorageSnapshot(session: BrowserSession): Promise<Re
 }
 
 /**
- * Verify the live Wave 4 LearnSMC Hybrid Mentor UI in a real browser:
- * launcher, lazy drawer, Visuals tab, Lookup tab, Ask Mentor offline fallback,
- * Light/Dark themes, Urdu RTL, Exam Lock lifecycle, and localStorage isolation.
+ * Verify the live Wave 5 Cyber-Fox & Cyber-Deck Mentor UI in a real browser:
+ * roaming companion, perched fox, live viewport context, Tier 1 offline synthesis + 1-hop KG pills,
+ * Explain Visual, Visuals & Lookup tabs, Light/Dark themes, Urdu RTL, Exam Lock, and storage isolation.
  */
 export async function runMentorUiPhase(params: {
   session: BrowserSession;
@@ -73,7 +85,7 @@ export async function runMentorUiPhase(params: {
     session.findings.push(makeCriticalFinding(route, msg, shot));
   };
 
-  // 1. Chapter 1 (EN): launcher, lazy drawer, Visuals, Lookup, Ask Mentor fallback, Light/Dark
+  // 1. Chapter 1 (EN): Cyber-Fox companion, Cyber-Deck, Visuals, Lookup, Tier 1 + KG, Explain Visual, Dark mode
   session.setCurrentRoute(ch1Route);
   await page.goto(`${config.targetUrl}${ch1Route}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
   await waitForAppHydrated(page);
@@ -83,14 +95,73 @@ export async function runMentorUiPhase(params: {
   const initialStorage = await readProtectedStorageSnapshot(session);
 
   const launcher = page.locator('button[aria-label="Open LearnSMC Mentor"]');
+  await launcher.waitFor({ state: 'visible', timeout: 15000 }).catch(() => undefined);
   const launcherVisible = await launcher.isVisible().catch(() => false);
   if (!launcherVisible) {
-    await fail(ch1Route, 'Floating Mentor launcher button is not visible.', 'mentor-launcher-missing');
+    await fail(ch1Route, 'Floating Cyber-Fox launcher button is not visible.', 'mentor-launcher-missing');
   }
+
+  const foxInitialState = await launcher.getAttribute('data-fox-state').catch(() => null);
+  if (!foxInitialState || !VALID_FOX_STATES.has(foxInitialState)) {
+    await fail(ch1Route, `Invalid or missing data-fox-state on launcher: "${foxInitialState}".`, 'mentor-fox-state-invalid');
+  }
+
+  const foxCompanionLoaded = await page
+    .waitForFunction(
+      () => {
+        const img = document.querySelector('button[aria-label="Open LearnSMC Mentor"] img');
+        return img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0;
+      },
+      undefined,
+      { timeout: 8000 },
+    )
+    .then(() => true)
+    .catch(() => false);
+  if (!foxCompanionLoaded) {
+    await fail(ch1Route, 'Cyber-Fox companion sprite failed to load (naturalWidth === 0).', 'mentor-fox-img-failed');
+  }
+
+  // Scroll first figure into view so live viewport context detects an active visual/heading
+  await page.evaluate(() => {
+    const fig = document.querySelector('main figure, main h2');
+    fig?.scrollIntoView({ behavior: 'instant', block: 'center' });
+  });
+  await page.waitForTimeout(250);
 
   await launcher.click();
   await page.waitForSelector('.mentor-drawer', { state: 'visible', timeout: 15000 });
 
+  const perchedFoxLoaded = await page
+    .waitForFunction(
+      () => {
+        const img = document.querySelector('.mentor-perched-fox img');
+        return img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0;
+      },
+      undefined,
+      { timeout: 8000 },
+    )
+    .then(() => true)
+    .catch(() => false);
+  if (!perchedFoxLoaded) {
+    await fail(ch1Route, 'Perched Cyber-Fox sprite on Cyber-Deck failed to load.', 'mentor-perched-fox-missing');
+  }
+
+  const viewportContextPopulated = await page
+    .waitForFunction(
+      () => {
+        const el = document.querySelector('[data-viewport-context]');
+        return Boolean(el && (el.textContent || '').trim().length > 0);
+      },
+      undefined,
+      { timeout: 5000 },
+    )
+    .then(() => true)
+    .catch(() => false);
+  if (!viewportContextPopulated) {
+    await fail(ch1Route, 'Live viewport context bar [data-viewport-context] did not populate.', 'mentor-viewport-context-missing');
+  }
+
+  // Visuals tab
   await page.waitForSelector('.mentor-vis-trigger', { state: 'visible', timeout: 10000 }).catch(() => undefined);
   const visualsCount = await page.locator('button.mentor-vis-trigger').count();
   if (visualsCount === 0) {
@@ -116,9 +187,9 @@ export async function runMentorUiPhase(params: {
     await fail(ch1Route, 'Mentor Lookup returned 0 cited LearnSMC results for "order book".', 'mentor-lookup-empty');
   }
 
-  // Ask Mentor tab (Static Brain fallback on vite preview)
+  // Ask Mentor tab (Tier 1 Offline Synthesis + 1-Hop KG Pills)
   await page.locator('.mentor-tabs button[role="tab"]').nth(2).click();
-  await page.locator('.mentor-composer input.mentor-input').fill('What moves price?');
+  await page.locator('.mentor-composer input.mentor-input').fill('Why is daily bias necessary before a trade?');
   await page.locator('.mentor-composer button[type="submit"].mentor-primary-btn').click();
   await page
     .waitForFunction(
@@ -129,24 +200,80 @@ export async function runMentorUiPhase(params: {
         return text.length > 0 && !/thinking/i.test(text);
       },
       undefined,
-      { timeout: 8000 },
+      { timeout: 10000 },
     )
     .catch(() => undefined);
-  const assistantText = await page.locator('.mentor-msg.is-assistant .mentor-msg-text').last().textContent().catch(() => '');
-  const offlineFallbackOk = Boolean(assistantText && /offline curriculum index/i.test(assistantText));
+
+  const lastAssistantMsg = page.locator('.mentor-msg.is-assistant').last();
+  const assistantText = await lastAssistantMsg.locator('.mentor-msg-text').textContent().catch(() => '');
+  const offlineEngineBadge = await page.locator('.mentor-engine-pill').first().textContent().catch(() => null);
+  const offlineCitationCount = await lastAssistantMsg.locator('a.mentor-link').count();
+  const offlineKgPillCount = await lastAssistantMsg.locator('[data-kg-pill]').count();
+
+  const validEngineBadge = Boolean(
+    offlineEngineBadge &&
+      (/Static Brain · 222 Shards/i.test(offlineEngineBadge) || /On-Device AI/i.test(offlineEngineBadge)),
+  );
+  const offlineFallbackOk = Boolean(
+    assistantText && assistantText.trim().length > 20 && validEngineBadge,
+  );
   if (!offlineFallbackOk) {
-    await fail(ch1Route, 'Ask Mentor did not render Static Brain fallback reply.', 'mentor-fallback-missing');
+    await fail(
+      ch1Route,
+      `Ask Mentor offline synthesis failed (badge="${offlineEngineBadge}", textLen=${assistantText?.length ?? 0}).`,
+      'mentor-offline-synthesis-missing',
+    );
+  }
+  if (offlineCitationCount === 0) {
+    await fail(ch1Route, 'Ask Mentor offline reply returned 0 clickable citations (a.mentor-link).', 'mentor-offline-citations-empty');
+  }
+  if (offlineKgPillCount === 0) {
+    await fail(ch1Route, 'Ask Mentor offline reply returned 0 connected KG pills ([data-kg-pill]).', 'mentor-offline-kg-empty');
   }
 
-  // Dark mode check
+  // Explain Visual arcade chip
+  const prevMsgCount = await page.locator('.mentor-msg.is-assistant').count();
+  const explainChip = page.locator('.mentor-arcade-chip', { hasText: /Explain Visual/i }).first();
+  if (await explainChip.isVisible().catch(() => false)) {
+    await explainChip.click();
+  } else {
+    await page.locator('.mentor-composer input.mentor-input').fill('Explain what is shown in this diagram');
+    await page.locator('.mentor-composer button[type="submit"].mentor-primary-btn').click();
+  }
+  await page
+    .waitForFunction(
+      (prevCount) => {
+        const nodes = document.querySelectorAll('.mentor-msg.is-assistant .mentor-msg-text');
+        if (nodes.length <= prevCount) return false;
+        const last = nodes[nodes.length - 1];
+        const text = last?.textContent?.trim() || '';
+        return text.length > 0 && !/thinking/i.test(text);
+      },
+      prevMsgCount,
+      { timeout: 10000 },
+    )
+    .catch(() => undefined);
+  const explainText = await page.locator('.mentor-msg.is-assistant .mentor-msg-text').last().textContent().catch(() => '');
+  const explainVisualOk = Boolean(explainText && explainText.trim().length > 20);
+  if (!explainVisualOk) {
+    await fail(ch1Route, 'Explain Visual action did not produce a grounded diagram reply.', 'mentor-explain-visual-failed');
+  }
+
+  // Dark mode + overflow/tofu check
   await page.evaluate(() => {
     document.documentElement.dataset.theme = 'dark';
   });
   await page.waitForTimeout(80);
   const darkModeBg = await page.locator('.mentor-drawer').evaluate((el) => getComputedStyle(el).backgroundColor);
   if (darkModeBg !== 'rgb(8, 9, 10)') {
-    await fail(ch1Route, `Expected Grok Dark drawer background rgb(8, 9, 10), got ${darkModeBg}.`, 'mentor-dark-theme');
+    await fail(ch1Route, `Expected Obsidian Dark drawer background rgb(8, 9, 10), got ${darkModeBg}.`, 'mentor-dark-theme');
   }
+  const enLayoutCheck = await page.evaluate(() => {
+    const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
+    const text = document.querySelector('.mentor-drawer')?.textContent || '';
+    const hasTofu = /[\uFFFD\u25A1]/.test(text);
+    return { overflow, hasTofu };
+  });
   await session.runPassiveDomChecks(ch1Route);
   await page.evaluate(() => {
     delete document.documentElement.dataset.theme;
@@ -155,23 +282,38 @@ export async function runMentorUiPhase(params: {
   await page.locator('.mentor-close-btn').click();
   await page.waitForSelector('.mentor-drawer', { state: 'hidden', timeout: 5000 }).catch(() => undefined);
 
-  // 2. Urdu RTL check
+  // 2. Urdu RTL check + overflow/tofu check
   session.setCurrentRoute(urCh1Route);
   await page.goto(`${config.targetUrl}${urCh1Route}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
   await waitForAppHydrated(page);
+  await page.locator('button[aria-label="Open LearnSMC Mentor"]').waitFor({ state: 'visible', timeout: 15000 });
   await page.locator('button[aria-label="Open LearnSMC Mentor"]').click();
   await page.waitForSelector('.mentor-drawer', { state: 'visible', timeout: 15000 });
   const urduRtlDir = await page.locator('.mentor-drawer-root').getAttribute('dir');
   if (urduRtlDir !== 'rtl') {
     await fail(urCh1Route, `Expected dir="rtl" on .mentor-drawer-root for /ur/, got "${urduRtlDir}".`, 'mentor-ur-rtl');
   }
+  const urLayoutCheck = await page.evaluate(() => {
+    const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
+    const text = document.querySelector('.mentor-drawer')?.textContent || '';
+    const hasTofu = /[\uFFFD\u25A1]/.test(text);
+    return { overflow, hasTofu };
+  });
   await session.runPassiveDomChecks(urCh1Route);
   await page.locator('.mentor-close-btn').click();
   await page.waitForSelector('.mentor-drawer', { state: 'hidden', timeout: 5000 }).catch(() => undefined);
 
+  const zeroOverflowAndNoTofu =
+    !enLayoutCheck.overflow && !enLayoutCheck.hasTofu && !urLayoutCheck.overflow && !urLayoutCheck.hasTofu;
+  if (!zeroOverflowAndNoTofu) {
+    await fail(urCh1Route, 'Detected horizontal overflow or tofu glyph inside Cyber-Deck.', 'mentor-overflow-tofu');
+  }
+
   // 3. Exam Lock check (isolated fresh Playwright context so prior exam runs never leak submission state)
   let examLockedBeforeSubmit = false;
   let examUnlockedAfterSubmit = false;
+  let examFoxLockedBeforeSubmit = false;
+  let examFoxUnlockedAfterSubmit = false;
   session.setCurrentRoute(examRoute);
   const examContext = await session.browser.newContext({ viewport: { width: 1440, height: 900 } });
   try {
@@ -180,8 +322,21 @@ export async function runMentorUiPhase(params: {
     await waitForAppHydrated(examPage);
     await examPage.waitForSelector('form.op-stack fieldset.op-card', { state: 'visible', timeout: 20000 });
 
-    await examPage.locator('button[aria-label="Open LearnSMC Mentor"]').click();
+    const examLauncher = examPage.locator('button[aria-label="Open LearnSMC Mentor"]');
+    await examLauncher.waitFor({ state: 'visible', timeout: 15000 });
+    const preFoxState = await examLauncher.getAttribute('data-fox-state').catch(() => null);
+    examFoxLockedBeforeSubmit = preFoxState === 'locked';
+    if (!examFoxLockedBeforeSubmit) {
+      await fail(examRoute, `Expected launcher data-fox-state="locked" during exam, got "${preFoxState}".`, 'mentor-exam-fox-lock-before');
+    }
+
+    await examLauncher.click();
     await examPage.waitForSelector('.mentor-drawer', { state: 'visible', timeout: 15000 });
+    const perchedPreState = await examPage.locator('.mentor-perched-fox').getAttribute('data-fox-state').catch(() => null);
+    if (perchedPreState !== 'locked') {
+      examFoxLockedBeforeSubmit = false;
+      await fail(examRoute, `Expected perched fox data-fox-state="locked" during exam, got "${perchedPreState}".`, 'mentor-exam-perched-lock-before');
+    }
     await examPage.locator('.mentor-tabs button[role="tab"]').nth(2).click();
     examLockedBeforeSubmit = await examPage.locator('.mentor-composer input.mentor-input').isDisabled().catch(() => false);
     if (!examLockedBeforeSubmit) {
@@ -197,8 +352,15 @@ export async function runMentorUiPhase(params: {
     }
     await examPage.locator('form.op-stack button[type="submit"].op-pill-primary').first().click();
     await examPage.waitForSelector('section.op-card p.op-h2.op-num', { state: 'visible', timeout: 15000 });
+    await examPage.waitForTimeout(200);
 
-    await examPage.locator('button[aria-label="Open LearnSMC Mentor"]').click();
+    const postFoxState = await examLauncher.getAttribute('data-fox-state').catch(() => null);
+    examFoxUnlockedAfterSubmit = Boolean(postFoxState && postFoxState !== 'locked');
+    if (!examFoxUnlockedAfterSubmit) {
+      await fail(examRoute, `Expected launcher data-fox-state to unlock after submit, got "${postFoxState}".`, 'mentor-exam-fox-unlock-after');
+    }
+
+    await examLauncher.click();
     await examPage.waitForSelector('.mentor-drawer', { state: 'visible', timeout: 15000 });
     await examPage.locator('.mentor-tabs button[role="tab"]').nth(2).click();
     const disabledAfter = await examPage.locator('.mentor-composer input.mentor-input').isDisabled().catch(() => true);
@@ -220,7 +382,7 @@ export async function runMentorUiPhase(params: {
 
   const sessionPersisted = await page.evaluate(() => {
     const raw = window.sessionStorage.getItem('learnsmc_mentor_session_v1');
-    return Boolean(raw && raw.includes('What moves price?'));
+    return Boolean(raw && raw.includes('Why is daily bias necessary before a trade?'));
   });
   if (!sessionPersisted) {
     await fail(examRoute, 'Mentor sessionStorage did not persist chat history.', 'mentor-session-missing');
@@ -228,13 +390,24 @@ export async function runMentorUiPhase(params: {
 
   return {
     launcherVisible,
+    foxCompanionLoaded,
+    foxInitialState,
+    perchedFoxLoaded,
+    viewportContextPopulated,
     visualsCount,
     lookupCitationCount,
     offlineFallbackOk,
+    offlineEngineBadge,
+    offlineKgPillCount,
+    offlineCitationCount,
+    explainVisualOk,
     darkModeBg,
     urduRtlDir,
     examLockedBeforeSubmit,
     examUnlockedAfterSubmit,
+    examFoxLockedBeforeSubmit,
+    examFoxUnlockedAfterSubmit,
+    zeroOverflowAndNoTofu,
     storageIsolated,
     sessionPersisted,
   };

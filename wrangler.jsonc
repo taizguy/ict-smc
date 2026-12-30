@@ -12,6 +12,7 @@
       "!/assets/*",
       "!/fonts/*",
       "!/images/*",
+      "!/mentor-fox/*",
       "!/data/practice-v2/*",
       "!/data/mentor-brain/*",
       "!/downloads/*",

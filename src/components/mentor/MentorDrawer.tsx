@@ -1,11 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
+  Anchor,
   BookOpen,
   ChevronDown,
   ChevronUp,
   Crosshair,
   ExternalLink,
+  Eye,
   Lock,
   MessageSquare,
   Search,
@@ -30,6 +32,18 @@ import {
   type MentorChatTurn,
   type MentorPageContext,
 } from '../../utils/mentor/mentorContext';
+import { useViewportContext } from '../../utils/mentor/useViewportContext';
+import {
+  runOfflineBrain,
+  type RelatedConceptPill,
+} from '../../utils/mentor/offlineBrainEngine';
+import {
+  isChromeBuiltInAiAvailable,
+  MENTOR_ENGINE_BADGES,
+  prependActiveScreenChunks,
+  tryChromeBuiltInAiReply,
+  type MentorEngineTier,
+} from '../../utils/mentor/chromeBuiltInAi';
 
 export type MentorTab = 'visuals' | 'lookup' | 'chat';
 
@@ -38,7 +52,16 @@ interface MentorDrawerProps {
   initialTab?: MentorTab;
   initialElementId?: string;
   initialQuery?: string;
+  foxParked?: boolean;
+  onTogglePark?: () => void;
+  onThinkingChange?: (thinking: boolean) => void;
 }
+
+const PERCHED_DIMS = {
+  perched: { width: 250, height: 256 },
+  thinking: { width: 155, height: 256 },
+  locked: { width: 177, height: 256 },
+} as const;
 
 const UR_COPY: Record<string, string> = {
   'LearnSMC Study Mentor': 'LearnSMC اسٹڈی مینٹر',
@@ -63,13 +86,18 @@ const UR_COPY: Record<string, string> = {
   'Send': 'بھیجیں',
   'Clear': 'صاف کریں',
   'Thinking…': 'جواب تیار ہو رہا ہے…',
-  "Answered directly from LearnSMC's offline curriculum index.": 'LearnSMC کے آف لائن نصابی انڈیکس سے براہِ راست جواب دیا گیا۔',
-  'No matching curriculum notes found. Try rephrasing with an ICT/SMC term.': 'کوئی متعلقہ نصابی نوٹ نہیں ملا۔ کسی ICT/SMC اصطلاح کے ساتھ دوبارہ کوشش کریں۔',
   'Educational study reference only — not financial advice or live trade signals.': 'صرف تعلیمی مطالعے کے لیے — یہ مالی مشورہ یا لائیو ٹریڈ سگنل نہیں ہے۔',
   'Interactive': 'انٹرایکٹو',
   'Diagram': 'ڈایاگرام',
   'Open page': 'صفحہ کھولیں',
   'Ask a question grounded in LearnSMC chapters, diagrams, and rulebooks.': 'LearnSMC کے ابواب، ڈایاگرامز اور اصولوں کی روشنی میں سوال پوچھیں۔',
+  'Explain': 'وضاحت',
+  'Explain Visual': 'تصویر کی وضاحت',
+  'Invalidation': 'غلط ثابت ہونے کا اصول',
+  'Quiz Me': 'کوئز لیں',
+  'Reveal Answer': 'جواب دیکھیں',
+  'Park': 'پارک',
+  'Roam': 'گھومیں',
 };
 
 function formatLocalizedHref(route: string, locale: 'en' | 'ur'): string {
@@ -80,19 +108,21 @@ function formatLocalizedHref(route: string, locale: 'en' | 'ur'): string {
   return clean;
 }
 
-function buildOfflineReply(
-  results: MentorSearchResult[],
-  notePrefix: string,
-  emptyMessage: string,
-): { text: string; citations: MentorChatCitation[] } {
-  if (!results.length) {
-    return { text: emptyMessage, citations: [] };
-  }
-  const lines = results.slice(0, 3).map((item, idx) => `${idx + 1}. ${item.title}: ${item.snippet}`);
-  return {
-    text: `${notePrefix}\n\n${lines.join('\n\n')}`,
-    citations: results.slice(0, 3).map((r) => r.citation),
-  };
+/** Safely render <bdi dir="ltr">...</bdi> segments inside text without dangerouslySetInnerHTML. */
+function renderBdiText(text: string): React.ReactNode {
+  const parts = text.split(/(<bdi dir="ltr">.*?<\/bdi>)/g);
+  if (parts.length === 1) return text;
+  return parts.map((part, idx) => {
+    const match = part.match(/^<bdi dir="ltr">(.*)<\/bdi>$/);
+    if (match) {
+      return (
+        <bdi key={idx} dir="ltr">
+          {match[1]}
+        </bdi>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
 }
 
 export const MentorDrawer: React.FC<MentorDrawerProps> = ({
@@ -100,8 +130,16 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
   initialTab = 'visuals',
   initialElementId,
   initialQuery = '',
+  foxParked = false,
+  onTogglePark,
+  onThinkingChange,
 }) => {
   const [ctx, setCtx] = useState<MentorPageContext>(() => getMentorPageContext());
+  const [localeOverride, setLocaleOverride] = useState<'en' | 'ur' | null>(null);
+  const effectiveLocale = localeOverride ?? ctx.locale;
+  const effectiveCtx: MentorPageContext =
+    effectiveLocale === ctx.locale ? ctx : { ...ctx, locale: effectiveLocale };
+
   const [activeTab, setActiveTab] = useState<MentorTab>(initialTab);
   const [visuals, setVisuals] = useState<VisualInventoryItem[]>([]);
   const [visualsLoading, setVisualsLoading] = useState<boolean>(true);
@@ -115,13 +153,39 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
   const [turns, setTurns] = useState<MentorChatTurn[]>(() => loadMentorSession());
   const [chatInput, setChatInput] = useState<string>('');
   const [chatLoading, setChatLoading] = useState<boolean>(false);
+  const [activeTier, setActiveTier] = useState<MentorEngineTier>('static_brain');
+  const [revealedQuizIds, setRevealedQuizIds] = useState<Record<string, boolean>>({});
 
   const chatEndRef = useRef<HTMLDivElement | null>(null);
-  const label = (en: string) => (ctx.locale === 'ur' ? UR_COPY[en] || en : en);
+  const viewportCtx = useViewportContext(true, ctx.examLocked);
+
+  const label = useCallback(
+    (en: string) => (effectiveLocale === 'ur' ? UR_COPY[en] || en : en),
+    [effectiveLocale],
+  );
 
   useEffect(() => {
     setCtx(getMentorPageContext());
   }, []);
+
+  useEffect(() => {
+    onThinkingChange?.(chatLoading);
+  }, [chatLoading, onThinkingChange]);
+
+  useEffect(() => {
+    if (ctx.examLocked || effectiveLocale !== 'en') return;
+    let active = true;
+    isChromeBuiltInAiAvailable()
+      .then((ok) => {
+        if (active && ok) {
+          setActiveTier((prev) => (prev === 'live' ? prev : 'on_device'));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [ctx.examLocked, effectiveLocale]);
 
   useEffect(() => {
     if (initialTab) setActiveTab(initialTab);
@@ -157,7 +221,24 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        const activeEl = document.activeElement;
+        if (
+          activeEl instanceof HTMLElement &&
+          (activeEl.tagName === 'INPUT' ||
+            activeEl.tagName === 'TEXTAREA' ||
+            activeEl.tagName === 'SELECT' ||
+            activeEl.isContentEditable)
+        ) {
+          return;
+        }
+        e.preventDefault();
+        onClose();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -196,10 +277,33 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
     }
   };
 
-  const handleSendChat = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const question = chatInput.trim();
-    if (!question || chatLoading || ctx.examLocked) return;
+  const submitQuestion = async (rawQuestion: string) => {
+    const trimmed = rawQuestion.trim();
+    if (!trimmed || chatLoading || ctx.examLocked) return;
+
+    // Quick slash-command handling
+    if (trimmed === '/ur') {
+      setLocaleOverride((prev) => ((prev ?? ctx.locale) === 'ur' ? 'en' : 'ur'));
+      setChatInput('');
+      return;
+    }
+    if (trimmed === '/cite') {
+      setChatInput('');
+      setActiveTab('lookup');
+      return;
+    }
+    let question = trimmed;
+    if (trimmed.startsWith('/visual')) {
+      const rest = trimmed.slice(7).trim();
+      question =
+        rest ||
+        (viewportCtx.activeVisual
+          ? `Explain this diagram: ${viewportCtx.activeVisual.title}`
+          : 'Explain the active diagram or section on this page.');
+    } else if (trimmed.startsWith('/quiz')) {
+      const rest = trimmed.slice(5).trim();
+      question = rest ? `Quiz me on ${rest}` : `Quiz me on ${ctx.pageTitle}`;
+    }
 
     const userTurn: MentorChatTurn = {
       id: `u-${Date.now()}`,
@@ -214,14 +318,41 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
     setChatLoading(true);
 
     try {
-      const snippets = await searchMentorBrain(question, ctx.route, 4);
+      const [offlineReply, rawSnippets] = await Promise.all([
+        runOfflineBrain({
+          question,
+          pageContext: effectiveCtx,
+          viewportContext: viewportCtx,
+        }),
+        searchMentorBrain(question, ctx.route, 4),
+      ]);
+
       let assistantText = '';
       let mode: 'static' | 'live' = 'static';
-      let citations: MentorChatCitation[] = snippets.slice(0, 3).map((s) => s.citation);
+      let tier: MentorEngineTier = 'static_brain';
+      let citations: MentorChatCitation[] =
+        offlineReply.citations.length > 0
+          ? offlineReply.citations
+          : rawSnippets.slice(0, 3).map((s) => s.citation);
+      const relatedConcepts: RelatedConceptPill[] = offlineReply.relatedConcepts;
 
+      const baseSnippets = rawSnippets.map((s) => ({
+        title: s.title,
+        route: s.route,
+        snippet: s.snippet,
+        quote: s.citation.quote,
+        heading: s.citation.heading,
+      }));
+      const workerSnippets = prependActiveScreenChunks(
+        baseSnippets,
+        viewportCtx,
+        effectiveCtx,
+        5800,
+      );
+
+      // Tier 3: Live Flash (/api/mentor)
       const controller = new AbortController();
       const timer = window.setTimeout(() => controller.abort(), 12000);
-
       try {
         const res = await fetch('/api/mentor', {
           method: 'POST',
@@ -229,14 +360,8 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
           signal: controller.signal,
           body: JSON.stringify({
             question,
-            context: ctx,
-            snippets: snippets.map((s) => ({
-              title: s.title,
-              route: s.route,
-              snippet: s.snippet,
-              quote: s.citation.quote,
-              heading: s.citation.heading,
-            })),
+            context: effectiveCtx,
+            snippets: workerSnippets,
             history: nextWithUser.slice(-6).map((t) => ({ role: t.role, text: t.text })),
           }),
         });
@@ -251,6 +376,7 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
           if (!data.fallback && typeof data.answer === 'string' && data.answer.trim()) {
             assistantText = data.answer.trim();
             mode = 'live';
+            tier = 'live';
             if (Array.isArray(data.citations) && data.citations.length > 0) {
               citations = data.citations;
             }
@@ -260,16 +386,29 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
         window.clearTimeout(timer);
       }
 
+      // Tier 2: Chrome Built-in Gemini Nano (when EN + unlocked + available)
+      if (!assistantText && !ctx.examLocked && effectiveLocale === 'en') {
+        const nano = await tryChromeBuiltInAiReply({
+          question,
+          pageContext: effectiveCtx,
+          viewportContext: viewportCtx,
+          snippets: baseSnippets,
+          relatedConcepts,
+        });
+        if (nano?.answer) {
+          assistantText = nano.answer;
+          tier = 'on_device';
+        }
+      }
+
+      // Tier 1: Static Brain · 222 Shards
       if (!assistantText) {
-        const offline = buildOfflineReply(
-          snippets,
-          label("Answered directly from LearnSMC's offline curriculum index."),
-          label('No matching curriculum notes found. Try rephrasing with an ICT/SMC term.'),
-        );
-        assistantText = offline.text;
-        citations = offline.citations;
+        assistantText = offlineReply.text;
+        tier = 'static_brain';
         mode = 'static';
       }
+
+      setActiveTier(tier);
 
       const assistantTurn: MentorChatTurn = {
         id: `a-${Date.now()}`,
@@ -277,7 +416,11 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
         text: assistantText,
         createdAt: Date.now(),
         mode,
+        engineBadge: MENTOR_ENGINE_BADGES[tier],
+        intent: offlineReply.intent,
         citations,
+        ...(relatedConcepts.length > 0 ? { relatedConcepts } : {}),
+        ...(offlineReply.quiz ? { quiz: offlineReply.quiz } : {}),
       };
       const finalTurns = [...nextWithUser, assistantTurn].slice(-20);
       setTurns(finalTurns);
@@ -287,15 +430,66 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
     }
   };
 
+  const handleSendChat = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submitQuestion(chatInput);
+  };
+
+  const handleQuickAction = (prompt: string) => {
+    if (ctx.examLocked || chatLoading) return;
+    setActiveTab('chat');
+    void submitQuestion(prompt);
+  };
+
   const handleClearChat = () => {
     clearMentorSession();
     setTurns([]);
   };
 
+  const perchedState: 'locked' | 'thinking' | 'perched' = ctx.examLocked
+    ? 'locked'
+    : chatLoading
+      ? 'thinking'
+      : 'perched';
+  const perchedDims = PERCHED_DIMS[perchedState];
+
+  const modePill = ctx.examLocked
+    ? { text: 'Exam Locked', cls: 'is-amber' }
+    : ctx.blindModeActive
+      ? { text: 'Blind', cls: 'is-amber' }
+      : ctx.socraticOnly
+        ? { text: 'Socratic', cls: 'is-emerald' }
+        : activeTab === 'visuals'
+          ? { text: 'Visual', cls: '' }
+          : { text: 'Study', cls: '' };
+
+  const enginePillCls =
+    activeTier === 'live'
+      ? 'is-live'
+      : activeTier === 'on_device'
+        ? 'is-ondevice'
+        : '';
+
+  const seeingLabel = viewportCtx.activeVisual
+    ? {
+        prefix: 'Seeing',
+        title: viewportCtx.activeVisual.stepLabel
+          ? `${viewportCtx.activeVisual.title} (${viewportCtx.activeVisual.stepLabel})`
+          : viewportCtx.activeVisual.title,
+        prompt: `Explain this diagram: ${viewportCtx.activeVisual.title}`,
+      }
+    : viewportCtx.activeHeading
+      ? {
+          prefix: 'Reading',
+          title: viewportCtx.activeHeading,
+          prompt: `Summarize the key rule in "${viewportCtx.activeHeading}"`,
+        }
+      : null;
+
   return createPortal(
     <div
       className="mentor-drawer-root"
-      dir={ctx.locale === 'ur' ? 'rtl' : 'ltr'}
+      dir={effectiveLocale === 'ur' ? 'rtl' : 'ltr'}
       data-lenis-prevent="true"
     >
       <div
@@ -310,294 +504,449 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
           aria-modal="true"
           aria-label={label('LearnSMC Study Mentor')}
         >
-          <header className="mentor-header">
-            <div className="mentor-title-wrap">
-              <p className="mentor-eyebrow">LearnSMC</p>
-              <h2 className="mentor-title">{label('LearnSMC Study Mentor')}</h2>
-              <p className="mentor-subtitle">{ctx.pageTitle}</p>
-            </div>
-            <button
-              type="button"
-              className="mentor-close-btn"
-              onClick={onClose}
-              aria-label={label('Close')}
-            >
-              <X size={18} />
-            </button>
-          </header>
+          <div className="mentor-perched-fox" data-fox-state={perchedState} aria-hidden="true">
+            <img
+              src={`/mentor-fox/${perchedState}.webp`}
+              width={perchedDims.width}
+              height={perchedDims.height}
+              decoding="async"
+              alt=""
+            />
+          </div>
 
-          <nav className="mentor-tabs" role="tablist" aria-label={label('LearnSMC Study Mentor')}>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'visuals'}
-              className="mentor-tab-btn"
-              onClick={() => setActiveTab('visuals')}
-            >
-              <Sparkles size={14} />
-              <span>{label('Visuals')}</span>
-              {visuals.length > 0 && (
-                <bdi dir="ltr">({visuals.length})</bdi>
-              )}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'lookup'}
-              className="mentor-tab-btn"
-              onClick={() => setActiveTab('lookup')}
-            >
-              <Search size={14} />
-              <span>{label('Lookup')}</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'chat'}
-              className="mentor-tab-btn"
-              onClick={() => setActiveTab('chat')}
-            >
-              <MessageSquare size={14} />
-              <span>{label('Ask Mentor')}</span>
-            </button>
-          </nav>
+          <div className="mentor-deck-shell">
+            <header className="mentor-header">
+              <div className="mentor-header-top">
+                <div className="mentor-title-wrap">
+                  <p className="mentor-eyebrow">LearnSMC Cyber-Deck</p>
+                  <h2 className="mentor-title">{label('LearnSMC Study Mentor')}</h2>
+                  <p className="mentor-subtitle">{ctx.pageTitle}</p>
+                </div>
+                <div className="mentor-header-actions">
+                  {onTogglePark && (
+                    <button
+                      type="button"
+                      className="mentor-park-btn"
+                      aria-pressed={foxParked}
+                      onClick={onTogglePark}
+                      title={foxParked ? 'Let Cyber-Fox roam' : 'Park Cyber-Fox in corner'}
+                    >
+                      <Anchor size={12} />
+                      <span>{label(foxParked ? 'Roam' : 'Park')}</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="mentor-close-btn"
+                    onClick={onClose}
+                    aria-label={label('Close')}
+                  >
+                    <X size={17} />
+                  </button>
+                </div>
+              </div>
 
-          <div className="mentor-body">
-            {activeTab === 'visuals' && (
-              <>
-                {visualsLoading ? (
-                  <p className="mentor-empty">{label('Loading visual explanations…')}</p>
-                ) : visuals.length === 0 ? (
-                  <p className="mentor-empty">
-                    {label('No inventoried diagrams or animations on this page yet. Try Lookup or Ask Mentor.')}
-                  </p>
-                ) : (
-                  visuals.map((vis) => {
-                    const isExpanded = expandedVisualId === vis.elementId;
-                    const exp = vis.wave2Explanation;
-                    return (
-                      <div key={vis.elementId} className="mentor-card">
-                        <button
-                          type="button"
-                          className="mentor-vis-trigger"
-                          aria-expanded={isExpanded}
-                          onClick={() =>
-                            setExpandedVisualId(isExpanded ? null : vis.elementId)
-                          }
-                        >
-                          <div>
-                            <div className="mentor-vis-caption">{vis.caption}</div>
-                            <div className="mentor-vis-meta">
-                              <span>{label(vis.hasStepControls ? 'Interactive' : 'Diagram')}</span>
-                            </div>
-                          </div>
-                          {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                        </button>
+              <div className="mentor-pills-row">
+                <span className={`mentor-mode-pill ${modePill.cls}`}>{modePill.text}</span>
+                <span className={`mentor-engine-pill ${enginePillCls}`}>
+                  {MENTOR_ENGINE_BADGES[activeTier]}
+                </span>
+              </div>
+            </header>
 
-                        {isExpanded && (
-                          <div className="mentor-vis-detail">
+            {!ctx.examLocked && seeingLabel && (
+              <div className="mentor-seeing-bar" data-viewport-context="active">
+                <Eye size={13} style={{ flexShrink: 0 }} />
+                <span className="mentor-seeing-label">
+                  {seeingLabel.prefix}: <strong>{seeingLabel.title}</strong>
+                </span>
+                <button
+                  type="button"
+                  className="mentor-seeing-btn"
+                  onClick={() => handleQuickAction(seeingLabel.prompt)}
+                  disabled={chatLoading}
+                >
+                  {label('Explain')}
+                </button>
+              </div>
+            )}
+
+            <nav className="mentor-tabs" role="tablist" aria-label={label('LearnSMC Study Mentor')}>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'visuals'}
+                className="mentor-tab-btn"
+                onClick={() => setActiveTab('visuals')}
+              >
+                <Sparkles size={14} />
+                <span>{label('Visuals')}</span>
+                {visuals.length > 0 && <bdi dir="ltr">({visuals.length})</bdi>}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'lookup'}
+                className="mentor-tab-btn"
+                onClick={() => setActiveTab('lookup')}
+              >
+                <Search size={14} />
+                <span>{label('Lookup')}</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'chat'}
+                className="mentor-tab-btn"
+                onClick={() => setActiveTab('chat')}
+              >
+                <MessageSquare size={14} />
+                <span>{label('Ask Mentor')}</span>
+              </button>
+            </nav>
+
+            <div className="mentor-body">
+              {activeTab === 'visuals' && (
+                <>
+                  {visualsLoading ? (
+                    <p className="mentor-empty">{label('Loading visual explanations…')}</p>
+                  ) : visuals.length === 0 ? (
+                    <p className="mentor-empty">
+                      {label('No inventoried diagrams or animations on this page yet. Try Lookup or Ask Mentor.')}
+                    </p>
+                  ) : (
+                    visuals.map((vis) => {
+                      const isExpanded = expandedVisualId === vis.elementId;
+                      const exp = vis.wave2Explanation;
+                      return (
+                        <div key={vis.elementId} className="mentor-card">
+                          <button
+                            type="button"
+                            className="mentor-vis-trigger"
+                            aria-expanded={isExpanded}
+                            onClick={() =>
+                              setExpandedVisualId(isExpanded ? null : vis.elementId)
+                            }
+                          >
                             <div>
-                              <p className="mentor-subhead">{label('Summary')}</p>
-                              <p style={{ margin: 0 }}>{exp?.summary || vis.caption}</p>
+                              <div className="mentor-vis-caption">{vis.caption}</div>
+                              <div className="mentor-vis-meta">
+                                <span>{label(vis.hasStepControls ? 'Interactive' : 'Diagram')}</span>
+                              </div>
                             </div>
+                            {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                          </button>
 
-                            {exp?.keyElements && exp.keyElements.length > 0 && (
+                          {isExpanded && (
+                            <div className="mentor-vis-detail">
                               <div>
-                                <p className="mentor-subhead">{label('Key Elements')}</p>
-                                <ul className="mentor-list">
-                                  {exp.keyElements.slice(0, 6).map((el, idx) => (
-                                    <li key={idx}>{el}</li>
-                                  ))}
-                                </ul>
+                                <p className="mentor-subhead">{label('Summary')}</p>
+                                <p style={{ margin: 0 }}>{exp?.summary || vis.caption}</p>
                               </div>
-                            )}
 
-                            {exp?.commonMistakes && exp.commonMistakes.length > 0 && (
-                              <div>
-                                <p className="mentor-subhead">{label('Common Mistakes')}</p>
-                                <ul className="mentor-list">
-                                  {exp.commonMistakes.slice(0, 4).map((m, idx) => (
-                                    <li key={idx}>{m}</li>
-                                  ))}
-                                </ul>
-                              </div>
-                            )}
+                              {exp?.keyElements && exp.keyElements.length > 0 && (
+                                <div>
+                                  <p className="mentor-subhead">{label('Key Elements')}</p>
+                                  <ul className="mentor-list">
+                                    {exp.keyElements.slice(0, 6).map((el, idx) => (
+                                      <li key={idx}>{el}</li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
 
-                            <button
-                              type="button"
-                              className="mentor-secondary-btn"
-                              onClick={() => handleHighlightOnPage(vis.selector)}
-                            >
-                              <Crosshair size={14} />
-                              <span>{label('Highlight on page')}</span>
-                            </button>
+                              {exp?.commonMistakes && exp.commonMistakes.length > 0 && (
+                                <div>
+                                  <p className="mentor-subhead">{label('Common Mistakes')}</p>
+                                  <ul className="mentor-list">
+                                    {exp.commonMistakes.slice(0, 4).map((m, idx) => (
+                                      <li key={idx}>{m}</li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
+
+                              <button
+                                type="button"
+                                className="mentor-secondary-btn"
+                                onClick={() => handleHighlightOnPage(vis.selector)}
+                              >
+                                <Crosshair size={14} />
+                                <span>{label('Highlight on page')}</span>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })
+                  )}
+                </>
+              )}
+
+              {activeTab === 'lookup' && (
+                <>
+                  <form className="mentor-search-row" onSubmit={handleLookupSubmit}>
+                    <input
+                      type="search"
+                      className="mentor-input"
+                      value={lookupQuery}
+                      onChange={(e) => setLookupQuery(e.target.value)}
+                      placeholder={label('Search concepts, rules, or chapters…')}
+                    />
+                    <button
+                      type="submit"
+                      className="mentor-primary-btn"
+                      disabled={lookupLoading || !lookupQuery.trim()}
+                    >
+                      <Search size={14} />
+                      <span>{label('Search')}</span>
+                    </button>
+                  </form>
+
+                  {!hasSearched ? (
+                    <p className="mentor-empty">
+                      {label('Type a concept (for example: FVG, liquidity sweep, or breaker block) to search LearnSMC offline.')}
+                    </p>
+                  ) : lookupLoading ? (
+                    <p className="mentor-empty">{label('Thinking…')}</p>
+                  ) : lookupResults.length === 0 ? (
+                    <p className="mentor-empty">
+                      {label('No matching curriculum notes found for that query.')}
+                    </p>
+                  ) : (
+                    lookupResults.map((res) => (
+                      <div key={`${res.shardId}-${res.citation.heading || res.title}`} className="mentor-card">
+                        <div style={{ fontSize: 13.5, fontWeight: 600 }}>{res.title}</div>
+                        {res.citation.heading && (
+                          <div style={{ fontSize: 11.5, color: 'var(--mentor-ink-3)' }}>
+                            {res.citation.heading}
                           </div>
                         )}
+                        <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: 'var(--mentor-ink-2)' }}>
+                          {res.snippet}
+                        </p>
+                        <a
+                          className="mentor-link"
+                          href={formatLocalizedHref(res.citation.route, effectiveLocale)}
+                        >
+                          <BookOpen size={13} />
+                          <span>{label('Open page')}</span>
+                          <ExternalLink size={12} />
+                        </a>
                       </div>
-                    );
-                  })
-                )}
-              </>
-            )}
+                    ))
+                  )}
+                </>
+              )}
 
-            {activeTab === 'lookup' && (
-              <>
-                <form className="mentor-search-row" onSubmit={handleLookupSubmit}>
-                  <input
-                    type="search"
-                    className="mentor-input"
-                    value={lookupQuery}
-                    onChange={(e) => setLookupQuery(e.target.value)}
-                    placeholder={label('Search concepts, rules, or chapters…')}
-                  />
-                  <button
-                    type="submit"
-                    className="mentor-primary-btn"
-                    disabled={lookupLoading || !lookupQuery.trim()}
-                  >
-                    <Search size={14} />
-                    <span>{label('Search')}</span>
-                  </button>
-                </form>
-
-                {!hasSearched ? (
-                  <p className="mentor-empty">
-                    {label('Type a concept (for example: FVG, liquidity sweep, or breaker block) to search LearnSMC offline.')}
-                  </p>
-                ) : lookupLoading ? (
-                  <p className="mentor-empty">{label('Thinking…')}</p>
-                ) : lookupResults.length === 0 ? (
-                  <p className="mentor-empty">
-                    {label('No matching curriculum notes found for that query.')}
-                  </p>
-                ) : (
-                  lookupResults.map((res) => (
-                    <div key={`${res.shardId}-${res.citation.heading || res.title}`} className="mentor-card">
-                      <div style={{ fontSize: 13.5, fontWeight: 600 }}>{res.title}</div>
-                      {res.citation.heading && (
-                        <div style={{ fontSize: 11.5, color: 'var(--mentor-ink-3)' }}>
-                          {res.citation.heading}
-                        </div>
-                      )}
-                      <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: 'var(--mentor-ink-2)' }}>
-                        {res.snippet}
+              {activeTab === 'chat' && (
+                <>
+                  {ctx.examLocked && (
+                    <div className="mentor-card" role="status">
+                      <div className="mentor-badge is-amber">
+                        <Lock size={13} />
+                        <span>Exam Lock</span>
+                      </div>
+                      <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>
+                        {label('Exam in progress — submit your exam first to unlock question-by-question chapter review.')}
                       </p>
-                      <a
-                        className="mentor-link"
-                        href={formatLocalizedHref(res.citation.route, ctx.locale)}
-                      >
-                        <BookOpen size={13} />
-                        <span>{label('Open page')}</span>
-                        <ExternalLink size={12} />
-                      </a>
                     </div>
-                  ))
-                )}
-              </>
-            )}
+                  )}
+
+                  {ctx.socraticOnly && (
+                    <div className="mentor-badge is-green">
+                      <span>{label('Chart Lab Socratic Mode — rules and hints only')}</span>
+                    </div>
+                  )}
+
+                  {ctx.blindModeActive && (
+                    <div className="mentor-badge is-amber">
+                      <span>{label('Blind Mode active — date and symbol hidden')}</span>
+                    </div>
+                  )}
+
+                  {turns.length === 0 ? (
+                    <p className="mentor-empty">
+                      {label('Ask a question grounded in LearnSMC chapters, diagrams, and rulebooks.')}
+                    </p>
+                  ) : (
+                    turns.map((turn) => {
+                      const isTrapCard =
+                        turn.intent === 'invalidation_trap' || turn.intent === 'socratic_hint';
+                      const quizRevealed = Boolean(revealedQuizIds[turn.id]);
+
+                      return (
+                        <div
+                          key={turn.id}
+                          className={`mentor-msg ${turn.role === 'user' ? 'is-user' : 'is-assistant'}${isTrapCard ? ' is-trap' : ''}`}
+                        >
+                          {turn.role === 'assistant' && turn.engineBadge && (
+                            <div className="mentor-msg-head">
+                              <span>{turn.engineBadge}</span>
+                            </div>
+                          )}
+
+                          <p className="mentor-msg-text">{renderBdiText(turn.text)}</p>
+
+                          {turn.quiz && (
+                            <div className="mentor-quiz-box">
+                              {turn.quiz.options && turn.quiz.options.length > 0 && (
+                                <ul className="mentor-list">
+                                  {turn.quiz.options.map((opt, idx) => (
+                                    <li key={idx}>{opt}</li>
+                                  ))}
+                                </ul>
+                              )}
+                              {!quizRevealed ? (
+                                <button
+                                  type="button"
+                                  className="mentor-secondary-btn"
+                                  onClick={() =>
+                                    setRevealedQuizIds((prev) => ({ ...prev, [turn.id]: true }))
+                                  }
+                                >
+                                  <span>{label('Reveal Answer')}</span>
+                                </button>
+                              ) : (
+                                <div>
+                                  <strong>{turn.quiz.answer}</strong>
+                                  {turn.quiz.explanation && (
+                                    <p style={{ margin: '4px 0 0', color: 'var(--mentor-ink-2)' }}>
+                                      {turn.quiz.explanation}
+                                    </p>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          )}
+
+                          {turn.citations && turn.citations.length > 0 && (
+                            <div className="mentor-citations">
+                              {turn.citations.map((cit, idx) => (
+                                <div key={idx} className="mentor-citation-item">
+                                  <a
+                                    className="mentor-link"
+                                    href={formatLocalizedHref(cit.route, effectiveLocale)}
+                                  >
+                                    <span>{cit.title}</span>
+                                    <ExternalLink size={11} />
+                                  </a>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {turn.relatedConcepts && turn.relatedConcepts.length > 0 && (
+                            <div className="mentor-kg-pills">
+                              {turn.relatedConcepts.map((pill, idx) => (
+                                <a
+                                  key={`${pill.label}-${idx}`}
+                                  className="mentor-kg-pill"
+                                  data-kg-pill={pill.relation}
+                                  href={formatLocalizedHref(pill.route, effectiveLocale)}
+                                >
+                                  <span>{pill.label}</span>
+                                  <span className="mentor-kg-rel">{pill.relation}</span>
+                                </a>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })
+                  )}
+
+                  {chatLoading && (
+                    <div className="mentor-msg is-assistant">
+                      <p className="mentor-msg-text">{label('Thinking…')}</p>
+                    </div>
+                  )}
+                  <div ref={chatEndRef} />
+                </>
+              )}
+            </div>
 
             {activeTab === 'chat' && (
               <>
-                {ctx.examLocked && (
-                  <div className="mentor-card" role="status">
-                    <div className="mentor-badge is-amber">
-                      <Lock size={13} />
-                      <span>Exam Lock</span>
-                    </div>
-                    <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>
-                      {label('Exam in progress — submit your exam first to unlock question-by-question chapter review.')}
-                    </p>
-                  </div>
-                )}
+                <div className="mentor-arcade-strip">
+                  <button
+                    type="button"
+                    className={`mentor-arcade-chip${viewportCtx.activeVisual ? ' is-active' : ''}`}
+                    disabled={ctx.examLocked || chatLoading}
+                    onClick={() =>
+                      handleQuickAction(
+                        viewportCtx.activeVisual
+                          ? `Explain this diagram: ${viewportCtx.activeVisual.title}`
+                          : `Explain the visual or concept in ${ctx.pageTitle}`,
+                      )
+                    }
+                  >
+                    {label('Explain Visual')}
+                  </button>
+                  <button
+                    type="button"
+                    className="mentor-arcade-chip"
+                    disabled={ctx.examLocked || chatLoading}
+                    onClick={() =>
+                      handleQuickAction(`What is the invalidation rule and common mistake for ${ctx.pageTitle}?`)
+                    }
+                  >
+                    {label('Invalidation')}
+                  </button>
+                  <button
+                    type="button"
+                    className="mentor-arcade-chip"
+                    disabled={ctx.examLocked || chatLoading}
+                    onClick={() => handleQuickAction(`Quiz me on ${ctx.pageTitle}`)}
+                  >
+                    {label('Quiz Me')}
+                  </button>
+                  <button
+                    type="button"
+                    className="mentor-arcade-chip"
+                    onClick={() => setLocaleOverride(effectiveLocale === 'ur' ? 'en' : 'ur')}
+                  >
+                    {effectiveLocale === 'ur' ? 'EN' : 'اردو'}
+                  </button>
+                </div>
 
-                {ctx.socraticOnly && (
-                  <div className="mentor-badge is-green">
-                    <span>{label('Chart Lab Socratic Mode — rules and hints only')}</span>
-                  </div>
-                )}
-
-                {ctx.blindModeActive && (
-                  <div className="mentor-badge is-amber">
-                    <span>{label('Blind Mode active — date and symbol hidden')}</span>
-                  </div>
-                )}
-
-                {turns.length === 0 ? (
-                  <p className="mentor-empty">
-                    {label('Ask a question grounded in LearnSMC chapters, diagrams, and rulebooks.')}
-                  </p>
-                ) : (
-                  turns.map((turn) => (
-                    <div
-                      key={turn.id}
-                      className={`mentor-msg ${turn.role === 'user' ? 'is-user' : 'is-assistant'}`}
+                <form className="mentor-composer" onSubmit={handleSendChat}>
+                  <div className="mentor-search-row">
+                    <input
+                      type="text"
+                      className="mentor-input"
+                      value={chatInput}
+                      onChange={(e) => setChatInput(e.target.value)}
+                      disabled={ctx.examLocked || chatLoading}
+                      placeholder={label('Ask about this chapter, rule, or diagram…')}
+                    />
+                    <button
+                      type="submit"
+                      className="mentor-primary-btn"
+                      disabled={ctx.examLocked || chatLoading || !chatInput.trim()}
                     >
-                      <p className="mentor-msg-text">{turn.text}</p>
-                      {turn.citations && turn.citations.length > 0 && (
-                        <div className="mentor-citations">
-                          {turn.citations.map((cit, idx) => (
-                            <div key={idx} className="mentor-citation-item">
-                              <a
-                                className="mentor-link"
-                                href={formatLocalizedHref(cit.route, ctx.locale)}
-                              >
-                                <span>{cit.title}</span>
-                                <ExternalLink size={11} />
-                              </a>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  ))
-                )}
-
-                {chatLoading && (
-                  <div className="mentor-msg is-assistant">
-                    <p className="mentor-msg-text">{label('Thinking…')}</p>
+                      <Send size={14} />
+                      <span>{label('Send')}</span>
+                    </button>
                   </div>
-                )}
-                <div ref={chatEndRef} />
+                  {turns.length > 0 && (
+                    <button
+                      type="button"
+                      className="mentor-secondary-btn"
+                      onClick={handleClearChat}
+                    >
+                      <Trash2 size={13} />
+                      <span>{label('Clear')}</span>
+                    </button>
+                  )}
+                </form>
               </>
             )}
+
+            <footer className="mentor-footer">
+              {label('Educational study reference only — not financial advice or live trade signals.')}
+            </footer>
           </div>
-
-          {activeTab === 'chat' && (
-            <form className="mentor-composer" onSubmit={handleSendChat}>
-              <div className="mentor-search-row">
-                <input
-                  type="text"
-                  className="mentor-input"
-                  value={chatInput}
-                  onChange={(e) => setChatInput(e.target.value)}
-                  disabled={ctx.examLocked || chatLoading}
-                  placeholder={label('Ask about this chapter, rule, or diagram…')}
-                />
-                <button
-                  type="submit"
-                  className="mentor-primary-btn"
-                  disabled={ctx.examLocked || chatLoading || !chatInput.trim()}
-                >
-                  <Send size={14} />
-                  <span>{label('Send')}</span>
-                </button>
-              </div>
-              {turns.length > 0 && (
-                <button
-                  type="button"
-                  className="mentor-secondary-btn"
-                  onClick={handleClearChat}
-                >
-                  <Trash2 size={13} />
-                  <span>{label('Clear')}</span>
-                </button>
-              )}
-            </form>
-          )}
-
-          <footer className="mentor-footer">
-            {label('Educational study reference only — not financial advice or live trade signals.')}
-          </footer>
         </aside>
       </div>
     </div>,

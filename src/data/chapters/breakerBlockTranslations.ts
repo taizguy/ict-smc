@@ -929,4 +929,6 @@ export const breakerBlockTranslations: Record<string, string> = {
   'Ending 3 (No Retest / Runaway): Price races straight to the opposing liquidity draw without ever pulling back before the session window expires.': 'انجام 3 (بغیر ری ٹیسٹ روانگی): سیشن ختم ہونے سے پہلے واپس آئے بغیر قیمت سیدھی مخالف لیکویڈیٹی تک چلی جاتی ہے۔',
   'Three empirical breaker endings and stop placement tiers': 'تین عملی بریکر انجام اور اسٹاپ درجے',
   'Bullish Breaker Zone': 'بُلش بریکر زون',
+  'Overview': 'عمومی منظر',
+  'Interactive Breaker Block Blueprint Stage': 'انٹرایکٹو بریکر بلاک بلیو پرنٹ اسٹیج',
 };

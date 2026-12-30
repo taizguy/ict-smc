@@ -1005,4 +1005,8 @@ export const suspensionReaperTranslations: Record<string, string> = {
     'تمام مصنوعی NQ اور EUR/USD سسپنشن بلاک کینڈلز، ریپر IFVG اوورلیپس، فیوچرز کنٹریکٹ بیسز فرق اور کامک خاکے اصل تعلیمی وضاحتیں ہیں، لائیو کوٹس یا حقیقی عمل درآمد ریکارڈ نہیں۔',
   'All synthetic NQ and EUR/USD Suspension Block candles, Reaper IFVG overlaps, futures contract drift examples, and stick-figure comics in this chapter are illustrative chart-geometry studies, not live quotes or trading promises. Body gaps never guarantee a bounce or disclose participant intent.':
     'اس باب میں موجود تمام مصنوعی NQ اور EUR/USD سسپنشن بلاک کینڈلز، ریپر IFVG اوورلیپس، فیوچرز کنٹریکٹ فرق کی مثالیں اور اسٹک فگر کامکس صرف چارٹ ساخت کے وضاحتی مطالعے ہیں، لائیو کوٹس یا منافع کے وعدے نہیں۔ باڈی گیپس کبھی ردعمل کی ضمانت نہیں دیتے اور نہ شرکاء کی نیت ظاہر کرتے ہیں۔',
+  'Interactive Suspension & Reaper Blueprint (Motion Study)':
+    'انٹرایکٹو سسپنشن اور ریپر بلیو پرنٹ (موشن اسٹڈی)',
+  'Select Motion Study scenario': 'موشن اسٹڈی منظرنامہ منتخب کریں',
+  'Overview': 'عمومی منظر',
 };

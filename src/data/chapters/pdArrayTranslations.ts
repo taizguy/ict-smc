@@ -892,4 +892,6 @@ export const pdArrayTranslations: Record<string, string> = {
   Bar: 'کینڈل',
   'Original synthetic study candles (Close:': 'اصل فرضی مطالعاتی کینڈلز (کلوز:',
   ') — not live quotes.': ') — لائیو قیمتیں نہیں۔',
+  'Overview': 'عمومی منظر',
+  'Interactive PD Matrix Blueprint (Motion Study)': 'انٹرایکٹو PD میٹرکس بلیو پرنٹ (موشن اسٹڈی)',
 };

@@ -423,4 +423,58 @@ export const volumeImbalanceTranslations: Record<string, string> = {
     'گیپس اور امبیلنس تیز ری پرائسنگ یا سیشن وقفے کو ظاہر کرتے ہیں نہ کہ واپسی کی پابندی کو؛ بریک اوے گیپس کے خلاف اندھا دھند ٹریڈ لینا خطرناک نقصان کا باعث بن سکتا ہے۔',
   'All synthetic NQ, ES, and Spot FX body-gap, NWOG/NDOG, and Suspension Block examples are educational OHLC studies, not exchange depth feeds or predictive guarantees.':
     'NQ، ES اور اسپاٹ FX میں باڈی گیپ، NWOG/NDOG اور سسپنشن بلاک کی تمام فرضی مثالیں صرف تعلیمی OHLC مطالعات ہیں، نہ کہ ایکسچینج آرڈر بک فیڈز یا پیش گوئی کی ضمانتیں۔',
+
+  // 2D Gap & Void Motion Stage (Scene replacement)
+  'Gap & Liquidity Void Motion Stage (Synthetic 2D Study)':
+    'گیپ اور لیکویڈیٹی ووئڈ موشن اسٹیج (فرضی 2D مطالعہ)',
+  'Interactive candle gap and liquidity void model':
+    'انٹرایکٹو کینڈل گیپ اور لیکویڈیٹی ووئڈ ماڈل',
+  'Synthetic 2D candle study: switch between Volume Imbalance (2-candle body gap with overlapping wicks), Liquidity Void (multi-candle expansion leg), and True Opening Gap (zero overlap). Shaded band marks the active zone; amber line marks 50% CE.':
+    'فرضی 2D کینڈل مطالعہ: والیوم امبیلنس (اوورلیپنگ وِکس کے ساتھ 2 کینڈل باڈی گیپ)، لیکویڈیٹی ووئڈ (ملٹی کینڈل توسیعی لہر) اور حقیقی اوپننگ گیپ (صفر اوورلیپ) کے درمیان سوئچ کریں۔ شیڈڈ پٹی فعال زون اور امبر لکیر 50% CE دکھاتی ہے۔',
+  '2-Bar Body Gap': '2-بار باڈی گیپ',
+  'Multi-Bar Air Pocket': 'ملٹی بار ایئر پاکٹ',
+  'Zero Overlap': 'صفر اوورلیپ',
+  'C2 (VI)': 'C2 (VI)',
+  'CE Test': 'CE ٹیسٹ',
+  'Void Leg': 'ووئڈ لہر',
+  'Close': 'کلوز',
+  'Open': 'اوپن',
+  'CE Touch': 'CE ٹچ',
+  '1 / 4 · C1 Establishes Upper Wick': '1 / 4 · C1 اوپری وِک بناتی ہے',
+  'Candle 1 closes at 5000.00 with an upper wick reaching 5003.00.':
+    'کینڈل 1، 5000.00 پر کلوز ہوتی ہے جبکہ اوپری وِک 5003.00 تک جاتی ہے۔',
+  '2 / 4 · C2 Opens Above C1 Close': '2 / 4 · C2، C1 کلوز سے اوپر کھلتی ہے',
+  'Candle 2 opens at 5002.00—above C1 body—leaving a 2-point body gap.':
+    'کینڈل 2، 5002.00 پر کھلتی ہے—C1 باڈی سے اوپر—اور 2 پوائنٹ کا باڈی گیپ چھوڑتی ہے۔',
+  '3 / 4 · Overlapping Wick Probe': '3 / 4 · اوورلیپنگ وِک پروب',
+  'C2 wicks down into C1 upper shadow, hiding the Volume Imbalance from outer-wick scanners.':
+    'C2 کی وِک C1 کے اوپری سائے میں نیچے جاتی ہے، جس سے والیوم امبیلنس عام وِک اسکینرز سے چھپ جاتا ہے۔',
+  '4 / 4 · Retest at 50% CE Pivot': '4 / 4 · 50% CE پِیوٹ پر ری ٹیسٹ',
+  'Price later taps the 50% CE (5001.00) inside the [5000.00–5002.00] body gap and holds.':
+    'قیمت بعد میں [5000.00–5002.00] باڈی گیپ کے اندر 50% CE (5001.00) کو چھو کر سنبھل جاتی ہے۔',
+  '1 / 4 · Base Consolidation': '1 / 4 · بنیادی کنسولیڈیشن',
+  'Candle 1 anchors the origin before rapid multi-candle expansion.':
+    'کینڈل 1 تیز ملٹی کینڈل توسیع سے پہلے آغاز کی بنیاد رکھتی ہے۔',
+  '2 / 4 · First Impulse Leg': '2 / 4 · پہلی تیز لہر',
+  'Candle 2 expands sharply upward with minimal pullback wick.':
+    'کینڈل 2 معمولی پل بیک وِک کے ساتھ تیزی سے اوپر پھیلتی ہے۔',
+  '3 / 4 · Stacked Expansion Corridor': '3 / 4 · مسلسل توسیعی راہداری',
+  'Candle 3 stacks another wide range bar, forming a broad Liquidity Void.':
+    'کینڈل 3 ایک اور بڑی رینج بار بناتی ہے جس سے وسیع لیکویڈیٹی ووئڈ بنتا ہے۔',
+  '4 / 4 · Macro Expansion Complete': '4 / 4 · میکرو توسیع مکمل',
+  'Four stacked bars leave a wide thin-participation corridor with 50% CE at the midpoint.':
+    'چار مسلسل بارز درمیانی نقطے پر 50% CE کے ساتھ ایک وسیع کم شرکت والی راہداری چھوڑتی ہیں۔',
+  '1 / 4 · Pre-Break Settlement Close': '1 / 4 · وقفے سے پہلے سیٹلمنٹ کلوز',
+  'Session closes at C1 (20100.00) with high at 20102.00 before market halt.':
+    'مارکیٹ وقفے سے پہلے سیشن C1 (20100.00) پر کلوز ہوتا ہے جس کا ہائی 20102.00 ہے۔',
+  '2 / 4 · Reopen Prints Disconnected': '2 / 4 · ری اوپن پر مکمل فاصلہ',
+  'Next session opens at 20140.00, leaving total empty chart space.':
+    'اگلا سیشن 20140.00 پر کھلتا ہے اور چارٹ پر مکمل خالی جگہ چھوڑتا ہے۔',
+  '3 / 4 · Zero Wick or Body Overlap': '3 / 4 · وِک یا باڈی کا صفر اوورلیپ',
+  'Neither bodies nor wicks overlap between C1 High and C2 Low.':
+    'C1 ہائی اور C2 لو کے درمیان نہ باڈیز اوورلیپ کرتی ہیں اور نہ وِکس۔',
+  '4 / 4 · CE Midpoint Reference': '4 / 4 · CE وسطی حوالہ',
+  '50% CE divides the true opening gap as an equilibrium reference.':
+    '50% CE حقیقی اوپننگ گیپ کو توازن کے حوالے کے طور پر تقسیم کرتا ہے۔',
+  'Step': 'مرحلہ',
 };

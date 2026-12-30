@@ -1,13 +1,17 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Activity,
   AlertTriangle,
   CheckSquare,
   Compass,
   Layers,
+  Pause,
+  Play,
   PlayCircle,
   Repeat,
+  RotateCcw,
   ShieldCheck,
+  SkipForward,
   Sliders,
 } from 'lucide-react';
 import { useTranslation } from '../i18n/TranslationProvider';
@@ -29,7 +33,7 @@ export const InverseFvgHeroDiagram: React.FC = () => {
         <span className="ifvg-badge">{t('Synthetic Example')}</span>
       </div>
       <svg viewBox="0 0 740 265" className="ifvg-svg" role="img" aria-label={t('Bullish FVG 100 to 104 breached at 99 and retested from below at 101')}>
-        <rect x="12" y="12" width="716" height="241" rx="12" fill="var(--rr-paper)" stroke="var(--ifvg-border)" />
+        <rect x="12" y="12" width="716" height="241" rx="12" fill="var(--ifvg-paper)" stroke="var(--ifvg-border)" />
 
         {/* Phase backdrop bands */}
         <rect x="28" y="26" width="215" height="212" rx="8" fill="var(--ifvg-teal-soft)" />
@@ -41,21 +45,21 @@ export const InverseFvgHeroDiagram: React.FC = () => {
         <text x="600" y="46" textAnchor="middle" fill="var(--ifvg-accent)" fontSize="11.5" fontWeight="700">{t('3. Bearish IFVG Retest (101)')}</text>
 
         {/* Continuous saved 100-104 interval across all 3 stages */}
-        <rect x="38" y="96" width="664" height="58" rx="4" fill="var(--ifvg-amber-soft)" stroke="var(--ifvg-amber)" strokeWidth="1.5" strokeDasharray="5 4" />
-        <line x1="38" y1="125" x2="702" y2="125" stroke="var(--ifvg-amber)" strokeWidth="1.2" strokeDasharray="3 3" />
+        <rect x="114" y="96" width="588" height="58" rx="4" fill="var(--ifvg-amber-soft)" stroke="var(--ifvg-amber)" strokeWidth="1.5" strokeDasharray="5 4" />
+        <line x1="114" y1="125" x2="702" y2="125" stroke="var(--ifvg-amber)" strokeWidth="1.2" strokeDasharray="3 3" />
 
-        {/* Price coordinate pills */}
-        <text x="46" y="90" fill="var(--ifvg-amber)" fontSize="10.5" fontWeight="700" className="mono">104.00 ({t('Upper')})</text>
-        <text x="46" y="121" fill="var(--ifvg-muted)" fontSize="10" fontWeight="600" className="mono">102.00 (CE 50%)</text>
-        <text x="46" y="168" fill="var(--ifvg-amber)" fontSize="10.5" fontWeight="700" className="mono">100.00 ({t('Lower')})</text>
+        {/* Price coordinate pills in dedicated left gutter */}
+        <text x="108" y="100" textAnchor="end" fill="var(--ifvg-amber)" fontSize="10.5" fontWeight="700" className="mono">104.00</text>
+        <text x="108" y="129" textAnchor="end" fill="var(--ifvg-muted)" fontSize="10" fontWeight="600" className="mono">102.00 CE</text>
+        <text x="108" y="158" textAnchor="end" fill="var(--ifvg-amber)" fontSize="10.5" fontWeight="700" className="mono">100.00</text>
 
         {/* Stage 1: 3-candle Bullish FVG */}
-        <line x1="92" y1="148" x2="92" y2="196" stroke="var(--ifvg-teal)" strokeWidth="2" />
-        <rect x="83" y="154" width="18" height="32" rx="2" fill="var(--ifvg-teal)" />
-        <line x1="136" y1="84" x2="136" y2="162" stroke="var(--ifvg-teal)" strokeWidth="2" />
-        <rect x="127" y="92" width="18" height="64" rx="2" fill="var(--ifvg-teal)" />
-        <line x1="180" y1="62" x2="180" y2="108" stroke="var(--ifvg-teal)" strokeWidth="2" />
-        <rect x="171" y="70" width="18" height="26" rx="2" fill="var(--ifvg-teal)" />
+        <line x1="138" y1="148" x2="138" y2="196" stroke="var(--ifvg-teal)" strokeWidth="2" />
+        <rect x="130" y="154" width="16" height="32" rx="2" fill="var(--ifvg-teal)" />
+        <line x1="176" y1="84" x2="176" y2="162" stroke="var(--ifvg-teal)" strokeWidth="2" />
+        <rect x="168" y="92" width="16" height="64" rx="2" fill="var(--ifvg-teal)" />
+        <line x1="214" y1="62" x2="214" y2="108" stroke="var(--ifvg-teal)" strokeWidth="2" />
+        <rect x="206" y="70" width="16" height="26" rx="2" fill="var(--ifvg-teal)" />
 
         {/* Stage 2: Breach candle closing at 99 (< 100) */}
         <line x1="312" y1="74" x2="312" y2="112" stroke="var(--ifvg-crimson)" strokeWidth="2" />
@@ -70,7 +74,7 @@ export const InverseFvgHeroDiagram: React.FC = () => {
         <rect x="535" y="176" width="18" height="20" rx="2" fill="var(--ifvg-teal)" />
         <line x1="588" y1="138" x2="588" y2="184" stroke="var(--ifvg-teal)" strokeWidth="2" />
         <rect x="579" y="144" width="18" height="32" rx="2" fill="var(--ifvg-teal)" />
-        <text x="588" y="133" textAnchor="middle" fill="var(--ifvg-accent)" fontSize="10" fontWeight="700" className="mono">{t('Retest 101')}</text>
+        <text x="588" y="86" textAnchor="middle" fill="var(--ifvg-accent)" fontSize="10" fontWeight="700" className="mono">{t('Retest 101')}</text>
         <line x1="636" y1="140" x2="636" y2="214" stroke="var(--ifvg-crimson)" strokeWidth="2.2" />
         <rect x="627" y="146" width="18" height="54" rx="2" fill="var(--ifvg-crimson)" />
         <line x1="678" y1="192" x2="678" y2="228" stroke="var(--ifvg-crimson)" strokeWidth="2.2" />
@@ -110,7 +114,7 @@ export const InverseFvgFlipDiagram: React.FC<{ staticOnly?: boolean }> = ({ stat
       </div>
 
       <svg viewBox="0 0 740 250" className="ifvg-svg" role="img" aria-label={t('Side by side comparison of Bearish IFVG and Bullish IFVG')}>
-        <rect x="12" y="12" width="716" height="226" rx="12" fill="var(--rr-paper)" stroke="var(--ifvg-border)" />
+        <rect x="12" y="12" width="716" height="226" rx="12" fill="var(--ifvg-paper)" stroke="var(--ifvg-border)" />
 
         {/* Left: Bearish IFVG */}
         <g opacity={focusMode === 'bullish' ? 0.3 : 1}>
@@ -122,30 +126,44 @@ export const InverseFvgFlipDiagram: React.FC<{ staticOnly?: boolean }> = ({ stat
           <text x="54" y="91" fill="var(--ifvg-ink)" fontSize="10" className="mono">104</text>
           <text x="54" y="152" fill="var(--ifvg-ink)" fontSize="10" className="mono">100</text>
 
-          {/* Path: Up gap -> Break down to 99 -> Rally to 101 -> Drop */}
-          <path d="M65 182 L115 74 L175 178 L235 124 L318 202" fill="none" stroke="var(--ifvg-crimson)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="175" cy="178" r="4.5" fill="var(--ifvg-crimson)" />
-          <text x="175" y="196" textAnchor="middle" fill="var(--ifvg-crimson)" fontSize="10" fontWeight="700" className="mono">{t('Close 99')}</text>
-          <circle cx="235" cy="124" r="4.5" fill="var(--ifvg-ink)" />
-          <text x="242" y="114" fill="var(--ifvg-ink)" fontSize="10" fontWeight="700" className="mono">{t('Retest 101')}</text>
+          {/* OHLC Candles: Up gap -> Break down to 99 -> Rally to 101 -> Drop */}
+          <line x1="76" y1="150" x2="76" y2="188" stroke="var(--ifvg-teal)" strokeWidth="2" />
+          <rect x="68" y="156" width="16" height="24" rx="2" fill="var(--ifvg-teal)" />
+          <line x1="120" y1="74" x2="120" y2="148" stroke="var(--ifvg-teal)" strokeWidth="2" />
+          <rect x="112" y="80" width="16" height="58" rx="2" fill="var(--ifvg-teal)" />
+          <line x1="176" y1="90" x2="176" y2="184" stroke="var(--ifvg-crimson)" strokeWidth="2.2" />
+          <rect x="167" y="96" width="18" height="78" rx="2" fill="var(--ifvg-crimson)" />
+          <text x="176" y="198" textAnchor="middle" fill="var(--ifvg-crimson)" fontSize="10" fontWeight="700" className="mono">{t('Close 99')}</text>
+          <line x1="236" y1="120" x2="236" y2="174" stroke="var(--ifvg-teal)" strokeWidth="2" />
+          <rect x="228" y="126" width="16" height="38" rx="2" fill="var(--ifvg-teal)" />
+          <text x="236" y="114" textAnchor="middle" fill="var(--ifvg-ink)" fontSize="10" fontWeight="700" className="mono">{t('Retest 101')}</text>
+          <line x1="298" y1="128" x2="298" y2="206" stroke="var(--ifvg-crimson)" strokeWidth="2.2" />
+          <rect x="289" y="134" width="18" height="62" rx="2" fill="var(--ifvg-crimson)" />
         </g>
 
         {/* Right: Bullish IFVG */}
         <g opacity={focusMode === 'bearish' ? 0.3 : 1}>
           <rect x="378" y="26" width="336" height="198" rx="10" fill="var(--ifvg-teal-soft)" stroke="var(--ifvg-teal)" strokeWidth="1.2" />
           <text x="546" y="48" textAnchor="middle" fill="var(--ifvg-teal)" fontSize="12.5" fontWeight="700">{t('Bullish Inversion (106–110)')}</text>
-          <text x="546" y="61" textAnchor="middle" fill="var(--ifvg-muted)" fontSize="10.5">{t('Origin: Bearish FVG → Close 111 → Retest 108')}</text>
+          <text x="546" y="65" textAnchor="middle" fill="var(--ifvg-muted)" fontSize="10.5">{t('Origin: Bearish FVG → Close 111 → Retest 108')}</text>
 
           <rect x="400" y="106" width="292" height="44" rx="4" fill="var(--ifvg-amber-soft)" stroke="var(--ifvg-amber)" strokeDasharray="4 3" />
           <text x="406" y="101" fill="var(--ifvg-ink)" fontSize="10" className="mono">110</text>
           <text x="406" y="162" fill="var(--ifvg-ink)" fontSize="10" className="mono">106</text>
 
-          {/* Path: Down gap -> Break up to 111 -> Pullback to 108 -> Rally */}
-          <path d="M418 82 L468 184 L528 92 L588 128 L670 74" fill="none" stroke="var(--ifvg-teal)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="528" cy="92" r="4.5" fill="var(--ifvg-teal)" />
-          <text x="528" y="83" textAnchor="middle" fill="var(--ifvg-teal)" fontSize="10" fontWeight="700" className="mono">{t('Close 111')}</text>
-          <circle cx="588" cy="128" r="4.5" fill="var(--ifvg-ink)" />
-          <text x="595" y="142" fill="var(--ifvg-ink)" fontSize="10" fontWeight="700" className="mono">{t('Retest 108')}</text>
+          {/* OHLC Candles: Down gap -> Break up to 111 -> Pullback to 108 -> Rally */}
+          <line x1="428" y1="74" x2="428" y2="108" stroke="var(--ifvg-crimson)" strokeWidth="2" />
+          <rect x="420" y="80" width="16" height="22" rx="2" fill="var(--ifvg-crimson)" />
+          <line x1="472" y1="110" x2="472" y2="188" stroke="var(--ifvg-crimson)" strokeWidth="2" />
+          <rect x="464" y="116" width="16" height="62" rx="2" fill="var(--ifvg-crimson)" />
+          <line x1="528" y1="84" x2="528" y2="176" stroke="var(--ifvg-teal)" strokeWidth="2.2" />
+          <rect x="519" y="92" width="18" height="72" rx="2" fill="var(--ifvg-teal)" />
+          <text x="528" y="80" textAnchor="middle" fill="var(--ifvg-teal)" fontSize="10" fontWeight="700" className="mono">{t('Close 111')}</text>
+          <line x1="588" y1="92" x2="588" y2="136" stroke="var(--ifvg-crimson)" strokeWidth="2" />
+          <rect x="580" y="98" width="16" height="30" rx="2" fill="var(--ifvg-crimson)" />
+          <text x="588" y="148" textAnchor="middle" fill="var(--ifvg-ink)" fontSize="10" fontWeight="700" className="mono">{t('Retest 108')}</text>
+          <line x1="650" y1="68" x2="650" y2="132" stroke="var(--ifvg-teal)" strokeWidth="2.2" />
+          <rect x="641" y="76" width="18" height="48" rx="2" fill="var(--ifvg-teal)" />
         </g>
       </svg>
       <figcaption className="ifvg-caption">
@@ -166,7 +184,7 @@ export const InverseFvgConfirmDiagram: React.FC = () => {
         </div>
       </div>
       <svg viewBox="0 0 740 245" className="ifvg-svg" role="img" aria-label={t('Wick probe vs close-through vs full-body-outside candle comparison')}>
-        <rect x="12" y="12" width="716" height="221" rx="12" fill="var(--rr-paper)" stroke="var(--ifvg-border)" />
+        <rect x="12" y="12" width="716" height="221" rx="12" fill="var(--ifvg-paper)" stroke="var(--ifvg-border)" />
 
         {/* Panel 1: Wick-only */}
         <rect x="26" y="26" width="220" height="193" rx="10" fill="var(--ifvg-surface)" stroke="var(--ifvg-border)" />
@@ -214,6 +232,32 @@ export const InverseFvgConfirmDiagram: React.FC = () => {
 export const InverseFvgSequenceSimulator: React.FC<{ staticOnly?: boolean }> = ({ staticOnly = false }) => {
   const { t } = useTranslation();
   const [stage, setStage] = useState(staticOnly ? 3 : 0);
+  const [playing, setPlaying] = useState(false);
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    if (staticOnly) return;
+    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!mq) return;
+    const sync = () => {
+      setReduced(mq.matches);
+      if (mq.matches) {
+        setPlaying(false);
+        setStage(3);
+      }
+    };
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, [staticOnly]);
+
+  useEffect(() => {
+    if (staticOnly || !playing || reduced) return;
+    const timer = setInterval(() => {
+      setStage((s) => (s + 1) % 4);
+    }, 1500);
+    return () => clearInterval(timer);
+  }, [staticOnly, playing, reduced]);
 
   const stages = [
     {
@@ -242,7 +286,8 @@ export const InverseFvgSequenceSimulator: React.FC<{ staticOnly?: boolean }> = (
     },
   ];
 
-  const active = stages[stage];
+  const activeStage = staticOnly ? 3 : stage;
+  const active = stages[activeStage];
 
   return (
     <figure className="ifvg-card" data-ifvg-figure="sequence">
@@ -257,19 +302,53 @@ export const InverseFvgSequenceSimulator: React.FC<{ staticOnly?: boolean }> = (
               <button
                 key={s.badge}
                 type="button"
-                className={`ifvg-btn ${stage === idx ? 'is-active' : ''}`}
-                aria-pressed={stage === idx}
-                onClick={() => setStage(idx)}
+                className={`ifvg-btn ${activeStage === idx ? 'is-active' : ''}`}
+                aria-pressed={activeStage === idx}
+                onClick={() => {
+                  setPlaying(false);
+                  setStage(idx);
+                }}
               >
                 {t(`Stage ${idx + 1}`)}
               </button>
             ))}
+            <button
+              type="button"
+              className="ifvg-btn"
+              disabled={reduced}
+              onClick={() => setPlaying((p) => !p)}
+            >
+              {playing ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
+              <span>{t(playing ? 'Pause' : 'Play')}</span>
+            </button>
+            <button
+              type="button"
+              className="ifvg-btn"
+              onClick={() => {
+                setPlaying(false);
+                setStage((s) => (s + 1) % 4);
+              }}
+            >
+              <SkipForward size={13} aria-hidden="true" />
+              <span>{t('Step')}</span>
+            </button>
+            <button
+              type="button"
+              className="ifvg-btn"
+              onClick={() => {
+                setPlaying(false);
+                setStage(0);
+              }}
+            >
+              <RotateCcw size={13} aria-hidden="true" />
+              <span>{t('Reset')}</span>
+            </button>
           </div>
         )}
       </div>
 
       <svg viewBox="0 0 740 205" className="ifvg-svg" role="img" aria-label={t('Four-stage IFVG progressive lifecycle chart')}>
-        <rect x="12" y="12" width="716" height="181" rx="10" fill="var(--rr-paper)" stroke="var(--ifvg-border)" />
+        <rect x="12" y="12" width="716" height="181" rx="10" fill="var(--ifvg-paper)" stroke="var(--ifvg-border)" />
         <rect x="44" y="64" width="652" height="54" rx="4" fill="var(--ifvg-amber-soft)" stroke="var(--ifvg-amber)" strokeDasharray="4 3" />
         <line x1="44" y1="91" x2="696" y2="91" stroke="var(--ifvg-amber)" strokeDasharray="3 3" strokeWidth="1" />
         <text x="50" y="58" fill="var(--ifvg-amber)" fontSize="10" fontWeight="700" className="mono">104</text>
@@ -285,7 +364,7 @@ export const InverseFvgSequenceSimulator: React.FC<{ staticOnly?: boolean }> = (
         <rect x="192" y="42" width="18" height="24" rx="2" fill="var(--ifvg-teal)" />
 
         {/* Stage 2+ */}
-        {stage >= 1 ? (
+        {activeStage >= 1 ? (
           <g>
             <line x1="305" y1="68" x2="305" y2="156" stroke="var(--ifvg-crimson)" strokeWidth="2.2" />
             <rect x="295" y="74" width="20" height="72" rx="2" fill="var(--ifvg-crimson)" />
@@ -296,7 +375,7 @@ export const InverseFvgSequenceSimulator: React.FC<{ staticOnly?: boolean }> = (
         )}
 
         {/* Stage 3+ */}
-        {stage >= 2 && (
+        {activeStage >= 2 && (
           <g>
             <line x1="435" y1="128" x2="435" y2="164" stroke="var(--ifvg-teal)" strokeWidth="2" />
             <rect x="426" y="134" width="18" height="22" rx="2" fill="var(--ifvg-teal)" />
@@ -307,7 +386,7 @@ export const InverseFvgSequenceSimulator: React.FC<{ staticOnly?: boolean }> = (
         )}
 
         {/* Stage 4 */}
-        {stage >= 3 && (
+        {activeStage >= 3 && (
           <g>
             <line x1="575" y1="102" x2="575" y2="166" stroke="var(--ifvg-crimson)" strokeWidth="2.2" />
             <rect x="566" y="108" width="18" height="46" rx="2" fill="var(--ifvg-crimson)" />
@@ -317,7 +396,7 @@ export const InverseFvgSequenceSimulator: React.FC<{ staticOnly?: boolean }> = (
           </g>
         )}
 
-        {stage === 0 && (
+        {activeStage === 0 && (
           <text x="472" y="106" textAnchor="middle" fill="var(--ifvg-muted)" fontSize="12" fontWeight="600">{t('Future candles hidden until Stage 2–4')}</text>
         )}
       </svg>
@@ -346,24 +425,50 @@ export const InverseFvgContextDiagram: React.FC = () => {
           <span>{t('Context Filter: High-Confluence Sweep vs. Consolidation Chop')}</span>
         </div>
       </div>
-      <svg viewBox="0 0 740 215" className="ifvg-svg" role="img" aria-label={t('High context liquidity sweep plus MSS IFVG vs low context chop')}>
-        <rect x="12" y="12" width="716" height="191" rx="12" fill="var(--rr-paper)" stroke="var(--ifvg-border)" />
+      <svg viewBox="0 0 740 218" className="ifvg-svg" role="img" aria-label={t('High context liquidity sweep plus MSS IFVG vs low context chop')}>
+        <rect x="12" y="12" width="716" height="194" rx="12" fill="var(--ifvg-paper)" stroke="var(--ifvg-border)" />
 
         {/* Left: High-Context */}
-        <rect x="26" y="26" width="336" height="163" rx="10" fill="var(--ifvg-teal-soft)" stroke="var(--ifvg-teal)" strokeWidth="1.2" />
+        <rect x="26" y="26" width="336" height="166" rx="10" fill="var(--ifvg-teal-soft)" stroke="var(--ifvg-teal)" strokeWidth="1.2" />
         <text x="194" y="48" textAnchor="middle" fill="var(--ifvg-teal)" fontSize="12" fontWeight="700">{t('High-Context IFVG Sequence')}</text>
-        <line x1="48" y1="84" x2="180" y2="84" stroke="var(--ifvg-muted)" strokeDasharray="4 3" strokeWidth="1.2" />
+        <line x1="48" y1="84" x2="195" y2="84" stroke="var(--ifvg-muted)" strokeDasharray="4 3" strokeWidth="1.2" />
         <text x="52" y="79" fill="var(--ifvg-muted)" fontSize="9.5">{t('Prior BSL High')}</text>
-        <path d="M56 132 L106 84 L132 104 L162 66 L216 154 L264 114 L326 172" fill="none" stroke="var(--ifvg-teal)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
         <rect x="148" y="106" width="144" height="22" rx="3" fill="var(--ifvg-amber-soft)" stroke="var(--ifvg-amber)" />
-        <text x="194" y="176" textAnchor="middle" fill="var(--ifvg-ink)" fontSize="10.5">{t('1. BSL Sweep → 2. MSS + Breach → 3. Killzone Retest')}</text>
+        {/* OHLC Candles: Rally -> Sweep -> MSS Breach -> Retest -> Drop */}
+        <rect x="64" y="104" width="12" height="28" rx="1.5" fill="var(--ifvg-teal)" />
+        <rect x="104" y="84" width="12" height="24" rx="1.5" fill="var(--ifvg-teal)" />
+        <line x1="154" y1="62" x2="154" y2="104" stroke="var(--ifvg-crimson)" strokeWidth="1.8" />
+        <rect x="148" y="74" width="12" height="26" rx="1.5" fill="var(--ifvg-crimson)" />
+        <rect x="204" y="102" width="12" height="44" rx="1.5" fill="var(--ifvg-crimson)" />
+        <rect x="252" y="114" width="12" height="22" rx="1.5" fill="var(--ifvg-teal)" />
+        <rect x="304" y="122" width="12" height="36" rx="1.5" fill="var(--ifvg-crimson)" />
+        <text x="194" y="178" textAnchor="middle" fill="var(--ifvg-ink)" fontSize="10.5">{t('1. BSL Sweep → 2. MSS + Breach → 3. Killzone Retest')}</text>
 
         {/* Right: Low-Context Chop */}
-        <rect x="378" y="26" width="336" height="163" rx="10" fill="var(--ifvg-crimson-soft)" stroke="var(--ifvg-crimson)" strokeWidth="1.2" />
+        <rect x="378" y="26" width="336" height="166" rx="10" fill="var(--ifvg-crimson-soft)" stroke="var(--ifvg-crimson)" strokeWidth="1.2" />
         <text x="546" y="48" textAnchor="middle" fill="var(--ifvg-crimson)" fontSize="12" fontWeight="700">{t('Low-Context Range Whipsaw')}</text>
         <rect x="404" y="96" width="284" height="32" rx="3" fill="var(--ifvg-amber-soft)" stroke="var(--ifvg-amber)" />
-        <path d="M412 128 L448 84 L486 140 L526 86 L568 138 L612 88 L664 134" fill="none" stroke="var(--ifvg-crimson)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        <text x="546" y="176" textAnchor="middle" fill="var(--ifvg-ink)" fontSize="10.5">{t('Repeated crossings inside tight chop — skip or log expiry')}</text>
+        {/* Whipsaw overlapping OHLC candles */}
+        {[
+          { x: 420, y: 92, h: 36, bull: true },
+          { x: 462, y: 88, h: 46, bull: false },
+          { x: 504, y: 86, h: 44, bull: true },
+          { x: 546, y: 90, h: 42, bull: false },
+          { x: 588, y: 88, h: 40, bull: true },
+          { x: 630, y: 90, h: 42, bull: false },
+          { x: 668, y: 92, h: 34, bull: true },
+        ].map((c, idx) => (
+          <rect
+            key={idx}
+            x={c.x}
+            y={c.y}
+            width="12"
+            height={c.h}
+            rx="1.5"
+            fill={c.bull ? 'var(--ifvg-teal)' : 'var(--ifvg-crimson)'}
+          />
+        ))}
+        <text x="546" y="178" textAnchor="middle" fill="var(--ifvg-ink)" fontSize="10.5">{t('Repeated crossings inside tight chop — skip or log expiry')}</text>
       </svg>
     </figure>
   );
@@ -488,7 +593,7 @@ export const InverseFvgCalculator: React.FC<{ staticOnly?: boolean }> = ({ stati
       <div className="ifvg-metrics-row">
         <div className="ifvg-metric">
           <div className="ifvg-metric-label">{t('Fixed Box / CE (50%)')}</div>
-          <div className="ifvg-metric-val">{res.low}–{res.high} / {res.ce}</div>
+          <div className="ifvg-metric-val"><bdi dir="ltr">{res.low}–{res.high} / {res.ce}</bdi></div>
         </div>
         <div className="ifvg-metric">
           <div className="ifvg-metric-label">{t('Breach Qualification')}</div>
@@ -496,16 +601,16 @@ export const InverseFvgCalculator: React.FC<{ staticOnly?: boolean }> = ({ stati
         </div>
         <div className="ifvg-metric">
           <div className="ifvg-metric-label">{t('Entry / Risk / Reward')}</div>
-          <div className="ifvg-metric-val">{res.assumedEntry} / {res.riskPoints} / {res.rewardPoints}</div>
+          <div className="ifvg-metric-val"><bdi dir="ltr">{res.assumedEntry} / {res.riskPoints} / {res.rewardPoints}</bdi></div>
         </div>
         <div className="ifvg-metric">
           <div className="ifvg-metric-label">{t('Planned R (Before Costs)')}</div>
-          <div className="ifvg-metric-val">{res.rMultiple !== null ? `${res.rMultiple}R` : t('Invalid')}</div>
+          <div className="ifvg-metric-val">{res.rMultiple !== null ? <bdi dir="ltr">{res.rMultiple}R</bdi> : t('Invalid')}</div>
         </div>
         <div className="ifvg-metric">
           <div className="ifvg-metric-label">{t('Pattern Invalidation Close')}</div>
           <div className="ifvg-metric-val">
-            {direction === 'bearish' ? `> ${res.invalidationPrice}` : `< ${res.invalidationPrice}`}{' '}
+            <bdi dir="ltr">{direction === 'bearish' ? `> ${res.invalidationPrice}` : `< ${res.invalidationPrice}`}</bdi>{' '}
             <span className="ifvg-metric-note">
               ({t(res.stopOutsideInvalidation ? 'Stop outside box' : 'Stop inside box')})
             </span>
@@ -539,7 +644,7 @@ export const InverseFvgFailureAndChecklist: React.FC<{ staticOnly?: boolean }> =
           <AlertTriangle size={16} aria-hidden="true" />
           <span>{t('3 Failure Branches & 6-Gate IFVG Audit Checklist')}</span>
         </div>
-        <span className="ifvg-mono-badge">{pct}%</span>
+        <span className="ifvg-mono-badge"><bdi dir="ltr">{pct}%</bdi></span>
       </div>
 
       <div className="ifvg-case-grid">

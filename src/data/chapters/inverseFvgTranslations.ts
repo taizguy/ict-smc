@@ -407,4 +407,55 @@ export const inverseFvgTranslations: Record<string, string> = {
     'LearnSMC باب 28 گوگل اور یوٹیوب تحقیقی خلاصہ (2026-11-29)',
   'Benchmarking beginner-to-advanced IFVG mechanics, bullish/bearish role reversal, liquidity sweep + MSS + Killzone confluence, and PD array comparison.':
     'ابتدائی تا ایڈوانسڈ IFVG میکینکس، بُلش/بیئرش کردار تبدیلی، لیکویڈیٹی سویپ + MSS + کِل زون ہم آہنگی اور PD اریز موازنے کا معیار۔',
+
+  // 2D Role-Reversal Motion Study (Scene replacement)
+  'Role-Reversal Motion Study: IFVG Breach, Retest & Invalidation':
+    'کردار تبدیلی موشن اسٹڈی: IFVG بریک، ری ٹیسٹ اور منسوخی',
+  'Interactive IFVG role reversal candlestick model':
+    'انٹرایکٹو IFVG کردار تبدیلی کینڈل اسٹک ماڈل',
+  'Fixed 3-candle FVG coordinates with 50% CE midpoint line. Switch modes to compare a Bearish IFVG rejection, Bullish IFVG bounce, and a Failed Retest closing back across the far boundary.':
+    '50% CE وسطی لکیر کے ساتھ مقررہ تین کینڈلز FVG حدود۔ بیئرش IFVG ریجیکشن، بُلش IFVG باؤنس اور ناکام ری ٹیسٹ کا موازنہ کرنے کے لیے موڈ تبدیل کریں۔',
+  '100–104 Flip': '100–104 فلپ',
+  '106–110 Flip': '106–110 فلپ',
+  'Invalidated > 104': 'منسوخ > 104',
+  'Reject': 'ردعمل',
+  'Rally': 'اچھال',
+  'Deep Test': 'گہرا ٹیسٹ',
+  'Invalidated': 'منسوخ',
+  '1 / 4 · Original Bullish FVG (100–104)': '1 / 4 · اصل بُلش FVG (100–104)',
+  'Three bullish candles establish a fixed 100–104 Fair Value Gap with 50% CE at 102.':
+    'تین بُلش کینڈلز 102 پر 50% CE کے ساتھ 100–104 کا مقررہ فیئر ویلیو گیپ بناتی ہیں۔',
+  '2 / 4 · Close-Through Breach (99)': '2 / 4 · کلوز تھرو بریک (99)',
+  'A completed bearish bar closes at 99 (< 100), breaking the bullish FVG and flipping it to a Bearish IFVG.':
+    'مکمل بیئرش کینڈل 99 (< 100) پر بند ہو کر بُلش FVG کو توڑتی اور بیئرش IFVG میں بدل دیتی ہے۔',
+  '3 / 4 · Underside Retest (101)': '3 / 4 · نچلی سمت سے ری ٹیسٹ (101)',
+  'Price rallies back from below into 101, testing the fixed 100–104 zone as new resistance.':
+    'قیمت نیچے سے واپس 101 تک آ کر مقررہ 100–104 زون کو نئی مزاحمت کے طور پر ٹیسٹ کرتی ہے۔',
+  '4 / 4 · Bearish Rejection & Continuation': '4 / 4 · بیئرش ردعمل اور تسلسل',
+  'Sellers reject the underside of the Bearish IFVG and expand lower toward target liquidity.':
+    'فروخت کنندگان بیئرش IFVG کے نیچے سے ردعمل دے کر قیمت کو ہدف لیکویڈیٹی کی طرف نیچے لے جاتے ہیں۔',
+  '1 / 4 · Original Bearish FVG (106–110)': '1 / 4 · اصل بیئرش FVG (106–110)',
+  'Three bearish candles leave a fixed 106–110 bearish FVG with 50% CE at 108.':
+    'تین بیئرش کینڈلز 108 پر 50% CE کے ساتھ 106–110 کا مقررہ بیئرش FVG چھوڑتی ہیں۔',
+  '2 / 4 · Upside Breach Close (111)': '2 / 4 · اوپری بریک کلوز (111)',
+  'A completed bullish candle closes at 111 (> 110), inverting the gap into a Bullish IFVG.':
+    'مکمل بُلش کینڈل 111 (> 110) پر بند ہو کر گیپ کو بُلش IFVG میں بدل دیتی ہے۔',
+  '3 / 4 · Topside Retest (108 CE)': '3 / 4 · اوپری سمت سے ری ٹیسٹ (108 CE)',
+  'Price pulls back from above to 108 CE inside the inverted zone.':
+    'قیمت اوپر سے واپس 108 CE پر اِنورٹڈ زون کے اندر آتی ہے۔',
+  '4 / 4 · Support Hold & Expansion': '4 / 4 · سپورٹ برقرار اور توسیع',
+  'Buyers defend the Bullish IFVG and expand higher above 111.':
+    'خریدار بُلش IFVG کا دفاع کرتے ہیں اور قیمت 111 سے اوپر پھیل جاتی ہے۔',
+  'Fixed 100–104 FVG forms on three bullish candles.':
+    'تین بُلش کینڈلز پر مقررہ 100–104 FVG بنتا ہے۔',
+  '2 / 4 · Initial Breach Close (99)': '2 / 4 · ابتدائی بریک کلوز (99)',
+  'Candle closes at 99 (< 100), activating the Bearish IFVG watch.':
+    'کینڈل 99 (< 100) پر کلوز ہوتی ہے اور بیئرش IFVG نگرانی فعال ہو جاتی ہے۔',
+  '3 / 4 · Retest Pushes Deep Into Box': '3 / 4 · ری ٹیسٹ باکس میں گہرا داخل',
+  'Price rallies into the upper half of 100–104 without showing bearish rejection.':
+    'قیمت بیئرش ردعمل دکھائے بغیر 100–104 کے اوپری نصف میں چلی جاتی ہے۔',
+  '4 / 4 · Close Back Above 104 (Invalidated)': '4 / 4 · 104 سے اوپر کلوز (منسوخ)',
+  'A completed candle closes above 104, invalidating the Bearish IFVG thesis completely.':
+    'مکمل کینڈل 104 سے اوپر کلوز ہو کر بیئرش IFVG مفروضے کو مکمل منسوخ کر دیتی ہے۔',
+  'Step': 'مرحلہ',
 };

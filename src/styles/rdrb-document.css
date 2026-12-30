@@ -532,23 +532,11 @@ html[data-theme='dark'] .rdrb-document {
   inline-size: 100%;
   min-inline-size: 0;
   position: relative;
-  aspect-ratio: 1.72;
-  min-height: 290px;
-  max-height: 460px;
   overflow: hidden;
   background: var(--rdrb-cinema-bg);
   color: var(--rdrb-cinema-ink);
   isolation: isolate;
   direction: ltr;
-}
-
-.rdrb-cinema canvas,
-.rdrb-cinema-fallback,
-.rdrb-scene-labels {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
 }
 
 .rdrb-cinema-fallback {

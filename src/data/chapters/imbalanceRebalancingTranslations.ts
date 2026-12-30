@@ -393,4 +393,57 @@ export const imbalanceRebalancingTranslations: Record<string, string> = {
     'بریک اوے گیپس کنسولیڈیشن کے بعد نئی سمتی توسیع کے آغاز پر بنتے ہیں اور اکثر غیر فِل شدہ یا محض سطحی ٹیسٹ رہتے ہیں۔',
   'All synthetic EUR/USD and NQ imbalance intervals, 50% CE midpoints, and BPR overlaps are educational chart-geometry models, not live quotes or guaranteed fill schedules.':
     'تمام فرضی EUR/USD اور NQ امبیلنس وقفے، 50% CE مڈ پوائنٹس اور BPR اوورلیپس صرف تعلیمی چارٹ جیومیٹری ماڈلز ہیں، نہ کہ لائیو قیمتیں یا فِل ہونے کی ضمانت۔',
+
+  // Interactive 2D Rebalancing Engine (Scene replacement)
+  'Interactive Rebalancing Engine: CE Test, BPR Overlap & Breakaway Bypass':
+    'انٹرایکٹو ری بیلنسنگ انجن: CE ٹیسٹ، BPR اوورلیپ اور بریک اوے بائی پاس',
+  'Interactive imbalance rebalancing simulation': 'انٹرایکٹو امبیلنس ری بیلنسنگ سیمولیشن',
+  'Synthetic 2D rebalancing study: switch between 50% CE Pivot, BPR Intersection, and Breakaway Bypass to see why price revisits some imbalances and ignores others.':
+    'فرضی 2D ری بیلنسنگ مطالعہ: 50% CE پِیوٹ، BPR انٹرسیکشن اور بریک اوے بائی پاس کے درمیان سوئچ کر کے دیکھیں کہ قیمت بعض امبیلنسز پر کیوں لوٹتی ہے اور بعض کو نظرانداز کیوں کرتی ہے۔',
+  '50% CE Pivot': '50% CE پِیوٹ',
+  'BPR Intersection': 'BPR اوورلیپ',
+  'No Pullback Fill': 'بغیر پل بیک فِل',
+  '50% CE': '50% CE',
+  'Resume': 'تسلسل',
+  'BPR': 'BPR',
+  'Expand': 'توسیع',
+  'Bypass': 'بائی پاس',
+  'Open Gap': 'کھلا گیپ',
+  '1 / 4 · BISI Displacement Gap': '1 / 4 · BISI ڈسپلیسمنٹ گیپ',
+  'Candle 2 rallies aggressively, leaving C1 High (100.00) below C3 Low (102.40) with 50% CE at 101.20.':
+    'کینڈل 2 تیزی سے اوپر جاتی ہے اور C1 ہائی (100.00) کو C3 لو (102.40) سے نیچے چھوڑتی ہے جبکہ 50% CE 101.20 پر ہے۔',
+  '2 / 4 · Initiative Cooling': '2 / 4 · ابتدائی رفتار کا تھمنا',
+  'After peaking, short-term profit taking rotates price back toward the proximal 102.40 boundary.':
+    'چوٹی کے بعد قلیل مدتی منافع سمیٹنے سے قیمت قریبی 102.40 حد کی طرف واپس آتی ہے۔',
+  '3 / 4 · 50% CE Midpoint Test': '3 / 4 · 50% CE وسطی ٹیسٹ',
+  'Price dips to 101.20 CE where passive resting bids absorb selling without closing below 100.00.':
+    'قیمت 101.20 CE تک آتی ہے جہاں پیسو بِڈز 100.00 کے نیچے کلوز ہوئے بغیر فروخت کو جذب کرتی ہیں۔',
+  '4 / 4 · Continuation Leg': '4 / 4 · تسلسل کی لہر',
+  'Buy-side flow resumes from the 50% CE pivot, expanding above the prior swing high.':
+    '50% CE پِیوٹ سے خریداری دوبارہ شروع ہو کر پچھلے سوئنگ ہائی سے اوپر پھیلتی ہے۔',
+  '1 / 4 · Primary BISI Formed': '1 / 4 · بنیادی BISI تشکیل',
+  'Upward displacement establishes a 100.00–102.40 BISI corridor.':
+    'اوپر کی ڈسپلیسمنٹ 100.00–102.40 کا BISI زون بناتی ہے۔',
+  '2 / 4 · Opposing SIBI Overlap': '2 / 4 · مخالف SIBI اوورلیپ',
+  'A sharp pullback prints an opposing SIBI across 100.60–101.90, isolating a tighter BPR overlap.':
+    'تیز پل بیک 100.60–101.90 پر مخالف SIBI بناتا ہے جس سے تنگ BPR اوورلیپ الگ ہوتا ہے۔',
+  '3 / 4 · BPR Core Rejection': '3 / 4 · BPR مرکز سے ردعمل',
+  'Price finds immediate support inside the cross-hatched BPR overlap without needing a deep 100.00 test.':
+    'قیمت کراس ہیچڈ BPR اوورلیپ میں فوری سپورٹ پا لیتی ہے اور 100.00 کے گہرے ٹیسٹ کی ضرورت نہیں رہتی۔',
+  '4 / 4 · Dual-Imbalance Launch': '4 / 4 · دوہرا امبیلنس اچھال',
+  'BPR acts as a refined institutional reference as price breaks higher.':
+    'قیمت اوپر بریک ہونے پر BPR ایک باریک ادارہ جاتی حوالے کا کام کرتا ہے۔',
+  '1 / 4 · Breakaway Displacement': '1 / 4 · بریک اوے ڈسپلیسمنٹ',
+  'Fresh structural expansion prints a 100.00–102.40 BISI immediately out of consolidation.':
+    'کنسولیڈیشن سے نکلنے والی نئی توسیع فوراً 100.00–102.40 کا BISI بناتی ہے۔',
+  '2 / 4 · Shallow Consolidation Only': '2 / 4 · محض سطحی ٹھہراؤ',
+  'Strong trend demand absorbs minor pauses above 102.40 without returning to the proximal edge.':
+    'مضبوط ٹرینڈ طلب 102.40 سے اوپر معمولی وقفوں کو جذب کر لیتی ہے اور قریبی کنارے پر نہیں لوٹتی۔',
+  '3 / 4 · Gap Bypassed Completely': '3 / 4 · گیپ مکمل بائی پاس',
+  'Waiters for a 50% CE limit fill are left behind as price continues trending higher.':
+    '50% CE لمٹ فِل کا انتظار کرنے والے پیچھے رہ جاتے ہیں کیونکہ قیمت اوپر بڑھتی رہتی ہے۔',
+  '4 / 4 · Probabilistic Proof': '4 / 4 · امکانی ثبوت',
+  'Breakaway gaps show why imbalances never carry a 100% mandatory fill rule.':
+    'بریک اوے گیپس ثابت کرتے ہیں کہ امبیلنس پر 100% فِل کا کوئی حتمی قانون لاگو نہیں ہوتا۔',
+  'Step': 'مرحلہ',
 };

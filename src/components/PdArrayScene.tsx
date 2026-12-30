@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import {
-  Camera,
   Eye,
   Pause,
   Play,
   RotateCcw,
+  Ruler,
   SkipBack,
   SkipForward,
 } from 'lucide-react';
@@ -15,11 +15,7 @@ import {
   syntheticPdFailureBars,
   type PdSyntheticBar,
 } from '../utils/pdArrayMath';
-import type {
-  PdCinemaScenario,
-  PdSceneController,
-} from '../utils/pdArraySceneRenderer';
-import { useInViewOnce } from '../hooks/useInViewOnce';
+import type { PdCinemaScenario } from '../utils/pdArraySceneRenderer';
 import { useTranslation } from '../i18n/TranslationProvider';
 
 const SCENARIOS: Record<
@@ -97,70 +93,108 @@ const SCENARIOS: Record<
   },
 };
 
-function Pd2DFallbackSvg({
+function PdBlueprintSvg({
   scenario,
   count,
+  rulerMode,
 }: {
   scenario: PdCinemaScenario;
   count: number;
+  rulerMode: boolean;
 }) {
   const { t } = useTranslation();
+  const uid = useId().replace(/:/g, '');
   const s = SCENARIOS[scenario];
   const minP = Math.min(s.low, ...s.bars.map((b) => b.low)) - (s.high - s.low) * 0.08;
   const maxP = Math.max(s.high, ...s.bars.map((b) => b.high)) + (s.high - s.low) * 0.08;
   const span = Math.max(0.0001, maxP - minP);
-  const scaleY = (p: number) => 250 - ((p - minP) / span) * 212;
+  const scaleY = (p: number) => 246 - ((p - minP) / span) * 206;
   const fmt = (n: number) => n.toFixed(s.decimals);
 
   const eqY = scaleY(s.eq);
   const hiY = scaleY(s.high);
   const loY = scaleY(s.low);
+  const q75Y = scaleY(s.q75);
+  const q25Y = scaleY(s.q25);
   const zTop = Math.min(scaleY(s.zoneLow), scaleY(s.zoneHigh));
   const zH = Math.max(8, Math.abs(scaleY(s.zoneLow) - scaleY(s.zoneHigh)));
   const shown = s.bars.slice(0, count);
 
+  const rawLabels = [
+    { rawY: hiY, text: `${t('100% High')} (${fmt(s.high)})`, color: 'var(--pd-prem)', bold: true },
+    { rawY: eqY, text: `${t('50% Eq')} (${fmt(s.eq)})`, color: 'var(--pd-indigo)', bold: true },
+    {
+      rawY: zTop + zH / 2,
+      text: `${t('Active Array')} (${fmt(s.zoneLow)}–${fmt(s.zoneHigh)})`,
+      color: s.isBullishZone ? 'var(--pd-disc)' : 'var(--pd-prem)',
+      bold: false,
+    },
+    { rawY: loY, text: `${t('0% Low')} (${fmt(s.low)})`, color: 'var(--pd-disc)', bold: true },
+  ].sort((a, b) => a.rawY - b.rawY);
+
+  const placedLabels = rawLabels.reduce<Array<{ rawY: number; y: number; text: string; color: string; bold: boolean }>>(
+    (acc, item) => {
+      const prevY = acc.length > 0 ? acc[acc.length - 1].y + 24 : 28;
+      const y = Math.min(252, Math.max(item.rawY, prevY));
+      acc.push({ ...item, y });
+      return acc;
+    },
+    [],
+  );
+
   return (
     <svg viewBox="0 0 760 278" className="pd-svg" role="img" aria-label={t(s.title)}>
-      <rect x={44} y={hiY} width={530} height={Math.max(4, eqY - hiY)} fill="var(--pd-prem-soft)" />
-      <rect x={44} y={eqY} width={530} height={Math.max(4, loY - eqY)} fill="var(--pd-disc-soft)" />
+      <defs>
+        <pattern id={`pd-grid-${uid}`} width="32" height="32" patternUnits="userSpaceOnUse">
+          <path d="M32 0H0V32" fill="none" stroke="var(--pd-grid)" strokeWidth="0.9" />
+        </pattern>
+      </defs>
 
-      <line x1={44} y1={hiY} x2={574} y2={hiY} stroke="var(--pd-prem)" strokeWidth={1.3} strokeDasharray="4 3" />
-      <text x={582} y={hiY + 4} fontSize={10.5} fontWeight={700} fill="var(--pd-prem)">
-        {t('100% High')} ({fmt(s.high)})
-      </text>
+      <rect x={44} y={20} width={520} height={234} rx={8} fill="var(--pd-paper)" stroke="var(--pd-border)" />
+      <rect x={44} y={20} width={520} height={234} rx={8} fill={`url(#pd-grid-${uid})`} />
 
-      <line x1={44} y1={eqY} x2={574} y2={eqY} stroke="var(--pd-indigo)" strokeWidth={2} />
-      <text x={582} y={eqY + 4} fontSize={11} fontWeight={700} fill="var(--pd-indigo)">
-        {t('50% Eq')} ({fmt(s.eq)})
-      </text>
+      <rect x={44} y={hiY} width={520} height={Math.max(4, eqY - hiY)} fill="var(--pd-prem-soft)" />
+      <rect x={44} y={eqY} width={520} height={Math.max(4, loY - eqY)} fill="var(--pd-disc-soft)" />
 
-      <line x1={44} y1={loY} x2={574} y2={loY} stroke="var(--pd-disc)" strokeWidth={1.3} strokeDasharray="4 3" />
-      <text x={582} y={loY + 4} fontSize={10.5} fontWeight={700} fill="var(--pd-disc)">
-        {t('0% Low')} ({fmt(s.low)})
-      </text>
+      {rulerMode && (
+        <g>
+          <line x1={44} y1={q75Y} x2={564} y2={q75Y} stroke="var(--pd-border)" strokeDasharray="3 3" strokeWidth={1} />
+          <text x={38} y={q75Y + 4} textAnchor="end" fontSize={9.5} fontWeight={600} fill="var(--pd-muted)">
+            75%
+          </text>
+          <line x1={44} y1={q25Y} x2={564} y2={q25Y} stroke="var(--pd-border)" strokeDasharray="3 3" strokeWidth={1} />
+          <text x={38} y={q25Y + 4} textAnchor="end" fontSize={9.5} fontWeight={600} fill="var(--pd-muted)">
+            25%
+          </text>
+        </g>
+      )}
+
+      <line x1={44} y1={hiY} x2={564} y2={hiY} stroke="var(--pd-prem)" strokeWidth={1.3} strokeDasharray="4 3" />
+      <line x1={44} y1={eqY} x2={564} y2={eqY} stroke="var(--pd-indigo)" strokeWidth={2} />
+      <line x1={44} y1={loY} x2={564} y2={loY} stroke="var(--pd-disc)" strokeWidth={1.3} strokeDasharray="4 3" />
 
       <rect
         x={44}
         y={zTop}
-        width={530}
+        width={520}
         height={zH}
         fill={s.isBullishZone ? 'var(--pd-disc)' : 'var(--pd-prem)'}
         fillOpacity={0.22}
         stroke={s.isBullishZone ? 'var(--pd-disc)' : 'var(--pd-prem)'}
         strokeDasharray="3 3"
       />
-      <text
-        x={582}
-        y={zTop + zH / 2 + 4}
-        fontSize={10}
-        fontWeight={600}
-        fill={s.isBullishZone ? 'var(--pd-disc)' : 'var(--pd-prem)'}
-      >
-        {t('Active Array')} ({fmt(s.zoneLow)}–{fmt(s.zoneHigh)})
-      </text>
+
+      {placedLabels.map((lbl, idx) => (
+        <g key={idx}>
+          <line x1={564} y1={lbl.rawY} x2={572} y2={lbl.y} stroke={lbl.color} strokeWidth={1.1} />
+          <text x={576} y={lbl.y + 4} fontSize={lbl.bold ? 10.5 : 10} fontWeight={lbl.bold ? 700 : 600} fill={lbl.color}>
+            {lbl.text}
+          </text>
+        </g>
+      ))}
 
       {shown.map((bar, i) => {
-        const cx = 78 + i * (470 / Math.max(1, s.bars.length - 1));
+        const cx = 78 + i * (460 / Math.max(1, s.bars.length - 1));
         const up = bar.close >= bar.open;
         const color =
           scenario === 'failure' && i >= s.bars.length - 2 && bar.close < s.low
@@ -174,6 +208,11 @@ function Pd2DFallbackSvg({
           <g key={bar.label}>
             <line x1={cx} y1={scaleY(bar.high)} x2={cx} y2={scaleY(bar.low)} stroke={color} strokeWidth={1.8} />
             <rect x={cx - 10} y={top} width={20} height={h} rx={2.5} fill={color} />
+            {rulerMode && (
+              <text x={cx} y={scaleY(bar.high) - 5} textAnchor="middle" fontSize={9} fontWeight={600} fill="var(--pd-muted)">
+                {fmt(bar.close)}
+              </text>
+            )}
             <text x={cx} y={268} textAnchor="middle" fontSize={9.5} fill="var(--pd-muted)">
               {bar.label}
             </text>
@@ -191,64 +230,29 @@ export function PdArrayScene({ staticOnly = false }: { staticOnly?: boolean }) {
   const [playing, setPlaying] = useState<boolean>(false);
   const [straightOn, setStraightOn] = useState<boolean>(false);
   const [speedMs, setSpeedMs] = useState<number>(850);
-  const [webglReady, setWebglReady] = useState<boolean>(false);
-
-  const stageRef = useRef<HTMLDivElement>(null);
-  const ctrlRef = useRef<PdSceneController | null>(null);
-  const inView = useInViewOnce(stageRef, staticOnly);
+  const [reduced, setReduced] = useState<boolean>(false);
 
   const spec = SCENARIOS[scenario];
+  const activeCount = staticOnly ? spec.bars.length : count;
 
   useEffect(() => {
-    if (staticOnly || !inView || !stageRef.current) return;
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
-    let cancelled = false;
-    let onResize: (() => void) | undefined;
-    import('../utils/pdArraySceneRenderer')
-      .then(({ createPdArrayScene }) => {
-        if (cancelled || !stageRef.current) return;
-        const ctrl = createPdArrayScene(stageRef.current, SCENARIOS, scenario, count);
-        if (!ctrl) {
-          setWebglReady(false);
-          return;
-        }
-        ctrlRef.current = ctrl;
-        setWebglReady(true);
-
-        onResize = () => {
-          if (stageRef.current && ctrlRef.current) {
-            ctrlRef.current.resize(stageRef.current.clientWidth, stageRef.current.clientHeight);
-          }
-        };
-        window.addEventListener('resize', onResize);
-      })
-      .catch(() => {
-        if (!cancelled) setWebglReady(false);
-      });
-
-    return () => {
-      cancelled = true;
-      if (onResize) window.removeEventListener('resize', onResize);
-      if (ctrlRef.current) {
-        ctrlRef.current.dispose();
-        ctrlRef.current = null;
+    if (staticOnly || typeof window === 'undefined') return;
+    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!mq) return;
+    const sync = () => {
+      setReduced(mq.matches);
+      if (mq.matches) {
+        setPlaying(false);
+        setCount(spec.bars.length);
       }
     };
-  }, [staticOnly, inView]);
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, [staticOnly, spec.bars.length]);
 
   useEffect(() => {
-    ctrlRef.current?.setScenario(scenario);
-    ctrlRef.current?.setVisibleCount(count);
-  }, [scenario, count]);
-
-  useEffect(() => {
-    ctrlRef.current?.setCameraMode(straightOn);
-  }, [straightOn]);
-
-  useEffect(() => {
-    if (!playing) return;
+    if (!playing || reduced || staticOnly) return;
     const timer = window.setInterval(() => {
       setCount((c) => {
         if (c >= spec.bars.length) {
@@ -259,7 +263,7 @@ export function PdArrayScene({ staticOnly = false }: { staticOnly?: boolean }) {
       });
     }, speedMs);
     return () => window.clearInterval(timer);
-  }, [playing, speedMs, spec.bars.length]);
+  }, [playing, speedMs, spec.bars.length, reduced, staticOnly]);
 
   const handleScenario = (next: PdCinemaScenario) => {
     setPlaying(false);
@@ -290,7 +294,7 @@ export function PdArrayScene({ staticOnly = false }: { staticOnly?: boolean }) {
     }
   };
 
-  const activeBar = spec.bars[Math.max(0, count - 1)];
+  const activeBar = spec.bars[Math.max(0, activeCount - 1)];
 
   return (
     <figure
@@ -301,8 +305,8 @@ export function PdArrayScene({ staticOnly = false }: { staticOnly?: boolean }) {
     >
       <div className="pd-figure-head">
         <span className="pd-head-title">
-          <Camera size={16} aria-hidden="true" />
-          <span>{t('Interactive 3D PD Matrix Cinema (Motion Study)')}</span>
+          <Eye size={16} aria-hidden="true" />
+          <span>{t('Interactive PD Matrix Blueprint (Motion Study)')}</span>
         </span>
         <div className="pd-controls" role="group" aria-label={t('Select PD Array scenario')}>
           {(['bullish', 'bearish', 'continuum', 'failure'] as PdCinemaScenario[]).map((key) => (
@@ -321,103 +325,96 @@ export function PdArrayScene({ staticOnly = false }: { staticOnly?: boolean }) {
       <div className="pd-cinema-stage-wrap">
         <div className="pd-cinema-hud">
           <span className="pd-hud-pill pd-hud-prem">
-            {t('Premium')} (&gt;50%): {spec.eq.toFixed(spec.decimals)}–{spec.high.toFixed(spec.decimals)}
+            {t('Premium')} (<bdi dir="ltr">&gt;50%</bdi>): <bdi dir="ltr">{spec.eq.toFixed(spec.decimals)}–{spec.high.toFixed(spec.decimals)}</bdi>
           </span>
           <span className="pd-hud-pill pd-hud-eq">
-            {t('50% Eq')}: {spec.eq.toFixed(spec.decimals)}
+            {t('50% Eq')}: <bdi dir="ltr">{spec.eq.toFixed(spec.decimals)}</bdi>
           </span>
           <span className="pd-hud-pill pd-hud-disc">
-            {t('Discount')} (&lt;50%): {spec.low.toFixed(spec.decimals)}–{spec.eq.toFixed(spec.decimals)}
+            {t('Discount')} (<bdi dir="ltr">&lt;50%</bdi>): <bdi dir="ltr">{spec.low.toFixed(spec.decimals)}–{spec.eq.toFixed(spec.decimals)}</bdi>
           </span>
           <span className="pd-hud-pill pd-hud-zone">{t(spec.zoneLabel)}</span>
         </div>
 
-        {!staticOnly && (
-          <div
-            ref={stageRef}
-            className="pd-webgl-canvas"
-            style={{ display: webglReady ? 'block' : 'none' }}
-          />
-        )}
-
-        {(staticOnly || !webglReady) && <Pd2DFallbackSvg scenario={scenario} count={count} />}
+        <PdBlueprintSvg scenario={scenario} count={activeCount} rulerMode={straightOn} />
       </div>
 
-      <div className="pd-cinema-dock">
-        <div className="pd-controls">
-          <button
-            type="button"
-            className="pd-btn is-primary"
-            onClick={() => {
-              if (count >= spec.bars.length) setCount(2);
-              setPlaying((p) => !p);
-            }}
-          >
-            {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-            <span>{t(playing ? 'Pause' : 'Play')}</span>
-          </button>
-          <button
-            type="button"
-            className="pd-btn"
-            aria-label={t('Previous candle')}
-            onClick={() => {
-              setPlaying(false);
-              setCount((c) => Math.max(1, c - 1));
-            }}
-          >
-            <SkipBack size={14} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="pd-btn"
-            aria-label={t('Next candle')}
-            onClick={() => {
-              setPlaying(false);
-              setCount((c) => Math.min(spec.bars.length, c + 1));
-            }}
-          >
-            <SkipForward size={14} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="pd-btn"
-            onClick={() => {
-              setPlaying(false);
-              setCount(spec.bars.length);
-            }}
-          >
-            <RotateCcw size={14} aria-hidden="true" />
-            <span>{t('Reset')}</span>
-          </button>
-        </div>
+      {!staticOnly && (
+        <div className="pd-cinema-dock">
+          <div className="pd-controls">
+            <button
+              type="button"
+              className="pd-btn is-primary"
+              disabled={reduced}
+              onClick={() => {
+                if (count >= spec.bars.length) setCount(2);
+                setPlaying((p) => !p);
+              }}
+            >
+              {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
+              <span>{t(playing ? 'Pause' : 'Play')}</span>
+            </button>
+            <button
+              type="button"
+              className="pd-btn"
+              aria-label={t('Previous candle')}
+              onClick={() => {
+                setPlaying(false);
+                setCount((c) => Math.max(1, c - 1));
+              }}
+            >
+              <SkipBack size={14} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="pd-btn"
+              aria-label={t('Next candle')}
+              onClick={() => {
+                setPlaying(false);
+                setCount((c) => Math.min(spec.bars.length, c + 1));
+              }}
+            >
+              <SkipForward size={14} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="pd-btn"
+              onClick={() => {
+                setPlaying(false);
+                setCount(spec.bars.length);
+              }}
+            >
+              <RotateCcw size={14} aria-hidden="true" />
+              <span>{t('Reset')}</span>
+            </button>
+          </div>
 
-        <div className="pd-controls">
-          {webglReady && (
+          <div className="pd-controls">
             <button
               type="button"
               className={`pd-btn ${straightOn ? 'is-active' : ''}`}
               onClick={() => setStraightOn((v) => !v)}
             >
-              <Eye size={14} aria-hidden="true" />
-              <span>{t(straightOn ? '3D Iso View' : 'Straight-On Ruler')}</span>
+              <Ruler size={14} aria-hidden="true" />
+              <span>{t(straightOn ? 'Overview' : 'Straight-On Ruler')}</span>
             </button>
-          )}
-          <button
-            type="button"
-            className="pd-btn"
-            onClick={() => setSpeedMs((ms) => (ms === 850 ? 450 : 850))}
-          >
-            <span>{speedMs === 450 ? '2x' : '1x'}</span>
-          </button>
+            <button
+              type="button"
+              className="pd-btn"
+              onClick={() => setSpeedMs((ms) => (ms === 850 ? 450 : 850))}
+            >
+              <span><bdi dir="ltr">{speedMs === 450 ? '2x' : '1x'}</bdi></span>
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       <figcaption className="pd-figcaption">
         <strong>
-          {t('Bar')} <bdi>{count}/{spec.bars.length}</bdi> ({activeBar.label}):
+          {t('Bar')} <bdi dir="ltr">{activeCount}/{spec.bars.length}</bdi> ({activeBar.label}):
         </strong>{' '}
         {t(activeBar.annotation || '')} ·{' '}
-        {t('Original synthetic study candles (Close:')} <bdi>{activeBar.close.toFixed(spec.decimals)}</bdi>
+        {t('Original synthetic study candles (Close:')} <bdi dir="ltr">{activeBar.close.toFixed(spec.decimals)}</bdi>
         {t(') — not live quotes.')}
       </figcaption>
     </figure>

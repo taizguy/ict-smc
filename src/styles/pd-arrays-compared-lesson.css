@@ -1,8 +1,10 @@
 /* Chapter 36 (ID 1036) — FVG vs Order Block vs Breaker vs IFVG: Which to Use */
 .pac-document {
+  --pac-paper: var(--rr-paper);
   --pac-ink: var(--rr-ink);
   --pac-muted: var(--rr-muted);
   --pac-border: var(--rr-line);
+  --pac-grid: color-mix(in srgb, var(--rr-ink) 8%, transparent);
   --pac-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
   --pac-indigo: #4f46e5;
   --pac-indigo-bg: #4f46e512;
@@ -213,15 +215,21 @@ html[data-theme='dark'] .pac-document {
 
 .pac-document .pac-btn.is-active,
 .pac-btn.is-active {
-  background-color: #4f46e5;
-  border-color: #4f46e5;
+  background-color: var(--pac-indigo);
+  border-color: var(--pac-indigo);
   color: #ffffff;
+}
+
+html[data-theme='dark'] .pac-document .pac-btn.is-active,
+html[data-theme='dark'] .pac-btn.is-active {
+  color: #08090a;
 }
 
 .pac-svg {
   width: 100%;
   height: auto;
   display: block;
+  direction: ltr;
 }
 
 .pac-svg text {
@@ -236,11 +244,10 @@ html[data-theme='dark'] .pac-document {
 
 .pac-canvas-host {
   width: 100%;
-  min-height: 285px;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--pac-border);
-  background: color-mix(in srgb, var(--pac-ink) 3%, var(--rr-paper));
+  background: var(--pac-paper);
 }
 
 .pac-caption {

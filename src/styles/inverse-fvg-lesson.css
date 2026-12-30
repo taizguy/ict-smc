@@ -1,8 +1,10 @@
 /* Chapter 28 (ID 14) — Inverse Fair Value Gaps: Role Reversal */
 .ifvg-document {
+  --ifvg-paper: var(--rr-paper);
   --ifvg-ink: var(--rr-ink);
   --ifvg-muted: var(--rr-muted);
   --ifvg-border: var(--rr-line);
+  --ifvg-grid: color-mix(in srgb, var(--rr-ink) 8%, transparent);
   --ifvg-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
   --ifvg-accent: #4f46e5;
   --ifvg-teal: #059669;
@@ -217,9 +219,14 @@ html:lang(ur) .ifvg-document h2 {
 
 .ifvg-document .ifvg-btn.is-active,
 .ifvg-btn.is-active {
-  background-color: #4f46e5;
-  border-color: #4f46e5;
+  background-color: var(--ifvg-accent);
+  border-color: var(--ifvg-accent);
   color: #ffffff;
+}
+
+html[data-theme='dark'] .ifvg-document .ifvg-btn.is-active,
+html[data-theme='dark'] .ifvg-btn.is-active {
+  color: #08090a;
 }
 
 .ifvg-svg {
@@ -238,11 +245,10 @@ html:lang(ur) .ifvg-document h2 {
 
 .ifvg-canvas-host {
   width: 100%;
-  min-height: 280px;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--ifvg-border);
-  background: color-mix(in srgb, var(--ifvg-ink) 3%, var(--rr-paper));
+  background: var(--ifvg-paper);
 }
 
 .ifvg-caption {

@@ -559,12 +559,12 @@ function CalculatorSandbox({ staticOnly }: { staticOnly: boolean }) {
           </text>
 
           <line x1={40} y1={y100} x2={550} y2={y100} stroke="var(--ote-ask)" strokeWidth={1.8} />
-          <text x={562} y={y100 + 4} fontSize={11.5} fontWeight={700} fill="var(--ote-ask)">
+          <text x={562} y={isBull ? y100 - 4 : y100 + 12} fontSize={11.5} fontWeight={700} fill="var(--ote-ask)">
             {t('1.00 Origin')} ({levels.anchorOrigin.toFixed(decimals)})
           </text>
 
           <line x1={40} y1={yStop} x2={550} y2={yStop} stroke="var(--ote-ask)" strokeWidth={1.2} strokeDasharray="2 3" />
-          <text x={562} y={yStop + 4} fontSize={10.5} fontWeight={600} fill="var(--ote-ask)">
+          <text x={562} y={isBull ? Math.max(yStop + 6, y100 + 15) : Math.min(yStop + 2, y100 - 14)} fontSize={10.5} fontWeight={600} fill="var(--ote-ask)">
             {t('5% Buffer Stop')} ({levels.stopPrice.toFixed(decimals)})
           </text>
 
@@ -602,7 +602,7 @@ function CalculatorSandbox({ staticOnly }: { staticOnly: boolean }) {
             textAnchor="middle"
             fontSize={11.5}
             fontWeight={700}
-            fill="#ffffff"
+            fill="var(--ote-card-ink)"
           >
             {readout.ratio.toFixed(3)} · {readout.price.toFixed(decimals)}
           </text>
@@ -683,10 +683,10 @@ function PdConfluenceInspector({ staticOnly }: { staticOnly: boolean }) {
       <div className="ote-figure-body">
         <svg viewBox="0 0 760 220" className="ote-svg" role="img" aria-label={t('OTE + PD Array Confluence Inspector')}>
           <rect x={16} y={14} width={185} height={192} rx={10} fill="var(--ote-accent)" />
-          <text x={32} y={70} fontSize={44} fontWeight={700} fill="#ffffff">{verdict.score}/4</text>
-          <text x={32} y={98} fontSize={13} fontWeight={600} fill="#dbe4ff">{t('CONFLUENCE STACK')}</text>
-          <text x={32} y={146} fontSize={12} fill="#eef1ff">{t(inKillzone ? '09:30–10:30 NY Active' : 'Low-Volume Window')}</text>
-          <text x={32} y={172} fontSize={11.5} fill="#eef1ff">{t('0.62–0.79 Zone')}</text>
+          <text x={32} y={62} fontSize={40} fontWeight={700} fill="var(--ote-card-ink)">{verdict.score}/4</text>
+          <text x={32} y={100} fontSize={13} fontWeight={600} fill="var(--ote-card-muted)">{t('CONFLUENCE STACK')}</text>
+          <text x={32} y={146} fontSize={12} fill="var(--ote-card-muted)">{t(inKillzone ? '09:30–10:30 NY Active' : 'Low-Volume Window')}</text>
+          <text x={32} y={172} fontSize={11.5} fill="var(--ote-card-muted)">{t('0.62–0.79 Zone')}</text>
 
           <rect x={214} y={14} width={530} height={192} rx={10} fill="var(--ote-paper)" stroke="var(--ote-line)" />
           <rect

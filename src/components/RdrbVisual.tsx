@@ -613,7 +613,7 @@ function BprCalculator({ staticOnly }: { staticOnly: boolean }) {
         <div className="rdrb-readout">
           <span>{t('BPR Span')}</span>
           <strong className={`rdrb-num ${bpr.validOverlap ? 'is-ok' : 'is-warn'}`}>
-            {bpr.validOverlap ? `${bpr.bprLow} – ${bpr.bprHigh} (${bpr.bprSpan} pts)` : '0.00 pts (No Overlap)'}
+            {bpr.validOverlap ? <bdi dir="ltr">{bpr.bprLow} – {bpr.bprHigh} ({bpr.bprSpan} pts)</bdi> : <bdi dir="ltr">0.00 pts (No Overlap)</bdi>}
           </strong>
         </div>
         <div className="rdrb-readout">

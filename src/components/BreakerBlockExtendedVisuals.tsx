@@ -865,7 +865,7 @@ const KillzoneClockVisual: React.FC<{ t: (s: string) => string }> = ({ t }) => {
                 textAnchor="middle"
                 fontSize="10.5"
                 fontWeight="700"
-                fill={isSel ? '#ffffff' : 'var(--bb-ink)'}
+                fill={isSel ? 'var(--bb-badge-ink)' : 'var(--bb-ink)'}
               >
                 {s.id === 'london' ? 'LDN' : s.id === 'nyam' ? 'NY AM' : s.id === 'silver' ? 'SB' : s.id === 'lunch' ? 'LUNCH' : 'NY PM'}
               </text>

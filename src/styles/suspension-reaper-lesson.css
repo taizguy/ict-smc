@@ -6,6 +6,7 @@
   --sr-emerald: #047857;
   --sr-copper: #b45309;
   --sr-slate: #334155;
+  --sr-grid: rgba(51, 65, 85, 0.11);
   --sr-ink: #1e293b;
   --sr-muted: #475569;
   --sr-surface: #ffffff;
@@ -21,6 +22,7 @@ html[data-theme='dark'] {
   --sr-emerald: #34d399;
   --sr-copper: #fbbf24;
   --sr-slate: #94a3b8;
+  --sr-grid: rgba(148, 163, 184, 0.13);
   --sr-ink: #f1f5f9;
   --sr-muted: #cbd5e1;
   --sr-surface: #0f172a;
@@ -348,6 +350,7 @@ html[data-theme='dark'] .sr-btn.is-primary {
   display: block;
   width: 100%;
   height: auto;
+  direction: ltr;
 }
 
 .sr-grid-2 {

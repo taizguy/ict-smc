@@ -545,4 +545,68 @@ export const pdArraysComparedTranslations: Record<string, string> = {
     'تنگ کنسولیڈیشن کے اندر وسطِ رینج FVGs اور OBs بار بار کٹتے رہتے ہیں؛ بیرونی سویپ اور ڈسپلیسمنٹ کا انتظار چاپ سے بچاتا ہے۔',
   'All synthetic Dealing Range, FVG, Order Block, Breaker, IFVG, and Unicorn overlap examples are educational comparison studies, never predictive signals or proof of institutional inventory.':
     'ڈیلنگ رینج، FVG، آرڈر بلاک، بریکر، IFVG اور یونیکورن اوورلیپ کی تمام فرضی مثالیں محض تعلیمی تقابلی مطالعات ہیں، پیش گوئی کے سگنلز یا ادارہ جاتی انوینٹری کا ثبوت نہیں۔',
+
+  // 2D PD Array Hierarchy & Role-Flip Engine (Scene replacement)
+  'Interactive PD Array Hierarchy & Role-Flip Engine':
+    'انٹرایکٹو PD اَرے درجہ بندی اور رول فلپ انجن',
+  'Interactive PD array comparison stage': 'انٹرایکٹو PD اَرے تقابلی اسٹیج',
+  'Synthetic 2D PD array study: switch scenarios to inspect how intact continuation zones (Emerald OB + Indigo FVG) contrast with invalidated zones that flip into Amber Breakers or Cyan IFVGs.':
+    'فرضی 2D PD اَرے مطالعہ: یہ دیکھنے کے لیے منظرنامے بدلیں کہ برقرار تسلسل کے زونز (سبز OB + نیلا FVG) کس طرح ناکام ہو کر امبر بریکر یا سیان IFVG میں تبدیل ہوتے ہیں۔',
+  'Bullish OB (100–102)': 'بُلش OB (100–102)',
+  'Nested FVG (102–104)': 'نیسٹڈ FVG (102–104)',
+  'Breaker Zone (104–106)': 'بریکر زون (104–106)',
+  'Unicorn FVG Overlap': 'یونیکورن FVG اوورلیپ',
+  'Bearish FVG → Bullish IFVG': 'بیئرش FVG ← بُلش IFVG',
+  '50% CE Midpoint': '50% CE وسطی نقطہ',
+  'OB': 'OB',
+  'Impulse': 'تیز لہر',
+  'FVG': 'FVG',
+  'Retest': 'ری ٹیسٹ',
+  'Expand': 'توسیع',
+  'Sweep': 'سویپ',
+  'MSS': 'MSS',
+  'Unicorn': 'یونیکورن',
+  'C1': 'C1',
+  'C2': 'C2',
+  'C3': 'C3',
+  'CISD': 'CISD',
+  'IFVG Test': 'IFVG ٹیسٹ',
+  'Rally': 'اچھال',
+  '1 / 4 · Down-Close OB Origin': '1 / 4 · ڈاؤن کلوز OB آغاز',
+  'Final down-close candle anchors the Bullish Order Block at 100–102.':
+    'آخری ڈاؤن کلوز کینڈل 100–102 پر بُلش آرڈر بلاک کی بنیاد رکھتی ہے۔',
+  '2 / 4 · Displacement Prints Nested FVG': '2 / 4 · ڈسپلیسمنٹ سے نیسٹڈ FVG',
+  'Rapid buying leaves a Bullish FVG (102–104) stacked directly above the OB.':
+    'تیز خریداری OB کے عین اوپر بُلش FVG (102–104) چھوڑتی ہے۔',
+  '3 / 4 · Pullback Into OB + FVG Nest': '3 / 4 · OB + FVG نیسٹ میں پل بیک',
+  'Retracement taps the shared 102 boundary where FVG CE meets OB opening.':
+    'ری ٹریسمنٹ مشترکہ 102 حد کو چھوتی ہے جہاں FVG CE اور OB اوپننگ ملتے ہیں۔',
+  '4 / 4 · Continuation Expansion': '4 / 4 · تسلسل کی توسیع',
+  'Buy-side flow resumes from the nested PD array toward opposing liquidity.':
+    'نیسٹڈ PD اَرے سے خریداری دوبارہ شروع ہو کر مخالف لیکویڈیٹی کی طرف بڑھتی ہے۔',
+  '1 / 4 · Prior Low Sweep': '1 / 4 · پچھلے لو کا سویپ',
+  'Price sweeps sell-side liquidity beneath the prior swing low.':
+    'قیمت پچھلے سوئنگ لو کے نیچے سیل سائیڈ لیکویڈیٹی سویپ کرتی ہے۔',
+  '2 / 4 · Displacement Breaks Failed OB': '2 / 4 · ڈسپلیسمنٹ ناکام OB توڑتی ہے',
+  'Aggressive buying closes above the failed bearish OB, converting it into a Bullish Breaker.':
+    'جارحانہ خریداری ناکام بیئرش OB کے اوپر بند ہو کر اسے بُلش بریکر میں بدل دیتی ہے۔',
+  '3 / 4 · Unicorn Breaker + FVG Retest': '3 / 4 · یونیکورن بریکر + FVG ری ٹیسٹ',
+  'Price pulls back into the overlapping Breaker + FVG Unicorn intersection.':
+    'قیمت بریکر اور FVG کے مشترکہ یونیکورن اوورلیپ میں واپس آتی ہے۔',
+  '4 / 4 · Bullish Expansion': '4 / 4 · بُلش توسیع',
+  'Flipped Breaker + FVG holds as support and drives price higher.':
+    'پلٹا ہوا بریکر + FVG سپورٹ کے طور پر کام کر کے قیمت کو اوپر لے جاتا ہے۔',
+  '1 / 4 · Original Bearish FVG': '1 / 4 · اصل بیئرش FVG',
+  'Three bearish candles print an active Bearish FVG.':
+    'تین بیئرش کینڈلز ایک فعال بیئرش FVG بناتی ہیں۔',
+  '2 / 4 · CISD Body Close Through FVG': '2 / 4 · FVG کے پار CISD کلوز',
+  'A strong bullish candle closes cleanly above the Bearish FVG, flipping it to a Bullish IFVG.':
+    'مضبوط بُلش کینڈل بیئرش FVG کے اوپر صاف بند ہو کر اسے بُلش IFVG میں بدل دیتی ہے۔',
+  '3 / 4 · Topside IFVG Retest': '3 / 4 · اوپری سمت سے IFVG ری ٹیسٹ',
+  'Price pulls back into the inverted cyan IFVG band from above.':
+    'قیمت اوپر سے واپس سیان IFVG پٹی میں داخل ہوتی ہے۔',
+  '4 / 4 · Role Reversal Continuation': '4 / 4 · کردار تبدیلی کا تسلسل',
+  'Inverted gap supports price as buyers push toward opposing highs.':
+    'اِنورٹڈ گیپ قیمت کو سہارا دیتا ہے اور خریدار مخالف ہائیز کی طرف بڑھتے ہیں۔',
+  'Step': 'مرحلہ',
 };

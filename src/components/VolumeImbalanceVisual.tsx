@@ -1,11 +1,15 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   CheckSquare,
   Clock,
   GitCompare,
   Layers,
+  Pause,
+  Play,
   PlayCircle,
+  RotateCcw,
   Shield,
+  SkipForward,
   Sliders,
 } from 'lucide-react';
 import { useTranslation } from '../i18n/TranslationProvider';
@@ -22,84 +26,71 @@ export const VolumeImbalanceHeroDiagram: React.FC = () => {
         </div>
       </div>
       <svg
-        viewBox="0 0 760 270"
+        viewBox="0 0 760 272"
         className="vi-svg"
         role="img"
         aria-label={t('Comparison diagram of Volume Imbalance, Fair Value Gap, and True Opening Gap')}
       >
         {/* Panel 1: Volume Imbalance */}
-        <rect x="12" y="12" width="234" height="246" rx="12" fill="var(--rr-paper)" stroke="var(--vi-border)" />
+        <rect x="12" y="12" width="234" height="248" rx="12" fill="var(--vi-paper)" stroke="var(--vi-border)" />
         <text x="129" y="36" textAnchor="middle" fill="var(--vi-ink)" fontSize="13" fontWeight="700" className="sans">
           {t('1. Volume Imbalance (2 Bars)')}
         </text>
-        <rect x="34" y="110" width="190" height="42" rx="4" fill="#4f46e522" stroke="#4f46e5" strokeDasharray="4 3" />
-        <line x1="34" y1="131" x2="224" y2="131" stroke="#4f46e5" strokeWidth="1.5" strokeDasharray="3 3" />
-        <text x="178" y="126" textAnchor="middle" fill="var(--vi-accent)" fontSize="10" fontWeight="700" className="mono">
+        <rect x="34" y="110" width="190" height="42" rx="4" fill="var(--vi-accent-soft)" stroke="var(--vi-accent)" strokeDasharray="4 3" />
+        <line x1="34" y1="131" x2="224" y2="131" stroke="var(--vi-accent)" strokeWidth="1.5" strokeDasharray="3 3" />
+        <text x="184" y="126" textAnchor="middle" fill="var(--vi-accent)" fontSize="10" fontWeight="700" className="mono">
           50% CE
         </text>
+        <path d="M158 110 h6 v42 h-6" fill="none" stroke="var(--vi-accent)" strokeWidth="1.4" />
         {/* C1 */}
-        <line x1="78" y1="118" x2="78" y2="202" stroke="#059669" strokeWidth="2.5" />
-        <rect x="64" y="152" width="28" height="38" rx="3" fill="#059669" />
-        <text x="78" y="216" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">
-          C1
-        </text>
+        <line x1="78" y1="118" x2="78" y2="200" stroke="var(--vi-emerald)" strokeWidth="2.5" />
+        <rect x="64" y="152" width="28" height="38" rx="3" fill="var(--vi-emerald)" />
+        <text x="78" y="216" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">C1</text>
         {/* C2 */}
-        <line x1="136" y1="54" x2="136" y2="140" stroke="#059669" strokeWidth="2.5" />
-        <rect x="122" y="64" width="28" height="46" rx="3" fill="#059669" />
-        <text x="136" y="216" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">
-          C2
-        </text>
-        <text x="129" y="236" textAnchor="middle" fill="var(--vi-accent)" fontSize="11" fontWeight="600" className="sans">
+        <line x1="136" y1="54" x2="136" y2="140" stroke="var(--vi-emerald)" strokeWidth="2.5" />
+        <rect x="122" y="64" width="28" height="46" rx="3" fill="var(--vi-emerald)" />
+        <text x="136" y="216" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">C2</text>
+        <text x="129" y="238" textAnchor="middle" fill="var(--vi-accent)" fontSize="11" fontWeight="600" className="sans">
           {t('Bodies separated; wicks overlap')}
         </text>
 
         {/* Panel 2: Fair Value Gap */}
-        <rect x="263" y="12" width="234" height="246" rx="12" fill="var(--rr-paper)" stroke="var(--vi-border)" />
+        <rect x="263" y="12" width="234" height="248" rx="12" fill="var(--vi-paper)" stroke="var(--vi-border)" />
         <text x="380" y="36" textAnchor="middle" fill="var(--vi-ink)" fontSize="13" fontWeight="700" className="sans">
           {t('2. Fair Value Gap (3 Bars)')}
         </text>
-        <rect x="285" y="96" width="190" height="52" rx="4" fill="#0891b222" stroke="#0891b2" strokeDasharray="4 3" />
+        <rect x="285" y="96" width="190" height="52" rx="4" fill="var(--vi-cyan-soft)" stroke="var(--vi-cyan)" strokeDasharray="4 3" />
         {/* C1 */}
-        <line x1="315" y1="148" x2="315" y2="202" stroke="#059669" strokeWidth="2.5" />
-        <rect x="303" y="158" width="24" height="34" rx="3" fill="#059669" />
-        <text x="315" y="216" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">
-          C1
-        </text>
+        <line x1="315" y1="148" x2="315" y2="200" stroke="var(--vi-emerald)" strokeWidth="2.5" />
+        <rect x="303" y="158" width="24" height="34" rx="3" fill="var(--vi-emerald)" />
+        <text x="315" y="216" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">C1</text>
         {/* C2 */}
-        <line x1="380" y1="64" x2="380" y2="178" stroke="#059669" strokeWidth="2.5" />
-        <rect x="368" y="74" width="24" height="92" rx="3" fill="#059669" />
-        <text x="380" y="216" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">
-          C2
-        </text>
+        <line x1="380" y1="64" x2="380" y2="178" stroke="var(--vi-emerald)" strokeWidth="2.5" />
+        <rect x="368" y="74" width="24" height="92" rx="3" fill="var(--vi-emerald)" />
+        <text x="380" y="216" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">C2</text>
         {/* C3 */}
-        <line x1="445" y1="48" x2="445" y2="96" stroke="#059669" strokeWidth="2.5" />
-        <rect x="433" y="56" width="24" height="30" rx="3" fill="#059669" />
-        <text x="445" y="216" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">
-          C3
-        </text>
-        <text x="380" y="236" textAnchor="middle" fill="var(--vi-cyan)" fontSize="11" fontWeight="600" className="sans">
+        <line x1="445" y1="48" x2="445" y2="96" stroke="var(--vi-emerald)" strokeWidth="2.5" />
+        <rect x="433" y="56" width="24" height="30" rx="3" fill="var(--vi-emerald)" />
+        <text x="445" y="216" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">C3</text>
+        <text x="380" y="238" textAnchor="middle" fill="var(--vi-cyan)" fontSize="11" fontWeight="600" className="sans">
           {t('C1 & C3 wicks never overlap')}
         </text>
 
         {/* Panel 3: True Opening Gap */}
-        <rect x="514" y="12" width="234" height="246" rx="12" fill="var(--rr-paper)" stroke="var(--vi-border)" />
+        <rect x="514" y="12" width="234" height="248" rx="12" fill="var(--vi-paper)" stroke="var(--vi-border)" />
         <text x="631" y="36" textAnchor="middle" fill="var(--vi-ink)" fontSize="13" fontWeight="700" className="sans">
           {t('3. True Opening Gap (2 Bars)')}
         </text>
-        <rect x="536" y="102" width="190" height="52" rx="4" fill="#d9770622" stroke="#d97706" strokeDasharray="4 3" />
+        <rect x="536" y="102" width="190" height="52" rx="4" fill="var(--vi-amber-soft)" stroke="var(--vi-amber)" strokeDasharray="4 3" />
         {/* C1 */}
-        <line x1="586" y1="154" x2="586" y2="202" stroke="#059669" strokeWidth="2.5" />
-        <rect x="572" y="164" width="28" height="30" rx="3" fill="#059669" />
-        <text x="586" y="216" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">
-          C1
-        </text>
+        <line x1="586" y1="154" x2="586" y2="200" stroke="var(--vi-emerald)" strokeWidth="2.5" />
+        <rect x="572" y="164" width="28" height="30" rx="3" fill="var(--vi-emerald)" />
+        <text x="586" y="216" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">C1</text>
         {/* C2 */}
-        <line x1="668" y1="50" x2="668" y2="102" stroke="#059669" strokeWidth="2.5" />
-        <rect x="654" y="58" width="28" height="34" rx="3" fill="#059669" />
-        <text x="668" y="216" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">
-          C2
-        </text>
-        <text x="631" y="236" textAnchor="middle" fill="var(--vi-amber)" fontSize="11" fontWeight="600" className="sans">
+        <line x1="668" y1="50" x2="668" y2="102" stroke="var(--vi-emerald)" strokeWidth="2.5" />
+        <rect x="654" y="58" width="28" height="34" rx="3" fill="var(--vi-emerald)" />
+        <text x="668" y="216" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">C2</text>
+        <text x="631" y="238" textAnchor="middle" fill="var(--vi-amber)" fontSize="11" fontWeight="600" className="sans">
           {t('Zero body or wick overlap')}
         </text>
       </svg>
@@ -112,7 +103,33 @@ export const VolumeImbalanceHeroDiagram: React.FC = () => {
 
 export const VolumeImbalanceSequence: React.FC<{ staticOnly?: boolean }> = ({ staticOnly = false }) => {
   const { t } = useTranslation();
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(staticOnly ? 3 : 0);
+  const [playing, setPlaying] = useState(false);
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    if (staticOnly) return;
+    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!mq) return;
+    const sync = () => {
+      setReduced(mq.matches);
+      if (mq.matches) {
+        setPlaying(false);
+        setStep(3);
+      }
+    };
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, [staticOnly]);
+
+  useEffect(() => {
+    if (staticOnly || !playing || reduced) return;
+    const timer = setInterval(() => {
+      setStep((s) => (s + 1) % 4);
+    }, 1500);
+    return () => clearInterval(timer);
+  }, [staticOnly, playing, reduced]);
 
   const stages = [
     {
@@ -145,7 +162,8 @@ export const VolumeImbalanceSequence: React.FC<{ staticOnly?: boolean }> = ({ st
     },
   ];
 
-  const active = stages[staticOnly ? 3 : step];
+  const activeStep = staticOnly ? 3 : step;
+  const active = stages[activeStep];
 
   return (
     <figure className="vi-card" data-vi-figure="sequence">
@@ -160,35 +178,64 @@ export const VolumeImbalanceSequence: React.FC<{ staticOnly?: boolean }> = ({ st
               <button
                 key={s.label}
                 type="button"
-                className={`vi-btn ${step === idx ? 'is-active' : ''}`}
-                onClick={() => setStep(idx)}
+                className={`vi-btn ${activeStep === idx ? 'is-active' : ''}`}
+                aria-pressed={activeStep === idx}
+                onClick={() => {
+                  setPlaying(false);
+                  setStep(idx);
+                }}
               >
                 {t(`Stage ${idx + 1}`)}
               </button>
             ))}
+            <button
+              type="button"
+              className="vi-btn"
+              disabled={reduced}
+              onClick={() => setPlaying((p) => !p)}
+            >
+              {playing ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
+              <span>{t(playing ? 'Pause' : 'Play')}</span>
+            </button>
+            <button
+              type="button"
+              className="vi-btn"
+              onClick={() => {
+                setPlaying(false);
+                setStep((s) => (s + 1) % 4);
+              }}
+            >
+              <SkipForward size={13} aria-hidden="true" />
+              <span>{t('Step')}</span>
+            </button>
+            <button
+              type="button"
+              className="vi-btn"
+              onClick={() => {
+                setPlaying(false);
+                setStep(0);
+              }}
+            >
+              <RotateCcw size={13} aria-hidden="true" />
+              <span>{t('Reset')}</span>
+            </button>
           </div>
         )}
       </div>
       <svg
-        viewBox="0 0 720 156"
+        viewBox="0 0 720 162"
         className="vi-svg"
         role="img"
         aria-label={t('Four-stage Volume Imbalance candle formation sequence')}
       >
-        <rect x="8" y="8" width="704" height="140" rx="10" fill="var(--rr-paper)" stroke="var(--vi-border)" />
+        <rect x="8" y="8" width="704" height="146" rx="10" fill="var(--vi-paper)" stroke="var(--vi-border)" />
         {/* Price reference lines */}
-        <line x1="120" y1="42" x2="620" y2="42" stroke="var(--vi-border)" strokeDasharray="3 4" />
-        <text x="32" y="46" fill="var(--vi-muted)" fontSize="11" className="mono">
-          5008.00
-        </text>
-        <line x1="120" y1="80" x2="620" y2="80" stroke="var(--vi-border)" strokeDasharray="3 4" />
-        <text x="32" y="84" fill="var(--vi-muted)" fontSize="11" className="mono">
-          5002.00
-        </text>
-        <line x1="120" y1="108" x2="620" y2="108" stroke="var(--vi-border)" strokeDasharray="3 4" />
-        <text x="32" y="112" fill="var(--vi-muted)" fontSize="11" className="mono">
-          5000.00
-        </text>
+        <line x1="110" y1="42" x2="620" y2="42" stroke="var(--vi-border)" strokeDasharray="3 4" />
+        <text x="30" y="46" fill="var(--vi-muted)" fontSize="11" className="mono">5008.00</text>
+        <line x1="110" y1="80" x2="620" y2="80" stroke="var(--vi-border)" strokeDasharray="3 4" />
+        <text x="30" y="84" fill="var(--vi-muted)" fontSize="11" className="mono">5002.00</text>
+        <line x1="110" y1="108" x2="620" y2="108" stroke="var(--vi-border)" strokeDasharray="3 4" />
+        <text x="30" y="112" fill="var(--vi-muted)" fontSize="11" className="mono">5000.00</text>
 
         {/* VI Shaded Band */}
         <rect
@@ -197,8 +244,8 @@ export const VolumeImbalanceSequence: React.FC<{ staticOnly?: boolean }> = ({ st
           width="400"
           height="28"
           rx="4"
-          fill="#4f46e524"
-          stroke="#4f46e5"
+          fill="var(--vi-accent-soft)"
+          stroke="var(--vi-accent)"
           strokeDasharray="4 3"
           opacity={active.bandOpacity}
         />
@@ -207,18 +254,14 @@ export const VolumeImbalanceSequence: React.FC<{ staticOnly?: boolean }> = ({ st
         </text>
 
         {/* C1 */}
-        <line x1="250" y1="72" x2="250" y2="136" stroke="#059669" strokeWidth="2.5" />
-        <rect x="234" y="108" width="32" height="24" rx="3" fill="#059669" />
-        <text x="250" y="143" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">
-          C1
-        </text>
+        <line x1="250" y1="72" x2="250" y2="136" stroke="var(--vi-emerald)" strokeWidth="2.5" />
+        <rect x="234" y="108" width="32" height="24" rx="3" fill="var(--vi-emerald)" />
+        <text x="250" y="148" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">C1</text>
 
         {/* C2 */}
-        <line x1="390" y1="34" x2="390" y2="114" stroke="#059669" strokeWidth="2.5" opacity={active.c2WickOpacity} />
-        <rect x="374" y="42" width="32" height="38" rx="3" fill="#059669" opacity={active.c2BodyOpacity} />
-        <text x="390" y="143" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">
-          C2
-        </text>
+        <line x1="390" y1="34" x2="390" y2="114" stroke="var(--vi-emerald)" strokeWidth="2.5" opacity={active.c2WickOpacity} />
+        <rect x="374" y="42" width="32" height="38" rx="3" fill="var(--vi-emerald)" opacity={active.c2BodyOpacity} />
+        <text x="390" y="148" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">C2</text>
       </svg>
       <div className="vi-metrics-row" style={{ marginTop: '0.75rem' }}>
         <div className="vi-metric">
@@ -241,82 +284,82 @@ export const VolumeImbalanceTaxonomyDiagram: React.FC = () => {
         </div>
       </div>
       <svg
-        viewBox="0 0 760 236"
+        viewBox="0 0 760 240"
         className="vi-svg"
         role="img"
         aria-label={t('Four-way classification matrix comparing Volume Imbalance, Fair Value Gap, Liquidity Void, and True Opening Gap')}
       >
-        <rect x="12" y="12" width="174" height="154" rx="10" fill="#4f46e512" stroke="#4f46e5" />
+        <rect x="12" y="12" width="174" height="156" rx="10" fill="var(--vi-accent-soft)" stroke="var(--vi-accent)" />
         <text x="99" y="38" textAnchor="middle" fill="var(--vi-ink)" fontSize="13" fontWeight="700" className="sans">
           {t('Volume Imbalance')}
         </text>
         <text x="99" y="64" textAnchor="middle" fill="var(--vi-accent)" fontSize="12" fontWeight="700" className="mono">
           {t('2 Candles')}
         </text>
-        <text x="99" y="92" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="sans">
+        <text x="99" y="94" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="sans">
           {t('Bodies: Separated')}
         </text>
-        <text x="99" y="114" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="sans">
+        <text x="99" y="116" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="sans">
           {t('Wicks: Overlapping')}
         </text>
-        <text x="99" y="142" textAnchor="middle" fill="var(--vi-ink)" fontSize="11" fontWeight="600" className="sans">
+        <text x="99" y="144" textAnchor="middle" fill="var(--vi-ink)" fontSize="11" fontWeight="600" className="sans">
           {t('Micro shelf / edge')}
         </text>
 
-        <rect x="200" y="12" width="174" height="154" rx="10" fill="#0891b212" stroke="#0891b2" />
+        <rect x="200" y="12" width="174" height="156" rx="10" fill="var(--vi-cyan-soft)" stroke="var(--vi-cyan)" />
         <text x="287" y="38" textAnchor="middle" fill="var(--vi-ink)" fontSize="13" fontWeight="700" className="sans">
           {t('Fair Value Gap')}
         </text>
         <text x="287" y="64" textAnchor="middle" fill="var(--vi-cyan)" fontSize="12" fontWeight="700" className="mono">
           {t('3 Candles')}
         </text>
-        <text x="287" y="92" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="sans">
+        <text x="287" y="94" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="sans">
           {t('Bodies: Core impulse')}
         </text>
-        <text x="287" y="114" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="sans">
+        <text x="287" y="116" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="sans">
           {t('Wicks: Zero C1/C3 touch')}
         </text>
-        <text x="287" y="142" textAnchor="middle" fill="var(--vi-ink)" fontSize="11" fontWeight="600" className="sans">
+        <text x="287" y="144" textAnchor="middle" fill="var(--vi-ink)" fontSize="11" fontWeight="600" className="sans">
           {t('Primary 3-bar PD array')}
         </text>
 
-        <rect x="388" y="12" width="174" height="154" rx="10" fill="#05966912" stroke="#059669" />
+        <rect x="388" y="12" width="174" height="156" rx="10" fill="var(--vi-emerald-soft)" stroke="var(--vi-emerald)" />
         <text x="475" y="38" textAnchor="middle" fill="var(--vi-ink)" fontSize="13" fontWeight="700" className="sans">
           {t('Liquidity Void')}
         </text>
         <text x="475" y="64" textAnchor="middle" fill="var(--vi-emerald)" fontSize="12" fontWeight="700" className="mono">
           {t('3+ Candles')}
         </text>
-        <text x="475" y="92" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="sans">
+        <text x="475" y="94" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="sans">
           {t('Bodies: Stacked impulse')}
         </text>
-        <text x="475" y="114" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="sans">
+        <text x="475" y="116" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="sans">
           {t('Wicks: Minimal overlap')}
         </text>
-        <text x="475" y="142" textAnchor="middle" fill="var(--vi-ink)" fontSize="11" fontWeight="600" className="sans">
+        <text x="475" y="144" textAnchor="middle" fill="var(--vi-ink)" fontSize="11" fontWeight="600" className="sans">
           {t('Macro expansion pocket')}
         </text>
 
-        <rect x="576" y="12" width="172" height="154" rx="10" fill="#d9770612" stroke="#d97706" />
+        <rect x="576" y="12" width="172" height="156" rx="10" fill="var(--vi-amber-soft)" stroke="var(--vi-amber)" />
         <text x="662" y="38" textAnchor="middle" fill="var(--vi-ink)" fontSize="13" fontWeight="700" className="sans">
           {t('True Opening Gap')}
         </text>
         <text x="662" y="64" textAnchor="middle" fill="var(--vi-amber)" fontSize="12" fontWeight="700" className="mono">
           {t('Session Break')}
         </text>
-        <text x="662" y="92" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="sans">
+        <text x="662" y="94" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="sans">
           {t('Bodies: Separated')}
         </text>
-        <text x="662" y="114" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="sans">
+        <text x="662" y="116" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="sans">
           {t('Wicks: Total empty void')}
         </text>
-        <text x="662" y="142" textAnchor="middle" fill="var(--vi-ink)" fontSize="11" fontWeight="600" className="sans">
+        <text x="662" y="144" textAnchor="middle" fill="var(--vi-ink)" fontSize="11" fontWeight="600" className="sans">
           {t('NWOG / NDOG anchor')}
         </text>
 
         {/* Bottom feed note bar */}
-        <rect x="12" y="180" width="736" height="44" rx="8" fill="var(--rr-paper)" stroke="var(--vi-border)" />
-        <text x="380" y="206" textAnchor="middle" fill="var(--vi-ink)" fontSize="12" fontWeight="600" className="sans">
+        <rect x="12" y="182" width="736" height="44" rx="8" fill="var(--vi-paper)" stroke="var(--vi-border)" />
+        <text x="380" y="209" textAnchor="middle" fill="var(--vi-ink)" fontSize="12" fontWeight="600" className="sans">
           {t('Feed Rule: Always specify CME Globex (RTH vs. ETH) or OTC Spot FX Bid/Mid before labeling a gap.')}
         </text>
       </svg>
@@ -335,31 +378,31 @@ export const VolumeImbalanceNwogDiagram: React.FC = () => {
         </div>
       </div>
       <svg
-        viewBox="0 0 760 248"
+        viewBox="0 0 760 250"
         className="vi-svg"
         role="img"
         aria-label={t('NWOG Friday close to Sunday open and NDOG RTH vs ETH settlement diagram')}
       >
         {/* Left: NWOG */}
-        <rect x="12" y="12" width="360" height="224" rx="10" fill="var(--rr-paper)" stroke="var(--vi-border)" />
+        <rect x="12" y="12" width="360" height="226" rx="10" fill="var(--vi-paper)" stroke="var(--vi-border)" />
         <text x="192" y="38" textAnchor="middle" fill="var(--vi-ink)" fontSize="13" fontWeight="700" className="sans">
           {t('NWOG: Friday Close vs. Sunday Open')}
         </text>
-        <rect x="34" y="84" width="316" height="72" rx="4" fill="#d977061e" stroke="#d97706" strokeDasharray="4 3" />
-        <line x1="34" y1="120" x2="350" y2="120" stroke="#4f46e5" strokeWidth="1.5" strokeDasharray="3 3" />
+        <rect x="34" y="84" width="316" height="72" rx="4" fill="var(--vi-amber-soft)" stroke="var(--vi-amber)" strokeDasharray="4 3" />
+        <line x1="34" y1="120" x2="350" y2="120" stroke="var(--vi-accent)" strokeWidth="1.5" strokeDasharray="3 3" />
         <text x="192" y="114" textAnchor="middle" fill="var(--vi-accent)" fontSize="11" fontWeight="700" className="mono">
           50% CE = 20120.00
         </text>
         {/* Friday candle */}
-        <line x1="88" y1="156" x2="88" y2="200" stroke="#059669" strokeWidth="2.5" />
-        <rect x="74" y="164" width="28" height="26" rx="3" fill="#059669" />
-        <text x="88" y="216" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">
+        <line x1="88" y1="156" x2="88" y2="200" stroke="var(--vi-emerald)" strokeWidth="2.5" />
+        <rect x="74" y="164" width="28" height="26" rx="3" fill="var(--vi-emerald)" />
+        <text x="88" y="218" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">
           Fri 17:00 ET
         </text>
         {/* Sunday candle */}
-        <line x1="296" y1="54" x2="296" y2="84" stroke="#059669" strokeWidth="2.5" />
-        <rect x="282" y="58" width="28" height="22" rx="3" fill="#059669" />
-        <text x="296" y="216" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">
+        <line x1="296" y1="54" x2="296" y2="84" stroke="var(--vi-emerald)" strokeWidth="2.5" />
+        <rect x="282" y="58" width="28" height="22" rx="3" fill="var(--vi-emerald)" />
+        <text x="296" y="218" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">
           Sun 18:00 ET
         </text>
         <text x="192" y="146" textAnchor="middle" fill="var(--vi-amber)" fontSize="11" fontWeight="700" className="mono">
@@ -367,21 +410,21 @@ export const VolumeImbalanceNwogDiagram: React.FC = () => {
         </text>
 
         {/* Right: NDOG RTH vs ETH */}
-        <rect x="388" y="12" width="360" height="224" rx="10" fill="var(--rr-paper)" stroke="var(--vi-border)" />
+        <rect x="388" y="12" width="360" height="226" rx="10" fill="var(--vi-paper)" stroke="var(--vi-border)" />
         <text x="568" y="38" textAnchor="middle" fill="var(--vi-ink)" fontSize="13" fontWeight="700" className="sans">
           {t('NDOG: RTH Cash Close vs. Overnight ETH')}
         </text>
-        <rect x="410" y="84" width="316" height="72" rx="4" fill="#0891b21a" stroke="#0891b2" strokeDasharray="4 3" />
+        <rect x="410" y="84" width="316" height="72" rx="4" fill="var(--vi-cyan-soft)" stroke="var(--vi-cyan)" strokeDasharray="4 3" />
         {/* RTH Prev Close */}
-        <rect x="444" y="162" width="24" height="28" rx="3" fill="#059669" />
-        <text x="456" y="216" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">
+        <rect x="444" y="162" width="24" height="28" rx="3" fill="var(--vi-emerald)" />
+        <text x="456" y="218" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">
           16:00 ET
         </text>
         {/* Overnight ETH dotted trail */}
         <path
           d="M468 162 L515 138 L555 148 L605 110 L655 92"
           fill="none"
-          stroke="#0891b2"
+          stroke="var(--vi-cyan)"
           strokeWidth="2.5"
           strokeDasharray="5 4"
         />
@@ -389,8 +432,8 @@ export const VolumeImbalanceNwogDiagram: React.FC = () => {
           {t('Overnight ETH traded here')}
         </text>
         {/* Next RTH Open */}
-        <rect x="668" y="56" width="24" height="28" rx="3" fill="#059669" />
-        <text x="680" y="216" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">
+        <rect x="668" y="56" width="24" height="28" rx="3" fill="var(--vi-emerald)" />
+        <text x="680" y="218" textAnchor="middle" fill="var(--vi-muted)" fontSize="10" className="mono">
           09:30 ET
         </text>
       </svg>
@@ -417,33 +460,33 @@ export const VolumeImbalanceSuspensionDiagram: React.FC = () => {
         role="img"
         aria-label={t('Suspension Block diagram with Candle 2 suspended between Lower VI-1 and Upper VI-2')}
       >
-        <rect x="12" y="12" width="736" height="232" rx="12" fill="var(--rr-paper)" stroke="var(--vi-border)" />
+        <rect x="12" y="12" width="736" height="232" rx="12" fill="var(--vi-paper)" stroke="var(--vi-border)" />
         {/* Upper VI-2 */}
-        <rect x="120" y="76" width="460" height="36" rx="4" fill="#0891b220" stroke="#0891b2" strokeDasharray="4 3" />
+        <rect x="120" y="76" width="460" height="36" rx="4" fill="var(--vi-cyan-soft)" stroke="var(--vi-cyan)" strokeDasharray="4 3" />
         <text x="505" y="98" textAnchor="middle" fill="var(--vi-cyan)" fontSize="11" fontWeight="700" className="sans">
           {t('Upper VI-2 (Body Gap)')}
         </text>
         {/* Lower VI-1 */}
-        <rect x="120" y="142" width="460" height="36" rx="4" fill="#4f46e520" stroke="#4f46e5" strokeDasharray="4 3" />
+        <rect x="120" y="142" width="460" height="36" rx="4" fill="var(--vi-accent-soft)" stroke="var(--vi-accent)" strokeDasharray="4 3" />
         <text x="505" y="164" textAnchor="middle" fill="var(--vi-accent)" fontSize="11" fontWeight="700" className="sans">
           {t('Lower VI-1 (Body Gap)')}
         </text>
         {/* Invalidation line */}
-        <line x1="120" y1="178" x2="640" y2="178" stroke="#e11d48" strokeWidth="1.5" strokeDasharray="5 3" />
+        <line x1="120" y1="178" x2="640" y2="178" stroke="var(--vi-crimson)" strokeWidth="1.5" strokeDasharray="5 3" />
         <text x="646" y="182" fill="var(--vi-crimson)" fontSize="10" fontWeight="700" className="sans">
           {t('Close Invalidation')}
         </text>
 
         {/* C1 */}
-        <line x1="190" y1="150" x2="190" y2="216" stroke="#059669" strokeWidth="2.5" />
-        <rect x="174" y="178" width="32" height="28" rx="3" fill="#059669" />
+        <line x1="190" y1="150" x2="190" y2="216" stroke="var(--vi-emerald)" strokeWidth="2.5" />
+        <rect x="174" y="178" width="32" height="28" rx="3" fill="var(--vi-emerald)" />
         <text x="190" y="232" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="mono">
           C1
         </text>
 
         {/* C2 Suspended Candle */}
-        <line x1="290" y1="84" x2="290" y2="162" stroke="#d97706" strokeWidth="2.5" />
-        <rect x="274" y="112" width="32" height="30" rx="3" fill="#d97706" />
+        <line x1="290" y1="84" x2="290" y2="162" stroke="var(--vi-amber)" strokeWidth="2.5" />
+        <rect x="274" y="112" width="32" height="30" rx="3" fill="var(--vi-amber)" />
         <text x="290" y="232" textAnchor="middle" fill="var(--vi-amber)" fontSize="11" fontWeight="700" className="mono">
           C2
         </text>
@@ -452,8 +495,8 @@ export const VolumeImbalanceSuspensionDiagram: React.FC = () => {
         </text>
 
         {/* C3 */}
-        <line x1="390" y1="32" x2="390" y2="96" stroke="#059669" strokeWidth="2.5" />
-        <rect x="374" y="42" width="32" height="34" rx="3" fill="#059669" />
+        <line x1="390" y1="32" x2="390" y2="96" stroke="var(--vi-emerald)" strokeWidth="2.5" />
+        <rect x="374" y="42" width="32" height="34" rx="3" fill="var(--vi-emerald)" />
         <text x="390" y="232" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="mono">
           C3
         </text>
@@ -649,16 +692,20 @@ export const VolumeImbalanceCalculator: React.FC<{ staticOnly?: boolean }> = ({ 
         <div className="vi-metric">
           <div className="vi-metric-label">{t('Gap / VI Range')}</div>
           <div className="vi-metric-val">
-            {displayLow !== null && displayHigh !== null ? `${displayLow} – ${displayHigh}` : t('None')}
+            {displayLow !== null && displayHigh !== null ? (
+              <bdi dir="ltr">{displayLow} – {displayHigh}</bdi>
+            ) : (
+              t('None')
+            )}
           </div>
         </div>
         <div className="vi-metric">
           <div className="vi-metric-label">{t('Width (pts)')}</div>
-          <div className="vi-metric-val">{displayWidth}</div>
+          <div className="vi-metric-val"><bdi dir="ltr">{displayWidth}</bdi></div>
         </div>
         <div className="vi-metric">
           <div className="vi-metric-label">{t('50% CE Midpoint')}</div>
-          <div className="vi-metric-val">{displayCe !== null ? displayCe : t('N/A')}</div>
+          <div className="vi-metric-val">{displayCe !== null ? <bdi dir="ltr">{displayCe}</bdi> : t('N/A')}</div>
         </div>
       </div>
     </figure>
@@ -685,7 +732,7 @@ export const VolumeImbalanceChecklist: React.FC<{ staticOnly?: boolean }> = ({ s
           <CheckSquare size={16} aria-hidden="true" />
           <span>{t('6-Gate Pre-Session Gap & Void Audit Checklist')}</span>
         </div>
-        <span className="vi-metric-val">{pct}%</span>
+        <span className="vi-metric-val"><bdi dir="ltr">{pct}%</bdi></span>
       </div>
       <div className="vi-checklist">
         {items.map((item, idx) => (

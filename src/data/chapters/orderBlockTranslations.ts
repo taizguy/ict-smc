@@ -801,5 +801,6 @@ export const orderBlockTranslations: Record<string, string> = {
   'Interactive 3D Order Block Motion Study': 'انٹرایکٹو 3D آرڈر بلاک موشن اسٹڈی',
   'Order block mitigation branches': 'آرڈر بلاک مٹیگیشن شاخیں',
   '3D Studio': '3D اسٹوڈیو',
+  'Overview': 'عمومی منظر',
   'Synthetic teaching candles — not live market prices or intrabar tick playback. Use Left/Right arrows, Space, or R to control stages.': 'فرضی تعلیمی کینڈلز — لائیو مارکیٹ قیمتیں یا انٹرابار ٹِک ری پلے نہیں۔ مراحل کنٹرول کرنے کے لیے بائیں/دائیں تیر، اسپیس یا R استعمال کریں۔',
 };

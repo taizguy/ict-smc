@@ -6,6 +6,7 @@
   --bb-amber: #b45309;
   --bb-emerald: #047857;
   --bb-rose: #be123c;
+  --bb-badge-ink: #ffffff;
   --bb-ink: #0f172a;
   --bb-muted: #475569;
   --bb-surface: #ffffff;
@@ -25,6 +26,7 @@ html[data-theme='dark'] {
   --bb-amber: #fbbf24;
   --bb-emerald: #34d399;
   --bb-rose: #fb7185;
+  --bb-badge-ink: #08090a;
   --bb-ink: #f1f5f9;
   --bb-muted: #cbd5e1;
   --bb-surface: #0f172a;
@@ -425,6 +427,7 @@ html[data-theme='dark'] .bb-ctrl-btn.is-primary {
   width: 100%;
   height: auto;
   display: block;
+  direction: ltr;
   border-radius: 8px;
   border: 1px solid var(--bb-border);
 }

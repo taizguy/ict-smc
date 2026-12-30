@@ -1,22 +1,34 @@
 /* Chapter 25 (ID 1025) — Imbalance and Rebalancing: Why Price Revisits */
 .ir-document {
+  --ir-paper: var(--rr-paper);
   --ir-ink: var(--rr-ink);
   --ir-muted: var(--rr-muted);
   --ir-border: var(--rr-line);
+  --ir-grid: color-mix(in srgb, var(--rr-ink) 8%, transparent);
   --ir-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
   --ir-accent: #4f46e5;
+  --ir-accent-soft: color-mix(in srgb, #4f46e5 12%, transparent);
   --ir-cyan: #0891b2;
+  --ir-cyan-soft: color-mix(in srgb, #0891b2 12%, transparent);
   --ir-emerald: #059669;
+  --ir-emerald-soft: color-mix(in srgb, #059669 12%, transparent);
   --ir-crimson: #e11d48;
+  --ir-crimson-soft: color-mix(in srgb, #e11d48 12%, transparent);
   --ir-amber: #d97706;
+  --ir-amber-soft: color-mix(in srgb, #d97706 14%, transparent);
 }
 
 html[data-theme='dark'] .ir-document {
   --ir-accent: #818cf8;
+  --ir-accent-soft: color-mix(in srgb, #818cf8 16%, transparent);
   --ir-cyan: #22d3ee;
+  --ir-cyan-soft: color-mix(in srgb, #22d3ee 15%, transparent);
   --ir-emerald: #34d399;
+  --ir-emerald-soft: color-mix(in srgb, #34d399 15%, transparent);
   --ir-crimson: #fb7185;
+  --ir-crimson-soft: color-mix(in srgb, #fb7185 15%, transparent);
   --ir-amber: #fbbf24;
+  --ir-amber-soft: color-mix(in srgb, #fbbf24 18%, transparent);
 }
 
 .ir-document h2 {
@@ -234,9 +246,16 @@ html:lang(ur) .ir-document h3 {
 .ir-document .ir-btn.is-primary,
 .ir-btn.is-active,
 .ir-btn.is-primary {
-  background-color: #4f46e5;
-  border-color: #4f46e5;
+  background-color: var(--ir-accent);
+  border-color: var(--ir-accent);
   color: #ffffff;
+}
+
+html[data-theme='dark'] .ir-document .ir-btn.is-active,
+html[data-theme='dark'] .ir-document .ir-btn.is-primary,
+html[data-theme='dark'] .ir-btn.is-active,
+html[data-theme='dark'] .ir-btn.is-primary {
+  color: #08090a;
 }
 
 .ir-svg {
@@ -260,11 +279,10 @@ html:lang(ur) .ir-svg {
 
 .ir-canvas-host {
   width: 100%;
-  min-height: 276px;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--ir-border);
-  background: color-mix(in srgb, var(--ir-ink) 3%, var(--rr-paper));
+  background: var(--ir-paper);
 }
 
 .ir-caption {

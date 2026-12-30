@@ -172,7 +172,7 @@ const ObFvgOverlapCalculator: React.FC = () => {
           strokeWidth="1.5"
           rx="4"
         />
-        <text x="209" y={mapY(Math.max(obLow, obHigh)) + 16} textAnchor="middle" className="ob-svg-tag">
+        <text x="209" y={Math.max(16, mapY(Math.max(obLow, obHigh)) - 8)} textAnchor="middle" className="ob-svg-tag">
           {t('Order Block')} ({Math.min(obLow, obHigh)}–{Math.max(obLow, obHigh)})
         </text>
 
@@ -187,7 +187,7 @@ const ObFvgOverlapCalculator: React.FC = () => {
           strokeWidth="1.5"
           rx="4"
         />
-        <text x="496" y={mapY(Math.max(fvgLow, fvgHigh)) + 16} textAnchor="middle" className="ob-svg-tag-indigo">
+        <text x="496" y={Math.max(16, mapY(Math.max(fvgLow, fvgHigh)) - 8)} textAnchor="middle" className="ob-svg-tag-indigo">
           {t('Fair Value Gap')} ({Math.min(fvgLow, fvgHigh)}–{Math.max(fvgLow, fvgHigh)})
         </text>
 

@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import {
-  Camera,
   Eye,
   Pause,
   Play,
   RotateCcw,
+  Ruler,
   SkipBack,
   SkipForward,
 } from 'lucide-react';
@@ -17,9 +17,7 @@ import {
 import type {
   SrCinemaScenario,
   SrScenarioSpec,
-  SrSceneController,
 } from '../utils/suspensionReaperSceneRenderer';
-import { useInViewOnce } from '../hooks/useInViewOnce';
 import { useTranslation } from '../i18n/TranslationProvider';
 
 const SCENARIOS: Record<SrCinemaScenario, SrScenarioSpec> = {
@@ -81,14 +79,17 @@ const SCENARIOS: Record<SrCinemaScenario, SrScenarioSpec> = {
   },
 };
 
-function Sr2DFallbackSvg({
+function SrBlueprintSvg({
   scenario,
   count,
+  rulerMode,
 }: {
   scenario: SrCinemaScenario;
   count: number;
+  rulerMode: boolean;
 }) {
   const { t } = useTranslation();
+  const uid = useId().replace(/:/g, '');
   const s = SCENARIOS[scenario];
   const span = Math.max(0.0001, s.high - s.low);
   const scaleY = (p: number) => 246 - ((p - s.low) / span) * 204;
@@ -115,10 +116,34 @@ function Sr2DFallbackSvg({
       : undefined;
 
   const shown = s.bars.slice(0, count);
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(s.low + f * span));
 
   return (
     <svg viewBox="0 0 760 278" className="sr-svg" role="img" aria-label={t(s.title)}>
+      <defs>
+        <pattern id={`sr-grid-${uid}`} width="32" height="32" patternUnits="userSpaceOnUse">
+          <path d="M32 0H0V32" fill="none" stroke="var(--sr-grid)" strokeWidth="0.9" />
+        </pattern>
+        <pattern id={`sr-hatch-${uid}`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="var(--sr-copper)" strokeWidth="1.5" strokeOpacity="0.4" />
+        </pattern>
+      </defs>
+
       <rect x={44} y={24} width={520} height={228} rx={8} fill="var(--sr-surface-alt)" stroke="var(--sr-border)" />
+      <rect x={44} y={24} width={520} height={228} rx={8} fill={`url(#sr-grid-${uid})`} />
+
+      {rulerMode &&
+        ticks.map((price) => {
+          const y = scaleY(price);
+          return (
+            <g key={price}>
+              <line x1={44} y1={y} x2={564} y2={y} stroke="var(--sr-border)" strokeDasharray="3 3" strokeWidth="0.9" />
+              <text x={38} y={y + 4} textAnchor="end" fontSize={10} fontWeight={600} fill="var(--sr-muted)">
+                {price}
+              </text>
+            </g>
+          );
+        })}
 
       {coreTop !== undefined && coreH !== undefined && (
         <rect
@@ -126,8 +151,8 @@ function Sr2DFallbackSvg({
           y={coreTop}
           width={512}
           height={coreH}
-          fill={s.mode === 'reaper-bear' ? 'var(--sr-crimson)' : 'var(--sr-copper)'}
-          fillOpacity={s.mode === 'reaper-bear' ? 0.24 : 0.14}
+          fill={s.mode === 'reaper-bear' ? `url(#sr-hatch-${uid})` : 'var(--sr-copper)'}
+          fillOpacity={s.mode === 'reaper-bear' ? 1 : 0.14}
           stroke={s.mode === 'reaper-bear' ? 'var(--sr-crimson)' : 'var(--sr-copper)'}
           strokeDasharray="3 3"
         />
@@ -155,19 +180,44 @@ function Sr2DFallbackSvg({
         />
       )}
 
-      <text x={576} y={pTop + 10} fontSize={10.5} fontWeight={700} fill="var(--sr-crimson)">
-        {s.mode === 'reaper-bear' ? t('Validated IFVG-1') : t('Initiation VI-1')}
-      </text>
-      {secTop !== undefined && (
-        <text x={576} y={secTop + 10} fontSize={10.5} fontWeight={700} fill="var(--sr-copper)">
-          {s.mode === 'reaper-bear' ? t('Nested Bearish FVG-2') : t('Upper / Second VI-2')}
-        </text>
-      )}
-      {coreTop !== undefined && (
-        <text x={576} y={coreTop + 14} fontSize={10.5} fontWeight={700} fill="var(--sr-emerald)">
-          {s.mode === 'reaper-bear' ? t('Reaper Overlap Zone') : t('Suspended C2 Core')}
-        </text>
-      )}
+      {(() => {
+        const srLabels: Array<{ rawY: number; text: string; color: string }> = [
+          {
+            rawY: pTop + pH / 2,
+            text: s.mode === 'reaper-bear' ? t('Validated IFVG-1') : t('Initiation VI-1'),
+            color: 'var(--sr-crimson)',
+          },
+        ];
+        if (secTop !== undefined && secH !== undefined) {
+          srLabels.push({
+            rawY: secTop + secH / 2,
+            text: s.mode === 'reaper-bear' ? t('Nested Bearish FVG-2') : t('Upper / Second VI-2'),
+            color: 'var(--sr-copper)',
+          });
+        }
+        if (coreTop !== undefined && coreH !== undefined) {
+          srLabels.push({
+            rawY: coreTop + coreH / 2,
+            text: s.mode === 'reaper-bear' ? t('Reaper Overlap Zone') : t('Suspended C2 Core'),
+            color: 'var(--sr-emerald)',
+          });
+        }
+        srLabels.sort((a, b) => a.rawY - b.rawY);
+        const placed = srLabels.reduce<Array<{ rawY: number; y: number; text: string; color: string }>>((acc, item) => {
+          const prevY = acc.length > 0 ? acc[acc.length - 1].y + 28 : 44;
+          const y = Math.min(242, Math.max(item.rawY, prevY));
+          acc.push({ ...item, y });
+          return acc;
+        }, []);
+        return placed.map((item, idx) => (
+          <g key={idx}>
+            <line x1={564} y1={item.rawY} x2={572} y2={item.y} stroke={item.color} strokeWidth={1.2} />
+            <text x={576} y={item.y + 4} fontSize={10.5} fontWeight={700} fill={item.color}>
+              {item.text}
+            </text>
+          </g>
+        ));
+      })()}
 
       {shown.map((bar, i) => {
         const cx = 82 + i * (450 / Math.max(1, s.bars.length - 1));
@@ -184,6 +234,11 @@ function Sr2DFallbackSvg({
           <g key={bar.label}>
             <line x1={cx} y1={scaleY(bar.high)} x2={cx} y2={scaleY(bar.low)} stroke={color} strokeWidth={1.9} />
             <rect x={cx - 11} y={top} width={22} height={h} rx={2.5} fill={color} />
+            {rulerMode && (
+              <text x={cx} y={scaleY(bar.high) - 6} textAnchor="middle" fontSize={9.5} fontWeight={600} fill="var(--sr-muted)">
+                {bar.close.toFixed(0)}
+              </text>
+            )}
             <text x={cx} y={268} textAnchor="middle" fontSize={10} fontWeight={600} fill="var(--sr-muted)">
               {bar.label}
             </text>
@@ -201,64 +256,29 @@ export function SuspensionReaperScene({ staticOnly = false }: { staticOnly?: boo
   const [playing, setPlaying] = useState<boolean>(false);
   const [straightOn, setStraightOn] = useState<boolean>(false);
   const [speedMs, setSpeedMs] = useState<number>(850);
-  const [webglReady, setWebglReady] = useState<boolean>(false);
-
-  const stageRef = useRef<HTMLDivElement>(null);
-  const ctrlRef = useRef<SrSceneController | null>(null);
-  const inView = useInViewOnce(stageRef, staticOnly);
+  const [reduced, setReduced] = useState<boolean>(false);
 
   const spec = SCENARIOS[scenario];
+  const activeCount = staticOnly ? spec.bars.length : count;
 
   useEffect(() => {
-    if (staticOnly || !inView || !stageRef.current) return;
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
-    let cancelled = false;
-    let onResize: (() => void) | undefined;
-    import('../utils/suspensionReaperSceneRenderer')
-      .then(({ createSuspensionReaperScene }) => {
-        if (cancelled || !stageRef.current) return;
-        const ctrl = createSuspensionReaperScene(stageRef.current, SCENARIOS, scenario, count);
-        if (!ctrl) {
-          setWebglReady(false);
-          return;
-        }
-        ctrlRef.current = ctrl;
-        setWebglReady(true);
-
-        onResize = () => {
-          if (stageRef.current && ctrlRef.current) {
-            ctrlRef.current.resize(stageRef.current.clientWidth, stageRef.current.clientHeight);
-          }
-        };
-        window.addEventListener('resize', onResize);
-      })
-      .catch(() => {
-        if (!cancelled) setWebglReady(false);
-      });
-
-    return () => {
-      cancelled = true;
-      if (onResize) window.removeEventListener('resize', onResize);
-      if (ctrlRef.current) {
-        ctrlRef.current.dispose();
-        ctrlRef.current = null;
+    if (staticOnly || typeof window === 'undefined') return;
+    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!mq) return;
+    const sync = () => {
+      setReduced(mq.matches);
+      if (mq.matches) {
+        setPlaying(false);
+        setCount(spec.bars.length);
       }
     };
-  }, [staticOnly, inView]);
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, [staticOnly, spec.bars.length]);
 
   useEffect(() => {
-    ctrlRef.current?.setScenario(scenario);
-    ctrlRef.current?.setVisibleCount(count);
-  }, [scenario, count]);
-
-  useEffect(() => {
-    ctrlRef.current?.setCameraMode(straightOn);
-  }, [straightOn]);
-
-  useEffect(() => {
-    if (!playing) return;
+    if (!playing || reduced || staticOnly) return;
     const timer = window.setInterval(() => {
       setCount((c) => {
         if (c >= spec.bars.length) {
@@ -269,7 +289,7 @@ export function SuspensionReaperScene({ staticOnly = false }: { staticOnly?: boo
       });
     }, speedMs);
     return () => window.clearInterval(timer);
-  }, [playing, speedMs, spec.bars.length]);
+  }, [playing, speedMs, spec.bars.length, reduced, staticOnly]);
 
   const handleScenario = (next: SrCinemaScenario) => {
     setPlaying(false);
@@ -300,7 +320,7 @@ export function SuspensionReaperScene({ staticOnly = false }: { staticOnly?: boo
     }
   };
 
-  const activeBar = spec.bars[Math.max(0, count - 1)];
+  const activeBar = spec.bars[Math.max(0, activeCount - 1)];
 
   return (
     <figure
@@ -311,10 +331,10 @@ export function SuspensionReaperScene({ staticOnly = false }: { staticOnly?: boo
     >
       <div className="sr-figure-head">
         <span className="sr-head-title">
-          <Camera size={16} aria-hidden="true" />
-          <span>{t('Interactive 3D Suspension & Reaper Cinema (Motion Study)')}</span>
+          <Eye size={16} aria-hidden="true" />
+          <span>{t('Interactive Suspension & Reaper Blueprint (Motion Study)')}</span>
         </span>
-        <div className="sr-controls" role="group" aria-label={t('Select 3D Motion Study scenario')}>
+        <div className="sr-controls" role="group" aria-label={t('Select Motion Study scenario')}>
           {(
             [
               'bullish-suspension',
@@ -338,95 +358,88 @@ export function SuspensionReaperScene({ staticOnly = false }: { staticOnly?: boo
       <div className="sr-cinema-stage-wrap">
         <div className="sr-cinema-banner">
           <span className="sr-banner-title">{t(spec.title)}</span>
-          <span className="sr-banner-meta sr-num">{t(spec.bandSummary)}</span>
+          <span className="sr-banner-meta sr-num"><bdi dir="ltr">{t(spec.bandSummary)}</bdi></span>
         </div>
 
-        {!staticOnly && (
-          <div
-            ref={stageRef}
-            className="sr-webgl-canvas"
-            style={{ display: webglReady ? 'block' : 'none' }}
-          />
-        )}
-
-        {(staticOnly || !webglReady) && <Sr2DFallbackSvg scenario={scenario} count={count} />}
+        <SrBlueprintSvg scenario={scenario} count={activeCount} rulerMode={straightOn} />
       </div>
 
-      <div className="sr-cinema-dock">
-        <div className="sr-controls">
-          <button
-            type="button"
-            className="sr-btn is-primary"
-            onClick={() => {
-              if (count >= spec.bars.length) setCount(2);
-              setPlaying((p) => !p);
-            }}
-          >
-            {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-            <span>{t(playing ? 'Pause' : 'Play')}</span>
-          </button>
-          <button
-            type="button"
-            className="sr-btn"
-            aria-label={t('Previous candle')}
-            onClick={() => {
-              setPlaying(false);
-              setCount((c) => Math.max(1, c - 1));
-            }}
-          >
-            <SkipBack size={14} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="sr-btn"
-            aria-label={t('Next candle')}
-            onClick={() => {
-              setPlaying(false);
-              setCount((c) => Math.min(spec.bars.length, c + 1));
-            }}
-          >
-            <SkipForward size={14} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="sr-btn"
-            onClick={() => {
-              setPlaying(false);
-              setCount(spec.bars.length);
-            }}
-          >
-            <RotateCcw size={14} aria-hidden="true" />
-            <span>{t('Reset')}</span>
-          </button>
-        </div>
+      {!staticOnly && (
+        <div className="sr-cinema-dock">
+          <div className="sr-controls">
+            <button
+              type="button"
+              className="sr-btn is-primary"
+              disabled={reduced}
+              onClick={() => {
+                if (count >= spec.bars.length) setCount(2);
+                setPlaying((p) => !p);
+              }}
+            >
+              {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
+              <span>{t(playing ? 'Pause' : 'Play')}</span>
+            </button>
+            <button
+              type="button"
+              className="sr-btn"
+              aria-label={t('Previous candle')}
+              onClick={() => {
+                setPlaying(false);
+                setCount((c) => Math.max(1, c - 1));
+              }}
+            >
+              <SkipBack size={14} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="sr-btn"
+              aria-label={t('Next candle')}
+              onClick={() => {
+                setPlaying(false);
+                setCount((c) => Math.min(spec.bars.length, c + 1));
+              }}
+            >
+              <SkipForward size={14} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="sr-btn"
+              onClick={() => {
+                setPlaying(false);
+                setCount(spec.bars.length);
+              }}
+            >
+              <RotateCcw size={14} aria-hidden="true" />
+              <span>{t('Reset')}</span>
+            </button>
+          </div>
 
-        <div className="sr-controls">
-          {webglReady && (
+          <div className="sr-controls">
             <button
               type="button"
               className={`sr-btn ${straightOn ? 'is-active' : ''}`}
               onClick={() => setStraightOn((v) => !v)}
             >
-              <Eye size={14} aria-hidden="true" />
-              <span>{t(straightOn ? '3D Iso View' : 'Straight-On Ruler')}</span>
+              <Ruler size={14} aria-hidden="true" />
+              <span>{t(straightOn ? 'Overview' : 'Straight-On Ruler')}</span>
             </button>
-          )}
-          <button
-            type="button"
-            className="sr-btn"
-            onClick={() => setSpeedMs((ms) => (ms === 850 ? 450 : 850))}
-          >
-            <span>{speedMs === 450 ? '2x' : '1x'}</span>
-          </button>
+            <button
+              type="button"
+              className="sr-btn"
+              onClick={() => setSpeedMs((ms) => (ms === 850 ? 450 : 850))}
+            >
+              <span><bdi dir="ltr">{speedMs === 450 ? '2x' : '1x'}</bdi></span>
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       <figcaption className="sr-figcaption">
         <strong>
-          {t('Bar')} <bdi>{count}/{spec.bars.length}</bdi> ({activeBar.label}):
+          {t('Bar')} <bdi dir="ltr">{activeCount}/{spec.bars.length}</bdi> ({activeBar.label}):
         </strong>{' '}
         {t(activeBar.annotation || '')} ·{' '}
-        {t('Original synthetic study candles (Close:')} <bdi>{activeBar.close.toFixed(0)}</bdi>
+        {t('Original synthetic study candles (Close:')} <bdi dir="ltr">{activeBar.close.toFixed(0)}</bdi>
         {t(') — not live quotes.')}
       </figcaption>
     </figure>

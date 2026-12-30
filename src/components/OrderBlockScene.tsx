@@ -1,7 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Play, Pause, RotateCcw, SkipBack, SkipForward, Camera, Ruler } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Play, Pause, RotateCcw, SkipBack, SkipForward, Eye, Ruler } from 'lucide-react';
 import { useTranslation } from '../i18n/TranslationProvider';
-import { useInViewOnce } from '../hooks/useInViewOnce';
 import {
   getObSceneCandles,
   type OrderBlockBranch,
@@ -57,22 +56,7 @@ const BRANCHES: BranchMeta[] = [
 
 const STAGE_LABELS = ['Origin Run', 'Departure + MSS', 'Mitigation Test', 'Outcome Branch'];
 
-function detectHardwareWebGL(): boolean {
-  try {
-    const canvas = document.createElement('canvas');
-    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
-    if (!gl) return false;
-    const ext = gl.getExtension('WEBGL_debug_renderer_info');
-    const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
-    const gpu = String(gl.getParameter(param) || '');
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-    return !/SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
-  } catch {
-    return false;
-  }
-}
-
-const FallbackObBlueprintSvg: React.FC<{
+const ObBlueprintSvg: React.FC<{
   branch: OrderBlockBranch;
   stepIndex: number;
   cameraMode: OrderBlockCameraMode;
@@ -228,31 +212,31 @@ const FallbackObBlueprintSvg: React.FC<{
       {/* Dedicated right-margin crisp annotation badges so candles never overlap text */}
       {visibleCount >= 5 && (
         <g>
-          <line x1={plotRight} y1={mapY(109)} x2={plotRight + 10} y2={mapY(109)} stroke="#1e40af" strokeWidth="1.4" />
-          <rect x={plotRight + 10} y={mapY(109) - 12} width="158" height="24" rx="5" fill="#1e40af" />
-          <text x={plotRight + 89} y={mapY(109) + 4} textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#ffffff">
+          <line x1={plotRight} y1={mapY(109)} x2={plotRight + 10} y2={mapY(109)} stroke="var(--ob-indigo)" strokeWidth="1.4" />
+          <rect x={plotRight + 10} y={mapY(109) - 12} width="158" height="24" rx="5" fill="var(--ob-indigo)" />
+          <text x={plotRight + 89} y={mapY(109) + 4} textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--ob-badge-ink)">
             {t('Swing Ref 109.0')}
           </text>
         </g>
       )}
       <g>
-        <line x1={plotRight} y1={mapY(106)} x2={plotRight + 10} y2={mapY(106)} stroke="#065f46" strokeWidth="1.4" />
-        <rect x={plotRight + 10} y={mapY(106) - 12} width="158" height="24" rx="5" fill="#065f46" />
-        <text x={plotRight + 89} y={mapY(106) + 4} textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#ffffff">
+        <line x1={plotRight} y1={mapY(106)} x2={plotRight + 10} y2={mapY(106)} stroke="var(--ob-emerald)" strokeWidth="1.4" />
+        <rect x={plotRight + 10} y={mapY(106) - 12} width="158" height="24" rx="5" fill="var(--ob-emerald)" />
+        <text x={plotRight + 89} y={mapY(106) + 4} textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--ob-badge-ink)">
           {t('OB Open 106.0')}
         </text>
       </g>
       <g>
-        <line x1={plotRight} y1={mapY(103.5)} x2={plotRight + 10} y2={mapY(103.5)} stroke="#92400e" strokeWidth="1.4" />
-        <rect x={plotRight + 10} y={mapY(103.5) - 12} width="158" height="24" rx="5" fill="#92400e" />
-        <text x={plotRight + 89} y={mapY(103.5) + 4} textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#ffffff">
+        <line x1={plotRight} y1={mapY(103.5)} x2={plotRight + 10} y2={mapY(103.5)} stroke="var(--ob-ochre)" strokeWidth="1.4" />
+        <rect x={plotRight + 10} y={mapY(103.5) - 12} width="158" height="24" rx="5" fill="var(--ob-ochre)" />
+        <text x={plotRight + 89} y={mapY(103.5) + 4} textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--ob-badge-ink)">
           {t('50% MT 103.5')}
         </text>
       </g>
       <g>
-        <line x1={plotRight} y1={mapY(99)} x2={plotRight + 10} y2={mapY(99)} stroke="#9f1239" strokeWidth="1.4" />
-        <rect x={plotRight + 10} y={mapY(99) - 12} width="158" height="24" rx="5" fill="#9f1239" />
-        <text x={plotRight + 89} y={mapY(99) + 4} textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#ffffff">
+        <line x1={plotRight} y1={mapY(99)} x2={plotRight + 10} y2={mapY(99)} stroke="var(--ob-rose)" strokeWidth="1.4" />
+        <rect x={plotRight + 10} y={mapY(99) - 12} width="158" height="24" rx="5" fill="var(--ob-rose)" />
+        <text x={plotRight + 89} y={mapY(99) + 4} textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--ob-badge-ink)">
           {t('Distal Low 99.0')}
         </text>
       </g>
@@ -261,109 +245,28 @@ const FallbackObBlueprintSvg: React.FC<{
 };
 
 export const OrderBlockScene: React.FC<OrderBlockSceneProps> = ({ staticOnly = false }) => {
-  const { t, locale } = useTranslation();
+  const { t } = useTranslation();
   const [branch, setBranch] = useState<OrderBlockBranch>('opening-bounce');
   const [stepIndex, setStepIndex] = useState<number>(3);
   const [cameraMode, setCameraMode] = useState<OrderBlockCameraMode>('cinema');
   const [playing, setPlaying] = useState<boolean>(false);
   const [speedMs, setSpeedMs] = useState<number>(1700);
-  const [webglReady, setWebglReady] = useState<boolean>(false);
-  const [isDark, setIsDark] = useState<boolean>(false);
   const [reducedMotion, setReducedMotion] = useState<boolean>(false);
 
-  const mountRef = useRef<HTMLDivElement | null>(null);
-  const labelsRef = useRef<HTMLDivElement | null>(null);
-  const rendererRef = useRef<import('../utils/orderBlockSceneRenderer').OrderBlockSceneRenderer | null>(null);
-  const inView = useInViewOnce(mountRef, staticOnly);
-
-  const activeBranch = useMemo(
-    () => BRANCHES.find((b) => b.id === branch) || BRANCHES[0],
-    [branch],
-  );
-
-  const localizedLabels = useMemo(
-    () => ({
-      obOpen: t('OB Open 106.0'),
-      mt50: t('50% MT 103.5'),
-      distalLow: t('Distal Low 99.0'),
-      swingRef: t('Swing Ref 109.0'),
-    }),
-    [t, locale],
-  );
-
   useEffect(() => {
-    if (staticOnly || !inView || typeof window === 'undefined') return;
-    const syncTheme = () => setIsDark(document.documentElement.getAttribute('data-theme') === 'dark');
-    syncTheme();
-    const obs = new MutationObserver(syncTheme);
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-
+    if (staticOnly || typeof window === 'undefined') return;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReducedMotion(mq.matches);
-    const onMq = () => setReducedMotion(mq.matches);
-    mq.addEventListener?.('change', onMq);
-
-    let active = true;
-    import('../utils/orderBlockSceneRenderer')
-      .then((mod) => {
-        if (!active || !mountRef.current) return;
-        if (!detectHardwareWebGL()) {
-          setWebglReady(false);
-          return;
-        }
-        try {
-          const instance = new mod.OrderBlockSceneRenderer(mountRef.current, labelsRef.current);
-          instance.updateScene({
-            branch,
-            stepIndex,
-            cameraMode,
-            darkTheme: document.documentElement.getAttribute('data-theme') === 'dark',
-            reducedMotion: mq.matches,
-            labels: localizedLabels,
-          });
-          rendererRef.current = instance;
-          setWebglReady(true);
-        } catch {
-          setWebglReady(false);
-        }
-      })
-      .catch(() => {
-        if (active) setWebglReady(false);
-      });
-
-    return () => {
-      active = false;
-      obs.disconnect();
-      mq.removeEventListener?.('change', onMq);
-      if (rendererRef.current) {
-        rendererRef.current.dispose();
-        rendererRef.current = null;
+    const onMq = () => {
+      setReducedMotion(mq.matches);
+      if (mq.matches) {
+        setPlaying(false);
+        setStepIndex(3);
       }
     };
-    // Mount once when scrolled near viewport
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [staticOnly, inView]);
-
-  useEffect(() => {
-    if (!webglReady || !rendererRef.current) return;
-    const raf = window.requestAnimationFrame(() => {
-      rendererRef.current?.handleResize();
-    });
-    return () => window.cancelAnimationFrame(raf);
-  }, [webglReady]);
-
-  useEffect(() => {
-    if (rendererRef.current) {
-      rendererRef.current.updateScene({
-        branch,
-        stepIndex,
-        cameraMode,
-        darkTheme: isDark,
-        reducedMotion,
-        labels: localizedLabels,
-      });
-    }
-  }, [branch, stepIndex, cameraMode, isDark, reducedMotion, localizedLabels]);
+    mq.addEventListener?.('change', onMq);
+    return () => mq.removeEventListener?.('change', onMq);
+  }, [staticOnly]);
 
   useEffect(() => {
     if (!playing || reducedMotion || staticOnly) return;
@@ -378,6 +281,11 @@ export const OrderBlockScene: React.FC<OrderBlockSceneProps> = ({ staticOnly = f
     }, speedMs);
     return () => window.clearInterval(timer);
   }, [playing, speedMs, reducedMotion, staticOnly]);
+
+  const activeBranch = useMemo(
+    () => BRANCHES.find((b) => b.id === branch) || BRANCHES[0],
+    [branch],
+  );
 
   const togglePlay = () => {
     if (!playing && stepIndex >= 3) {
@@ -410,7 +318,7 @@ export const OrderBlockScene: React.FC<OrderBlockSceneProps> = ({ staticOnly = f
       className="ob-cinema-shell"
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      aria-label={t('Interactive 3D Order Block Motion Study')}
+      aria-label={t('Interactive Order Block Blueprint Stage')}
     >
       <div className="ob-tab-row" role="tablist" aria-label={t('Order block mitigation branches')}>
         {BRANCHES.map((item) => (
@@ -432,111 +340,99 @@ export const OrderBlockScene: React.FC<OrderBlockSceneProps> = ({ staticOnly = f
       </div>
 
       <div className="ob-cinema-stage-wrap">
-        {!staticOnly && (
-          <div
-            className="ob-webgl-canvas-box"
-            style={{ display: webglReady ? 'block' : 'none' }}
-          >
-            <div
-              ref={mountRef}
-              className="ob-webgl-host"
-              aria-label={t(activeBranch.label)}
-            />
-            <div ref={labelsRef} className="ob-scene-labels" aria-hidden="true" />
-          </div>
-        )}
-        {(staticOnly || !webglReady) && (
-          <FallbackObBlueprintSvg
-            branch={branch}
-            stepIndex={stepIndex}
-            cameraMode={cameraMode}
-            t={t}
-          />
-        )}
+        <ObBlueprintSvg
+          branch={branch}
+          stepIndex={staticOnly ? 3 : stepIndex}
+          cameraMode={cameraMode}
+          t={t}
+        />
         <div className="ob-cinema-hud">
           <span className="ob-hud-label">{t(activeBranch.badge)}</span>
           <span className="ob-hud-step ob-num">
-            {t(STAGE_LABELS[stepIndex])} ({stepIndex + 1}/4)
+            {t(STAGE_LABELS[staticOnly ? 3 : stepIndex])} <bdi dir="ltr">({(staticOnly ? 3 : stepIndex) + 1}/4)</bdi>
           </span>
         </div>
       </div>
 
-      <div className="ob-toolbar-split">
-        <div className="ob-control-group">
-          <button
-            type="button"
-            className="ob-ctrl-btn"
-            onClick={() => {
-              setPlaying(false);
-              setStepIndex((p) => (p + 3) % 4);
-            }}
-            aria-label={t('Previous stage')}
-          >
-            <SkipBack size={15} />
-          </button>
-          <button
-            type="button"
-            className="ob-ctrl-btn is-primary"
-            onClick={togglePlay}
-            aria-label={t(playing ? 'Pause animation' : 'Play animation')}
-          >
-            {playing ? <Pause size={15} /> : <Play size={15} />}
-            <span>{t(playing ? 'Pause' : 'Play')}</span>
-          </button>
-          <button
-            type="button"
-            className="ob-ctrl-btn"
-            onClick={() => {
-              setPlaying(false);
-              setStepIndex((p) => (p + 1) % 4);
-            }}
-            aria-label={t('Next stage')}
-          >
-            <SkipForward size={15} />
-          </button>
-          <button
-            type="button"
-            className="ob-ctrl-btn"
-            onClick={() => {
-              setPlaying(false);
-              setStepIndex(0);
-            }}
-            aria-label={t('Reset scene')}
-          >
-            <RotateCcw size={15} />
-          </button>
-        </div>
+      {!staticOnly && (
+        <div className="ob-toolbar-split">
+          <div className="ob-control-group">
+            <button
+              type="button"
+              className="ob-ctrl-btn"
+              onClick={() => {
+                setPlaying(false);
+                setStepIndex((p) => (p + 3) % 4);
+              }}
+              aria-label={t('Previous stage')}
+            >
+              <SkipBack size={15} />
+            </button>
+            <button
+              type="button"
+              className="ob-ctrl-btn is-primary"
+              disabled={reducedMotion}
+              onClick={togglePlay}
+              aria-label={t(playing ? 'Pause animation' : 'Play animation')}
+            >
+              {playing ? <Pause size={15} /> : <Play size={15} />}
+              <span>{t(playing ? 'Pause' : 'Play')}</span>
+            </button>
+            <button
+              type="button"
+              className="ob-ctrl-btn"
+              onClick={() => {
+                setPlaying(false);
+                setStepIndex((p) => (p + 1) % 4);
+              }}
+              aria-label={t('Next stage')}
+            >
+              <SkipForward size={15} />
+            </button>
+            <button
+              type="button"
+              className="ob-ctrl-btn"
+              onClick={() => {
+                setPlaying(false);
+                setStepIndex(0);
+              }}
+              aria-label={t('Reset scene')}
+            >
+              <RotateCcw size={15} />
+            </button>
+          </div>
 
-        <div className="ob-control-group">
-          <button
-            type="button"
-            className={`ob-ctrl-btn${cameraMode === 'cinema' ? ' is-active' : ''}`}
-            onClick={() => setCameraMode('cinema')}
-          >
-            <Camera size={14} />
-            <span>{t('3D Studio')}</span>
-          </button>
-          <button
-            type="button"
-            className={`ob-ctrl-btn${cameraMode === 'ruler' ? ' is-active' : ''}`}
-            onClick={() => setCameraMode('ruler')}
-          >
-            <Ruler size={14} />
-            <span>{t('Ruler View')}</span>
-          </button>
-          <button
-            type="button"
-            className="ob-ctrl-btn ob-num"
-            onClick={() => setSpeedMs((s) => (s === 1700 ? 950 : 1700))}
-            aria-label={t('Toggle playback speed')}
-          >
-            {speedMs === 1700 ? '1x' : '1.8x'}
-          </button>
+          <div className="ob-control-group">
+            <button
+              type="button"
+              className={`ob-ctrl-btn${cameraMode === 'cinema' ? ' is-active' : ''}`}
+              onClick={() => setCameraMode('cinema')}
+            >
+              <Eye size={14} />
+              <span>{t('Overview')}</span>
+            </button>
+            <button
+              type="button"
+              className={`ob-ctrl-btn${cameraMode === 'ruler' ? ' is-active' : ''}`}
+              onClick={() => setCameraMode('ruler')}
+            >
+              <Ruler size={14} />
+              <span>{t('Ruler View')}</span>
+            </button>
+            <button
+              type="button"
+              className="ob-ctrl-btn ob-num"
+              onClick={() => setSpeedMs((s) => (s === 1700 ? 950 : 1700))}
+              aria-label={t('Toggle playback speed')}
+            >
+              <bdi dir="ltr">{speedMs === 1700 ? '1x' : '1.8x'}</bdi>
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="ob-cinema-caption">
-        <p>{t(activeBranch.stepNotes[stepIndex])}</p>
+        <p>{t(activeBranch.stepNotes[staticOnly ? 3 : stepIndex])}</p>
         <p className="ob-cinema-meta">
           {t('Synthetic teaching candles — not live market prices or intrabar tick playback. Use Left/Right arrows, Space, or R to control stages.')}
         </p>

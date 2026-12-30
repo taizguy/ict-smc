@@ -7,6 +7,8 @@
   --ote-secondary: #515e72;
   --ote-accent: #3949ab;
   --ote-accent-soft: #eef1ff;
+  --ote-card-ink: #ffffff;
+  --ote-card-muted: #e2e8ff;
   --ote-bid: #0e7c66;
   --ote-bid-soft: rgba(14, 124, 102, 0.11);
   --ote-ask: #be3e36;
@@ -29,6 +31,8 @@ html[data-theme='dark'] .ote-document {
   --ote-secondary: #b9c5d8;
   --ote-accent: #90a4ff;
   --ote-accent-soft: #202c4d;
+  --ote-card-ink: #08090a;
+  --ote-card-muted: #141e33;
   --ote-bid: #36caa9;
   --ote-bid-soft: rgba(54, 202, 169, 0.15);
   --ote-ask: #f3766d;
@@ -530,23 +534,11 @@ html[data-theme='dark'] .ote-document {
   inline-size: 100%;
   min-inline-size: 0;
   position: relative;
-  aspect-ratio: 1.72;
-  min-height: 290px;
-  max-height: 460px;
   overflow: hidden;
   background: var(--ote-cinema-bg);
   color: var(--ote-cinema-ink);
   isolation: isolate;
   direction: ltr;
-}
-
-.ote-cinema canvas,
-.ote-cinema-fallback,
-.ote-scene-labels {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
 }
 
 .ote-cinema-fallback {

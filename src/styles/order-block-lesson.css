@@ -7,6 +7,7 @@
   --ob-ochre: #b45309;
   --ob-indigo: #1d4ed8;
   --ob-rose: #be123c;
+  --ob-badge-ink: #ffffff;
   --ob-ink: #0f172a;
   --ob-muted: #475569;
   --ob-surface: #ffffff;
@@ -27,6 +28,7 @@ html[data-theme='dark'] {
   --ob-ochre: #fbbf24;
   --ob-indigo: #60a5fa;
   --ob-rose: #fb7185;
+  --ob-badge-ink: #08090a;
   --ob-ink: #f1f5f9;
   --ob-muted: #cbd5e1;
   --ob-surface: #0f172a;
@@ -422,6 +424,7 @@ html[data-theme='dark'] .ob-ctrl-btn.is-primary {
   width: 100%;
   height: auto;
   display: block;
+  direction: ltr;
   border-radius: 8px;
   border: 1px solid var(--ob-border);
 }

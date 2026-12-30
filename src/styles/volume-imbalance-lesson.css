@@ -1,24 +1,36 @@
 /* Chapter 27 (ID 1027) — Volume Imbalances, Gaps and Liquidity Voids */
 .vi-document {
+  --vi-paper: var(--rr-paper);
   --vi-ink: var(--rr-ink);
   --vi-muted: var(--rr-muted);
   --vi-border: var(--rr-line);
+  --vi-grid: color-mix(in srgb, var(--rr-ink) 8%, transparent);
   --vi-surface: color-mix(in srgb, var(--rr-accent) 4%, var(--rr-paper));
   --vi-accent: #4f46e5;
+  --vi-accent-soft: color-mix(in srgb, #4f46e5 12%, transparent);
   --vi-cyan: #0891b2;
+  --vi-cyan-soft: color-mix(in srgb, #0891b2 12%, transparent);
   --vi-emerald: #059669;
+  --vi-emerald-soft: color-mix(in srgb, #059669 12%, transparent);
   --vi-crimson: #e11d48;
+  --vi-crimson-soft: color-mix(in srgb, #e11d48 12%, transparent);
   --vi-amber: #d97706;
-  --vi-stage-bg: #f8fafc;
+  --vi-amber-soft: color-mix(in srgb, #d97706 14%, transparent);
+  --vi-stage-bg: var(--rr-paper);
 }
 
 html[data-theme='dark'] .vi-document {
   --vi-accent: #818cf8;
+  --vi-accent-soft: color-mix(in srgb, #818cf8 16%, transparent);
   --vi-cyan: #22d3ee;
+  --vi-cyan-soft: color-mix(in srgb, #22d3ee 15%, transparent);
   --vi-emerald: #34d399;
+  --vi-emerald-soft: color-mix(in srgb, #34d399 15%, transparent);
   --vi-crimson: #fb7185;
+  --vi-crimson-soft: color-mix(in srgb, #fb7185 15%, transparent);
   --vi-amber: #fbbf24;
-  --vi-stage-bg: #0f172a;
+  --vi-amber-soft: color-mix(in srgb, #fbbf24 18%, transparent);
+  --vi-stage-bg: var(--rr-paper);
 }
 
 .vi-document h2 {
@@ -217,9 +229,16 @@ html[data-theme='dark'] .vi-document {
 .vi-document .vi-btn.is-primary,
 .vi-btn.is-active,
 .vi-btn.is-primary {
-  background-color: #4f46e5;
-  border-color: #4f46e5;
+  background-color: var(--vi-accent);
+  border-color: var(--vi-accent);
   color: #ffffff;
+}
+
+html[data-theme='dark'] .vi-document .vi-btn.is-active,
+html[data-theme='dark'] .vi-document .vi-btn.is-primary,
+html[data-theme='dark'] .vi-btn.is-active,
+html[data-theme='dark'] .vi-btn.is-primary {
+  color: #08090a;
 }
 
 .vi-svg {
@@ -240,7 +259,6 @@ html[data-theme='dark'] .vi-document {
 
 .vi-canvas-host {
   width: 100%;
-  min-height: 280px;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--vi-border);

@@ -1,32 +1,34 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Play, Pause, RotateCcw, SkipBack, SkipForward, Camera, Ruler } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Play, Pause, RotateCcw, SkipBack, SkipForward, Eye, Ruler } from 'lucide-react';
 import { useTranslation } from '../i18n/TranslationProvider';
 import {
   BREAKER_SCENE_SCENARIOS,
   type BreakerSceneScenario,
   type BreakerSceneScenarioId,
 } from '../utils/breakerBlockMath';
-import type { BreakerCameraMode } from '../utils/breakerBlockSceneRenderer';
+
+type BreakerCameraMode = 'iso' | 'ruler';
 
 interface BreakerBlockSceneProps {
   staticOnly?: boolean;
 }
 
-const FallbackBlueprintSvg: React.FC<{
+const BreakerBlueprintSvg: React.FC<{
   scenario: BreakerSceneScenario;
   stepIndex: number;
   cameraMode: BreakerCameraMode;
   t: (text: string) => string;
 }> = ({ scenario, stepIndex, cameraMode, t }) => {
   const step = scenario.steps[Math.min(stepIndex, scenario.steps.length - 1)] || scenario.steps[0];
-  const width = 680;
-  const height = 292;
-  const padL = 62;
-  const padR = 28;
+  const width = 720;
+  const height = 296;
+  const padL = 56;
+  const padR = 196;
   const padT = 26;
   const padB = 34;
   const innerW = width - padL - padR;
   const innerH = height - padT - padB;
+  const plotRight = width - padR;
   const span = Math.max(1, scenario.priceMax - scenario.priceMin);
   const mapY = (p: number) => padT + ((scenario.priceMax - p) / span) * innerH;
   const count = scenario.candles.length;
@@ -55,6 +57,48 @@ const FallbackBlueprintSvg: React.FC<{
   const tickFractions = cameraMode === 'ruler' ? [0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1] : [0, 0.25, 0.5, 0.75, 1];
   const ticks = tickFractions.map((f) => Number((scenario.priceMin + f * span).toFixed(1)));
 
+  // Non-overlapping right-gutter tags
+  const rawTags: Array<{ rawY: number; text: string; cls: string; stroke: string }> = [];
+  if (step.highlightZone) {
+    rawTags.push({
+      rawY: (zTop + zBot) / 2,
+      text: `${t('Breaker')} ${scenario.zoneLow}–${scenario.zoneHigh}`,
+      cls: 'bb-svg-tag',
+      stroke: zoneStroke,
+    });
+  }
+  if (step.highlightFvg && scenario.fvgLow !== undefined && scenario.fvgHigh !== undefined) {
+    rawTags.push({
+      rawY: (mapY(scenario.fvgHigh) + mapY(scenario.fvgLow)) / 2,
+      text: `${t('FVG')} ${scenario.fvgLow}–${scenario.fvgHigh}`,
+      cls: 'bb-svg-tag-amber',
+      stroke: 'var(--bb-amber)',
+    });
+  }
+  if (step.showSweepLine) {
+    rawTags.push({
+      rawY: sweepY,
+      text: t(scenario.sweepLabel),
+      cls: 'bb-svg-tag-emerald',
+      stroke: 'var(--bb-emerald)',
+    });
+  }
+  if (step.showMssLine) {
+    rawTags.push({
+      rawY: mssY,
+      text: t(scenario.mssLabel),
+      cls: 'bb-svg-tag',
+      stroke: 'var(--bb-cobalt)',
+    });
+  }
+  rawTags.sort((a, b) => a.rawY - b.rawY);
+  const placedTags = rawTags.reduce<Array<{ rawY: number; y: number; text: string; cls: string; stroke: string }>>((acc, item) => {
+    const prevY = acc.length > 0 ? acc[acc.length - 1].y + 24 : 24;
+    const y = Math.min(height - 26, Math.max(item.rawY, prevY));
+    acc.push({ ...item, y });
+    return acc;
+  }, []);
+
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
@@ -70,7 +114,7 @@ const FallbackBlueprintSvg: React.FC<{
             <line
               x1={padL}
               y1={y}
-              x2={width - padR}
+              x2={plotRight}
               y2={y}
               stroke="var(--bb-grid)"
               strokeDasharray={cameraMode === 'ruler' ? '2 2' : '3 4'}
@@ -96,52 +140,43 @@ const FallbackBlueprintSvg: React.FC<{
           <line
             x1={padL}
             y1={zMid}
-            x2={width - padR}
+            x2={plotRight}
             y2={zMid}
             stroke="var(--bb-amber)"
             strokeWidth="1.3"
             strokeDasharray="5 4"
           />
-          <text x={width - padR - 6} y={zTop + 13} textAnchor="end" className="bb-svg-tag">
-            {t('Breaker')} {scenario.zoneLow}–{scenario.zoneHigh} (50%: {scenario.zoneMid})
-          </text>
         </g>
       )}
 
       {step.highlightFvg && scenario.fvgLow !== undefined && scenario.fvgHigh !== undefined && (
-        <g>
-          <rect
-            x={padL + colW * 4}
-            y={mapY(scenario.fvgHigh)}
-            width={innerW - colW * 4}
-            height={Math.max(6, mapY(scenario.fvgLow) - mapY(scenario.fvgHigh))}
-            fill="var(--bb-amber-soft)"
-            stroke="var(--bb-amber)"
-            strokeWidth="1.5"
-          />
-          <text x={padL + colW * 4 + 8} y={mapY(scenario.fvgLow) - 5} className="bb-svg-tag-amber">
-            {t('FVG')} {scenario.fvgLow}–{scenario.fvgHigh}
-          </text>
-        </g>
+        <rect
+          x={padL + colW * 4}
+          y={mapY(scenario.fvgHigh)}
+          width={innerW - colW * 4}
+          height={Math.max(6, mapY(scenario.fvgLow) - mapY(scenario.fvgHigh))}
+          fill="var(--bb-amber-soft)"
+          stroke="var(--bb-amber)"
+          strokeWidth="1.5"
+        />
       )}
 
       {step.showSweepLine && (
-        <g>
-          <line x1={padL} y1={sweepY} x2={width - padR} y2={sweepY} stroke="var(--bb-emerald)" strokeWidth="1.3" strokeDasharray="4 3" />
-          <text x={padL + 6} y={sweepY - 5} className="bb-svg-tag-emerald">
-            {t(scenario.sweepLabel)}
-          </text>
-        </g>
+        <line x1={padL} y1={sweepY} x2={plotRight} y2={sweepY} stroke="var(--bb-emerald)" strokeWidth="1.3" strokeDasharray="4 3" />
       )}
 
       {step.showMssLine && (
-        <g>
-          <line x1={padL} y1={mssY} x2={width - padR} y2={mssY} stroke="var(--bb-cobalt)" strokeWidth="1.3" strokeDasharray="6 3" />
-          <text x={padL + 6} y={mssY - 5} className="bb-svg-tag">
-            {t(scenario.mssLabel)}
+        <line x1={padL} y1={mssY} x2={plotRight} y2={mssY} stroke="var(--bb-cobalt)" strokeWidth="1.3" strokeDasharray="6 3" />
+      )}
+
+      {placedTags.map((tag, idx) => (
+        <g key={idx}>
+          <line x1={plotRight} y1={tag.rawY} x2={plotRight + 10} y2={tag.y} stroke={tag.stroke} strokeWidth="1.2" />
+          <text x={plotRight + 14} y={tag.y + 4} textAnchor="start" className={tag.cls}>
+            {tag.text}
           </text>
         </g>
-      )}
+      ))}
 
       {visible.map((c) => {
         const cx = padL + c.index * colW + colW / 2;
@@ -196,105 +231,29 @@ export const BreakerBlockScene: React.FC<BreakerBlockSceneProps> = ({ staticOnly
   const [cameraMode, setCameraMode] = useState<BreakerCameraMode>('iso');
   const [playing, setPlaying] = useState<boolean>(false);
   const [speedMs, setSpeedMs] = useState<number>(1700);
-  const [webglReady, setWebglReady] = useState<boolean>(false);
-  const [isDark, setIsDark] = useState<boolean>(false);
   const [reducedMotion, setReducedMotion] = useState<boolean>(false);
-  const mountRef = useRef<HTMLDivElement | null>(null);
-  const labelsRef = useRef<HTMLDivElement | null>(null);
-  const rendererRef = useRef<import('../utils/breakerBlockSceneRenderer').BreakerBlockSceneRenderer | null>(null);
 
   const scenario = useMemo(
     () => BREAKER_SCENE_SCENARIOS.find((s) => s.id === scenarioId) || BREAKER_SCENE_SCENARIOS[0],
     [scenarioId],
   );
-  const step = scenario.steps[Math.min(stepIndex, scenario.steps.length - 1)] || scenario.steps[0];
-  const overlayLabels = useMemo(
-    () => ({
-      breakerTag: `${t('Breaker')} ${scenario.zoneLow}–${scenario.zoneHigh}`,
-      fvgTag:
-        scenario.fvgLow !== undefined && scenario.fvgHigh !== undefined
-          ? `${t('FVG')} ${scenario.fvgLow}–${scenario.fvgHigh}`
-          : undefined,
-      sweepTag: t(scenario.sweepLabel),
-      mssTag: t(scenario.mssLabel),
-    }),
-    [scenario, t],
-  );
+  const activeStep = staticOnly ? scenario.steps.length - 1 : Math.min(stepIndex, scenario.steps.length - 1);
+  const step = scenario.steps[activeStep] || scenario.steps[0];
 
   useEffect(() => {
     if (staticOnly || typeof window === 'undefined') return;
-    const syncTheme = () => setIsDark(document.documentElement.getAttribute('data-theme') === 'dark');
-    syncTheme();
-    const obs = new MutationObserver(syncTheme);
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReducedMotion(mq.matches);
-    const onMq = () => setReducedMotion(mq.matches);
-    mq.addEventListener?.('change', onMq);
-
-    let active = true;
-    import('../utils/breakerBlockSceneRenderer')
-      .then((mod) => {
-        if (!active || !mountRef.current) return;
-        const ok = mod.detectHardwareWebGL();
-        if (!ok) {
-          setWebglReady(false);
-          return;
-        }
-        try {
-          rendererRef.current = new mod.BreakerBlockSceneRenderer({
-            container: mountRef.current,
-            overlay: labelsRef.current,
-            scenario,
-            stepIndex,
-            cameraMode,
-            dark: document.documentElement.getAttribute('data-theme') === 'dark',
-            reducedMotion: mq.matches,
-            labels: overlayLabels,
-          });
-          setWebglReady(true);
-        } catch {
-          setWebglReady(false);
-        }
-      })
-      .catch(() => {
-        if (active) setWebglReady(false);
-      });
-
-    return () => {
-      active = false;
-      obs.disconnect();
-      mq.removeEventListener?.('change', onMq);
-      if (rendererRef.current) {
-        rendererRef.current.dispose();
-        rendererRef.current = null;
+    const onMq = () => {
+      setReducedMotion(mq.matches);
+      if (mq.matches) {
+        setPlaying(false);
+        setStepIndex(scenario.steps.length - 1);
       }
     };
-    // Mount WebGL context once on client hydration
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [staticOnly]);
-
-  useEffect(() => {
-    if (!webglReady || !rendererRef.current) return;
-    const raf = window.requestAnimationFrame(() => {
-      rendererRef.current?.handleResize();
-    });
-    return () => window.cancelAnimationFrame(raf);
-  }, [webglReady]);
-
-  useEffect(() => {
-    if (rendererRef.current) {
-      rendererRef.current.updateScene(
-        scenario,
-        stepIndex,
-        cameraMode,
-        isDark,
-        reducedMotion,
-        overlayLabels,
-      );
-    }
-  }, [scenario, stepIndex, cameraMode, isDark, reducedMotion, overlayLabels]);
+    mq.addEventListener?.('change', onMq);
+    return () => mq.removeEventListener?.('change', onMq);
+  }, [staticOnly, scenario.steps.length]);
 
   useEffect(() => {
     if (!playing || reducedMotion || staticOnly) return;
@@ -344,7 +303,7 @@ export const BreakerBlockScene: React.FC<BreakerBlockSceneProps> = ({ staticOnly
       className="bb-cinema-shell"
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      aria-label={t('Interactive 3D Breaker Block Motion Study')}
+      aria-label={t('Interactive Breaker Block Blueprint Stage')}
     >
       <div className="bb-cinema-tabs" role="tablist" aria-label={t('Breaker scenarios')}>
         {BREAKER_SCENE_SCENARIOS.map((item) => (
@@ -362,108 +321,96 @@ export const BreakerBlockScene: React.FC<BreakerBlockSceneProps> = ({ staticOnly
       </div>
 
       <div className="bb-cinema-stage-wrap">
-        {!staticOnly && (
-          <div
-            className="bb-webgl-canvas-box"
-            style={{ display: webglReady ? 'block' : 'none' }}
-          >
-            <div
-              ref={mountRef}
-              className="bb-webgl-host"
-              aria-label={t(scenario.title)}
-            />
-            <div ref={labelsRef} className="bb-scene-labels" aria-hidden="true" />
-          </div>
-        )}
-        {(staticOnly || !webglReady) && (
-          <FallbackBlueprintSvg
-            scenario={scenario}
-            stepIndex={stepIndex}
-            cameraMode={cameraMode}
-            t={t}
-          />
-        )}
+        <BreakerBlueprintSvg
+          scenario={scenario}
+          stepIndex={activeStep}
+          cameraMode={cameraMode}
+          t={t}
+        />
         <div className="bb-cinema-hud">
           <span className="bb-hud-label">{t(scenario.badge)}</span>
           <span className="bb-hud-step bb-num">
-            {t(step.phase)} ({stepIndex + 1}/{scenario.steps.length})
+            {t(step.phase)} <bdi dir="ltr">({activeStep + 1}/{scenario.steps.length})</bdi>
           </span>
         </div>
       </div>
 
-      <div className="bb-cinema-controls">
-        <div className="bb-control-group">
-          <button
-            type="button"
-            className="bb-ctrl-btn"
-            onClick={() => {
-              setPlaying(false);
-              setStepIndex((p) => (p - 1 + scenario.steps.length) % scenario.steps.length);
-            }}
-            aria-label={t('Previous stage')}
-          >
-            <SkipBack size={15} />
-          </button>
-          <button
-            type="button"
-            className="bb-ctrl-btn is-primary"
-            onClick={togglePlay}
-            aria-label={t(playing ? 'Pause animation' : 'Play animation')}
-          >
-            {playing ? <Pause size={15} /> : <Play size={15} />}
-            <span>{t(playing ? 'Pause' : 'Play')}</span>
-          </button>
-          <button
-            type="button"
-            className="bb-ctrl-btn"
-            onClick={() => {
-              setPlaying(false);
-              setStepIndex((p) => (p + 1) % scenario.steps.length);
-            }}
-            aria-label={t('Next stage')}
-          >
-            <SkipForward size={15} />
-          </button>
-          <button
-            type="button"
-            className="bb-ctrl-btn"
-            onClick={() => {
-              setPlaying(false);
-              setStepIndex(0);
-            }}
-            aria-label={t('Reset scene')}
-          >
-            <RotateCcw size={15} />
-          </button>
-        </div>
+      {!staticOnly && (
+        <div className="bb-cinema-controls">
+          <div className="bb-control-group">
+            <button
+              type="button"
+              className="bb-ctrl-btn"
+              onClick={() => {
+                setPlaying(false);
+                setStepIndex((p) => (p - 1 + scenario.steps.length) % scenario.steps.length);
+              }}
+              aria-label={t('Previous stage')}
+            >
+              <SkipBack size={15} />
+            </button>
+            <button
+              type="button"
+              className="bb-ctrl-btn is-primary"
+              disabled={reducedMotion}
+              onClick={togglePlay}
+              aria-label={t(playing ? 'Pause animation' : 'Play animation')}
+            >
+              {playing ? <Pause size={15} /> : <Play size={15} />}
+              <span>{t(playing ? 'Pause' : 'Play')}</span>
+            </button>
+            <button
+              type="button"
+              className="bb-ctrl-btn"
+              onClick={() => {
+                setPlaying(false);
+                setStepIndex((p) => (p + 1) % scenario.steps.length);
+              }}
+              aria-label={t('Next stage')}
+            >
+              <SkipForward size={15} />
+            </button>
+            <button
+              type="button"
+              className="bb-ctrl-btn"
+              onClick={() => {
+                setPlaying(false);
+                setStepIndex(0);
+              }}
+              aria-label={t('Reset scene')}
+            >
+              <RotateCcw size={15} />
+            </button>
+          </div>
 
-        <div className="bb-control-group">
-          <button
-            type="button"
-            className={`bb-ctrl-btn${cameraMode === 'iso' ? ' is-active' : ''}`}
-            onClick={() => setCameraMode('iso')}
-          >
-            <Camera size={14} />
-            <span>{t('3D Cinema')}</span>
-          </button>
-          <button
-            type="button"
-            className={`bb-ctrl-btn${cameraMode === 'ruler' ? ' is-active' : ''}`}
-            onClick={() => setCameraMode('ruler')}
-          >
-            <Ruler size={14} />
-            <span>{t('Ruler View')}</span>
-          </button>
-          <button
-            type="button"
-            className="bb-ctrl-btn bb-num"
-            onClick={() => setSpeedMs((s) => (s === 1700 ? 950 : 1700))}
-            aria-label={t('Toggle playback speed')}
-          >
-            {speedMs === 1700 ? '1x' : '1.8x'}
-          </button>
+          <div className="bb-control-group">
+            <button
+              type="button"
+              className={`bb-ctrl-btn${cameraMode === 'iso' ? ' is-active' : ''}`}
+              onClick={() => setCameraMode('iso')}
+            >
+              <Eye size={14} />
+              <span>{t('Overview')}</span>
+            </button>
+            <button
+              type="button"
+              className={`bb-ctrl-btn${cameraMode === 'ruler' ? ' is-active' : ''}`}
+              onClick={() => setCameraMode('ruler')}
+            >
+              <Ruler size={14} />
+              <span>{t('Ruler View')}</span>
+            </button>
+            <button
+              type="button"
+              className="bb-ctrl-btn bb-num"
+              onClick={() => setSpeedMs((s) => (s === 1700 ? 950 : 1700))}
+              aria-label={t('Toggle playback speed')}
+            >
+              <bdi dir="ltr">{speedMs === 1700 ? '1x' : '1.8x'}</bdi>
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="bb-cinema-caption">
         <p>{t(step.caption)}</p>

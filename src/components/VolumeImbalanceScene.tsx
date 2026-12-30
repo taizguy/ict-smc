@@ -1,230 +1,325 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Box, Play, RotateCcw } from 'lucide-react';
+import React, { useEffect, useId, useState } from 'react';
+import { Layers, Pause, Play, RotateCcw, SkipForward } from 'lucide-react';
 import { useTranslation } from '../i18n/TranslationProvider';
 
 type GapScenario = 'volume-imbalance' | 'liquidity-void' | 'true-gap';
 
+interface BarSpec {
+  x: number;
+  o: number;
+  h: number;
+  l: number;
+  c: number;
+  color: string;
+  tag?: string;
+}
+
+const SCENARIOS: Record<
+  GapScenario,
+  {
+    badge: string;
+    zoneY: number;
+    zoneH: number;
+    ceY: number;
+    zoneColor: string;
+    zoneFill: string;
+    steps: Array<{ title: string; desc: string; bars: BarSpec[] }>;
+  }
+> = {
+  'volume-imbalance': {
+    badge: '2-Bar Body Gap',
+    zoneY: 96,
+    zoneH: 36,
+    ceY: 114,
+    zoneColor: 'var(--vi-accent)',
+    zoneFill: 'var(--vi-accent-soft)',
+    steps: [
+      {
+        title: '1 / 4 · C1 Establishes Upper Wick',
+        desc: 'Candle 1 closes at 5000.00 with an upper wick reaching 5003.00.',
+        bars: [{ x: 185, o: 174, h: 90, l: 188, c: 132, color: 'var(--vi-emerald)', tag: 'C1' }],
+      },
+      {
+        title: '2 / 4 · C2 Opens Above C1 Close',
+        desc: 'Candle 2 opens at 5002.00—above C1 body—leaving a 2-point body gap.',
+        bars: [
+          { x: 185, o: 174, h: 90, l: 188, c: 132, color: 'var(--vi-emerald)', tag: 'C1' },
+          { x: 340, o: 96, h: 72, l: 102, c: 78, color: 'var(--vi-emerald)', tag: 'C2' },
+        ],
+      },
+      {
+        title: '3 / 4 · Overlapping Wick Probe',
+        desc: 'C2 wicks down into C1 upper shadow, hiding the Volume Imbalance from outer-wick scanners.',
+        bars: [
+          { x: 185, o: 174, h: 90, l: 188, c: 132, color: 'var(--vi-emerald)', tag: 'C1' },
+          { x: 340, o: 96, h: 46, l: 140, c: 56, color: 'var(--vi-emerald)', tag: 'C2 (VI)' },
+        ],
+      },
+      {
+        title: '4 / 4 · Retest at 50% CE Pivot',
+        desc: 'Price later taps the 50% CE (5001.00) inside the [5000.00–5002.00] body gap and holds.',
+        bars: [
+          { x: 185, o: 174, h: 90, l: 188, c: 132, color: 'var(--vi-emerald)', tag: 'C1' },
+          { x: 340, o: 96, h: 46, l: 140, c: 56, color: 'var(--vi-emerald)', tag: 'C2 (VI)' },
+          { x: 495, o: 68, h: 58, l: 114, c: 74, color: 'var(--vi-cyan)', tag: 'CE Test' },
+        ],
+      },
+    ],
+  },
+  'liquidity-void': {
+    badge: 'Multi-Bar Air Pocket',
+    zoneY: 64,
+    zoneH: 106,
+    ceY: 117,
+    zoneColor: 'var(--vi-emerald)',
+    zoneFill: 'var(--vi-emerald-soft)',
+    steps: [
+      {
+        title: '1 / 4 · Base Consolidation',
+        desc: 'Candle 1 anchors the origin before rapid multi-candle expansion.',
+        bars: [{ x: 130, o: 194, h: 162, l: 204, c: 170, color: 'var(--vi-emerald)', tag: 'C1' }],
+      },
+      {
+        title: '2 / 4 · First Impulse Leg',
+        desc: 'Candle 2 expands sharply upward with minimal pullback wick.',
+        bars: [
+          { x: 130, o: 194, h: 162, l: 204, c: 170, color: 'var(--vi-emerald)', tag: 'C1' },
+          { x: 260, o: 170, h: 112, l: 176, c: 118, color: 'var(--vi-emerald)', tag: 'C2' },
+        ],
+      },
+      {
+        title: '3 / 4 · Stacked Expansion Corridor',
+        desc: 'Candle 3 stacks another wide range bar, forming a broad Liquidity Void.',
+        bars: [
+          { x: 130, o: 194, h: 162, l: 204, c: 170, color: 'var(--vi-emerald)', tag: 'C1' },
+          { x: 260, o: 170, h: 112, l: 176, c: 118, color: 'var(--vi-emerald)', tag: 'C2' },
+          { x: 390, o: 118, h: 58, l: 124, c: 64, color: 'var(--vi-cyan)', tag: 'C3' },
+        ],
+      },
+      {
+        title: '4 / 4 · Macro Expansion Complete',
+        desc: 'Four stacked bars leave a wide thin-participation corridor with 50% CE at the midpoint.',
+        bars: [
+          { x: 130, o: 194, h: 162, l: 204, c: 170, color: 'var(--vi-emerald)', tag: 'C1' },
+          { x: 260, o: 170, h: 112, l: 176, c: 118, color: 'var(--vi-emerald)', tag: 'C2' },
+          { x: 390, o: 118, h: 58, l: 124, c: 64, color: 'var(--vi-cyan)', tag: 'C3' },
+          { x: 520, o: 64, h: 36, l: 72, c: 44, color: 'var(--vi-emerald)', tag: 'Void Leg' },
+        ],
+      },
+    ],
+  },
+  'true-gap': {
+    badge: 'Zero Overlap',
+    zoneY: 94,
+    zoneH: 52,
+    ceY: 120,
+    zoneColor: 'var(--vi-amber)',
+    zoneFill: 'var(--vi-amber-soft)',
+    steps: [
+      {
+        title: '1 / 4 · Pre-Break Settlement Close',
+        desc: 'Session closes at C1 (20100.00) with high at 20102.00 before market halt.',
+        bars: [{ x: 185, o: 184, h: 146, l: 194, c: 156, color: 'var(--vi-emerald)', tag: 'Close' }],
+      },
+      {
+        title: '2 / 4 · Reopen Prints Disconnected',
+        desc: 'Next session opens at 20140.00, leaving total empty chart space.',
+        bars: [
+          { x: 185, o: 184, h: 146, l: 194, c: 156, color: 'var(--vi-emerald)', tag: 'Close' },
+          { x: 345, o: 84, h: 48, l: 94, c: 56, color: 'var(--vi-amber)', tag: 'Open' },
+        ],
+      },
+      {
+        title: '3 / 4 · Zero Wick or Body Overlap',
+        desc: 'Neither bodies nor wicks overlap between C1 High and C2 Low.',
+        bars: [
+          { x: 185, o: 184, h: 146, l: 194, c: 156, color: 'var(--vi-emerald)', tag: 'Close' },
+          { x: 345, o: 84, h: 48, l: 94, c: 56, color: 'var(--vi-amber)', tag: 'Open' },
+        ],
+      },
+      {
+        title: '4 / 4 · CE Midpoint Reference',
+        desc: '50% CE divides the true opening gap as an equilibrium reference.',
+        bars: [
+          { x: 185, o: 184, h: 146, l: 194, c: 156, color: 'var(--vi-emerald)', tag: 'Close' },
+          { x: 345, o: 84, h: 48, l: 94, c: 56, color: 'var(--vi-amber)', tag: 'Open' },
+          { x: 505, o: 60, h: 52, l: 120, c: 70, color: 'var(--vi-emerald)', tag: 'CE Touch' },
+        ],
+      },
+    ],
+  },
+};
+
 export const VolumeImbalanceScene: React.FC<{ staticOnly?: boolean }> = ({ staticOnly = false }) => {
   const { t } = useTranslation();
-  const hostRef = useRef<HTMLDivElement>(null);
+  const uid = useId().replace(/:/g, '');
   const [scenario, setScenario] = useState<GapScenario>('volume-imbalance');
-  const [playing, setPlaying] = useState<boolean>(() => {
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-    return true;
-  });
-  const [resetTick, setResetTick] = useState(0);
-  const scenarioRef = useRef(scenario);
-  const playingRef = useRef(playing);
-  const stepRef = useRef(0);
-  scenarioRef.current = scenario;
-  playingRef.current = playing;
+  const [stepIdx, setStepIdx] = useState(staticOnly ? 3 : 0);
+  const [playing, setPlaying] = useState(!staticOnly);
+  const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
-    if (staticOnly || !hostRef.current) return;
-    let disposed = false;
-    let raf = 0;
-    let renderer: any = null;
-
-    (async () => {
-      const THREE = await import('three');
-      if (disposed || !hostRef.current) return;
-      const el = hostRef.current;
-      const w = el.clientWidth || 640;
-      const h = 290;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
-      camera.position.set(0, 3.2, 8.6);
-      camera.lookAt(0, 1.3, 0);
-
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setSize(w, h);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      el.innerHTML = '';
-      el.appendChild(renderer.domElement);
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.9));
-      const keyLight = new THREE.DirectionalLight(0xffffff, 0.95);
-      keyLight.position.set(5, 9, 6);
-      scene.add(keyLight);
-
-      const grid = new THREE.GridHelper(11, 11, 0x4f46e5, 0x334155);
-      (grid.material as any).opacity = 0.22;
-      (grid.material as any).transparent = true;
-      scene.add(grid);
-
-      const makeCandle = (color: number) => {
-        const group = new THREE.Group();
-        const body = new THREE.Mesh(
-          new THREE.BoxGeometry(0.85, 1, 0.85),
-          new THREE.MeshStandardMaterial({ color, roughness: 0.35, metalness: 0.08 }),
-        );
-        const wick = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.06, 0.06, 1, 12),
-          new THREE.MeshStandardMaterial({ color, roughness: 0.4 }),
-        );
-        group.add(body, wick);
-        return { group, body, wick };
-      };
-
-      const c1 = makeCandle(0x059669);
-      const c2 = makeCandle(0x059669);
-      const c3 = makeCandle(0x0891b2);
-      const c4 = makeCandle(0x059669);
-      scene.add(c1.group, c2.group, c3.group, c4.group);
-
-      const zoneMat = new THREE.MeshStandardMaterial({
-        color: 0x4f46e5,
-        transparent: true,
-        opacity: 0.24,
-        roughness: 0.5,
-      });
-      const zoneBand = new THREE.Mesh(new THREE.BoxGeometry(6.8, 1, 1.4), zoneMat);
-      scene.add(zoneBand);
-
-      const ceMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
-      const ceLine = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.05, 1.44), ceMat);
-      scene.add(ceLine);
-
-      let tClock = 0;
-      const setCandle = (
-        c: ReturnType<typeof makeCandle>,
-        x: number,
-        bodyCenterY: number,
-        bodyH: number,
-        wickCenterY: number,
-        wickH: number,
-        visible = true,
-      ) => {
-        c.group.visible = visible;
-        c.group.position.set(x, 0, 0);
-        c.body.position.y = bodyCenterY;
-        c.body.scale.y = Math.max(0.15, bodyH);
-        c.wick.position.y = wickCenterY;
-        c.wick.scale.y = Math.max(0.2, wickH);
-      };
-
-      const tick = () => {
-        if (disposed) return;
-        if (playingRef.current) tClock += 0.016; else if (stepRef.current > 0) { tClock += 0.45 * stepRef.current; stepRef.current = 0; }
-        const pulse = Math.sin(tClock * 1.4) * 0.06;
-        const mode = scenarioRef.current;
-
-        if (mode === 'volume-imbalance') {
-          // 2-candle VI: C1 & C2 bodies separated, wicks overlap
-          setCandle(c1, -1.2, 0.9, 0.9, 1.15, 1.7, true);
-          setCandle(c2, 1.2, 2.55, 1.0, 2.25, 1.9, true);
-          c3.group.visible = false;
-          c4.group.visible = false;
-          zoneBand.position.set(0, 1.7 + pulse * 0.2, 0);
-          zoneBand.scale.y = 0.7;
-          zoneMat.color.setHex(0x4f46e5);
-          ceLine.position.set(0, 1.7 + pulse * 0.2, 0);
-          camera.position.set(Math.sin(tClock * 0.35) * 0.85, 3.1, 7.6);
-          camera.lookAt(0, 1.6, 0);
-        } else if (mode === 'liquidity-void') {
-          // 4-candle steep expansion air pocket
-          setCandle(c1, -2.55, 0.6, 0.65, 0.7, 1.0, true);
-          setCandle(c2, -0.85, 1.55, 1.25, 1.55, 1.55, true);
-          setCandle(c3, 0.85, 2.65, 1.3, 2.65, 1.55, true);
-          setCandle(c4, 2.55, 3.55, 0.75, 3.5, 1.1, true);
-          zoneBand.position.set(0, 2.1 + pulse * 0.2, 0);
-          zoneBand.scale.y = 2.1;
-          zoneMat.color.setHex(0x059669);
-          ceLine.position.set(0, 2.1 + pulse * 0.2, 0);
-          camera.position.set(Math.sin(tClock * 0.35) * 0.95, 3.4, 8.8);
-          camera.lookAt(0, 1.9, 0);
-        } else {
-          // True Opening Gap: total empty space between C1 high and C2 low
-          setCandle(c1, -1.35, 0.75, 0.75, 0.75, 1.05, true);
-          setCandle(c2, 1.35, 3.2, 0.85, 3.2, 1.1, true);
-          c3.group.visible = false;
-          c4.group.visible = false;
-          zoneBand.position.set(0, 1.97 + pulse * 0.2, 0);
-          zoneBand.scale.y = 1.35;
-          zoneMat.color.setHex(0xd97706);
-          ceLine.position.set(0, 1.97 + pulse * 0.2, 0);
-          camera.position.set(Math.sin(tClock * 0.35) * 0.85, 3.1, 7.8);
-          camera.lookAt(0, 1.85, 0);
-        }
-
-        renderer.render(scene, camera);
-        raf = requestAnimationFrame(tick);
-      };
-      tick();
-    })();
-
-    return () => {
-      disposed = true;
-      cancelAnimationFrame(raf);
-      if (renderer) renderer.dispose();
+    if (staticOnly) return;
+    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!mq) return;
+    const sync = () => {
+      setReduced(mq.matches);
+      if (mq.matches) {
+        setPlaying(false);
+        setStepIdx(3);
+      }
     };
-  }, [staticOnly, resetTick]);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, [staticOnly]);
+
+  useEffect(() => {
+    if (staticOnly || !playing || reduced) return;
+    const timer = setInterval(() => {
+      setStepIdx((prev) => (prev + 1) % 4);
+    }, 1500);
+    return () => clearInterval(timer);
+  }, [staticOnly, playing, reduced]);
+
+  const activeStep = staticOnly ? 3 : stepIdx;
+  const cfg = SCENARIOS[scenario];
+  const stepData = cfg.steps[activeStep];
 
   return (
     <figure className="vi-card" data-vi-figure="scene">
       <div className="vi-card-head">
         <div className="vi-card-title">
-          <Box size={16} aria-hidden="true" />
-          <span>{t('3D Gap & Liquidity Void Stage (Synthetic Motion Study)')}</span>
+          <Layers size={16} aria-hidden="true" />
+          <span>{t('Gap & Liquidity Void Motion Stage (Synthetic 2D Study)')}</span>
         </div>
-        {!staticOnly && (
-          <div className="vi-btn-row">
-            <button
-              type="button"
-              className={`vi-btn ${scenario === 'volume-imbalance' ? 'is-active' : ''}`}
-              onClick={() => setScenario('volume-imbalance')}
-            >
-              {t('Volume Imbalance')}
-            </button>
-            <button
-              type="button"
-              className={`vi-btn ${scenario === 'liquidity-void' ? 'is-active' : ''}`}
-              onClick={() => setScenario('liquidity-void')}
-            >
-              {t('Liquidity Void')}
-            </button>
-            <button
-              type="button"
-              className={`vi-btn ${scenario === 'true-gap' ? 'is-active' : ''}`}
-              onClick={() => setScenario('true-gap')}
-            >
-              {t('True Opening Gap')}
-            </button>
-            <button type="button" className="vi-btn" onClick={() => setPlaying((p) => !p)}>
-              <Play size={13} aria-hidden="true" />
-              <span>{t(playing ? 'Pause' : 'Play')}</span>
-            </button>
-            <button type="button" className="vi-btn" onClick={() => { setPlaying(false); stepRef.current += 1; }}><span>{t('Step')}</span></button>
-            <button type="button" className="vi-btn" onClick={() => setResetTick((v) => v + 1)}>
-              <RotateCcw size={13} aria-hidden="true" />
-              <span>{t('Reset')}</span>
-            </button>
-          </div>
-        )}
+        <span className="ir-badge">{t(cfg.badge)}</span>
       </div>
-      <div ref={hostRef} className="vi-canvas-host" aria-label={t('Interactive 3D candle gap and liquidity void model')}>
-        {staticOnly && (
-          <svg viewBox="0 0 640 210" className="vi-svg" role="img" aria-label={t('3D gap and liquidity void fallback diagram')}>
-            <rect width="640" height="210" rx="8" fill="var(--rr-paper)" />
-            <rect x="40" y="78" width="560" height="44" rx="4" fill="#4f46e522" stroke="#4f46e5" strokeDasharray="4 3" />
-            <line x1="40" y1="100" x2="600" y2="100" stroke="#d97706" strokeWidth="1.5" strokeDasharray="3 3" />
-            <line x1="150" y1="90" x2="150" y2="178" stroke="#059669" strokeWidth="3" />
-            <rect x="132" y="122" width="36" height="46" rx="4" fill="#059669" />
-            <line x1="320" y1="30" x2="320" y2="112" stroke="#059669" strokeWidth="3" />
-            <rect x="302" y="38" width="36" height="40" rx="4" fill="#059669" />
-            <line x1="490" y1="26" x2="490" y2="174" stroke="#0891b2" strokeWidth="3" />
-            <rect x="472" y="42" width="36" height="114" rx="4" fill="#0891b2" />
-            <text x="150" y="196" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="mono">C1</text>
-            <text x="320" y="196" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="mono">C2 (VI)</text>
-            <text x="490" y="196" textAnchor="middle" fill="var(--vi-muted)" fontSize="11" className="mono">Void Leg</text>
-          </svg>
-        )}
+
+      {!staticOnly && (
+        <div className="vi-btn-row" style={{ marginBottom: '0.75rem' }}>
+          <button
+            type="button"
+            className={`vi-btn ${scenario === 'volume-imbalance' ? 'is-active' : ''}`}
+            aria-pressed={scenario === 'volume-imbalance'}
+            onClick={() => {
+              setScenario('volume-imbalance');
+              setStepIdx(0);
+            }}
+          >
+            {t('Volume Imbalance')}
+          </button>
+          <button
+            type="button"
+            className={`vi-btn ${scenario === 'liquidity-void' ? 'is-active' : ''}`}
+            aria-pressed={scenario === 'liquidity-void'}
+            onClick={() => {
+              setScenario('liquidity-void');
+              setStepIdx(0);
+            }}
+          >
+            {t('Liquidity Void')}
+          </button>
+          <button
+            type="button"
+            className={`vi-btn ${scenario === 'true-gap' ? 'is-active' : ''}`}
+            aria-pressed={scenario === 'true-gap'}
+            onClick={() => {
+              setScenario('true-gap');
+              setStepIdx(0);
+            }}
+          >
+            {t('True Opening Gap')}
+          </button>
+          <button
+            type="button"
+            className="vi-btn"
+            disabled={reduced}
+            onClick={() => setPlaying((p) => !p)}
+          >
+            {playing ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
+            <span>{t(playing ? 'Pause' : 'Play')}</span>
+          </button>
+          <button
+            type="button"
+            className="vi-btn"
+            onClick={() => {
+              setPlaying(false);
+              setStepIdx((s) => (s + 1) % 4);
+            }}
+          >
+            <SkipForward size={13} aria-hidden="true" />
+            <span>{t('Step')} <bdi dir="ltr">{activeStep + 1}/4</bdi></span>
+          </button>
+          <button
+            type="button"
+            className="vi-btn"
+            onClick={() => {
+              setPlaying(false);
+              setStepIdx(0);
+            }}
+          >
+            <RotateCcw size={13} aria-hidden="true" />
+            <span>{t('Reset')}</span>
+          </button>
+        </div>
+      )}
+
+      <div className="vi-canvas-host" aria-label={t('Interactive candle gap and liquidity void model')}>
+        <svg viewBox="0 0 720 228" className="vi-svg" role="img" aria-labelledby={`vi-scene-title-${uid}`}>
+          <title id={`vi-scene-title-${uid}`}>{t('Gap & Liquidity Void Motion Stage (Synthetic 2D Study)')}</title>
+          <defs>
+            <pattern id={`vi-grid-${uid}`} width="36" height="36" patternUnits="userSpaceOnUse">
+              <path d="M36 0H0V36" fill="none" stroke="var(--vi-grid)" strokeWidth="1" />
+            </pattern>
+          </defs>
+          <rect x="10" y="10" width="700" height="208" rx="10" fill="var(--vi-paper)" stroke="var(--vi-border)" />
+          <rect x="10" y="10" width="700" height="208" rx="10" fill={`url(#vi-grid-${uid})`} />
+
+          {/* Active zone band & 50% CE */}
+          <rect
+            x="70"
+            y={cfg.zoneY}
+            width="540"
+            height={cfg.zoneH}
+            rx="4"
+            fill={cfg.zoneFill}
+            stroke={cfg.zoneColor}
+            strokeDasharray="4 3"
+          />
+          <line x1="70" y1={cfg.ceY} x2="610" y2={cfg.ceY} stroke="var(--vi-amber)" strokeWidth="1.6" strokeDasharray="4 3" />
+          <text x="692" y={cfg.ceY + 4} textAnchor="end" fill="var(--vi-amber)" fontSize="10.5" fontWeight="700" className="mono">
+            50% CE
+          </text>
+
+          {/* Bars */}
+          {stepData.bars.map((b, idx) => {
+            const top = Math.min(b.o, b.c);
+            const h = Math.max(6, Math.abs(b.o - b.c));
+            return (
+              <g key={`${scenario}-${idx}`}>
+                <line x1={b.x} y1={b.h} x2={b.x} y2={b.l} stroke={b.color} strokeWidth="2.6" />
+                <rect x={b.x - 16} y={top} width="32" height={h} rx="3" fill={b.color} />
+                {b.tag && (
+                  <text x={b.x} y="206" textAnchor="middle" fill="var(--vi-muted)" fontSize="10.5" fontWeight="700" className="mono">
+                    {t(b.tag)}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+        </svg>
       </div>
+
+      <div className="vi-metrics-row" style={{ marginTop: '0.75rem' }}>
+        <div className="vi-metric">
+          <div className="vi-metric-label">{t(stepData.title)}</div>
+          <div className="vi-metric-prose">{t(stepData.desc)}</div>
+        </div>
+      </div>
+
       <figcaption className="vi-caption">
-        {t('Synthetic 3D candle study: switch between Volume Imbalance (2-candle body gap with overlapping wicks), Liquidity Void (multi-candle expansion leg), and True Opening Gap (zero overlap). Shaded band marks the active zone; amber line marks 50% CE.')}
+        {t('Synthetic 2D candle study: switch between Volume Imbalance (2-candle body gap with overlapping wicks), Liquidity Void (multi-candle expansion leg), and True Opening Gap (zero overlap). Shaded band marks the active zone; amber line marks 50% CE.')}
       </figcaption>
     </figure>
   );

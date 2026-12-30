@@ -1,6 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './mentor-fox.css';
-import { getMentorPageContext, loadFoxParked } from '../../utils/mentor/mentorContext';
+import {
+  getMentorPageContext,
+  loadFoxParked,
+  subscribeMentorPageContext,
+} from '../../utils/mentor/mentorContext';
 import { useViewportContext } from '../../utils/mentor/useViewportContext';
 
 export type FoxState = 'perched' | 'thinking' | 'walking' | 'running' | 'laying' | 'locked';
@@ -108,41 +112,33 @@ export const MentorFoxCompanion: React.FC<MentorFoxCompanionProps> = ({
   useEffect(() => {
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-    const syncPageFlags = () => {
-      setExamLocked(getMentorPageContext().examLocked);
+    let lastPathname = window.location.pathname;
+    const initial = getMentorPageContext();
+    setExamLocked(initial.examLocked);
+    setIsCanvasRoute(getIsCanvasRoute());
+    setIsRtl(getIsRtl());
+
+    const unsubscribe = subscribeMentorPageContext((next) => {
+      if (next.rawPathname !== lastPathname) {
+        lastPathname = next.rawPathname;
+        setCanvasInteracted(false);
+      }
+      setExamLocked(next.examLocked);
       setIsCanvasRoute(getIsCanvasRoute());
       setIsRtl(getIsRtl());
-    };
-    syncPageFlags();
+    });
 
-    const onPopState = () => {
-      setCanvasInteracted(false);
-      syncPageFlags();
-    };
     const onPointerDown = (e: PointerEvent) => {
       if (e.target instanceof Element && e.target.closest('canvas')) {
         setCanvasInteracted(true);
       }
     };
 
-    window.addEventListener('popstate', onPopState);
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
 
-    let domObs: MutationObserver | null = null;
-    if (typeof MutationObserver !== 'undefined') {
-      const target = document.querySelector('main') || document.body;
-      domObs = new MutationObserver(() => {
-        setExamLocked(getMentorPageContext().examLocked);
-        setIsCanvasRoute(getIsCanvasRoute());
-        setIsRtl(getIsRtl());
-      });
-      domObs.observe(target, { childList: true, subtree: true });
-    }
-
     return () => {
-      window.removeEventListener('popstate', onPopState);
+      unsubscribe();
       window.removeEventListener('pointerdown', onPointerDown);
-      domObs?.disconnect();
     };
   }, []);
 

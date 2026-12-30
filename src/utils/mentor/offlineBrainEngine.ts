@@ -123,6 +123,16 @@ function truncateText(text: string, maxChars: number): string {
   return `${clean.slice(0, Math.max(0, maxChars - 1)).trimEnd()}…`;
 }
 
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function hasWholeTerm(haystack: string, term: string): boolean {
+  if (!haystack || !term) return false;
+  const re = new RegExp(`(?:^|[^a-z0-9])${escapeRegExp(term)}(?=$|[^a-z0-9])`, 'i');
+  return re.test(haystack);
+}
+
 /** Expand ICT acronyms and synonyms bidirectionally. */
 export function expandIctQuery(rawQuery: string): {
   rawTokens: string[];
@@ -135,10 +145,7 @@ export function expandIctQuery(rawQuery: string): {
   const expandedPhrases = new Set<string>();
 
   for (const group of ICT_SYNONYM_GROUPS) {
-    const matched = group.some((term) => {
-      if (term.includes(' ')) return lower.includes(term);
-      return rawTokens.includes(term) || lower.includes(term);
-    });
+    const matched = group.some((term) => hasWholeTerm(lower, term));
     if (matched) {
       for (const term of group) {
         expandedPhrases.add(term);
@@ -301,24 +308,40 @@ function findBestKgMatches(
   expandedTokens: string[],
   expandedPhrases: string[],
   currentRoute: string,
+  topDocRoute?: string,
 ): KnowledgeNode[] {
-  const slugMatch = normalizeMentorRoute(currentRoute).match(/^\/learn\/([^/]+)\//)?.[1];
+  const normCurrent = normalizeMentorRoute(currentRoute);
+  const normTop = topDocRoute ? normalizeMentorRoute(topDocRoute) : undefined;
+  const slugMatch = normCurrent.match(/^\/learn\/([^/]+)\//)?.[1];
+  const topSlugMatch = normTop?.match(/^\/learn\/([^/]+)\//)?.[1];
+
   const scored = nodes.map((node) => {
+    const titleLower = `${node.title} ${node.shortTitle}`.toLowerCase();
     const haystack = `${node.title} ${node.shortTitle} ${node.definition} ${node.invalidation}`.toLowerCase();
     let score = 0;
-    if (slugMatch && node.chapterSlug === slugMatch) score += 5;
+
+    if (normTop && normalizeMentorRoute(getNodeRoute(node)) === normTop) {
+      score += 6;
+    } else if (topSlugMatch && node.chapterSlug === topSlugMatch) {
+      score += 6;
+    } else if ((!normTop || normTop === normCurrent) && slugMatch && node.chapterSlug === slugMatch) {
+      score += 5;
+    }
+
     for (const phrase of expandedPhrases) {
-      if (phrase.length >= 3 && haystack.includes(phrase)) score += 3;
+      if (phrase.length >= 2 && hasWholeTerm(haystack, phrase)) {
+        score += hasWholeTerm(titleLower, phrase) ? 4 : 3;
+      }
     }
     for (const tok of expandedTokens) {
-      if (node.title.toLowerCase().includes(tok)) score += 2.5;
-      else if (haystack.includes(tok)) score += 1;
+      if (hasWholeTerm(titleLower, tok)) score += 2.5;
+      else if (hasWholeTerm(haystack, tok)) score += 1;
     }
     return { node, score };
   });
 
   scored.sort((a, b) => b.score - a.score);
-  return scored.filter((s) => s.score >= 2).slice(0, 3).map((s) => s.node);
+  return scored.filter((s) => s.score >= 2.5).slice(0, 3).map((s) => s.node);
 }
 
 function buildRelatedConceptPills(
@@ -432,18 +455,11 @@ export async function runOfflineBrain(params: {
   );
 
   const [index, kg] = await Promise.all([loadBrainIndex(), loadKnowledgeGraph()]);
-  const kgMatches = findBestKgMatches(
-    kg.nodes,
-    expandedTokens,
-    expandedPhrases,
-    pageContext.route,
-  );
-  const primaryNode = kgMatches[0];
-  const relatedConcepts = buildRelatedConceptPills(primaryNode, kg.nodes, kg.edges);
 
   let rankedDocs: Array<{ doc: ShardDoc; score: number }> = [];
 
   if (index && index.shards.length > 0) {
+    const hasDeictic = DEICTIC_PATTERN.test(question);
     const normCurrent = normalizeMentorRoute(pageContext.route);
     const indexDocsTokens = index.shards.map((s) =>
       tokenizeWords(`${s.title} ${s.keywords.join(' ')} ${s.route}`),
@@ -452,8 +468,9 @@ export async function runOfflineBrain(params: {
 
     const scoredEntries = index.shards.map((entry, idx) => {
       const normEntry = normalizeMentorRoute(entry.route);
-      const routeBoost = normEntry === normCurrent ? 5 : 0;
-      return { entry, score: indexBm25[idx] + routeBoost };
+      const routeBoost = normEntry === normCurrent ? (hasDeictic ? 5 : 1.5) : 0;
+      const titleBoost = expandedPhrases.some((p) => p.length >= 3 && hasWholeTerm(entry.title, p)) ? 4 : 0;
+      return { entry, score: indexBm25[idx] + routeBoost + titleBoost };
     });
     scoredEntries.sort((a, b) => b.score - a.score);
 
@@ -474,10 +491,17 @@ export async function runOfflineBrain(params: {
       allDocs.map((d) => d.tokens),
       expandedTokens,
     );
-    const hasDeictic = DEICTIC_PATTERN.test(question);
 
     rankedDocs = allDocs.map((doc, idx) => {
-      let score = bm25Scores[idx] + doc.routeBoost + computeProximityBoost(doc.tokens, rawTokens);
+      const effectiveRouteBoost = hasDeictic || intent === 'explain_visual' ? doc.routeBoost : Math.min(doc.routeBoost, 1.5);
+      let score = bm25Scores[idx] + effectiveRouteBoost + computeProximityBoost(doc.tokens, rawTokens);
+      if (!doc.isVisual && intent !== 'explain_visual' && !hasDeictic) {
+        score += 1.5;
+      }
+      const titleAndHeading = `${doc.title} ${doc.heading || ''}`;
+      if (expandedPhrases.some((p) => p.length >= 3 && hasWholeTerm(titleAndHeading, p))) {
+        score += 4.0;
+      }
       if (hasDeictic && viewportContext?.activeVisual) {
         if (doc.visualId && doc.visualId === viewportContext.activeVisual.visualId) {
           score += 8;
@@ -503,6 +527,28 @@ export async function runOfflineBrain(params: {
   const topDoc = rankedDocs[0]?.doc;
   const secondDoc = rankedDocs.find((d) => d.doc.title !== topDoc?.title)?.doc;
   const topScore = rankedDocs[0]?.score || 0;
+
+  const kgMatches = findBestKgMatches(
+    kg.nodes,
+    expandedTokens,
+    expandedPhrases,
+    pageContext.route,
+    intent === 'explain_visual' ? pageContext.route : topDoc?.route,
+  );
+  let primaryNode = kgMatches[0];
+  if (intent === 'explain_visual' && primaryNode) {
+    const currentSlug = normalizeMentorRoute(pageContext.route).match(/^\/learn\/([^/]+)\//)?.[1];
+    const visualTitle = viewportContext?.activeVisual?.title || '';
+    const visualTokens = tokenizeWords(visualTitle);
+    const matchesChapter = Boolean(currentSlug && primaryNode.chapterSlug === currentSlug);
+    const matchesVisualTitle = visualTokens.some((tok) =>
+      hasWholeTerm(`${primaryNode!.title} ${primaryNode!.shortTitle}`, tok),
+    );
+    if (!matchesChapter && !matchesVisualTitle) {
+      primaryNode = undefined;
+    }
+  }
+  const relatedConcepts = buildRelatedConceptPills(primaryNode, kg.nodes, kg.edges);
 
   const citations: MentorChatCitation[] = [];
   const seenRoutes = new Set<string>();
@@ -616,8 +662,19 @@ export async function runOfflineBrain(params: {
     lines.push(`Invalidation Trigger: ${truncateText(inv, 220)}`);
     lines.push(`Common Mistake to Avoid: ${truncateText(mistake, 220)}`);
   } else if (intent === 'why_principle') {
-    const core = primaryNode?.definition || topDoc?.summary;
-    const trap = primaryNode?.invalidation || topDoc?.mistakes[0];
+    const primaryMatchesTopDoc = Boolean(
+      primaryNode &&
+        topDoc &&
+        normalizeMentorRoute(getNodeRoute(primaryNode)) === normalizeMentorRoute(topDoc.route),
+    );
+    const core =
+      primaryMatchesTopDoc || !topDoc
+        ? primaryNode?.definition || topDoc?.summary
+        : topDoc.summary || primaryNode?.definition;
+    const trap =
+      primaryMatchesTopDoc || !topDoc
+        ? primaryNode?.invalidation || topDoc?.mistakes[0]
+        : topDoc.invalidation || topDoc.mistakes[0] || primaryNode?.invalidation;
     if (core) {
       lines.push(`Core Principle: ${truncateText(core, 240)}`);
       if (trap) lines.push(`Why Traders Get Trapped: ${truncateText(trap, 220)}`);

@@ -99,6 +99,14 @@ html .reading-room .rr-search input:is(:hover,:focus,:focus-visible) {
 .reading-room .fvg-document .fvg-context-link:hover{background:color-mix(in srgb,var(--rr-accent) 18%,transparent)}
 .reading-room .liquidity-section-sources a{color:var(--rr-accent);text-decoration:underline;text-underline-offset:.2em;font-weight:500}
 
+/* Ensure /curriculum/ hero CTA keeps >= 4.5:1 contrast in both light and dark modes (including #static-content). */
+.reading-room a.rr-primary,
+html[data-theme='dark'] .reading-room a.rr-primary,
+html[data-theme='dark'] #static-content a.rr-primary {
+  background: var(--rr-accent);
+  color: var(--rr-on-accent);
+}
+
 /* Shared base styling for chapters using .fvg-table-scroll without the FVG stylesheet. */
 .fvg-table-scroll{max-inline-size:100%;overflow-x:auto;overscroll-behavior-inline:contain;margin-block:1.6rem;border:1px solid var(--rr-line);border-radius:10px;background:var(--rr-paper)}
 .fvg-table-scroll:focus-visible{outline:2px solid var(--rr-accent);outline-offset:3px}

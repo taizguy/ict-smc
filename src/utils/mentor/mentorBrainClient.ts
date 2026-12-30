@@ -379,6 +379,17 @@ export async function searchMentorBrain(
   return bounded;
 }
 
+/** Split concatenated visual captions (e.g. "Short TitleDescription sentence...") into title + subtitle. */
+export function splitVisualCaption(rawCaption: string): { title: string; subtitle?: string } {
+  const clean = (rawCaption || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return { title: '' };
+  const match = clean.match(/^(.{8,120}?[a-z0-9)%?])([A-Z](?:[a-z]|\s+[a-z]).+)$/);
+  if (match) {
+    return { title: match[1].trim(), subtitle: match[2].trim() };
+  }
+  return { title: clean };
+}
+
 /** Return all VisualInventoryItems (including wave2Explanation when available) for a route. */
 export async function getVisualExplanationsForRoute(route: string): Promise<VisualInventoryItem[]> {
   const shard = await loadBrainShard(normalizeMentorRoute(route));

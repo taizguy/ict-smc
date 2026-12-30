@@ -15,6 +15,10 @@ export interface MentorUiPhaseResult {
   offlineKgPillCount: number;
   offlineCitationCount: number;
   explainVisualOk: boolean;
+  dailyBiasNoCeHijack: boolean;
+  explainVisualNoCeHijack: boolean;
+  enChipsNoUrduOrTofu: boolean;
+  spaExamLockReactive: boolean;
   darkModeBg: string | null;
   urduRtlDir: string | null;
   examLockedBeforeSubmit: boolean;
@@ -224,11 +228,34 @@ export async function runMentorUiPhase(params: {
       'mentor-offline-synthesis-missing',
     );
   }
+  const dailyBiasNoCeHijack = Boolean(
+    assistantText &&
+      /\b(bias|daily)\b/i.test(assistantText) &&
+      !/50%\s*CE|Consequent Encroachment/i.test(assistantText),
+  );
+  if (!dailyBiasNoCeHijack) {
+    await fail(
+      ch1Route,
+      `Ask Mentor Daily Bias reply failed anti-CE-hijack check: "${(assistantText || '').slice(0, 140)}".`,
+      'mentor-daily-bias-ce-hijack',
+    );
+  }
   if (offlineCitationCount === 0) {
     await fail(ch1Route, 'Ask Mentor offline reply returned 0 clickable citations (a.mentor-link).', 'mentor-offline-citations-empty');
   }
   if (offlineKgPillCount === 0) {
     await fail(ch1Route, 'Ask Mentor offline reply returned 0 connected KG pills ([data-kg-pill]).', 'mentor-offline-kg-empty');
+  }
+
+  const enChipsNoUrduOrTofu = await page.evaluate(() => {
+    const chips = Array.from(document.querySelectorAll('.mentor-arcade-chip'));
+    return (
+      chips.length > 0 &&
+      chips.every((chip) => !/[\u0600-\u06FF\uFFFD\u25A1]/.test(chip.textContent || ''))
+    );
+  });
+  if (!enChipsNoUrduOrTofu) {
+    await fail(ch1Route, 'Detected Urdu-script or tofu glyph inside .mentor-arcade-chip on English route.', 'mentor-en-chip-tofu');
   }
 
   // Explain Visual arcade chip
@@ -255,8 +282,16 @@ export async function runMentorUiPhase(params: {
     .catch(() => undefined);
   const explainText = await page.locator('.mentor-msg.is-assistant .mentor-msg-text').last().textContent().catch(() => '');
   const explainVisualOk = Boolean(explainText && explainText.trim().length > 20);
+  const explainVisualNoCeHijack = Boolean(explainText && !/50%\s*CE/i.test(explainText));
   if (!explainVisualOk) {
     await fail(ch1Route, 'Explain Visual action did not produce a grounded diagram reply.', 'mentor-explain-visual-failed');
+  }
+  if (!explainVisualNoCeHijack) {
+    await fail(
+      ch1Route,
+      `Explain Visual on Chapter 1 was hijacked by 50% CE: "${(explainText || '').slice(0, 140)}".`,
+      'mentor-explain-visual-ce-hijack',
+    );
   }
 
   // Dark mode + overflow/tofu check
@@ -373,6 +408,60 @@ export async function runMentorUiPhase(params: {
     await examContext.close();
   }
 
+  // 3b. SPA navigation Exam Lock reactivity check (Chapter 1 -> unsubmitted exam via pushState + popstate)
+  let spaExamLockReactive = false;
+  const spaContext = await session.browser.newContext({ viewport: { width: 1440, height: 900 } });
+  try {
+    const spaPage = await spaContext.newPage();
+    await spaPage.goto(`${config.targetUrl}${ch1Route}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await waitForAppHydrated(spaPage);
+    const spaLauncher = spaPage.locator('button[aria-label="Open LearnSMC Mentor"]');
+    await spaLauncher.waitFor({ state: 'visible', timeout: 15000 });
+    const preSpaState = await spaLauncher.getAttribute('data-fox-state').catch(() => null);
+
+    await spaPage.evaluate((targetExamRoute) => {
+      window.history.pushState({}, '', targetExamRoute);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    }, examRoute);
+    await spaPage.waitForSelector('form.op-stack fieldset.op-card', { state: 'visible', timeout: 20000 });
+    await spaPage.waitForFunction(
+      () =>
+        document
+          .querySelector('button[aria-label="Open LearnSMC Mentor"]')
+          ?.getAttribute('data-fox-state') === 'locked',
+      undefined,
+      { timeout: 5000 },
+    ).catch(() => undefined);
+    const spaFoxState = await spaLauncher.getAttribute('data-fox-state').catch(() => null);
+
+    await spaLauncher.click();
+    await spaPage.waitForSelector('.mentor-drawer', { state: 'visible', timeout: 15000 });
+    await spaPage.locator('.mentor-tabs button[role="tab"]').nth(2).click();
+    const spaInputDisabled = await spaPage.locator('.mentor-composer input.mentor-input').isDisabled().catch(() => false);
+    const spaAllChipsDisabled = await spaPage.evaluate(() => {
+      const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.mentor-arcade-chip'));
+      return chips.length > 0 && chips.every((c) => c.disabled);
+    });
+
+    spaExamLockReactive = Boolean(
+      preSpaState &&
+        preSpaState !== 'locked' &&
+        spaFoxState === 'locked' &&
+        spaInputDisabled &&
+        spaAllChipsDisabled,
+    );
+    if (!spaExamLockReactive) {
+      await fail(
+        examRoute,
+        `SPA Exam Lock reactivity failed (pre=${preSpaState}, post=${spaFoxState}, inputDisabled=${spaInputDisabled}, chipsDisabled=${spaAllChipsDisabled}).`,
+        'mentor-spa-exam-lock',
+      );
+    }
+    await spaPage.locator('.mentor-close-btn').click();
+  } finally {
+    await spaContext.close();
+  }
+
   // 4. Storage isolation & sessionStorage persistence check
   const finalStorage = await readProtectedStorageSnapshot(session);
   const storageIsolated = JSON.stringify(initialStorage) === JSON.stringify(finalStorage);
@@ -401,6 +490,10 @@ export async function runMentorUiPhase(params: {
     offlineKgPillCount,
     offlineCitationCount,
     explainVisualOk,
+    dailyBiasNoCeHijack,
+    explainVisualNoCeHijack,
+    enChipsNoUrduOrTofu,
+    spaExamLockReactive,
     darkModeBg,
     urduRtlDir,
     examLockedBeforeSubmit,

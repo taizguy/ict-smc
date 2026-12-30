@@ -103,9 +103,8 @@ function readChartLabSummary(): MentorPageContext['chartLabSummary'] | undefined
 
 function detectExamLocked(pageKind: MentorPageKind): boolean {
   if (pageKind !== 'exam' || typeof document === 'undefined') return false;
-  const hasSubmitButton = Boolean(document.querySelector('form.op-stack button[type="submit"].op-pill-primary'));
   const hasScoreCard = Boolean(document.querySelector('section.op-card p.op-h2.op-num'));
-  return hasSubmitButton && !hasScoreCard;
+  return !hasScoreCard;
 }
 
 function detectBlindModeActive(pageKind: MentorPageKind): boolean {
@@ -172,6 +171,69 @@ export function getMentorPageContext(): MentorPageContext {
     socraticOnly,
     blindModeActive,
     chartLabSummary,
+  };
+}
+
+function contextSignature(c: MentorPageContext): string {
+  return `${c.rawPathname}|${c.locale}|${c.pageKind}|${c.examLocked}|${c.socraticOnly}|${c.blindModeActive}|${c.pageTitle}`;
+}
+
+/** Subscribe to SPA route transitions, exam lock/submit changes, and DOM updates. */
+export function subscribeMentorPageContext(
+  onChange: (ctx: MentorPageContext) => void,
+): () => void {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return () => {};
+  }
+
+  let lastSig = contextSignature(getMentorPageContext());
+  let rafId = 0;
+  let timerId = 0;
+
+  const check = () => {
+    const next = getMentorPageContext();
+    const sig = contextSignature(next);
+    if (sig !== lastSig) {
+      lastSig = sig;
+      onChange(next);
+    }
+  };
+
+  const scheduleCheck = () => {
+    if (rafId) return;
+    rafId = window.requestAnimationFrame(() => {
+      rafId = 0;
+      check();
+    });
+  };
+
+  const onRouteEvent = () => {
+    check();
+    scheduleCheck();
+  };
+
+  const onClick = () => {
+    window.clearTimeout(timerId);
+    timerId = window.setTimeout(check, 0);
+  };
+
+  window.addEventListener('popstate', onRouteEvent);
+  window.addEventListener('hashchange', onRouteEvent);
+  window.addEventListener('click', onClick, { passive: true });
+
+  let domObs: MutationObserver | null = null;
+  if (typeof MutationObserver !== 'undefined') {
+    domObs = new MutationObserver(scheduleCheck);
+    domObs.observe(document.body, { childList: true, subtree: true });
+  }
+
+  return () => {
+    if (rafId) window.cancelAnimationFrame(rafId);
+    window.clearTimeout(timerId);
+    window.removeEventListener('popstate', onRouteEvent);
+    window.removeEventListener('hashchange', onRouteEvent);
+    window.removeEventListener('click', onClick);
+    domObs?.disconnect();
   };
 }
 

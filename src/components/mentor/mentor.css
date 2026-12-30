@@ -133,8 +133,8 @@ html:lang(ur) .mentor-drawer,
 
 .mentor-perched-fox {
   position: absolute;
-  top: -64px;
-  inset-inline-end: 20px;
+  top: -76px;
+  inset-inline-end: 108px;
   width: 88px;
   height: 88px;
   pointer-events: none;
@@ -172,8 +172,8 @@ html:lang(ur) .mentor-drawer,
   .mentor-perched-fox {
     width: 64px;
     height: 64px;
-    top: -48px;
-    inset-inline-end: 16px;
+    top: -56px;
+    inset-inline-end: 96px;
   }
 }
 
@@ -453,6 +453,14 @@ html:lang(ur) .mentor-eyebrow,
   color: var(--mentor-ink);
 }
 
+.mentor-vis-subcaption {
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--mentor-ink-2);
+}
+
 .mentor-vis-meta {
   display: inline-flex;
   align-items: center;
@@ -512,6 +520,8 @@ html:lang(ur) .mentor-subhead,
   align-items: center;
   justify-content: center;
   gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background 150ms ease;
 }
 
@@ -546,7 +556,17 @@ html:lang(ur) .mentor-subhead,
 
 .mentor-search-row {
   display: flex;
-  gap: 8px;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.mentor-clear-btn {
+  min-height: 36px;
+  padding: 6px 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  align-self: center;
 }
 
 .mentor-input {
@@ -646,6 +666,19 @@ html:lang(ur) .mentor-subhead,
   margin: 0;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+.mentor-msg-text > .mentor-msg-para {
+  margin: 0;
+}
+
+.mentor-msg-text > .mentor-msg-para + .mentor-msg-para {
+  margin-top: 8px;
+}
+
+.mentor-drawer-root[dir='rtl'] [dir='ltr'] {
+  text-align: left;
+  unicode-bidi: isolate;
 }
 
 .mentor-quiz-box {

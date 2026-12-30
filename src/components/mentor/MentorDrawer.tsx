@@ -20,6 +20,7 @@ import './mentor.css';
 import {
   getVisualExplanationsForRoute,
   searchMentorBrain,
+  splitVisualCaption,
   type MentorSearchResult,
   type VisualInventoryItem,
 } from '../../utils/mentor/mentorBrainClient';
@@ -28,6 +29,7 @@ import {
   getMentorPageContext,
   loadMentorSession,
   saveMentorSession,
+  subscribeMentorPageContext,
   type MentorChatCitation,
   type MentorChatTurn,
   type MentorPageContext,
@@ -98,6 +100,17 @@ const UR_COPY: Record<string, string> = {
   'Reveal Answer': 'جواب دیکھیں',
   'Park': 'پارک',
   'Roam': 'گھومیں',
+  'Study': 'مطالعہ',
+  'Visual': 'تصویر',
+  'Socratic': 'سقراطی',
+  'Blind': 'بلائنڈ',
+  'Exam Locked': 'امتحان مقفل',
+  'Exam Lock': 'امتحان لاک',
+  'Static Brain · 222 Shards': 'آف لائن برین · 222 شارڈز',
+  'On-Device AI': 'آن ڈیوائس AI',
+  'Live Flash': 'لائیو فلیش',
+  'Seeing': 'زیرِ مشاہدہ',
+  'Reading': 'مطالعہ',
 };
 
 function formatLocalizedHref(route: string, locale: 'en' | 'ur'): string {
@@ -106,6 +119,14 @@ function formatLocalizedHref(route: string, locale: 'en' | 'ur'): string {
     return `/ur${clean}`;
   }
   return clean;
+}
+
+function hasLatinLetters(text: string): boolean {
+  return /[A-Za-z]/.test(text);
+}
+
+function hasUrduLetters(text: string): boolean {
+  return /[\u0600-\u06FF]/.test(text);
 }
 
 /** Safely render <bdi dir="ltr">...</bdi> segments inside text without dangerouslySetInnerHTML. */
@@ -164,8 +185,16 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
     [effectiveLocale],
   );
 
+  const isLatinFallbackText = useCallback(
+    (text: string) => effectiveLocale === 'ur' && hasLatinLetters(text) && !hasUrduLetters(text),
+    [effectiveLocale],
+  );
+
   useEffect(() => {
     setCtx(getMentorPageContext());
+    return subscribeMentorPageContext((next) => {
+      setCtx(next);
+    });
   }, []);
 
   useEffect(() => {
@@ -547,9 +576,9 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
               </div>
 
               <div className="mentor-pills-row">
-                <span className={`mentor-mode-pill ${modePill.cls}`}>{modePill.text}</span>
+                <span className={`mentor-mode-pill ${modePill.cls}`}>{label(modePill.text)}</span>
                 <span className={`mentor-engine-pill ${enginePillCls}`}>
-                  {MENTOR_ENGINE_BADGES[activeTier]}
+                  {label(MENTOR_ENGINE_BADGES[activeTier])}
                 </span>
               </div>
             </header>
@@ -558,7 +587,14 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
               <div className="mentor-seeing-bar" data-viewport-context="active">
                 <Eye size={13} style={{ flexShrink: 0 }} />
                 <span className="mentor-seeing-label">
-                  {seeingLabel.prefix}: <strong>{seeingLabel.title}</strong>
+                  {label(seeingLabel.prefix)}:{' '}
+                  <strong>
+                    {isLatinFallbackText(seeingLabel.title) ? (
+                      <bdi dir="ltr">{seeingLabel.title}</bdi>
+                    ) : (
+                      seeingLabel.title
+                    )}
+                  </strong>
                 </span>
                 <button
                   type="button"
@@ -618,6 +654,8 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                     visuals.map((vis) => {
                       const isExpanded = expandedVisualId === vis.elementId;
                       const exp = vis.wave2Explanation;
+                      const { title: visTitle, subtitle: visSubtitle } = splitVisualCaption(vis.caption);
+                      const summaryText = exp?.summary || (visSubtitle ? `${visTitle} — ${visSubtitle}` : visTitle);
                       return (
                         <div key={vis.elementId} className="mentor-card">
                           <button
@@ -629,7 +667,20 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                             }
                           >
                             <div>
-                              <div className="mentor-vis-caption">{vis.caption}</div>
+                              <div
+                                className="mentor-vis-caption"
+                                dir={isLatinFallbackText(visTitle) ? 'ltr' : undefined}
+                              >
+                                {visTitle}
+                              </div>
+                              {visSubtitle && (
+                                <div
+                                  className="mentor-vis-subcaption"
+                                  dir={isLatinFallbackText(visSubtitle) ? 'ltr' : undefined}
+                                >
+                                  {visSubtitle}
+                                </div>
+                              )}
                               <div className="mentor-vis-meta">
                                 <span>{label(vis.hasStepControls ? 'Interactive' : 'Diagram')}</span>
                               </div>
@@ -641,7 +692,12 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                             <div className="mentor-vis-detail">
                               <div>
                                 <p className="mentor-subhead">{label('Summary')}</p>
-                                <p style={{ margin: 0 }}>{exp?.summary || vis.caption}</p>
+                                <p
+                                  style={{ margin: 0 }}
+                                  dir={isLatinFallbackText(summaryText) ? 'ltr' : undefined}
+                                >
+                                  {summaryText}
+                                </p>
                               </div>
 
                               {exp?.keyElements && exp.keyElements.length > 0 && (
@@ -649,7 +705,9 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                                   <p className="mentor-subhead">{label('Key Elements')}</p>
                                   <ul className="mentor-list">
                                     {exp.keyElements.slice(0, 6).map((el, idx) => (
-                                      <li key={idx}>{el}</li>
+                                      <li key={idx} dir={isLatinFallbackText(el) ? 'ltr' : undefined}>
+                                        {el}
+                                      </li>
                                     ))}
                                   </ul>
                                 </div>
@@ -660,7 +718,9 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                                   <p className="mentor-subhead">{label('Common Mistakes')}</p>
                                   <ul className="mentor-list">
                                     {exp.commonMistakes.slice(0, 4).map((m, idx) => (
-                                      <li key={idx}>{m}</li>
+                                      <li key={idx} dir={isLatinFallbackText(m) ? 'ltr' : undefined}>
+                                        {m}
+                                      </li>
                                     ))}
                                   </ul>
                                 </div>
@@ -716,13 +776,24 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                   ) : (
                     lookupResults.map((res) => (
                       <div key={`${res.shardId}-${res.citation.heading || res.title}`} className="mentor-card">
-                        <div style={{ fontSize: 13.5, fontWeight: 600 }}>{res.title}</div>
+                        <div
+                          style={{ fontSize: 13.5, fontWeight: 600 }}
+                          dir={isLatinFallbackText(res.title) ? 'ltr' : undefined}
+                        >
+                          {res.title}
+                        </div>
                         {res.citation.heading && (
-                          <div style={{ fontSize: 11.5, color: 'var(--mentor-ink-3)' }}>
+                          <div
+                            style={{ fontSize: 11.5, color: 'var(--mentor-ink-3)' }}
+                            dir={isLatinFallbackText(res.citation.heading) ? 'ltr' : undefined}
+                          >
                             {res.citation.heading}
                           </div>
                         )}
-                        <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: 'var(--mentor-ink-2)' }}>
+                        <p
+                          style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: 'var(--mentor-ink-2)' }}
+                          dir={isLatinFallbackText(res.snippet) ? 'ltr' : undefined}
+                        >
                           {res.snippet}
                         </p>
                         <a
@@ -745,7 +816,7 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                     <div className="mentor-card" role="status">
                       <div className="mentor-badge is-amber">
                         <Lock size={13} />
-                        <span>Exam Lock</span>
+                        <span>{label('Exam Lock')}</span>
                       </div>
                       <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>
                         {label('Exam in progress — submit your exam first to unlock question-by-question chapter review.')}
@@ -765,7 +836,7 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                     </div>
                   )}
 
-                  {turns.length === 0 ? (
+                  {!ctx.examLocked && (turns.length === 0 ? (
                     <p className="mentor-empty">
                       {label('Ask a question grounded in LearnSMC chapters, diagrams, and rulebooks.')}
                     </p>
@@ -782,11 +853,21 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                         >
                           {turn.role === 'assistant' && turn.engineBadge && (
                             <div className="mentor-msg-head">
-                              <span>{turn.engineBadge}</span>
+                              <span>{label(turn.engineBadge)}</span>
                             </div>
                           )}
 
-                          <p className="mentor-msg-text">{renderBdiText(turn.text)}</p>
+                          <div className="mentor-msg-text">
+                            {turn.text.split('\n\n').map((para, pIdx) => (
+                              <p
+                                key={pIdx}
+                                className="mentor-msg-para"
+                                dir={isLatinFallbackText(para) ? 'ltr' : undefined}
+                              >
+                                {renderBdiText(para)}
+                              </p>
+                            ))}
+                          </div>
 
                           {turn.quiz && (
                             <div className="mentor-quiz-box">
@@ -854,7 +935,7 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                         </div>
                       );
                     })
-                  )}
+                  ))}
 
                   {chatLoading && (
                     <div className="mentor-msg is-assistant">
@@ -904,9 +985,10 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                   <button
                     type="button"
                     className="mentor-arcade-chip"
+                    disabled={ctx.examLocked || chatLoading}
                     onClick={() => setLocaleOverride(effectiveLocale === 'ur' ? 'en' : 'ur')}
                   >
-                    {effectiveLocale === 'ur' ? 'EN' : 'اردو'}
+                    {effectiveLocale === 'ur' ? 'English (EN)' : 'Urdu (UR)'}
                   </button>
                 </div>
 
@@ -928,17 +1010,18 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                       <Send size={14} />
                       <span>{label('Send')}</span>
                     </button>
+                    {!ctx.examLocked && turns.length > 0 && (
+                      <button
+                        type="button"
+                        className="mentor-secondary-btn mentor-clear-btn"
+                        aria-label={label('Clear')}
+                        onClick={handleClearChat}
+                      >
+                        <Trash2 size={13} />
+                        <span>{label('Clear')}</span>
+                      </button>
+                    )}
                   </div>
-                  {turns.length > 0 && (
-                    <button
-                      type="button"
-                      className="mentor-secondary-btn"
-                      onClick={handleClearChat}
-                    >
-                      <Trash2 size={13} />
-                      <span>{label('Clear')}</span>
-                    </button>
-                  )}
                 </form>
               </>
             )}

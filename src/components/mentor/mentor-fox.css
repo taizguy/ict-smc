@@ -32,6 +32,13 @@
   border-radius: 16px;
 }
 
+.mentor-fox-btn::before {
+  content: '';
+  position: absolute;
+  inset: -16px -22px -6px;
+  pointer-events: auto;
+}
+
 @media (max-width: 640px) {
   .mentor-fox-btn {
     width: 64px;

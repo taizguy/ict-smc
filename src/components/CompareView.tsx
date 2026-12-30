@@ -23,12 +23,11 @@ const TRACK_ORDER: CompareTrackId[] = [
 ];
 
 const TRACK_META: { id: 'all' | CompareTrackId; label: string }[] = [
-  { id: 'all', label: 'All 40 Pairings' },
-  { id: 'pd-arrays', label: 'PD Arrays & Imbalances (11)' },
-  { id: 'structure-liquidity', label: 'Structure & Liquidity (9)' },
-  { id: 'execution-models', label: 'Execution & Entry Models (10)' },
-  { id: 'time-narrative', label: 'Time, Sessions & Narrative (6)' },
-  { id: 'markets-management', label: 'Markets & Trade Management (4)' },
+  { id: 'all', label: 'All 20 Pairings' },
+  { id: 'pd-arrays', label: 'PD Arrays & Imbalances (7)' },
+  { id: 'structure-liquidity', label: 'Structure & Liquidity (4)' },
+  { id: 'execution-models', label: 'Execution & Entry Models (7)' },
+  { id: 'time-narrative', label: 'Time, Sessions & Narrative (2)' },
 ];
 
 const TRACK_LABELS: Record<CompareTrackId, string> = {
@@ -123,6 +122,11 @@ export const CompareView: React.FC<CompareViewProps> = ({
 
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [drillScore, setDrillScore] = useState({ correct: 0, total: 0 });
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const modalInputRef = useRef<HTMLInputElement | null>(null);
@@ -152,6 +156,15 @@ export const CompareView: React.FC<CompareViewProps> = ({
     orderedComparisons[(activeIndex - 1 + orderedComparisons.length) % orderedComparisons.length];
   const nextComparison =
     orderedComparisons[(activeIndex + 1) % orderedComparisons.length];
+
+  const sameTrackPairings = useMemo(
+    () =>
+      orderedComparisons
+        .map((c, idx) => ({ item: c, index: idx }))
+        .filter(({ item }) => (item.track || 'pd-arrays') === (comparison.track || 'pd-arrays') && item.id !== comparison.id)
+        .slice(0, 4),
+    [orderedComparisons, comparison],
+  );
 
   const selectComparison = (id: string) => {
     setSelectedComparisonId(id);
@@ -279,12 +292,12 @@ export const CompareView: React.FC<CompareViewProps> = ({
       <SEO
         title={
           isHubRoute
-            ? 'Concept Comparison Matrix — 40 SMC & ICT Pairings | LearnSMC'
+            ? 'Concept Comparison Matrix — 20 SMC & ICT Pairings | LearnSMC'
             : `${comparison.title} — Compare Matrix | LearnSMC`
         }
         description={
           isHubRoute
-            ? 'Side-by-side technical contrast of 40 Smart Money & ICT pairings across PD Arrays, Structure, Execution Models, Time, and Markets.'
+            ? 'Side-by-side technical contrast of 20 Smart Money & ICT pairings across PD Arrays, Structure, Execution Models, and Time.'
             : `Key Difference: ${comparison.keyDifference} Side-by-side comparison of ${comparison.conceptA.name} and ${comparison.conceptB.name}.`
         }
         path={canonicalPath}
@@ -303,7 +316,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
           applicationCategory: 'EducationalApplication',
           operatingSystem: 'All',
           description:
-            'Comparative matrix contrasting 40 overlapping and commonly confused Smart Money Concepts.',
+            'Comparative matrix contrasting 20 overlapping and commonly confused Smart Money Concepts.',
           educationalUse: 'Technical definition disambiguation and execution rules',
           provider: {
             '@type': 'Organization',
@@ -370,14 +383,14 @@ export const CompareView: React.FC<CompareViewProps> = ({
               className="text-[0.6875rem] uppercase tracking-[0.08em] font-medium"
               style={{ color: 'var(--cmp-ink-3)' }}
             >
-              {t('Practice Lab · Microstructure Reference · 40 ICT Pairings')}
+              {t('Practice Lab · Microstructure Reference · 20 ICT Pairings')}
             </p>
             <h1 className="cmp-h1">
               {isHubRoute ? t('ICT & Smart Money Concept Comparison Matrix') : t(comparison.title)}
             </h1>
             <p className="text-base leading-relaxed max-w-2xl" style={{ color: 'var(--cmp-ink-2)' }}>
               {t(
-                'Pinpoint the exact structural line between setups that look alike on the surface—body close vs. wick, sweep vs. breakout, continuation vs. polarity flip—across 40 curriculum-grounded pairings.',
+                'Pinpoint the exact structural line between setups that look alike on the surface—body close vs. wick, sweep vs. breakout, continuation vs. polarity flip—across 20 curriculum-grounded pairings.',
               )}
             </p>
           </div>
@@ -421,7 +434,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
             </div>
             <div className="cmp-inset p-3 text-center">
               <div className="text-lg font-semibold cmp-tabular" style={{ color: 'var(--cmp-ink)' }}>
-                5
+                4
               </div>
               <div className="text-[0.6875rem] uppercase tracking-[0.06em] font-medium" style={{ color: 'var(--cmp-ink-3)' }}>
                 {t('Tracks')}
@@ -437,9 +450,12 @@ export const CompareView: React.FC<CompareViewProps> = ({
             </div>
           </div>
 
-          <a href="#microstructure-lab" className="cmp-btn-primary cmp-btn-hero w-full justify-between">
+          <a
+            href={isHubRoute ? '#compare-directory' : '#microstructure-lab'}
+            className="cmp-btn-primary cmp-btn-hero w-full justify-between"
+          >
             <span>
-              {t('Inspect')} {t(shortPairName)} {t('Live')}
+              {isHubRoute ? t('Browse all 20 comparisons') : `${t('Inspect')} ${t(shortPairName)} ${t('Live')}`}
             </span>
             <span aria-hidden="true">→</span>
           </a>
@@ -460,7 +476,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
         <button type="button" onClick={openQuickJump} className="cmp-pill w-full justify-between py-2.5 px-4">
           <span className="flex items-center gap-2">
             <ListFilter size={15} aria-hidden="true" />
-            <span>{t('Browse 40 Pairings')}</span>
+            <span>{t('Browse 20 Pairings')}</span>
           </span>
           <span className="cmp-tabular text-xs" style={{ color: 'var(--cmp-ink-3)' }}>
             {padIndex(activeIndex)} / {totalCount} ›
@@ -468,7 +484,62 @@ export const CompareView: React.FC<CompareViewProps> = ({
         </button>
       </div>
 
-      {/* Main 2-Column Workspace */}
+      {isHubRoute ? (
+        <section id="compare-directory" className="space-y-6">
+          <div className="cmp-card p-5 sm:p-6 space-y-4">
+            <div className="space-y-1">
+              <h2 className="cmp-h2">{t('Side-by-Side Comparison Directory')}</h2>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--cmp-ink-2)' }}>
+                {t('Choose a pairing below to inspect its structural distinction, specification table, invalidation rule, and 10-second tape check.')}
+              </p>
+            </div>
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t('Comparison directory table')}>
+              <table className="cmp-table w-full text-sm">
+                <thead>
+                  <tr>
+                    <th scope="col">{t('Pairing')}</th>
+                    <th scope="col">{t('Track')}</th>
+                    <th scope="col">{t('Key Operational Distinction')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredSidebarGroups.flatMap((group) =>
+                    group.items.map(({ item }) => (
+                      <tr key={item.id}>
+                        <th scope="row" className="text-start font-medium">
+                          <a href={href(getComparisonUrl(item.id))} className="cmp-link">
+                            {t(item.title)}
+                          </a>
+                        </th>
+                        <td>{t(group.label)}</td>
+                        <td>{cleanArrows(t(item.keyDifference))}</td>
+                      </tr>
+                    )),
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <details id="compare-methodology" className="cmp-card cmp-methodology">
+            <summary className="cursor-pointer flex items-center justify-between gap-4">
+              <span className="text-[0.6875rem] uppercase tracking-[0.08em] font-medium" style={{ color: 'var(--cmp-ink-3)' }}>
+                {t('Methodology & Study Standards')}
+              </span>
+              <span className="cmp-link text-xs sm:text-sm">{t('Inspect standards')} ›</span>
+            </summary>
+            <div className="px-6 pb-6 pt-1 space-y-3 text-sm leading-relaxed border-t cmp-divider" style={{ color: 'var(--cmp-ink-2)' }}>
+              <p className="pt-3">
+                {t(
+                  'Every pairing in the LearnSMC Comparison Matrix separates overlapping concepts by structural origin, confirmation criterion, and invalidation boundary. Charts use synthetic 0px Sharp SVG schematics for educational inspection and do not represent live order-book feeds or profit guarantees.',
+                )}
+              </p>
+              <FinancialDisclaimer />
+            </div>
+          </details>
+        </section>
+      ) : (
+      /* Main 2-Column Workspace */
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Sticky Left Sidebar */}
         <aside className="hidden lg:block lg:col-span-3 sticky top-6">
@@ -480,66 +551,92 @@ export const CompareView: React.FC<CompareViewProps> = ({
               >
                 {t('Comparison Index')}
               </span>
-              <span
-                className="text-xs cmp-tabular font-medium"
-                style={{ color: 'var(--cmp-ink-3)' }}
-              >
-                {filteredCount}
-              </span>
+              <a href={href('/tools/compare/')} className="cmp-link text-xs">
+                {t('All 20')} ›
+              </a>
             </div>
 
-            <div className="relative">
-              <Search
-                size={15}
-                aria-hidden="true"
-                className="cmp-search-icon absolute top-1/2 -translate-y-1/2 pointer-events-none"
-                style={{ color: 'var(--cmp-ink-3)' }}
-              />
-              <input
-                type="search"
-                value={sidebarQuery}
-                onChange={(e) => setSidebarQuery(e.target.value)}
-                placeholder={t('Filter pairings...')}
-                aria-label={t('Filter pairings')}
-                className="cmp-input"
-              />
-            </div>
-
-            <nav aria-label={t('Concept pairings index')} className="cmp-sidebar-scroll overflow-y-auto space-y-4 pe-1">
-              {filteredSidebarGroups.map((group) => (
-                <div key={group.track} className="space-y-1">
-                  <div
-                    className="px-2.5 text-[0.6875rem] uppercase tracking-[0.06em] font-medium"
+            {hydrated ? (
+              <>
+                <div className="relative">
+                  <Search
+                    size={15}
+                    aria-hidden="true"
+                    className="cmp-search-icon absolute top-1/2 -translate-y-1/2 pointer-events-none"
                     style={{ color: 'var(--cmp-ink-3)' }}
-                  >
-                    {t(group.label)}
-                  </div>
-                  <ul className="space-y-0.5">
-                    {group.items.map(({ item, index }) => {
-                      const isCurrent = item.id === comparison.id;
-                      return (
-                        <li key={item.id}>
-                          <a
-                            href={href(getComparisonUrl(item.id))}
-                            aria-current={isCurrent ? 'page' : undefined}
-                            onClick={(e) => {
-                              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                                e.preventDefault();
-                                selectComparison(item.id);
-                              }
-                            }}
-                            className="cmp-sidebar-row"
-                          >
-                            <span className="cmp-sidebar-idx">{padIndex(index)}</span>
-                            <span>{t(item.shortTitle || item.title)}</span>
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                  />
+                  <input
+                    type="search"
+                    value={sidebarQuery}
+                    onChange={(e) => setSidebarQuery(e.target.value)}
+                    placeholder={t('Filter pairings...')}
+                    aria-label={t('Filter pairings')}
+                    className="cmp-input"
+                  />
                 </div>
-              ))}
-            </nav>
+
+                <nav aria-label={t('Concept pairings index')} className="cmp-sidebar-scroll overflow-y-auto space-y-4 pe-1">
+                  {filteredSidebarGroups.map((group) => (
+                    <div key={group.track} className="space-y-1">
+                      <div
+                        className="px-2.5 text-[0.6875rem] uppercase tracking-[0.06em] font-medium"
+                        style={{ color: 'var(--cmp-ink-3)' }}
+                      >
+                        {t(group.label)}
+                      </div>
+                      <ul className="space-y-0.5">
+                        {group.items.map(({ item, index }) => {
+                          const isCurrent = item.id === comparison.id;
+                          return (
+                            <li key={item.id}>
+                              <a
+                                href={href(getComparisonUrl(item.id))}
+                                aria-current={isCurrent ? 'page' : undefined}
+                                onClick={(e) => {
+                                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                                    e.preventDefault();
+                                    selectComparison(item.id);
+                                  }
+                                }}
+                                className="cmp-sidebar-row"
+                              >
+                                <span className="cmp-sidebar-idx">{padIndex(index)}</span>
+                                <span>{t(item.shortTitle || item.title)}</span>
+                              </a>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                </nav>
+              </>
+            ) : (
+              <nav aria-label={t('Related pairings')} className="space-y-3">
+                <ul className="space-y-1">
+                  <li>
+                    <a href={href(getComparisonUrl(prevComparison.id))} className="cmp-sidebar-row">
+                      <span className="cmp-sidebar-idx">←</span>
+                      <span>{t(prevComparison.shortTitle || prevComparison.title)}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href={href(getComparisonUrl(nextComparison.id))} className="cmp-sidebar-row">
+                      <span className="cmp-sidebar-idx">→</span>
+                      <span>{t(nextComparison.shortTitle || nextComparison.title)}</span>
+                    </a>
+                  </li>
+                  {sameTrackPairings.map(({ item, index }) => (
+                    <li key={item.id}>
+                      <a href={href(getComparisonUrl(item.id))} className="cmp-sidebar-row">
+                        <span className="cmp-sidebar-idx">{padIndex(index)}</span>
+                        <span>{t(item.shortTitle || item.title)}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
           </div>
         </aside>
 
@@ -834,8 +931,10 @@ export const CompareView: React.FC<CompareViewProps> = ({
           </details>
         </div>
       </div>
+      )}
 
       {/* Quick-Jump Modal */}
+      {hydrated && (
       <dialog
         ref={dialogRef}
         {...({ closedby: 'any' } as any)}
@@ -869,8 +968,8 @@ export const CompareView: React.FC<CompareViewProps> = ({
               type="search"
               value={modalQuery}
               onChange={(e) => setModalQuery(e.target.value)}
-              placeholder={t('Search all 40 pairings (e.g. IFVG, Breaker, Silver Bullet)...')}
-              aria-label={t('Search all 40 pairings')}
+              placeholder={t('Search all 20 pairings (e.g. IFVG, Breaker, Silver Bullet)...')}
+              aria-label={t('Search all 20 pairings')}
               className="cmp-input"
             />
           </div>
@@ -899,6 +998,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
           </div>
         </div>
       </dialog>
+      )}
     </div>
   );
 };

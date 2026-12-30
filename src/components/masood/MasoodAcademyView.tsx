@@ -75,6 +75,7 @@ export const MasoodAcademyView: React.FC<MasoodAcademyViewProps> = ({
   const syncPanels = getRegisteredMasoodPanels();
   const activePlaylistId: 'all' | MasoodPlaylistId =
     (masoodPlaylistsData.find(p => currentPath === `/masood/playlists/${p.id}/`)?.id as MasoodPlaylistId | undefined) || 'all';
+  const [selectedPlaylist, setSelectedPlaylist] = useState<'all' | MasoodPlaylistId>(activePlaylistId);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [view, setView] = useState<'grid' | 'list'>('grid');
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -222,7 +223,7 @@ export const MasoodAcademyView: React.FC<MasoodAcademyViewProps> = ({
         <div className="ms-hero-copy">
           <h1 id="ms-hub-heading">{translateSearch(heroHeading)}</h1>
           <p className="ms-tagline">{translateSearch(heroTagline)}</p>
-          <p className="ms-hero-intro">{heroIntro}</p>
+          <p className="ms-hero-intro">{translateSearch(heroIntro)}</p>
           <div className="ms-hero-actions">
             <a className="ms-text-link" href="#ms-studies" onClick={scrollToStudies}>
               {activeTab === 'lectures'
@@ -269,22 +270,20 @@ export const MasoodAcademyView: React.FC<MasoodAcademyViewProps> = ({
           </p>
           <p>
             {translateSearch(
-              'Kept distinct from the core ICT textbook for clarity, each lecture page pairs the source recording with written takeaways, checklist rules, and explicit risk boundaries. Use the Animated Explainers, 4-Step Daily Bias Engine, and Golden Rules below as study companions rather than trading signals.'
+              'Kept distinct from the core ICT textbook for clarity, this directory organizes Abdullah Masood’s YouTube series with study framing and explicit risk boundaries rather than trading signals.'
             )}
           </p>
         </div>
         <aside className="ms-foundations">
-          <span>{translateSearch(isBeginnersPlaylist ? 'Core curriculum' : 'New to the series?')}</span>
-          <h2>{translateSearch(isBeginnersPlaylist ? 'Build the foundations first.' : 'Start with the Beginner’s Guide.')}</h2>
+          <span>{translateSearch('Core curriculum')}</span>
+          <h2>{translateSearch('Build the foundations first.')}</h2>
           <p>
             {translateSearch(
-              isBeginnersPlaylist
-                ? 'Pair these videos with the foundational textbook chapters on candles, exchange order matching, and liquidity.'
-                : 'Cover TradingView setup, candlestick anatomy, order flow, session timing, and market structure before moving into daily bias.'
+              'Pair these videos with the foundational textbook chapters on candles, exchange order matching, and liquidity.'
             )}
           </p>
-          <a href={href(isBeginnersPlaylist ? '/curriculum/market-foundations/' : '/masood/playlists/beginners/')}>
-            {translateSearch(isBeginnersPlaylist ? 'Open Market Foundations' : 'Open the Beginner’s Guide')}
+          <a href={href('/curriculum/market-foundations/')}>
+            {translateSearch('Open Market Foundations')}
             <ArrowRight size={18} aria-hidden="true" />
           </a>
         </aside>
@@ -345,57 +344,28 @@ export const MasoodAcademyView: React.FC<MasoodAcademyViewProps> = ({
           )}
         </div>
 
-        {/* Mode Switcher */}
-        <nav className="ms-mode-tabs" aria-label={translateSearch('Masood Academy sections')}>
-          {[
-            { id: 'lectures', path: '/masood/', label: `Lecture Library (${masoodLectureCount})`, icon: BookOpen },
-            { id: 'animations', path: '/masood/animations/', label: 'Animated Explainers', icon: Sparkles },
-            { id: 'bias_calc', path: '/masood/bias-calculator/', label: 'Bias Calculator', icon: Zap },
-            { id: 'rules', path: '/masood/golden-rules/', label: 'Golden Rules', icon: Shield },
-          ].map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-            return (
-              <a
-                key={tab.id}
-                href={href(`${tab.path}#ms-studies`)}
-                aria-current={isActive ? 'page' : undefined}
-                onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                  if (isActive && currentPath.replace(/\/?$/, '/') === tab.path) {
-                    scrollToStudies(e);
-                    return;
-                  }
-                  if (onSubTabChange && tab.id !== activeTab) {
-                    e.preventDefault();
-                    onSubTabChange(tab.id as 'lectures' | 'animations' | 'bias_calc' | 'rules');
-                  }
-                }}
-              >
-                <Icon size={15} aria-hidden="true" />
-                <span>{translateSearch(tab.label)}</span>
-              </a>
-            );
-          })}
-        </nav>
-
         {/* Playlist Filters & Grid/List Toggle when browsing Lectures */}
         {activeTab === 'lectures' && (
           <div className="ms-browse-controls">
             <nav className="ms-filters" aria-label={translateSearch('Lecture series')}>
-              <a href={href('/masood/#ms-studies')} aria-current={activePlaylistId === 'all' ? 'page' : undefined}>
+              <button
+                type="button"
+                aria-pressed={selectedPlaylist === 'all'}
+                onClick={() => setSelectedPlaylist('all')}
+              >
                 {translateSearch('All')}
                 <span>{masoodLectureCount}</span>
-              </a>
+              </button>
               {masoodPlaylistsData.map((pl) => (
-                <a
+                <button
                   key={pl.id}
-                  href={href(`/masood/playlists/${pl.id}/#ms-studies`)}
-                  aria-current={activePlaylistId === pl.id ? 'page' : undefined}
+                  type="button"
+                  aria-pressed={selectedPlaylist === pl.id}
+                  onClick={() => setSelectedPlaylist(pl.id as MasoodPlaylistId)}
                 >
                   {translateSearch(pl.title.split(' - ')[0])}
                   <span>{PLAYLIST_META[pl.id]?.count ?? ''}</span>
-                </a>
+                </button>
               ))}
             </nav>
             <div className="ms-view-toggle" role="group" aria-label={translateSearch('Lecture display')}>
@@ -426,7 +396,7 @@ export const MasoodAcademyView: React.FC<MasoodAcademyViewProps> = ({
           <div id="ms-catalogue" aria-labelledby="ms-studies-heading">
             {syncPanels ? (
               <syncPanels.MasoodLecturesPanel
-                activePlaylistId={activePlaylistId}
+                activePlaylistId={selectedPlaylist}
                 initialLectureId={initialLectureId}
                 searchQuery={searchQuery}
                 view={view}
@@ -434,7 +404,7 @@ export const MasoodAcademyView: React.FC<MasoodAcademyViewProps> = ({
             ) : (
               <Suspense fallback={null}>
                 <MasoodLecturesPanel
-                  activePlaylistId={activePlaylistId}
+                  activePlaylistId={selectedPlaylist}
                   initialLectureId={initialLectureId}
                   searchQuery={searchQuery}
                   view={view}

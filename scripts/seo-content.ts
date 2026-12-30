@@ -216,9 +216,6 @@ export const canonicalAliases: Record<string, string> = {
   '/tools/dashboard/': '/tools/profile/',
   '/tools/ict-suite/': '/tools/delivery-suite/',
   '/tools/ict_suite/': '/tools/delivery-suite/',
-  '/masood/lectures/': '/masood/',
-  '/masood/bias_calc/': '/masood/bias-calculator/',
-  '/masood/rules/': '/masood/golden-rules/',
 };
 
 export function prepareRoutes(routes: RouteMeta[]) {
@@ -254,12 +251,6 @@ export function prepareRoutes(routes: RouteMeta[]) {
     (cluster.guidance.length ? section('How to use this learning path', [cluster.question,...cluster.guidance].map(p => `<p>${escape(p)}</p>`).join('')) : '') +
     section('Learning path', list(cluster.chapters.map(c => link(`/learn/${c.slug}/`, c.title)))) +
     cluster.chapters.map(c => section(c.title, renderToStaticMarkup(createElement(ChapterDiagram, { chapterId:c.id, thumbnail:true, staticOnly:true })) + `<p>${escape(c.summary[0])}</p>` + list(c.summary.slice(1).map(escape)) + link(`/learn/${c.slug}/`, 'Read the complete lesson'))).join(''))));
-  routes.push(...masoodPlaylistsData.map(p => route(`/masood/playlists/${p.id}/`, `${p.badge} — Abdullah Masood lectures`,
-    `${p.subtitle}. Browse ${p.lectures.length} Abdullah Masood video study guides with notes, exercises and source links.`,
-    `<p>${escape(p.description)}</p><p>${escape(p.targetAudience)}</p>` + source +
-    section('Before you start', list(p.prerequisites.map(escape))) +
-    section('Lecture directory', list(p.lectures.map(l => link(`/masood/lectures/${l.id}/`, masoodLectureTopic(l))))) +
-    p.lectures.map(l => section(masoodLectureTopic(l), `<p>${escape(l.shortSummary)}</p>` + list(l.keyTakeaways.map(escape)) + link(`/masood/lectures/${l.id}/`, 'Read the study notes'))).join(''))));
   const root = routes.find(r => r.canonical === 'https://learnsmc.xyz/curriculum/')!;
   root.bodyHtml = renderToStaticMarkup(createElement(MentorshipsTeaser)) + root.bodyHtml;
   root.bodyHtml += `<div class="static-diagram-directory">${activeCurriculumChapters.map(c => `<a href="/learn/${escape(c.slug)}/">${renderToStaticMarkup(createElement(ChapterDiagram, { chapterId:c.id, thumbnail:true, staticOnly:true }))}</a>`).join('')}</div>`;
@@ -271,37 +262,8 @@ export function prepareRoutes(routes: RouteMeta[]) {
   hub.description = `Explore ${lectures.length} Abdullah Masood video study guides across ${masoodPlaylistsData.length} series: ICT, SMC, daily bias, trading psychology and risk management.`;
   hub.subheading = hub.description;
   hub.bodyHtml = source + masoodPlaylistsData.map(p => section(p.title,
-    `<p>${escape(p.description)}</p>` + link(`/masood/playlists/${p.id}/`, `Browse all ${p.lectures.length} lectures`) +
-    list(p.lectures.map(l => link(`/masood/lectures/${l.id}/`, masoodLectureTopic(l)))))).join('');
-
-  for (const p of masoodPlaylistsData) for (const lec of p.lectures) {
-    const path = `/masood/lectures/${lec.id}/`;
-    const r = routes.find(r => r.canonical === `https://learnsmc.xyz${path}`)!;
-    r.heading = masoodLectureTopic(lec);
-    r.description = `${lec.shortSummary} Study notes, practice exercise and the original Abdullah Masood video.`;
-    r.bodyHtml = renderToStaticMarkup(createElement(MasoodLecturePage,{lecture:lec}));
-    r.isNoindex = true;
-    r.schemaJson = {
-      '@type': 'LearningResource', name: masoodLectureTopic(lec), description: lec.shortSummary,
-      url: r.canonical, learningResourceType: 'Study notes', author: lessonAuthor, publisher,
-      isPartOf: { '@type': 'CollectionPage', name: p.title, url: `https://learnsmc.xyz/masood/playlists/${p.id}/` },
-      citation: { '@type': 'CreativeWork', name: lec.title, url: `https://www.youtube.com/watch?v=${lec.youtubeId}`,
-        creator: { '@type': 'Person', name: 'Abdullah Masood', sameAs: ['https://www.youtube.com/@TraderAbdullahMasood'] } },
-    };
-  }
-
-  const animations = routes.find(r => r.canonical.endsWith('/masood/animations/'))!;
-  animations.bodyHtml += section('Animation study directory', list(lectures.filter(l => l.animationType).map(l =>
-    `${link(`/masood/lectures/${l.id}/`, masoodLectureTopic(l))} — ${escape(l.shortSummary)}`)));
-  const bias = routes.find(r => r.canonical.endsWith('/masood/bias-calculator/'))!;
-  bias.bodyHtml += section('How to use the four inputs', list([
-    'Choose a higher timeframe direction from the chart; choose unclear when evidence conflicts.',
-    'Locate price inside the selected range. Premium and discount describe relative location, not a guarantee of reversal.',
-    'Record whether a prior high or low has been swept. A sweep alone does not confirm a trade.',
-    'Check upcoming economic releases. The output is a training heuristic, not a forecast or a validated probability.',
-  ].map(escape))) + section('Study the underlying lessons', list(lectures.filter(l => /bias|news|premium/i.test(l.title)).map(l => link(`/masood/lectures/${l.id}/`, masoodLectureTopic(l)))));
-  const rules = routes.find(r => r.canonical.endsWith('/masood/golden-rules/'))!;
-  rules.bodyHtml += section('Source-linked rule study', list(lectures.filter(l => /risk|psychology|golden|rules/i.test(l.title)).map(l => `${link(`/masood/lectures/${l.id}/`, masoodLectureTopic(l))}: ${escape(l.shortSummary)}`)));
+    `<p>${escape(p.description)}</p>` +
+    list(p.lectures.map(l => `<a href="https://www.youtube.com/watch?v=${escape(l.youtubeId)}" target="_blank" rel="noopener noreferrer">${escape(masoodLectureTopic(l))}</a>`)))).join('');
 
   const home = routes.find(r => r.canonical === 'https://learnsmc.xyz/')!;
   home.bodyHtml += section('What are ICT and Smart Money Concepts?', '<p>ICT stands for Inner Circle Trader, a trading education framework associated with Michael J. Huddleston. Smart Money Concepts is a broader collection of chart-reading terms covering market structure, liquidity, order blocks and price imbalances. LearnSMC explains these ideas as study frameworks. A chart pattern does not establish that a bank placed an order or that a future move is certain.</p>') +
@@ -321,9 +283,12 @@ export function prepareRoutes(routes: RouteMeta[]) {
   const privacy = routes.find(r => r.canonical.endsWith('/privacy/'))!;
   privacy.bodyHtml += section('Advertising choices', '<p>Google AdSense and Google\'s certified Consent Management Platform manage regional consent for visitors in the EEA, United Kingdom, and Switzerland. You can review or withdraw your consent at any time using Privacy &amp; Cookie Settings in the footer.</p><p><a href="https://policies.google.com/technologies/ads">How Google uses advertising information</a>. Embedded YouTube videos and outbound video links connect to YouTube only when clicked or loaded.</p>');
   const about = routes.find(r => r.canonical.endsWith('/about/'))!;
-  about.bodyHtml = `<section id="author"><h2>Author and publisher</h2><p>Umer writes and maintains the LearnSMC lessons and study notes. LearnSMC is an independent educational project. Linked third-party videos retain their original authorship.</p><ul>${lessonAuthor.sameAs.map((url, index) => `<li><a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${index === 0 ? 'Facebook Group' : 'X: @ChiefAnt_'}</a></li>`).join('')}</ul></section>` +
-    `<section id="editorial-policy"><h2>Editorial policy</h2>` + '<p>These pages explain trading frameworks for study. Framework claims and simulated examples are not proof of profitable outcomes. Test assumptions independently and check the original video sources. Named expert or peer review is not claimed.</p>' + '</section>' +
-    section('Corrections and contact', `<p>${link('/contact/', 'Send a correction, source reference or copyright inquiry')}.</p>`) + notice;
+  about.bodyHtml = `<section id="author"><h2>Author and publisher</h2><p>Umer writes and maintains the written lessons and study notes on LearnSMC. This is an independent educational project for studying ICT and Smart Money Concepts.</p><ul>${lessonAuthor.sameAs.map((url, index) => `<li><a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${index === 0 ? 'Facebook Group' : 'X: @ChiefAnt_'}</a></li>`).join('')}</ul></section>` +
+    `<section><h2>Source separation and attribution</h2><p>Lessons separate third-party ICT/SMC terminology and linked videos from LearnSMC’s own written explanations. Videos attributed to Trader Abdullah Masood link directly to their original YouTube sources, and original video authors retain credit; written study notes are independently published and are not claimed to be reviewed or endorsed by the source educators.</p></section>` +
+    `<section><h2>Market data vs. synthetic examples</h2><p>Chart Lab’s 24 interactive drills and Backtest Lab run on continuous multi-year historical NQ=F (Nasdaq-100 futures) session data, and the 2025 Mentorship replays use historical replay snapshots. By contrast, glossary schematics, chapter SVG diagrams, focused Chart Lab edge-case boards, ICT Delivery Suite arithmetic examples, and written article scenarios use authored synthetic or fictional price series and are labeled as such.</p></section>` +
+    `<section><h2>Arithmetic and invalidation transparency</h2><p>Study calculators and example setups display their inputs, arithmetic formulas (such as signed R-multiple, net expectancy, and range-midpoint calculations), and explicit invalidation boundaries so readers can verify every calculation independently.</p></section>` +
+    `<section id="editorial-policy"><h2>Editorial policy</h2>` + '<p>Lessons explain the frameworks, definitions, examples and practice rules used in this curriculum. A trading framework is not proof of future results. Check the source material, test assumptions in a demo account and examine cases where a setup fails. Independent expert or peer review is not claimed.</p>' + '</section>' +
+    section('Contact', `<p>${link('/contact/', 'Contact the publisher')}.</p>`) + notice;
   about.bodyHtml += section('Publisher contact', contactHtml);
   about.bodyHtml += section('How to use LearnSMC', ABOUT_GUIDANCE.map(text => `<p>${escape(text)}</p>`).join(''));
   const terms = routes.find(r => r.canonical.endsWith('/terms/'))!;
@@ -355,7 +320,7 @@ export function enrichRoute(r: RouteMeta, routes: RouteMeta[]) {
   if (path.startsWith('/masood/lectures/') && r.schemaJson?.['@type'] === 'LearningResource') r.schemaJson = {...r.schemaJson, description:r.description};
   if (/^\/(learn|masood\/lectures)\//.test(path)) r.heading = studyTopics[path] || conciseHeading(r.heading);
   const curriculum=curriculumMetadata(path);if(curriculum){r.title=curriculum.title;r.heading=curriculum.heading;r.description=curriculum.description;}
-  if (/^\/tools\/(journal|profile)\//.test(path) || path === '/adsense/') r.isNoindex = true;
+  if (/^\/tools\/(journal|profile)\//.test(path)) r.isNoindex = true;
   const chapter = textbookChapters.find(c => path === `/learn/${c.slug}/`);
   if(chapter?.status==='in-progress'){r.isNoindex=true;r.schemaJson=undefined;r.bodyHtml="<p>We're working on this chapter.</p>";return;}
   if (chapter) {

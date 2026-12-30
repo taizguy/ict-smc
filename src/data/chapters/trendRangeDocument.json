@@ -33,10 +33,30 @@
         {
           "type": "table",
           "rows": [
-            ["Phase", "Swing Sequence", "Primary Behavior", "Key Focus"],
-            ["Bullish Trend", "Higher Highs (HH) + Higher Lows (HL)", "Impulsive rallies followed by shallow pullbacks", "Discount pullbacks & overhead BSL targets"],
-            ["Bearish Trend", "Lower Highs (LH) + Lower Lows (LL)", "Impulsive sell-offs followed by relief bounces", "Premium rallies & underneath SSL targets"],
-            ["Consolidation Range", "Contained Highs + Contained Lows", "Mean-reverting swings between ceiling and floor", "Boundary sweeps (EQH/EQL) rather than mid-range entries"]
+            [
+              "Phase",
+              "Swing Sequence",
+              "Primary Behavior",
+              "Key Focus"
+            ],
+            [
+              "Bullish Trend",
+              "Higher Highs (HH) + Higher Lows (HL)",
+              "Impulsive rallies followed by shallow pullbacks",
+              "Discount pullbacks & overhead BSL targets"
+            ],
+            [
+              "Bearish Trend",
+              "Lower Highs (LH) + Lower Lows (LL)",
+              "Impulsive sell-offs followed by relief bounces",
+              "Premium rallies & underneath SSL targets"
+            ],
+            [
+              "Consolidation Range",
+              "Contained Highs + Contained Lows",
+              "Mean-reverting swings between ceiling and floor",
+              "Boundary sweeps (EQH/EQL) rather than mid-range entries"
+            ]
           ]
         }
       ]
@@ -49,6 +69,10 @@
         {
           "type": "paragraph",
           "text": "Explore the 3D State Machine below to see how Bullish Staircases, Consolidation Boxes, and Transition Breaks differ structurally in space."
+        },
+        {
+          "type": "paragraph",
+          "text": "Static summary: The 3D state machine maps how markets cycle between Expansion (directional HH/HL or LH/LL legs), Consolidation (range-bound EQH/EQL rotation), and Transition (liquidity sweep plus body-close break across the range boundary)."
         }
       ]
     },
@@ -60,6 +84,10 @@
         {
           "type": "paragraph",
           "text": "Step through the four phases below to watch how a market compresses inside a range, breaks out with displacement, retests the broken boundary, and establishes a new directional sequence."
+        },
+        {
+          "type": "paragraph",
+          "text": "Static summary: The animation demonstrates why breakout entries inside a tight box fail repeatedly until one side sweeps resting stops, reverses with displacement, and closes outside the consolidation boundary."
         }
       ]
     },
@@ -71,6 +99,10 @@
         {
           "type": "paragraph",
           "text": "Select the current swing-high direction, swing-low direction, and boundary-close status to classify the active phase objectively."
+        },
+        {
+          "type": "paragraph",
+          "text": "Static summary: By scoring swing progression, body-to-wick ratio, and FVG presence, the classifier separates trend continuation from range-bound chop before you select a playbook."
         }
       ]
     },
@@ -81,7 +113,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "A deep pullback inside an uptrend can look scary on a 1-minute chart while the 4-hour Higher Low remains completely intact. Comparing internal retracements against the protected external swing prevents premature reversal calls."
+          "text": "A deep pullback inside an uptrend can look scary on a 1-minute chart while the 4-hour Higher Low remains completely intact. To separate a healthy retracement from a true structural transition, check three observable criteria: (1) whether the protected Higher-Timeframe swing low/high is broken by a full candle body close rather than a wick, (2) whether the opposing leg leaves a Fair Value Gap with displacement, and (3) whether price fails to reclaim the prior dealing range midpoint (50% Equilibrium). Until those three align, a counter-trend move is an internal pullback, not a regime change."
         }
       ]
     },
@@ -92,7 +124,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Compare two synthetic chart studies: an NQ New York morning expansion printing clean HH/HL steps, and an overnight Asian consolidation rotating between fixed boundaries."
+          "text": "Compare two synthetic chart blueprints side by side: (A) NQ New York morning expansion — after sweeping the London Low at 08:35 ET, price prints a bullish displacement MSS, retraces to 50% Equilibrium inside a discount FVG, and steps through clean Higher Highs and Higher Lows toward External Buy-Side Liquidity; (B) Asian Range consolidation — between 20:00 and 00:00 ET, price oscillates inside a 30-point horizontal box with overlapping wicks, zero sustained displacement, and Equal Highs/Equal Lows building on both edges for London to raid."
         }
       ]
     },

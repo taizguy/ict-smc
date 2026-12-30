@@ -175,4 +175,8 @@ export const displacementTranslations: Record<string, string> = {
   '3 / 4 · A wick probes the swing high without a strong body close.': '3 / 4 · وِک مضبوط باڈی کلوز کے بغیر سوئنگ ہائی کو چھوتی ہے۔',
   '4 / 4 · Zero Fair Value Gap and weak conviction; prone to snapback.': '4 / 4 · کوئی فیئر ویلیو گیپ نہیں اور کمزور عزم؛ واپسی کا خطرہ زیادہ۔',
   'Displacement chronology': 'ڈسپلیسمنٹ کی ترتیب',
+
+  "Static summary: The expansion prism contrasts three candle profiles: a narrow consolidation bar (<35% body), a moderate trend bar (50%–65% body), and an institutional displacement candle (>70% body-to-range ratio closing near its extreme with an unfilled FVG).": "خلاصہ: یہ منشور تین کینڈل اقسام کا فرق دکھاتا ہے: تنگ کنسولیڈیشن بار (<35% باڈی)، درمیانی ٹرینڈ بار (50%–65% باڈی)، اور ڈسپلیسمنٹ کینڈل (>70% باڈی تناسب جو انتہا کے قریب بند ہو کر FVG چھوڑتی ہے)۔",
+  "Static summary: As Candle 2 expands aggressively away from equilibrium, Candle 3 opens and continues without overlapping Candle 1’s wick, leaving the measurable Fair Value Gap between Candle 1 High and Candle 3 Low.": "خلاصہ: جب کینڈل 2 تیزی سے توازن سے دور پھیلتی ہے تو کینڈل 3 کینڈل 1 کی وِک کو چھوئے بغیر آگے بڑھتی ہے، جس سے کینڈل 1 کے ہائی اور کینڈل 3 کے لو کے درمیان فیئر ویلیو گیپ بنتا ہے۔",
+  "Static summary: Comparing candle body size against the 14-period Average True Range (ATR) and body-to-range percentage separates genuine energetic displacement (>1.5x ATR and >70% body) from slow retail drift.": "خلاصہ: کینڈل باڈی کا 14 پیریڈ ATR اور کل رینج فیصد سے موازنہ حقیقی تیز ڈسپلیسمنٹ (>1.5x ATR اور >70% باڈی) کو سست رفتار حرکت سے الگ کرتا ہے۔",
 };

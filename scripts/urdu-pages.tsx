@@ -349,7 +349,7 @@ export function generateUrduPages(dist: string, routes: RouteMeta[]) {
       markers.push('src/i18n/runtime/masood.json');
       const lecMatch = p.match(/^\/masood\/lectures\/([^/]+)\/$/);
       if (lecMatch) markers.push(`src/i18n/runtime/masood/${lecMatch[1]}.json`);
-    } else if (/^\/(?:about|privacy|terms|contact|disclaimer|adsense)\//.test(p)) {
+    } else if (/^\/(?:about|privacy|terms|contact|disclaimer)\//.test(p)) {
       markers.push('src/i18n/runtime/publisher.json');
     }
     const files = new Set<string>();

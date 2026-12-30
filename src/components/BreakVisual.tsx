@@ -483,6 +483,49 @@ export function BreakVisual({
           </>,
           'internal-warning',
         );
+  } else if (kind === 'map' && !isBos) {
+    content = svg(
+      <>
+        <rect x="56" y={y(108)} width="648" height={Math.max(0, 250 - y(108))} rx="4" fill="var(--br-down-soft)" opacity="0.35" />
+        {ray(108)}
+        <path
+          d={`M84 ${y(100)} L200 ${y(112)} L320 ${y(108)} L440 ${y(120)}`}
+          className="br-path"
+        />
+        <path
+          d={`M440 ${y(120)} L610 ${y(105)}`}
+          stroke="var(--br-down)"
+          strokeWidth="2.75"
+          fill="none"
+          strokeLinecap="round"
+        />
+        {[
+          [84, 100, '1 · 100.00 (HL)'],
+          [200, 112, '2 · 112.00 (HH)'],
+          [320, 108, '3 · 108.00 (Ref)'],
+          [440, 120, '4 · 120.00 (HH)'],
+        ].map(([x, v, label]) => (
+          <g key={String(label)}>
+            <circle cx={Number(x)} cy={y(Number(v))} r="6.5" className="br-node" />
+            <text
+              x={Number(x)}
+              y={Number(v) >= 112 ? y(Number(v)) - 14 : y(Number(v)) + 24}
+              textAnchor="middle"
+              className="br-mono"
+              fontSize="11"
+              fontWeight="700"
+            >
+              {label}
+            </text>
+          </g>
+        ))}
+        <circle cx={610} cy={y(105)} r="7" fill="var(--br-down)" stroke="var(--br-panel)" strokeWidth="2" />
+        <text x={610} y={y(105) + 22} textAnchor="middle" className="br-mono" fontSize="11" fontWeight="700" fill="var(--br-down)">
+          5 · 105.00 (CHoCH)
+        </text>
+      </>,
+      'choch-map',
+    );
   } else {
     content = svg(
       <>

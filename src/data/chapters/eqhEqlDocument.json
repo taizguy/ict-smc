@@ -37,9 +37,24 @@
         {
           "type": "table",
           "rows": [
-            ["Pool Type", "Visual Shape", "Typical Tolerance Example", "Study Role"],
-            ["Exact EQH / EQL", "Two or more highs/lows at virtually identical price", "0–2 ticks (NQ/ES) or 0–2 pips (FX)", "Clean visible shelf; attracts tight stop clustering"],
-            ["Relative EQH / EQL", "Second peak slightly lower (or second trough slightly higher)", "3–6 ticks or 3–8 pips on 1H/4H", "Often swept together in a single expansion leg"]
+            [
+              "Pool Type",
+              "Visual Shape",
+              "Typical Tolerance Example",
+              "Study Role"
+            ],
+            [
+              "Exact EQH / EQL",
+              "Two or more highs/lows at virtually identical price",
+              "0–2 ticks (NQ/ES) or 0–2 pips (FX)",
+              "Clean visible shelf; attracts tight stop clustering"
+            ],
+            [
+              "Relative EQH / EQL",
+              "Second peak slightly lower (or second trough slightly higher)",
+              "3–6 ticks or 3–8 pips on 1H/4H",
+              "Often swept together in a single expansion leg"
+            ]
           ]
         }
       ]
@@ -112,7 +127,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Equal Highs and Equal Lows appear most cleanly during Asian session consolidations, pre-market NY ranges (07:00–08:30 ET), and lunchtime pauses (12:00–13:30 ET) before volatility expands."
+          "text": "Equal Highs and Equal Lows form most cleanly during low-volatility balance windows: the Asian session consolidation (20:00–00:00 ET), the pre-market New York pause (07:00–08:30 ET), and the New York Lunch session (12:00–13:30 ET). During these windows, resting buy-stop and sell-stop orders accumulate tightly along horizontal shelves, creating high-probability Draw on Liquidity magnets when London Open (02:00–05:00 ET), NY AM (08:30–11:00 ET), or NY PM (13:30–16:00 ET) expansion begins."
         }
       ]
     },

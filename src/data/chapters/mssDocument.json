@@ -22,11 +22,31 @@
         {
           "type": "table",
           "rows": [
-            ["Stage (Illustrative)", "Bullish MSS Example", "Bearish MSS Example"],
-            ["1. Prior Liquidity Sweep", "Drops to $90 (sweeps SSL below prior low)", "Rallies to $170 (sweeps BSL above prior high)"],
-            ["2. Reference Swing", "Last Lower High sits at $100", "Last Higher Low sits at $150"],
-            ["3. Displacement MSS", "Strong candle closes above $100 at $105", "Strong candle closes below $150 at $140"],
-            ["4. FVG / OB & Risk", "Retrace into $98–$101 FVG; stop beyond $90", "Retrace into $148–$152 FVG; stop beyond $170"]
+            [
+              "Stage (Illustrative)",
+              "Bullish MSS Example",
+              "Bearish MSS Example"
+            ],
+            [
+              "1. Prior Liquidity Sweep",
+              "Drops to $90 (sweeps SSL below prior low)",
+              "Rallies to $170 (sweeps BSL above prior high)"
+            ],
+            [
+              "2. Reference Swing",
+              "Last Lower High sits at $100",
+              "Last Higher Low sits at $150"
+            ],
+            [
+              "3. Displacement MSS",
+              "Strong candle closes above $100 at $105",
+              "Strong candle closes below $150 at $140"
+            ],
+            [
+              "4. FVG / OB & Risk",
+              "Retrace into $98–$101 FVG; stop beyond $90",
+              "Retrace into $148–$152 FVG; stop beyond $170"
+            ]
           ]
         }
       ]
@@ -58,6 +78,10 @@
         {
           "type": "paragraph",
           "text": "Explore the 3D MSS Engine below to compare a Bullish Sweep + MSS + FVG, a Bearish Sweep + MSS, and an Unconfirmed Intraday Pullback."
+        },
+        {
+          "type": "paragraph",
+          "text": "Static summary: The 3D displacement engine illustrates the three-step sequence required for a valid MSS: an initial liquidity sweep beyond a prior extreme, aggressive opposing displacement leaving an FVG, and a decisive candle body close beyond the protected swing."
         }
       ]
     },
@@ -88,6 +112,10 @@
         {
           "type": "paragraph",
           "text": "Step through the four-stage sequence below to separate the initial sweep, the swing break, the completed Fair Value Gap, and the FVG retest."
+        },
+        {
+          "type": "paragraph",
+          "text": "Static summary: The animated sequence traces how trapped breakout traders fuel the reversal leg, creating an entry Fair Value Gap that price revisits after the Market Structure Shift is confirmed."
         }
       ]
     },
@@ -99,6 +127,10 @@
         {
           "type": "paragraph",
           "text": "Test how prior sweep status, displacement multiple, close condition, and FVG presence score an MSS candidate objectively."
+        },
+        {
+          "type": "paragraph",
+          "text": "Static summary: The MSS rule calculator verifies body-close confirmation against the protected swing, measures displacement candle body dominance, and checks whether a measurable Fair Value Gap exists for retracement entry."
         }
       ]
     },

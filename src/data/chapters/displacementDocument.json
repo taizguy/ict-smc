@@ -53,11 +53,36 @@
         {
           "type": "table",
           "rows": [
-            ["Dimension", "ICT Displacement Candle", "Retail Momentum Candle", "Lazy / Drifting Swing Break"],
-            ["Body vs. Wick Ratio", "Typically 60%–85%+ body; tiny wicks", "Variable; often big wicks or mid-range spike", "Small overlapping bodies (20%–45%)"],
-            ["Context / Location", "Right after liquidity sweep or PD array tap", "Can occur mid-range or chasing trendline", "Bleeds slowly through a prior swing"],
-            ["Structural Result", "Breaks swing (MSS) + often leaves FVG", "Often stalls into nearby resistance", "Breaks swing weakly; high fakeout risk"],
-            ["Trading Implication", "Wait for retrace into FVG / OB", "Chasers frequently get trapped", "Avoid treating as high-conviction shift"]
+            [
+              "Dimension",
+              "ICT Displacement Candle",
+              "Retail Momentum Candle",
+              "Lazy / Drifting Swing Break"
+            ],
+            [
+              "Body vs. Wick Ratio",
+              "Typically 60%–85%+ body; tiny wicks",
+              "Variable; often big wicks or mid-range spike",
+              "Small overlapping bodies (20%–45%)"
+            ],
+            [
+              "Context / Location",
+              "Right after liquidity sweep or PD array tap",
+              "Can occur mid-range or chasing trendline",
+              "Bleeds slowly through a prior swing"
+            ],
+            [
+              "Structural Result",
+              "Breaks swing (MSS) + often leaves FVG",
+              "Often stalls into nearby resistance",
+              "Breaks swing weakly; high fakeout risk"
+            ],
+            [
+              "Trading Implication",
+              "Wait for retrace into FVG / OB",
+              "Chasers frequently get trapped",
+              "Avoid treating as high-conviction shift"
+            ]
           ]
         }
       ]
@@ -70,6 +95,10 @@
         {
           "type": "paragraph",
           "text": "Rotate and compare three 3D candlestick states: High-Conviction Bullish Displacement (82% body, FVG gap), High-Conviction Bearish Displacement, and Weak Wicky Drift (overlapping small bodies)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Static summary: The expansion prism contrasts three candle profiles: a narrow consolidation bar (<35% body), a moderate trend bar (50%–65% body), and an institutional displacement candle (>70% body-to-range ratio closing near its extreme with an unfilled FVG)."
         }
       ]
     },
@@ -92,6 +121,10 @@
         {
           "type": "paragraph",
           "text": "Step through Candle 1 (anchor), Candle 2 (displacement surge), and Candle 3 (follow-through) to see exactly how rapid one-sided expansion leaves an unfilled Fair Value Gap."
+        },
+        {
+          "type": "paragraph",
+          "text": "Static summary: As Candle 2 expands aggressively away from equilibrium, Candle 3 opens and continues without overlapping Candle 1’s wick, leaving the measurable Fair Value Gap between Candle 1 High and Candle 3 Low."
         }
       ]
     },
@@ -103,6 +136,10 @@
         {
           "type": "paragraph",
           "text": "Enter Open, High, Low, Close, and prior average candle range to quantify body percentage, wick percentage, and expansion multiple objectively."
+        },
+        {
+          "type": "paragraph",
+          "text": "Static summary: Comparing candle body size against the 14-period Average True Range (ATR) and body-to-range percentage separates genuine energetic displacement (>1.5x ATR and >70% body) from slow retail drift."
         }
       ]
     },

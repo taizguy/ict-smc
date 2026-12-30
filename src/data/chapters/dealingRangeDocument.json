@@ -33,12 +33,36 @@
         {
           "type": "table",
           "rows": [
-            ["Quadrant", "Range Level", "Role in Study"],
-            ["100% Extreme", "Range High", "External Buyside Liquidity boundary"],
-            ["75% Upper Quadrant", "Upper Premium", "Deep premium reaction zone in bearish studies"],
-            ["50% Midpoint", "Equilibrium (EQ)", "Fair-value dividing line between Premium & Discount"],
-            ["25% Lower Quadrant", "Deep Discount", "Deep discount reaction zone in bullish studies"],
-            ["0% Extreme", "Range Low", "External Sellside Liquidity boundary"]
+            [
+              "Quadrant",
+              "Range Level",
+              "Role in Study"
+            ],
+            [
+              "100% Extreme",
+              "Range High",
+              "External Buyside Liquidity boundary"
+            ],
+            [
+              "75% Upper Quadrant",
+              "Upper Premium",
+              "Deep premium reaction zone in bearish studies"
+            ],
+            [
+              "50% Midpoint",
+              "Equilibrium (EQ)",
+              "Fair-value dividing line between Premium & Discount"
+            ],
+            [
+              "25% Lower Quadrant",
+              "Deep Discount",
+              "Deep discount reaction zone in bullish studies"
+            ],
+            [
+              "0% Extreme",
+              "Range Low",
+              "External Sellside Liquidity boundary"
+            ]
           ]
         }
       ]
@@ -94,7 +118,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Compare two synthetic blueprints: an NQ 4-hour dealing range retesting 50% Equilibrium, and a EUR/USD Daily dealing range rotating from Premium down toward 0% SSL."
+          "text": "Compare two synthetic blueprints side by side: (A) NQ 4-Hour Dealing Range — anchored from the SSL sweep low (0%) to the opposing displacement swing high (100%), where price retraces into 50% Equilibrium and the 62%–79% OTE discount pocket before expanding above the 100% high; (B) EUR/USD Daily Dealing Range — anchored from the prior bullish swing low (0%) to the swept BSL high (100%), where price breaks lower into discount, rallies back into the 70.5% Premium FVG, and delivers toward the 0% SSL target."
         }
       ]
     },

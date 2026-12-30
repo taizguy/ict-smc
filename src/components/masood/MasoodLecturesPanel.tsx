@@ -74,7 +74,7 @@ export const MasoodLecturesPanel: React.FC<MasoodLecturesPanelProps> = ({
       </thead>
       <tbody>
         {filteredLectures.map((lecture) => {
-          const lectureHref = href(`/masood/lectures/${lecture.id}/`);
+          const lectureHref = `https://www.youtube.com/watch?v=${lecture.youtubeId}`;
           const lectureTopic = getLectureTopic(lecture);
           const seriesLabel = PLAYLIST_SHORT_NAMES[lecture.playlistType] || lecture.playlistType;
           return (
@@ -83,7 +83,7 @@ export const MasoodLecturesPanel: React.FC<MasoodLecturesPanelProps> = ({
                 <bdi>{String(lecture.lectureNumber).padStart(2, '0')}</bdi>
               </td>
               <th scope="row">
-                <a className="ms-row-link" href={lectureHref}>
+                <a className="ms-row-link" href={lectureHref} target="_blank" rel="noopener noreferrer" lang="en" translate="no" data-masood-video-title="true">
                   {lectureTopic}
                 </a>
                 <span className="ms-mobile-collection">{translateSearch(seriesLabel)}</span>
@@ -91,7 +91,7 @@ export const MasoodLecturesPanel: React.FC<MasoodLecturesPanelProps> = ({
               <td className="ms-list-collection">{translateSearch(seriesLabel)}</td>
               <td>
                 <span className="ms-row-read" aria-hidden="true">
-                  {translateSearch('Study')}
+                  {translateSearch('Watch on YouTube')}
                   <ArrowRight size={17} />
                 </span>
               </td>
@@ -121,7 +121,7 @@ export const MasoodLecturesPanel: React.FC<MasoodLecturesPanelProps> = ({
         <>
           <div className="ms-card-grid" data-lecture-grid="">
             {displayedLectures.map((lecture) => {
-              const lectureHref = href(`/masood/lectures/${lecture.id}/`);
+              const lectureHref = `https://www.youtube.com/watch?v=${lecture.youtubeId}`;
               const lectureTopic = getLectureTopic(lecture);
               const seriesLabel = PLAYLIST_SHORT_NAMES[lecture.playlistType] || lecture.playlistType;
               return (
@@ -140,7 +140,7 @@ export const MasoodLecturesPanel: React.FC<MasoodLecturesPanelProps> = ({
                       <bdi>LEC #{lecture.lectureNumber}</bdi>
                     </span>
                     <a
-                      href={`https://www.youtube.com/watch?v=${lecture.youtubeId}`}
+                      href={lectureHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="ms-card-yt"
@@ -159,18 +159,9 @@ export const MasoodLecturesPanel: React.FC<MasoodLecturesPanelProps> = ({
                       </span>
                     </p>
                     <h3>
-                      <a href={lectureHref}>{lectureTopic}</a>
+                      <a href={lectureHref} target="_blank" rel="noopener noreferrer" lang="en" translate="no" data-masood-video-title="true">{lectureTopic}</a>
                     </h3>
-                    <p className="ms-card-description">{lecture.shortSummary}</p>
-                    {lecture.animationType && (
-                      <a
-                        href={href(`/masood/animations/#${lecture.animationType}`)}
-                        className="ms-card-anim"
-                      >
-                        <Sparkles size={12} aria-hidden="true" />
-                        <span>{translateSearch('Animation')}</span>
-                      </a>
-                    )}
+                    <p className="ms-card-description">{translateSearch(lecture.shortSummary)}</p>
                     <ArrowRight className="ms-card-arrow" size={20} aria-hidden="true" />
                   </div>
                 </article>

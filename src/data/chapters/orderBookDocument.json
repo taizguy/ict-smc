@@ -52,12 +52,48 @@
         {
           "type": "table",
           "rows": [
-            ["Role / Order Type", "Placement Behavior", "Spread Interaction", "Liquidity Role", "Fill Guarantee vs. Price Control"],
-            ["Passive Limit Bid (Buy Limit)", "Rests at or below current Best Bid", "Adds resting volume to the bid queue", "Liquidity Maker (often earns rebates or lower fees)", "Exact or better price capped; zero guarantee of fill if price rises"],
-            ["Passive Limit Ask (Sell Limit)", "Rests at or above current Best Ask", "Adds resting volume to the ask queue", "Liquidity Maker", "Exact or better price floor; zero guarantee of fill if price falls"],
-            ["Market Order (Buy / Sell)", "Targets immediate execution at best available quotes", "Crosses the spread immediately into opposing quotes", "Liquidity Taker (pays spread + taker fees)", "High probability of immediate fill; exposed to slippage across tiers"],
-            ["Marketable Limit Order", "Buy limit >= Best Ask (or sell limit <= Best Bid)", "Crosses spread immediately up to specified cap", "Liquidity Taker until capped; remainder rests", "Bounds worst fill price while allowing instant partial/full execution"],
-            ["Triggered Stop-Market Order", "Dormat trigger until market hits stop price", "Converts into an urgent market order upon trigger", "Liquidity Taker once triggered", "No price protection after trigger; fills at whatever book depth exists"]
+            [
+              "Role / Order Type",
+              "Placement Behavior",
+              "Spread Interaction",
+              "Liquidity Role",
+              "Fill Guarantee vs. Price Control"
+            ],
+            [
+              "Passive Limit Bid (Buy Limit)",
+              "Rests at or below current Best Bid",
+              "Adds resting volume to the bid queue",
+              "Liquidity Maker (often earns rebates or lower fees)",
+              "Exact or better price capped; zero guarantee of fill if price rises"
+            ],
+            [
+              "Passive Limit Ask (Sell Limit)",
+              "Rests at or above current Best Ask",
+              "Adds resting volume to the ask queue",
+              "Liquidity Maker",
+              "Exact or better price floor; zero guarantee of fill if price falls"
+            ],
+            [
+              "Market Order (Buy / Sell)",
+              "Targets immediate execution at best available quotes",
+              "Crosses the spread immediately into opposing quotes",
+              "Liquidity Taker (pays spread + taker fees)",
+              "High probability of immediate fill; exposed to slippage across tiers"
+            ],
+            [
+              "Marketable Limit Order",
+              "Buy limit >= Best Ask (or sell limit <= Best Bid)",
+              "Crosses spread immediately up to specified cap",
+              "Liquidity Taker until capped; remainder rests",
+              "Bounds worst fill price while allowing instant partial/full execution"
+            ],
+            [
+              "Triggered Stop-Market Order",
+              "Dormat trigger until market hits stop price",
+              "Converts into an urgent market order upon trigger",
+              "Liquidity Taker once triggered",
+              "No price protection after trigger; fills at whatever book depth exists"
+            ]
           ]
         }
       ]
@@ -116,10 +152,34 @@
         {
           "type": "table",
           "rows": [
-            ["Feed Tier", "Data Scope", "Protocol Example", "What It Reveals", "Critical Blind Spot"],
-            ["Level 1 (Top of Book)", "Best Bid price & size + Best Ask price & size + last trade print", "Consolidated BBO / basic broker quote", "Live quoted spread and top-tier size", "Hides 100% of resting depth stacked behind the BBO"],
-            ["Level 2 (Market by Price / MBP)", "Aggregated total resting volume at the top N price ticks (typically 5–20 levels)", "CME MDP 3.0 MBP (10 levels)", "Where cumulative displayed size concentrates by price", "Merges 1 huge ticket and 50 small tickets into a single opaque total"],
-            ["Level 3 (Market by Order / MBO)", "Every individual resting Order ID, exact quantity, and nanosecond sequence", "CME Globex MBO / Nasdaq TotalView-ITCH", "Your exact queue slot, individual order additions, partial cancels, and iceberg reloads", "Requires low-latency parsing; still cannot display unsubmitted dark/OTC flow"]
+            [
+              "Feed Tier",
+              "Data Scope",
+              "Protocol Example",
+              "What It Reveals",
+              "Critical Blind Spot"
+            ],
+            [
+              "Level 1 (Top of Book)",
+              "Best Bid price & size + Best Ask price & size + last trade print",
+              "Consolidated BBO / basic broker quote",
+              "Live quoted spread and top-tier size",
+              "Hides 100% of resting depth stacked behind the BBO"
+            ],
+            [
+              "Level 2 (Market by Price / MBP)",
+              "Aggregated total resting volume at the top N price ticks (typically 5–20 levels)",
+              "CME MDP 3.0 MBP (10 levels)",
+              "Where cumulative displayed size concentrates by price",
+              "Merges 1 huge ticket and 50 small tickets into a single opaque total"
+            ],
+            [
+              "Level 3 (Market by Order / MBO)",
+              "Every individual resting Order ID, exact quantity, and nanosecond sequence",
+              "CME Globex MBO / Nasdaq TotalView-ITCH",
+              "Your exact queue slot, individual order additions, partial cancels, and iceberg reloads",
+              "Requires low-latency parsing; still cannot display unsubmitted dark/OTC flow"
+            ]
           ]
         },
         {
@@ -140,10 +200,34 @@
         {
           "type": "table",
           "rows": [
-            ["Matching Model", "Primary Allocation Rule", "Queue Amendment Effect", "Typical Venues & Contracts", "Strategic Implication"],
-            ["Price-Time Priority (FIFO)", "Better price wins first; earliest timestamp wins ties at equal price", "Reducing size preserves timestamp; increasing size loses priority on added lot or full ticket", "Nasdaq/NYSE equities, CME E-mini S&P 500 (ES), E-mini Nasdaq (NQ), spot crypto CLOBs", "Speed and early queue placement matter; front-of-line fills avoid adverse selection"],
-            ["Pro-Rata", "Fills split proportionally to posted order size at the best price level", "Posting huge resting size captures larger pro-rata fills immediately", "Short-term interest-rate futures (SOFR/Euribor), selected options exchanges", "Encourages oversized resting quotes ('over-sizing') followed by rapid cancels after partial fills"],
-            ["FIFO with LMM / TOP Overlay", "Designated lead market makers or first-improving order gets top allocation slice before FIFO/Pro-Rata", "Rewards whoever tightens the inside spread first", "Options and select hybrid futures books", "Balances spread-tightening incentives with queue fairness"]
+            [
+              "Matching Model",
+              "Primary Allocation Rule",
+              "Queue Amendment Effect",
+              "Typical Venues & Contracts",
+              "Strategic Implication"
+            ],
+            [
+              "Price-Time Priority (FIFO)",
+              "Better price wins first; earliest timestamp wins ties at equal price",
+              "Reducing size preserves timestamp; increasing size loses priority on added lot or full ticket",
+              "Nasdaq/NYSE equities, CME E-mini S&P 500 (ES), E-mini Nasdaq (NQ), spot crypto CLOBs",
+              "Speed and early queue placement matter; front-of-line fills avoid adverse selection"
+            ],
+            [
+              "Pro-Rata",
+              "Fills split proportionally to posted order size at the best price level",
+              "Posting huge resting size captures larger pro-rata fills immediately",
+              "Short-term interest-rate futures (SOFR/Euribor), selected options exchanges",
+              "Encourages oversized resting quotes ('over-sizing') followed by rapid cancels after partial fills"
+            ],
+            [
+              "FIFO with LMM / TOP Overlay",
+              "Designated lead market makers or first-improving order gets top allocation slice before FIFO/Pro-Rata",
+              "Rewards whoever tightens the inside spread first",
+              "Options and select hybrid futures books",
+              "Balances spread-tightening incentives with queue fairness"
+            ]
           ]
         },
         {
@@ -172,9 +256,30 @@
         {
           "type": "table",
           "rows": [
-            ["Synthetic Book Scenario", "Requested Buy Size", "Top-of-Book Ask", "Highest Print (Wick)", "Weighted Average Fill", "Slippage vs. Best Ask"],
-            ["Deep Book (500 @ 100.00)", "300 units", "$100.00", "$100.00", "$100.0000", "$0.0000 (0.00 ticks)"],
-            ["Thin Book (20 @ 100.00, 30 @ 100.25, 50 @ 100.50, 100 @ 101.00, 100 @ 101.50)", "300 units", "$100.00", "$101.50", "$100.9417", "$0.9417 (3.77 ticks)"]
+            [
+              "Synthetic Book Scenario",
+              "Requested Buy Size",
+              "Top-of-Book Ask",
+              "Highest Print (Wick)",
+              "Weighted Average Fill",
+              "Slippage vs. Best Ask"
+            ],
+            [
+              "Deep Book (500 @ 100.00)",
+              "300 units",
+              "$100.00",
+              "$100.00",
+              "$100.0000",
+              "$0.0000 (0.00 ticks)"
+            ],
+            [
+              "Thin Book (20 @ 100.00, 30 @ 100.25, 50 @ 100.50, 100 @ 101.00, 100 @ 101.50)",
+              "300 units",
+              "$100.00",
+              "$101.50",
+              "$100.9417",
+              "$0.9417 (3.77 ticks)"
+            ]
           ]
         },
         {
@@ -289,10 +394,30 @@
         {
           "type": "table",
           "rows": [
-            ["Observed Behavior", "Legitimate Market Making / Hedging", "Prohibited Spoofing (Regulatory Definition)", "Can a DOM Screen Alone Prove It?"],
-            ["Large quote pulled before touch", "Standard risk cancellation when correlated price shifts", "Deceptive layer placed specifically with intent to cancel before execution", "No—cancelling an open quote never proves unlawful intent on its own"],
-            ["Repeated asymmetric stacking", "Hedging cross-venue inventory or skewing spread toward fair value", "Coordinated fake depth intended to trick other participants into chasing", "No—regulators audit internal messaging, timestamps, and trader intent records"],
-            ["Sudden thinning across ticks", "Normal liquidity withdrawal ahead of CPI/FOMC releases", "Coordinated momentum ignition across accounts", "No—screen thinning reflects caution just as often as deception"]
+            [
+              "Observed Behavior",
+              "Legitimate Market Making / Hedging",
+              "Prohibited Spoofing (Regulatory Definition)",
+              "Can a DOM Screen Alone Prove It?"
+            ],
+            [
+              "Large quote pulled before touch",
+              "Standard risk cancellation when correlated price shifts",
+              "Deceptive layer placed specifically with intent to cancel before execution",
+              "No—cancelling an open quote never proves unlawful intent on its own"
+            ],
+            [
+              "Repeated asymmetric stacking",
+              "Hedging cross-venue inventory or skewing spread toward fair value",
+              "Coordinated fake depth intended to trick other participants into chasing",
+              "No—regulators audit internal messaging, timestamps, and trader intent records"
+            ],
+            [
+              "Sudden thinning across ticks",
+              "Normal liquidity withdrawal ahead of CPI/FOMC releases",
+              "Coordinated momentum ignition across accounts",
+              "No—screen thinning reflects caution just as often as deception"
+            ]
           ]
         },
         {
@@ -315,12 +440,60 @@
         {
           "type": "table",
           "rows": [
-            ["Candidate Price", "Buy Limit @ Level", "Sell Limit @ Level", "Cumulative Buy (>= Price)", "Cumulative Sell (<= Price)", "Matched Volume", "Remaining Imbalance"],
-            ["$100.50", "90", "240", "90", "820", "90", "730"],
-            ["$100.25", "120", "180", "210", "580", "210", "370"],
-            ["$100.00 (Uncross)", "200", "160", "410", "400", "400", "10"],
-            ["$99.75", "220", "140", "630", "240", "240", "390"],
-            ["$99.50", "260", "100", "890", "100", "100", "790"]
+            [
+              "Candidate Price",
+              "Buy Limit @ Level",
+              "Sell Limit @ Level",
+              "Cumulative Buy (>= Price)",
+              "Cumulative Sell (<= Price)",
+              "Matched Volume",
+              "Remaining Imbalance"
+            ],
+            [
+              "$100.50",
+              "90",
+              "240",
+              "90",
+              "820",
+              "90",
+              "730"
+            ],
+            [
+              "$100.25",
+              "120",
+              "180",
+              "210",
+              "580",
+              "210",
+              "370"
+            ],
+            [
+              "$100.00 (Uncross)",
+              "200",
+              "160",
+              "410",
+              "400",
+              "400",
+              "10"
+            ],
+            [
+              "$99.75",
+              "220",
+              "140",
+              "630",
+              "240",
+              "240",
+              "390"
+            ],
+            [
+              "$99.50",
+              "260",
+              "100",
+              "890",
+              "100",
+              "100",
+              "790"
+            ]
           ]
         },
         {
@@ -341,11 +514,41 @@
         {
           "type": "table",
           "rows": [
-            ["Market / Asset Class", "Matching Architecture", "Public Depth Completeness", "Retail Data Feed Reality", "Primary Structural Limit"],
-            ["Regulated Futures (CME ES, NQ, GC)", "Single centralized CLOB per contract (CME Globex)", "Very High (unified MBO / MBP feed captures nearly all activity)", "Direct Level 2 / Level 3 MBO available via regulated futures brokers", "Icebergs hide reserves; cross-asset spreads still link prices externally"],
-            ["US Equities (Stocks / ETFs)", "Fragmented across 16+ lit exchanges plus 30+ dark pools / wholesalers", "Partial per venue (TotalView sees Nasdaq only)", "SIP Level 1 NBBO misses dark pools & off-exchange ATS", "Single-exchange Level 2 omits hidden midpoint and off-exchange prints"],
-            ["Crypto Perpetuals & Spot Exchanges", "Independent CLOB per exchange (Binance, Coinbase, Bybit, etc.)", "High per venue, fragmented globally", "Free API Level 2 / WebSocket depth common", "Wash-quote risks, cross-venue spreads, and liquidation cascades"],
-            ["Spot Forex / CFDs", "Over-the-Counter (OTC) decentralized dealer quotes & ECNs", "No single consolidated global book exists", "MT4/MT5 DOM displays only your broker's liquidity bridge", "Tick volume counts quote updates, not centralized traded contracts"]
+            [
+              "Market / Asset Class",
+              "Matching Architecture",
+              "Public Depth Completeness",
+              "Retail Data Feed Reality",
+              "Primary Structural Limit"
+            ],
+            [
+              "Regulated Futures (CME ES, NQ, GC)",
+              "Single centralized CLOB per contract (CME Globex)",
+              "Very High (unified MBO / MBP feed captures nearly all activity)",
+              "Direct Level 2 / Level 3 MBO available via regulated futures brokers",
+              "Icebergs hide reserves; cross-asset spreads still link prices externally"
+            ],
+            [
+              "US Equities (Stocks / ETFs)",
+              "Fragmented across 16+ lit exchanges plus 30+ dark pools / wholesalers",
+              "Partial per venue (TotalView sees Nasdaq only)",
+              "SIP Level 1 NBBO misses dark pools & off-exchange ATS",
+              "Single-exchange Level 2 omits hidden midpoint and off-exchange prints"
+            ],
+            [
+              "Crypto Perpetuals & Spot Exchanges",
+              "Independent CLOB per exchange (Binance, Coinbase, Bybit, etc.)",
+              "High per venue, fragmented globally",
+              "Free API Level 2 / WebSocket depth common",
+              "Wash-quote risks, cross-venue spreads, and liquidation cascades"
+            ],
+            [
+              "Spot Forex / CFDs",
+              "Over-the-Counter (OTC) decentralized dealer quotes & ECNs",
+              "No single consolidated global book exists",
+              "MT4/MT5 DOM displays only your broker's liquidity bridge",
+              "Tick volume counts quote updates, not centralized traded contracts"
+            ]
           ]
         }
       ]
@@ -392,7 +595,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Before risking capital or building conclusions around depth charts, build an observation habit around verifiable microstructure facts using a centralized futures or replay feed. Work through the interactive study checklist below during replay practice:"
+          "text": "Before risking capital or building conclusions around depth charts, build an observation habit on a centralized futures feed (such as CME NQ/ES) or bar-by-bar replay: (1) record the visible bid/ask size at the nearest swing high or low before price arrives, (2) watch whether resting limit size pulls (cancels) or absorbs aggressive market orders when price touches the level, (3) log the actual slippage between your planned stop price and the printed fill, and (4) compare DOM observations against standard candlestick closes so you never confuse uncommitted resting orders with guaranteed support or resistance."
         }
       ]
     },
@@ -404,27 +607,90 @@
         {
           "type": "table",
           "rows": [
-            ["Term", "Microstructure Definition"],
-            ["Central Limit Order Book (CLOB)", "An exchange's electronic ledger matching passive bids and asks strictly by price and priority rules."],
-            ["Bid / Best Bid", "A resting buy limit order; the Best Bid is the highest buy price currently open on the book."],
-            ["Ask (Offer) / Best Ask", "A resting sell limit order; the Best Ask is the lowest sell price currently open on the book."],
-            ["Bid-Ask Spread", "The tick distance between Best Ask and Best Bid representing immediate spread cost to cross the market."],
-            ["Mid-Price", "The simple arithmetic average of Best Bid and Best Ask: (BestBid + BestAsk) ÷ 2."],
-            ["Microprice", "A queue-weighted inside fair-value estimate tilting toward the thinner top-of-book side."],
-            ["Depth of Market (DOM)", "A vertical price ladder displaying resting bid and ask quantities across consecutive price ticks."],
-            ["Liquidity Maker", "A trader posting passive limit orders that remain resting on the book until matched."],
-            ["Liquidity Taker", "A trader submitting market or marketable limit orders that immediately consume resting depth."],
-            ["Market by Price (MBP / Level 2)", "An aggregated data feed showing total volume per price tier without separating individual tickets."],
-            ["Market by Order (MBO / Level 3)", "Full-resolution feed assigning an individual Order ID and queue rank to every visible order."],
-            ["FIFO (Price-Time Priority)", "Queue rule filling better prices first and earlier arrival timestamps first at equal prices."],
-            ["Pro-Rata Matching", "Queue rule splitting fills proportionally across resting orders based on posted quantity."],
-            ["Slippage", "The price gap between the initial screen quote (Best Bid/Ask) and the realized volume-weighted average fill."],
-            ["Order Book Imbalance (OBI)", "Top-of-book ratio (BidSize − AskSize) ÷ (BidSize + AskSize) measuring displayed quote skew."],
-            ["Iceberg (Reserve) Order", "A single large limit order showing only a small visible peak while hidden reserves reload upon fills."],
-            ["Absorption", "Repeated aggressive market executions absorbed by a stationary or reloading passive limit level."],
-            ["Time & Sales (Tape)", "Chronological log of completed transactions showing price, quantity, timestamp, and aggressor side."],
-            ["Call Auction (Uncrossing)", "Scheduled batch matching process clearing overlapping buy/sell interest at a maximum-volume single price."],
-            ["Spoofing", "Unlawfully submitting non-bona fide resting quotes with explicit intent to cancel before execution."]
+            [
+              "Term",
+              "Microstructure Definition"
+            ],
+            [
+              "Central Limit Order Book (CLOB)",
+              "An exchange's electronic ledger matching passive bids and asks strictly by price and priority rules."
+            ],
+            [
+              "Bid / Best Bid",
+              "A resting buy limit order; the Best Bid is the highest buy price currently open on the book."
+            ],
+            [
+              "Ask (Offer) / Best Ask",
+              "A resting sell limit order; the Best Ask is the lowest sell price currently open on the book."
+            ],
+            [
+              "Bid-Ask Spread",
+              "The tick distance between Best Ask and Best Bid representing immediate spread cost to cross the market."
+            ],
+            [
+              "Mid-Price",
+              "The simple arithmetic average of Best Bid and Best Ask: (BestBid + BestAsk) ÷ 2."
+            ],
+            [
+              "Microprice",
+              "A queue-weighted inside fair-value estimate tilting toward the thinner top-of-book side."
+            ],
+            [
+              "Depth of Market (DOM)",
+              "A vertical price ladder displaying resting bid and ask quantities across consecutive price ticks."
+            ],
+            [
+              "Liquidity Maker",
+              "A trader posting passive limit orders that remain resting on the book until matched."
+            ],
+            [
+              "Liquidity Taker",
+              "A trader submitting market or marketable limit orders that immediately consume resting depth."
+            ],
+            [
+              "Market by Price (MBP / Level 2)",
+              "An aggregated data feed showing total volume per price tier without separating individual tickets."
+            ],
+            [
+              "Market by Order (MBO / Level 3)",
+              "Full-resolution feed assigning an individual Order ID and queue rank to every visible order."
+            ],
+            [
+              "FIFO (Price-Time Priority)",
+              "Queue rule filling better prices first and earlier arrival timestamps first at equal prices."
+            ],
+            [
+              "Pro-Rata Matching",
+              "Queue rule splitting fills proportionally across resting orders based on posted quantity."
+            ],
+            [
+              "Slippage",
+              "The price gap between the initial screen quote (Best Bid/Ask) and the realized volume-weighted average fill."
+            ],
+            [
+              "Order Book Imbalance (OBI)",
+              "Top-of-book ratio (BidSize − AskSize) ÷ (BidSize + AskSize) measuring displayed quote skew."
+            ],
+            [
+              "Iceberg (Reserve) Order",
+              "A single large limit order showing only a small visible peak while hidden reserves reload upon fills."
+            ],
+            [
+              "Absorption",
+              "Repeated aggressive market executions absorbed by a stationary or reloading passive limit level."
+            ],
+            [
+              "Time & Sales (Tape)",
+              "Chronological log of completed transactions showing price, quantity, timestamp, and aggressor side."
+            ],
+            [
+              "Call Auction (Uncrossing)",
+              "Scheduled batch matching process clearing overlapping buy/sell interest at a maximum-volume single price."
+            ],
+            [
+              "Spoofing",
+              "Unlawfully submitting non-bona fide resting quotes with explicit intent to cancel before execution."
+            ]
           ]
         }
       ]

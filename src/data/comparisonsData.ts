@@ -374,4 +374,31 @@ const baseComparisons: ConceptComparison[] = [
   ...comparisonsBatch4,
 ];
 
-export const conceptComparisons: ConceptComparison[] = baseComparisons;
+const RETIRED_COMPARISON_IDS = new Set<string>([
+  // 10 redirected to equivalent /learn/ chapters
+  'bsl_vs_ssl',
+  'sweep_vs_liquidity_run',
+  'fpfvg_vs_regular_fvg',
+  'vi_vs_fvg_vs_void',
+  'enigma_vs_reaper_vs_reflection_fvg',
+  'internal_vs_external_structure',
+  'asia_vs_london_vs_ny_am',
+  'ndog_vs_nwog_vs_rth_gap',
+  'forex_vs_futures_vs_cfds',
+  'partials_vs_breakeven_vs_trailing',
+  // 10 retired (410 Gone)
+  'idm_vs_turtle_soup',
+  'judas_swing_vs_turtle_soup',
+  'breaker_vs_mitigation_vs_rejection',
+  'mmbm_vs_mmsm',
+  'obsidian_vs_bread_and_butter',
+  'intraday_macros_vs_killzones',
+  'quarterly_theory_vs_po3',
+  'std_dev_vs_dol',
+  'gold_vs_nq_es_vs_eurusd',
+  'scalping_vs_swing_position',
+]);
+
+export const conceptComparisons: ConceptComparison[] = baseComparisons.filter(
+  (c) => !RETIRED_COMPARISON_IDS.has(c.id),
+);

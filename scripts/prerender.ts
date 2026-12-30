@@ -685,25 +685,6 @@ const legalPages: RouteMeta[] = [
         </div>
       </section>
     `
-  },
-  {
-    url: 'https://learnsmc.xyz/adsense/',
-    outputPath: 'adsense/index.html',
-    title: 'Google AdSense Publisher Verification & ads.txt Record | LearnSMC',
-    description: 'Official Google AdSense publisher verification, ca-pub-6985025314302607 record, and ads.txt declaration for learnsmc.xyz.',
-    canonical: 'https://learnsmc.xyz/adsense/',
-    heading: 'Google AdSense Verification & ads.txt',
-    subheading: 'Transparent advertising credentials and authorized digital seller verification.',
-    badge: 'Publisher Verification',
-    bodyHtml: `
-      <section style="margin-bottom: 2rem;">
-        <h2 style="font-size: 1.4rem; color: #121c32; margin-bottom: 0.75rem;">Publisher Record</h2>
-        <div style="background: rgba(34,59,53,0.03); border: 1px solid rgba(34,59,53,0.08); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem;">
-          <div style="font-family: monospace; color: #23796d; margin-bottom: 0.5rem;">Publisher ID: ca-pub-6985025314302607</div>
-          <div style="font-family: monospace; color: #705692;">ads.txt Entry: google.com, pub-6985025314302607, DIRECT, f08c47fec0942fa0</div>
-        </div>
-      </section>
-    `
   }
 ];
 
@@ -743,87 +724,20 @@ const masoodHubPage: RouteMeta = {
   url: 'https://learnsmc.xyz/masood/',
   outputPath: 'masood/index.html',
   title: `Trader Abdullah Masood Academy — ${masoodLectureCount} Masterclasses | LearnSMC`,
-  description: `Study Trader Abdullah Masood complete ${masoodLectureCount}-lecture institutional curriculum on ICT and Smart Money Concepts with video timestamps and notes.`,
+  description: `Study Trader Abdullah Masood complete ${masoodLectureCount}-lecture institutional curriculum on ICT and Smart Money Concepts with video links and notes.`,
   canonical: 'https://learnsmc.xyz/masood/',
   heading: 'Trader Abdullah Masood Mentorship Academy',
-  subheading: `${masoodLectureCount} Masterclasses, Golden Rules, Algorithmic Bias Calculator, and Animated Explainers.`,
+  subheading: `${masoodLectureCount} video lectures across ${masoodPlaylistCount} YouTube series.`,
   badge: 'Masterclass Archive',
   bodyHtml: `
     <section style="margin-bottom: 2rem;">
       <h2 style="font-size: 1.4rem; color: #121c32; margin-bottom: 0.75rem;">Mentorship Curriculum</h2>
       <p style="line-height: 1.7; color: #435b50; margin-bottom: 1.5rem;">
-        Trader Abdullah Masood has distilled complex institutional algorithmic mechanics into crystal-clear, actionable rules.
         Browse all ${masoodPlaylistCount} playlist series covering Beginner Foundations, Gold Legacy, Core ICT Mentorship, Advanced Market Geometry, and Live Trade Breakdowns.
       </p>
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
-        <a href="/masood/animations/" style="background: rgba(34,59,53,0.04); border: 1px solid rgba(34,59,53,0.08); border-radius: 8px; padding: 1rem; text-decoration: none; color: inherit;">
-          <div style="color: #23796d; font-weight: bold; margin-bottom: 0.25rem;">Animated Explainers</div>
-          <p style="margin: 0; font-size: 0.8rem; color: #4f5d75;">Visual step-by-step animations of PO3, Fair Value Gap formation, and Liquidity Sweeps.</p>
-        </a>
-        <a href="/masood/bias-calculator/" style="background: rgba(34,59,53,0.04); border: 1px solid rgba(34,59,53,0.08); border-radius: 8px; padding: 1rem; text-decoration: none; color: inherit;">
-          <div style="color: #705692; font-weight: bold; margin-bottom: 0.25rem;">Daily Bias Calculator</div>
-          <p style="margin: 0; font-size: 0.8rem; color: #4f5d75;">Systematic 4-step framework to determine higher timeframe daily candle direction.</p>
-        </a>
-        <a href="/masood/golden-rules/" style="background: rgba(34,59,53,0.04); border: 1px solid rgba(34,59,53,0.08); border-radius: 8px; padding: 1rem; text-decoration: none; color: inherit;">
-          <div style="color: #b34e30; font-weight: bold; margin-bottom: 0.25rem;">Golden Execution Rules</div>
-          <p style="margin: 0; font-size: 0.8rem; color: #4f5d75;">Non-negotiable risk management principles and entry execution criteria.</p>
-        </a>
-      </div>
     </section>
   `
 };
-
-// 4. Masood Sub-Pages
-const masoodSubPages: RouteMeta[] = [
-  {
-    url: 'https://learnsmc.xyz/masood/animations/',
-    outputPath: 'masood/animations/index.html',
-    title: 'Animated SMC & ICT Explainers — Trader Abdullah Masood | LearnSMC',
-    description: 'Interactive visual animations of PO3, Fair Value Gap formation, Liquidity Sweeps, and Order Blocks from Abdullah Masood notes.',
-    canonical: 'https://learnsmc.xyz/masood/animations/',
-    heading: 'Animated SMC & ICT Market Mechanics',
-    subheading: 'Watch price action unfold step-by-step with interactive institutional diagrams.',
-    badge: 'Visual Animations',
-    bodyHtml: `
-      <p style="line-height: 1.7; color: #435b50;">
-        Visualize algorithmic market maker models with high-fidelity animated charts. Understand Accumulation, Manipulation, and Distribution (PO3), the mechanics of Judas Swings at 09:30 AM, and how Fair Value Gaps form during energetic institutional displacement.
-      </p>
-    `
-  },
-  {
-    url: 'https://learnsmc.xyz/masood/bias-calculator/',
-    outputPath: 'masood/bias-calculator/index.html',
-    title: 'Daily Bias Calculator — Trader Abdullah Masood | LearnSMC',
-    description: 'Systematic 4-step daily bias calculator for index futures and Forex based on HTF liquidity, discount/premium, and economic macros.',
-    canonical: 'https://learnsmc.xyz/masood/bias-calculator/',
-    heading: 'Algorithmic Daily Bias Calculator',
-    subheading: 'Determine high-probability daily expansion direction before the session opens.',
-    badge: 'Quantitative Decision Tool',
-    bodyHtml: `
-      <p style="line-height: 1.7; color: #435b50;">
-        Trading without directional bias is gambling. The Masood Daily Bias Calculator evaluates Higher Timeframe market structure, whether price is currently in Premium or Discount relative to the dealing range, and whether Buy-Side or Sell-Side liquidity was recently swept.
-      </p>
-    `
-  },
-  {
-    url: 'https://learnsmc.xyz/masood/golden-rules/',
-    outputPath: 'masood/golden-rules/index.html',
-    title: 'Golden Trading Rules — Trader Abdullah Masood | LearnSMC',
-    description: `Non-negotiable institutional execution and risk management rules distilled from ${masoodLectureCount} Abdullah Masood masterclasses.`,
-    canonical: 'https://learnsmc.xyz/masood/golden-rules/',
-    heading: 'The Golden Rules of Institutional Execution',
-    subheading: 'Essential risk parameters, psychological frameworks, and trade management rules.',
-    badge: 'Core Tenets',
-    bodyHtml: `
-      <ul style="padding-left: 1.5rem; line-height: 1.8; color: #435b50;">
-        <li><strong style="color: #121c32;">Rule 1:</strong> Never enter a trade during the 09:30 AM equities open without a pre-market higher timeframe draw on liquidity.</li>
-        <li><strong style="color: #121c32;">Rule 2:</strong> Invalidation occurs at the candle body close beyond the Consequent Encroachment (50%) of the Fair Value Gap.</li>
-        <li><strong style="color: #121c32;">Rule 3:</strong> Risk strictly 1% or less of total equity per idea. Capital preservation precedes capital accumulation.</li>
-        <li><strong style="color: #121c32;">Rule 4:</strong> Align multi-timeframe narrative from the Daily down to the 1-Minute chart before executing limit orders.</li>
-      </ul>
-    `
-  }
-];
 
 // 5. Workbench Tools Hub & Root Tools
 const workbenchTools: RouteMeta[] = [
@@ -1574,7 +1488,6 @@ allRoutes.push(homePage);
 allRoutes.push(...legalPages);
 allRoutes.push(curriculumHubPage);
 allRoutes.push(masoodHubPage);
-allRoutes.push(...masoodSubPages);
 allRoutes.push(...workbenchTools);
 allRoutes.push(...masterclassCategoryRoutes);
 allRoutes.push(...masterclassModuleRoutes);
@@ -1583,7 +1496,6 @@ allRoutes.push(...compareSubRoutes);
 allRoutes.push(profileRoadmapRoute);
 allRoutes.push(profileExamsRootRoute);
 allRoutes.push(...profileExamDetailRoutes);
-allRoutes.push(...glossaryCategoryRoutes);
 allRoutes.push(...glossaryConceptRoutes);
 
 // 6. Process All Published Chapters at Canonical /learn/:slug/
@@ -1653,54 +1565,6 @@ for (const ch of textbookChapters) {
   };
 
   allRoutes.push(chapterRoute);
-}
-
-// 7. Process Masood Lectures at /masood/lectures/:id/
-const allMasoodLectures = masoodPlaylistsData.flatMap(p => p.lectures);
-for (const lec of allMasoodLectures) {
-  const lectureRoute: RouteMeta = {
-    url: `https://learnsmc.xyz/masood/lectures/${lec.id}/`,
-    outputPath: `masood/lectures/${lec.id}/index.html`,
-    title: `${lec.title} — Trader Abdullah Masood | LearnSMC`,
-    description: `${lec.shortSummary} Comprehensive video analysis, checklists, and institutional trading rules by Trader Abdullah Masood.`,
-    canonical: `https://learnsmc.xyz/masood/lectures/${lec.id}/`,
-    heading: `${lec.title}`,
-    subheading: `Lecture ${lec.lectureNumber} · Trader Abdullah Masood Curriculum`,
-    badge: `Lecture ${lec.lectureNumber} · ${lec.playlistType.toUpperCase()}`,
-    bodyHtml: `
-      <section style="margin-bottom: 2rem;">
-        <h2 style="font-size: 1.35rem; color: #121c32; margin-bottom: 0.75rem;">Executive Summary</h2>
-        <p style="color: #435b50; line-height: 1.7; margin-bottom: 1.5rem;">${escapeHtml(lec.shortSummary)}</p>
-
-        <h3 style="font-size: 1.15rem; color: #121c32; margin-bottom: 0.5rem;">Core Institutional Rules</h3>
-        <ul style="padding-left: 1.5rem; margin-bottom: 1.5rem; line-height: 1.8; color: #435b50;">
-          ${lec.coreRules.map(r => `<li>${escapeHtml(r)}</li>`).join('')}
-        </ul>
-
-        <h3 style="font-size: 1.15rem; color: #121c32; margin-bottom: 0.5rem;">Key Takeaways</h3>
-        <ul style="padding-left: 1.5rem; margin-bottom: 1.5rem; line-height: 1.8; color: #435b50;">
-          ${lec.keyTakeaways.map(t => `<li>${escapeHtml(t)}</li>`).join('')}
-        </ul>
-
-        ${lec.tradingChecklist ? `
-          <h3 style="font-size: 1.15rem; color: #121c32; margin-bottom: 0.5rem;">Pre-Flight Execution Checklist</h3>
-          <ul style="padding-left: 1.5rem; margin-bottom: 1.5rem; line-height: 1.8; color: #435b50;">
-            ${lec.tradingChecklist.map(c => `<li>${escapeHtml(c)}</li>`).join('')}
-          </ul>
-        ` : ''}
-
-        ${lec.youtubeId ? `
-          <div style="margin-top: 1.5rem;">
-            <a href="https://www.youtube.com/watch?v=${lec.youtubeId}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.25rem; background: #E11D48; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 0.85rem;">
-              Watch Lecture on YouTube &rarr;
-            </a>
-          </div>
-        ` : ''}
-      </section>
-    `
-  };
-
-  allRoutes.push(lectureRoute);
 }
 
 // 8. Generate 404 Not Found Page (Noindex)
@@ -1992,6 +1856,36 @@ for (const [from, to] of Object.entries(canonicalAliases)) {
 }
 for (const [from, to] of Object.entries(GLOSSARY_SUBCONCEPT_REDIRECTS)) {
   redirectsLines.push(`${from} ${to} 301`, `${from.slice(0, -1)} ${to} 301`);
+}
+redirectsLines.push('');
+redirectsLines.push('# Consolidated Glossary category hubs -> /tools/glossary/');
+for (const cat of GLOSSARY_CATEGORIES) {
+  redirectsLines.push(`/tools/glossary/${cat.slug} /tools/glossary/ 301`);
+  redirectsLines.push(`/tools/glossary/${cat.slug}/ /tools/glossary/ 301`);
+}
+redirectsLines.push('');
+redirectsLines.push('# Consolidated Masood playlist directories -> /masood/');
+for (const pl of masoodPlaylistsData) {
+  redirectsLines.push(`/masood/playlists/${pl.id} /masood/ 301`);
+  redirectsLines.push(`/masood/playlists/${pl.id}/ /masood/ 301`);
+}
+redirectsLines.push('');
+redirectsLines.push('# Consolidated Compare pages with 1:1 equivalent chapters');
+const compare301Targets: Array<[string, string]> = [
+  ['bsl-vs-ssl', '/learn/buyside-sellside-liquidity/'],
+  ['sweep-vs-liquidity-run', '/learn/liquidity-engineering-and-liquidity-runs/'],
+  ['fpfvg-vs-regular-fvg', '/learn/the-1st-presented-fvg-the-0931-rule/'],
+  ['vi-vs-fvg-vs-void', '/learn/volume-imbalance-liquidity-void/'],
+  ['enigma-vs-reaper-vs-reflection-fvg', '/learn/ict-2026-enigma-reaper-reflection-fvg/'],
+  ['internal-vs-external-structure', '/learn/internal-vs-external-structure/'],
+  ['asia-vs-london-vs-ny-am', '/learn/kill-zones-explained/'],
+  ['ndog-vs-nwog-vs-rth-gap', '/learn/opening-gap-matrices-ndog-nwog-csod/'],
+  ['forex-vs-futures-vs-cfds', '/learn/forex-futures-cfd-chart-differences/'],
+  ['partials-vs-breakeven-vs-trailing', '/learn/trade-management/'],
+];
+for (const [slug, target] of compare301Targets) {
+  redirectsLines.push(`/tools/compare/${slug} ${target} 301`);
+  redirectsLines.push(`/tools/compare/${slug}/ ${target} 301`);
 }
 // Cloudflare deduplicates by source path, not by the full formatted line.
 const redirectTargets = new Map<string, string>();

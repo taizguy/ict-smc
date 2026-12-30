@@ -60,7 +60,6 @@ const routeTitles: Record<string, string> = {
   '/terms/': 'Terms of Service & Acceptable Use',
   '/privacy/': 'Privacy & Cookie Policy',
   '/disclaimer/': 'Trading Risk & Hypothetical Results Disclaimer',
-  '/adsense/': 'Advertising Information & ads.txt',
   '/curriculum/': 'Free ICT & Smart Money Concepts Curriculum',
   '/masood/': 'Abdullah Masood ICT Lectures & Study Notes',
   '/articles/': 'Trading Articles: Psychology, Risk & ICT',

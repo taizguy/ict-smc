@@ -144,15 +144,8 @@ for (const ch of textbookChapters.filter(c=>c.status==='published')) {
 }
 assert(missingSitemapChapters === 0, `All ${textbookChapters.filter(c=>c.status==='published').length} published chapters present in sitemap with canonical trailing slashes`);
 
-// Verify all glossary categories, concepts, and deep sub-concepts are present in sitemap.xml
+// Verify all primary glossary concepts are present in sitemap.xml (category hubs are 301-redirected)
 let missingGlossaryEntries = 0;
-for (const cat of GLOSSARY_CATEGORIES) {
-  const expectedLoc = `<loc>https://learnsmc.xyz/tools/glossary/${cat.slug}/</loc>`;
-  if (!sitemapContent.includes(expectedLoc)) {
-    missingGlossaryEntries++;
-    console.error(`Missing category from sitemap.xml: ${expectedLoc}`);
-  }
-}
 for (const concept of ictConcepts) {
   const mapping = CONCEPT_SLUG_MAP[concept.id];
   const catSlug = mapping?.categorySlug || 'foundations';
@@ -163,7 +156,7 @@ for (const concept of ictConcepts) {
     console.error(`Missing concept from sitemap.xml: ${expectedLoc}`);
   }
 }
-assert(missingGlossaryEntries === 0, `All glossary categories and primary concepts present in sitemap.xml`);
+assert(missingGlossaryEntries === 0, `All primary glossary concepts present in sitemap.xml`);
 let leakedSubConcepts = 0;
 for (const subPath of Object.keys(GLOSSARY_SUBCONCEPT_REDIRECTS)) {
   if (sitemapContent.includes(`<loc>https://learnsmc.xyz${subPath}</loc>`) || sitemapContent.includes(`<loc>https://learnsmc.xyz/ur${subPath}</loc>`)) {
@@ -258,17 +251,11 @@ auditHtmlFile('disclaimer/index.html', 'https://learnsmc.xyz/disclaimer/');
 auditHtmlFile('privacy/index.html', 'https://learnsmc.xyz/privacy/');
 auditHtmlFile('terms/index.html', 'https://learnsmc.xyz/terms/');
 auditHtmlFile('contact/index.html', 'https://learnsmc.xyz/contact/');
-auditHtmlFile('adsense/index.html', 'https://learnsmc.xyz/adsense/');
 
 // Audit Glossary & Workbench Hubs
 auditHtmlFile('tools/glossary/index.html', 'https://learnsmc.xyz/tools/glossary/');
 auditHtmlFile('tools/concepts/index.html', 'https://learnsmc.xyz/tools/glossary/', true);
 auditHtmlFile('workbench/index.html', 'https://learnsmc.xyz/tools/', true);
-
-// Audit all 7 glossary categories
-for (const cat of GLOSSARY_CATEGORIES) {
-  auditHtmlFile(`tools/glossary/${cat.slug}/index.html`, `https://learnsmc.xyz/tools/glossary/${cat.slug}/`);
-}
 
 // Audit all 41 concepts
 for (const concept of ictConcepts) {
@@ -370,7 +357,7 @@ assert(homeContent.includes('Learn to read the chart.') && homeContent.includes(
 assert(homeContent.includes('Concepts you can see move') && homeContent.includes('Questions people ask first'), 'Homepage includes crawlable concept explanations and FAQ');
 
 // 2. Verify non-chapter hub & legal pages do NOT leak Chapter 1
-const standaloneHubsToCheck = ['masood/index.html', 'tools/index.html', 'about/index.html', 'privacy/index.html', 'terms/index.html', 'disclaimer/index.html', 'contact/index.html', 'adsense/index.html'];
+const standaloneHubsToCheck = ['masood/index.html', 'tools/index.html', 'about/index.html', 'privacy/index.html', 'terms/index.html', 'disclaimer/index.html', 'contact/index.html'];
 let hubBleedCount = 0;
 for (const hub of standaloneHubsToCheck) {
   const hubContent = fs.readFileSync(path.resolve(distDir, hub), 'utf-8');

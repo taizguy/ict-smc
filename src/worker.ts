@@ -457,6 +457,37 @@ export default {
     }
     const locale = URDU_PUBLISHED ? localeFromPath(url.pathname) : 'en';
     const routePath = locale === 'ur' ? withoutLocale(url.pathname) : url.pathname;
+    const GONE_EXACT_PATHS = new Set<string>([
+      '/adsense/',
+      '/masood/animations/',
+      '/masood/bias-calculator/',
+      '/masood/bias_calc/',
+      '/masood/golden-rules/',
+      '/masood/rules/',
+      '/tools/compare/idm-vs-turtle-soup/',
+      '/tools/compare/judas-swing-vs-turtle-soup/',
+      '/tools/compare/breaker-vs-mitigation-vs-rejection/',
+      '/tools/compare/mmbm-vs-mmsm/',
+      '/tools/compare/obsidian-vs-bread-and-butter/',
+      '/tools/compare/intraday-macros-vs-killzones/',
+      '/tools/compare/quarterly-theory-vs-po3/',
+      '/tools/compare/std-dev-vs-dol/',
+      '/tools/compare/gold-vs-nq-es-vs-eurusd/',
+      '/tools/compare/scalping-vs-swing-position/',
+    ]);
+    if (GONE_EXACT_PATHS.has(routePath) || routePath.startsWith('/masood/lectures/')) {
+      if (needsHostRedirect) return Response.redirect(url.href, 301);
+      const headers = new Headers({
+        'Content-Type': 'text/html; charset=utf-8',
+        'X-Robots-Tag': 'noindex',
+        'Content-Language': locale,
+      });
+      applySecurityHeaders(headers, true);
+      const body = request.method === 'HEAD'
+        ? null
+        : `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>410 Gone | LearnSMC</title></head><body><h1>410 Gone</h1><p>This page has been permanently removed. <a href="${localizedHref('/', locale)}">Return to LearnSMC</a>.</p></body></html>`;
+      return new Response(body, { status: 410, headers });
+    }
     const exactAliases: Record<string, string> = {
       '/learn/': '/curriculum/',
       '/chapter/': '/curriculum/',
@@ -469,9 +500,32 @@ export default {
       '/tools/ict-suite/': '/tools/delivery-suite/',
       '/tools/delivery-suite/learning-path/': '/curriculum/',
       '/tools/simulator/': '/tools/backtest/',
-      '/masood/lectures/': '/masood/',
-      '/masood/bias_calc/': '/masood/bias-calculator/',
-      '/masood/rules/': '/masood/golden-rules/',
+      // Consolidated Glossary category hubs -> /tools/glossary/
+      '/tools/glossary/foundations/': '/tools/glossary/',
+      '/tools/glossary/liquidity/': '/tools/glossary/',
+      '/tools/glossary/structure/': '/tools/glossary/',
+      '/tools/glossary/imbalances/': '/tools/glossary/',
+      '/tools/glossary/order-blocks/': '/tools/glossary/',
+      '/tools/glossary/time-and-sessions/': '/tools/glossary/',
+      '/tools/glossary/trade-models/': '/tools/glossary/',
+      // Consolidated Masood playlist directories -> /masood/
+      '/masood/playlists/advanced/': '/masood/',
+      '/masood/playlists/beginners/': '/masood/',
+      '/masood/playlists/daily_bias/': '/masood/',
+      '/masood/playlists/godfather/': '/masood/',
+      '/masood/playlists/psychology/': '/masood/',
+      '/masood/playlists/syndicate/': '/masood/',
+      // Consolidated Compare pages -> 1:1 equivalent chapters
+      '/tools/compare/bsl-vs-ssl/': '/learn/buyside-sellside-liquidity/',
+      '/tools/compare/sweep-vs-liquidity-run/': '/learn/liquidity-engineering-and-liquidity-runs/',
+      '/tools/compare/fpfvg-vs-regular-fvg/': '/learn/the-1st-presented-fvg-the-0931-rule/',
+      '/tools/compare/vi-vs-fvg-vs-void/': '/learn/volume-imbalance-liquidity-void/',
+      '/tools/compare/enigma-vs-reaper-vs-reflection-fvg/': '/learn/ict-2026-enigma-reaper-reflection-fvg/',
+      '/tools/compare/internal-vs-external-structure/': '/learn/internal-vs-external-structure/',
+      '/tools/compare/asia-vs-london-vs-ny-am/': '/learn/kill-zones-explained/',
+      '/tools/compare/ndog-vs-nwog-vs-rth-gap/': '/learn/opening-gap-matrices-ndog-nwog-csod/',
+      '/tools/compare/forex-vs-futures-vs-cfds/': '/learn/forex-futures-cfd-chart-differences/',
+      '/tools/compare/partials-vs-breakeven-vs-trailing/': '/learn/trade-management/',
       ...GLOSSARY_SUBCONCEPT_REDIRECTS,
     };
     const prefixAliases: Array<[string, string]> = [

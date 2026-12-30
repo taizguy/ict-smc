@@ -384,7 +384,7 @@ export const App: React.FC = () => {
       }
 
       // 6. Standalone Legal & Policy Pages
-      const legalPaths: LegalTabType[] = ['disclaimer', 'privacy', 'terms', 'about', 'contact', 'adsense'];
+      const legalPaths: LegalTabType[] = ['disclaimer', 'privacy', 'terms', 'about', 'contact'];
       for (const lp of legalPaths) {
         if (path === `/${lp}/` || tabParam === lp) {
           setActiveTab(lp);
@@ -443,7 +443,7 @@ export const App: React.FC = () => {
     else if (tab === 'articles') targetPath = '/articles/';
     else if (tab === 'masood') targetPath = '/masood/';
     else if (tab === 'tools') targetPath = '/tools/';
-    else if (['disclaimer', 'privacy', 'terms', 'about', 'contact', 'adsense'].includes(tab)) targetPath = `/${tab}/`;
+    else if (['disclaimer', 'privacy', 'terms', 'about', 'contact'].includes(tab)) targetPath = `/${tab}/`;
     if (openDocument(targetPath)) return;
     setActiveTab(tab);
     if (tab === 'tools') setInitialTool('overview');
@@ -618,7 +618,7 @@ export const App: React.FC = () => {
         )}
 
         {/* PILLAR 4: STANDALONE CRAWLABLE LEGAL & POLICY PAGES */}
-        {!isShowingWelcome && ['disclaimer', 'privacy', 'terms', 'about', 'contact', 'adsense'].includes(activeTab) && (
+        {!isShowingWelcome && ['disclaimer', 'privacy', 'terms', 'about', 'contact'].includes(activeTab) && (
           <Suspense fallback={<ViewLoadingFallback />}>
             <LegalPageView
               currentTab={activeTab as LegalTabType}

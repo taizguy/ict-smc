@@ -325,7 +325,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Three behavioral traps derail target selection even when a trader reads structure well: moving the goalpost mid-trade, ignoring a nearby IRL barrier, and targeting against HTF displacement."
+          "text": "Three behavioral traps derail target selection even when a trader reads structure well: (1) moving the goalpost mid-trade—canceling a planned exit at an obvious opposing pool to chase a distant target without fresh displacement, (2) ignoring a nearby Internal Range Liquidity (IRL) Fair Value Gap or Order Block that can stall price before it ever reaches External Liquidity, and (3) targeting a pool that runs directly against the dominant Daily or 4-Hour displacement direction."
         }
       ]
     },
@@ -336,7 +336,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Smart target management pairs partial profit-taking at the first Internal Range Liquidity barrier (or 1:2 R:R) with a trailing structural stop behind newly formed 15M/1H swings for the final runner toward External Range Liquidity."
+          "text": "Structured target management pairs partial profit-taking at the first Internal Range Liquidity barrier (or 1:2 R:R) with a disciplined stop rule: leave the initial stop at structural invalidation until price breaks an internal swing in your favor, then trail behind newly formed 15M or 1H higher lows/lower highs for the remaining runner toward External Range Liquidity. Never move to Break-Even prematurely after a minor 5-tick bounce."
         }
       ]
     },

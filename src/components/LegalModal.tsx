@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { useModalScrollLock } from '../hooks/useSmoothScroll';
 
-export type LegalModalTab = 'disclaimer' | 'privacy' | 'terms' | 'about' | 'adsense';
+export type LegalModalTab = 'disclaimer' | 'privacy' | 'terms' | 'about';
 
 interface LegalModalProps {
   isOpen: boolean;
@@ -27,7 +27,6 @@ export const LegalModal: React.FC<LegalModalProps> = ({
   initialTab = 'disclaimer'
 }) => {
   const [activeTab, setActiveTab] = useState<LegalModalTab>(initialTab);
-  const [copiedAdsTxt, setCopiedAdsTxt] = useState(false);
 
   useModalScrollLock(isOpen);
 
@@ -50,12 +49,6 @@ export const LegalModal: React.FC<LegalModalProps> = ({
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
-
-  const handleCopyAdsTxt = () => {
-    navigator.clipboard.writeText('google.com, pub-6985025314302607, DIRECT, f08c47fec0942fa0');
-    setCopiedAdsTxt(true);
-    setTimeout(() => setCopiedAdsTxt(false), 2500);
-  };
 
   return (
     <div 
@@ -154,19 +147,6 @@ export const LegalModal: React.FC<LegalModalProps> = ({
           >
             <Mail className="w-3.5 h-3.5" />
             <span>About &amp; Contact</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('adsense')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-sans tabular-nums transition-[color,background-color,border-color,box-shadow,opacity,transform] shrink-0 ml-auto ${
-              activeTab === 'adsense'
-                ? 'bg-teal/20 text-teal border border-teal/40'
-                : 'text-ink-muted hover:text-teal hover:bg-ink/[0.04]'
-            }`}
-          >
-            <span className="w-2 h-2 rounded-full bg-teal animate-pulse" />
-            <span>ads.txt Status</span>
           </button>
         </div>
 
@@ -345,71 +325,6 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 <p>
                   All curriculum lessons are rigorously structured to explain institutional order flow without sensationalized claims of guaranteed profits or get-rich-quick promises. We emphasize strict risk management, drawdown preservation, and statistical backtesting.
                 </p>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 5: ADSENSE & ADS.TXT */}
-          {activeTab === 'adsense' && (
-            <div className="space-y-6">
-              <div className="border-b border-ink/[0.08] pb-4">
-                <span className="text-[0.8125rem] font-sans tabular-nums text-teal uppercase tracking-wider">Monetization Infrastructure</span>
-                <h3 className="text-base sm:text-lg font-bold text-ink mt-1">Google AdSense Integration &amp; ads.txt</h3>
-                <p className="text-xs text-ink-muted mt-1">Ready for publisher verification</p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-teal/10 border border-teal/30 flex items-start gap-3.5">
-                <CheckCircle2 className="w-5 h-5 text-teal shrink-0 mt-0.5" />
-                <div className="space-y-1">
-                  <h4 className="text-sm font-bold text-ink">ads.txt File Active on learnsmc.xyz</h4>
-                  <p className="text-xs text-ink-secondary">
-                    Your domain now hosts the mandatory Authorized Digital Sellers file at{' '}
-                    <a 
-                      href="https://learnsmc.xyz/ads.txt" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="text-teal underline inline-flex items-center gap-1 font-sans tabular-nums"
-                    >
-                      https://learnsmc.xyz/ads.txt <ExternalLink className="w-3 h-3" />
-                    </a>
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-sans tabular-nums text-ink-muted uppercase">Current ads.txt Content:</span>
-                  <button
-                    type="button"
-                    onClick={handleCopyAdsTxt}
-                    className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-ink/[0.06] hover:bg-ink/[0.12] text-xs font-sans tabular-nums text-teal transition-colors"
-                  >
-                    {copiedAdsTxt ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                    <span>{copiedAdsTxt ? 'Copied!' : 'Copy Line'}</span>
-                  </button>
-                </div>
-
-                <pre className="p-4 rounded-xl bg-surface-muted border border-ink/[0.1] text-xs font-sans tabular-nums text-teal overflow-x-auto select-all">
-                  google.com, pub-6985025314302607, DIRECT, f08c47fec0942fa0
-                </pre>
-              </div>
-
-              <div className="space-y-3 pt-2">
-                <h4 className="font-semibold text-ink text-sm">How to finalize Google AdSense approval:</h4>
-                <ol className="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-ink-secondary">
-                  <li>
-                    Log in to your <strong>Google AdSense</strong> console at <a href="https://adsense.google.com" target="_blank" rel="noopener noreferrer" className="text-teal underline">adsense.google.com</a>.
-                  </li>
-                  <li>
-                    Click <strong>Sites &gt; Add Site</strong>, and enter <code className="text-ink font-sans tabular-nums bg-ink/[0.08] px-1.5 py-0.5 rounded">learnsmc.xyz</code>.
-                  </li>
-                  <li>
-                    Copy your assigned <strong>Publisher ID</strong> (e.g. <code className="text-ink font-sans tabular-nums bg-ink/[0.08] px-1 py-0.5 rounded">pub-1234567890123456</code>).
-                  </li>
-                  <li>
-                    Tell me your Publisher ID, and I will instantly replace the placeholder in your <code className="text-ink font-sans tabular-nums bg-ink/[0.08] px-1 py-0.5 rounded">ads.txt</code> and <code className="text-ink font-sans tabular-nums bg-ink/[0.08] px-1 py-0.5 rounded">index.html</code> verification code!
-                  </li>
-                </ol>
               </div>
             </div>
           )}

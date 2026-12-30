@@ -18,6 +18,8 @@ export function GlossaryHubView({ pathname }: { pathname: string }) {
   const path = withoutLocale(pathname);
   const state = resolveGlossaryUrl(path);
   const category = state.categoryInfo?.id || 'all';
+  const [selectedCategory, setSelectedCategory] = useState(category);
+  useEffect(() => setSelectedCategory(category), [category]);
 
   const [query, setQuery] = useState(() =>
     typeof window !== 'undefined' ? new URLSearchParams(location.search).get('q') || '' : ''
@@ -143,7 +145,7 @@ export function GlossaryHubView({ pathname }: { pathname: string }) {
 
   const visible = ictConcepts.filter(
     (c) =>
-      (category === 'all' || c.category === category) &&
+      (selectedCategory === 'all' || c.category === selectedCategory) &&
       `${t(c.name)} ${glossaryReviewFor(c.id).display.join(' ')} ${glossaryReviewFor(c.id).definition.join(' ')}`
         .toLowerCase()
         .includes(debounced.toLowerCase())
@@ -152,7 +154,8 @@ export function GlossaryHubView({ pathname }: { pathname: string }) {
   return (
     <GlossaryCatalogue
       path={path}
-      category={category}
+      category={selectedCategory}
+      onSelectCategory={setSelectedCategory}
       heading={t(meta.h1)}
       query={query}
       setQuery={setQuery}

@@ -33,10 +33,30 @@
         {
           "type": "table",
           "rows": [
-            ["Dimension", "Liquidity Sweep (Mechanical Lens)", "Stop Hunt (Intent Lens)", "What OHLC Actually Proves"],
-            ["Core Meaning", "Price pierces a reference extreme and absorbs resting flow", "Claim that large players deliberately pushed price to trigger stops", "Only that price traded past the level and returned"],
-            ["Order-Book Driver", "Clustered stop-losses convert to market orders on trigger", "Assumed predatory targeting by dealers or funds", "Market-order cascades and thin depth explain fast spikes"],
-            ["Chart Footprint", "Wick excursion beyond high/low + close back inside", "Long spike through obvious support/resistance", "Exact tick excursion and close location are 100% observable"]
+            [
+              "Dimension",
+              "Liquidity Sweep (Mechanical Lens)",
+              "Stop Hunt (Intent Lens)",
+              "What OHLC Actually Proves"
+            ],
+            [
+              "Core Meaning",
+              "Price pierces a reference extreme and absorbs resting flow",
+              "Claim that large players deliberately pushed price to trigger stops",
+              "Only that price traded past the level and returned"
+            ],
+            [
+              "Order-Book Driver",
+              "Clustered stop-losses convert to market orders on trigger",
+              "Assumed predatory targeting by dealers or funds",
+              "Market-order cascades and thin depth explain fast spikes"
+            ],
+            [
+              "Chart Footprint",
+              "Wick excursion beyond high/low + close back inside",
+              "Long spike through obvious support/resistance",
+              "Exact tick excursion and close location are 100% observable"
+            ]
           ]
         }
       ]
@@ -125,7 +145,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Avoid blaming stop hunts for poor risk placement right on obvious EQH/EQL, confusing normal trend breakouts with failed sweeps, or risking tight stops during high-impact news releases."
+          "text": "Three common mistakes distort how traders interpret sweeps: (1) placing protective stops directly on obvious Equal Highs or Equal Lows and blaming \"stop hunts\" for predictable liquidity fills, (2) fading every wick above a prior high during a strong higher-timeframe trend without waiting for a candle-body reclaim and Market Structure Shift, and (3) risking tight stops right before high-impact CPI, NFP, or FOMC releases where widening spreads and rapid slippage trigger both sides of the range."
         }
       ]
     },

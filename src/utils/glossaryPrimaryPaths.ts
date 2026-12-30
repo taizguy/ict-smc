@@ -1,13 +1,6 @@
 /** Lightweight startup allowlist; verified against the glossary catalogue at build time. */
 export const glossaryPrimaryPaths=new Set([
   "/tools/glossary/",
-  "/tools/glossary/foundations/",
-  "/tools/glossary/liquidity/",
-  "/tools/glossary/structure/",
-  "/tools/glossary/imbalances/",
-  "/tools/glossary/order-blocks/",
-  "/tools/glossary/time-and-sessions/",
-  "/tools/glossary/trade-models/",
   "/tools/glossary/foundations/order-book-market-liquidity/",
   "/tools/glossary/liquidity/buy-side-liquidity/",
   "/tools/glossary/liquidity/sell-side-liquidity/",

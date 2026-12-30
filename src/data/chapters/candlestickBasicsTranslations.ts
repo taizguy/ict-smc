@@ -194,4 +194,11 @@ export const candlestickBasicsTranslations: Record<string, string> = {
   '5 Daily': '5 ڈیلی',
   '1D Doji': '1D ڈوجی',
   '00:00 Open': '00:00 اوپن',
+
+  "Step-by-step walkthrough: how to read and mark a daily candle without hindsight:": "مرحلہ وار طریقہ: بغیر بعد کے علم کے یومیہ کینڈل کیسے پڑھیں اور نشان زد کریں:",
+  "Step 1 — Mark the 00:00 America/New_York open: place a horizontal ray at the Daily Open price before London or NY AM begins so you can see whether price is trading at a discount below open or a premium above open.": "مرحلہ 1 — 00:00 نیویارک اوپن نشان زد کریں: لندن یا نیویارک صبح کے سیشن سے پہلے یومیہ اوپن قیمت پر ایک افقی لکیر لگائیں تاکہ واضح ہو کہ قیمت اوپن سے نیچے ڈسکاؤنٹ میں ہے یا اوپر پریمیم میں۔",
+  "Step 2 — Wait for the first liquidity raid (wick formation): observe whether London or early NY sweeps a prior day high/low and leaves an upper or lower wick while bodies hold inside the prior range.": "مرحلہ 2 — پہلے لیکویڈیٹی ریڈ (وِک کی تشکیل) کا انتظار کریں: دیکھیں کہ آیا لندن یا ابتدائی نیویارک سیشن پچھلے دن کے ہائی یا لو کو سویپ کر کے وِک بناتا ہے جبکہ کینڈل باڈیز رینج کے اندر بند رہتی ہیں۔",
+  "Step 3 — Measure body commitment vs. wick proportion: compare the Open-to-Close body against the full High-to-Low range; a dominant body closing near its extreme signals directional acceptance, whereas a long wick closing back inside signals rejection.": "مرحلہ 3 — باڈی کے عزم اور وِک کے تناسب کی پیمائش کریں: اوپن سے کلوز تک باڈی کا ہائی سے لو تک پوری رینج سے موازنہ کریں؛ انتہا کے قریب بند ہونے والی بڑی باڈی سمتی قبولیت جبکہ لمبی وِک ردعمل ظاہر کرتی ہے۔",
+  "Step 4 — Unpack the candle on the 15M/1H chart: drop down to verify whether the Daily wick corresponds to an intraday Accumulation-Manipulation sweep and Market Structure Shift.": "مرحلہ 4 — 15M/1H چارٹ پر کینڈل کی اندرونی ساخت دیکھیں: چھوٹے ٹائم فریم پر جا کر تصدیق کریں کہ آیا یومیہ وِک انٹرا ڈے سویپ اور مارکیٹ اسٹرکچر شفٹ سے مطابقت رکھتی ہے۔",
+  "Step 5 — Record the completed close only after 17:00 ET settlement: never label a candle as a reversal pin or displacement bar before its closing timestamp finalizes.": "مرحلہ 5 — 17:00 ET اختتام کے بعد ہی کینڈل کو حتمی قرار دیں: کینڈل کا وقت مکمل ہونے سے پہلے اسے ریورسل یا ڈسپلیسمنٹ بار قرار نہ دیں۔",
 };

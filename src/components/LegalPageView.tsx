@@ -22,7 +22,7 @@ import {
   UserCheck
 } from 'lucide-react';
 
-export type LegalTabType = 'disclaimer' | 'privacy' | 'terms' | 'about' | 'contact' | 'adsense';
+export type LegalTabType = 'disclaimer' | 'privacy' | 'terms' | 'about' | 'contact';
 
 interface LegalPageViewProps {
   currentTab: LegalTabType;
@@ -89,8 +89,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
     { id: 'privacy', label: 'Privacy Policy & Cookies', icon: <Lock className="w-4 h-4 text-teal" /> },
     { id: 'terms', label: 'Terms of Service', icon: <FileText className="w-4 h-4 text-violet" /> },
     { id: 'about', label: 'About LearnSMC', icon: <Building className="w-4 h-4 text-ink" /> },
-    { id: 'contact', label: 'Contact & Support', icon: <Mail className="w-4 h-4 text-teal" /> },
-    { id: 'adsense', label: 'AdSense & ads.txt', icon: <CheckCircle2 className="w-4 h-4 text-positive" /> }
+    { id: 'contact', label: 'Contact & Support', icon: <Mail className="w-4 h-4 text-teal" /> }
   ];
 
   return (
@@ -354,12 +353,15 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
             </address>
             <h3 className="text-xl font-semibold">How to use this project</h3>
             {ABOUT_GUIDANCE.map(text => <p key={text}>{text}</p>)}
-            <h3 className="text-xl font-semibold">Source attribution</h3>
-            <p>Videos attributed to Trader Abdullah Masood link to their original YouTube sources. Written study notes are independently published and are not claimed to be reviewed or endorsed by the source educator.</p>
+            <h3 className="text-xl font-semibold">Source separation and attribution</h3>
+            <p>Lessons separate third-party ICT/SMC terminology and linked videos from LearnSMC’s own written explanations. Videos attributed to Trader Abdullah Masood link directly to their original YouTube sources, and original video authors retain credit; written study notes are independently published and are not claimed to be reviewed or endorsed by the source educators.</p>
+            <h3 className="text-xl font-semibold">Market data vs. synthetic examples</h3>
+            <p>Chart Lab’s 24 interactive drills and Backtest Lab run on continuous multi-year historical NQ=F (Nasdaq-100 futures) session data, and the 2025 Mentorship replays use historical replay snapshots. By contrast, glossary schematics, chapter SVG diagrams, focused Chart Lab edge-case boards, ICT Delivery Suite arithmetic examples, and written article scenarios use authored synthetic or fictional price series and are labeled as such.</p>
+            <h3 className="text-xl font-semibold">Arithmetic and invalidation transparency</h3>
+            <p>Study calculators and example setups display their inputs, arithmetic formulas (such as signed R-multiple, net expectancy, and range-midpoint calculations), and explicit invalidation boundaries so readers can verify every calculation independently.</p>
             <h3 id="editorial-policy" className="text-xl font-semibold">Editorial policy</h3>
             <p>Lessons explain the frameworks, definitions, examples and practice rules used in this curriculum. A trading framework is not proof of future results. Check the source material, test assumptions in a demo account and examine cases where a setup fails. Independent expert or peer review is not claimed.</p>
-            <h3 className="text-xl font-semibold">Corrections and questions</h3>
-            <p>To suggest a correction, include the page URL, the statement in question and a source supporting the correction. <a className="underline text-teal" href={href('/contact/')}>Contact the publisher</a>.</p>
+            <p>To contact the publisher, visit the <a className="underline text-teal" href={href('/contact/')}>contact page</a>.</p>
           </section>
         )}
 
@@ -512,56 +514,6 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
                   </form>
                 )}
               </div>
-            </div>
-          </section>
-        )}
-
-        {/* TAB 6: ADSENSE & ADS.TXT */}
-        {currentTab === 'adsense' && (
-          <section className="space-y-6 animate-fade-in text-sm text-ink-secondary leading-relaxed">
-            <header className="border-b border-ink/[0.08] pb-5">
-              <div className="flex items-center gap-2 text-xs font-sans tabular-nums text-positive uppercase tracking-widest mb-1">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>Google AdSense · Official Publisher Verification</span>
-              </div>
-              <h2 className="text-2xl font-bold text-ink">
-                Google AdSense Verification &amp; ads.txt Specification
-              </h2>
-              <p className="text-xs text-ink-muted mt-1">
-                Publisher ID: ca-pub-6985025314302607 · Domain: learnsmc.xyz
-              </p>
-            </header>
-
-            <div className="bg-surface-raised border border-ink/[0.08] rounded-xl p-5 space-y-4">
-              <div className="flex items-center justify-between flex-wrap gap-2">
-                <span className="text-xs font-sans tabular-nums text-teal">ROOT DOMAIN ADS.TXT RECORD:</span>
-                <button
-                  onClick={handleCopyAdsTxt}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-ink/[0.06] hover:bg-ink/[0.12] text-xs font-sans tabular-nums text-ink transition-colors"
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>{copiedAdsTxt ? 'Copied to Clipboard!' : 'Copy ads.txt Entry'}</span>
-                </button>
-              </div>
-
-              <div className="bg-canvas p-3 rounded-lg font-sans tabular-nums text-xs text-positive select-all border border-ink/[0.06]">
-                google.com, pub-6985025314302607, DIRECT, f08c47fec0942fa0
-              </div>
-
-              <div className="text-xs text-ink-secondary space-y-1">
-                <p>Publicly verifiable URL: <a href="https://learnsmc.xyz/ads.txt" target="_blank" rel="noopener noreferrer" className="text-teal underline">https://learnsmc.xyz/ads.txt</a></p>
-                <p>AdSense Account Verification Tag: <code className="text-amber-700">&lt;meta name="google-adsense-account" content="ca-pub-6985025314302607"&gt;</code> (configured in HTML &lt;head&gt;).</p>
-              </div>
-            </div>
-
-            <div className="space-y-3 text-xs text-ink-secondary">
-              <h3 className="text-sm font-bold text-ink">Google Publisher Policies Adherence Checklist</h3>
-              <ul className="space-y-1.5 list-disc pl-5">
-                <li><strong className="text-ink">Original Value-Add Content:</strong> {chapterCount} comprehensive codified chapters with market microstructure diagrams and tape notes.</li>
-                <li><strong className="text-ink">Accessible Navigation:</strong> Logical tab navigation and chapter progression without dead ends or broken links.</li>
-                <li><strong className="text-ink">No Accidental Clicks:</strong> Clean separation between editorial text, interactive simulators, and potential ad placements.</li>
-                <li><strong className="text-ink">Strict Compliance:</strong> Prominent CFTC disclaimers, privacy policy with Google advertising cookie opt-out, and terms of service.</li>
-              </ul>
             </div>
           </section>
         )}

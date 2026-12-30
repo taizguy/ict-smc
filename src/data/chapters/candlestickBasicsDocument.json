@@ -26,11 +26,36 @@
         {
           "type": "table",
           "rows": [
-            ["Component", "Bullish Candle", "Bearish Candle", "SMC / ICT Analytical Meaning"],
-            ["Open", "Bottom of candle body", "Top of candle body", "Session/interval anchor (e.g., 00:00 NY Midnight Open)"],
-            ["Close", "Top of candle body", "Bottom of candle body", "Confirms structural acceptance vs. wick-only rejection"],
-            ["Upper Wick", "High minus Close", "High minus Open", "Buy-side liquidity probe or supply rejection"],
-            ["Lower Wick", "Open minus Low", "Close minus Low", "Sell-side liquidity sweep or demand rejection"]
+            [
+              "Component",
+              "Bullish Candle",
+              "Bearish Candle",
+              "SMC / ICT Analytical Meaning"
+            ],
+            [
+              "Open",
+              "Bottom of candle body",
+              "Top of candle body",
+              "Session/interval anchor (e.g., 00:00 NY Midnight Open)"
+            ],
+            [
+              "Close",
+              "Top of candle body",
+              "Bottom of candle body",
+              "Confirms structural acceptance vs. wick-only rejection"
+            ],
+            [
+              "Upper Wick",
+              "High minus Close",
+              "High minus Open",
+              "Buy-side liquidity probe or supply rejection"
+            ],
+            [
+              "Lower Wick",
+              "Open minus Low",
+              "Close minus Low",
+              "Sell-side liquidity sweep or demand rejection"
+            ]
           ]
         }
       ]
@@ -99,6 +124,20 @@
       "icon": "check-square",
       "title": "6-Point SMC Candlestick Checklist",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Step-by-step walkthrough: how to read and mark a daily candle without hindsight:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Step 1 — Mark the 00:00 America/New_York open: place a horizontal ray at the Daily Open price before London or NY AM begins so you can see whether price is trading at a discount below open or a premium above open.",
+            "Step 2 — Wait for the first liquidity raid (wick formation): observe whether London or early NY sweeps a prior day high/low and leaves an upper or lower wick while bodies hold inside the prior range.",
+            "Step 3 — Measure body commitment vs. wick proportion: compare the Open-to-Close body against the full High-to-Low range; a dominant body closing near its extreme signals directional acceptance, whereas a long wick closing back inside signals rejection.",
+            "Step 4 — Unpack the candle on the 15M/1H chart: drop down to verify whether the Daily wick corresponds to an intraday Accumulation-Manipulation sweep and Market Structure Shift.",
+            "Step 5 — Record the completed close only after 17:00 ET settlement: never label a candle as a reversal pin or displacement bar before its closing timestamp finalizes."
+          ]
+        },
         {
           "type": "paragraph",
           "text": "Confirm these six checks before interpreting any candlestick wick or body:"

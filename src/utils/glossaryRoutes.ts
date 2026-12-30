@@ -963,9 +963,9 @@ export const KEYWORD_CROSS_LINKS: KeywordCrossLink[] = [
   },
   {
     term: 'Order Blocks',
-    url: '/tools/glossary/order-blocks/',
+    url: '/tools/glossary/order-blocks/order-block/',
     tooltip: 'Institutional accumulation and distribution blocks.',
-    badge: 'Category'
+    badge: 'PD Array'
   },
   {
     term: 'Breaker Block',

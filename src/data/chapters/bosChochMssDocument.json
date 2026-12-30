@@ -33,11 +33,36 @@
         {
           "type": "table",
           "rows": [
-            ["Feature", "BOS (Break of Structure)", "CHoCH (Change of Character)", "MSS (Market Structure Shift)"],
-            ["Direction", "With the existing trend", "First break against the trend", "Against the trend (transition)"],
-            ["Liquidity Context", "Optional", "Often internal swing break", "Commonly follows BSL/SSL sweep"],
-            ["Displacement", "Steady or impulsive", "Can be modest", "Energetic displacement preferred"],
-            ["Primary Role", "Trend continuation confirmation", "Early warning to reassess", "Reversal / transition study trigger"]
+            [
+              "Feature",
+              "BOS (Break of Structure)",
+              "CHoCH (Change of Character)",
+              "MSS (Market Structure Shift)"
+            ],
+            [
+              "Direction",
+              "With the existing trend",
+              "First break against the trend",
+              "Against the trend (transition)"
+            ],
+            [
+              "Liquidity Context",
+              "Optional",
+              "Often internal swing break",
+              "Commonly follows BSL/SSL sweep"
+            ],
+            [
+              "Displacement",
+              "Steady or impulsive",
+              "Can be modest",
+              "Energetic displacement preferred"
+            ],
+            [
+              "Primary Role",
+              "Trend continuation confirmation",
+              "Early warning to reassess",
+              "Reversal / transition study trigger"
+            ]
           ]
         }
       ]
@@ -50,6 +75,10 @@
         {
           "type": "paragraph",
           "text": "Explore the 3D Comparator below to toggle between BOS Continuation, CHoCH Early Warning, and MSS Sweep + Displacement."
+        },
+        {
+          "type": "paragraph",
+          "text": "Static summary: The 3D comparator contrasts Break of Structure (with-trend continuation close), Change of Character (first counter-trend warning), and Market Structure Shift (counter-trend close backed by a sweep and displacement FVG)."
         }
       ]
     },
@@ -61,6 +90,10 @@
         {
           "type": "paragraph",
           "text": "Step through the four-stage sequence below to watch an uptrend print a BOS, then hit resistance, flash an early CHoCH warning, and confirm a displaced MSS."
+        },
+        {
+          "type": "paragraph",
+          "text": "Static summary: The sequence tracks a single chart from bullish BOS continuation through an early CHoCH warning at resistance and into a confirmed bearish MSS once displacement breaks the protected swing."
         }
       ]
     },
@@ -72,6 +105,10 @@
         {
           "type": "paragraph",
           "text": "Test any structural break candidate by selecting direction, prior sweep, displacement, and close confirmation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Static summary: The break classifier tests whether the broken swing was with-trend or counter-trend, whether a prior liquidity sweep occurred, and whether a candle body closed cleanly with an FVG."
         }
       ]
     },
@@ -82,7 +119,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "A 5-minute CHoCH or MSS does not automatically overthrow a 4-hour bullish BOS. Often, a lower-timeframe shift simply marks the start of a higher-timeframe discount pullback."
+          "text": "A 5-minute CHoCH or MSS does not automatically overthrow a 4-hour bullish BOS. In multi-timeframe structure, a lower-timeframe shift inside an extended 4-hour impulse usually initiates a higher-timeframe retracement into 4-hour Discount or an unmitigated FVG. Treat the 5-minute MSS as a counter-trend pullback leg only until price reaches the 4-hour PD array; once the 4-hour trend resumes with its own 5-minute bullish MSS, the lower timeframe realigns with the dominant higher-timeframe BOS."
         }
       ]
     },
@@ -93,7 +130,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Compare two synthetic blueprints side by side: a bullish NQ BOS extending higher highs, and a bearish NY AM MSS after sweeping pre-market Equal Highs."
+          "text": "Compare two synthetic blueprints side by side: (A) NQ Continuation BOS — price is in an established uptrend, pulls back cleanly into a 15M bullish FVG without breaking the prior Higher Low, and closes a full candle body above the prior swing high to confirm BOS continuation; (B) NY AM Reversal MSS — price sweeps pre-market Equal Highs at 09:40 ET, rejects with a sharp bearish displacement candle leaving an FVG, and closes decisively below the most recent higher low to confirm a bearish MSS."
         }
       ]
     },

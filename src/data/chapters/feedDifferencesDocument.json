@@ -22,12 +22,42 @@
         {
           "type": "table",
           "rows": [
-            ["Dimension", "Exchange Futures (CME / ICE)", "Spot Forex (OTC)", "Index / Asset CFDs (OTC)"],
-            ["Price Source", "Single centralized exchange CLOB", "Decentralized dealer/LP quotes", "Broker-derived spot or futures mirror"],
-            ["Volume Data", "Real traded contracts (exchange-wide)", "Broker tick count only", "Broker tick / internal flow only"],
-            ["Cost Structure", "Exchange + clearing + flat commission", "Spread (plus ECN commission) + Swap", "Markup spread + overnight financing"],
-            ["Expiry / Rollover", "Quarterly expiry (H, M, U, Z); 1! continuous", "No expiry (rolling spot)", "Cash CFDs: no expiry; Futures CFDs: auto-roll"],
-            ["Daily Candle Close", "Strict CME/Globex session clock", "Often 17:00 NY (or broker GMT+2/+3)", "Varies by broker server timezone"]
+            [
+              "Dimension",
+              "Exchange Futures (CME / ICE)",
+              "Spot Forex (OTC)",
+              "Index / Asset CFDs (OTC)"
+            ],
+            [
+              "Price Source",
+              "Single centralized exchange CLOB",
+              "Decentralized dealer/LP quotes",
+              "Broker-derived spot or futures mirror"
+            ],
+            [
+              "Volume Data",
+              "Real traded contracts (exchange-wide)",
+              "Broker tick count only",
+              "Broker tick / internal flow only"
+            ],
+            [
+              "Cost Structure",
+              "Exchange + clearing + flat commission",
+              "Spread (plus ECN commission) + Swap",
+              "Markup spread + overnight financing"
+            ],
+            [
+              "Expiry / Rollover",
+              "Quarterly expiry (H, M, U, Z); 1! continuous",
+              "No expiry (rolling spot)",
+              "Cash CFDs: no expiry; Futures CFDs: auto-roll"
+            ],
+            [
+              "Daily Candle Close",
+              "Strict CME/Globex session clock",
+              "Often 17:00 NY (or broker GMT+2/+3)",
+              "Varies by broker server timezone"
+            ]
           ]
         }
       ]
@@ -55,6 +85,10 @@
         {
           "type": "paragraph",
           "text": "Inspect the 3D feed tower below to compare how Exchange Futures, Spot FX, and OTC CFDs diverge on spread width, basis offset, and rollover jumps."
+        },
+        {
+          "type": "paragraph",
+          "text": "Static summary: The three-feed comparison contrasts centralized CME/ICE futures (single exchange order book, fixed tick size, quarterly basis), decentralized Spot FX (dealer-aggregated quotes, variable bid/ask spreads), and OTC CFDs (broker-mirrored pricing with overnight financing)."
         }
       ]
     },
@@ -77,6 +111,10 @@
         {
           "type": "paragraph",
           "text": "Step through Normal Session, News Spread Widening, and Quarterly Rollover to see how the exact same market event prints differently across feeds."
+        },
+        {
+          "type": "paragraph",
+          "text": "Static summary: This sequence illustrates how a 20-point futures basis offset and a widening OTC CFD spread can make the exact same market turn print a sweep wick on one broker feed and an untouched level on another."
         }
       ]
     },
@@ -88,6 +126,10 @@
         {
           "type": "paragraph",
           "text": "Calculate the exact futures-to-CFD price basis, spread-adjusted stop distance, and round-trip cost difference."
+        },
+        {
+          "type": "paragraph",
+          "text": "Static summary: Adjusting futures price by basis plus half-spread translates an exchange reference level into an equivalent CFD bid/ask trigger, preventing misplaced stops and premature invalidations."
         }
       ]
     },
@@ -96,6 +138,20 @@
       "icon": "check-square",
       "title": "6-Point Data Feed Verification Checklist",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Step-by-step walkthrough: how to compare a CME continuous futures chart (NQ1!/ES1!) against a broker CFD/spot feed:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Step 1 — Match the exact timezone and session mode: set both charts to America/New_York and confirm whether your futures chart is on Electronic Trading Hours (ETH) or Regular Trading Hours (RTH) so candle boundaries align.",
+            "Step 2 — Measure the front-month basis offset: subtract the spot/CFD cash index price from the active futures contract at the same 1-minute timestamp (e.g., NQ1! minus US100) and note that cost-of-carry shifts absolute levels without changing structure.",
+            "Step 3 — Compare sweep wicks at key highs and lows: inspect whether a 1–3 tick excursion on one feed appears as a clean sweep or an untouched equal high on the other due to broker spread widening or quote aggregation.",
+            "Step 4 — Check the daily candle close timestamp: verify whether your FX/CFD broker closes daily bars at 17:00 ET (New York close) or 00:00 UTC, since a 7-hour shift alters Daily Open, PDH/PDL, and wick shapes.",
+            "Step 5 — Execute only on the feed you charted: never copy raw limit prices from a CME futures chart directly onto an OTC CFD ticket without adjusting for the live basis and spread."
+          ]
+        },
         {
           "type": "paragraph",
           "text": "Lock in your feed settings before marking higher-timeframe liquidity or executing:"

@@ -64,6 +64,7 @@ export const FeedDifferencesContent: React.FC<{ staticOnly?: boolean }> = ({ sta
 
   const renderBlock = (b: FeedDifferencesBlock, idx: number) => {
     if (b.type === 'paragraph' && b.text) return <p key={idx}>{renderRichText(t(b.text), href, usedUrls, usedHighlights)}</p>;
+    if (b.type === 'list' && b.items) return <ol key={idx} className="list-decimal pl-5 space-y-2 my-3">{b.items.map((item, ii) => <li key={ii}>{renderRichText(t(item), href, usedUrls, usedHighlights)}</li>)}</ol>;
     if (b.type === 'callout' && b.text) return <div key={idx} className="fd-callout">{t(b.text)}</div>;
     if (b.type === 'table' && b.rows) {
       const [head, ...body] = b.rows;

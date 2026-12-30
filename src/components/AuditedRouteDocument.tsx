@@ -56,7 +56,7 @@ function activeTabForPath(pathname: string): MainTabType {
   if (path.startsWith('/tools/') || path.startsWith('/workbench/')) return 'tools';
   if (path.startsWith('/resources/')) return 'resources';
   const legal = path.replace(/^\/|\/$/g, '') as LegalTabType;
-  if (['about', 'disclaimer', 'privacy', 'terms', 'contact', 'adsense'].includes(legal)) return legal;
+  if (['about', 'disclaimer', 'privacy', 'terms', 'contact'].includes(legal)) return legal;
   return 'tools';
 }
 

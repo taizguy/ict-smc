@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-trade-models-smt-divergence",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/trade-models/smt-divergence/",
+  "title": "SMT divergence",
+  "contentHash": "66ab7e2434e2fc12577a6f63cc9f1931ffb90205b2a2d40575bf8059dd46c19a",
+  "learnedAt": "2026-12-25T08:04:26.235Z",
+  "rawTextLength": 7627,
+  "headings": [
+    "SMT divergence",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Related masterclass",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "smt-divergence",
+      "term": "SMT divergence",
+      "summary": "SMT compares corresponding highs or lows in related markets. A disagreement is an observation, not proof of accumulation or an automatic reversal signal.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/smt-divergence/",
+          "heading": "Definition and scope",
+          "quote": "SMT compares corresponding highs or lows in related markets. A disagreement is an observation, not proof of accumulation or an automatic reversal signal.",
+          "capturedAt": "2026-12-25T08:04:26.235Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-trade-models-smt-divergence-vis-1",
+      "route": "/tools/glossary/trade-models/smt-divergence/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: market A exceeds its earlier high while B remains below its own corresponding high. If B later also exceeds it, the original disagreement has changed.",
+      "domHash": "7b857e074a47ea5f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: market A exceeds its earlier high while B remains below its own corresponding high. If B later also exceeds it, the original disagreement has changed. on \"SMT divergence\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: market A exceeds its earlier high while B remains below its own corresponding high. If B later a",
+        "keyElements": [
+          "Market A (NQ) — Sweeps High",
+          "Higher High",
+          "Market B (ES) — Fails to Sweep",
+          "Lower High (SMT)",
+          "Matched timestamps — later break of B high ends SMT"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:33:40.791Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-trade-models-gold-legacy-smc",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/trade-models/gold-legacy-smc/",
+  "title": "Gold Legacy model",
+  "contentHash": "664ebfd8823b6658b305df1df37d11f153087ece4d3d5edfdc9b4e195d283b8c",
+  "learnedAt": "2026-12-25T08:04:36.911Z",
+  "rawTextLength": 8268,
+  "headings": [
+    "Gold Legacy model",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "gold-legacy-model",
+      "term": "Gold Legacy model",
+      "summary": "Gold Legacy is an XAUUSD study framework covered in the Abdullah Masood masterclass notes, combining daily bias, session timing, liquidity sweeps, and price-array retests.",
+      "rules": [
+        "Gold Legacy maps XAUUSD daily bias, session window, sweep, and PD-array retest; keep feed spreads and synthetic prices separate from live results."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/gold-legacy-smc/",
+          "heading": "Definition and scope",
+          "quote": "Gold Legacy is an XAUUSD study framework covered in the Abdullah Masood masterclass notes, combining daily bias, session timing, liquidity sweeps, and price-array retests.",
+          "capturedAt": "2026-12-25T08:04:36.911Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-trade-models-gold-legacy-smc-vis-1",
+      "route": "/tools/glossary/trade-models/gold-legacy-smc/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a reference interval 2000–2004 has midpoint 2002. A wick to 2001 followed by a close at 2003 differs from a close at 1999 rejecting the support hypothesis.",
+      "domHash": "707acf4fa782871f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a reference interval 2000–2004 has midpoint 2002. A wick to 2001 followed by a close at 2003 differs from a close at 1999 rejecting the support hypothesis. on \"Gold Legacy model\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a reference interval 2000–2004 has midpoint 2002. A wick to 2001 followed by a close at ",
+        "keyElements": [
+          "Session Context",
+          "XAUUSD Session Low",
+          "Liquidity Sweep",
+          "PD Array Retest",
+          "Close < Sweep invalidates"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:36:57.274Z"
+      }
+    }
+  ]
+}

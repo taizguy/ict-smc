@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-63-entry-model-anatomy",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/entry-model-anatomy/",
+  "title": "What Is an Entry Model? Anatomy of a Setup",
+  "contentHash": "a51ad96f24f08cfd010ea2030cf4339930ae5aa8667a41ad83f37a890774e1bd",
+  "learnedAt": "2026-12-25T07:45:52.567Z",
+  "rawTextLength": 12821,
+  "headings": [
+    "What Is an Entry Model? Anatomy of a Setup",
+    "Key Takeaways",
+    "Why an Entry Model Is a System-Not a Pattern",
+    "How Specific Models Specialize Within the Same Six Layers",
+    "Context vs. Isolated Triggers: Why Standalone FVGs Fail",
+    "Entry Placement, Structural Stops & Reward-to-Risk Math",
+    "Live Six-Component Entry Model Completeness & R:R Evaluator",
+    "Pre-Execution Sequence Before Submitting Any Order",
+    "Three Entry-Model Traps & Readiness Audit",
+    "Frequently Asked Questions",
+    "What are the six essential parts of a complete ICT entry model?+",
+    "Why does an FVG or Order Block fail when traded without time and context?+",
+    "What is the trade-off between entering at an FVG edge versus 50% Consequent Encroachment?+",
+    "How does Displacement confirm a genuine Market Structure Shift?+",
+    "Should beginners learn multiple entry models simultaneously?+",
+    "Where should a protective stop loss go inside a structured entry model?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ict-entry-model",
+      "term": "ICT Entry Model",
+      "summary": "An ICT entry model is a rule-based six-layer execution sequence combining Higher-Timeframe Draw on Liquidity, an Authorized Time Window, an Observable Liquidity Sweep, Displacement + Market Structure Shift (MSS), a Premium/Discount PD Array Trigger, and a Pre-Defined Stop and Target.",
+      "rules": [
+        "Every ICT setup checks six layers in sequence",
+        "Must have a pre-declared Draw on Liquidity and time window"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/entry-model-anatomy/",
+          "heading": "What Is an Entry Model? Anatomy of a Setup",
+          "quote": "An ICT entry model is not a single candlestick pattern-it is a rule-based six-layer execution sequence combining Higher-Timeframe Draw on Liquidity, an Authorized Time Window, an Observable Liquidity Sweep, Displacement + Market Structure Shift (MSS), a Premium/Discount PD Array Trigger (such as an FVG or Breaker), and a Pre-Defined Stop and Target.",
+          "capturedAt": "2026-12-25T07:45:52.567Z"
+        }
+      ]
+    },
+    {
+      "id": "reward-to-risk-calculation",
+      "term": "Reward-to-Risk (R:R) Calculation",
+      "summary": "Reward-to-Risk is calculated by taking the absolute value of the target minus the entry divided by the entry minus the stop.",
+      "rules": [
+        "Always evaluate net payoff after spread, commission, and missed-fill rate"
+      ],
+      "prerequisites": [
+        "ict-entry-model"
+      ],
+      "citations": [
+        {
+          "url": "/learn/entry-model-anatomy/",
+          "heading": "Entry Placement, Structural Stops & Reward-to-Risk Math",
+          "quote": "Reward-to-Risk (R:R) = |Target − Entry| / |Entry − Stop|; Always evaluate net payoff after spread, commission, and missed-fill rate rather than picking aggressive stops retroactively.",
+          "capturedAt": "2026-12-25T07:45:52.567Z"
+        }
+      ]
+    },
+    {
+      "id": "stop-discipline",
+      "term": "Stop Discipline",
+      "summary": "Stops must be anchored strictly beyond the structural swing extreme that triggered the sweep.",
+      "rules": [
+        "Anchor stops strictly beyond the structural swing extreme that triggered the sweep"
+      ],
+      "prerequisites": [
+        "ict-entry-model"
+      ],
+      "citations": [
+        {
+          "url": "/learn/entry-model-anatomy/",
+          "heading": "Entry Placement, Structural Stops & Reward-to-Risk Math",
+          "quote": "Stop Discipline: Anchor stops strictly beyond the structural swing extreme that triggered the sweep-arbitrary 5-tick stops inside noisy wicks inflate theoretical R:R on paper while failing live execution.",
+          "capturedAt": "2026-12-25T07:45:52.567Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-ema-figure-hero",
+      "route": "/learn/entry-model-anatomy/",
+      "type": "svg",
+      "selector": "figure[data-ema-figure=\"hero\"]",
+      "caption": "Every ICT setup checks these six layers in sequence; skipping upstream context turns geometric triggers into noise.",
+      "domHash": "62234146eec41289",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Every ICT setup checks these six layers in sequence; skipping upstream context turns geometric triggers into noise. on \"What Is an Entry Model? Anatomy of a Setup\". Every ICT setup checks these six layers in sequence; skipping upstream context turns geometric triggers into noise.",
+        "keyElements": [
+          "1. HTF Draw on Liquidity",
+          "Where is Daily/4H drawing?",
+          "2. Authorized Time Window",
+          "Killzone or :50–:10 NY Macro",
+          "3. Observable Liquidity Sweep",
+          "Stops cleared at swing H/L",
+          "4. Displacement + MSS",
+          "Energetic shift confirms flow"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:41:12.350Z"
+      }
+    },
+    {
+      "elementId": "data-ema-figure-taxonomy",
+      "route": "/learn/entry-model-anatomy/",
+      "type": "svg",
+      "selector": "figure[data-ema-figure=\"taxonomy\"]",
+      "caption": "Recognizable ICT models do not reinvent market logic—they specify tighter filters inside the same six stages.",
+      "domHash": "329e967004e2941c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Recognizable ICT models do not reinvent market logic—they specify tighter filters inside the same six stages. on \"What Is an Entry Model? Anatomy of a Setup\". Recognizable ICT models do not reinvent market logic—they specify tighter filters inside the same six stages.",
+        "keyElements": [
+          "Silver Bullet",
+          "Specializes Layer 2:",
+          "Fixed 60-min hour + FVG",
+          "Judas Swing",
+          "Specializes Layer 3:",
+          "00:00 Open raid sweep",
+          "Unicorn Model",
+          "Specializes Layer 5:"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:42:47.629Z"
+      }
+    },
+    {
+      "elementId": "data-ema-figure-trigger",
+      "route": "/learn/entry-model-anatomy/",
+      "type": "svg",
+      "selector": "figure[data-ema-figure=\"trigger\"]",
+      "caption": "Never judge an entry trigger from a cropped three-candle snapshot—always read time of day and swept liquidity first.",
+      "domHash": "4f6c2e52c0a1d621",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Never judge an entry trigger from a cropped three-candle snapshot—always read time of day and swept liquidity first. on \"What Is an Entry Model? Anatomy of a Setup\". Never judge an entry trigger from a cropped three-candle snapshot—always read time of day and swept liquidity first.",
+        "keyElements": [
+          "Gap A: 12:30 PM Lunch Chop (1/6)",
+          "No sweep, no Killzone, against HTF flow",
+          "Price slices straight through 100–102",
+          "Isolated pattern geometry proves nothing",
+          "Gap B: 10:04 ET Post-Sweep (6/6)",
+          "NY AM window + SSL sweep + MSS verified",
+          "100–102 Discount FVG aligns with HTF draw",
+          "Full sequence backs the structural trigger"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:44:22.518Z"
+      }
+    },
+    {
+      "elementId": "data-ema-figure-risk",
+      "route": "/learn/entry-model-anatomy/",
+      "type": "svg",
+      "selector": "figure[data-ema-figure=\"risk\"]",
+      "caption": "Compare net expectancy across filled and missed trades rather than chasing illusory 10R micro-stops inside noisy wicks.",
+      "domHash": "60ad48dbd67123cb",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Compare net expectancy across filled and missed trades rather than chasing illusory 10R micro-stops inside noisy wicks. on \"What Is an Entry Model? Anatomy of a Setup\". Compare net expectancy across filled and missed trades rather than chasing illusory 10R micro-stops inside noisy wicks.",
+        "keyElements": [
+          "FVG Near Edge Limit (e.g., 102)",
+          "Stop: 98 (Risk 4) | Target: 110 (+8)",
+          "Payoff = 2.0R with higher fill capture",
+          "Best when displacement shows urgency",
+          "50% Consequent Encroachment (101)",
+          "Stop: 98 (Risk 3) | Target: 110 (+9)",
+          "Payoff = 3.0R yet risks missed shallow taps",
+          "Keep stop fixed at 98 structural extreme"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:45:57.465Z"
+      }
+    },
+    {
+      "elementId": "data-ema-figure-scene",
+      "route": "/learn/entry-model-anatomy/",
+      "type": "interactive",
+      "selector": "figure[data-ema-figure=\"scene\"]",
+      "caption": "Every entry trigger relies on higher-timeframe direction, active session flow, and verified displacement for structural validity.",
+      "domHash": "7001f646e1aaf10b",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Every entry trigger relies on higher-timeframe direction, active session flow, and verified displacement for structural validity. on \"What Is an Entry Model? Anatomy of a Setup\". Every entry trigger relies on higher-timeframe direction, active session flow, and verified displacement for structural validity. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Target Liquidity",
+          "Sweep / Stop Level",
+          "4. Delivery Into Opposing Pool"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T13:47:33.583Z"
+      }
+    },
+    {
+      "elementId": "data-ema-figure-calculator",
+      "route": "/learn/entry-model-anatomy/",
+      "type": "svg",
+      "selector": "figure[data-ema-figure=\"calculator\"]",
+      "domHash": "d95f125771425c9a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-ema-figure-calculator on \"What Is an Entry Model? Anatomy of a Setup\".",
+        "keyElements": [
+          "SVG element (figure[data-ema-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:49:09.390Z"
+      }
+    },
+    {
+      "elementId": "data-ema-figure-sequence",
+      "route": "/learn/entry-model-anatomy/",
+      "type": "svg",
+      "selector": "figure[data-ema-figure=\"sequence\"]",
+      "domHash": "363d97d55b9a9f6e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-ema-figure-sequence on \"What Is an Entry Model? Anatomy of a Setup\".",
+        "keyElements": [
+          "SVG element (figure[data-ema-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:50:45.221Z"
+      }
+    },
+    {
+      "elementId": "data-ema-figure-checklist",
+      "route": "/learn/entry-model-anatomy/",
+      "type": "svg",
+      "selector": "figure[data-ema-figure=\"checklist\"]",
+      "domHash": "d08aea773becb579",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-ema-figure-checklist on \"What Is an Entry Model? Anatomy of a Setup\".",
+        "keyElements": [
+          "SVG element (figure[data-ema-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:52:20.022Z"
+      }
+    }
+  ]
+}

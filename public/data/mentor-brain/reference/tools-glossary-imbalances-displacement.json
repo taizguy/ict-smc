@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-imbalances-displacement",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/imbalances/displacement/",
+  "title": "Displacement",
+  "contentHash": "3ff508b754f04d6b342c8035f8f0651c0005a987d9c5d808ac296453203aabfd",
+  "learnedAt": "2026-12-25T08:03:41.952Z",
+  "rawTextLength": 6308,
+  "headings": [
+    "Displacement",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "displacement",
+      "term": "Displacement",
+      "summary": "Displacement describes a comparatively rapid directional price expansion. Large bodies do not identify who traded or prove institutional sponsorship.",
+      "rules": [
+        "Displacement is a rapid, low-overlap candle expansion compared with prior bars on the same timeframe, leaving a swing break and FVG."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/imbalances/displacement/",
+          "heading": "Displacement",
+          "quote": "Displacement describes a comparatively rapid directional price expansion. Large bodies do not identify who traded or prove institutional sponsorship.",
+          "capturedAt": "2026-12-25T08:03:41.952Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-imbalances-displacement-vis-1",
+      "route": "/tools/glossary/imbalances/displacement/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: earlier bodies span 1 price unit; a new candle spans 4 price units and closes beyond a selected swing. A large candle that returns inside the range is a contrast.",
+      "domHash": "bfa694dfa60f1a02",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: earlier bodies span 1 price unit; a new candle spans 4 price units and closes beyond a selected swing. A large candle that returns inside the range is a contrast. on \"Displacement\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: earlier bodies span 1 price unit; a new candle spans 4 price units and closes beyond a",
+        "keyElements": [
+          "Normal Overlapping Range",
+          "Small bodies, heavy overlap",
+          "Displacement Expansion",
+          "Swing Break",
+          "FVG",
+          "Large body, minimal overlap"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:17:13.489Z"
+      }
+    }
+  ]
+}

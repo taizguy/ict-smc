@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-foundations-order-book-market-liquidity",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/foundations/order-book-market-liquidity/",
+  "title": "Order book & liquidity",
+  "contentHash": "aa8298070b9ef682825fcb3f8f09e6d1e2aebbf9ed8be75a8c12da77dc8cf4c1",
+  "learnedAt": "2026-12-25T08:03:21.335Z",
+  "rawTextLength": 4952,
+  "headings": [
+    "Order book & liquidity",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "order-book-liquidity",
+      "term": "Order book & liquidity",
+      "summary": "Displayed bids and offers describe available quoted liquidity at a venue, and price moves when aggressive market orders consume resting limit queues across the spread.",
+      "rules": [
+        "Identify the venue and price feed.",
+        "Compare best bid, best ask and quoted size; distinguish an order cancellation from an executed trade."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/foundations/order-book-market-liquidity/",
+          "heading": "Order book & liquidity",
+          "quote": "Displayed bids and offers describe available quoted liquidity at a venue. A candle chart does not reveal the complete order book or hidden orders.",
+          "capturedAt": "2026-12-25T08:03:21.335Z"
+        }
+      ]
+    },
+    {
+      "id": "interest-rate-triad",
+      "term": "Interest rate triad",
+      "summary": "An interest-rate triad compares related fixed-income references as intermarket context.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/foundations/order-book-market-liquidity/",
+          "heading": "Order book & liquidity",
+          "quote": "An interest-rate triad compares related fixed-income references as intermarket context. Yields and bond prices are different measures; their relationship is not a mechanical FX forecast.",
+          "capturedAt": "2026-12-25T08:03:21.335Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-foundations-order-book-market-liquidity-vis-1",
+      "route": "/tools/glossary/foundations/order-book-market-liquidity/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a best bid of 100 and ask of 101 give a spread of 1. Buying can consume the offer, but a replacement offer may prevent a price increase.",
+      "domHash": "7ede51c901944f1a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a best bid of 100 and ask of 101 give a spread of 1. Buying can consume the offer, but a replacement offer may prevent a price increase. on \"Order book & liquidity\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a best bid of 100 and ask of 101 give a spread of 1. Buying can consume the offer, but a replacement o",
+        "keyElements": [
+          "Depth of Market (DOM) Ladder",
+          "Ask +2",
+          "Ask +1",
+          "Best Ask",
+          "Bid-Ask Spread",
+          "Best Bid",
+          "Bid -1",
+          "Bid -2"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:10:39.299Z"
+      }
+    }
+  ]
+}

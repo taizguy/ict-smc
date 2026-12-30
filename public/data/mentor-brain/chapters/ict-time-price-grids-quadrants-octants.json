@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-48-ict-time-price-grids-quadrants-octants",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/ict-time-price-grids-quadrants-octants/",
+  "title": "Time and Price: Quadrants and Octants",
+  "contentHash": "cd50ff487617367c614386ba137099a3fd94fedd233171b07f5ad2ba91a2588e",
+  "learnedAt": "2026-12-25T07:42:01.291Z",
+  "rawTextLength": 13731,
+  "headings": [
+    "Time and Price: Quadrants and Octants",
+    "Key Takeaways",
+    "What are ICT time and price grids?",
+    "How to study ICT time and price grids step by step",
+    "ICT time and price grids: a worked example",
+    "A body, a wick and a full candle are different intervals",
+    "Work the quarter and eighth calculations",
+    "Add time only after the price reference is clear",
+    "When the ICT time and price grids interpretation fails",
+    "Frequently Asked Questions",
+    "What is an ICT price octant?+",
+    "How is a grid level calculated?+",
+    "Is premium an absolute price label?+",
+    "Should every chart have eight lines?+",
+    "Does touching a grid line predict reversal?+",
+    "How is a wick's Consequent Encroachment (CE) different from a body or full candle midpoint?+",
+    "When should you place a time grid over a price grid?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ict-price-grid",
+      "term": "ICT Price Grid",
+      "summary": "An ICT price grid divides a chosen dealing range into quadrants and octants to help audit where price reacts.",
+      "rules": [
+        "Level(f) = L + f × (H − L)",
+        "Never use the final daily high and low to justify a morning decision before those extremes existed."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-time-price-grids-quadrants-octants/",
+          "quote": "An ICT price grid divides a chosen dealing range [L, H] into quadrants (0.25, 0.50, 0.75) and octants (0.125 increments) via L + f(H − L), while a time grid marks declared observation windows beside it-helping audit where and when price reacts without turning every grid line into a guaranteed reversal.",
+          "capturedAt": "2026-12-25T07:42:01.291Z"
+        }
+      ]
+    },
+    {
+      "id": "quadrants-and-octants",
+      "term": "Quadrants and Octants",
+      "summary": "Quadrants divide a dealing range into four equal 25% bands, while octants divide the range into eight equal 12.5% bands.",
+      "rules": [
+        "f ∈ {0.25, 0.50, 0.75} defines Quadrants and f ∈ {0.125, 0.250, 0.375, 0.500, 0.625, 0.750, 0.875} defines Octants."
+      ],
+      "prerequisites": [
+        "ICT Price Grid"
+      ],
+      "citations": [
+        {
+          "url": "/learn/ict-time-price-grids-quadrants-octants/",
+          "quote": "Quadrants divide a dealing range into four equal 25% bands (0.25, 0.50 Equilibrium, 0.75). Octants divide the same range into eight equal 12.5% bands (adding 0.125, 0.375, 0.625, and 0.875) to evaluate shallower or deeper reactions.",
+          "capturedAt": "2026-12-25T07:42:01.291Z"
+        }
+      ]
+    },
+    {
+      "id": "consequent-encroachment",
+      "term": "Consequent Encroachment (CE)",
+      "summary": "Consequent Encroachment represents the 50% midpoint of a range, body, full candle, or wick interval.",
+      "rules": [
+        "Always label the interval whenever reporting a 50% CE test."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-time-price-grids-quadrants-octants/",
+          "quote": "Always label the interval whenever reporting a 50% CE test so another reader immediately knows whether you measured a wick midpoint, a body midpoint, or the full candle range.",
+          "capturedAt": "2026-12-25T07:42:01.291Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-tpg-figure-hero",
+      "route": "/learn/ict-time-price-grids-quadrants-octants/",
+      "type": "svg",
+      "selector": "figure[data-tpg-figure=\"hero\"]",
+      "caption": "Price grids locate horizontal fractions (where) while time windows separate session phases (when); neither forces a guaranteed reversal.",
+      "domHash": "15f0434620200b33",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Price grids locate horizontal fractions (where) while time windows separate session phases (when); neither forces a guaranteed reversal. on \"Time and Price: Quadrants and Octants\". Price grids locate horizontal fractions (where) while time windows separate session phases (when); neither forces a guaranteed reversal.",
+        "keyElements": [
+          "Declared Time Window",
+          "09:30–10:30 ET",
+          "100% (140)",
+          "75% Q3 (130)",
+          "50% CE (120)",
+          "25% Q1 (110)",
+          "0% Low (100)",
+          "Price + Time Touch"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:29:02.110Z"
+      }
+    },
+    {
+      "elementId": "data-tpg-figure-formula",
+      "route": "/learn/ict-time-price-grids-quadrants-octants/",
+      "type": "svg",
+      "selector": "figure[data-tpg-figure=\"formula\"]",
+      "caption": "Using L + f(H − L), an FVG spanning 124–126 aligns cleanly with the 125 (62.5%) octant; log the gap’s own creation alongside context rather than treating overlap as proof.",
+      "domHash": "2590caa5e951b630",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Using L + f(H − L), an FVG spanning 124–126 aligns cleanly with the 125 (62.5%) octant; log the gap’s own creation alongside context rather than treating overlap as proof. on \"Time and Price: Quadrants and Octants\". Using L + f(H − L), an FVG spanning 124–126 aligns cleanly with the 125 (62.5%) octant; log the gap’s own creation alongside context rather than treating overlap as proof.",
+        "keyElements": [
+          "Range 100–140 (Width = 40)",
+          "100% = 140 | 87.5% = 135",
+          "75% = 130 | 62.5% = 125",
+          "50% = 120 | 37.5% = 115",
+          "25% = 110 | 12.5% = 105",
+          "0% = 100 | 1/8 step = 5",
+          "FVG 124–126 Overlapping Octant 125",
+          "FVG Top: 126"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:30:37.151Z"
+      }
+    },
+    {
+      "elementId": "data-tpg-figure-anchor",
+      "route": "/learn/ict-time-price-grids-quadrants-octants/",
+      "type": "svg",
+      "selector": "figure[data-tpg-figure=\"anchor\"]",
+      "caption": "Price 132 did not move between the left and right panels; shifting the upper anchor from 140 to 180 flipped it from upper-quarter premium to discount.",
+      "domHash": "daa3e3a213beca59",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Price 132 did not move between the left and right panels; shifting the upper anchor from 140 to 180 flipped it from upper-quarter premium to discount. on \"Time and Price: Quadrants and Octants\". Price 132 did not move between the left and right panels; shifting the upper anchor from 140 to 180 flipped it from upper-quarter premium to discount.",
+        "keyElements": [
+          "Anchor A: Range 100–140",
+          "50% Midpoint = 120 | 75% Q3 = 130",
+          "Price 132 = 80% (Upper Quarter Premium)",
+          "Reads as expensive relative to 140 top",
+          "Anchor B: Range 100–180",
+          "50% Midpoint = 140 | 25% Q1 = 120",
+          "Price 132 = 40% (Below Equilibrium)",
+          "Same 132 price—only the high anchor moved"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:32:12.485Z"
+      }
+    },
+    {
+      "elementId": "data-tpg-figure-scene",
+      "route": "/learn/ict-time-price-grids-quadrants-octants/",
+      "type": "interactive",
+      "selector": "figure[data-tpg-figure=\"scene\"]",
+      "caption": "Synthetic 100–140 grid stage: evaluate body closes vs. wick crosses on identical pre-locked anchors before adding finer subdivisions.",
+      "domHash": "514ae185b322c226",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic 100–140 grid stage: evaluate body closes vs. wick crosses on identical pre-locked anchors before adding finer subdivisions. on \"Time and Price: Quadrants and Octants\". Synthetic 100–140 grid stage: evaluate body closes vs. wick crosses on identical pre-locked anchors before adding finer subdivisions. Includes interactive step/playback controls.",
+        "keyElements": [
+          "62.5% Octant (125) / FVG 124–126",
+          "50% Midpoint (120)",
+          "08:30",
+          "09:30",
+          "09:50",
+          "10:30",
+          "11:00"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T10:33:48.619Z"
+      }
+    },
+    {
+      "elementId": "data-tpg-figure-intervals",
+      "route": "/learn/ict-time-price-grids-quadrants-octants/",
+      "type": "svg",
+      "selector": "figure[data-tpg-figure=\"intervals\"]",
+      "caption": "Always specify whether a 50% CE measurement covers a wick, a body, or the full candle high–low span.",
+      "domHash": "0bfc088bdcc8b59e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Always specify whether a 50% CE measurement covers a wick, a body, or the full candle high–low span. on \"Time and Price: Quadrants and Octants\". Always specify whether a 50% CE measurement covers a wick, a body, or the full candle high–low span.",
+        "keyElements": [
+          "H = 140",
+          "C = 128",
+          "O = 112",
+          "L = 100",
+          "Upper Wick (128–140) -> CE = 134",
+          "Measures rejection inside top shadow only",
+          "Body (112–128) CE = 120 | Full (100–140) CE = 120",
+          "Coincide numerically here because wicks are equal (12 each)—differ otherwise"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:35:23.765Z"
+      }
+    },
+    {
+      "elementId": "data-tpg-figure-calculator",
+      "route": "/learn/ict-time-price-grids-quadrants-octants/",
+      "type": "svg",
+      "selector": "figure[data-tpg-figure=\"calculator\"]",
+      "domHash": "4d682aec7b309f31",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-tpg-figure-calculator on \"Time and Price: Quadrants and Octants\".",
+        "keyElements": [
+          "SVG element (figure[data-tpg-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:36:59.162Z"
+      }
+    },
+    {
+      "elementId": "data-tpg-figure-sequence",
+      "route": "/learn/ict-time-price-grids-quadrants-octants/",
+      "type": "svg",
+      "selector": "figure[data-tpg-figure=\"sequence\"]",
+      "domHash": "de83cb78d30ccb9d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-tpg-figure-sequence on \"Time and Price: Quadrants and Octants\".",
+        "keyElements": [
+          "SVG element (figure[data-tpg-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:38:33.376Z"
+      }
+    },
+    {
+      "elementId": "data-tpg-figure-checklist",
+      "route": "/learn/ict-time-price-grids-quadrants-octants/",
+      "type": "svg",
+      "selector": "figure[data-tpg-figure=\"checklist\"]",
+      "domHash": "a5295bc45e0577d7",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-tpg-figure-checklist on \"Time and Price: Quadrants and Octants\".",
+        "keyElements": [
+          "SVG element (figure[data-tpg-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:40:09.032Z"
+      }
+    }
+  ]
+}

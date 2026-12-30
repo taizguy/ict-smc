@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-61-core-content-month-4-advanced-pd-arrays-and-yields",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/core-content-month-4-advanced-pd-arrays-and-yields/",
+  "title": "Intermarket Analysis: Yields, Rates and Dollar",
+  "contentHash": "822b91ecb3d408198ce494012042baad35ecc9e2b40c1176b47bfda3142873e2",
+  "learnedAt": "2026-12-25T07:45:24.595Z",
+  "rawTextLength": 14648,
+  "headings": [
+    "Intermarket Analysis: Yields, Rates and Dollar",
+    "Key Takeaways",
+    "Rate-Market Comparisons, Yields & Source Limits",
+    "DXY Context & Advanced Order Block Suite: Mitigations and Breakers",
+    "Propulsion Blocks & Reclaimed Order Blocks",
+    "Rejection Blocks, Vacuum Blocks & Liquidity Voids",
+    "Interactive Yield Spread & Intermarket Context Evaluator",
+    "Connecting Macro Spreads to Intraday PD Array Studies",
+    "Three Intermarket Traps & Audit Checklist",
+    "Frequently Asked Questions",
+    "How do US Treasury yields relate to Treasury bond prices and DXY?+",
+    "What is the exact difference between a Mitigation Block and a Breaker Block?+",
+    "How does a Propulsion Block differ from a standard Order Block?+",
+    "Are a Vacuum Block, a Fair Value Gap (FVG), and a Liquidity Void the same thing?+",
+    "Does a rising US10Y-German Bund spread guarantee that EUR/USD must fall immediately?+",
+    "Why must rejection blocks wait for candle completion before execution?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "intermarket-analysis",
+      "term": "Intermarket Analysis",
+      "summary": "Intermarket analysis tracks how sovereign bond prices, Treasury yields, yield spreads, and the US Dollar Index frame macro currency context alongside advanced PD arrays.",
+      "rules": [
+        "Treat macro spreads strictly as contextual evidence rather than fixed mechanical buy/sell signals."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-4-advanced-pd-arrays-and-yields/",
+          "quote": "Intermarket analysis tracks how sovereign bond prices, Treasury yields (10Y/30Y), yield spreads, and the US Dollar Index (DXY) frame macro currency context alongside advanced PD arrays such as Breaker, Mitigation, Propulsion, Reclaimed, and Rejection Blocks-treating macro spreads strictly as contextual evidence rather than fixed mechanical buy/sell signals.",
+          "capturedAt": "2026-12-25T07:45:24.595Z"
+        }
+      ]
+    },
+    {
+      "id": "bond-price-and-yield",
+      "term": "Bond Price and Yield Relationship",
+      "summary": "Fixed-income bond prices move inversely to yields, meaning falling Treasury futures prices raise yields while rising bond prices compress yields.",
+      "rules": [
+        "Never invert a bond-futures price chart as if it were a yield chart without checking contract symbol, basis, and release timestamp."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-4-advanced-pd-arrays-and-yields/",
+          "quote": "Fixed-income bond prices move inversely to yields; confusing a bond-price chart with a yield chart inverts the macro analysis.",
+          "capturedAt": "2026-12-25T07:45:24.595Z"
+        }
+      ]
+    },
+    {
+      "id": "breaker-block",
+      "term": "Breaker Block",
+      "summary": "A Breaker Block involves a sweep extreme followed by a break through the intervening swing, acting as an inverted failed order block after a liquidity run.",
+      "rules": [
+        "Verify both the liquidity sweep and displacement break."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-4-advanced-pd-arrays-and-yields/",
+          "quote": "Verify both the liquidity sweep and displacement break",
+          "capturedAt": "2026-12-25T07:45:24.595Z"
+        }
+      ]
+    },
+    {
+      "id": "mitigation-block",
+      "term": "Mitigation Block",
+      "summary": "A Mitigation Block is characterized by a failed swing extreme followed by a break of structure, serving as a retest of a prior failed push after a shift.",
+      "rules": [
+        "Separate lower-high failure cleanly from sweep."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-4-advanced-pd-arrays-and-yields/",
+          "quote": "Separate lower-high failure cleanly from sweep",
+          "capturedAt": "2026-12-25T07:45:24.595Z"
+        }
+      ]
+    },
+    {
+      "id": "propulsion-block",
+      "term": "Propulsion Block",
+      "summary": "A Propulsion Block features a reaction candle dipping into and bouncing off an active order block, serving as a secondary acceleration launchpad.",
+      "rules": [
+        "Keep original OB bounds intact alongside reaction body."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-4-advanced-pd-arrays-and-yields/",
+          "quote": "Keep original OB bounds intact alongside reaction body",
+          "capturedAt": "2026-12-25T07:45:24.595Z"
+        }
+      ]
+    },
+    {
+      "id": "fair-value-gap",
+      "term": "Fair Value Gap",
+      "summary": "A Fair Value Gap involves a three-candle non-overlap where the center candle trades through the zone, representing a one-sided delivery inefficiency.",
+      "rules": [
+        "Distinguish adjacent-bar discontinuities from three-candle Fair Value Gaps."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-4-advanced-pd-arrays-and-yields/",
+          "quote": "Center candle trades through zone",
+          "capturedAt": "2026-12-25T07:45:24.595Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-iy-figure-hero",
+      "route": "/learn/core-content-month-4-advanced-pd-arrays-and-yields/",
+      "type": "svg",
+      "selector": "figure[data-iy-figure=\"hero\"]",
+      "caption": "Rates and DXY supply higher-timeframe directional context, while local structure and PD array rules govern execution and risk.",
+      "domHash": "2f86161bd26effad",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Rates and DXY supply higher-timeframe directional context, while local structure and PD array rules govern execution and risk. on \"Intermarket Analysis: Yields, Rates and Dollar\". Rates and DXY supply higher-timeframe directional context, while local structure and PD array rules govern execution and risk.",
+        "keyElements": [
+          "1. Sovereign Bonds",
+          "Price & Yield Move Inversely",
+          "US10Y / US30Y / Bunds",
+          "2. Yield Spreads",
+          "Relative Rate Attractiveness",
+          "Aligned Dates & Maturities",
+          "3. US Dollar (DXY)",
+          "Dollar Basket Structure"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:15:39.334Z"
+      }
+    },
+    {
+      "elementId": "data-iy-figure-triad",
+      "route": "/learn/core-content-month-4-advanced-pd-arrays-and-yields/",
+      "type": "svg",
+      "selector": "figure[data-iy-figure=\"triad\"]",
+      "caption": "Distinguishing fixed-income bond futures price from yield percentages prevents reading macro rate flow completely backward.",
+      "domHash": "161c5eee932a6403",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Distinguishing fixed-income bond futures price from yield percentages prevents reading macro rate flow completely backward. on \"Intermarket Analysis: Yields, Rates and Dollar\". Distinguishing fixed-income bond futures price from yield percentages prevents reading macro rate flow completely backward.",
+        "keyElements": [
+          "Bond Price vs. Yield (Never Mix)",
+          "Bond Futures Fall -> Treasury Yield Rises",
+          "Bond Futures Rise -> Treasury Yield Falls",
+          "Verify ticker units before marking yield charts",
+          "Sovereign Spread Context (10Y)",
+          "US10Y (4.30%) − DE10Y (2.40%) = +190 bps",
+          "Widening Spread Supports Stronger USD Context",
+          "Not an automatic signal; check risk-off flights"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:17:14.654Z"
+      }
+    },
+    {
+      "elementId": "data-iy-figure-blocks",
+      "route": "/learn/core-content-month-4-advanced-pd-arrays-and-yields/",
+      "type": "svg",
+      "selector": "figure[data-iy-figure=\"blocks\"]",
+      "caption": "Define each array strictly from its swing geometry and candle bounds while logging failed retests without inventory guesswork.",
+      "domHash": "227aa3cf246a9a8a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Define each array strictly from its swing geometry and candle bounds while logging failed retests without inventory guesswork. on \"Intermarket Analysis: Yields, Rates and Dollar\". Define each array strictly from its swing geometry and candle bounds while logging failed retests without inventory guesswork.",
+        "keyElements": [
+          "Bearish Breaker (H-L-HH-Break)",
+          "Sweeps prior high before cracking low",
+          "Mitigation Block (Failed High)",
+          "Lower high fails to sweep prior top",
+          "Propulsion & Reclaimed OB",
+          "Secondary reaction candle at prior OB"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:18:49.787Z"
+      }
+    },
+    {
+      "elementId": "data-iy-figure-voids",
+      "route": "/learn/core-content-month-4-advanced-pd-arrays-and-yields/",
+      "type": "svg",
+      "selector": "figure[data-iy-figure=\"voids\"]",
+      "caption": "Chart feeds and session templates alter gap visibility; neither a session gap nor a rapid Liquidity Void requires an eventual 100% fill.",
+      "domHash": "b7e8802762f6f1d7",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Chart feeds and session templates alter gap visibility; neither a session gap nor a rapid Liquidity Void requires an eventual 100% fill. on \"Intermarket Analysis: Yields, Rates and Dollar\". Chart feeds and session templates alter gap visibility; neither a session gap nor a rapid Liquidity Void requires an eventual 100% fill.",
+        "keyElements": [
+          "Vacuum Block / Session Gap",
+          "True discontinuity between 2 bars",
+          "Zero traded prints inside gap",
+          "News shock or RTH open break",
+          "Fair Value Gap (FVG)",
+          "3-candle wick non-overlap",
+          "Center candle trades through zone",
+          "One-sided delivery inefficiency"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:20:23.988Z"
+      }
+    },
+    {
+      "elementId": "data-iy-figure-scene",
+      "route": "/learn/core-content-month-4-advanced-pd-arrays-and-yields/",
+      "type": "interactive",
+      "selector": "figure[data-iy-figure=\"scene\"]",
+      "caption": "Synthetic intermarket exercise: yield spreads and DXY frame directional context while local PD array boundaries govern entry and invalidation.",
+      "domHash": "f7ea43bb0f658139",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic intermarket exercise: yield spreads and DXY frame directional context while local PD array boundaries govern entry and invalidation. on \"Intermarket Analysis: Yields, Rates and Dollar\". Synthetic intermarket exercise: yield spreads and DXY frame directional context while local PD array boundaries govern entry and invalidation. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Saved PD Reference",
+          "US10Y: 4.31%",
+          "DXY: 104.20",
+          "EUR/USD: 1.0840",
+          "1. Bond Selloff / Yields Lift"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T13:22:00.231Z"
+      }
+    },
+    {
+      "elementId": "data-iy-figure-calculator",
+      "route": "/learn/core-content-month-4-advanced-pd-arrays-and-yields/",
+      "type": "svg",
+      "selector": "figure[data-iy-figure=\"calculator\"]",
+      "domHash": "6329a44ed9f65257",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-iy-figure-calculator on \"Intermarket Analysis: Yields, Rates and Dollar\".",
+        "keyElements": [
+          "SVG element (figure[data-iy-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:23:35.302Z"
+      }
+    },
+    {
+      "elementId": "data-iy-figure-sequence",
+      "route": "/learn/core-content-month-4-advanced-pd-arrays-and-yields/",
+      "type": "svg",
+      "selector": "figure[data-iy-figure=\"sequence\"]",
+      "domHash": "9d21765bfedbe10b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-iy-figure-sequence on \"Intermarket Analysis: Yields, Rates and Dollar\".",
+        "keyElements": [
+          "SVG element (figure[data-iy-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:25:10.018Z"
+      }
+    },
+    {
+      "elementId": "data-iy-figure-checklist",
+      "route": "/learn/core-content-month-4-advanced-pd-arrays-and-yields/",
+      "type": "svg",
+      "selector": "figure[data-iy-figure=\"checklist\"]",
+      "domHash": "2f44e31f22ce396b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-iy-figure-checklist on \"Intermarket Analysis: Yields, Rates and Dollar\".",
+        "keyElements": [
+          "SVG element (figure[data-iy-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:26:47.107Z"
+      }
+    }
+  ]
+}

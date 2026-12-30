@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-81-risk-reward-expectancy",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/risk-reward-expectancy/",
+  "title": "Risk-to-Reward and Expectancy: The Math of a Setup",
+  "contentHash": "f1b58179cefc3c04149316817dfdbc8ebb090e389f3755c4f307e3aff35b6ecb",
+  "learnedAt": "2026-12-25T07:51:47.798Z",
+  "rawTextLength": 13342,
+  "headings": [
+    "Risk-to-Reward and Expectancy: The Math of a Setup",
+    "Key Takeaways",
+    "Thinking in R-Multiples: Standardizing Risk and Reward",
+    "The Break-Even Win Rate Curve and Cost Drag",
+    "The Expectancy Formula: Putting Accuracy and Payoff Together",
+    "Planned vs. Realized R:R: How Early Exits Erode Edge",
+    "Interactive Expectancy, Cost Drag & Sample Simulator",
+    "Variance, Profit Factor & Surviving Losing Streaks",
+    "Three Expectancy Myths & Six Statistical Hygiene Gates",
+    "Frequently Asked Questions",
+    "Does a 1:3 risk-to-reward ratio guarantee profitability?+",
+    "How is trading expectancy calculated in R-multiples?+",
+    "Why does realized R:R often differ from planned R:R?+",
+    "How many trades do I need before trusting an expectancy estimate?+",
+    "What is a healthy profit factor after costs?+",
+    "Should I lower my R:R target if I keep missing take-profit by a few ticks?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "risk-to-reward",
+      "term": "Risk-to-Reward (R:R)",
+      "summary": "Risk-to-reward measures potential gain relative to planned stop-loss risk (1R), establishing the payoff asymmetry of a setup.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/risk-reward-expectancy/",
+          "quote": "Risk-to-reward (R:R) measures potential gain relative to planned stop-loss risk (1R), while expectancy combines R:R, realized hit rate, and execution costs into the average R-multiple earned per trade over a large sample.",
+          "capturedAt": "2026-12-25T07:51:47.798Z"
+        }
+      ]
+    },
+    {
+      "id": "expectancy",
+      "term": "Expectancy",
+      "summary": "Expectancy unites R-multiples, realized hit rate, and execution costs into one expected-value number per trade, determining net profitability over a large sample.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/risk-reward-expectancy/",
+          "quote": "Expectancy measures average R-multiple gained or lost per trade only after combining payoff asymmetry, sample hit rate, and transaction costs.",
+          "capturedAt": "2026-12-25T07:51:47.798Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-rre-figure-hero",
+      "route": "/learn/risk-reward-expectancy/",
+      "type": "svg",
+      "selector": "figure[data-rre-figure=\"hero\"]",
+      "caption": "Expectancy measures average R-multiple gained or lost per trade only after combining payoff asymmetry, sample hit rate, and transaction costs.",
+      "domHash": "599f8701586ab0f9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Expectancy measures average R-multiple gained or lost per trade only after combining payoff asymmetry, sample hit rate, and transaction costs. on \"Risk-to-Reward and Expectancy: The Math of a Setup\". Expectancy measures average R-multiple gained or lost per trade only after combining payoff asymmetry, sample hit rate, and transaction costs.",
+        "keyElements": [
+          "1. Define 1R Unit",
+          "Initial Stop Risk = 1R",
+          "Example: $100 = 1R",
+          "2. Payoff Ratio (R:R)",
+          "Realized Avg Win / Loss",
+          "Target 1:2.5 -> +2.5R",
+          "3. Friction & Sample",
+          "50+ Trades After Spreads"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:16:35.012Z"
+      }
+    },
+    {
+      "elementId": "data-rre-figure-breakeven",
+      "route": "/learn/risk-reward-expectancy/",
+      "type": "svg",
+      "selector": "figure[data-rre-figure=\"breakeven\"]",
+      "caption": "Higher R:R ratios lower the algebraic break-even floor before costs, but wider targets face lower hit rates and higher spread sensitivity.",
+      "domHash": "ae4b91a91bfcdc8a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Higher R:R ratios lower the algebraic break-even floor before costs, but wider targets face lower hit rates and higher spread sensitivity. on \"Risk-to-Reward and Expectancy: The Math of a Setup\". Higher R:R ratios lower the algebraic break-even floor before costs, but wider targets face lower hit rates and higher spread sensitivity.",
+        "keyElements": [
+          "Payoff Ratio",
+          "Break-Even Threshold (Before Costs vs. With 0.08R Friction)",
+          "1:1",
+          "50.0% -> 52.0% (net)",
+          "1:1.5",
+          "40.0% -> 42.0% (net)",
+          "1:2",
+          "33.3% -> 35.1% (net)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:18:09.566Z"
+      }
+    },
+    {
+      "elementId": "data-rre-figure-drift",
+      "route": "/learn/risk-reward-expectancy/",
+      "type": "svg",
+      "selector": "figure[data-rre-figure=\"drift\"]",
+      "caption": "Cutting winners early out of fear while letting losing trades hit full -1R stops silently converts positive chart edge into negative expectancy.",
+      "domHash": "67f16a773b7af59c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Cutting winners early out of fear while letting losing trades hit full -1R stops silently converts positive chart edge into negative expectancy. on \"Risk-to-Reward and Expectancy: The Math of a Setup\". Cutting winners early out of fear while letting losing trades hit full -1R stops silently converts positive chart edge into negative expectancy.",
+        "keyElements": [
+          "Disciplined Plan Hold (3.0R Target)",
+          "Assumed 38% Hit | +3.0R Win | -1.0R Loss",
+          "Net Expectancy: +0.47R / Trade",
+          "Winners pay for normal losing clusters",
+          "Fearful Early Exit (1.4R Realized)",
+          "Assumed 38% Hit | +1.4R Win | -1.0R Loss",
+          "Net Expectancy: -0.14R / Trade",
+          "Same chart pattern loses money over time"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:19:45.269Z"
+      }
+    },
+    {
+      "elementId": "data-rre-figure-scene",
+      "route": "/learn/risk-reward-expectancy/",
+      "type": "interactive",
+      "selector": "figure[data-rre-figure=\"scene\"]",
+      "caption": "Synthetic R-multiple exercise: identical entry patterns yield opposite expectancy depending on whether winners complete planned targets or get cut early.",
+      "domHash": "bcc60788d9442561",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic R-multiple exercise: identical entry patterns yield opposite expectancy depending on whether winners complete planned targets or get cut early. on \"Risk-to-Reward and Expectancy: The Math of a Setup\". Synthetic R-multiple exercise: identical entry patterns yield opposite expectancy depending on whether winners complete planned targets or get cut early. Includes interactive step/playback controls.",
+        "keyElements": [
+          "0.0R",
+          "Net: -3.0R",
+          "Target 3.0R",
+          "1. Initial Three Losses (-3R)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T18:21:20.779Z"
+      }
+    },
+    {
+      "elementId": "data-rre-figure-calculator",
+      "route": "/learn/risk-reward-expectancy/",
+      "type": "svg",
+      "selector": "figure[data-rre-figure=\"calculator\"]",
+      "domHash": "e14047a33862c1f1",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-rre-figure-calculator on \"Risk-to-Reward and Expectancy: The Math of a Setup\".",
+        "keyElements": [
+          "SVG element (figure[data-rre-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:22:56.102Z"
+      }
+    },
+    {
+      "elementId": "data-rre-figure-variance",
+      "route": "/learn/risk-reward-expectancy/",
+      "type": "svg",
+      "selector": "figure[data-rre-figure=\"variance\"]",
+      "caption": "Expectancy only manifests across large rule-compliant sample sizes; small samples distort both winning streaks and cold runs.",
+      "domHash": "cd8efe6268326abf",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Expectancy only manifests across large rule-compliant sample sizes; small samples distort both winning streaks and cold runs. on \"Risk-to-Reward and Expectancy: The Math of a Setup\". Expectancy only manifests across large rule-compliant sample sizes; small samples distort both winning streaks and cold runs.",
+        "keyElements": [
+          "10-Trade Sample (Noise)",
+          "5–6 losses in a row look fatal",
+          "Never judge edge on < 30 trades",
+          "50-Trade Checkpoint",
+          "Realized R:R & costs surface",
+          "Separates plan error vs. variance",
+          "100+ Trade Distribution",
+          "Positive expectancy compounds"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:24:30.594Z"
+      }
+    },
+    {
+      "elementId": "data-rre-figure-sequence",
+      "route": "/learn/risk-reward-expectancy/",
+      "type": "svg",
+      "selector": "figure[data-rre-figure=\"sequence\"]",
+      "domHash": "7cf0732c6dbf1e60",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-rre-figure-sequence on \"Risk-to-Reward and Expectancy: The Math of a Setup\".",
+        "keyElements": [
+          "SVG element (figure[data-rre-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:26:05.581Z"
+      }
+    },
+    {
+      "elementId": "data-rre-figure-checklist",
+      "route": "/learn/risk-reward-expectancy/",
+      "type": "svg",
+      "selector": "figure[data-rre-figure=\"checklist\"]",
+      "domHash": "901d1e74ec31fde9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-rre-figure-checklist on \"Risk-to-Reward and Expectancy: The Math of a Setup\".",
+        "keyElements": [
+          "SVG element (figure[data-rre-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:27:41.188Z"
+      }
+    }
+  ]
+}

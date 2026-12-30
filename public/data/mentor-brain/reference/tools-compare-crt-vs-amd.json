@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-crt-vs-amd",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/crt-vs-amd/",
+  "title": "Candle Range Theory (CRT) vs. Power of 3 (Accumulation, Manipulation, Distribution)",
+  "contentHash": "0a0d810dae0c7dfbee4217395c7de839e69e07f0371862f5e3798c4001123aae",
+  "learnedAt": "2026-12-25T08:02:10.760Z",
+  "rawTextLength": 5778,
+  "headings": [
+    "Candle Range Theory (CRT) vs. Power of 3 (Accumulation, Manipulation, Distribution)",
+    "Key Operational Distinction",
+    "Scrub NY-ET Session Clock & Forming AMD Candle",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "crt-vs-po3",
+      "term": "Candle Range Theory (CRT) vs. Power of 3 (Accumulation, Manipulation, Distribution)",
+      "summary": "PO3 represents the universal algorithmic philosophy covering the Accumulation, Manipulation, and Distribution (AMD) cycle across various timeframes, while CRT serves as the specific session-by-session tactical execution framework that establishes exact price levels for the manipulation and distribution phases.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/crt-vs-amd/",
+          "heading": "Key Operational Distinction",
+          "quote": "PO3 is the universal algorithmic philosophy (AMD cycle); CRT is the specific session-by-session tactical execution framework that puts exact price levels on the PO3 manipulation and distribution phases.",
+          "capturedAt": "2026-12-25T08:02:10.760Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/crt-vs-amd/",
+      "type": "interactive",
+      "selector": "#microstructure-lab",
+      "caption": "Scrub NY-ET Session Clock & Forming AMD Candle",
+      "domHash": "9d42f1dd23234848",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The image shows the Interactive Microstructure Lab section focusing on the Scrub NY-ET Session Clock and Forming AMD Candle, comparing Candle Range Theory (CRT) and Power of 3 (AMD) pairings.",
+        "keyElements": [
+          "Interactive Lab and Side-by-Side view toggles",
+          "Play Session, 20m Macros, and Bullish Context control buttons",
+          "NY-ET Session Clock 0px Sharp SVG graphic with Asia, London, NY AM, NY PM, and Daily AMD indicators",
+          "Session scrubber slider positioned at London Judas with active buttons for Asia Box, London Judas, NY Macro, Silver Bullet, and PM Distribution",
+          "Live Structural State panel showing London / Q2 - Judas phase, NY Local Time at 02:50 ET, and active window details",
+          "Key Invalidation Rule panel detailing London Judas swing invalidation criteria"
+        ],
+        "commonMistakes": [
+          "Trying to trade PO3 without reference boundaries",
+          "Failing to use CRT to mark exact session reference candle lines for daily execution"
+        ],
+        "verifiedAt": "2026-12-25T23:44:44.947Z"
+      }
+    }
+  ]
+}

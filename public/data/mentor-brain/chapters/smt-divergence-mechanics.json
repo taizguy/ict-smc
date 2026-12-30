@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-56-smt-divergence-mechanics",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/smt-divergence-mechanics/",
+  "title": "SMT Divergence: Bullish, Bearish, NQ and ES",
+  "contentHash": "6a7a74ab1f280d7f0f09775d9489747236bc694a9fb16f4d354efd976057561e",
+  "learnedAt": "2026-12-25T07:44:10.602Z",
+  "rawTextLength": 15481,
+  "headings": [
+    "SMT Divergence: Bullish, Bearish, NQ and ES",
+    "Key Takeaways",
+    "What is SMT divergence?",
+    "Align the instruments before comparing them",
+    "Worked example: a divergence can disappear",
+    "Where does SMT fit in a complete study?",
+    "Compare lows without reversing the logic by accident",
+    "Avoid correlation and contract-roll traps",
+    "Interactive 3D Scene, SMT Classifier & Pre-Study Checklist",
+    "Frequently Asked Questions",
+    "What does SMT stand for in ICT trading?+",
+    "What is the difference between bullish and bearish SMT divergence?+",
+    "Should you use candle wicks or candle bodies to spot SMT divergence?+",
+    "How does inverse SMT work between DXY and EUR/USD or GBP/USD?+",
+    "Can an SMT divergence disappear after you spot it?+",
+    "Is SMT divergence a standalone buy or sell signal?+",
+    "Why do continuous futures contracts create false SMT signals?+",
+    "Practice & Quiz",
+    "Scope and limitations",
+    "Where judgment is involved",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "smt-divergence",
+      "term": "SMT Divergence",
+      "summary": "SMT (Smart Money Technique) divergence is an intermarket non-confirmation between related instruments at aligned timestamps: in a direct pair such as NQ and ES, one breaks a preselected high or low while the other fails to confirm. It acts as a context filter beside liquidity and market structure-not a standalone entry signal.",
+      "rules": [
+        "Compare highs with highs and lows with lows",
+        "Use identical candle intervals and America/New_York timestamps"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/smt-divergence-mechanics/",
+          "heading": "SMT Divergence: Bullish, Bearish, NQ and ES",
+          "quote": "SMT (Smart Money Technique) divergence is an intermarket non-confirmation between related instruments at aligned timestamps: in a direct pair such as NQ and ES, one breaks a preselected high or low while the other fails to confirm. It acts as a context filter beside liquidity and market structure-not a standalone entry signal.",
+          "capturedAt": "2026-12-25T07:44:10.602Z"
+        }
+      ]
+    },
+    {
+      "id": "bearish-smt",
+      "term": "Bearish SMT",
+      "summary": "Direct bearish SMT compares matched swing highs; one instrument exceeds its earlier high while another fails to exceed its corresponding high.",
+      "rules": [
+        "Compare High vs. High (e.g., NQ vs. ES)"
+      ],
+      "prerequisites": [
+        "SMT Divergence"
+      ],
+      "citations": [
+        {
+          "url": "/learn/smt-divergence-mechanics/",
+          "heading": "Key Takeaways",
+          "quote": "Direct bearish SMT compares matched swing highs; closing prices and cross-side extremes answer different questions.",
+          "capturedAt": "2026-12-25T07:44:10.602Z"
+        }
+      ]
+    },
+    {
+      "id": "bullish-smt",
+      "term": "Bullish SMT",
+      "summary": "A bullish comparison uses lows where one instrument breaks a lower low below its prior anchor while the comparison instrument holds above its anchor or forms a higher low.",
+      "rules": [
+        "Compare Low vs. Low (e.g., NQ vs. ES)"
+      ],
+      "prerequisites": [
+        "SMT Divergence"
+      ],
+      "citations": [
+        {
+          "url": "/learn/smt-divergence-mechanics/",
+          "heading": "What is SMT divergence?",
+          "quote": "A bullish comparison uses lows.",
+          "capturedAt": "2026-12-25T07:44:10.602Z"
+        }
+      ]
+    },
+    {
+      "id": "inverse-smt",
+      "term": "Inverse SMT",
+      "summary": "Inverse correlations require explicitly matching opposite extremes (high-to-low) and verifying that the conditional relationship holds, such as between DXY and EUR/USD.",
+      "rules": [
+        "State the expected high-to-low relationship explicitly rather than applying the same-direction high-to-high test without adjustment"
+      ],
+      "prerequisites": [
+        "SMT Divergence"
+      ],
+      "citations": [
+        {
+          "url": "/learn/smt-divergence-mechanics/",
+          "heading": "Key Takeaways",
+          "quote": "Inverse correlations require explicitly matching opposite extremes (high-to-low) and verifying that the conditional relationship holds.",
+          "capturedAt": "2026-12-25T07:44:10.602Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-smt-figure-hero",
+      "route": "/learn/smt-divergence-mechanics/",
+      "type": "svg",
+      "selector": "figure[data-smt-figure=\"hero\"]",
+      "caption": "Always match highs against highs and lows against lows at identical timestamps—closing prices answer a separate question.",
+      "domHash": "867764796328dacd",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Always match highs against highs and lows against lows at identical timestamps—closing prices answer a separate question. on \"SMT Divergence: Bullish, Bearish, NQ and ES\". Always match highs against highs and lows against lows at identical timestamps—closing prices answer a separate question.",
+        "keyElements": [
+          "Bearish SMT (High vs. High)",
+          "Anchor High (NQ 100 / ES 200)",
+          "NQ 102 (HH)",
+          "ES 199 (LH)",
+          "Crack: NQ swept high; ES failed to confirm.",
+          "Bullish SMT (Low vs. Low)",
+          "NQ 98 (LL)",
+          "ES 201 (HL)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:11:30.382Z"
+      }
+    },
+    {
+      "elementId": "data-smt-figure-inverse",
+      "route": "/learn/smt-divergence-mechanics/",
+      "type": "svg",
+      "selector": "figure[data-smt-figure=\"inverse\"]",
+      "caption": "Never apply same-direction high-to-high tests on DXY against EUR/USD; declare the inverted extreme pair before checking candles.",
+      "domHash": "054cd798b9b2ca53",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Never apply same-direction high-to-high tests on DXY against EUR/USD; declare the inverted extreme pair before checking candles. on \"SMT Divergence: Bullish, Bearish, NQ and ES\". Never apply same-direction high-to-high tests on DXY against EUR/USD; declare the inverted extreme pair before checking candles.",
+        "keyElements": [
+          "Direct Pair (EUR/USD vs. GBP/USD)",
+          "Compare High vs. High (Bearish)",
+          "Compare Low vs. Low (Bullish)",
+          "Same session & timezone required",
+          "Rule: H-to-H / L-to-L",
+          "Inverse Pair (DXY vs. EUR/USD)",
+          "Compare DXY High vs. EUR/USD Low",
+          "Compare DXY Low vs. EUR/USD High"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:13:06.073Z"
+      }
+    },
+    {
+      "elementId": "data-smt-figure-disappear",
+      "route": "/learn/smt-divergence-mechanics/",
+      "type": "svg",
+      "selector": "figure[data-smt-figure=\"disappear\"]",
+      "caption": "Record recognition time, comparison window end, and any later catch-up—a snapshot does not guarantee permanent divergence.",
+      "domHash": "41e27bab367375e5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Record recognition time, comparison window end, and any later catch-up—a snapshot does not guarantee permanent divergence. on \"SMT Divergence: Bullish, Bearish, NQ and ES\". Record recognition time, comparison window end, and any later catch-up—a snapshot does not guarantee permanent divergence.",
+        "keyElements": [
+          "T1: Preselected Anchors",
+          "NQ High = 100",
+          "ES High = 200",
+          "Baseline extremes locked",
+          "T2: Divergence Snapshot",
+          "NQ = 102 (Broken)",
+          "ES = 199 (Held)",
+          "Valid snapshot at T2"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:14:42.104Z"
+      }
+    },
+    {
+      "elementId": "data-smt-figure-workflow",
+      "route": "/learn/smt-divergence-mechanics/",
+      "type": "svg",
+      "selector": "figure[data-smt-figure=\"workflow\"]",
+      "caption": "Evaluate SMT alongside an explicit entry/invalidation rule and test rejected winners vs. accepted losers after transaction costs.",
+      "domHash": "91463e1e090cae23",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Evaluate SMT alongside an explicit entry/invalidation rule and test rejected winners vs. accepted losers after transaction costs. on \"SMT Divergence: Bullish, Bearish, NQ and ES\". Evaluate SMT alongside an explicit entry/invalidation rule and test rejected winners vs. accepted losers after transaction costs.",
+        "keyElements": [
+          "1. Liquidity Anchor",
+          "HTF / Session extreme",
+          "2. SMT Check",
+          "Matched feed & time",
+          "3. MSS + PD Array",
+          "Displacement & stop",
+          "4. Control Test",
+          "With vs. without SMT"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:16:17.358Z"
+      }
+    },
+    {
+      "elementId": "data-smt-figure-scene",
+      "route": "/learn/smt-divergence-mechanics/",
+      "type": "interactive",
+      "selector": "figure[data-smt-figure=\"scene\"]",
+      "caption": "Compare matched 09:30–10:45 candle highs or lows across NQ and ES; switch branches to observe how catch-up breaks erase live non-confirmation.",
+      "domHash": "0d1ec7e7a8a8e18e",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Compare matched 09:30–10:45 candle highs or lows across NQ and ES; switch branches to observe how catch-up breaks erase live non-confirmation. on \"SMT Divergence: Bullish, Bearish, NQ and ES\". Compare matched 09:30–10:45 candle highs or lows across NQ and ES; switch branches to observe how catch-up breaks erase live non-confirmation. Includes interactive step/playback controls.",
+        "keyElements": [
+          "NQ",
+          "ES",
+          "NQ Anchor: 100",
+          "ES Anchor: 200",
+          "09:30",
+          "09:45"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T12:17:54.054Z"
+      }
+    },
+    {
+      "elementId": "data-smt-figure-sequence",
+      "route": "/learn/smt-divergence-mechanics/",
+      "type": "svg",
+      "selector": "figure[data-smt-figure=\"sequence\"]",
+      "caption": "Walk through each verification gate in order before treating an intermarket disagreement as a valid study filter.",
+      "domHash": "11795fddef3765cf",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Walk through each verification gate in order before treating an intermarket disagreement as a valid study filter. on \"SMT Divergence: Bullish, Bearish, NQ and ES\". Walk through each verification gate in order before treating an intermarket disagreement as a valid study filter.",
+        "keyElements": [
+          "SVG element (figure[data-smt-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:19:29.492Z"
+      }
+    },
+    {
+      "elementId": "data-smt-figure-calculator",
+      "route": "/learn/smt-divergence-mechanics/",
+      "type": "svg",
+      "selector": "figure[data-smt-figure=\"calculator\"]",
+      "caption": "Enter 201 in the optional catch-up field (with NQ 100->102 and ES 200->199) to reproduce Section 26.3 divergence erasure.",
+      "domHash": "535a98787b255e4a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Enter 201 in the optional catch-up field (with NQ 100->102 and ES 200->199) to reproduce Section 26.3 divergence erasure. on \"SMT Divergence: Bullish, Bearish, NQ and ES\". Enter 201 in the optional catch-up field (with NQ 100->102 and ES 200->199) to reproduce Section 26.3 divergence erasure.",
+        "keyElements": [
+          "SVG element (figure[data-smt-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:21:04.283Z"
+      }
+    },
+    {
+      "elementId": "data-smt-figure-checklist",
+      "route": "/learn/smt-divergence-mechanics/",
+      "type": "svg",
+      "selector": "figure[data-smt-figure=\"checklist\"]",
+      "caption": "Confirm every feed, contract, and structural check before treating intermarket divergence as part of a trade plan.",
+      "domHash": "e2c0bdf12cc46864",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Confirm every feed, contract, and structural check before treating intermarket divergence as part of a trade plan. on \"SMT Divergence: Bullish, Bearish, NQ and ES\". Confirm every feed, contract, and structural check before treating intermarket divergence as part of a trade plan.",
+        "keyElements": [
+          "SVG element (figure[data-smt-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:22:40.695Z"
+      }
+    }
+  ]
+}

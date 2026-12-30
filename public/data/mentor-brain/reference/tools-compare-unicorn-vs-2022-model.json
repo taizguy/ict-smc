@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-unicorn-vs-2022-model",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/unicorn-vs-2022-model/",
+  "title": "ICT Unicorn Model vs. ICT 2022 Model",
+  "contentHash": "acc048c35c1f9f1d559f89300ce0804e5c1d533e614665f90a12b83be7203daf",
+  "learnedAt": "2026-12-25T08:01:40.712Z",
+  "rawTextLength": 4622,
+  "headings": [
+    "ICT Unicorn Model vs. ICT 2022 Model",
+    "Key Operational Distinction",
+    "Test Structural Preconditions Live",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "ict-unicorn-model",
+      "term": "ICT Unicorn Model",
+      "summary": "An execution model that requires a liquidity sweep followed by a Breaker Block overlapping a displacement Fair Value Gap.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/unicorn-vs-2022-model/",
+          "heading": "Key Operational Distinction",
+          "quote": "The 2022 Model requires a liquidity sweep, MSS, and FVG; the Unicorn Model adds the stricter requirement of a Breaker Block overlapping that FVG.",
+          "capturedAt": "2026-12-25T08:01:40.712Z"
+        }
+      ]
+    },
+    {
+      "id": "ict-2022-model",
+      "term": "ICT 2022 Model",
+      "summary": "An execution model consisting of a liquidity sweep, market structure shift (MSS), and a Fair Value Gap retracement sequence.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/unicorn-vs-2022-model/",
+          "heading": "Key Operational Distinction",
+          "quote": "The 2022 Model requires a liquidity sweep, MSS, and FVG; the Unicorn Model adds the stricter requirement of a Breaker Block overlapping that FVG.",
+          "capturedAt": "2026-12-25T08:01:40.712Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/unicorn-vs-2022-model/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Test Structural Preconditions Live",
+      "domHash": "d4855c686e408fff",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Test Structural Preconditions Live on \"ICT Unicorn Model vs. ICT 2022 Model\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "PRIOR HIGH (SWEPT)",
+          "BREAKER ZONE",
+          "FVG OVERLAP",
+          "H1",
+          "OB",
+          "SWEEP",
+          "BREAK",
+          "RETEST"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:34:35.096Z"
+      }
+    }
+  ]
+}

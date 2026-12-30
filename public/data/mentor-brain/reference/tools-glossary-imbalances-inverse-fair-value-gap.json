@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-imbalances-inverse-fair-value-gap",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/imbalances/inverse-fair-value-gap/",
+  "title": "Inverse fair value gap",
+  "contentHash": "537ad0f7505d27a1d50e2f6cb49da24e160660ecf7e8a82b0178678a54538bdc",
+  "learnedAt": "2026-12-25T08:04:02.975Z",
+  "rawTextLength": 6234,
+  "headings": [
+    "Inverse fair value gap",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Related masterclass",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "inverse-fair-value-gap",
+      "term": "Inverse fair value gap",
+      "summary": "An IFVG studies a previously formed FVG after an opposing close through its far boundary, with a possible opposite-role retest.",
+      "rules": [
+        "First verify the original three-candle FVG. Mark the opposing close through the full interval, then evaluate a return using the original boundaries.",
+        "An IFVG requires a completed three-candle FVG followed by an opposing body close beyond its far boundary; a close back across invalidates the flip."
+      ],
+      "prerequisites": [
+        "Fair value gap"
+      ],
+      "citations": [
+        {
+          "url": "/tools/glossary/imbalances/inverse-fair-value-gap/",
+          "heading": "Inverse fair value gap",
+          "quote": "An IFVG studies a previously formed FVG after an opposing close through its far boundary, with a possible opposite-role retest.",
+          "capturedAt": "2026-12-25T08:04:02.975Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-imbalances-inverse-fair-value-gap-vis-1",
+      "route": "/tools/glossary/imbalances/inverse-fair-value-gap/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: bullish FVG 100–102 is crossed by a close at 99. A later rally rejected at 101 is a bearish inversion study; a reclaim above 102 challenges that idea.",
+      "domHash": "587be8c69e4c1083",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: bullish FVG 100–102 is crossed by a close at 99. A later rally rejected at 101 is a bearish inversion study; a reclaim above 102 challenges that idea. on \"Inverse fair value gap\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: bullish FVG 100–102 is crossed by a close at 99. A later rally rejected at 101 is a bear",
+        "keyElements": [
+          "Original FVG",
+          "Opposing close < far edge",
+          "IFVG Resistance Retest",
+          "Close > FVG High invalidates"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:25:26.700Z"
+      }
+    }
+  ]
+}

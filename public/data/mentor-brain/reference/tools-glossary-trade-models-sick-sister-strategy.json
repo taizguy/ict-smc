@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-trade-models-sick-sister-strategy",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/trade-models/sick-sister-strategy/",
+  "title": "Sick Sister",
+  "contentHash": "c2978530246ac35ef73073990651c007fece5f2b5b407074604e39c9c45018a5",
+  "learnedAt": "2026-12-25T08:06:01.346Z",
+  "rawTextLength": 7807,
+  "headings": [
+    "Sick Sister",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Related masterclass",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "sick-sister",
+      "term": "Sick Sister",
+      "summary": "Sick Sister compares Dow (YM), ES, and Nasdaq (NQ) highs in consolidation and studies lagging Nasdaq for a conditional catch-up move. It is not a rule to buy the weakest index.",
+      "rules": [
+        "Align the three markets' sessions and corresponding reference highs.",
+        "Record the relative performance, then require the selected market's own location and entry condition."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/sick-sister-strategy/",
+          "heading": "Sick Sister",
+          "quote": "Sick Sister compares Dow (YM), ES, and Nasdaq (NQ) highs in consolidation and studies lagging Nasdaq for a conditional catch-up move. It is not a rule to buy the weakest index.",
+          "capturedAt": "2026-12-25T08:06:01.346Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-trade-models-sick-sister-strategy-vis-1",
+      "route": "/tools/glossary/trade-models/sick-sister-strategy/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: A takes two reference highs, B takes one and C takes neither. C can later catch up, remain weak or continue falling; comparison alone chooses none of those outcomes.",
+      "domHash": "9ec76b9dbe39da81",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: A takes two reference highs, B takes one and C takes neither. C can later catch up, remain weak or continue falling; comparison alone chooses none of those outcomes. on \"Sick Sister\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: A takes two reference highs, B takes one and C takes neither. C can later catch up, ",
+        "keyElements": [
+          "YM (Dow) — Cleared",
+          "ES (S&P) — Cleared",
+          "NQ — Laggard",
+          "Conditional catch-up study"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T01:09:50.718Z"
+      }
+    }
+  ]
+}

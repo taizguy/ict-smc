@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-42-the-1st-presented-fvg-the-0931-rule",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/the-1st-presented-fvg-the-0931-rule/",
+  "title": "ICT First Presented FVG and First-Hour Range",
+  "contentHash": "982407fab65e2a900b63c43626fc786d3d867de2993d8df18154328eda387c34",
+  "learnedAt": "2026-12-25T07:40:35.904Z",
+  "rawTextLength": 17639,
+  "headings": [
+    "ICT First Presented FVG and First-Hour Range",
+    "Key Takeaways",
+    "What makes the first presented FVG qualify?",
+    "Does the rule always start at 09:31?",
+    "Worked selection: reject A, then evaluate B",
+    "What ends the idea, and what if there is no retracement?",
+    "Separate selection, entry and invalidation prices",
+    "Study the bearish mirror and rejected winners",
+    "What is the ICT first hour dealing range?",
+    "How to study the ICT first hour dealing range step by step",
+    "The ICT first hour dealing range: a worked example",
+    "When the ICT first hour dealing range interpretation fails",
+    "What if there is no clear initial daily bias?",
+    "Keep the running range separate from the completed range",
+    "Measure projections in both directions",
+    "Three later-session outcomes to compare",
+    "Frequently Asked Questions",
+    "How is its midpoint calculated?+",
+    "Is it the same as the RTH opening gap?+",
+    "Can I use the final high before 10:30?+",
+    "Must a range projection be reached?+",
+    "Why does the first presented FVG rule start at 09:31 instead of 09:30?+",
+    "What is a 1st Presented FVG reflection (mirror FVG)?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ict-first-presented-fvg-0931-rule",
+      "term": "ICT First Presented Fair Value Gap (09:31 rule)",
+      "summary": "A session-filtered 3-candle imbalance that departs from a preceding balanced area after the 09:30 New York cash open and confirms only when candle 3 closes.",
+      "rules": [
+        "Wait for Candle 3 close (09:31+)",
+        "Depart prior balance"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-1st-presented-fvg-the-0931-rule/",
+          "heading": "ICT First Presented FVG and First-Hour Range",
+          "quote": "The ICT First Presented Fair Value Gap (09:31 rule) is a session-filtered 3-candle imbalance that departs from a preceding balanced area after the 09:30 New York cash open and confirms only when candle 3 closes.",
+          "capturedAt": "2026-12-25T07:40:35.904Z"
+        }
+      ]
+    },
+    {
+      "id": "first-hour-dealing-range",
+      "term": "09:30-10:30 First-Hour Dealing Range",
+      "summary": "The high-low interval formed between 09:30 and 10:30 New York time, frozen after 10:30 with midpoint and ±0.5D/±1.0D projections.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-1st-presented-fvg-the-0931-rule/",
+          "heading": "What is the ICT first hour dealing range?",
+          "quote": "The first hour dealing range is the high-low interval formed between 09:30 and 10:30 New York time in this 2026 study.",
+          "capturedAt": "2026-12-25T07:40:35.904Z"
+        }
+      ]
+    },
+    {
+      "id": "reflection-fvg",
+      "term": "1st Presented FVG reflection (mirror FVG)",
+      "summary": "A mirror-polarity model that occurs when an initial post-09:30 First Presented FVG fails or reverses after an opening sweep and the very next opposing Fair Value Gap forms in the opposite direction.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-1st-presented-fvg-the-0931-rule/",
+          "heading": "Study the bearish mirror and rejected winners",
+          "quote": "A 1st Presented FVG reflection (mirror-polarity model) occurs when an initial post-09:30 First Presented FVG fails or reverses after an opening sweep and the very next opposing Fair Value Gap forms in the opposite direction-often overlapping or inverting across the initial interval or its 50% CE midpoint as a conditional role-reversal reference.",
+          "capturedAt": "2026-12-25T07:40:35.904Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-fpfvg-figure-hero",
+      "route": "/learn/the-1st-presented-fvg-the-0931-rule/",
+      "type": "svg",
+      "selector": "figure[data-fpfvg-figure=\"hero\"]",
+      "caption": "Write bar timestamps alongside recognition times so neither a 09:30 open candle nor a 10:20 high contaminates earlier plans.",
+      "domHash": "06951cdc778f116c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Write bar timestamps alongside recognition times so neither a 09:30 open candle nor a 10:20 high contaminates earlier plans. on \"ICT First Presented FVG and First-Hour Range\". Write bar timestamps alongside recognition times so neither a 09:30 open candle nor a 10:20 high contaminates earlier plans.",
+        "keyElements": [
+          "1st Presented FVG (09:31–10:00)",
+          "1. Wait for Candle 3 close (09:31+)",
+          "2. Depart prior balance (99–104 -> 104–106)",
+          "Separate Selection, Entry (105 CE), & Invalidation (<104)",
+          "First-Hour Range (09:30–10:30)",
+          "09:50 Running: 100–110 (Mid 105)",
+          "10:30 Frozen: 100–116 (D=16, Mid 108)",
+          "±0.5D: 92 / 124 | ±1.0D: 84 / 132"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:12:06.746Z"
+      }
+    },
+    {
+      "elementId": "data-fpfvg-figure-candidate",
+      "route": "/learn/the-1st-presented-fvg-the-0931-rule/",
+      "type": "svg",
+      "selector": "figure[data-fpfvg-figure=\"candidate\"]",
+      "caption": "If rejected Candidate A later bounces, log it honestly to measure the cost of your departure filter rather than changing rules mid-study.",
+      "domHash": "118a6b7b5668f80d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "If rejected Candidate A later bounces, log it honestly to measure the cost of your departure filter rather than changing rules mid-study. on \"ICT First Presented FVG and First-Hour Range\". If rejected Candidate A later bounces, log it honestly to measure the cost of your departure filter rather than changing rules mid-study.",
+        "keyElements": [
+          "Candidate A: 101–102 (Rejected)",
+          "Prior Balanced Area (99–104)",
+          "Genuine FVG, yet stuck inside balance",
+          "Candidate B: 104–106 (Qualifies)",
+          "Departure FVG 104–106 | CE = 105",
+          "105.5 enters B without hitting 105 CE",
+          "104.5 crosses CE; fill depends on order & liquidity"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:13:41.678Z"
+      }
+    },
+    {
+      "elementId": "data-fpfvg-figure-scene",
+      "route": "/learn/the-1st-presented-fvg-the-0931-rule/",
+      "type": "interactive",
+      "selector": "figure[data-fpfvg-figure=\"scene\"]",
+      "caption": "Compare CE retest fills, close-below-104 invalidations, and unfilled 105.5 misses under the same pre-declared rule.",
+      "domHash": "2968d94c7627947e",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Compare CE retest fills, close-below-104 invalidations, and unfilled 105.5 misses under the same pre-declared rule. on \"ICT First Presented FVG and First-Hour Range\". Compare CE retest fills, close-below-104 invalidations, and unfilled 105.5 misses under the same pre-declared rule. Includes interactive step/playback controls.",
+        "keyElements": [
+          "CE 105 (FVG 104–106)",
+          "09:30",
+          "09:31",
+          "09:32",
+          "FVG 104–106 | CE 105",
+          "Confirmed at C3 close",
+          "09:32 Low: 106.0",
+          "Retest & hold"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T09:15:18.394Z"
+      }
+    },
+    {
+      "elementId": "data-fpfvg-figure-decisions",
+      "route": "/learn/the-1st-presented-fvg-the-0931-rule/",
+      "type": "svg",
+      "selector": "figure[data-fpfvg-figure=\"decisions\"]",
+      "caption": "Also record unfilled moves that leave 104–106 without returning to 105—never chase or log an unexecuted move as a win.",
+      "domHash": "277186d243824ca5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Also record unfilled moves that leave 104–106 without returning to 105—never chase or log an unexecuted move as a win. on \"ICT First Presented FVG and First-Hour Range\". Also record unfilled moves that leave 104–106 without returning to 105—never chase or log an unexecuted move as a win.",
+        "keyElements": [
+          "1. Selection",
+          "Bullish 104–106 / Bearish 106–108",
+          "Context + C3 close",
+          "2. Entry Price",
+          "Edge 106 vs. CE 105 vs. Deeper",
+          "Different fill statistics",
+          "3. Invalidation",
+          "Close < 104 vs. Swing Stop"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:16:52.759Z"
+      }
+    },
+    {
+      "elementId": "data-fpfvg-figure-firsthour",
+      "route": "/learn/the-1st-presented-fvg-the-0931-rule/",
+      "type": "svg",
+      "selector": "figure[data-fpfvg-figure=\"firsthour\"]",
+      "caption": "Arithmetic projections describe measured range multiples, not guaranteed targets or statistical confidence bounds.",
+      "domHash": "a6ada2cba6ee63ea",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Arithmetic projections describe measured range multiples, not guaranteed targets or statistical confidence bounds. on \"ICT First Presented FVG and First-Hour Range\". Arithmetic projections describe measured range multiples, not guaranteed targets or statistical confidence bounds.",
+        "keyElements": [
+          "At 09:50 (Running)",
+          "100 – 110 (Mid: 105)",
+          "10:20 high (116) is NOT known yet",
+          "Keep screenshot separate",
+          "At 10:30 Close (Frozen: 09:30–10:29 Bars)",
+          "100 – 116 | D = 16 | Mid = 108",
+          "+0.5D = 124 | +1.0D = 132",
+          "-0.5D = 92 | -1.0D = 84"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:18:28.233Z"
+      }
+    },
+    {
+      "elementId": "data-fpfvg-figure-calculator",
+      "route": "/learn/the-1st-presented-fvg-the-0931-rule/",
+      "type": "svg",
+      "selector": "figure[data-fpfvg-figure=\"calculator\"]",
+      "caption": "Verify both bar recognition timestamps and order-fill assumptions before judging first-hour results.",
+      "domHash": "98eff83ca7c3a4d3",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Verify both bar recognition timestamps and order-fill assumptions before judging first-hour results. on \"ICT First Presented FVG and First-Hour Range\". Verify both bar recognition timestamps and order-fill assumptions before judging first-hour results.",
+        "keyElements": [
+          "SVG element (figure[data-fpfvg-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:20:04.869Z"
+      }
+    },
+    {
+      "elementId": "data-fpfvg-figure-sequence",
+      "route": "/learn/the-1st-presented-fvg-the-0931-rule/",
+      "type": "interactive",
+      "selector": "figure[data-fpfvg-figure=\"sequence\"]",
+      "caption": "Recognition and participation are different results—never credit an unreturned order with a fictional fill.",
+      "domHash": "a1e31a0359260e42",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Recognition and participation are different results—never credit an unreturned order with a fictional fill. on \"ICT First Presented FVG and First-Hour Range\". Recognition and participation are different results—never credit an unreturned order with a fictional fill. Includes interactive step/playback controls.",
+        "keyElements": [
+          "INTERACTIVE element (figure[data-fpfvg-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T09:21:41.207Z"
+      }
+    },
+    {
+      "elementId": "data-fpfvg-figure-checklist",
+      "route": "/learn/the-1st-presented-fvg-the-0931-rule/",
+      "type": "svg",
+      "selector": "figure[data-fpfvg-figure=\"checklist\"]",
+      "caption": "First presented means first qualified in context—not automatically best or guaranteed to fill.",
+      "domHash": "5dd12bd2c1f26c14",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "First presented means first qualified in context—not automatically best or guaranteed to fill. on \"ICT First Presented FVG and First-Hour Range\". First presented means first qualified in context—not automatically best or guaranteed to fill.",
+        "keyElements": [
+          "SVG element (figure[data-fpfvg-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:23:16.504Z"
+      }
+    }
+  ]
+}

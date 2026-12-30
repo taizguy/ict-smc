@@ -1,0 +1,577 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-64-silver-bullet-model",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/silver-bullet-model/",
+  "title": "ICT Silver Bullet: Time-Windowed FVG Entries",
+  "contentHash": "37316b7f98cd832362ec633132816f07e3afa28d301216f14601481faf910597",
+  "learnedAt": "2026-12-25T07:46:08.851Z",
+  "rawTextLength": 27752,
+  "headings": [
+    "ICT Silver Bullet: Time-Windowed FVG Entries",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. What is the ICT Silver Bullet model?",
+    "2. What should you understand first?",
+    "3. What are the ICT Silver Bullet times?",
+    "Bar opens and closes are not the same timestamp",
+    "4. Context comes before the entry gap",
+    "Offered range is not booked profit",
+    "5. A step-by-step Silver Bullet checklist",
+    "6. How to draw the Silver Bullet FVG",
+    "7. Choose the rule before the outcome",
+    "8. Formation, fill and exit: three different clocks",
+    "9. Bullish worked example: from sweep to return",
+    "10. Bearish worked example: a separate ES sequence",
+    "11. A qualifying setup that loses",
+    "12. Missed entries and correct no-trade decisions",
+    "13. Why a candle touch does not prove a fill",
+    "14. Futures points, ticks and risk arithmetic",
+    "15. Timeframes, news and changing market conditions",
+    "16. Silver Bullet versus other ICT concepts",
+    "17. Common mistakes and myths",
+    "18. Backtest the rule, not hindsight",
+    "19. Practice before revealing the ending",
+    "20. Glossary",
+    "21. Frequently asked questions",
+    "What is a Silver Bullet in ICT trading?+",
+    "What are the Silver Bullet times in Pakistan?+",
+    "What is the win rate of the ICT Silver Bullet strategy?+",
+    "Must the trade close before the Silver Bullet hour ends?+",
+    "Are a sweep and MSS always required?+",
+    "Should I enter at the FVG edge or its midpoint?+",
+    "What if more than one FVG forms?+",
+    "Does a Silver Bullet setup occur every day?+",
+    "22. Your next study",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ict-silver-bullet",
+      "term": "ICT Silver Bullet",
+      "summary": "The ICT Silver Bullet is a time-based entry framework taught by Michael J. Huddleston that combines a selected price objective with a fair value gap during a specified New York-local hour.",
+      "rules": [
+        "Use New York local time with daylight saving.",
+        "Wait for candle 3 to close before confirming the gap."
+      ],
+      "prerequisites": [
+        "Candlestick OHLC",
+        "Confirmed swing highs and lows",
+        "Liquidity references"
+      ],
+      "citations": [
+        {
+          "url": "/learn/silver-bullet-model/",
+          "heading": "Quick Answer",
+          "quote": "The ICT Silver Bullet is a time-based entry framework taught by Michael J. Huddleston. It combines a selected price objective with a fair value gap during a specified New York-local hour.",
+          "capturedAt": "2026-12-25T07:46:08.851Z"
+        }
+      ]
+    },
+    {
+      "id": "consequent-encroachment",
+      "term": "Consequent Encroachment (CE)",
+      "summary": "Consequent encroachment is the arithmetic midpoint of the FVG, calculated as the lower FVG bound plus the upper FVG bound divided by two.",
+      "rules": [
+        "Calculate as (lower FVG bound + upper FVG bound) / 2."
+      ],
+      "prerequisites": [
+        "FVG geometry"
+      ],
+      "citations": [
+        {
+          "url": "/learn/silver-bullet-model/",
+          "heading": "6. How to draw the Silver Bullet FVG",
+          "quote": "CE = (lower FVG bound + upper FVG bound) / 2. It is the arithmetic midpoint, not a probability formula.",
+          "capturedAt": "2026-12-25T07:46:08.851Z"
+        }
+      ]
+    },
+    {
+      "id": "fair-value-gap",
+      "term": "Fair Value Gap (FVG)",
+      "summary": "A positive-width outer-wick gap between C1 and completed C3 under the stated three-candle convention.",
+      "rules": [
+        "Use wick extremes, not only bodies.",
+        "C3 low must be strictly above C1 high for a bullish gap, or C3 high strictly below C1 low for a bearish gap."
+      ],
+      "prerequisites": [
+        "Three consecutive completed candles"
+      ],
+      "citations": [
+        {
+          "url": "/learn/silver-bullet-model/",
+          "heading": "6. How to draw the Silver Bullet FVG",
+          "quote": "A bullish FVG exists when C3 low is above C1 high; a bearish FVG exists when C3 high is below C1 low. Use the wick extremes, not only bodies.",
+          "capturedAt": "2026-12-25T07:46:08.851Z"
+        },
+        {
+          "url": "/learn/silver-bullet-model/",
+          "heading": "20. Glossary",
+          "quote": "FVG A positive-width outer-wick gap between C1 and completed C3 under the stated three-candle convention.",
+          "capturedAt": "2026-12-25T07:46:08.851Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-silver-figure-overview",
+      "route": "/learn/silver-bullet-model/",
+      "type": "canvas",
+      "selector": "figure[data-silver-figure=\"overview\"]",
+      "caption": "Read the clock and completed evidence before revealing the ending. The gap is unavailable until 10:07; a later target touch is not a profit without an entry.Invented teaching prices · not a real trade",
+      "domHash": "cde5733cccaa7137",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Read the clock and completed evidence before revealing the ending. The gap is unavailable until 10:07; a later target touch is not a profit without an entry.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". Read the clock and completed evidence before revealing the ending. The gap is unavailable until 10:07; a later target touch is not a profit without an entry. Invented teaching prices · not a real tr",
+        "keyElements": [
+          "NY",
+          "10:04",
+          "FVG",
+          "C1 → C2 → C3",
+          "10:03 NY"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T13:54:05.527Z"
+      }
+    },
+    {
+      "elementId": "data-silver-figure-clock",
+      "route": "/learn/silver-bullet-model/",
+      "type": "interactive",
+      "selector": "figure[data-silver-figure=\"clock\"]",
+      "caption": "The end date matters: Karachi can cross into the next day. Local conversions are computed with IANA time zones.Invented teaching prices · not a real trade",
+      "domHash": "50592a7d40f4be38",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The end date matters: Karachi can cross into the next day. Local conversions are computed with IANA time zones.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". The end date matters: Karachi can cross into the next day. Local conversions are computed with IANA time zones. Invented teaching prices · not a real trade",
+        "keyElements": [
+          "INTERACTIVE element (figure[data-silver-figure=\"clock\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:55:41.689Z"
+      }
+    },
+    {
+      "elementId": "data-silver-figure-context",
+      "route": "/learn/silver-bullet-model/",
+      "type": "svg",
+      "selector": "figure[data-silver-figure=\"context\"]",
+      "caption": "The selected low is 19,996 and the objective is 20,022. The M1 cutout shows only the local event; no extra higher-timeframe history is invented.Invented teaching prices · not a real trade",
+      "domHash": "6489c93c547bdad5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The selected low is 19,996 and the objective is 20,022. The M1 cutout shows only the local event; no extra higher-timeframe history is invented.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". The selected low is 19,996 and the objective is 20,022. The M1 cutout shows only the local event; no extra higher-timeframe history is invented. Invented teaching prices · not a real trade",
+        "keyElements": [
+          "Prior reference",
+          "19,996",
+          "CE 20,005",
+          "10:03 NY",
+          "10:06 NY",
+          "Objective",
+          "20,022"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:57:17.269Z"
+      }
+    },
+    {
+      "elementId": "data-silver-figure-step-1",
+      "route": "/learn/silver-bullet-model/",
+      "type": "svg",
+      "selector": "figure[data-silver-figure=\"step-1\"]",
+      "caption": "Context above; execution belowInvented teaching prices · not a real trade",
+      "domHash": "c50b1c3d740fa451",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Context above; execution belowInvented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". Context above; execution below Invented teaching prices · not a real trade",
+        "keyElements": [
+          "Context above; execution below",
+          "Prior reference",
+          "19,996",
+          "M1"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:58:51.906Z"
+      }
+    },
+    {
+      "elementId": "data-silver-figure-step-2",
+      "route": "/learn/silver-bullet-model/",
+      "type": "svg",
+      "selector": "figure[data-silver-figure=\"step-2\"]",
+      "caption": "One New York hour, three clocksInvented teaching prices · not a real trade",
+      "domHash": "cefe3269bd0568da",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "One New York hour, three clocksInvented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". One New York hour, three clocks Invented teaching prices · not a real trade",
+        "keyElements": [
+          "NY",
+          "10:00",
+          "11:00",
+          "1h",
+          "UTC / Asia/Karachi"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T14:00:26.527Z"
+      }
+    },
+    {
+      "elementId": "data-silver-figure-step-3",
+      "route": "/learn/silver-bullet-model/",
+      "type": "svg",
+      "selector": "figure[data-silver-figure=\"step-3\"]",
+      "caption": "Prior referenceInvented teaching prices · not a real trade",
+      "domHash": "3e0572d30d2671b5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Prior referenceInvented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". Prior reference Invented teaching prices · not a real trade",
+        "keyElements": [
+          "Prior reference",
+          "19,996"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T14:02:01.937Z"
+      }
+    },
+    {
+      "elementId": "data-silver-figure-step-4",
+      "route": "/learn/silver-bullet-model/",
+      "type": "svg",
+      "selector": "figure[data-silver-figure=\"step-4\"]",
+      "caption": "Known at closeInvented teaching prices · not a real trade",
+      "domHash": "5b9f3554d24eadff",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Known at closeInvented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". Known at close Invented teaching prices · not a real trade",
+        "keyElements": [
+          "C3",
+          "10:07",
+          "NY",
+          "Known at close",
+          "C1 / 10:05",
+          "C2 / 10:06",
+          "C3 / 10:07"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T14:03:37.063Z"
+      }
+    },
+    {
+      "elementId": "data-silver-figure-step-5",
+      "route": "/learn/silver-bullet-model/",
+      "type": "svg",
+      "selector": "figure[data-silver-figure=\"step-5\"]",
+      "caption": "The gap must survive the closeInvented teaching prices · not a real trade",
+      "domHash": "769f51471aa3c08d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The gap must survive the closeInvented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". The gap must survive the close Invented teaching prices · not a real trade",
+        "keyElements": [
+          "20,006 > 20,004",
+          "Points",
+          "FVG",
+          "20,006",
+          "> 20,004",
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T14:05:11.358Z"
+      }
+    },
+    {
+      "elementId": "data-silver-figure-step-6",
+      "route": "/learn/silver-bullet-model/",
+      "type": "svg",
+      "selector": "figure[data-silver-figure=\"step-6\"]",
+      "caption": "One distance. Four contract values.Invented teaching prices · not a real trade",
+      "domHash": "d9407aed1b5f4b6f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "One distance. Four contract values.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". One distance. Four contract values. Invented teaching prices · not a real trade",
+        "keyElements": [
+          "One distance. Four contract values.",
+          "45",
+          "Ticks",
+          "Objective",
+          "20,022",
+          "Entry",
+          "20,005",
+          "Stop trigger"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T14:06:46.096Z"
+      }
+    },
+    {
+      "elementId": "data-silver-figure-step-7",
+      "route": "/learn/silver-bullet-model/",
+      "type": "svg",
+      "selector": "figure[data-silver-figure=\"step-7\"]",
+      "caption": "Keep every outcome in the recordInvented teaching prices · not a real trade",
+      "domHash": "cf1c45b1390624fc",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Keep every outcome in the recordInvented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". Keep every outcome in the record Invented teaching prices · not a real trade",
+        "keyElements": [
+          "Keep every outcome in the record",
+          "01",
+          "Modeled target",
+          "02",
+          "Modeled loss",
+          "03",
+          "No return / no fill",
+          "04"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T14:08:21.095Z"
+      }
+    },
+    {
+      "elementId": "data-silver-figure-geometry",
+      "route": "/learn/silver-bullet-model/",
+      "type": "svg",
+      "selector": "figure[data-silver-figure=\"geometry\"]",
+      "caption": "C1 high 20,004 versus C3 low 20,006 gives a 2-point gap and CE 20,005. If C3 low extends to 20,003, the outer ranges overlap and no bullish FVG completes.Invented teaching prices · not a real trade",
+      "domHash": "24e3c52f573c382c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "C1 high 20,004 versus C3 low 20,006 gives a 2-point gap and CE 20,005. If C3 low extends to 20,003, the outer ranges overlap and no bullish FVG completes.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". C1 high 20,004 versus C3 low 20,006 gives a 2-point gap and CE 20,005. If C3 low extends to 20,003, the outer ranges overlap and no bullish FVG completes. Invented teaching prices · not a real trade",
+        "keyElements": [
+          "Points",
+          "FVG",
+          "20,006",
+          "> 20,004",
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T14:09:56.763Z"
+      }
+    },
+    {
+      "elementId": "data-silver-figure-deadlines",
+      "route": "/learn/silver-bullet-model/",
+      "type": "svg",
+      "selector": "figure[data-silver-figure=\"deadlines\"]",
+      "caption": "10:58 formation → 11:02 return: expired in our fill-inside-hour rule. A 10:59 filled position can be held later if its separate management rule permits.Invented teaching prices · not a real trade",
+      "domHash": "fbe18917bc2ff953",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "10:58 formation → 11:02 return: expired in our fill-inside-hour rule. A 10:59 filled position can be held later if its separate management rule permits.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". 10:58 formation → 11:02 return: expired in our fill-inside-hour rule. A 10:59 filled position can be held later if its separate management rule permits. Invented teaching prices · not a real trade",
+        "keyElements": [
+          "11:00",
+          "NY",
+          "Order expired",
+          "Confirmed FVG",
+          "10:58",
+          "11:02",
+          "Entry",
+          "10:59"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T14:11:31.938Z"
+      }
+    },
+    {
+      "elementId": "data-silver-figure-bullish",
+      "route": "/learn/silver-bullet-model/",
+      "type": "canvas",
+      "selector": "figure[data-silver-figure=\"bullish\"]",
+      "caption": "Read the clock and completed evidence before revealing the ending. The gap is unavailable until 10:07; a later target touch is not a profit without an entry.Invented teaching prices · not a real trade",
+      "domHash": "255dc02d878f7d68",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Read the clock and completed evidence before revealing the ending. The gap is unavailable until 10:07; a later target touch is not a profit without an entry.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". Read the clock and completed evidence before revealing the ending. The gap is unavailable until 10:07; a later target touch is not a profit without an entry. Invented teaching prices · not a real tr",
+        "keyElements": [
+          "20022",
+          "19993.75",
+          "10:03 NY"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T14:13:09.178Z"
+      }
+    },
+    {
+      "elementId": "data-silver-figure-bearish",
+      "route": "/learn/silver-bullet-model/",
+      "type": "canvas",
+      "selector": "figure[data-silver-figure=\"bearish\"]",
+      "caption": "Invented ES-style M1, 12 January 2026, New York EST. FVG 6,004–6,006 is known at 10:18. CE 6,005; stop trigger 6,010.25; objective 5,994. Independent path, not historical execution.Invented teaching prices · not a real trade",
+      "domHash": "306a3dfb05cdb9fe",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Invented ES-style M1, 12 January 2026, New York EST. FVG 6,004–6,006 is known at 10:18. CE 6,005; stop trigger 6,010.25; objective 5,994. Independent path, not historical execution.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". Invented ES-style M1, 12 January 2026, New York EST. FVG 6,004–6,006 is known at 10:18. CE 6,005; stop trigger 6,010.25; objective 5,994. Independent path, not historical exe",
+        "keyElements": [
+          "5994",
+          "6010.25",
+          "10:14 NY"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T14:14:46.228Z"
+      }
+    },
+    {
+      "elementId": "data-silver-figure-outcomes",
+      "route": "/learn/silver-bullet-model/",
+      "type": "canvas",
+      "selector": "figure[data-silver-figure=\"outcomes\"]",
+      "caption": "The stop trigger is crossed after the assumed entry. Qualifying evidence did not guarantee a favorable ending.Invented teaching prices · not a real trade",
+      "domHash": "519d12eba8da15c0",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The stop trigger is crossed after the assumed entry. Qualifying evidence did not guarantee a favorable ending.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". The stop trigger is crossed after the assumed entry. Qualifying evidence did not guarantee a favorable ending. Invented teaching prices · not a real trade Includes interactive step/playback controls.",
+        "keyElements": [
+          "20022",
+          "19993.75",
+          "10:03 NY"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T14:16:50.475Z"
+      }
+    },
+    {
+      "elementId": "data-silver-figure-no-trade",
+      "route": "/learn/silver-bullet-model/",
+      "type": "svg",
+      "selector": "figure[data-silver-figure=\"no-trade\"]",
+      "caption": "These are classification examples, not a historical sample or a win-rate calculation. An unfilled order and a correct skip are not wins or losses.Invented teaching prices · not a real trade",
+      "domHash": "757bcf40726059ba",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "These are classification examples, not a historical sample or a win-rate calculation. An unfilled order and a correct skip are not wins or losses.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". These are classification examples, not a historical sample or a win-rate calculation. An unfilled order and a correct skip are not wins or losses. Invented teaching prices · not a real trade",
+        "keyElements": [
+          "Entry",
+          "01",
+          "No return / no fill",
+          "02",
+          "Order expired",
+          "03",
+          "No qualifying setup"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T14:18:23.246Z"
+      }
+    },
+    {
+      "elementId": "data-silver-figure-ambiguity",
+      "route": "/learn/silver-bullet-model/",
+      "type": "svg",
+      "selector": "figure[data-silver-figure=\"ambiguity\"]",
+      "caption": "Assume an entry at the open, 20,005. Both schematic paths share O 20,005 / H 20,022 / L 19,992 / C 20,007. One hits the objective first; the other hits the stop first. OHLC alone cannot choose between them. These are possible paths, not observed ticks.Invented teaching prices · not a real trade",
+      "domHash": "fb05bbd4fe0fecfb",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Assume an entry at the open, 20,005. Both schematic paths share O 20,005 / H 20,022 / L 19,992 / C 20,007. One hits the objective first; the other hits the stop first. OHLC alone cannot choose between them. These are possible paths, not observed ticks.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". Assume an entry at the open, 20,005. Both schematic paths share O 20,005 / H 20,022 / L 19,992 / C 20,0",
+        "keyElements": [
+          "O 20,005 / H 20,022 / L 19,992 / C 20,007",
+          "Objective",
+          "Stop trigger",
+          "Same OHLC. Different event order."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T14:19:58.255Z"
+      }
+    },
+    {
+      "elementId": "data-silver-figure-risk",
+      "route": "/learn/silver-bullet-model/",
+      "type": "svg",
+      "selector": "figure[data-silver-figure=\"risk\"]",
+      "caption": "An 8-point price distance is 32 quarter-point ticks. Change the contract to inspect its dollar exposure before costs. This is arithmetic, not an acceptable-risk recommendation.Invented teaching prices · not a real trade",
+      "domHash": "aef848f55976f233",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An 8-point price distance is 32 quarter-point ticks. Change the contract to inspect its dollar exposure before costs. This is arithmetic, not an acceptable-risk recommendation.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". An 8-point price distance is 32 quarter-point ticks. Change the contract to inspect its dollar exposure before costs. This is arithmetic, not an acceptable-risk recommendation. In",
+        "keyElements": [
+          "MNQ",
+          "$2 / Points",
+          "Points",
+          "32",
+          "Ticks",
+          "$16",
+          "8 ÷ 0.25 = 32",
+          "32 × $0.5 = $16"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T14:21:34.153Z"
+      }
+    },
+    {
+      "elementId": "data-silver-figure-journal",
+      "route": "/learn/silver-bullet-model/",
+      "type": "svg",
+      "selector": "figure[data-silver-figure=\"journal\"]",
+      "caption": "These are classification examples, not a historical sample or a win-rate calculation. An unfilled order and a correct skip are not wins or losses.Invented teaching prices · not a real trade",
+      "domHash": "4298ce7d3d006bc9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "These are classification examples, not a historical sample or a win-rate calculation. An unfilled order and a correct skip are not wins or losses.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". These are classification examples, not a historical sample or a win-rate calculation. An unfilled order and a correct skip are not wins or losses. Invented teaching prices · not a real trade",
+        "keyElements": [
+          "05",
+          "01—05",
+          "01",
+          "Modeled target",
+          "02",
+          "Modeled loss",
+          "03",
+          "No return / no fill"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T14:23:09.900Z"
+      }
+    }
+  ]
+}

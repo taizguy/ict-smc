@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-17-buyside-sellside-liquidity",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/buyside-sellside-liquidity/",
+  "title": "Buyside and Sellside Liquidity: Where Orders Rest",
+  "contentHash": "9d329160d2f6cad591e19a8b95c710b18975456b1c0ea23c6ecf60d6560fc390",
+  "learnedAt": "2026-12-25T07:33:37.646Z",
+  "rawTextLength": 13055,
+  "headings": [
+    "Buyside and Sellside Liquidity: Where Orders Rest",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. The Two-Sided Fuel Tank: Buyside vs. Sellside Liquidity",
+    "2. Order-Type Mechanics: Why Short Stops Are Buy Orders",
+    "3. Interactive 3D Order-Cluster Tower: BSL vs. SSL",
+    "4. Where BSL and SSL Cluster on Real Charts (Hierarchy)",
+    "5. Animated Sequence: How a BSL or SSL Sweep Absorbs Orders",
+    "6. Interactive BSL / SSL Target Distance & Risk Calculator",
+    "7. BSL/SSL Sweep vs. True Breakout Continuation",
+    "8. Session Pool Map: Asia, London & New York Killzones",
+    "9. Worked Blueprints: NQ BSL Raid vs. EUR/USD SSL Reclaim",
+    "10. Common Mistakes When Mapping BSL & SSL",
+    "11. Pre-Replay BSL / SSL 6-Gate Checklist (Interactive)",
+    "12. Frequently Asked Questions (Buyside & Sellside Liquidity)",
+    "What is Buyside Liquidity (BSL) in simple terms?+",
+    "What is Sellside Liquidity (SSL) in simple terms?+",
+    "Why are short sellers' stop-losses considered buyside liquidity?+",
+    "Does price always reverse after sweeping BSL or SSL?+",
+    "Which BSL and SSL levels matter most for intraday study?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "buyside-liquidity",
+      "term": "Buyside Liquidity (BSL)",
+      "summary": "Buyside Liquidity (BSL) refers to resting buy-stop orders-short sellers' stop-losses and breakout buy entries-clustered above swing highs.",
+      "rules": [
+        "BSL rests above swing highs, previous day highs (PDH), and session highs"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/buyside-sellside-liquidity/",
+          "heading": "Quick Answer",
+          "quote": "Buyside Liquidity (BSL) refers to resting buy-stop orders-short sellers' stop-losses and breakout buy entries-clustered above swing highs, while Sellside Liquidity (SSL) refers to resting sell-stop orders-long buyers' stop-losses and breakout sell entries-clustered below swing lows.",
+          "capturedAt": "2026-12-25T07:33:37.646Z"
+        }
+      ]
+    },
+    {
+      "id": "sellside-liquidity",
+      "term": "Sellside Liquidity (SSL)",
+      "summary": "Sellside Liquidity (SSL) refers to resting sell-stop orders-long buyers' stop-losses and breakout sell entries-clustered below swing lows.",
+      "rules": [
+        "SSL rests below swing lows, previous day lows (PDL), and session lows"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/buyside-sellside-liquidity/",
+          "heading": "Quick Answer",
+          "quote": "Buyside Liquidity (BSL) refers to resting buy-stop orders-short sellers' stop-losses and breakout buy entries-clustered above swing highs, while Sellside Liquidity (SSL) refers to resting sell-stop orders-long buyers' stop-losses and breakout sell entries-clustered below swing lows.",
+          "capturedAt": "2026-12-25T07:33:37.646Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-bsl-figure-bsl-comic-intro",
+      "route": "/learn/buyside-sellside-liquidity/",
+      "type": "svg",
+      "selector": "figure[data-bsl-figure=\"bsl-comic-intro\"]",
+      "domHash": "763caa514b9eb2c7",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image displays a study card titled 'Study Card: The 5 Types of Liquidity' with a quick reference taxonomy illustrating where stop-loss orders cluster across five distinct pools.",
+        "keyElements": [
+          "01 BSL/SSL: Swing Highs / Lows (Obvious peaks & troughs)",
+          "02 EQH/reH: Equal Highs / Lows (Stacked retail stops)",
+          "03 PDH/PDL: Prev. Day / Week (HTF macro magnets)",
+          "04 ASIA/LDN: Session Extremes (Killzone raid targets)",
+          "05 IRL/FVG: Internal Pools (Mid-range fuel)",
+          "Key Idea banner at the bottom stating price moves from one resting stop pool to the next"
+        ],
+        "commonMistakes": [
+          "Marking every micro 1-minute wick instead of focusing on major liquidity pools",
+          "Assuming every swept high or low must reverse immediately without checking for acceptance or rejection",
+          "Treating visual swing highs or lows as exact resting contract volumes"
+        ],
+        "verifiedAt": "2026-12-25T08:20:28.594Z"
+      }
+    },
+    {
+      "elementId": "data-bsl-figure-bsl-order-anatomy",
+      "route": "/learn/buyside-sellside-liquidity/",
+      "type": "svg",
+      "selector": "figure[data-bsl-figure=\"bsl-order-anatomy\"]",
+      "caption": "BSL: Buy-to-Cover + Breakout Buy-Stops",
+      "domHash": "75da9e3fe3a8b2df",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Candle-to-Order-Book Anatomy interface for Buyside Liquidity (BSL) versus Sellside Liquidity (SSL), specifically displaying the BSL View with a chart illustrating a swing high sweep and its corresponding order flow mechanics.",
+        "keyElements": [
+          "Candle-to-Order-Book Anatomy: BSL vs. SSL header with Order Mechanics toggle",
+          "Active BSL View (Buy-Stops) button and inactive SSL View (Sell-Stops) button",
+          "Chart View pane titled SWING HIGH SWEEP showing candlesticks piercing a dashed line representing a swing high",
+          "Order Flow pane titled WHO IS TRAPPED ABOVE?",
+          "Step 1: Short Stop-Losses = Buy-to-Cover (Forced market buy orders triggered above highs)",
+          "Step 2: Retail Breakout Buy-Stops (Chasers buying the breakout feed institutional shorts)",
+          "Buy Flow Cluster = Counter-Liquidity for Shorts banner",
+          "Caption text: BSL: Buy-to-Cover + Breakout Buy-Stops"
+        ],
+        "commonMistakes": [
+          "Marking every 1m wick instead of key structural pools",
+          "Auto-fading full bodies during clean displacement acceptance",
+          "Flipping stop order sides by treating short stops as sell orders"
+        ],
+        "verifiedAt": "2026-12-25T08:20:32.418Z"
+      }
+    },
+    {
+      "elementId": "data-bsl-figure-bsl-3d-tower",
+      "route": "/learn/buyside-sellside-liquidity/",
+      "type": "interactive",
+      "selector": "figure[data-bsl-figure=\"bsl-3d-tower\"]",
+      "caption": "Price pierces overhead BSL shelf, absorbs short stops, and displaces toward SSL. — Synthetic illustration — not live quotes.",
+      "domHash": "5949d491fd5407a1",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display an interactive liquidity workbook figure demonstrating a BSL Overhead Sweep sequence, showing price moving upward toward a resting Buyside Liquidity pool, piercing the BSL shelf, absorbing short stops, and then displacing downward toward an opposing Sellside Liquidity draw.",
+        "keyElements": [
+          "Resting BSL Pool labeled above swing highs with buy-stops",
+          "Sweep Pierces BSL via wick action",
+          "Absorption and Market Structure Shift (MSS)",
+          "Opposing SSL Draw located at the bottom of the range",
+          "Must/Avoid rules displayed below the chart for trader guidance"
+        ],
+        "commonMistakes": [
+          "Shorting before buy-stops above highs are cleared",
+          "Treating short stops as sell orders instead of buy-to-cover",
+          "Assuming every swept high will automatically reverse without waiting for displacement away from BSL"
+        ],
+        "verifiedAt": "2026-12-25T08:20:36.806Z"
+      }
+    },
+    {
+      "elementId": "data-bsl-figure-bsl-tier-hierarchy",
+      "route": "/learn/buyside-sellside-liquidity/",
+      "type": "svg",
+      "selector": "figure[data-bsl-figure=\"bsl-tier-hierarchy\"]",
+      "domHash": "fa3beaaeccc499a4",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image displays the Four-Tier Liquidity Pool Priority Ladder from a trading education page, illustrating how to organize liquidity pools by priority and filter out market noise.",
+        "keyElements": [
+          "Tier 1 Macro HTF featuring PMH/PML & PWH/PWL as the primary weekly draw",
+          "Tier 2 Daily / Session featuring PDH/PDL, Asia & London H/L as intraday killzone targets",
+          "Tier 3 Clean Clusters featuring 15m-4H EQH/EQL/reH as high-probability sweeps",
+          "Tier 4 Micro Swings featuring 1m-5m internal wicks as low priority to filter out",
+          "A button in the top right corner labeled Filter Noise First",
+          "Pool priority ladder heading stating Start From Tier 1 & Tier 2"
+        ],
+        "commonMistakes": [
+          "Marking every 1m wick and turning the chart into noisy horizontal lines",
+          "Failing to filter noise by starting from higher tiers",
+          "Treating low-priority internal wicks with the same weight as macro HTF pools"
+        ],
+        "verifiedAt": "2026-12-25T08:20:40.793Z"
+      }
+    },
+    {
+      "elementId": "data-bsl-figure-bsl-sequence-sim",
+      "route": "/learn/buyside-sellside-liquidity/",
+      "type": "interactive",
+      "selector": "figure[data-bsl-figure=\"bsl-sequence-sim\"]",
+      "domHash": "999c85848680c764",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display an interactive 4-step progressive sequence widget titled '4-Progressive Sequence: Sweep & Delivery' explaining how a buyside liquidity pool is built, swept by a price wick, reversed via a market structure shift, and directed toward a sellside liquidity target.",
+        "keyElements": [
+          "Step 1: Pool Builds showing short stops stacking above a horizontal dashed resistance line.",
+          "Step 2: Sweep Pierces showing a candlestick wick clearing the buy-stops above the line.",
+          "Step 3: CISD / Shift showing displacement breaking back inside the range.",
+          "Step 4: Opposing DOL targeting resting sellside liquidity below.",
+          "Control buttons for Auto-Play, Next Step, Reset, and step-indicator badge."
+        ],
+        "commonMistakes": [
+          "Treating short stop-losses as sell orders instead of buy-to-cover orders.",
+          "Assuming every price touch or wick breakout automatically guarantees an immediate reversal.",
+          "Failing to wait for a candle close or internal shift before executing a trade based on a liquidity sweep."
+        ],
+        "verifiedAt": "2026-12-25T08:20:45.305Z"
+      }
+    },
+    {
+      "elementId": "data-bsl-figure-bsl-calculator",
+      "route": "/learn/buyside-sellside-liquidity/",
+      "type": "svg",
+      "selector": "figure[data-bsl-figure=\"bsl-calculator\"]",
+      "caption": "Target pool is 200 ticks away vs. 80 ticks risk (2.5R at 0.5% planned risk); verify clean corridor before entry.",
+      "domHash": "0c2e4a42f9b7dbfd",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An interactive BSL / SSL Target Distance & Risk Calculator tool showing input fields for entry price, target pool price, stop invalidation, and tick size, alongside calculated readouts for target distance and planned risk.",
+        "keyElements": [
+          "BSL Target (Above) direction setting",
+          "Entry Price field set to 20100",
+          "Target Pool Price field set to 20150",
+          "Stop Invalidation field set to 20080",
+          "Tick Size field set to 0.25",
+          "Target Distance readout of 200 ticks",
+          "Planned Risk readout of 80 ticks (2.5R)",
+          "Instructional text verifying a clean corridor before entry"
+        ],
+        "commonMistakes": [
+          "Failing to measure tick distance to the target pool against invalidation stop width",
+          "Entering trades without verifying that the reward-to-risk ratio justifies corridor friction"
+        ],
+        "verifiedAt": "2026-12-25T08:20:49.128Z"
+      }
+    },
+    {
+      "elementId": "data-bsl-figure-bsl-sweep-vs-accept",
+      "route": "/learn/buyside-sellside-liquidity/",
+      "type": "svg",
+      "selector": "figure[data-bsl-figure=\"bsl-sweep-vs-accept\"]",
+      "domHash": "43c24ac3a9b9e5ba",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays two different potential market outcomes when price reaches the same Buyside Liquidity (BSL) level: Outcome A shows a wick sweep where price pierces the level and the body closes back inside for a reversal, while Outcome B shows a breakout acceptance where the full body closes and holds above the level for a continuation.",
+        "keyElements": [
+          "Same BSL Level selector buttons for Highlighting Sweep Rejection and Highlight Breakout Acceptance",
+          "Outcome A (Wick Sweep) panel showing a wick piercing the BSL dashed line with a body closing back inside leading to a reversal",
+          "Outcome B (Body Hold) panel showing full candle bodies closing and holding above the BSL dashed line leading to continuation"
+        ],
+        "commonMistakes": [
+          "Assuming every swept high or low must reverse immediately without checking candle body acceptance",
+          "Failing to distinguish between a temporary liquidity sweep and a true breakout continuation"
+        ],
+        "verifiedAt": "2026-12-25T08:20:52.952Z"
+      }
+    },
+    {
+      "elementId": "data-bsl-figure-bsl-session-cycle",
+      "route": "/learn/buyside-sellside-liquidity/",
+      "type": "svg",
+      "selector": "figure[data-bsl-figure=\"bsl-session-cycle\"]",
+      "domHash": "ddf2d47ca14af23f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the 24-Hour NY-Time (ET) Session Liquidity Ribbon, illustrating how liquidity pools refresh across different trading sessions including the Asia Range, London Raid, and NY AM Draw.",
+        "keyElements": [
+          "20:00-00:00 ET Asia Range building Asia High (BSL) and Low (SSL)",
+          "02:00-05:00 ET London Raid featuring a Judas swing sweeping the Asia Low",
+          "08:30-11:00 ET NY AM Draw expanding toward the opposing Asia High",
+          "00:00 Midnight Open and 08:30 / 09:30 NY Open markers"
+        ],
+        "commonMistakes": [
+          "Marking every micro-swing line on the chart",
+          "Assuming every swept high or low must reverse immediately",
+          "Treating visual swing highs as proof of exact resting contract volume"
+        ],
+        "verifiedAt": "2026-12-25T08:20:56.998Z"
+      }
+    },
+    {
+      "elementId": "data-bsl-figure-bsl-blueprints",
+      "route": "/learn/buyside-sellside-liquidity/",
+      "type": "svg",
+      "selector": "figure[data-bsl-figure=\"bsl-blueprints\"]",
+      "domHash": "dc341e112d5372a5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a session case study comparing an NQ 1m Previous Day High (PDH) Buyside Liquidity (BSL) raid and a EUR/USD study, featuring a theory inset and a chart with a swept PDH level, a displacement fair value gap (FVG), and numbered steps 1 through 3.",
+        "keyElements": [
+          "NQ 1m 09:45 ET PDH Raid interface button selected",
+          "Theory inset diagram showing a peak and dashed line",
+          "Dashed horizontal line representing PDH (BSL) swept at 09:45 ET",
+          "Numbered markers (1, 2, 3) tracking the sequence of the sweep and reversal",
+          "Highlighted Displacement FVG zone"
+        ],
+        "commonMistakes": [
+          "Marking every 1m wick instead of key structural and session levels",
+          "Auto-fading full body acceptances without waiting for wick rejections",
+          "Treating short stop-losses as sell orders instead of buy-to-cover buy-stop orders"
+        ],
+        "verifiedAt": "2026-12-25T08:21:01.107Z"
+      }
+    },
+    {
+      "elementId": "data-bsl-figure-bsl-mistakes-comic",
+      "route": "/learn/buyside-sellside-liquidity/",
+      "type": "svg",
+      "selector": "figure[data-bsl-figure=\"bsl-mistakes-comic\"]",
+      "domHash": "3bb1f1edfb3a6871",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image displays a section titled '3 Liquidity Traps & When NOT to Trade', outlining three common mapping errors along with their corresponding fixes, plus a rule on when to stay out of the market.",
+        "keyElements": [
+          "1. Marking Every 1m Wick: Trap turns the chart into noisy horizontal lines; fix is to mark PDH/PDL, Asia/London H-L & 1H-4H EQH/EQL.",
+          "2. Auto-Fading Full Bodies: Trap involves shorting into clean displacement acceptance; fix requires wick rejection or CISD back inside.",
+          "3. Flipping Stop Order Side: Trap involves treating short stops as sell orders; fix clarifies short stops equal Buy-to-Cover (BSL) and long stops equal SSL.",
+          "When NOT to Trade banner: Advises sitting out if a full candle body accepts beyond the pool or after a >2x ADR expansion day."
+        ],
+        "commonMistakes": [
+          "Marking every 1m wick which turns the chart into noisy horizontal lines",
+          "Auto-fading full bodies by shorting into clean displacement acceptance",
+          "Flipping the stop order side by treating short stops as sell orders"
+        ],
+        "verifiedAt": "2026-12-25T08:21:04.455Z"
+      }
+    },
+    {
+      "elementId": "data-bsl-figure-bsl-checklist-meter",
+      "route": "/learn/buyside-sellside-liquidity/",
+      "type": "svg",
+      "selector": "figure[data-bsl-figure=\"bsl-checklist-meter\"]",
+      "caption": "Verify every gate before logging a BSL or SSL study in replay.",
+      "domHash": "8366c1efe66f0e96",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An interactive pre-replay BSL/SSL 6-gate checklist showing 2 out of 6 items checked, representing 33% progress, instructing users to verify every gate before logging a study.",
+        "keyElements": [
+          "Pre-Replay BSL / SSL 6-Gate Checklist header with a 2 / 6 (33%) completion status",
+          "Checked item 1: Mark Tier 1-3 highs/lows cleanly (PWH/L, PDH/L, Asia/London H-L, EQH/EQL)",
+          "Checked item 2: Confirm which side holds fuel: BSL (buy-stops) above vs. SSL (sell-stops) below",
+          "Unchecked item 3: Separate observable chart swings from unobservable live order-book depth",
+          "Unchecked item 4: Wait for candle close: wick rejection back inside vs. full-body acceptance beyond",
+          "Unchecked item 5: Verify >= 2R distance to opposing Draw on Liquidity before committing risk",
+          "Unchecked item 6: Log both winning sweeps and failed/accepted breakouts in your journal",
+          "Progress bar indicating completion status",
+          "Caption: Verify every gate before logging a BSL or SSL study in replay."
+        ],
+        "commonMistakes": [
+          "Logging a BSL or SSL study in replay without verifying all checklist gates",
+          "Failing to confirm fuel side before proceeding",
+          "Neglecting to check required risk-to-reward ratios or candle closes"
+        ],
+        "verifiedAt": "2026-12-25T08:21:08.409Z"
+      }
+    }
+  ]
+}

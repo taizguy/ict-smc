@@ -6,7 +6,7 @@
   "route": "/tools/glossary/liquidity/",
   "title": "Liquidity",
   "contentHash": "a509a6ca0da9f8d06c98004ab34d404983b1942a081d9a0a2a7bac9864d0582c",
-  "learnedAt": "2026-12-24T12:57:36.230Z",
+  "learnedAt": "2026-12-25T08:02:49.579Z",
   "rawTextLength": 2563,
   "headings": [
     "Liquidity",
@@ -55,17 +55,92 @@
   ],
   "concepts": [
     {
-      "id": "ref-tools-glossary-liquidity-find-your-next-concept",
-      "term": "Liquidity",
-      "summary": "Find your next concept\n\n6 concepts\n\nGrid\nList\nAll concepts\n41\nMarket Foundations & Microstructure\n2\nLiquidity Pools & Stop Runs\n6\nMarket Structure & Delivery Shift\n3\nImbalances & Fair Value Gaps\n8\nOrder Blocks & Mitigation Breakers\n5\nTime, Macros & Session Killzones\n5\nInstitutional Trade Models & Setups\n12\nBuy-side liquidity\n\nIn ICT terminology, highs are potential references for buy stops. Their actual size and presence cannot be established from the high alone.",
+      "id": "ref-tools-glossary-liquidity-buy-side-liquidity",
+      "term": "Buy-side liquidity",
+      "summary": "Highs serve as potential references for buy stops in ICT terminology, though their actual size and presence cannot be determined from the high alone.",
       "rules": [],
       "prerequisites": [],
       "citations": [
         {
           "url": "/tools/glossary/liquidity/",
-          "heading": "Find your next concept",
-          "quote": "Find your next concept\n\n6 concepts\n\nGrid\nList\nAll concepts\n41\nMarket Foundations & Microstructure\n2\nLiquidity Pools & Stop Runs\n6\nMarket Structure & Delivery Shift\n3\nImbalances & Fair Value Gaps\n8\nOrder Blocks & Mitigation Breakers\n5\nTime, Macros & Session Killzones\n5\nInstitutional Trade Models & Setups\n12\nBuy-side liquidity\n\nIn ICT terminology, highs are potential references for buy stops. Their actual size and presence cannot be established from the high alone.",
-          "capturedAt": "2026-12-24T12:57:36.230Z"
+          "heading": "Buy-side liquidity",
+          "quote": "In ICT terminology, highs are potential references for buy stops. Their actual size and presence cannot be established from the high alone.",
+          "capturedAt": "2026-12-25T08:02:49.579Z"
+        }
+      ]
+    },
+    {
+      "id": "ref-tools-glossary-liquidity-sell-side-liquidity",
+      "term": "Sell-side liquidity",
+      "summary": "Lows act as potential sell-stop references in ICT terminology, though a chart low represents a visible price reference rather than a verified inventory of orders.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/liquidity/",
+          "heading": "Sell-side liquidity",
+          "quote": "In ICT terminology, lows are potential sell-stop references. A chart low is a visible price reference, not a verified inventory of orders.",
+          "capturedAt": "2026-12-25T08:02:49.579Z"
+        }
+      ]
+    },
+    {
+      "id": "ref-tools-glossary-liquidity-inducement-external-liquidity",
+      "term": "Inducement & external liquidity",
+      "summary": "Inducement is an ICT/SMC interpretation of an intermediate reference preceding a larger price objective, where a visible swing does not verify intentional order inducement.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/liquidity/",
+          "heading": "Inducement & external liquidity",
+          "quote": "Inducement is an ICT/SMC interpretation of an intermediate reference before a larger price objective. A visible swing does not establish that anyone deliberately induced orders.",
+          "capturedAt": "2026-12-25T08:02:49.579Z"
+        }
+      ]
+    },
+    {
+      "id": "ref-tools-glossary-liquidity-low-high-resistance-runs",
+      "term": "Low & high resistance runs",
+      "summary": "LRLR and HRLR evaluate the obstacles existing between price and a chosen liquidity reference, where low resistance is a relative interpretation rather than a measured probability.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/liquidity/",
+          "heading": "Low & high resistance runs",
+          "quote": "LRLR and HRLR compare the obstacles between price and a selected liquidity reference. Low resistance is a relative chart interpretation, not a measured probability.",
+          "capturedAt": "2026-12-25T08:02:49.579Z"
+        }
+      ]
+    },
+    {
+      "id": "ref-tools-glossary-liquidity-event-calendars-resistance",
+      "term": "Event calendars & resistance",
+      "summary": "Event-aware HRLR analysis logs obstacles and scheduled releases before a target price objective, though event days are not guaranteed to be choppy or directional.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/liquidity/",
+          "heading": "Event calendars & resistance",
+          "quote": "Event-aware HRLR analysis records obstacles and scheduled releases before a proposed price objective. Event days are not guaranteed to be choppy or directional.",
+          "capturedAt": "2026-12-25T08:02:49.579Z"
+        }
+      ]
+    },
+    {
+      "id": "ref-tools-glossary-liquidity-double-purge",
+      "term": "Double purge",
+      "summary": "A double purge involves price excursions beyond both sides of a selected range, without the label proving deliberate stop hunting or identifying the subsequent trend.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/liquidity/",
+          "heading": "Double purge",
+          "quote": "A double purge describes excursions beyond both sides of a selected range. The label does not prove deliberate stop hunting or identify the next trend.",
+          "capturedAt": "2026-12-25T08:02:49.579Z"
         }
       ]
     }
@@ -78,7 +153,20 @@
       "selector": "figure.gr-hero-figure.gr-hero-index",
       "caption": "One term, its meaning, its boundaries—and the ideas connected to it.",
       "domHash": "8b6767c91c107a36",
-      "hasStepControls": false
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "One term, its meaning, its boundaries—and the ideas connected to it. on \"Liquidity\". One term, its meaning, its boundaries—and the ideas connected to it.",
+        "keyElements": [
+          "Liquidity",
+          "Structure",
+          "A—Z",
+          "ICT / SMC"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:00:57.965Z"
+      }
     }
   ]
 }

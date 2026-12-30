@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-mentorship-frameworks-algorithmic-macros-schedule",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/mentorship-frameworks/algorithmic-macros-schedule/",
+  "title": "ICT macro times: eight New York study windows",
+  "contentHash": "676b4ddb11d3e902949972a0feb5637d746e3aa42a4ce7326cfe4a38abc9b28a",
+  "learnedAt": "2026-12-25T07:59:20.622Z",
+  "rawTextLength": 4529,
+  "headings": [
+    "ICT macro times: eight New York study windows",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Set Alarm Clocks",
+    "Identify Pending Draw",
+    "Observe Injection",
+    "Exit or Trail",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Are ICT macros the same as macroeconomic news?",
+    "What does The 8 Institutional Macro Windows Masterclass study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "ict-macro-times",
+      "term": "ICT macro times",
+      "summary": "Price delivery is concentrated into 8 precise 20-minute macro windows throughout the New York trading day, where the Interbank Price Delivery Algorithm injects liquidity to reprice to the nearest PD array or liquidity pool.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/mentorship-frameworks/algorithmic-macros-schedule/",
+          "heading": "The core idea",
+          "quote": "Price delivery is concentrated into 8 precise 20-minute macro windows throughout the New York trading day, where the Interbank Price Delivery Algorithm (IPDA) injects liquidity to reprice to the nearest PD array or liquidity pool.",
+          "capturedAt": "2026-12-25T07:59:20.622Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-mentorship-frameworks-algorithmic-macros-sched",
+      "route": "/tools/masterclass/mentorship-frameworks/algorithmic-macros-schedule/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "Eight distinct time-window markers sit along a New York session timeline. Illustrative reference geometry, not a historical chart or trade signal.",
+      "domHash": "a6eeec3eed507cc1",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Eight distinct time-window markers sit along a New York session timeline. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT macro times: eight New York study windows\". Eight distinct time-window markers sit along a New York session timeline. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Eight named windows",
+          "New York local time"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:50:31.559Z"
+      }
+    }
+  ]
+}

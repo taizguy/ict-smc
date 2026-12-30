@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-pd-arrays-mitigation-block",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/pd-arrays/mitigation-block/",
+  "title": "ICT mitigation block: failure swing, break and retest",
+  "contentHash": "6a47d7c6d5ed5b1926b4922972f661c942644d63dd940f957583872e3445929b",
+  "learnedAt": "2026-12-25T07:58:05.184Z",
+  "rawTextLength": 4337,
+  "headings": [
+    "ICT mitigation block: failure swing, break and retest",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Failure Swing Prints",
+    "Structural Break",
+    "Mitigation Retest",
+    "Breakdown Expansion",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "What is the difference between a mitigation block and a breaker block?",
+    "What does ICT Mitigation Block Masterclass study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "mitigation-block",
+      "term": "Mitigation Block",
+      "summary": "A Mitigation Block is structurally identical to a Breaker Block, EXCEPT it forms after a Failure Swing where the market failed to take out the prior high or low. Institutions trapped offside mitigate their loss at break-even when price returns to that swing point.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/pd-arrays/mitigation-block/",
+          "heading": "The core idea",
+          "quote": "A Mitigation Block is structurally identical to a Breaker Block, EXCEPT it forms after a Failure Swing (the market failed to take out the prior high/low). Institutions that bought the failure swing are trapped offside when structure breaks; they mitigate their loss at break-even when price returns to that swing point.",
+          "capturedAt": "2026-12-25T07:58:05.184Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-pd-arrays-mitigation-block-vis-1",
+      "route": "/tools/masterclass/pd-arrays/mitigation-block/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "Diagram comparing a Breaker (with high sweep) vs Mitigation Block (lower high failure swing), highlighting the break-even return.",
+      "domHash": "479a64e3302284cc",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Diagram comparing a Breaker (with high sweep) vs Mitigation Block (lower high failure swing), highlighting the break-even return. on \"ICT mitigation block: failure swing, break and retest\". Diagram comparing a Breaker (with high sweep) vs Mitigation Block (lower high failure swing), highlighting the break-even return. Includes interactive step/playback controls.",
+        "keyElements": [
+          "1. Swing High A",
+          "2. FAILURE SWING (No Stop Raid)",
+          "MITIGATION BLOCK (Unhedged Positions at Break-even)",
+          "Mitigation Selloff ↓"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:25:48.356Z"
+      }
+    }
+  ]
+}

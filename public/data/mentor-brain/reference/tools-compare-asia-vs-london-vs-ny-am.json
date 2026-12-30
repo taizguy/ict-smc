@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-asia-vs-london-vs-ny-am",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/asia-vs-london-vs-ny-am/",
+  "title": "Asia Range vs. London Killzone vs. NY AM Killzone",
+  "contentHash": "a748a81417003bc48b561f967b48d49369a74629ed504efb3c958d3e83476e76",
+  "learnedAt": "2026-12-25T08:02:13.856Z",
+  "rawTextLength": 4796,
+  "headings": [
+    "Asia Range vs. London Killzone vs. NY AM Killzone",
+    "Key Operational Distinction",
+    "Scrub NY-ET Session Clock & Forming AMD Candle",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "asia-vs-london-vs-ny-am",
+      "term": "Asia Range vs. London Killzone vs. NY AM Killzone",
+      "summary": "Asia builds the range, London initiates the primary daily expansion or Judas sweep, and NY AM delivers continuation or reversal around 08:30/09:30 ET.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/asia-vs-london-vs-ny-am/",
+          "heading": "Key Operational Distinction",
+          "quote": "Asia builds the range; London initiates the primary daily expansion or Judas sweep; NY AM delivers continuation or reversal around 08:30/09:30 ET.",
+          "capturedAt": "2026-12-25T08:02:13.856Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/asia-vs-london-vs-ny-am/",
+      "type": "interactive",
+      "selector": "#microstructure-lab",
+      "caption": "Scrub NY-ET Session Clock & Forming AMD Candle",
+      "domHash": "9d42f1dd23234848",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Scrub NY-ET Session Clock & Forming AMD Candle on \"Asia Range vs. London Killzone vs. NY AM Killzone\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "keyElements": [
+          "ASIA",
+          "LONDON",
+          "NY AM",
+          "NY PM",
+          "DAILY AMD",
+          "PO3",
+          "00:00",
+          "05:00"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T23:46:22.907Z"
+      }
+    }
+  ]
+}

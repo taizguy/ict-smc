@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-trade-models-silver-bullet-model",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/trade-models/silver-bullet-model/",
+  "title": "Silver Bullet",
+  "contentHash": "4483efb69a69383f19bf7a97e2b34ee6b3fe88b7f097bbe23ef2419c5abc0e12",
+  "learnedAt": "2026-12-25T08:04:10.464Z",
+  "rawTextLength": 8427,
+  "headings": [
+    "Silver Bullet",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Related masterclass",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "silver-bullet",
+      "term": "Silver Bullet",
+      "summary": "Silver Bullet is an ICT time-window model pairing a liquidity objective with a completed FVG during one of three New York-local windows: 03:00-04:00 (London), 10:00-11:00 (NY AM), and 14:00-15:00 (NY PM).",
+      "rules": [
+        "Use America/New_York time with daylight-saving changes rather than a permanent UTC offset.",
+        "Define context, qualifying displacement, and a completed 3-candle FVG, keeping formation time distinct from return time.",
+        "Do not enter every FVG or expect a fixed daily pip target."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/silver-bullet-model/",
+          "heading": "Definition and scope",
+          "quote": "Silver Bullet is an ICT time-window model pairing a liquidity objective with a completed FVG during one of three New York-local windows: 03:00-04:00 (London), 10:00-11:00 (NY AM), and 14:00-15:00 (NY PM). Each window tells you when to observe; it does not guarantee a daily setup or fill.",
+          "capturedAt": "2026-12-25T08:04:10.464Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-trade-models-silver-bullet-model-vis-1",
+      "route": "/tools/glossary/trade-models/silver-bullet-model/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: an FVG completes at 10:12 and is revisited at 10:18 during the 10:00–11:00 NY AM window. A similar formation at 11:05 falls outside a rule requiring formation inside the window.",
+      "domHash": "e34e290992a21269",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: an FVG completes at 10:12 and is revisited at 10:18 during the 10:00–11:00 NY AM window. A similar formation at 11:05 falls outside a rule requiring formation inside the window. on \"Silver Bullet\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: an FVG completes at 10:12 and is revisited at 10:18 during the 10:00–1",
+        "keyElements": [
+          "London SB",
+          "03:00–04:00 NY",
+          "NY AM SB",
+          "10:00–11:00 NY",
+          "NY PM SB",
+          "14:00–15:00 NY",
+          "Prior SSL",
+          "1. Sweep"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:28:45.080Z"
+      }
+    }
+  ]
+}

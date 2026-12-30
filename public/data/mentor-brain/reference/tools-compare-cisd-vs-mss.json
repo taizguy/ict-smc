@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-cisd-vs-mss",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/cisd-vs-mss/",
+  "title": "CISD (Change in State of Delivery) vs. MSS (Market Structure Shift)",
+  "contentHash": "f2a3fbbe5ab5662fdd20e470eeb3d1036aa7a136bd76a664b982f56d7cdb65b0",
+  "learnedAt": "2026-12-25T08:01:32.880Z",
+  "rawTextLength": 5865,
+  "headings": [
+    "CISD (Change in State of Delivery) vs. MSS (Market Structure Shift)",
+    "Key Operational Distinction",
+    "Step Bar-by-Bar: Early Trigger vs. Swing MSS",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "cisd",
+      "term": "CISD (Change in State of Delivery)",
+      "summary": "CISD is the algorithmic engine shifting gears at the candle level, serving as a candle-level change-of-state reference that gives sniper entries with small stops.",
+      "rules": [
+        "Early CISD/Sweep triggers require strict stop placement above the Bar 4 sweep high."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/cisd-vs-mss/",
+          "heading": "Key Operational Distinction",
+          "quote": "CISD is the algorithmic engine shifting gears at the candle level; MSS is the structural confirmation on the swing chart. CISD gives sniper entries with small stops; MSS gives conservative confirmation with larger stops.",
+          "capturedAt": "2026-12-25T08:01:32.880Z"
+        }
+      ]
+    },
+    {
+      "id": "mss",
+      "term": "MSS (Market Structure Shift)",
+      "summary": "MSS is the structural confirmation on the swing chart, providing conservative confirmation with larger stops after a decisive displacement break through a prior significant structural swing low or high.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/cisd-vs-mss/",
+          "heading": "Structural Specification Matrix",
+          "quote": "The confirmation that a multi-swing trend regime has reversed, requiring a decisive displacement break through a prior significant structural swing low or high.",
+          "capturedAt": "2026-12-25T08:01:32.880Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/cisd-vs-mss/",
+      "type": "interactive",
+      "selector": "#microstructure-lab",
+      "caption": "Step Bar-by-Bar: Early Trigger vs. Swing MSS",
+      "domHash": "c100c1f716104bf8",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Step Bar-by-Bar: Early Trigger vs. Swing MSS on \"CISD (Change in State of Delivery) vs. MSS (Market Structure Shift)\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "keyElements": [
+          "CISD OPEN LINE (BAR 5)",
+          "MSS SWING LINE (BAR 6)",
+          "HL1",
+          "HH1",
+          "HL2",
+          "SWEEP",
+          "CISD"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T23:31:19.840Z"
+      }
+    }
+  ]
+}

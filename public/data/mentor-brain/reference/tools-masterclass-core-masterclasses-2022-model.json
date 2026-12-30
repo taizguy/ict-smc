@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-core-masterclasses-2022-model",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/core-masterclasses/2022-model/",
+  "title": "ICT 2022 model: from liquidity sweep to FVG entry",
+  "contentHash": "56ea27cc2024d9df33b150107e2065f9ac2751ff17d16003143d3551d930b9c1",
+  "learnedAt": "2026-12-25T07:56:54.051Z",
+  "rawTextLength": 5555,
+  "headings": [
+    "ICT 2022 model: from liquidity sweep to FVG entry",
+    "After this lesson you can",
+    "What is the ICT 2022 model?",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Liquidity Purge",
+    "Displacement & MSS",
+    "FVG Consequent Encroachment",
+    "Target Delivery",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Does higher-timeframe bias matter for the ICT 2022 model?",
+    "What is an ICT model?",
+    "Can you explain the ICT 2022 model in a simple way?",
+    "Is a fair value gap required in this example?",
+    "Must the entry be a limit order?",
+    "Can a valid FVG setup lose?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "ict-2022-model",
+      "term": "ICT 2022 model",
+      "summary": "A trading model that waits for a liquidity sweep of a session or pre-market high/low during a defined killzone, followed by displacement creating a Market Structure Shift and an energetic Fair Value Gap, with a limit entry at the FVG retest.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/2022-model/",
+          "heading": "What is the ICT 2022 model?",
+          "quote": "Wait for a liquidity sweep of a session or pre-market high/low during a defined killzone (08:30-11:00 AM ET), followed by aggressive displacement creating a Market Structure Shift (MSS) with an energetic Fair Value Gap, and execute limit entry at the FVG retest.",
+          "capturedAt": "2026-12-25T07:56:54.051Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-core-masterclasses-2022-model-vis-1",
+      "route": "/tools/masterclass/core-masterclasses/2022-model/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "Four panels separate a liquidity sweep, displacement, structure shift and FVG return. Illustrative reference geometry, not a historical chart or trade signal.",
+      "domHash": "0209e9cafb169038",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Four panels separate a liquidity sweep, displacement, structure shift and FVG return. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT 2022 model: from liquidity sweep to FVG entry\". Four panels separate a liquidity sweep, displacement, structure shift and FVG return. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Sweep",
+          "Displace",
+          "Shift",
+          "Return"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:07:31.085Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-time-and-sessions-power-of-three-amd",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/time-and-sessions/power-of-three-amd/",
+  "title": "Power of Three",
+  "contentHash": "854e4eaaa8033fff64291932f9fbfd0d9396b86a8426454dc9684590028cb3a7",
+  "learnedAt": "2026-12-25T08:04:14.204Z",
+  "rawTextLength": 5905,
+  "headings": [
+    "Power of Three",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "power-of-three",
+      "term": "Power of Three",
+      "summary": "AMD describes accumulation, manipulation and distribution as an ICT reading of a price path. Not every candle or session follows those three phases.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/time-and-sessions/power-of-three-amd/",
+          "quote": "AMD describes accumulation, manipulation and distribution as an ICT reading of a price path. Not every candle or session follows those three phases.",
+          "capturedAt": "2026-12-25T08:04:14.204Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-time-and-sessions-power-of-three-amd-vis-1",
+      "route": "/tools/glossary/time-and-sessions/power-of-three-amd/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: open 100, range 99–101, excursion to 98, then expansion to 105. Continuing below 98 instead is a contrasting path, not a completed bullish AMD.",
+      "domHash": "c3d982cfc0d224d0",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: open 100, range 99–101, excursion to 98, then expansion to 105. Continuing below 98 instead is a contrasting path, not a completed bullish AMD. on \"Power of Three\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: open 100, range 99–101, excursion to 98, then expansion to 105. Continuing below 98 instead is a contra",
+        "keyElements": [
+          "00:00 NY Open",
+          "1. Accumulation",
+          "2. Manipulation (Sweep)",
+          "3. Distribution",
+          "Daily OHLC Candle",
+          "High",
+          "Close",
+          "Open"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:30:23.265Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-27-volume-imbalance-liquidity-void",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/volume-imbalance-liquidity-void/",
+  "title": "Volume Imbalances, Gaps and Liquidity Voids",
+  "contentHash": "d4005c0d786c937b4450963655b5379b31e8dd17e52aad8781b6c2240e26bb30",
+  "learnedAt": "2026-12-25T07:36:11.008Z",
+  "rawTextLength": 18270,
+  "headings": [
+    "Volume Imbalances, Gaps and Liquidity Voids",
+    "Key Takeaways",
+    "1. Why Gaps Between Candle Bodies Matter When Price Prints Fast",
+    "2. Exact Geometry of a Volume Imbalance vs. a Fair Value Gap",
+    "3. Liquidity Voids, Volume Imbalances, and True Opening Gaps Compared",
+    "4. Opening Gaps in Time: NWOG and NDOG Session Settlement Rules",
+    "5. Interactive 3D Gap & Liquidity Void Formation Study",
+    "6. Suspension Blocks: Single-Candle Equilibrium Bounded by Dual VIs",
+    "7. Interactive Gap Classifier & Consequent Encroachment Calculator",
+    "8. Feed-Dependent Illusion Traps & Failure Modes (Spot FX vs. CME Futures)",
+    "9. Pre-Session Gap & Void Audit Checklist and Frequently Asked Questions",
+    "What is a volume imbalance in trading?+",
+    "How is a Volume Imbalance different from a Fair Value Gap (FVG)?+",
+    "What is the difference between a Liquidity Void and a Fair Value Gap?+",
+    "Does a Volume Imbalance actually measure executed trading volume?+",
+    "What are NWOG and NDOG in ICT concepts?+",
+    "Do all opening gaps and volume imbalances always fill?+",
+    "What is Consequent Encroachment (CE) on a gap or volume imbalance?+",
+    "What is a Suspension Block and how does it use Volume Imbalances?+",
+    "Why do CME futures charts show different gaps than Spot FX or CFD charts?+",
+    "What invalidates a Volume Imbalance or Liquidity Void setup?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Imbalances & Gaps",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "volume-imbalance",
+      "term": "Volume Imbalance",
+      "summary": "A two-candle chart geometry where consecutive candle bodies fail to overlap even though their wicks touch or cross, isolating fast body-level repricing.",
+      "rules": [
+        "Bullish Volume Imbalance occurs when bodyLow(C2) > bodyHigh(C1) while wicks still overlap (C2 Low <= C1 High).",
+        "Bearish Volume Imbalance occurs when bodyHigh(C2) < bodyLow(C1) while wicks still overlap (C2 High >= C1 Low)."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/volume-imbalance-liquidity-void/",
+          "quote": "A volume imbalance (VI) is a two-candle chart geometry where consecutive candle bodies fail to overlap even though their wicks touch or cross.",
+          "capturedAt": "2026-12-25T07:36:11.008Z"
+        }
+      ]
+    },
+    {
+      "id": "fair-value-gap",
+      "term": "Fair Value Gap",
+      "summary": "A three-candle chart measurement where C1 and C3 wicks never overlap, serving as a core rebalancing zone.",
+      "rules": [
+        "Requires three consecutive candles with zero wick overlap across C1 and C3."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/volume-imbalance-liquidity-void/",
+          "quote": "3-Candle Fair Value Gap (FVG): Requires three candles where C1 and C3 wicks never overlap (C1 High < C3 Low for bullish, or C1 Low > C3 High for bearish).",
+          "capturedAt": "2026-12-25T07:36:11.008Z"
+        }
+      ]
+    },
+    {
+      "id": "liquidity-void",
+      "term": "Liquidity Void",
+      "summary": "A broader multi-candle air pocket formed when price sprints across several bars with almost no two-way overlap.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/volume-imbalance-liquidity-void/",
+          "quote": "A Liquidity Void is a wider multi-candle air pocket formed when price sprints across several bars with almost no two-way overlap-often containing one or more stacked FVGs inside the larger leg.",
+          "capturedAt": "2026-12-25T07:36:11.008Z"
+        }
+      ]
+    },
+    {
+      "id": "consequent-encroachment",
+      "term": "Consequent Encroachment",
+      "summary": "The exact midpoint of any Volume Imbalance or gap range, computed as the average of the gap low and high.",
+      "rules": [
+        "Computed as (Gap Low + Gap High) / 2."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/volume-imbalance-liquidity-void/",
+          "quote": "50% Consequent Encroachment (CE): The exact midpoint of any Volume Imbalance or gap range, computed as (Gap Low + Gap High) / 2, used as a neutral calibration line rather than a guaranteed bounce level.",
+          "capturedAt": "2026-12-25T07:36:11.008Z"
+        }
+      ]
+    },
+    {
+      "id": "suspension-block",
+      "term": "Suspension Block",
+      "summary": "A three-candle sequence where the middle candle's body hangs completely isolated between two adjacent body gaps.",
+      "rules": [
+        "A full candle-body close completely through the initiating outer VI boundary invalidates the suspended continuation premise."
+      ],
+      "prerequisites": [
+        "Volume Imbalance"
+      ],
+      "citations": [
+        {
+          "url": "/learn/volume-imbalance-liquidity-void/",
+          "quote": "An advanced application of Volume Imbalances is the Suspension Block-a three-candle sequence (C1, C2, C3) in which the middle candle's open-to-close body hangs completely isolated between two adjacent body gaps: one Volume Imbalance immediately before C2 opens, and a second Volume Imbalance immediately after C2 closes.",
+          "capturedAt": "2026-12-25T07:36:11.008Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-vi-figure-hero",
+      "route": "/learn/volume-imbalance-liquidity-void/",
+      "type": "svg",
+      "selector": "figure[data-vi-figure=\"hero\"]",
+      "caption": "Synthetic structural comparison: a Volume Imbalance leaves overlapping wicks between two separated bodies, an FVG removes wick overlap across three candles, and a True Opening Gap leaves total empty chart space.",
+      "domHash": "2a94e499c59ef103",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a synthetic structural comparison of three chart geometries: a two-candle Volume Imbalance with separated bodies and overlapping wicks, a three-candle Fair Value Gap with zero wick overlap across C1 and C3, and a True Opening Gap with zero body or wick overlap.",
+        "keyElements": [
+          "Volume Imbalance (2 Bars) showing separated bodies and overlapping wicks with a 50% CE level",
+          "Fair Value Gap (3 Bars) showing three green candles where C1 and C3 wicks never overlap",
+          "True Opening Gap (2 Bars) showing zero body or wick overlap leaving total empty chart space"
+        ],
+        "commonMistakes": [
+          "Confusing a Volume Imbalance with a True Opening Gap by ignoring overlapping wicks",
+          "Treating ordinary consolidation candles as specialized imbalance patterns without checking body separations"
+        ],
+        "verifiedAt": "2026-12-25T08:30:25.938Z"
+      }
+    },
+    {
+      "elementId": "data-vi-figure-sequence",
+      "route": "/learn/volume-imbalance-liquidity-void/",
+      "type": "svg",
+      "selector": "figure[data-vi-figure=\"sequence\"]",
+      "domHash": "a4d2ca70fd00174e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows Stage 1 of the 4-Stage Volume Imbalance Formation Sequence, displaying Candle 1 (C1) printing and closing at 5000.00 with an upper shadow extending up to 5003.00, alongside the upcoming position for Candle 2 (C2).",
+        "keyElements": [
+          "Stage 1 interactive button selected",
+          "Candle 1 (C1) in solid green showing a close at 5000.00 and an upper wick up to 5003.00",
+          "Faded outline for Candle 2 (C2) ranging from 5002.00 to 5008.00",
+          "Price level markers on the vertical axis at 5000.00, 5002.00, and 5008.00",
+          "Explanatory text box describing C1 printing and closing at 5000.00 after leaving an upper shadow up to 5003.00"
+        ],
+        "commonMistakes": [
+          "Assuming volume imbalances measure actual executed contract volume rather than OHLC price-bar geometry",
+          "Confusing a two-candle volume imbalance with a three-candle Fair Value Gap or a true opening gap",
+          "Mistaking chart patterns for guaranteed order flow direction"
+        ],
+        "verifiedAt": "2026-12-25T08:30:37.945Z"
+      }
+    },
+    {
+      "elementId": "data-vi-figure-taxonomy",
+      "route": "/learn/volume-imbalance-liquidity-void/",
+      "type": "svg",
+      "selector": "figure[data-vi-figure=\"taxonomy\"]",
+      "domHash": "a305f88f3167f3f5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a 4-Way Imbalance and Void Classification Atlas comparing Volume Imbalances, Fair Value Gaps, Liquidity Voids, and True Opening Gaps based on candle span, body overlap, wick overlap, and chart reference role, followed by a feed rule footer.",
+        "keyElements": [
+          "Volume Imbalance: 2 candles, separated bodies, overlapping wicks, micro shelf/edge",
+          "Fair Value Gap: 3 candles, core impulse bodies, zero C1/C3 wick touch, primary 3-bar PD array",
+          "Liquidity Void: 3+ candles, stacked impulse bodies, minimal wick overlap, macro expansion pocket",
+          "True Opening Gap: session break, separated bodies, total empty void, NWOG/NDOG anchor",
+          "Feed Rule footer: Always specify CME Globex (RTH vs. ETH) or OTC Spot FX Bid/Mid before labeling a gap."
+        ],
+        "commonMistakes": [
+          "Merging four distinct chart structures under the single word 'gap'",
+          "Failing to check session clocks and New York time when evaluating opening gaps",
+          "Assuming an automatic fill when price revisits a fast body gap or imbalance zone"
+        ],
+        "verifiedAt": "2026-12-25T08:30:42.548Z"
+      }
+    },
+    {
+      "elementId": "data-vi-figure-nwog",
+      "route": "/learn/volume-imbalance-liquidity-void/",
+      "type": "svg",
+      "selector": "figure[data-vi-figure=\"nwog\"]",
+      "caption": "Left (Synthetic NWOG): Friday 17:00 ET settlement to Sunday 18:00 ET open. Right (NDOG): RTH-only charts display a visual gap between 16:00 ET and 09:30 ET even though overnight ETH futures traded across that range.",
+      "domHash": "0cb820bb94b71590",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a synthetic session settlement map comparing a New Week Opening Gap (NWOG) on the left and a New Day Opening Gap (NDOG) on the right. The left section shows the Friday 17:00 ET close at 20100.00 and Sunday 18:00 ET open at 20140.00 with a 50% CE level at 20120.00. The right section shows an RTH-only chart visual gap between 16:00 ET and 09:30 ET, annotated to indicate that overnight ETH futures actually traded across that range.",
+        "keyElements": [
+          "NWOG: Friday Close vs. Sunday Open ranging from 20100.00 to 20140.00 with 50% CE = 20120.00",
+          "NDOG: RTH Cash Close at 16:00 ET versus next-day open at 09:30 ET",
+          "Overnight ETH traded here annotation indicating continuous execution across the visual gap on RTH-only charts"
+        ],
+        "commonMistakes": [
+          "Treating every chart break identically without checking session clocks and New York time",
+          "Assuming an automatic fill when price revisits opening gaps",
+          "Failing to recognize that RTH-only charts display visual gaps where overnight ETH futures actually traded"
+        ],
+        "verifiedAt": "2026-12-25T08:30:54.312Z"
+      }
+    },
+    {
+      "elementId": "data-vi-figure-scene",
+      "route": "/learn/volume-imbalance-liquidity-void/",
+      "type": "canvas",
+      "selector": "figure[data-vi-figure=\"scene\"]",
+      "caption": "Synthetic 3D candle study: switch between Volume Imbalance (2-candle body gap with overlapping wicks), Liquidity Void (multi-candle expansion leg), and True Opening Gap (zero overlap). Shaded band marks the active zone; amber line marks 50% CE.",
+      "domHash": "bac406ff8ef64e42",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshot shows an interactive 3D synthetic candle study illustrating a Volume Imbalance, featuring two separated candle bodies with overlapping wicks, an active shaded zone, and an amber line marking the 50% consequent encroachment (CE).",
+        "keyElements": [
+          "Volume Imbalance button selected in the top menu",
+          "Two green synthetic 3D candlesticks with separated bodies",
+          "Overlapping wicks intersecting between the two candles",
+          "A transparent blue shaded band marking the active zone",
+          "An amber horizontal line marking the 50% CE midpoint",
+          "Interactive control buttons including Pause, Step, and Reset"
+        ],
+        "commonMistakes": [
+          "Mistaking a candlestick volume imbalance for executed contract volume or resting limit-order size",
+          "Assuming adjacent wicks touching mean smooth trading without checking candle bodies",
+          "Confusing a Volume Imbalance with a Fair Value Gap or True Opening Gap"
+        ],
+        "verifiedAt": "2026-12-25T08:31:00.205Z"
+      }
+    },
+    {
+      "elementId": "data-vi-figure-suspension",
+      "route": "/learn/volume-imbalance-liquidity-void/",
+      "type": "svg",
+      "selector": "figure[data-vi-figure=\"suspension\"]",
+      "caption": "Synthetic Suspension Block: C2 body [112–142] sits strictly separated from both C1 and C3 bodies while overlapping wicks hide the structure from standard outer-wick FVG scanners.",
+      "domHash": "48bc1988078419c2",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a synthetic Suspension Block featuring a three-candle sequence where the middle candle (C2) body is suspended between two Volume Imbalances (Lower VI-1 and Upper VI-2), while overlapping wicks conceal the structure from standard Fair Value Gap scanners.",
+        "keyElements": [
+          "C1, C2, and C3 candlesticks arranged sequentially",
+          "Suspended C2 Body located strictly separated between C1 and C3 bodies",
+          "Lower VI-1 Body Gap situated between C1 and C2",
+          "Upper VI-2 Body Gap situated between C2 and C3",
+          "Close Invalidation red dashed line marking the lower VI-1 boundary",
+          "Overlapping wicks crossing across the candles"
+        ],
+        "commonMistakes": [
+          "Mistaking a dual-VI Suspension Block for an ordinary consolidation candle",
+          "Failing to distinguish body coordinates from wick extremes",
+          "Using standard outer-wick FVG scanners that miss the structure due to overlapping wicks"
+        ],
+        "verifiedAt": "2026-12-25T08:31:03.760Z"
+      }
+    },
+    {
+      "elementId": "data-vi-figure-calculator",
+      "route": "/learn/volume-imbalance-liquidity-void/",
+      "type": "svg",
+      "selector": "figure[data-vi-figure=\"calculator\"]",
+      "domHash": "9406f5e116a06193",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The screenshot shows an interactive Gap Classifier & 50% CE Calculator with synthetic inputs configured to analyze a Bullish Volume Imbalance based on Candle 1 and Candle 2 OHLC values.",
+        "keyElements": [
+          "Preset selector buttons including Bullish VI, Bearish VI, True Opening Gap, 3-Candle FVG, and Overlapping Bodies",
+          "Candle 1 (C1) inputs with Open set to 4994, High set to 5003, Low set to 4992, and Close set to 5000",
+          "Candle 2 (C2) inputs with Open set to 5002, High set to 5009, Low set to 4999.5, and Close set to 5008",
+          "Toggle for including Candle 3 (C3) FVG check set to OFF",
+          "Classification output showing Bullish Volume Imbalance",
+          "Gap / VI Range output displaying 5000 - 5002",
+          "Width output displaying 2 points",
+          "50% CE Midpoint output displaying 5001"
+        ],
+        "commonMistakes": [
+          "Mistaking overlapping wicks for continuous smooth price action without checking open-to-close body separations",
+          "Confusing a two-candle Volume Imbalance with a three-candle Fair Value Gap or true opening gap",
+          "Assuming an automatic price fill or bounce at the 50% CE midpoint without confirming broader session and liquidity context"
+        ],
+        "verifiedAt": "2026-12-25T08:31:06.653Z"
+      }
+    },
+    {
+      "elementId": "data-vi-figure-checklist",
+      "route": "/learn/volume-imbalance-liquidity-void/",
+      "type": "svg",
+      "selector": "figure[data-vi-figure=\"checklist\"]",
+      "domHash": "cfb0adf85d857a19",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the 6-Gate Pre-Session Gap & Void Audit Checklist featuring interactive verification steps for analyzing volume imbalances, charts, and price delivery mechanics.",
+        "keyElements": [
+          "Confirm the feed and chart mode (CME ETH vs. RTH-only vs. OTC Spot FX Bid/Mid).",
+          "Classify the exact geometry: 2-candle VI (overlapping wicks), 3-candle FVG, multi-candle Void, or True Gap.",
+          "Record the settlement timestamp in New York time before marking any NWOG or NDOG.",
+          "Check whether overlapping wicks conceal a dual-VI Suspension Block.",
+          "Define the 50% Consequent Encroachment (CE) and exact close-based invalidation beforehand.",
+          "Reject the myth that gaps always fill; verify broader liquidity and structure before acting."
+        ],
+        "commonMistakes": [
+          "Assuming gaps always fill automatically without verifying broader liquidity and structure.",
+          "Failing to record the correct settlement timestamp in New York time before marking NWOG or NDOG.",
+          "Mixing up candle boundaries and missing concealed dual-VI Suspension Blocks due to overlapping wicks."
+        ],
+        "verifiedAt": "2026-12-25T08:31:11.858Z"
+      }
+    }
+  ]
+}

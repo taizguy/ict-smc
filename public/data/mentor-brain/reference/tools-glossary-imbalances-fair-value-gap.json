@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-imbalances-fair-value-gap",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/imbalances/fair-value-gap/",
+  "title": "Fair value gap",
+  "contentHash": "46b254e9b64416420b2699a2f7872686f813d0c59e9d69b6a12aadacac807507",
+  "learnedAt": "2026-12-25T08:03:46.329Z",
+  "rawTextLength": 6463,
+  "headings": [
+    "Fair value gap",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "ref-tools-glossary-imbalances-fair-value-gap-fair-value-gap",
+      "term": "Fair value gap",
+      "summary": "A wick-based FVG is a three-candle price-range relationship identified after candle 3 closes, where for a bullish setup candle 1 high is below candle 3 low, and for a bearish setup candle 3 high is below candle 1 low.",
+      "rules": [
+        "Wait for Candle 3 to close before marking the wick gap and 50% CE midpoint; a close beyond the far boundary invalidates the FVG."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/imbalances/fair-value-gap/",
+          "heading": "Fair value gap",
+          "quote": "A wick-based FVG is a three-candle price-range relationship after candle 3 closes. Bullish: candle 1 high is below candle 3 low; bearish: candle 3 high is below candle 1 low.",
+          "capturedAt": "2026-12-25T08:03:46.329Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-imbalances-fair-value-gap-vis-1",
+      "route": "/tools/glossary/imbalances/fair-value-gap/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: candle 1 high 100 and candle 3 low 102 define a bullish zone 100–102, midpoint 101. A third-candle low of 99.5 instead overlaps and leaves no bullish FVG.",
+      "domHash": "2902b66210d32dad",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: candle 1 high 100 and candle 3 low 102 define a bullish zone 100–102, midpoint 101. A third-candle low of 99.5 instead overlaps and leaves no bullish FVG. on \"Fair value gap\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: candle 1 high 100 and candle 3 low 102 define a bullish zone 100–102, midpoint 101. A third-",
+        "keyElements": [
+          "Candle 1",
+          "C1 High (Far Edge)",
+          "C2 (Displacement)",
+          "Candle 3",
+          "C3 Low (Near Edge)",
+          "50% CE Midpoint",
+          "Retest Hold",
+          "Close below C1 High invalidates"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:18:52.420Z"
+      }
+    }
+  ]
+}

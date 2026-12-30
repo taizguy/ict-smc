@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-order-blocks-hangman-pd-array",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/order-blocks/hangman-pd-array/",
+  "title": "Hangman PD array",
+  "contentHash": "433a8d3bf46985b0fb135df477410756994ae10fcd8b95708603283e1f1117a6",
+  "learnedAt": "2026-12-25T08:06:09.837Z",
+  "rawTextLength": 7193,
+  "headings": [
+    "Hangman PD array",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Related masterclass",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "hangman-pd-array",
+      "term": "Hangman PD array",
+      "summary": "Hangman describes a small wick excursion and rejection after candle bodies suggested continuation-distinct from a mechanical doji rule and related to standard Rejection Block wick studies.",
+      "rules": [
+        "Mark the reference level, wick extreme, and body boundary separately, and distinguish this contextual sequence from a general Rejection Block.",
+        "Treat wick-proportion thresholds as descriptive chart-reading guides rather than rigid mechanical cutoffs.",
+        "A wick shape alone does not validate an entry. Specify whether the next candle close, a structural break, or another filter is required, and record failed wick patterns alike."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/order-blocks/hangman-pd-array/",
+          "heading": "Hangman PD array",
+          "quote": "Hangman describes a small wick excursion and rejection after candle bodies suggested continuation-distinct from a mechanical doji rule and related to standard Rejection Block wick studies.",
+          "capturedAt": "2026-12-25T08:06:09.837Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-order-blocks-hangman-pd-array-vis-1",
+      "route": "/tools/glossary/order-blocks/hangman-pd-array/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: high 110, low 100, open 102 and close 103 give an upper wick of 7 on a 10-unit range (70%) followed by rejection. A later close above 110 invalidates the bearish rejection thesis.",
+      "domHash": "edb547e553af317e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: high 110, low 100, open 102 and close 103 give an upper wick of 7 on a 10-unit range (70%) followed by rejection. A later close above 110 invalidates the bearish rejection thesis. on \"Hangman PD array\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: high 110, low 100, open 102 and close 103 give an upper wick of 7",
+        "keyElements": [
+          "Reference Level",
+          "Wick Excursion",
+          "Close > Wick High invalidates",
+          "Rejection Close"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T01:13:08.071Z"
+      }
+    }
+  ]
+}

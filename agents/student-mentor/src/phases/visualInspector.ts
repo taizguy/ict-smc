@@ -5,6 +5,10 @@ import type { Page } from 'playwright';
 import type { BrowserSession } from '../browser.ts';
 import { saveCheckpoint } from '../checkpoint.ts';
 import { resolvePublicBrainDir } from '../compiler.ts';
+import {
+  GEMINI_MODEL,
+  geminiFetchWithRetry,
+} from '../config.ts';
 import { CorpusStore, computeSha256 } from '../corpusStore.ts';
 import type {
   AgentConfig,
@@ -173,7 +177,7 @@ async function buildGeminiVisualExplanation(
   screenshotPaths: string[],
   pageText: string,
   apiKey: string,
-  model = 'gemini-2.5-flash',
+  model = GEMINI_MODEL,
 ): Promise<NonNullable<VisualInventoryItem['wave2Explanation']>> {
   const parts: Array<Record<string, unknown>> = [
     {
@@ -197,11 +201,8 @@ async function buildGeminiVisualExplanation(
     });
   }
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
+  const res = await geminiFetchWithRetry(
+    {
       contents: [{ role: 'user', parts }],
       generationConfig: {
         temperature: 0.1,
@@ -216,8 +217,9 @@ async function buildGeminiVisualExplanation(
           required: ['summary', 'keyElements', 'commonMistakes'],
         },
       },
-    }),
-  });
+    },
+    { apiKey, model },
+  );
 
   if (!res.ok) {
     throw new Error(`Gemini multimodal request failed with HTTP ${res.status}`);
@@ -326,8 +328,10 @@ export async function runVisualInspectorPhase(params: {
 
         const screenshots: string[] = [];
         const step0Path = path.join(config.visualsDir, `${item.elementId}-step0.png`);
-        await locator.screenshot({ path: step0Path });
-        screenshots.push(step0Path);
+        if (await locator.isVisible().catch(() => false)) {
+          await locator.screenshot({ path: step0Path, animations: 'disabled' });
+          screenshots.push(step0Path);
+        }
 
         const initialDetails = await readVisualDomDetails(session.page, item.selector);
         let prevDomHash = computeSha256(initialDetails?.snapshotHash ?? '');
@@ -347,8 +351,10 @@ export async function runVisualInspectorPhase(params: {
               await session.page.waitForTimeout(200);
 
               const stepShot = path.join(config.visualsDir, `${item.elementId}-step${step}.png`);
-              await locator.screenshot({ path: stepShot });
-              screenshots.push(stepShot);
+              if (await locator.isVisible().catch(() => false)) {
+                await locator.screenshot({ path: stepShot, animations: 'disabled' });
+                screenshots.push(stepShot);
+              }
               stepCountVerified++;
 
               const nextDetails = await readVisualDomDetails(session.page, item.selector);

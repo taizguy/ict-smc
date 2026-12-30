@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-trade-models-from-vision-to-execution",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/trade-models/from-vision-to-execution/",
+  "title": "Vision to execution",
+  "contentHash": "0091fa51b8d772b10d15a30e0ee7e73a5320c7cfb181be5c3a71c2a398192a43",
+  "learnedAt": "2026-12-25T08:05:11.958Z",
+  "rawTextLength": 8705,
+  "headings": [
+    "Vision to execution",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "vision-to-execution",
+      "term": "Vision to execution",
+      "summary": "Top-down vision to execution connects higher-timeframe context to lower-timeframe execution triggers, keeping narrative separate from the entry.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/from-vision-to-execution/",
+          "quote": "Top-down vision to execution connects higher-timeframe context (where price sits inside a dealing range and which external or internal liquidity pool is next) to lower-timeframe execution triggers (sweep, displacement, and entry array). Narrative alone is not an entry.",
+          "capturedAt": "2026-12-25T08:05:11.958Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-trade-models-from-vision-to-execution-vis-1",
+      "route": "/tools/glossary/trade-models/from-vision-to-execution/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: the higher-timeframe thesis targets external high 110 from 100 via an ERL→IRL retracement, requiring a 5M sweep and FVG return at 102. A direct rally to 110 without that pullback is a missed condition, not a filled trade.",
+      "domHash": "0e525c7f2e57a68f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: the higher-timeframe thesis targets external high 110 from 100 via an ERL→IRL retracement, requiring a 5M sweep and FVG return at 102. A direct rally to 110 without that pullback is a missed condition, not a filled trade. on \"Vision to execution\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: the higher-timeframe",
+        "keyElements": [
+          "1. HTF Context (ERL <-> IRL)",
+          "HTF ERL Target",
+          "HTF IRL (FVG)",
+          "Narrative is not an entry",
+          "2. LTF Entry Trigger",
+          "LTF Sweep",
+          "LTF MSS + FVG"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:51:45.051Z"
+      }
+    }
+  ]
+}

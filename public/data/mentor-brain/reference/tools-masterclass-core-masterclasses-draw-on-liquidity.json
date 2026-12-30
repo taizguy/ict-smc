@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-core-masterclasses-draw-on-liquidity",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/core-masterclasses/draw-on-liquidity/",
+  "title": "ICT draw on liquidity: choosing and reviewing a target",
+  "contentHash": "f90f71da8f9fe69c5b95dbe9b1571aba1119df407ef21d7936025ce0f70c86fb",
+  "learnedAt": "2026-12-25T07:56:51.993Z",
+  "rawTextLength": 4375,
+  "headings": [
+    "ICT draw on liquidity: choosing and reviewing a target",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Locate Originating Array",
+    "Scan for Engineered Pools",
+    "Determine Inefficiency Target",
+    "Monitor Delivery State",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "How do I choose a draw on liquidity when several highs and lows are visible?",
+    "What does The Draw on Liquidity (DOL) Masterclass study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "two-algorithmic-objectives",
+      "term": "The 2 Algorithmic Objectives",
+      "summary": "The Interbank Price Delivery Algorithm operates on rebalancing price imbalances and repricing above old highs or below old lows to consume resting stop liquidity.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/draw-on-liquidity/",
+          "heading": "The core idea",
+          "quote": "The Interbank Price Delivery Algorithm operates on only two mandates: (1) Rebalance price imbalances (FVGs/BISI/SIBI), and (2) Reprice above old highs or below old lows to consume resting stop liquidity.",
+          "capturedAt": "2026-12-25T07:56:51.993Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-core-masterclasses-draw-on-liquidity-vis-1",
+      "route": "/tools/masterclass/core-masterclasses/draw-on-liquidity/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "A current-price marker branches toward reference highs above and reference lows below. Illustrative reference geometry, not a historical chart or trade signal.",
+      "domHash": "8652714cb963f3e1",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "A current-price marker branches toward reference highs above and reference lows below. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT draw on liquidity: choosing and reviewing a target\". A current-price marker branches toward reference highs above and reference lows below. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Selected highs",
+          "Selected lows",
+          "Price",
+          "Two possible",
+          "references"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:05:52.836Z"
+      }
+    }
+  ]
+}

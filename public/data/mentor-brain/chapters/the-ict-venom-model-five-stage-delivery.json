@@ -1,0 +1,598 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-67-the-ict-venom-model-five-stage-delivery",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+  "title": "Venom Model: Opening Range, Sweep & Two Fangs",
+  "contentHash": "5312b9c8fc159c46f0b7cfe5c08e56057216ad65662f79a68c21c910f0f188b2",
+  "learnedAt": "2026-12-25T07:46:59.121Z",
+  "rawTextLength": 56878,
+  "headings": [
+    "Venom Model: Opening Range, Sweep & Two Fangs",
+    "Quick Answer",
+    "Key Takeaways",
+    "What Is the ICT Venom Model in Plain English?",
+    "The 09:30 Two-Fang Trapdoor: Breakout Rush vs. Opposing Slam",
+    "Freezing the 08:00-09:30 New York Opening Range & Session Clock",
+    "08:00-09:30 Frozen Box & Why Extended Hours (ETH) Is Mandatory",
+    "Anatomy of the Two Fangs: Sweep Leg vs. Displacement Counter-Leg",
+    "Step-by-Step Anatomy of the Two Fangs",
+    "Wick-Only Sweep vs. Confirmed Closing-Candle Condition",
+    "Wick-Only Sweep vs. Closing Fang vs. Breakout Continuation",
+    "Bearish Venom vs. Bullish Venom: Exact Structural Mirror",
+    "Bearish High Raid (Reviewed) vs. Bullish Low Raid (Teaching Mirror)",
+    "Balanced Price Range (BPR), FVG & IFVG Overlap Mechanics",
+    "Balanced Price Range (BPR) Overlap Explorer",
+    "Three Venom Entry Archetypes: Aggressive, BPR Midpoint & Deferred Open",
+    "Compare Aggressive Close vs. BPR Midpoint vs. Deferred Open",
+    "Motion Study 02: Interactive 3D & Ruler View of Three Venom Outcomes",
+    "Three Authored Venom Outcome Branches in 3D Space",
+    "CISD vs. Micro-MSS Inside Fang 2: Confirmation Speed vs. Whipsaw Risk",
+    "CISD (Early Delivery Shift) vs. Micro-MSS (Swing Confirmation)",
+    "Single-Pass vs. Double-Pass Delivery & The Math of Chasing a Missed Fill",
+    "Why Sliding a Missed Entry from 111.0 to 108.0 Breaks the Plan",
+    "Optional Confluence: SMT Divergence, Higher-Timeframe Bias & First Presented FVG",
+    "Bearish NQ vs. ES SMT Divergence & First Presented FVG Alignment",
+    "Venom Model vs. Silver Bullet, 2022 Mentorship, Unicorn & Classic ORB",
+    "Click Any Model to Inspect Its Signature Price Geometry",
+    "Best Markets, Timeframe Stack & Session Decay Rules",
+    "Select an Instrument to Inspect 09:30 Venom Compatibility",
+    "Six-Gate Venom Setup Grader: Filtering High-Clarity Sequences",
+    "Score Any Live or Replay Venom Candidate (0-6)",
+    "Worked Example 1: Animated Bearish NQ 1-Minute Venom Replay (Double-Pass Fill)",
+    "Bearish MNQ Venom Replay: 21,510 Deferred Fill to 21,440 (2.33R)",
+    "Worked Example 2: Animated Bullish ES 1-Minute Venom (Filled BPR vs. Unfilled Deferred Open)",
+    "Same Price Path, Two Outcomes: BPR Midpoint Fill vs. Unfilled Deferred Open",
+    "Stop-Loss Placement Tiers, Invalidation Rules & Target Hierarchy",
+    "Compare Three Stop Tiers & Three Objective Levels",
+    "Five Classic Venom Model Mistakes (Animated Stick-Figure Clinic)",
+    "Diagnose & Fix the Five Most Common Venom Execution Traps",
+    "Pre-Session Venom Execution Checklist & 24-Term Glossary",
+    "Four-Checkpoint Morning Venom Chronometer",
+    "Chapter 67 Baseline Study Notes (Sections 53.1 - 53.5)",
+    "53.1 · Which range defines this Venom example?",
+    "53.2 · What do the two fangs describe?",
+    "53.3 · Worked sequence: aggressive versus deferred participation",
+    "53.4 · Failure, expiry and the limits of the model name",
+    "53.5 · Measure the consequences of waiting for a return",
+    "Frequently Asked Questions About the ICT Venom Model",
+    "What is the ICT Venom Model in trading?+",
+    "What exact time window defines the Venom Model opening range?+",
+    "Why is it called the 'Two Fangs' model?+",
+    "Does a wick-only sweep above the range high count as a standard Venom setup?+",
+    "Do I need an Extended Trading Hours (ETH) chart to trade the Venom Model?+",
+    "How do you calculate the Balanced Price Range (BPR) inside a Venom setup?+",
+    "What is the difference between an aggressive entry and a deferred Venom open entry?+",
+    "What should I do if price drops straight to target without filling my deferred limit order?+",
+    "Are SMT Divergence and the First Presented FVG mandatory for every Venom trade?+",
+    "How is the Venom Model different from the ICT Silver Bullet?+",
+    "How does the Venom Model compare to a classic Opening Range Breakout (ORB)?+",
+    "Which markets and timeframes work best for studying the Venom Model?+",
+    "Where is the stop-loss placed on a bearish or bullish Venom setup?+",
+    "When does an unfilled Venom Model setup expire?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Venom Model & Related Tools",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ict-venom-model",
+      "term": "ICT Venom Model",
+      "summary": "An intraday opening-session price-action framework that marks a frozen pre-open reference box (commonly 08:00-09:30 New York time), waits for a candle close beyond one range edge on an inefficient expansion (Fang 1), and requires a sharp opposing inefficient move back inside the range (Fang 2) before framing risk and reward.",
+      "rules": [
+        "Freeze the exact 08:00-09:30 New York high and low once the 09:30 candle opens.",
+        "Wait for post-09:30 price to push past one frozen boundary with a full candle close outside the edge and visible displacement.",
+        "Require an opposing inefficient move back through the range boundary that shifts local delivery against the breakout."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-ict-venom-model-five-stage-delivery/",
+          "heading": "Quick Answer",
+          "quote": "The ICT Venom Model is a rule-based New York opening-session entry framework built on three observable events: freezing the 08:00-09:30 New York extended-hours range high and low, observing a post-09:30 candle close beyond one boundary with an inefficient sweep leg (Fang 1), and confirming an opposing inefficient displacement back inside the range (Fang 2).",
+          "capturedAt": "2026-12-25T07:46:59.121Z"
+        }
+      ]
+    },
+    {
+      "id": "two-fangs-sequence",
+      "term": "Two Fangs Sequence",
+      "summary": "Two consecutive, opposing inefficient price legs spanning a frozen range boundary: Fang 1 expands outside the boundary with a closing candle and visible imbalance, and Fang 2 drives back inside the boundary with opposing displacement to shift local delivery.",
+      "rules": [
+        "Fang 1 must close decisively outside the frozen boundary with visible displacement.",
+        "Fang 2 must print an opposing displacement back inside the range to complete the sequence."
+      ],
+      "prerequisites": [
+        "ict-venom-model"
+      ],
+      "citations": [
+        {
+          "url": "/learn/the-ict-venom-model-five-stage-delivery/",
+          "heading": "Anatomy of the Two Fangs: Sweep Leg vs. Displacement Counter-Leg",
+          "quote": "Two consecutive, opposing inefficient price legs spanning a frozen range boundary: Fang 1 expands outside the boundary with a closing candle and visible imbalance, and Fang 2 drives back inside the boundary with opposing displacement to shift local delivery.",
+          "capturedAt": "2026-12-25T07:46:59.121Z"
+        }
+      ]
+    },
+    {
+      "id": "balanced-price-range",
+      "term": "Balanced Price Range (BPR)",
+      "summary": "The strict price intersection where the upward Fair Value Gap from Fang 1 and the downward Fair Value Gap from Fang 2 share identical price ticks, creating a dual-sided balanced corridor.",
+      "rules": [
+        "Compute the mathematical intersection strictly using max and min of the respective FVG edges.",
+        "A valid BPR exists only if the lower value exceeds the upper value."
+      ],
+      "prerequisites": [
+        "two-fangs-sequence"
+      ],
+      "citations": [
+        {
+          "url": "/learn/the-ict-venom-model-five-stage-delivery/",
+          "heading": "Balanced Price Range (BPR), FVG & IFVG Overlap Mechanics",
+          "quote": "The strict price intersection where the upward Fair Value Gap from Fang 1 and the downward Fair Value Gap from Fang 2 share identical price ticks, creating a dual-sided balanced corridor.",
+          "capturedAt": "2026-12-25T07:46:59.121Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-venom-figure-stick-figure-analogy",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "svg",
+      "selector": "figure[data-venom-figure=\"stick-figure-analogy\"]",
+      "caption": "The 09:30 Two-Fang Trapdoor: Breakout Rush vs. Opposing Slam",
+      "domHash": "55bc209f679fc066",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The 09:30 Two-Fang Trapdoor: Breakout Rush vs. Opposing Slam on \"Venom Model: Opening Range, Sweep & Two Fangs\". Synthetic teaching illustration: Fang 1 lures breakout buyers above the frozen 08:00–09:30 ceiling (110.0), while Fang 2 slams back inside the doorway with opposing displacement.",
+        "keyElements": [
+          "1. Freeze Box (08:00–09:30)",
+          "Ceiling High 110.0 (BSL)",
+          "Floor Low 100.0 (SSL)",
+          "09:30 NY",
+          "Mark both walls; do not guess yet",
+          "2. Fang 1: Close Above 110",
+          "110.0",
+          "Close 112.0"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T14:50:28.087Z"
+      }
+    },
+    {
+      "elementId": "data-venom-figure-ny-clock-box",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "svg",
+      "selector": "figure[data-venom-figure=\"ny-clock-box\"]",
+      "caption": "08:00–09:30 Frozen Box & Why Extended Hours (ETH) Is Mandatory",
+      "domHash": "b8d91d7e5679568a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "08:00–09:30 Frozen Box & Why Extended Hours (ETH) Is Mandatory on \"Venom Model: Opening Range, Sweep & Two Fangs\". Toggle EDT/EST daylight saving offset and compare Extended Trading Hours (ETH) against Regular Trading Hours (RTH). RTH hides the entire 08:00–09:29 pre-open liquidity box.",
+        "keyElements": [
+          "08:00–09:30 NY Frozen Range",
+          "Frozen High 110.0",
+          "Frozen Low 100.0",
+          "09:30 NY",
+          "09:30–11:00 Active Venom Window",
+          "After 11:00 NY",
+          "Cancel Unfilled",
+          "Limit Orders"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T14:52:03.415Z"
+      }
+    },
+    {
+      "elementId": "data-venom-figure-two-fang-stepper",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "interactive",
+      "selector": "figure[data-venom-figure=\"two-fang-stepper\"]",
+      "caption": "Step-by-Step Anatomy of the Two Fangs",
+      "domHash": "8824d3400d25c87c",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Step-by-Step Anatomy of the Two Fangs on \"Venom Model: Opening Range, Sweep & Two Fangs\". After tagging 111.2 and holding below 114.0, sellers expand price down to 104.0 (3.0 risk / 7.0 reward = 2.33R pre-cost). Includes interactive step/playback controls.",
+        "keyElements": [
+          "100.0",
+          "104.0",
+          "108.0",
+          "110.0",
+          "111.0",
+          "114.0",
+          "Stop 114.0",
+          "BPR / Open 111.0"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T14:53:40.756Z"
+      }
+    },
+    {
+      "elementId": "data-venom-figure-wick-vs-close",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "svg",
+      "selector": "figure[data-venom-figure=\"wick-vs-close\"]",
+      "caption": "Wick-Only Sweep vs. Closing Fang vs. Breakout Continuation",
+      "domHash": "e8ce9c4afee9d1b5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Wick-Only Sweep vs. Closing Fang vs. Breakout Continuation on \"Venom Model: Opening Range, Sweep & Two Fangs\". Valid Closing-Fang Bearish Venom — Traps Breakout Closes Above 110.0",
+        "keyElements": [
+          "Frozen 08:00–09:30 High (110.0)",
+          "110.0",
+          "114.0",
+          "106.0",
+          "C: 108.8",
+          "C: 112.0",
+          "C: 108.0",
+          "C: 109.2"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T14:55:16.024Z"
+      }
+    },
+    {
+      "elementId": "data-venom-figure-bearish-vs-bullish",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "svg",
+      "selector": "figure[data-venom-figure=\"bearish-vs-bullish\"]",
+      "caption": "Bearish High Raid (Reviewed) vs. Bullish Low Raid (Teaching Mirror)",
+      "domHash": "7eba7d0eca63d6b0",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Bearish High Raid (Reviewed) vs. Bullish Low Raid (Teaching Mirror) on \"Venom Model: Opening Range, Sweep & Two Fangs\". Both structures obey identical rules in reverse: freeze 100–110, observe a closing sweep beyond one boundary (Fang 1), and require opposing displacement back inside (Fang 2).",
+        "keyElements": [
+          "Bearish Venom (Sweeps 110.0 High)",
+          "110.0 BSL",
+          "100.0 SSL",
+          "Fang 1 (113/112)",
+          "Short 111",
+          "Target 104",
+          "Bullish Venom (Sweeps 100.0 Low)",
+          "Fang 1 (97/98)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T14:56:51.658Z"
+      }
+    },
+    {
+      "elementId": "data-venom-figure-bpr-calculator",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "svg",
+      "selector": "figure[data-venom-figure=\"bpr-calculator\"]",
+      "caption": "Balanced Price Range (BPR) Overlap Explorer",
+      "domHash": "8a29136f07263a51",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Balanced Price Range (BPR) Overlap Explorer on \"Venom Model: Opening Range, Sweep & Two Fangs\". Adjust the upward Fang 1 FVG and downward Fang 2 FVG edges. A true BPR exists only across the exact intersecting ticks where both opposing gaps overlap.",
+        "keyElements": [
+          "108.0",
+          "109.0",
+          "110.0",
+          "111.0",
+          "112.0",
+          "113.0",
+          "Fang 1 Up FVG",
+          "Fang 2 Down FVG"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T14:58:27.797Z"
+      }
+    },
+    {
+      "elementId": "data-venom-figure-entry-archetypes",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "svg",
+      "selector": "figure[data-venom-figure=\"entry-archetypes\"]",
+      "caption": "Compare Aggressive Close vs. BPR Midpoint vs. Deferred Open",
+      "domHash": "dd1056d2aea52e34",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Compare Aggressive Close vs. BPR Midpoint vs. Deferred Open on \"Venom Model: Opening Range, Sweep & Two Fangs\". Resting limit at Fang 2 opening price; tightest 3.0-point stop (2.33R) but goes unfilled on straight drops.",
+        "keyElements": [
+          "Risk: 3.0 pts",
+          "Reward: 7.0 pts (2.33R)",
+          "Invalidation Stop 114.0",
+          "Entry 111.0",
+          "Objective 104.0"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:00:04.161Z"
+      }
+    },
+    {
+      "elementId": "data-venom-figure-cinema-3d",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "interactive",
+      "selector": "figure[data-venom-figure=\"cinema-3d\"]",
+      "caption": "Three Authored Venom Outcome Branches in 3D Space",
+      "domHash": "db58de659754696b",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Three Authored Venom Outcome Branches in 3D Space on \"Venom Model: Opening Range, Sweep & Two Fangs\". Inspect how the exact same 100–110 frozen range and Two Fangs diverge into a Deferred Fill (Branch A), an Unfilled Single-Pass Runaway (Branch B), or a Closing Failure above 114.0 (Branch C). Includes interactive step/playback controls.",
+        "keyElements": [
+          "100.0",
+          "104.0",
+          "110.0",
+          "114.0",
+          "08:30",
+          "09:00",
+          "09:25",
+          "09:31"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T15:01:41.226Z"
+      }
+    },
+    {
+      "elementId": "data-venom-figure-cisd-vs-mss",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "svg",
+      "selector": "figure[data-venom-figure=\"cisd-vs-mss\"]",
+      "caption": "CISD (Early Delivery Shift) vs. Micro-MSS (Swing Confirmation)",
+      "domHash": "7560ec881c4f19ec",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "CISD (Early Delivery Shift) vs. Micro-MSS (Swing Confirmation) on \"Venom Model: Opening Range, Sweep & Two Fangs\". CISD fires when Fang 2 closes beneath the opening price of the upward Fang 1 run (110.5). Micro-MSS waits for a body close beneath the prior swing low (107.0).",
+        "keyElements": [
+          "CISD Open 110.5",
+          "Swing Low 107.0 (MSS)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:03:16.242Z"
+      }
+    },
+    {
+      "elementId": "data-venom-figure-chasing-calculator",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "svg",
+      "selector": "figure[data-venom-figure=\"chasing-calculator\"]",
+      "caption": "Why Sliding a Missed Entry from 111.0 to 108.0 Breaks the Plan",
+      "domHash": "fdbac3af136cebca",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Why Sliding a Missed Entry from 111.0 to 108.0 Breaks the Plan on \"Venom Model: Opening Range, Sweep & Two Fangs\". Drag the Chased Entry slider downward toward the 104.0 objective. Every point chased simultaneously widens your stop risk and shrinks remaining reward, sharply raising the break-even hit frequency required before commissions and slippage.",
+        "keyElements": [
+          "Planned Deferred Entry (111.0)",
+          "Risk 3.0",
+          "Reward 7.0 (2.33R)",
+          "BE: 30.0%",
+          "Chased Entry (108.0)",
+          "Risk 6.0",
+          "Reward 4.0 (0.67R)",
+          "BE: 60.0%"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:04:52.466Z"
+      }
+    },
+    {
+      "elementId": "data-venom-figure-smt-htf-context",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "svg",
+      "selector": "figure[data-venom-figure=\"smt-htf-context\"]",
+      "caption": "Bearish NQ vs. ES SMT Divergence & First Presented FVG Alignment",
+      "domHash": "b76d70ae45739bb0",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Bearish NQ vs. ES SMT Divergence & First Presented FVG Alignment on \"Venom Model: Opening Range, Sweep & Two Fangs\". SMT Divergence and the 09:30 First Presented FVG are optional contextual layers—useful when aligned, but never compulsory requirements for every valid Venom sequence.",
+        "keyElements": [
+          "Nasdaq-100 (NQ) — Sweeps 08:00–09:30 High",
+          "Higher High Sweep",
+          "09:30 1st PFVG",
+          "S&P 500 (ES) — Fails to Sweep High (SMT)",
+          "Lower High = Bearish SMT"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:06:28.370Z"
+      }
+    },
+    {
+      "elementId": "data-venom-figure-model-comparison",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "svg",
+      "selector": "figure[data-venom-figure=\"model-comparison\"]",
+      "caption": "Click Any Model to Inspect Its Signature Price Geometry",
+      "domHash": "afc36cb6a8517fd3",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Click Any Model to Inspect Its Signature Price Geometry on \"Venom Model: Opening Range, Sweep & Two Fangs\". Compare Venom directly against Silver Bullet, 2022 Model, Unicorn, and Classic ORB so you never mix incompatible entry rules inside the same trade journal.",
+        "keyElements": [
+          "Click Any Model to Inspect Its Signature Price Geometry"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:08:03.612Z"
+      }
+    },
+    {
+      "elementId": "data-venom-figure-market-timeframe",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "svg",
+      "selector": "figure[data-venom-figure=\"market-timeframe\"]",
+      "caption": "Select an Instrument to Inspect 09:30 Venom Compatibility",
+      "domHash": "6227f76f51ce82a3",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Select an Instrument to Inspect 09:30 Venom Compatibility on \"Venom Model: Opening Range, Sweep & Two Fangs\". Primary Venom habitat: crisp 09:30 NYSE opening volatility, frequent clean Two Fangs and BPR overlaps.",
+        "keyElements": [
+          "Opening-Session Liquidity Energy Curve (NY Time)",
+          "Peak Venom Window (09:30–11:00)",
+          "08:00–09:29",
+          "09:30–11:00",
+          "11:00+ Decay / Expiry"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:09:38.670Z"
+      }
+    },
+    {
+      "elementId": "data-venom-figure-setup-grader",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "interactive",
+      "selector": "figure[data-venom-figure=\"setup-grader\"]",
+      "caption": "Score Any Live or Replay Venom Candidate (0–6)",
+      "domHash": "022ccea9431288fa",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Score Any Live or Replay Venom Candidate (0–6) on \"Venom Model: Opening Range, Sweep & Two Fangs\". Toggle each gate honestly. A disciplined filter keeps you out of mid-morning chop and breakout trend days.",
+        "keyElements": [
+          "Score Any Live or Replay Venom Candidate (0–6)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:11:14.144Z"
+      }
+    },
+    {
+      "elementId": "data-venom-figure-worked-nq-bearish",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "interactive",
+      "selector": "figure[data-venom-figure=\"worked-nq-bearish\"]",
+      "caption": "Bearish MNQ Venom Replay: 21,510 Deferred Fill to 21,440 (2.33R)",
+      "domHash": "446a2a7b0c938aa6",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Bearish MNQ Venom Replay: 21,510 Deferred Fill to 21,440 (2.33R) on \"Venom Model: Opening Range, Sweep & Two Fangs\". Internal objective 21,440 reached: +70 pts ($140/MNQ) = 2.33R before costs. Includes interactive step/playback controls.",
+        "keyElements": [
+          "21400",
+          "21440",
+          "21500",
+          "21510",
+          "21540",
+          "08:45",
+          "09:15",
+          "09:31"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T15:12:49.990Z"
+      }
+    },
+    {
+      "elementId": "data-venom-figure-worked-es-bullish",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "svg",
+      "selector": "figure[data-venom-figure=\"worked-es-bullish\"]",
+      "caption": "Same Price Path, Two Outcomes: BPR Midpoint Fill vs. Unfilled Deferred Open",
+      "domHash": "4533bfc6d551c2f4",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Same Price Path, Two Outcomes: BPR Midpoint Fill vs. Unfilled Deferred Open on \"Venom Model: Opening Range, Sweep & Two Fangs\". At 09:37 MES dips to 5,999.25—tagging and filling the BPR Midpoint buy limit at 6,000.00 (Stop 5,993.00, Target 6,014.00 -> 2.0R before costs).",
+        "keyElements": [
+          "5993",
+          "5998",
+          "6000",
+          "6014",
+          "6020",
+          "08:40",
+          "09:20",
+          "09:32"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:14:22.980Z"
+      }
+    },
+    {
+      "elementId": "data-venom-figure-stop-target-planner",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "interactive",
+      "selector": "figure[data-venom-figure=\"stop-target-planner\"]",
+      "caption": "Compare Three Stop Tiers & Three Objective Levels",
+      "domHash": "b0b8308008ea4e4d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Compare Three Stop Tiers & Three Objective Levels on \"Venom Model: Opening Range, Sweep & Two Fangs\". Select a stop tier and target objective below. Tier 2 (Protected Sweep Extreme 114.0) pairs structural validity with transparent 2.0R–2.33R internal targets.",
+        "keyElements": [
+          "Compare Three Stop Tiers & Three Objective Levels"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:15:59.099Z"
+      }
+    },
+    {
+      "elementId": "data-venom-figure-mistake-clinic",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "svg",
+      "selector": "figure[data-venom-figure=\"mistake-clinic\"]",
+      "caption": "Diagnose & Fix the Five Most Common Venom Execution Traps",
+      "domHash": "97ec97073e215ceb",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Diagnose & Fix the Five Most Common Venom Execution Traps on \"Venom Model: Opening Range, Sweep & Two Fangs\". Click through all five stick-figure cases to recognize each trap before live opening volatility tests your discipline.",
+        "keyElements": [
+          "Diagnose & Fix the Five Most Common Venom Execution Traps"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:17:33.969Z"
+      }
+    },
+    {
+      "elementId": "data-venom-figure-execution-checklist",
+      "route": "/learn/the-ict-venom-model-five-stage-delivery/",
+      "type": "svg",
+      "selector": "figure[data-venom-figure=\"execution-checklist\"]",
+      "caption": "Four-Checkpoint Morning Venom Chronometer",
+      "domHash": "f7404d6627ea435a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Four-Checkpoint Morning Venom Chronometer on \"Venom Model: Opening Range, Sweep & Two Fangs\". Lock in your ETH feed, range boundaries, entry archetype, and hard expiry timestamp before 09:30:00 AM New York time.",
+        "keyElements": [
+          "08:00 NY",
+          "Open ETH Box",
+          "09:29 NY",
+          "Freeze High/Low",
+          "09:30–10:15",
+          "Wait for Two Fangs",
+          "11:00 NY",
+          "Cancel Unfilled"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:19:09.265Z"
+      }
+    }
+  ]
+}

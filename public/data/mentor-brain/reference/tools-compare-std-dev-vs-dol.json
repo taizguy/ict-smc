@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-std-dev-vs-dol",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/std-dev-vs-dol/",
+  "title": "Standard Deviation Projections vs. Draw on Liquidity (DOL)",
+  "contentHash": "04de726c304bb42e2c3eb89bafd2b64b700026652ebcb77aff06e8fc25267536",
+  "learnedAt": "2026-12-25T08:02:26.463Z",
+  "rawTextLength": 4897,
+  "headings": [
+    "Standard Deviation Projections vs. Draw on Liquidity (DOL)",
+    "Key Operational Distinction",
+    "Project Manipulation Leg SD vs. Resting DOL",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "draw-on-liquidity",
+      "term": "Draw on Liquidity (DOL)",
+      "summary": "Draw on Liquidity identifies the actual chart target such as an old high, low, or FVG, establishing the directional destination and take-profit targets.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/std-dev-vs-dol/",
+          "heading": "Key Operational Distinction",
+          "quote": "Draw on Liquidity identifies the actual chart target (old high/low or FVG); Standard Deviation Projections measure how far a manipulation leg is likely to project.",
+          "capturedAt": "2026-12-25T08:02:26.463Z"
+        }
+      ]
+    },
+    {
+      "id": "standard-deviation-projections",
+      "term": "Standard Deviation Projections",
+      "summary": "Standard Deviation Projections measure how far a manipulation leg is likely to project using mathematical Fibonacci extensions from the manipulation.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/std-dev-vs-dol/",
+          "heading": "Key Operational Distinction",
+          "quote": "Standard Deviation Projections measure how far a manipulation leg is likely to project.",
+          "capturedAt": "2026-12-25T08:02:26.463Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/std-dev-vs-dol/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Project Manipulation Leg SD vs. Resting DOL",
+      "domHash": "ca23ce58fcf734f7",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Project Manipulation Leg SD vs. Resting DOL on \"Standard Deviation Projections vs. Draw on Liquidity (DOL)\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "RESTING DOL (PDH / EQH)",
+          "MANIP",
+          "SHIFT",
+          "-1.0 SD",
+          "-2.0 SD",
+          "-2.5 SD"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:51:14.894Z"
+      }
+    }
+  ]
+}

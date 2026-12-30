@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-venom-vs-silver-bullet",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/venom-vs-silver-bullet/",
+  "title": "Venom Model vs. Silver Bullet",
+  "contentHash": "ba747268dcea6d5a41985504de26631f85b26fee48f3633b20e583de8d43adee",
+  "learnedAt": "2026-12-25T08:01:47.715Z",
+  "rawTextLength": 4553,
+  "headings": [
+    "Venom Model vs. Silver Bullet",
+    "Key Operational Distinction",
+    "Step Bar-by-Bar: Early Trigger vs. Swing MSS",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "venom-model",
+      "term": "Venom Model",
+      "summary": "A structural 5-stage opening-range delivery sequence.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/venom-vs-silver-bullet/",
+          "heading": "Key Operational Distinction",
+          "quote": "The Venom Model is a structural 5-stage opening-range delivery sequence",
+          "capturedAt": "2026-12-25T08:01:47.715Z"
+        }
+      ]
+    },
+    {
+      "id": "silver-bullet",
+      "term": "Silver Bullet",
+      "summary": "A strict 60-minute clock-window FVG model.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/venom-vs-silver-bullet/",
+          "heading": "Key Operational Distinction",
+          "quote": "the Silver Bullet is a strict 60-minute clock-window FVG model.",
+          "capturedAt": "2026-12-25T08:01:47.715Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/venom-vs-silver-bullet/",
+      "type": "interactive",
+      "selector": "#microstructure-lab",
+      "caption": "Step Bar-by-Bar: Early Trigger vs. Swing MSS",
+      "domHash": "c100c1f716104bf8",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Step Bar-by-Bar: Early Trigger vs. Swing MSS on \"Venom Model vs. Silver Bullet\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "keyElements": [
+          "CISD OPEN LINE (BAR 5)",
+          "MSS SWING LINE (BAR 6)",
+          "HL1",
+          "HH1",
+          "HL2",
+          "SWEEP",
+          "CISD"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T23:36:12.252Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-26-fair-value-gaps-fvg-and-consequent-encroachment",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/fair-value-gaps-fvg-and-consequent-encroachment/",
+  "title": "Fair Value Gaps (FVG): Formation, CE and Examples",
+  "contentHash": "da7a723ad4a7a69d252b0d5653654b31fdd1b72004d248b9d664f3fbfa7e574d",
+  "learnedAt": "2026-12-25T07:35:54.984Z",
+  "rawTextLength": 35436,
+  "headings": [
+    "Fair Value Gaps (FVG): Formation, CE and Examples",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. What Is a Fair Value Gap?",
+    "2. Anatomy: The Three-Candle Rule",
+    "Rules of thumb for drawing it",
+    "3. Why FVGs Form",
+    "The \"return to rebalance\" theory, and its honest limits",
+    "4. Bullish and Bearish FVGs (BISI and SIBI)",
+    "How traders read each type",
+    "5. Consequent Encroachment (CE)",
+    "Why traders care about CE",
+    "Three CE outcomes to know",
+    "6. The Life Cycle of an FVG",
+    "7. Worked Examples With Numbers",
+    "Example A: Bullish FVG and a CE entry",
+    "Example B: Bearish FVG, filled edge to edge",
+    "Example C: Not an FVG",
+    "Example D: Breakaway gap",
+    "Example E: Crypto illustration (concept only)",
+    "8. FVG vs Related Concepts",
+    "9. Inverse Fair Value Gap (IFVG)",
+    "Rules that different teachers use (pick and test one)",
+    "Typical IFVG sequence",
+    "10. Balanced Price Range, Implied FVG and Other Relatives",
+    "11. Which FVGs Deserve Attention? (Quality Filter)",
+    "12. Multi-Timeframe Use",
+    "13. Trading Strategies",
+    "A generic step-by-step plan (works for strategies 1 to 3)",
+    "14. Entry, Stop, Target and Risk",
+    "Placement options",
+    "Position-size example (illustrative)",
+    "Risk rules worth writing down",
+    "15. The Confluence Stack",
+    "16. FVGs Across Markets and Sessions",
+    "17. Detecting FVGs: Manual, Indicator and Code",
+    "Manual steps",
+    "Indicator features to look for",
+    "Plain-language detection logic (pseudo-code)",
+    "18. Backtesting and the Evidence",
+    "19. Common Mistakes",
+    "20. Pros and Cons",
+    "21. Myths",
+    "22. Learning Roadmap (Beginner to Advanced)",
+    "23. Glossary",
+    "24. Frequently Asked Questions",
+    "What is a fair value gap?+",
+    "What does FVG stand for?+",
+    "How do you find a bullish FVG?+",
+    "How do you find a bearish FVG?+",
+    "What is consequent encroachment (CE)?+",
+    "What is an inverse fair value gap (IFVG)?+",
+    "What do BISI and SIBI mean?+",
+    "Do all fair value gaps get filled?+",
+    "How long does it take for an FVG to fill?+",
+    "What is the difference between an FVG and a regular gap?+",
+    "What is the difference between an FVG and a liquidity void?+",
+    "What is the difference between an FVG and a volume imbalance?+",
+    "What is the difference between an FVG and an order block?+",
+    "Which timeframe is best for FVGs?+",
+    "Where do I place my stop loss on an FVG trade?+",
+    "Is the FVG strategy profitable?+",
+    "Do FVGs work in crypto, forex and stocks?+",
+    "Do FVGs work in a sideways market?+",
+    "Can I use an FVG indicator instead of drawing by hand?+",
+    "Are FVGs related to Smart Money Concepts (SMC) and ICT?+",
+    "Can beginners trade FVGs?+",
+    "25. Final Thoughts",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Connect this lesson to the wider picture",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "fvg-definition",
+      "term": "Fair Value Gap (FVG)",
+      "summary": "A fair value gap (FVG) is a three-candle price imbalance where a rapid move leaves an uncovered range between the outer candles.",
+      "rules": [
+        "Use wicks, not bodies, for the edges.",
+        "Look for a large middle candle.",
+        "Draw the box from candle 1's wick edge to candle 3's wick edge."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/fair-value-gaps-fvg-and-consequent-encroachment/",
+          "heading": "Quick Answer",
+          "quote": "A fair value gap (FVG) is a three-candle price imbalance. In a bullish FVG, the high of candle 1 sits below the low of candle 3, so the middle candle's strong move left a price range that the outer candles never covered.",
+          "capturedAt": "2026-12-25T07:35:54.984Z"
+        }
+      ]
+    },
+    {
+      "id": "consequent-encroachment",
+      "term": "Consequent Encroachment (CE)",
+      "summary": "Consequent encroachment (CE) is the 50% midpoint of the fair value gap used as a reference level for tests of respect and potential entries.",
+      "rules": [
+        "Formula: CE = (gap top + gap bottom) / 2"
+      ],
+      "prerequisites": [
+        "Fair Value Gap (FVG)"
+      ],
+      "citations": [
+        {
+          "url": "/learn/fair-value-gaps-fvg-and-consequent-encroachment/",
+          "heading": "5. Consequent Encroachment (CE)",
+          "quote": "Consequent encroachment (CE) is the exact midpoint (50%) of the FVG. Some call it the mean threshold.",
+          "capturedAt": "2026-12-25T07:35:54.984Z"
+        }
+      ]
+    },
+    {
+      "id": "inverse-fvg",
+      "term": "Inverse Fair Value Gap (IFVG)",
+      "summary": "An inverse fair value gap appears when price returns to an FVG and closes through it instead of respecting it, causing the zone to flip roles.",
+      "rules": [
+        "A candle must close through the gap against its original direction."
+      ],
+      "prerequisites": [
+        "Fair Value Gap (FVG)"
+      ],
+      "citations": [
+        {
+          "url": "/learn/fair-value-gaps-fvg-and-consequent-encroachment/",
+          "heading": "9. Inverse Fair Value Gap (IFVG)",
+          "quote": "An inverse fair value gap, also called an inversion FVG or IFVG, appears when price returns to an FVG and closes through it instead of respecting it. The failed zone is then treated as a zone of the opposite type.",
+          "capturedAt": "2026-12-25T07:35:54.984Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "fvg-figure-shelf",
+      "route": "/learn/fair-value-gaps-fvg-and-consequent-encroachment/",
+      "type": "svg",
+      "selector": "#fvg-figure-shelf",
+      "caption": "01 · The skipped shelf.C1 high: 100 · C3 low: 102.00 · Positive-width FVG · CE = 101.00Illustrative, invented prices; not a historical trade.",
+      "domHash": "cff9695b68e530e2",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates a Fair Value Gap (FVG) formed by three consecutive candles (C1, C2, and C3), highlighting the skipped price range between the high of candle 1 and the low of candle 3 with a positive width and a consequent encroachment midpoint at 101.00.",
+        "keyElements": [
+          "Candle 1 (C1) with a high of 100",
+          "Candle 2 (C2) showing a strong displacement move",
+          "Candle 3 (C3) with a low of 102.00",
+          "A positive-width Fair Value Gap zone between 100 and 102.00",
+          "Consequent encroachment (CE) midpoint marked at 101.00 with a dashed line"
+        ],
+        "commonMistakes": [
+          "Treating the FVG as a single line instead of a complete zone",
+          "Using candle bodies instead of wicks to define the edges of the gap",
+          "Assuming an FVG guarantees institutional involvement or price reversals"
+        ],
+        "verifiedAt": "2026-12-25T08:28:26.223Z"
+      }
+    },
+    {
+      "elementId": "fvg-figure-builder",
+      "route": "/learn/fair-value-gaps-fvg-and-consequent-encroachment/",
+      "type": "svg",
+      "selector": "#fvg-figure-builder",
+      "caption": "02 · Interactive diagram showing when three candles create a fair value gap.C1 high: 100 · C3 low: 102.00 · Positive-width FVG · CE = 101.00Illustrative, invented prices; not a historical trade.",
+      "domHash": "260e0f3f609dd954",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An interactive diagram illustrating how three consecutive candles form a positive-width fair value gap, featuring labeled candles C1, C2, and C3, a highlighted gap zone between 100 and 102.00, a consequent encroachment (CE) midpoint line at 101.00, and an interactive slider below.",
+        "keyElements": [
+          "Three consecutive candlesticks labeled C1, C2, and C3",
+          "A horizontal rectangular FVG zone spanning from price 100 to 102.00",
+          "A dashed midpoint line representing the consequent encroachment (CE) at 101.00",
+          "An interactive range slider for 'Candle 3 low' set at 102.00",
+          "Descriptive caption indicating a positive-width FVG with illustrative prices"
+        ],
+        "commonMistakes": [
+          "Using candle bodies instead of wicks to define the edges of the FVG zone",
+          "Confusing an overlapping wick area with a true fair value gap",
+          "Miscalculating the 50 percent midpoint consequent encroachment (CE) level"
+        ],
+        "verifiedAt": "2026-12-25T08:28:40.024Z"
+      }
+    },
+    {
+      "elementId": "fvg-figure-ce",
+      "route": "/learn/fair-value-gaps-fvg-and-consequent-encroachment/",
+      "type": "interactive",
+      "selector": "#fvg-figure-ce",
+      "caption": "03 · Animation of price testing the midpoint of a fair value gap with three possible outcomes.100–102 · CE 101. CE holds / Wicks through, closes back / Full close through. Illustrative sequence, not a forecast.Illustrative, invented prices; not a historical trade.",
+      "domHash": "4bdf9f023221b1ee",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display an animated educational diagram illustrating how price tests the midpoint (consequent encroachment, or CE) of a fair value gap (FVG), specifically showing the outcome where the CE holds as potential support.",
+        "keyElements": [
+          "An FVG zone spanning from 100 to 102",
+          "A dashed midpoint line representing Consequent Encroachment (CE) at 101",
+          "Price action line moving towards and interacting with the gap",
+          "Interactive buttons for different scenarios including 'CE holds', 'Wicks through, closes back', and 'Full close through'",
+          "Step controls and play/reset functionality"
+        ],
+        "commonMistakes": [
+          "Expecting every FVG to fill or respect the CE line without considering broader trend context and timeframe",
+          "Switching invalidation or entry rules mid-trade instead of sticking to a pre-defined plan"
+        ],
+        "verifiedAt": "2026-12-25T08:29:33.836Z"
+      }
+    },
+    {
+      "elementId": "fvg-figure-cycle",
+      "route": "/learn/fair-value-gaps-fvg-and-consequent-encroachment/",
+      "type": "svg",
+      "selector": "#fvg-figure-cycle",
+      "caption": "04 · Flow diagram of the stages in the life of a fair value gap.FreshTappedCE testedFilledInvertedBreakawayIllustrative, invented prices; not a historical trade.",
+      "domHash": "3be506a060609b68",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a flow diagram illustrating the chronological stages in the life cycle of a fair value gap (FVG) from formation to resolution, featuring interactive state buttons including Fresh, Tapped, CE tested, Filled, Inverted, and Breakaway.",
+        "keyElements": [
+          "Fresh (unmitigated state where price has not returned)",
+          "Tapped (first reaction point where price touches the near edge)",
+          "CE tested (price reaches the 50% midpoint level)",
+          "Filled (price trades through the entire gap)",
+          "Inverted (price closes through the gap against its direction, flipping its role)",
+          "Breakaway (price never returns and continues moving strongly)"
+        ],
+        "commonMistakes": [
+          "Expecting every FVG to fill or react predictably",
+          "Switching invalidation or entry rules mid-trade",
+          "Chasing gaps that develop into breakaway trends without waiting for a proper setup"
+        ],
+        "verifiedAt": "2026-12-25T08:29:38.511Z"
+      }
+    },
+    {
+      "elementId": "fvg-figure-comparison",
+      "route": "/learn/fair-value-gaps-fvg-and-consequent-encroachment/",
+      "type": "svg",
+      "selector": "#fvg-figure-comparison",
+      "caption": "05 · Four chart panels comparing a price gap, FVG, liquidity void and volume imbalance.Price gap · FVG · Liquidity void · Volume imbalanceIllustrative, invented prices; not a historical trade.",
+      "domHash": "79dbfde1a3097d34",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows four chart panels comparing a regular price gap, a fair value gap (FVG), a liquidity void, and a volume imbalance, highlighting the differences between these related market structures.",
+        "keyElements": [
+          "Price gap panel displaying empty space between one candle's close and the next candle's open across a session break",
+          "FVG panel showing a precise three-candle price imbalance zone",
+          "Liquidity void panel depicting a larger stretch of fast, thin trading covering several candles",
+          "Volume imbalance panel illustrating a gap between candle bodies while wicks still overlap"
+        ],
+        "commonMistakes": [
+          "Confusing a regular price gap with a three-candle fair value gap",
+          "Treating liquidity voids and volume imbalances as identical to an FVG",
+          "Using bodies instead of wicks to define FVG edges where wicks overlap"
+        ],
+        "verifiedAt": "2026-12-25T08:29:42.266Z"
+      }
+    },
+    {
+      "elementId": "fvg-figure-inversion",
+      "route": "/learn/fair-value-gaps-fvg-and-consequent-encroachment/",
+      "type": "interactive",
+      "selector": "#fvg-figure-inversion",
+      "caption": "06 · Animation of a bullish fair value gap turning into a bearish inverse fair value gap.FormsCloses throughRetests from belowIllustrative, invented prices; not a historical trade.",
+      "domHash": "4c93f08c8c8e5ebd",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates the transformation of a bullish fair value gap into a bearish inverse fair value gap across three sequential steps: the initial formation of the gap between 100 and 102, a red candle closing through the gap where support fails, and a subsequent retest from below acting as possible resistance.",
+        "keyElements": [
+          "A horizontal fair value gap zone marked between 100 and 102 with a dashed midpoint line",
+          "Candles forming the initial imbalance and subsequent price action breaking through the zone",
+          "Step labels indicating 1. Forms, 2. Closes through, and 3. Retests from below"
+        ],
+        "commonMistakes": [
+          "Switching invalidation rules mid-trade",
+          "Expecting every FVG to hold without considering context",
+          "Drawing gaps using candle bodies instead of wicks"
+        ],
+        "verifiedAt": "2026-12-25T08:29:48.143Z"
+      }
+    },
+    {
+      "elementId": "fvg-figure-quality",
+      "route": "/learn/fair-value-gaps-fvg-and-consequent-encroachment/",
+      "type": "interactive",
+      "selector": "#fvg-figure-quality",
+      "caption": "10 · Count the chosen quality conditions; a score is not a win probability.Count the chosen quality conditions; a score is not a win probability.Illustrative, invented prices; not a historical trade.",
+      "domHash": "13b8e17e629bcd75",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows an interactive checklist labeled '10 · Count the chosen quality conditions; a score is not a win probability.' It lists 11 criteria used to evaluate the quality of a fair value gap, including size vs volatility, trend alignment, location, structure, liquidity, freshness, distance, session and time, volume/order flow, and news context, with a running tally showing 'Selected: 0 / 11'.",
+        "keyElements": [
+          "Size vs volatility",
+          "Trend alignment",
+          "Location",
+          "Structure",
+          "Liquidity",
+          "Freshness",
+          "Distance",
+          "Session and time",
+          "Volume / order flow",
+          "News context",
+          "Selected: 0 / 11 tally"
+        ],
+        "commonMistakes": [
+          "Treating an FVG quality score as a direct win probability",
+          "Chasing gaps without evaluating broader context or timeframe bias"
+        ],
+        "verifiedAt": "2026-12-25T08:29:56.252Z"
+      }
+    },
+    {
+      "elementId": "fvg-figure-timeframes",
+      "route": "/learn/fair-value-gaps-fvg-and-consequent-encroachment/",
+      "type": "svg",
+      "selector": "#fvg-figure-timeframes",
+      "caption": "07 · Three stacked timeframes showing a fair value gap nested inside a larger one.Daily → 15-minute → 1-minute. Illustrative sequence, not a forecast.Illustrative, invented prices; not a historical trade.",
+      "domHash": "df1a686fefaa9f8d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows three stacked timeframes illustrating a fair value gap nested inside a larger one, moving from a Daily chart down to a 15-minute chart, and finally to a 1-minute chart.",
+        "keyElements": [
+          "Daily timeframe view",
+          "15-minute timeframe view",
+          "1-minute timeframe view",
+          "Nested fair value gaps indicated by shaded boxes across timeframes"
+        ],
+        "commonMistakes": [
+          "Treating the illustrative sequence as a forecast",
+          "Assuming historical trades based on invented prices"
+        ],
+        "verifiedAt": "2026-12-25T08:30:01.563Z"
+      }
+    },
+    {
+      "elementId": "fvg-figure-plan",
+      "route": "/learn/fair-value-gaps-fvg-and-consequent-encroachment/",
+      "type": "svg",
+      "selector": "#fvg-figure-plan",
+      "caption": "08 · Annotated chart showing the nine steps of a fair value gap trade plan.Bias: decide direction from a higher timeframe.Level: note a liquidity level (prior high/low, equal highs/lows) price may sweep.Displacement: wait for a strong move that breaks structure and leaves an FVG.Mark: draw the zone, its CE, and the swing low/high behind it.Wait: let price come back. No retest means no trade.Trigger: require a lower-timeframe confirmation inside the zone.Execute: enter with predefined stop and target.Manage: move the stop only by rules you wrote down in advance.Log: screenshot and record the outcome for later review.Illustrative, invented prices; not a historical trade.",
+      "domHash": "a94b9dccba8db145",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An annotated chart illustrating the nine steps of a fair value gap trade plan, including bias, liquidity level, displacement, marking the zone and CE, waiting for a retest, triggering lower-timeframe confirmation, execution, management, and logging.",
+        "keyElements": [
+          "Step 1: Bias - decide direction from a higher timeframe.",
+          "Step 2: Level - note a liquidity level price may sweep.",
+          "Step 3: Displacement - wait for a strong move that breaks structure and leaves an FVG.",
+          "Step 4: Mark - draw the zone, its CE, and the swing low/high behind it.",
+          "Step 5: Wait - let price come back; no retest means no trade.",
+          "Step 6: Trigger - require a lower-timeframe confirmation inside the zone.",
+          "Step 7: Execute - enter with predefined stop and target.",
+          "Step 8: Manage - move the stop only by rules written down in advance.",
+          "Step 9: Log - screenshot and record the outcome for later review."
+        ],
+        "commonMistakes": [
+          "Taking trades without waiting for a price retest of the zone.",
+          "Failing to use a predefined stop and target.",
+          "Moving stops arbitrarily instead of following pre-written rules."
+        ],
+        "verifiedAt": "2026-12-25T08:30:05.069Z"
+      }
+    },
+    {
+      "elementId": "fvg-figure-sizing",
+      "route": "/learn/fair-value-gaps-fvg-and-consequent-encroachment/",
+      "type": "interactive",
+      "selector": "#fvg-figure-sizing",
+      "caption": "09 · Position size uses account risk divided by stop distance.10,000 × 1% = 100 · 101 − 99.60 = 1.40 · floor(100 / 1.40) = 71. Floor to whole units; excludes costs, contract multipliers and execution limits.Illustrative, invented prices; not a historical trade.",
+      "domHash": "362217dfac00b0ce",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a position sizing calculator UI with input fields for Account (10000), Risk % (1), Entry (101), Stop (99.6), and Target (106.5), alongside calculated outputs for Risk amount (100.00), Stop distance (1.40), Units (71), and Planned R before costs (3.93).",
+        "keyElements": [
+          "Account input set to 10000",
+          "Risk % input set to 1",
+          "Entry input set to 101",
+          "Stop input set to 99.6",
+          "Target input set to 106.5",
+          "Calculated Risk amount of 100.00",
+          "Calculated Stop distance of 1.40",
+          "Calculated Units of 71",
+          "Calculated Planned R before costs of 3.93"
+        ],
+        "commonMistakes": [
+          "Failing to floor units to whole numbers",
+          "Ignoring execution limits, costs, and contract multipliers in live trading",
+          "Incorrectly calculating stop distance based on invalid entry inputs"
+        ],
+        "verifiedAt": "2026-12-25T08:30:08.692Z"
+      }
+    },
+    {
+      "elementId": "fvg-figure-confluence",
+      "route": "/learn/fair-value-gaps-fvg-and-consequent-encroachment/",
+      "type": "interactive",
+      "selector": "#fvg-figure-confluence",
+      "caption": "11 · Confluence layers are separate checks, not independent proof.Confluence layers are separate checks, not independent proof.Illustrative, invented prices; not a historical trade.",
+      "domHash": "6d862c9f19369c4d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a list of nine confluence layers used in trading education, illustrating that they act as separate checks rather than independent proof.",
+        "keyElements": [
+          "01 Trend / bias: Higher-timeframe direction",
+          "02 Market structure: Break of structure or change of character",
+          "03 Liquidity: Sweep of prior highs/lows",
+          "04 Order block / breaker: Overlap with the origin candle",
+          "05 Premium / discount: Position within the swing",
+          "06 Key levels: Prior day high/low, session open, VWAP, round numbers",
+          "07 Volume / order flow: Footprint or volume profile (a gap inside a low-volume area tends to be crossed quickly)",
+          "08 Time: Active session or time window",
+          "09 News calendar: Scheduled events"
+        ],
+        "commonMistakes": [
+          "Treating individual confluence layers as independent proof rather than separate checks"
+        ],
+        "verifiedAt": "2026-12-25T08:30:15.152Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-structure-market-structure-bos-mss-choch",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/structure/market-structure-bos-mss-choch/",
+  "title": "BOS, MSS & CHoCH",
+  "contentHash": "02466e3eec8b6827b5f040a3a5b8cd921d983486799bcc766a250ac542aeee10",
+  "learnedAt": "2026-12-25T08:03:38.165Z",
+  "rawTextLength": 6206,
+  "headings": [
+    "BOS, MSS & CHoCH",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "bos",
+      "term": "BOS",
+      "summary": "BOS confirms trend continuation with the active trend.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/structure/market-structure-bos-mss-choch/",
+          "quote": "BOS confirms trend continuation with the active trend, CHoCH marks the first counter-trend warning break, and MSS marks a counter-trend shift commonly paired with a prior liquidity sweep, displacement, and an FVG. No label alone confirms a lasting reversal.",
+          "capturedAt": "2026-12-25T08:03:38.165Z"
+        }
+      ]
+    },
+    {
+      "id": "choch",
+      "term": "CHoCH",
+      "summary": "CHoCH marks the first counter-trend warning break.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/structure/market-structure-bos-mss-choch/",
+          "quote": "BOS confirms trend continuation with the active trend, CHoCH marks the first counter-trend warning break, and MSS marks a counter-trend shift commonly paired with a prior liquidity sweep, displacement, and an FVG. No label alone confirms a lasting reversal.",
+          "capturedAt": "2026-12-25T08:03:38.165Z"
+        }
+      ]
+    },
+    {
+      "id": "mss",
+      "term": "MSS",
+      "summary": "MSS marks a counter-trend shift commonly paired with a prior liquidity sweep, displacement, and an FVG.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/structure/market-structure-bos-mss-choch/",
+          "quote": "BOS confirms trend continuation with the active trend, CHoCH marks the first counter-trend warning break, and MSS marks a counter-trend shift commonly paired with a prior liquidity sweep, displacement, and an FVG. No label alone confirms a lasting reversal.",
+          "capturedAt": "2026-12-25T08:03:38.165Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-structure-market-structure-bos-mss-choch-vis-1",
+      "route": "/tools/glossary/structure/market-structure-bos-mss-choch/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: swings at 100, 104, and 102 define 104 as a high. A close at 105 is a BOS; an initial break below 102 is a CHoCH, while a sweep plus displacement close beyond 102 leaving an FVG is studied as an MSS.",
+      "domHash": "46cfbae60b1d078a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: swings at 100, 104, and 102 define 104 as a high. A close at 105 is a BOS; an initial break below 102 is a CHoCH, while a sweep plus displacement close beyond 102 leaving an FVG is studied as an MSS. on \"BOS, MSS & CHoCH\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: swings at 100, 104, and 102 define 104 as a h",
+        "keyElements": [
+          "1. BOS (Continuation)",
+          "Prior High",
+          "Close above trend high",
+          "2. CHoCH (Early Warning)",
+          "Higher Low",
+          "First opposing close",
+          "3. MSS (Sweep + FVG)",
+          "Sweep"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:15:34.942Z"
+      }
+    }
+  ]
+}

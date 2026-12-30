@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-15-bos-vs-choch-vs-mss",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/bos-vs-choch-vs-mss/",
+  "title": "BOS vs CHoCH vs MSS: A Side-by-Side Guide",
+  "contentHash": "e89da4c3c2a192591a53384028d8aa212dca20e4a551751a6f975c764a0014f3",
+  "learnedAt": "2026-12-25T07:33:11.202Z",
+  "rawTextLength": 8010,
+  "headings": [
+    "BOS vs CHoCH vs MSS: A Side-by-Side Guide",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. Why Traders Confuse BOS, CHoCH, and MSS",
+    "2. Side-by-Side Comparison Matrix: BOS vs. CHoCH vs. MSS",
+    "3. Interactive 3D Structural Break Comparator",
+    "4. Animated Sequence: BOS → CHoCH → MSS Progression",
+    "5. Interactive Break Classifier (BOS vs. CHoCH vs. MSS)",
+    "6. Timeframe Alignment: 5m CHoCH Inside a 4H BOS",
+    "7. Worked Blueprints: NQ Continuation BOS vs. NY Reversal MSS",
+    "8. Common Mistakes When Labeling Structural Breaks",
+    "9. Pre-Replay Break Classification 6-Gate Checklist",
+    "10. Frequently Asked Questions (BOS vs. CHoCH vs. MSS)",
+    "What is the main difference between CHoCH and MSS?+",
+    "Can BOS and CHoCH happen on the same chart?+",
+    "Which break is more reliable for beginners?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "bos",
+      "term": "BOS (Break of Structure)",
+      "summary": "Break of Structure (BOS) confirms continuation with the active trend.",
+      "rules": [
+        "BOS moves with the existing trend",
+        "Keep BOS strictly with-trend"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/bos-vs-choch-vs-mss/",
+          "quote": "Break of Structure (BOS) confirms continuation with the active trend, Change of Character (CHoCH) is the first counter-trend warning break, and Market Structure Shift (MSS) is a counter-trend shift commonly paired with a prior liquidity sweep, displacement, and an FVG.",
+          "capturedAt": "2026-12-25T07:33:11.202Z"
+        }
+      ]
+    },
+    {
+      "id": "choch",
+      "term": "CHoCH (Change of Character)",
+      "summary": "Change of Character (CHoCH) is the first counter-trend warning break that signals caution on the current leg.",
+      "rules": [
+        "CHoCH acts as an early warning on the chart",
+        "Keep CHoCH/MSS strictly counter-trend"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/bos-vs-choch-vs-mss/",
+          "quote": "Change of Character (CHoCH) is the first counter-trend warning break, and Market Structure Shift (MSS) is a counter-trend shift commonly paired with a prior liquidity sweep, displacement, and an FVG.",
+          "capturedAt": "2026-12-25T07:33:11.202Z"
+        }
+      ]
+    },
+    {
+      "id": "mss",
+      "term": "MSS (Market Structure Shift)",
+      "summary": "Market Structure Shift (MSS) is a counter-trend shift commonly paired with a prior liquidity sweep, displacement, and an FVG.",
+      "rules": [
+        "Commonly follows BSL/SSL sweep",
+        "Energetic displacement preferred",
+        "Keep CHoCH/MSS strictly counter-trend"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/bos-vs-choch-vs-mss/",
+          "quote": "Market Structure Shift (MSS) is a counter-trend shift commonly paired with a prior liquidity sweep, displacement, and an FVG.",
+          "capturedAt": "2026-12-25T07:33:11.202Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-bcm-figure-bcm-comic-intro",
+      "route": "/learn/bos-vs-choch-vs-mss/",
+      "type": "svg",
+      "selector": "figure[data-bcm-figure=\"bcm-comic-intro\"]",
+      "domHash": "b16555b02d1207cb",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The comic figure visually explains three distinct market structure concepts using stick-figure line illustrations: BOS (Continuation) showing a break with the existing trend, CHoCH (First Warning) acting as the first counter-trend break signaling caution, and MSS (Shift + Context) illustrating a counter-trend break paired with a prior sweep and displacement.",
+        "keyElements": [
+          "Stick-Figure Story: Three Breaks, Three Meanings diagram title",
+          "1. BOS (Continuation) showing an upward line breaking a horizontal dashed line with the trend",
+          "2. CHoCH (First Warning) showing an orange line demonstrating a counter-trend break",
+          "3. MSS (Shift + Context) showing a purple line highlighting a counter-trend break with a highlighted peak and prior sweep context"
+        ],
+        "commonMistakes": [
+          "Swapping acronyms by using BOS, CHoCH, and MSS interchangeably without separating trend direction",
+          "Ignoring prior liquidity context and displacement when identifying structure shifts"
+        ],
+        "verifiedAt": "2026-12-25T08:18:35.060Z"
+      }
+    },
+    {
+      "elementId": "data-bcm-figure-bcm-geometry",
+      "route": "/learn/bos-vs-choch-vs-mss/",
+      "type": "svg",
+      "selector": "figure[data-bcm-figure=\"bcm-geometry\"]",
+      "domHash": "5a442ea6ee2ff63e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a side-by-side geometry comparison of three market structure breaks: BOS (With Trend), CHoCH (Warning), and MSS (Sweep+Displace).",
+        "keyElements": [
+          "BOS (With Trend) displaying continuation with the active trend",
+          "CHoCH (Warning) showing the first counter-trend warning break",
+          "MSS (Sweep+Displace) displaying a counter-trend shift paired with a sweep and displacement"
+        ],
+        "commonMistakes": [
+          "Swapping acronyms",
+          "Wick-only BOS",
+          "Scale blindness"
+        ],
+        "verifiedAt": "2026-12-25T08:18:39.562Z"
+      }
+    },
+    {
+      "elementId": "data-bcm-figure-bcm-3d-compare",
+      "route": "/learn/bos-vs-choch-vs-mss/",
+      "type": "interactive",
+      "selector": "figure[data-bcm-figure=\"bcm-3d-compare\"]",
+      "caption": "Price breaks above the prior swing high in the direction of the trend. — Synthetic illustration — not live quotes.",
+      "domHash": "2b4fb3962a10dde7",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display the Interactive 3D Structural Break Comparator illustrating a BOS Continuation with a with-trend break, detailing progressive stages of a bullish trend forming higher highs (HH) and higher lows (HL) with a selected reference line.",
+        "keyElements": [
+          "Structural Break Comparator",
+          "BOS Continuation",
+          "CHoCH Early Warning",
+          "MSS Sweep + Displacement",
+          "Selected Reference line",
+          "HL 1, HH 1, HL 2, HH 2, HL 3, HH 3 points",
+          "Playback controls including Pause, Play, Prev, Step, and Reset"
+        ],
+        "commonMistakes": [
+          "Swapping acronyms between BOS and CHoCH",
+          "Mistaking wick-only pokes for full BOS closes",
+          "Scale blindness by ignoring the active timeframe scale"
+        ],
+        "verifiedAt": "2026-12-25T08:18:48.140Z"
+      }
+    },
+    {
+      "elementId": "data-bcm-figure-bcm-sequence-sim",
+      "route": "/learn/bos-vs-choch-vs-mss/",
+      "type": "interactive",
+      "selector": "figure[data-bcm-figure=\"bcm-sequence-sim\"]",
+      "domHash": "d32f9f867e319942",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The images show an interactive animated sequence illustrating the transition of market structure through four sequential steps: a bullish trend printing a BOS continuation, tagging overhead BSL and stalling, flashing a CHoCH warning on the first counter-trend break, and confirming a displaced MSS.",
+        "keyElements": [
+          "Animated Sequence: BOS -> CHoCH -> MSS widget interface with Auto-Play, Next Step, and Reset buttons",
+          "Step progression indicator showing 1/4, 2/4, and 3/4 states",
+          "Purple line chart graphic demonstrating swing highs and lows with a horizontal reference line",
+          "Text descriptions for each step detailing the bullish trend, BSL tagging, and CHoCH warning break"
+        ],
+        "commonMistakes": [
+          "Relabeling a failed CHoCH in hindsight",
+          "Counting wick-only pokes as full BOS closes",
+          "Ignoring the specific trend scale or timeframe being traded"
+        ],
+        "verifiedAt": "2026-12-25T08:18:53.368Z"
+      }
+    },
+    {
+      "elementId": "data-bcm-figure-bcm-classifier",
+      "route": "/learn/bos-vs-choch-vs-mss/",
+      "type": "svg",
+      "selector": "figure[data-bcm-figure=\"bcm-classifier\"]",
+      "caption": "Counter-trend break backed by a prior liquidity sweep and energetic displacement—often studied with an FVG.",
+      "domHash": "70464976a63d2f13",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Interactive Break Classifier displaying a Market Structure Shift (MSS) based on selected criteria including counter-trend direction, a prior liquidity sweep, displacement, and a candle close beyond.",
+        "keyElements": [
+          "Interactive Break Classifier (BOS vs. CHoCH vs. MSS) title",
+          "Market Structure Shift (MSS) badge and label",
+          "Break Direction set to Counter-Trend",
+          "Prior Liquidity Sweep set to Yes",
+          "Displacement set to Yes",
+          "Candle Close Beyond set to Yes",
+          "Graphical representation of a counter-trend break with a dashed reference line",
+          "Caption explaining the counter-trend break backed by a prior liquidity sweep and energetic displacement, often studied with an FVG"
+        ],
+        "commonMistakes": [
+          "Swapping acronyms by labeling counter-trend moves as BOS",
+          "Treating wick-only pokes as valid close breaks",
+          "Ignoring timeframe scale when evaluating structure"
+        ],
+        "verifiedAt": "2026-12-25T08:19:06.347Z"
+      }
+    },
+    {
+      "elementId": "data-bcm-figure-bcm-mtf-align",
+      "route": "/learn/bos-vs-choch-vs-mss/",
+      "type": "svg",
+      "selector": "figure[data-bcm-figure=\"bcm-mtf-align\"]",
+      "domHash": "af403d4494ce61f4",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The figure illustrates timeframe alignment showing how a 5-minute counter-trend warning or CHoCH acts as a local pullback inside a broader 4-hour bullish BOS sequence.",
+        "keyElements": [
+          "4H Bullish BOS Sequence",
+          "5m Counter-Trend Warning",
+          "5m CHoCH as a local pullback"
+        ],
+        "commonMistakes": [
+          "Swapping acronyms",
+          "Wick-only BOS",
+          "Scale blindness"
+        ],
+        "verifiedAt": "2026-12-25T08:19:13.722Z"
+      }
+    },
+    {
+      "elementId": "data-bcm-figure-bcm-blueprints",
+      "route": "/learn/bos-vs-choch-vs-mss/",
+      "type": "svg",
+      "selector": "figure[data-bcm-figure=\"bcm-blueprints\"]",
+      "domHash": "d789c4ac81596507",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a worked blueprint titled NQ Bullish BOS, illustrating an NQ Bullish BOS Continuation with a green trendline moving upward past a dashed reference line.",
+        "keyElements": [
+          "NQ Bullish BOS button",
+          "NY AM Bearish MSS button",
+          "NQ Bullish BOS Continuation label",
+          "Green line chart showing upward trend continuation"
+        ],
+        "commonMistakes": [
+          "Swapping acronyms between BOS and CHoCH",
+          "Counting wick-only pokes as full BOS closes",
+          "Scale blindness regarding timeframe selection"
+        ],
+        "verifiedAt": "2026-12-25T08:19:19.910Z"
+      }
+    },
+    {
+      "elementId": "data-bcm-figure-bcm-mistakes-comic",
+      "route": "/learn/bos-vs-choch-vs-mss/",
+      "type": "svg",
+      "selector": "figure[data-bcm-figure=\"bcm-mistakes-comic\"]",
+      "domHash": "ab3dc3f9750c167f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image illustrates section 8 of the trading education page, highlighting three common mistakes made when labeling structural breaks: swapping acronyms, using wick-only BOS instead of close breaks, and scale blindness across different timeframes.",
+        "keyElements": [
+          "Mistake 1: Swapping Acronyms (BOS vs CHoCH with different trend directions)",
+          "Mistake 2: Wick-Only BOS (showing a wick poke without a candle close beyond the level)",
+          "Mistake 3: Scale Blindness (referencing 5m, 1H, and 4H timeframes)"
+        ],
+        "commonMistakes": [
+          "Confusing BOS with CHoCH despite different trend directions",
+          "Treating a wick poke without a proper close as a valid break",
+          "Ignoring the timeframe scale of the market structure being traded"
+        ],
+        "verifiedAt": "2026-12-25T08:19:22.236Z"
+      }
+    },
+    {
+      "elementId": "data-bcm-figure-bcm-checklist-meter",
+      "route": "/learn/bos-vs-choch-vs-mss/",
+      "type": "svg",
+      "selector": "figure[data-bcm-figure=\"bcm-checklist-meter\"]",
+      "caption": "Confirm all 6 gates before labeling any BOS, CHoCH, or MSS.",
+      "domHash": "68a07fa6f2deb2c5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Pre-Replay Break Classification 6-Gate Checklist, displaying a completion progress of 2 out of 6 gates (33%). It lists six specific conditions that must be confirmed before labeling any BOS, CHoCH, or MSS.",
+        "keyElements": [
+          "Identified active trend direction prior to the break candle",
+          "Labeled whether the break is with-trend (BOS) or counter-trend",
+          "Verified candle-body close beyond the pre-marked swing",
+          "Checked prior BSL/SSL sweep and displacement for MSS calls",
+          "Noted timeframe scale (5m vs. 1H vs. 4H) beside the label",
+          "Recorded follow-through or reclaim failure without hindsight"
+        ],
+        "commonMistakes": [
+          "Failing to confirm all 6 gates before labeling a structural break",
+          "Skipping the verification of candle-body closes or prior liquidity sweeps",
+          "Ignoring timeframe scale or trend direction context"
+        ],
+        "verifiedAt": "2026-12-25T08:19:30.199Z"
+      }
+    }
+  ]
+}

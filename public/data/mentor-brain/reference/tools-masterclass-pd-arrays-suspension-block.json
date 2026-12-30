@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-pd-arrays-suspension-block",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/pd-arrays/suspension-block/",
+  "title": "ICT suspension block: body gaps, wicks and futures contracts",
+  "contentHash": "84330c0d43fb9784b9a5de4713b61eb7848dc902a13912467bf42eaec476ff62",
+  "learnedAt": "2026-12-25T07:58:54.044Z",
+  "rawTextLength": 6879,
+  "headings": [
+    "ICT suspension block: body gaps, wicks and futures contracts",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Measure adjacent body separations",
+    "Check contract and chart settings",
+    "Separate observation from an entry claim",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "How is a suspension block different from an ordinary FVG?",
+    "What does Suspension Block: Body Gaps and Contract Context study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "ict-suspension-block",
+      "term": "ICT suspension block",
+      "summary": "In the reviewed April 2026 explanation, ICT examines separations between adjacent candle bodies while their wicks touch or overlap. These are volume imbalances in his terminology.",
+      "rules": [
+        "Mark the actual close/open prices around the selected candle; an isolated counter-trend pause alone is not the definition illustrated here."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/pd-arrays/suspension-block/",
+          "heading": "ICT suspension block: body gaps, wicks and futures contracts",
+          "quote": "In the reviewed April 2026 explanation, ICT examines separations between adjacent candle bodies while their wicks touch or overlap. These are volume imbalances in his terminology.",
+          "capturedAt": "2026-12-25T07:58:54.044Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-pd-arrays-suspension-block-vis-1",
+      "route": "/tools/masterclass/pd-arrays/suspension-block/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "Two separated candle bodies have overlapping wicks, with a zoomed close-to-open body gap. Illustrative reference geometry, not a historical chart or trade signal.",
+      "domHash": "a7347bee127ca4fd",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Two separated candle bodies have overlapping wicks, with a zoomed close-to-open body gap. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT suspension block: body gaps, wicks and futures contracts\". Two separated candle bodies have overlapping wicks, with a zoomed close-to-open body gap. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Body gap",
+          "Wicks overlap; bodies remain separated"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:40:41.600Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-trade-models-market-alchemy-ath",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/trade-models/market-alchemy-ath/",
+  "title": "Market Alchemy & ATH",
+  "contentHash": "1e094b6f4db588a40a7b49d3d606569498267154d97e443aa926baa2769bdef7",
+  "learnedAt": "2026-12-25T08:05:16.514Z",
+  "rawTextLength": 7676,
+  "headings": [
+    "Market Alchemy & ATH",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "market-alchemy-ath",
+      "term": "Market Alchemy & ATH",
+      "summary": "Market Alchemy studies reference ranges and projections near all-time highs. A projected level is a conditional measurement, not an untraded destination price must reach.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/market-alchemy-ath/",
+          "heading": "Definition and scope",
+          "quote": "Market Alchemy studies reference ranges and projections near all-time highs. A projected level is a conditional measurement, not an untraded destination price must reach.",
+          "capturedAt": "2026-12-25T08:05:16.514Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-trade-models-market-alchemy-ath-vis-1",
+      "route": "/tools/glossary/trade-models/market-alchemy-ath/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a range from 100 to 108 measures 8 price units; a 1.25 extension from 100 is 110. Price can stop below 110, overshoot it or reverse before reaching it.",
+      "domHash": "29254b312bd8c9d6",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a range from 100 to 108 measures 8 price units; a 1.25 extension from 100 is 110. Price can stop below 110, overshoot it or reverse before reaching it. on \"Market Alchemy & ATH\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a range from 100 to 108 measures 8 price units; a 1.25 extension from 100 is 110. Price c",
+        "keyElements": [
+          "1.0 Prior ATH Anchor",
+          "0.0 Range Base",
+          "Price Discovery (Untraded)",
+          "1.25x Extension",
+          "1.50x Extension"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:53:23.442Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-breaker-vs-mitigation-vs-rejection",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/breaker-vs-mitigation-vs-rejection/",
+  "title": "Breaker Block vs. Mitigation Block vs. Rejection Block",
+  "contentHash": "5df893493f97090c8b49483de23dbaded2f950498846839e82d8fa30aedd1081",
+  "learnedAt": "2026-12-25T08:00:17.566Z",
+  "rawTextLength": 4953,
+  "headings": [
+    "Breaker Block vs. Mitigation Block vs. Rejection Block",
+    "Key Operational Distinction",
+    "Test Structural Preconditions Live",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "breaker-block",
+      "term": "Breaker Block",
+      "summary": "A failed order block that swept liquidity before reversing and acting as an opposing launchpad.",
+      "rules": [
+        "Liquidity sweep followed by opposite displacement.",
+        "Body close beyond the outer boundary of the Breaker."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/breaker-vs-mitigation-vs-rejection/",
+          "heading": "Key Operational Distinction",
+          "quote": "Breakers require a liquidity sweep before failing; Mitigation Blocks form from a failure swing without a sweep; Rejection Blocks focus on long-wick extremes.",
+          "capturedAt": "2026-12-25T08:00:17.566Z"
+        },
+        {
+          "url": "/tools/compare/breaker-vs-mitigation-vs-rejection/",
+          "heading": "Structural Specification Matrix",
+          "quote": "Failed OB that swept liquidity before reversing.",
+          "capturedAt": "2026-12-25T08:00:17.566Z"
+        }
+      ]
+    },
+    {
+      "id": "mitigation-block",
+      "term": "Mitigation Block",
+      "summary": "A failure-swing block that forms without a prior liquidity sweep when price fails to sweep the prior high or low.",
+      "rules": [
+        "Structure break without sweep.",
+        "Body close beyond the failure swing or wick extreme."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/breaker-vs-mitigation-vs-rejection/",
+          "heading": "Key Operational Distinction",
+          "quote": "Mitigation Blocks form from a failure swing without a sweep",
+          "capturedAt": "2026-12-25T08:00:17.566Z"
+        },
+        {
+          "url": "/tools/compare/breaker-vs-mitigation-vs-rejection/",
+          "heading": "Key Invalidation Rule",
+          "quote": "If no liquidity sweep occurred before the block failed, classify it as a Mitigation Block, not a Breaker.",
+          "capturedAt": "2026-12-25T08:00:17.566Z"
+        }
+      ]
+    },
+    {
+      "id": "rejection-block",
+      "term": "Rejection Block",
+      "summary": "A structural zone that focuses on long-wick extremes and wick-rejection reactions.",
+      "rules": [
+        "Wick rejection.",
+        "Body close beyond the failure swing or wick extreme."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/breaker-vs-mitigation-vs-rejection/",
+          "heading": "Key Operational Distinction",
+          "quote": "Rejection Blocks focus on long-wick extremes.",
+          "capturedAt": "2026-12-25T08:00:17.566Z"
+        },
+        {
+          "url": "/tools/compare/breaker-vs-mitigation-vs-rejection/",
+          "heading": "Structural Specification Matrix",
+          "quote": "Exhaustion turns and HTF wick-rejection reactions.",
+          "capturedAt": "2026-12-25T08:00:17.566Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/breaker-vs-mitigation-vs-rejection/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Test Structural Preconditions Live",
+      "domHash": "641ab38f0a89b7f6",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Test Structural Preconditions Live on \"Breaker Block vs. Mitigation Block vs. Rejection Block\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "PRIOR HIGH (UNSWEPT)",
+          "MITIGATION ZONE",
+          "H1",
+          "OB",
+          "LH",
+          "BREAK",
+          "RETEST"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:06:49.569Z"
+      }
+    }
+  ]
+}

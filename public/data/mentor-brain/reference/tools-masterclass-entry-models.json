@@ -6,7 +6,7 @@
   "route": "/tools/masterclass/entry-models/",
   "title": "ICT Entry Models: Conditions Before Execution",
   "contentHash": "666583f732f07808f78eb542f24f824a430e39b36600de069aa7b8d04e819013",
-  "learnedAt": "2026-12-24T12:57:29.540Z",
+  "learnedAt": "2026-12-25T07:56:23.102Z",
   "rawTextLength": 2319,
   "headings": [
     "ICT Entry Models: Conditions Before Execution",
@@ -20,17 +20,77 @@
   ],
   "concepts": [
     {
-      "id": "ref-tools-masterclass-entry-models-ict-entry-models-conditions-b",
-      "term": "ICT Entry Models: Conditions Before Execution",
-      "summary": "ICT Entry Models: Conditions Before Execution\n\nA sequence to examine, not a signal to follow. Choose between first-presented FVG, Optimal Trade Entry, Venom, Sick Sister and Double Purge studies.",
+      "id": "1st-presentation-fvg-model",
+      "term": "The 1st Presentation FVG Model",
+      "summary": "A study that distinguishes the first qualifying FVG presentation from a later attractive gap.",
       "rules": [],
       "prerequisites": [],
       "citations": [
         {
           "url": "/tools/masterclass/entry-models/",
-          "heading": "ICT Entry Models: Conditions Before Execution",
-          "quote": "ICT Entry Models: Conditions Before Execution\n\nA sequence to examine, not a signal to follow. Choose between first-presented FVG, Optimal Trade Entry, Venom, Sick Sister and Double Purge studies.",
-          "capturedAt": "2026-12-24T12:57:29.540Z"
+          "heading": "The 1st Presentation FVG Model",
+          "quote": "The 1st Presentation FVG Model",
+          "capturedAt": "2026-12-25T07:56:23.102Z"
+        }
+      ]
+    },
+    {
+      "id": "ict-optimal-trade-entry-ote-model",
+      "term": "ICT Optimal Trade Entry (OTE) Model",
+      "summary": "A study to measure the retracement levels used in an Optimal Trade Entry study.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/entry-models/",
+          "heading": "ICT Optimal Trade Entry (OTE) Model",
+          "quote": "ICT Optimal Trade Entry (OTE) Model",
+          "capturedAt": "2026-12-25T07:56:23.102Z"
+        }
+      ]
+    },
+    {
+      "id": "ict-venom-model",
+      "term": "ICT Venom Model",
+      "summary": "A model used to mark the 08:00-09:30 window before studying the Venom opening-session example.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/entry-models/",
+          "heading": "ICT Venom Model: The 2025 Opening-Session Example",
+          "quote": "ICT Venom Model: The 2025 Opening-Session Example",
+          "capturedAt": "2026-12-25T07:56:23.102Z"
+        }
+      ]
+    },
+    {
+      "id": "sick-sister",
+      "term": "Sick Sister",
+      "summary": "A contextual relative performance study comparing corresponding index swings.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/entry-models/",
+          "heading": "Sick Sister: Contextual Relative Performance",
+          "quote": "Sick Sister: Contextual Relative Performance",
+          "capturedAt": "2026-12-25T07:56:23.102Z"
+        }
+      ]
+    },
+    {
+      "id": "the-ict-double-purge-masterclass",
+      "term": "The ICT Double Purge Masterclass",
+      "summary": "A masterclass that separates two-sided range excursions from the response that follows them.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/entry-models/",
+          "heading": "The ICT Double Purge Masterclass",
+          "quote": "The ICT Double Purge Masterclass",
+          "capturedAt": "2026-12-25T07:56:23.102Z"
         }
       ]
     }
@@ -43,7 +103,21 @@
       "selector": "figure.mc-stage-front",
       "caption": "The 1st Presentation FVG ModelIllustrative concept animation",
       "domHash": "99ab4c238aeafc20",
-      "hasStepControls": true
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The 1st Presentation FVG ModelIllustrative concept animation on \"ICT Entry Models: Conditions Before Execution\". The 1st Presentation FVG Model Illustrative concept animation Includes interactive step/playback controls.",
+        "keyElements": [
+          "After the time gate",
+          "First qualifying gap",
+          "Later gap",
+          "The 1st Presentation FVG Model"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T21:59:15.685Z"
+      }
     }
   ]
 }

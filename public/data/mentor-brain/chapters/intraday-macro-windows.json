@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-50-intraday-macro-windows",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/intraday-macro-windows/",
+  "title": "Intraday Macros: Short Time Windows Inside Sessions",
+  "contentHash": "9c20330d8f459af49d32b0ac8328354f4d2c68f482f99268ebf11543273484d4",
+  "learnedAt": "2026-12-25T07:42:42.090Z",
+  "rawTextLength": 12986,
+  "headings": [
+    "Intraday Macros: Short Time Windows Inside Sessions",
+    "Key Takeaways",
+    "What Are Intraday Macros vs. Killzones?",
+    "Complete America/New_York Intraday Macro Schedule",
+    "Inside the XX:50-XX:10 20-Minute Anatomy",
+    "Live New York Macro Finder & Session Window Tracker",
+    "Expansion, Retracement, and Consolidation Macros",
+    "Integrating Macros With Economic Releases & Silver Bullet",
+    "Macro-Clock Traps & Audit Checklist",
+    "Frequently Asked Questions",
+    "What are ICT intraday macros?+",
+    "What is the difference between a Killzone and an ICT Macro?+",
+    "What are the most popular New York AM macro times?+",
+    "Why are most New York macros structured from :50 to :10?+",
+    "Does a macro window tell you whether to buy or sell?+",
+    "Should you trade every single macro window in a day?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ict-intraday-macros",
+      "term": "ICT Intraday Macros",
+      "summary": "Short 20- to 30-minute time windows in DST-aware America/New_York time inside broader trading sessions used to monitor concentrated liquidity sweeps and Fair Value Gap displacement.",
+      "rules": [
+        "Treat macros as observation lenses rather than mechanical trade triggers."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/intraday-macro-windows/",
+          "quote": "ICT intraday macros are short 20- to 30-minute time windows (in DST-aware America/New_York time) inside broader trading sessions-such as 09:50-10:10 ET and 10:50-11:10 ET-used to monitor concentrated liquidity sweeps and Fair Value Gap displacement toward a pre-defined draw on liquidity.",
+          "capturedAt": "2026-12-25T07:42:42.090Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-imw-figure-hero",
+      "route": "/learn/intraday-macro-windows/",
+      "type": "svg",
+      "selector": "figure[data-imw-figure=\"hero\"]",
+      "caption": "Killzones frame the overall trading session; intraday macros focus attention on specific 20-minute intervals around hourly and cash-open transitions.",
+      "domHash": "58a0790fe9740d93",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Killzones frame the overall trading session; intraday macros focus attention on specific 20-minute intervals around hourly and cash-open transitions. on \"Intraday Macros: Short Time Windows Inside Sessions\". Killzones frame the overall trading session; intraday macros focus attention on specific 20-minute intervals around hourly and cash-open transitions.",
+        "keyElements": [
+          "Session Killzone (e.g., NY AM 08:30–11:15 ET — ~3 Hours)",
+          "Defines high-volume session hours when liquidity, news catalysts, and directional runs occur",
+          "08:50–09:10 ET",
+          "Premarket Transition",
+          "09:50–10:10 ET",
+          "10:00 Data & Open Turn",
+          "10:50–11:10 ET",
+          "Late AM Delivery"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:54:37.939Z"
+      }
+    },
+    {
+      "elementId": "data-imw-figure-schedule",
+      "route": "/learn/intraday-macro-windows/",
+      "type": "svg",
+      "selector": "figure[data-imw-figure=\"schedule\"]",
+      "caption": "Nine recurring macro windows span London through New York MOC settlement; select only the windows matching your asset and session.",
+      "domHash": "f647901c27e680f3",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Nine recurring macro windows span London through New York MOC settlement; select only the windows matching your asset and session. on \"Intraday Macros: Short Time Windows Inside Sessions\". Nine recurring macro windows span London through New York MOC settlement; select only the windows matching your asset and session.",
+        "keyElements": [
+          "02:33",
+          "LDN 1",
+          "04:03",
+          "LDN 2",
+          "08:50",
+          "Pre",
+          "09:50",
+          "AM 1"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:56:13.526Z"
+      }
+    },
+    {
+      "elementId": "data-imw-figure-anatomy",
+      "route": "/learn/intraday-macro-windows/",
+      "type": "svg",
+      "selector": "figure[data-imw-figure=\"anatomy\"]",
+      "caption": "When aligned with higher-timeframe flow, :50–:10 sweeps a nearby pool first before displacing cleanly across the top of the hour.",
+      "domHash": "f963ed6d1f49f554",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "When aligned with higher-timeframe flow, :50–:10 sweeps a nearby pool first before displacing cleanly across the top of the hour. on \"Intraday Macros: Short Time Windows Inside Sessions\". When aligned with higher-timeframe flow, :50–:10 sweeps a nearby pool first before displacing cleanly across the top of the hour.",
+        "keyElements": [
+          "XX:50 -------- Top of Hour (:00) -------- XX:10",
+          "Pre-Macro Sell-Side Liquidity",
+          "1. Sweep (:52)",
+          "2. FVG (:58)",
+          "3. Target (:10)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:57:49.211Z"
+      }
+    },
+    {
+      "elementId": "data-imw-figure-scene",
+      "route": "/learn/intraday-macro-windows/",
+      "type": "interactive",
+      "selector": "figure[data-imw-figure=\"scene\"]",
+      "caption": "Synthetic macro execution study: require a sweep or PD-array tap plus displacement rather than trading blindly at the start minute.",
+      "domHash": "4b7150ddc5d1bcb1",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic macro execution study: require a sweep or PD-array tap plus displacement rather than trading blindly at the start minute. on \"Intraday Macros: Short Time Windows Inside Sessions\". Synthetic macro execution study: require a sweep or PD-array tap plus displacement rather than trading blindly at the start minute. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Active 20-Min Macro Window",
+          "Pre-Macro Sell-Side Pool (108)",
+          "09:45",
+          "09:50",
+          "09:55",
+          "10:00",
+          "10:10"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T10:59:25.872Z"
+      }
+    },
+    {
+      "elementId": "data-imw-figure-calculator",
+      "route": "/learn/intraday-macro-windows/",
+      "type": "svg",
+      "selector": "figure[data-imw-figure=\"calculator\"]",
+      "domHash": "cbbd4daa3a42dc67",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-imw-figure-calculator on \"Intraday Macros: Short Time Windows Inside Sessions\".",
+        "keyElements": [
+          "SVG element (figure[data-imw-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:01:01.335Z"
+      }
+    },
+    {
+      "elementId": "data-imw-figure-behaviors",
+      "route": "/learn/intraday-macro-windows/",
+      "type": "svg",
+      "selector": "figure[data-imw-figure=\"behaviors\"]",
+      "caption": "Expecting every 20-minute macro to trend ignores consolidation macros—waiting out quiet windows preserves expectancy.",
+      "domHash": "092d8b47f0c5ea40",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Expecting every 20-minute macro to trend ignores consolidation macros—waiting out quiet windows preserves expectancy. on \"Intraday Macros: Short Time Windows Inside Sessions\". Expecting every 20-minute macro to trend ignores consolidation macros—waiting out quiet windows preserves expectancy.",
+        "keyElements": [
+          "1. Expansion Macro",
+          "Strong displacement -> ride FVG",
+          "2. Retrace / Reversal",
+          "Taps HTF array -> shifts back",
+          "3. Consolidation",
+          "Overlapping range -> stand aside"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:02:37.169Z"
+      }
+    },
+    {
+      "elementId": "data-imw-figure-sequence",
+      "route": "/learn/intraday-macro-windows/",
+      "type": "svg",
+      "selector": "figure[data-imw-figure=\"sequence\"]",
+      "domHash": "aec3187f97473076",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-imw-figure-sequence on \"Intraday Macros: Short Time Windows Inside Sessions\".",
+        "keyElements": [
+          "SVG element (figure[data-imw-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:04:11.946Z"
+      }
+    },
+    {
+      "elementId": "data-imw-figure-checklist",
+      "route": "/learn/intraday-macro-windows/",
+      "type": "svg",
+      "selector": "figure[data-imw-figure=\"checklist\"]",
+      "domHash": "5503e92365a9a4ba",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-imw-figure-checklist on \"Intraday Macros: Short Time Windows Inside Sessions\".",
+        "keyElements": [
+          "SVG element (figure[data-imw-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:05:47.663Z"
+      }
+    }
+  ]
+}

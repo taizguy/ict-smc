@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-bos-vs-mss-vs-choch",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/bos-vs-mss-vs-choch/",
+  "title": "BOS vs. MSS vs. CHoCH",
+  "contentHash": "6386689007cd6f260fc148bbd1b4438f2883ae7e5a3e272f3533d7494140844c",
+  "learnedAt": "2026-12-25T08:00:42.284Z",
+  "rawTextLength": 5377,
+  "headings": [
+    "BOS vs. MSS vs. CHoCH",
+    "Key Operational Distinction",
+    "Step Bar-by-Bar: Early Trigger vs. Swing MSS",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "bos",
+      "term": "BOS",
+      "summary": "BOS means the trend continues, confirming that the existing auction is intact and expanding by breaking a structural swing in the direction of the established trend.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/bos-vs-mss-vs-choch/",
+          "heading": "Key Operational Distinction",
+          "quote": "BOS means \"the trend continues\"; CHoCH is the first warning crack; MSS is the verified transition supported by institutional displacement.",
+          "capturedAt": "2026-12-25T08:00:42.284Z"
+        }
+      ]
+    },
+    {
+      "id": "choch",
+      "term": "CHoCH",
+      "summary": "CHoCH serves as the first warning crack, representing a break against the trend with weak momentum acting as a warning or pullback.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/bos-vs-mss-vs-choch/",
+          "heading": "Key Operational Distinction",
+          "quote": "BOS means \"the trend continues\"; CHoCH is the first warning crack; MSS is the verified transition supported by institutional displacement.",
+          "capturedAt": "2026-12-25T08:00:42.284Z"
+        }
+      ]
+    },
+    {
+      "id": "mss",
+      "term": "MSS",
+      "summary": "MSS is the verified structural transition event supported by institutional displacement where price decisively breaks the protected counter-swing after a liquidity event.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/bos-vs-mss-vs-choch/",
+          "heading": "Key Operational Distinction",
+          "quote": "BOS means \"the trend continues\"; CHoCH is the first warning crack; MSS is the verified transition supported by institutional displacement.",
+          "capturedAt": "2026-12-25T08:00:42.284Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/bos-vs-mss-vs-choch/",
+      "type": "interactive",
+      "selector": "#microstructure-lab",
+      "caption": "Step Bar-by-Bar: Early Trigger vs. Swing MSS",
+      "domHash": "c100c1f716104bf8",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Step Bar-by-Bar: Early Trigger vs. Swing MSS on \"BOS vs. MSS vs. CHoCH\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "keyElements": [
+          "CISD OPEN LINE (BAR 5)",
+          "MSS SWING LINE (BAR 6)",
+          "HL1",
+          "HH1",
+          "HL2",
+          "SWEEP",
+          "CISD"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T23:13:21.402Z"
+      }
+    }
+  ]
+}

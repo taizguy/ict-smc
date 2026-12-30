@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-40-ict-lunch-afternoon-session-models",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/ict-lunch-afternoon-session-models/",
+  "title": "New York Open, Lunch and Afternoon Models",
+  "contentHash": "2c1ac26c6f95626049398879d7a69671c6033656e57543c0bf47c359f728ff62",
+  "learnedAt": "2026-12-25T07:40:04.714Z",
+  "rawTextLength": 21966,
+  "headings": [
+    "New York Open, Lunch and Afternoon Models",
+    "Key Takeaways",
+    "1. New York Open, Lunch & Afternoon Clock Architecture",
+    "2. Choose the first prominent swing after 10:00",
+    "3. Worked contrast: a retracement thesis versus continued decline",
+    "4. The 13:30-14:00 afternoon opening range",
+    "5. Final-hour and market-on-close context",
+    "6. Keep swing confirmation and target availability separate",
+    "How does ICT study lunch and afternoon delivery?",
+    "How to study ICT lunch and afternoon delivery step by step",
+    "ICT lunch and afternoon delivery: a worked example",
+    "When the ICT lunch and afternoon delivery interpretation fails",
+    "Check whether the morning objective has already been reached",
+    "Compare an afternoon break with its failed version",
+    "A later-session idea needs an expiry",
+    "14. Frequently Asked Questions: NY Lunch, Afternoon & MOC Rules",
+    "What is the ICT lunch study?+",
+    "Is a macro an entry signal?+",
+    "Must lunch reverse the morning move?+",
+    "Which range should I carry into the afternoon?+",
+    "What if the later session never reaches my entry?+",
+    "What is the difference between the ICT 15:45-16:00 MOC window and the 15:50 ET exchange cutoff?+",
+    "How does the 13:30-14:00 ET afternoon opening range differ from the 09:30 AM opening range?+",
+    "Why can a 10:12 ET swing high not be used as a confirmed lunch target at 10:12 ET?+",
+    "Do index futures stop trading at the 16:00 ET cash equity close?+",
+    "Why should I check if the morning already reached the daily objective before trading an afternoon FVG?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying New York Lunch & Afternoon Sessions",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ny-lunch-afternoon-models",
+      "term": "New York Lunch and Afternoon Session Models",
+      "summary": "ICT session models connect morning session completions to midday retracements, afternoon opening ranges, late-day macros, and market-on-close contexts, requiring frozen morning levels and explicit swing confirmation.",
+      "rules": [
+        "Each window requires frozen morning levels, explicit swing confirmation, and a predefined intraday expiry."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-lunch-afternoon-session-models/",
+          "heading": "New York Open, Lunch and Afternoon Models",
+          "quote": "New York opening, lunch (12:00-13:30 ET), and afternoon session models connect what the morning session already completed to conditional midday retracements, 13:30-14:00 afternoon opening ranges, late-day macros (14:50-15:10 ET), and 15:45-16:00 market-on-close context.",
+          "capturedAt": "2026-12-25T07:40:04.714Z"
+        }
+      ]
+    },
+    {
+      "id": "post-1000-swing-confirmation",
+      "term": "Post-10:00 Swing Confirmation",
+      "summary": "In the lunch-retracement study, the morning direction determines the relevant post-10:00 reference, such as a prominent swing high after a decline or a swing low after an advance.",
+      "rules": [
+        "Define prominence with a swing rule and wait for its confirmation; do not move the anchor because another swing later looks better."
+      ],
+      "prerequisites": [
+        "New York Lunch and Afternoon Session Models"
+      ],
+      "citations": [
+        {
+          "url": "/learn/ict-lunch-afternoon-session-models/",
+          "heading": "2. Choose the first prominent swing after 10:00",
+          "quote": "After a directional morning decline, study the first prominent swing high formed after 10:00 as a possible retracement objective. After a strong morning advance, the corresponding swing low can serve that role.",
+          "capturedAt": "2026-12-25T07:40:04.714Z"
+        }
+      ]
+    },
+    {
+      "id": "afternoon-opening-range",
+      "term": "13:30-14:00 Afternoon Opening Range",
+      "summary": "Treat 13:30-14:00 as a new observation window where morning references are carried forward to assess afternoon location and objectives.",
+      "rules": [
+        "A morning bearish array does not automatically flip roles at 13:30; it can be reconsidered only after the relevant change is observed."
+      ],
+      "prerequisites": [
+        "New York Lunch and Afternoon Session Models"
+      ],
+      "citations": [
+        {
+          "url": "/learn/ict-lunch-afternoon-session-models/",
+          "heading": "4. The 13:30-14:00 afternoon opening range",
+          "quote": "Treat 13:30-14:00 as a new observation window in this framework. Carry forward the morning's completed references, then assess the afternoon location and objective.",
+          "capturedAt": "2026-12-25T07:40:04.714Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-ny-figure-hero",
+      "route": "/learn/ict-lunch-afternoon-session-models/",
+      "type": "svg",
+      "selector": "figure[data-ny-figure=\"hero\"]",
+      "caption": "Synthetic session atlas: each New York window sets an observation boundary rather than an automatic reversal or entry signal.",
+      "domHash": "71f10aabda04968b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Synthetic session atlas: each New York window sets an observation boundary rather than an automatic reversal or entry signal. on \"New York Open, Lunch and Afternoon Models\". Synthetic session atlas: each New York window sets an observation boundary rather than an automatic reversal or entry signal.",
+        "keyElements": [
+          "09:30–12:00",
+          "Morning Session",
+          "09:30–10:30 1st Hour",
+          "Post-10:00 Swing",
+          "12:00–13:30",
+          "NY Lunch",
+          "11:50–12:10 Macro",
+          "Balance / Retrace"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T08:46:27.714Z"
+      }
+    },
+    {
+      "elementId": "data-ny-figure-post-ten",
+      "route": "/learn/ict-lunch-afternoon-session-models/",
+      "type": "svg",
+      "selector": "figure[data-ny-figure=\"post-ten\"]",
+      "caption": "Left: a 10:12 high at 104 becomes an objective only after right-side confirmation and 100 holding. Right: breaking 100 invalidates the lunch-retracement story.",
+      "domHash": "e7d0909b2af7e46f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Left: a 10:12 high at 104 becomes an objective only after right-side confirmation and 100 holding. Right: breaking 100 invalidates the lunch-retracement story. on \"New York Open, Lunch and Afternoon Models\". Left: a 10:12 high at 104 becomes an objective only after right-side confirmation and 100 holding. Right: breaking 100 invalidates the lunch-retracement story.",
+        "keyElements": [
+          "Case A: 100 Holds → 104 Retracement Study",
+          "110",
+          "104 Target (10:12 High)",
+          "100 Low Holds",
+          "Right-side confirms 104",
+          "104 is NOT usable at 10:12; wait for confirmation + response",
+          "Case B: Price Breaks 100 → Trend Continues",
+          "104"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T08:48:02.966Z"
+      }
+    },
+    {
+      "elementId": "data-ny-figure-scene",
+      "route": "/learn/ict-lunch-afternoon-session-models/",
+      "type": "canvas",
+      "selector": "figure[data-ny-figure=\"scene\"]",
+      "caption": "Blue: Completed morning expansion. Amber: 116–119 midday balance slab. Emerald/Crimson: 13:30 afternoon close-and-hold vs. failed wick fakeout and 15:50 MOC sweep.",
+      "domHash": "cda7edfb778de0f5",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Blue: Completed morning expansion. Amber: 116–119 midday balance slab. Emerald/Crimson: 13:30 afternoon close-and-hold vs. failed wick fakeout and 15:50 MOC sweep. on \"New York Open, Lunch and Afternoon Models\". Blue: Completed morning expansion. Amber: 116–119 midday balance slab. Emerald/Crimson: 13:30 afternoon close-and-hold vs. failed wick fakeout and 15:50 MOC sweep. Includes interactive step/playback controls.",
+        "keyElements": [
+          "CANVAS element (figure[data-ny-figure=\"scene\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T08:49:38.867Z"
+      }
+    },
+    {
+      "elementId": "data-ny-figure-sequence",
+      "route": "/learn/ict-lunch-afternoon-session-models/",
+      "type": "svg",
+      "selector": "figure[data-ny-figure=\"sequence\"]",
+      "caption": "Walk through all four handoff stages sequentially without jumping ahead to afternoon fills before morning references are frozen.",
+      "domHash": "0afe557e7ce82d5b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Walk through all four handoff stages sequentially without jumping ahead to afternoon fills before morning references are frozen. on \"New York Open, Lunch and Afternoon Models\". Walk through all four handoff stages sequentially without jumping ahead to afternoon fills before morning references are frozen.",
+        "keyElements": [
+          "SVG element (figure[data-ny-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T08:51:14.326Z"
+      }
+    },
+    {
+      "elementId": "data-ny-figure-branches",
+      "route": "/learn/ict-lunch-afternoon-session-models/",
+      "type": "svg",
+      "selector": "figure[data-ny-figure=\"branches\"]",
+      "caption": "Write the required close and retest rules before afternoon candles print: balance inside 116–119 never tells you which edge breaks first.",
+      "domHash": "5053281a52dd4e64",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Write the required close and retest rules before afternoon candles print: balance inside 116–119 never tells you which edge breaks first. on \"New York Open, Lunch and Afternoon Models\". Write the required close and retest rules before afternoon candles print: balance inside 116–119 never tells you which edge breaks first.",
+        "keyElements": [
+          "Path A: Close 120 + Hold 119",
+          "119 High",
+          "116 Low",
+          "Continuation if 119 fills;",
+          "120→124 direct = No Fill",
+          "Path B: Wick 120 / Break 116",
+          "Wicks 120, closes 118,",
+          "then breaks 116 downward"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T08:52:49.655Z"
+      }
+    },
+    {
+      "elementId": "data-ny-figure-checklist",
+      "route": "/learn/ict-lunch-afternoon-session-models/",
+      "type": "svg",
+      "selector": "figure[data-ny-figure=\"checklist\"]",
+      "caption": "Complete all six pre-afternoon gates before logging a lunch or afternoon replay observation.",
+      "domHash": "7b354583b50ad91c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Complete all six pre-afternoon gates before logging a lunch or afternoon replay observation. on \"New York Open, Lunch and Afternoon Models\". Complete all six pre-afternoon gates before logging a lunch or afternoon replay observation.",
+        "keyElements": [
+          "SVG element (figure[data-ny-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T08:54:25.378Z"
+      }
+    },
+    {
+      "elementId": "data-ny-figure-objective-context",
+      "route": "/learn/ict-lunch-afternoon-session-models/",
+      "type": "svg",
+      "selector": "figure[data-ny-figure=\"objective-context\"]",
+      "caption": "Identical three-candle geometry answers two different afternoon questions depending on whether the morning already reached 120.",
+      "domHash": "15e46b6f87d2a362",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Identical three-candle geometry answers two different afternoon questions depending on whether the morning already reached 120. on \"New York Open, Lunch and Afternoon Models\". Identical three-candle geometry answers two different afternoon questions depending on whether the morning already reached 120.",
+        "keyElements": [
+          "Morning 100 → 120: Objective Already Reached",
+          "120 Daily Objective Tagged",
+          "117–118 FVG",
+          "Destination already met; guard against treating 117–118 as fresh continuation",
+          "Morning 100 → 108: 120 Objective Still Open",
+          "120 Target Open (+12 pts)",
+          "Same 3-candle gap geometry; destination remains open above afternoon price"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T08:56:00.164Z"
+      }
+    },
+    {
+      "elementId": "data-ny-figure-calculator",
+      "route": "/learn/ict-lunch-afternoon-session-models/",
+      "type": "svg",
+      "selector": "figure[data-ny-figure=\"calculator\"]",
+      "caption": "Illustrative synthetic numbers: verify remaining morning target distance and remaining cash-session minutes before classifying an afternoon setup.",
+      "domHash": "723213e55690ac4e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Illustrative synthetic numbers: verify remaining morning target distance and remaining cash-session minutes before classifying an afternoon setup. on \"New York Open, Lunch and Afternoon Models\". Illustrative synthetic numbers: verify remaining morning target distance and remaining cash-session minutes before classifying an afternoon setup.",
+        "keyElements": [
+          "SVG element (figure[data-ny-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T08:57:35.872Z"
+      }
+    }
+  ]
+}

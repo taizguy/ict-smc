@@ -6,7 +6,7 @@
   "route": "/tools/masterclass/",
   "title": "ICT Masterclass: Visual Lessons on Smart Money Concepts",
   "contentHash": "6f0890aaf54c6128757ab13b047d229ed7ce67bb4d572d1723c25a0d9a4783f5",
-  "learnedAt": "2026-12-24T12:57:27.284Z",
+  "learnedAt": "2026-12-25T07:55:58.454Z",
   "rawTextLength": 6400,
   "headings": [
     "ICT Masterclass: Visual Lessons on Smart Money Concepts",
@@ -46,17 +46,17 @@
   ],
   "concepts": [
     {
-      "id": "ref-tools-masterclass-ict-masterclass-visual-lessons-on-smart-mo",
-      "term": "ICT Masterclass: Visual Lessons on Smart Money Concepts",
-      "summary": "ICT Masterclass: Visual Lessons on Smart Money Concepts\n\nLess memorising. More understanding.",
+      "id": "ict-unicorn-model",
+      "term": "The ICT Unicorn Model (Breaker and FVG Confluence)",
+      "summary": "Inspect the overlap between a breaker reference and a fair value gap.",
       "rules": [],
       "prerequisites": [],
       "citations": [
         {
           "url": "/tools/masterclass/",
-          "heading": "ICT Masterclass: Visual Lessons on Smart Money Concepts",
-          "quote": "ICT Masterclass: Visual Lessons on Smart Money Concepts\n\nLess memorising. More understanding.",
-          "capturedAt": "2026-12-24T12:57:27.284Z"
+          "heading": "The ICT Unicorn Model (Breaker and FVG Confluence)",
+          "quote": "Inspect the overlap between a breaker reference and a fair value gap.",
+          "capturedAt": "2026-12-25T07:55:58.454Z"
         }
       ]
     }
@@ -69,7 +69,21 @@
       "selector": "figure.mc-stage-front",
       "caption": "The ICT Unicorn Model (Breaker and FVG Confluence)Illustrative concept animation",
       "domHash": "3c870dca9c93eb4f",
-      "hasStepControls": true
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The ICT Unicorn Model (Breaker and FVG Confluence)Illustrative concept animation on \"ICT Masterclass: Visual Lessons on Smart Money Concepts\". The ICT Unicorn Model (Breaker and FVG Confluence) Illustrative concept animation Includes interactive step/playback controls.",
+        "keyElements": [
+          "Breaker reference",
+          "FVG",
+          "Inspect the shared area",
+          "The ICT Unicorn Model (Breaker and FVG Confluence)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T21:54:10.467Z"
+      }
     }
   ]
 }

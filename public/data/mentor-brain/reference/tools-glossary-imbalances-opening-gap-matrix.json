@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-imbalances-opening-gap-matrix",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/imbalances/opening-gap-matrix/",
+  "title": "NDOG & NWOG",
+  "contentHash": "9fea5b07258130dd58da10a6d853efb7e64998b826ed811f49754b4dcc62dacc",
+  "learnedAt": "2026-12-25T08:05:19.046Z",
+  "rawTextLength": 6879,
+  "headings": [
+    "NDOG & NWOG",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "ndog-nwog",
+      "term": "NDOG & NWOG",
+      "summary": "NDOG (New Day Opening Gap), NWOG (New Week Opening Gap), and RTH opening gaps measure the price span between selected session close and reopen references. They are session gaps, not three-candle FVGs.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/imbalances/opening-gap-matrix/",
+          "heading": "NDOG & NWOG",
+          "quote": "NDOG (New Day Opening Gap), NWOG (New Week Opening Gap), and RTH opening gaps measure the price span between selected session close and reopen references. They are session gaps, not three-candle FVGs.",
+          "capturedAt": "2026-12-25T08:05:19.046Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-imbalances-opening-gap-matrix-vis-1",
+      "route": "/tools/glossary/imbalances/opening-gap-matrix/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: selected close 100 and reopen 104 define a 100–104 gap with 50% midpoint 102. A partial return to 102 differs from a full traversal or a close below 100 invalidating midpoint support.",
+      "domHash": "1707c997259705e0",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: selected close 100 and reopen 104 define a 100–104 gap with 50% midpoint 102. A partial return to 102 differs from a full traversal or a close below 100 invalidating midpoint support. on \"NDOG & NWOG\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: selected close 100 and reopen 104 define a 100–104 gap with 50% mi",
+        "keyElements": [
+          "Prior Close",
+          "Session Break",
+          "Session Reopen",
+          "50% Midpoint",
+          "Midpoint Test",
+          "Close beyond gap = full traversal"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:55:02.312Z"
+      }
+    }
+  ]
+}

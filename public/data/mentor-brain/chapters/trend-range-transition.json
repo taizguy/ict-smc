@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-11-trend-range-transition",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/trend-range-transition/",
+  "title": "Trends, Ranges and Transitions",
+  "contentHash": "f03c7fff997b19a7971806a6f3e34b1816de26d09f916a9494811f7d3d810643",
+  "learnedAt": "2026-12-25T07:32:08.622Z",
+  "rawTextLength": 8253,
+  "headings": [
+    "Trends, Ranges and Transitions",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. Why Market Phase Determines Which Playbook Works",
+    "2. The Three Core Phases: Bullish, Bearish & Consolidation",
+    "3. Interactive 3D Market-Phase State Machine",
+    "4. Animated Sequence: Range → Transition → New Trend",
+    "5. Interactive Market-Phase Classifier",
+    "6. Healthy Retracement vs. Structural Transition",
+    "7. Worked Blueprints: NQ Trend Expansion vs. Asia Range Box",
+    "8. Common Mistakes in Reading Market Phases",
+    "9. Pre-Replay Phase Classification 6-Gate Checklist",
+    "10. Frequently Asked Questions (Trends, Ranges & Transitions)",
+    "How do you tell if a market is trending or ranging?+",
+    "What marks a transition between a range and a trend?+",
+    "Can a market be in a range on one timeframe and a trend on another?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "bullish-trend",
+      "term": "Bullish Trend",
+      "summary": "A market structural state characterized by higher highs and higher lows (HH/HL) with impulsive rallies followed by shallow pullbacks.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/trend-range-transition/",
+          "heading": "Market-Phase Identification Rule:",
+          "quote": "Bullish = HH + HL",
+          "capturedAt": "2026-12-25T07:32:08.622Z"
+        }
+      ]
+    },
+    {
+      "id": "bearish-trend",
+      "term": "Bearish Trend",
+      "summary": "A market structural state characterized by lower highs and lower lows (LH/LL) featuring impulsive sell-offs followed by relief bounces.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/trend-range-transition/",
+          "heading": "Market-Phase Identification Rule:",
+          "quote": "Bearish = LH + LL",
+          "capturedAt": "2026-12-25T07:32:08.622Z"
+        }
+      ]
+    },
+    {
+      "id": "consolidation-range",
+      "term": "Consolidation Range",
+      "summary": "A sideways structural state featuring contained highs and lows (EQH/EQL) with mean-reverting swings between a ceiling and floor.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/trend-range-transition/",
+          "heading": "Market-Phase Identification Rule:",
+          "quote": "Range = Contained Highs & Lows",
+          "capturedAt": "2026-12-25T07:32:08.622Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-tr-figure-tr-comic-intro",
+      "route": "/learn/trend-range-transition/",
+      "type": "svg",
+      "selector": "figure[data-tr-figure=\"tr-comic-intro\"]",
+      "domHash": "bed49da30027e263",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Phase Playbook, matching trading setups to different market states including Trend Staircase, Sideways Box, and Boundary Break.",
+        "keyElements": [
+          "Trend Staircase with HH and HL pullbacks",
+          "Sideways Box with contained highs and lows (EQH / EQL)",
+          "Boundary Break showing a decisive close beyond the box"
+        ],
+        "commonMistakes": [
+          "Mid-range chasing inside a tight box",
+          "Early reversal calls without a confirmed boundary close",
+          "Single-timeframe tunnel vision"
+        ],
+        "verifiedAt": "2026-12-25T08:15:07.214Z"
+      }
+    },
+    {
+      "elementId": "data-tr-figure-tr-three-states",
+      "route": "/learn/trend-range-transition/",
+      "type": "svg",
+      "selector": "figure[data-tr-figure=\"tr-three-states\"]",
+      "domHash": "f1adc3b299ee8c84",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image illustrates the three core structural states of a market: Bullish (HH/HL) featuring higher highs and higher lows with a green upward trajectory, Bearish (LH/LL) featuring lower highs and lower lows with a red downward trajectory, and Range (EQH/EQL) showing contained highs and lows within a horizontal orange box.",
+        "keyElements": [
+          "Bullish (HH/HL) state with green upward price swings",
+          "Bearish (LH/LL) state with red downward price swings",
+          "Range (EQH/EQL) state enclosed within a dashed orange box"
+        ],
+        "commonMistakes": [
+          "Treating a range state as a trend continuation",
+          "Failing to identify the higher-timeframe market phase before trading"
+        ],
+        "verifiedAt": "2026-12-25T08:15:11.690Z"
+      }
+    },
+    {
+      "elementId": "data-tr-figure-tr-3d-state",
+      "route": "/learn/trend-range-transition/",
+      "type": "interactive",
+      "selector": "figure[data-tr-figure=\"tr-3d-state\"]",
+      "caption": "Higher highs and higher lows step upward cleanly along the trend channel. — Synthetic illustration — not live quotes.",
+      "domHash": "42733c49399c6868",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The Market-Phase State Machine interactive diagram demonstrates a bullish trend staircase where higher highs and higher lows step upward cleanly along an ascending trend channel.",
+        "keyElements": [
+          "Bullish Trend Staircase view",
+          "Progressive sequence of Higher Highs (HH 1, HH 2, HH 3) and Higher Lows (HL 1, HL 2, HL 3)",
+          "Ascending trend channel visual background",
+          "Interactive controls including Play/Pause, Prev, Step, and Reset buttons"
+        ],
+        "commonMistakes": [
+          "Entering trend setups in the middle of a tight consolidation box",
+          "Calling an early trend reversal without a confirmed candle close beyond the boundary",
+          "Using a single-timeframe tunnel instead of checking higher-timeframe context first"
+        ],
+        "verifiedAt": "2026-12-25T08:15:15.617Z"
+      }
+    },
+    {
+      "elementId": "data-tr-figure-tr-sequence-sim",
+      "route": "/learn/trend-range-transition/",
+      "type": "interactive",
+      "selector": "figure[data-tr-figure=\"tr-sequence-sim\"]",
+      "domHash": "329e1f62e5af9973",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The image sequence illustrates the educational concept of transitioning from a consolidation range into a new trend, showing price compressing inside fixed boundaries, breaking out with a displacement candle, retesting the broken boundary, and establishing new structural phases.",
+        "keyElements": [
+          "Step 1: Price compresses inside fixed highs and lows within a range box.",
+          "Step 2: A displacement candle closes decisively above the range ceiling.",
+          "Step 3: A pullback occurs, cleanly retesting the broken boundary.",
+          "Interactive buttons including Auto-Play, Next Step, and Reset to control the animation sequence."
+        ],
+        "commonMistakes": [
+          "Entering trend setups inside the middle of a tight box (Mid-Range Chasing).",
+          "Calling a trend reversal before a boundary close confirms (Wick Sweep vs. Close Break).",
+          "Failing to check higher-timeframe context first (Single-Timeframe Tunnel)."
+        ],
+        "verifiedAt": "2026-12-25T08:15:19.400Z"
+      }
+    },
+    {
+      "elementId": "data-tr-figure-tr-classifier",
+      "route": "/learn/trend-range-transition/",
+      "type": "svg",
+      "selector": "figure[data-tr-figure=\"tr-classifier\"]",
+      "caption": "Higher highs and higher lows (HH/HL) remain intact; pullbacks into discount are monitored.",
+      "domHash": "f5609e5677c33680",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Interactive Market-Phase Classifier set to a Bullish Trend, featuring rising swing highs and lows, with higher highs and higher lows remaining intact while pullbacks into discount are monitored.",
+        "keyElements": [
+          "Interactive Market-Phase Classifier interface",
+          "Swing Highs set to Rising",
+          "Swing Lows set to Rising",
+          "Boundary Close set to No - Inside Range",
+          "Bullish Trend classification label",
+          "Graphic showing rising price swings"
+        ],
+        "commonMistakes": [
+          "Mid-Range Chasing",
+          "Early Reversal Call",
+          "Single-Timeframe Tunnel"
+        ],
+        "verifiedAt": "2026-12-25T08:15:23.160Z"
+      }
+    },
+    {
+      "elementId": "data-tr-figure-tr-retrace-vs-trans",
+      "route": "/learn/trend-range-transition/",
+      "type": "svg",
+      "selector": "figure[data-tr-figure=\"tr-retrace-vs-trans\"]",
+      "domHash": "61cc0851b91d83ec",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image compares a healthy retracement where the protected Higher Low remains intact against a structural transition where price closes below the protected low.",
+        "keyElements": [
+          "Protected HL Intact (Retracement)",
+          "Holds Above Protected HL",
+          "Closed Below HL (Transition)",
+          "Close Below Protected Low"
+        ],
+        "commonMistakes": [
+          "Calling a trend reversal before a boundary close confirms",
+          "Failing to distinguish between a routine retracement and a structural transition"
+        ],
+        "verifiedAt": "2026-12-25T08:15:26.725Z"
+      }
+    },
+    {
+      "elementId": "data-tr-figure-tr-blueprints",
+      "route": "/learn/trend-range-transition/",
+      "type": "svg",
+      "selector": "figure[data-tr-figure=\"tr-blueprints\"]",
+      "domHash": "8af1d78fd65c29e2",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Worked Blueprints section comparing an NQ Trend versus an Asia Range, specifically displaying the NQ NY AM Expansion chart with higher highs and higher lows.",
+        "keyElements": [
+          "Worked Blueprints: NQ Trend vs. Asia Range header",
+          "Active NQ Trend tab and inactive Asia Range tab",
+          "Synthetic chart titled NQ NY AM Expansion (HH / HL) showing an upward trending line with a shaded channel"
+        ],
+        "commonMistakes": [
+          "Mid-Range Chasing",
+          "Early Reversal Call",
+          "Single-Timeframe Tunnel"
+        ],
+        "verifiedAt": "2026-12-25T08:15:31.220Z"
+      }
+    },
+    {
+      "elementId": "data-tr-figure-tr-mistakes-comic",
+      "route": "/learn/trend-range-transition/",
+      "type": "svg",
+      "selector": "figure[data-tr-figure=\"tr-mistakes-comic\"]",
+      "domHash": "73cab9fc19a39f51",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image illustrates common mistakes made when reading market phases, categorized into three distinct examples regarding mid-range chasing, early reversal calls, and single-timeframe tunnel vision.",
+        "keyElements": [
+          "Mistake 1: Mid-Range Chasing highlighting the Equilibrium Chop Zone",
+          "Mistake 2: Early Reversal Call showing Wick Sweep equals not Close Break",
+          "Mistake 3: Single-Timeframe Tunnel emphasizing Check 4H Context First"
+        ],
+        "commonMistakes": [
+          "Entering trend setups inside the middle of a tight box invites chop",
+          "Calling a transition before waiting for a candle close beyond the protected swing",
+          "Ignoring whether the 4H chart is trending or ranging by suffering from single-timeframe tunnel vision"
+        ],
+        "verifiedAt": "2026-12-25T08:15:36.427Z"
+      }
+    },
+    {
+      "elementId": "data-tr-figure-tr-checklist-meter",
+      "route": "/learn/trend-range-transition/",
+      "type": "svg",
+      "selector": "figure[data-tr-figure=\"tr-checklist-meter\"]",
+      "caption": "Confirm all 6 structural phase gates before selecting a setup.",
+      "domHash": "8c2e536114cb1a30",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Pre-Replay Phase Classification 6-Gate Checklist element with 2 out of 6 gates completed (33%). It provides a structural checklist that traders must confirm before selecting a setup or moving into chart replay.",
+        "keyElements": [
+          "Identified higher-timeframe phase (4H/Daily) before zooming in",
+          "Verified 3-candle swing highs and lows objectively",
+          "Checked whether price is inside a range or expanding cleanly",
+          "Confirmed close beyond boundary for any labeled transition",
+          "Matched playbook (continuation vs. boundary sweep) to active phase",
+          "Logged protected external swing invalidation prior to replay"
+        ],
+        "commonMistakes": [
+          "Entering trend setups inside the middle of a tight box inviting chop",
+          "Calling a transition before a candle close beyond the protected swing confirms",
+          "Using single-timeframe tunnel vision instead of checking 4H context first"
+        ],
+        "verifiedAt": "2026-12-25T08:15:39.657Z"
+      }
+    }
+  ]
+}

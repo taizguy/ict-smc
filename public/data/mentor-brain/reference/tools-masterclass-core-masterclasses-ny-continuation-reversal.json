@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-core-masterclasses-ny-continuation-reversal",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/core-masterclasses/ny-continuation-reversal/",
+  "title": "ICT New York session: continuation versus reversal",
+  "contentHash": "0b35ac70be31a11f181483557dee719f7d4d1d9855b620a3e20cfa8342a45f0b",
+  "learnedAt": "2026-12-25T07:58:13.939Z",
+  "rawTextLength": 4256,
+  "headings": [
+    "ICT New York session: continuation versus reversal",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Analyze London Leg",
+    "Inspect HTF Context",
+    "Select Profile",
+    "Execute Post-9:31 AM",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Does New York always reverse or continue the London move?",
+    "What does The New York Session: Continuation vs Reversal Framework study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "ny-continuation-reversal",
+      "term": "ICT New York session: continuation versus reversal",
+      "summary": "A framework that determines whether the New York session will provide a continuation of the London move or a reversal, based on whether London tapped a Higher Timeframe PD Array.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/ny-continuation-reversal/",
+          "heading": "The core idea",
+          "quote": "The entire New York session hinges on one fundamental question: Did London tap a Higher Timeframe PD Array?",
+          "capturedAt": "2026-12-25T07:58:13.939Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-core-masterclasses-ny-continuation-reversal-vi",
+      "route": "/tools/masterclass/core-masterclasses/ny-continuation-reversal/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "A London-context question branches into continuation and reversal studies rather than a fixed outcome. Illustrative reference geometry, not a historical chart or trade signal.",
+      "domHash": "a3a09afc76594ca4",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "A London-context question branches into continuation and reversal studies rather than a fixed outcome. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT New York session: continuation versus reversal\". A London-context question branches into continuation and reversal studies rather than a fixed outcome. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback contro",
+        "keyElements": [
+          "London context",
+          "HTF?",
+          "Continuation",
+          "study",
+          "Reversal"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:29:05.610Z"
+      }
+    }
+  ]
+}

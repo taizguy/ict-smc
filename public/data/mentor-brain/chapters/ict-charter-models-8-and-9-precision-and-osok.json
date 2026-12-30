@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-77-ict-charter-models-8-and-9-precision-and-osok",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/ict-charter-models-8-and-9-precision-and-osok/",
+  "title": "Precision Entries and One Shot One Kill",
+  "contentHash": "dcc6c79e3f161bd4055c5f8cf54b91619c4d9e8c1010b4d5eda4fab11bd80e6e",
+  "learnedAt": "2026-12-25T07:50:33.861Z",
+  "rawTextLength": 9858,
+  "headings": [
+    "Precision Entries and One Shot One Kill",
+    "34.1 Model 8: An objective is not a return forecast",
+    "34.2 Keep Model 8 entry and management distinct",
+    "34.3 Model 9: Weekly context without a weekly promise",
+    "34.4 Compare the two plans in replay",
+    "Frequently Asked Questions",
+    "Does Model 8 guarantee a 6% monthly return if you capture 25 pips per week?+",
+    "Does One Shot One Kill (OSOK) mean you are guaranteed a winning trade every week?+",
+    "Why must Model 8 entry and trade management be kept distinct?+",
+    "Can Forex pip objectives (25 or 50-75 pips) be converted directly into NQ or ES index points?+",
+    "How do you prevent hindsight bias when reviewing OSOK charts?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "model-8-precision-entries",
+      "term": "Model 8: Precision Entries",
+      "summary": "Model 8 is a structured weekly-objective framework focused on a 25-pip planning target and an aspiration of 6% monthly growth, serving as a teaching goal rather than a guaranteed return forecast or doubling promise.",
+      "rules": [
+        "Separate entry triggers from trade management rules such as stop moves, partial exits, and order expiry.",
+        "Do not convert Forex pips directly into index points like NQ or ES.",
+        "Log weeks with no qualifying setup or unfilled orders honestly."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-charter-models-8-and-9-precision-and-osok/",
+          "heading": "Precision Entries and One Shot One Kill",
+          "quote": "Precision Entries (Model 8) and One Shot One Kill (Model 9 / OSOK) are structured weekly-objective frameworks, not guarantees of a 25-pip, 50-75-pip, or 6% monthly return.",
+          "capturedAt": "2026-12-25T07:50:33.861Z"
+        },
+        {
+          "url": "/learn/ict-charter-models-8-and-9-precision-and-osok/",
+          "heading": "34.1 Model 8: An objective is not a return forecast",
+          "quote": "The Model 8 source presents a 25-pip weekly objective and an aspiration of 6% monthly growth. These describe the teaching model's goal, not a verified return series or a promise of doubling an account.",
+          "capturedAt": "2026-12-25T07:50:33.861Z"
+        }
+      ]
+    },
+    {
+      "id": "model-9-osok",
+      "term": "Model 9: One Shot One Kill (OSOK)",
+      "summary": "Model 9 is a high-selectivity weekly framework featuring a 50-75-pip weekly expansion objective designed to teach sniper discipline and prevent overtrading, while explicitly requiring learners to expect losses and weeks without qualifying setups.",
+      "rules": [
+        "Stand down if your weekly OSOK shot stops out or if no Monday-to-Wednesday sweep forms.",
+        "Do not expect a setup every week or assume a setup must appear every Tuesday.",
+        "Preserve what was observable before entry and never annotate hindsight targets during chart reviews."
+      ],
+      "prerequisites": [
+        "Model 8: Precision Entries"
+      ],
+      "citations": [
+        {
+          "url": "/learn/ict-charter-models-8-and-9-precision-and-osok/",
+          "heading": "34.3 Model 9: Weekly context without a weekly promise",
+          "quote": "The One Shot One Kill introduction discusses a 50-75-pip weekly objective but explicitly warns learners not to expect it every week and to expect losses.",
+          "capturedAt": "2026-12-25T07:50:33.861Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-pos-figure-objective-vs-forecast",
+      "route": "/learn/ict-charter-models-8-and-9-precision-and-osok/",
+      "type": "svg",
+      "selector": "figure[data-pos-figure=\"objective-vs-forecast\"]",
+      "domHash": "7964af53b5198a84",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-pos-figure-objective-vs-forecast on \"Precision Entries and One Shot One Kill\".",
+        "keyElements": [
+          "FIG. 01 · PLANNING OBJECTIVE ≠ COMPOUNDING FORECAST",
+          "MODEL 8 · 25-PIP GOAL",
+          "Lock in +25 pips vs. taking all profit.",
+          "Costs, losses & skips alter compounding.",
+          "MODEL 9 · OSOK 50–75P",
+          "High-selectivity weekly objective.",
+          "Do not expect a setup every week."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:35:06.978Z"
+      }
+    },
+    {
+      "elementId": "data-pos-figure-entry-vs-management",
+      "route": "/learn/ict-charter-models-8-and-9-precision-and-osok/",
+      "type": "svg",
+      "selector": "figure[data-pos-figure=\"entry-vs-management\"]",
+      "domHash": "dc59ee8ca4fcf0ca",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-pos-figure-entry-vs-management on \"Precision Entries and One Shot One Kill\".",
+        "keyElements": [
+          "FIG. 02 · IDENTICAL ENTRY, DIFFERENT MANAGEMENT",
+          "1. ENTRY TRIGGER",
+          "Where position opens & initial stop.",
+          "Declared before candle replay starts.",
+          "2. MANAGEMENT PLAN",
+          "When stop moves, partials & expiry.",
+          "Not a blanket \"close at +25\" rule."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:36:41.383Z"
+      }
+    },
+    {
+      "elementId": "learn-ict-charter-models-8-and-9-precision-and-osok-vis-3",
+      "route": "/learn/ict-charter-models-8-and-9-precision-and-osok/",
+      "type": "interactive",
+      "selector": "svg.pos-svg-stage",
+      "caption": "OSOK Mon–Wed Sweep → OTE",
+      "domHash": "1da1646ef1cd12f8",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "OSOK Mon–Wed Sweep → OTE on \"Precision Entries and One Shot One Kill\". Includes interactive step/playback controls.",
+        "keyElements": [
+          "5-PANEL PROGRESSIVE OSOK SEQUENCE",
+          "HTF DOL → MON–WED SWEEP → LTF MSS → OTE / FVG → EXPANSION OR STOP",
+          "Model 9 Sequence",
+          "01",
+          "HTF DOL",
+          "Weekly range",
+          "bias declared",
+          "02"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T17:38:16.211Z"
+      }
+    },
+    {
+      "elementId": "data-pos-figure-weekly-discipline",
+      "route": "/learn/ict-charter-models-8-and-9-precision-and-osok/",
+      "type": "svg",
+      "selector": "figure[data-pos-figure=\"weekly-discipline\"]",
+      "domHash": "f98c2c639c310b9d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-pos-figure-weekly-discipline on \"Precision Entries and One Shot One Kill\".",
+        "keyElements": [
+          "FIG. 05 · WHAT \"ONE SHOT ONE KILL\" DOES & DOES NOT MEAN",
+          "DOES MEAN: Selective weekly thesis, pre-defined stop, and standing down to avoid overtrading.",
+          "DOES NOT MEAN: Guaranteed weekly setup, fixed Tuesday timing, or only one order allowed ever.",
+          "Expect losing weeks and skipped weeks as normal parts of the distribution."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:39:51.221Z"
+      }
+    },
+    {
+      "elementId": "data-pos-figure-replay-audit",
+      "route": "/learn/ict-charter-models-8-and-9-precision-and-osok/",
+      "type": "svg",
+      "selector": "figure[data-pos-figure=\"replay-audit\"]",
+      "domHash": "9d657c1f3ec79f6f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-pos-figure-replay-audit on \"Precision Entries and One Shot One Kill\".",
+        "keyElements": [
+          "FIG. 06 · REPLAY RECORD: SEPARATE NO-ENTRY, NO-FILL & LOSS",
+          "Model · Range · Entry Trigger · Risk Budget · Stop Changes · Partials · Net Outcome",
+          "Never hide weeks with no qualifying setup or turn missed limits into paper winners.",
+          "Preserve what was observable BEFORE entry—never annotate hindsight targets."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:41:26.517Z"
+      }
+    },
+    {
+      "elementId": "data-pos-figure-out-of-sample",
+      "route": "/learn/ict-charter-models-8-and-9-precision-and-osok/",
+      "type": "svg",
+      "selector": "figure[data-pos-figure=\"out-of-sample\"]",
+      "domHash": "196f4e1da2e044a9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-pos-figure-out-of-sample on \"Precision Entries and One Shot One Kill\".",
+        "keyElements": [
+          "FIG. 07 · IN-SAMPLE DISCOVERY VS. OUT-OF-SAMPLE VALIDATION",
+          "IN-SAMPLE PERIOD",
+          "Used to learn & select rules.",
+          "OUT-OF-SAMPLE PERIOD",
+          "Unseen weeks test true edge."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:43:01.282Z"
+      }
+    }
+  ]
+}

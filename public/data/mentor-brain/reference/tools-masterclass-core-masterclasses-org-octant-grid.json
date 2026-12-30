@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-core-masterclasses-org-octant-grid",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/core-masterclasses/org-octant-grid/",
+  "title": "ICT opening range gap: calculate and draw the octant grid",
+  "contentHash": "463b9b0dfbb0dfbfb041d77a04c2a14edd5250807569276641a037b4cdf81824",
+  "learnedAt": "2026-12-25T07:57:36.106Z",
+  "rawTextLength": 6069,
+  "headings": [
+    "ICT opening range gap: calculate and draw the octant grid",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Calculate Gap Dimensions",
+    "Plot Octants",
+    "Track 10:00 AM CE Hit",
+    "Standard Deviation Target",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Does the opening range gap have to fill by 10:00 New York time?",
+    "What is an opening range gap in ICT?",
+    "How do you calculate ORG octants?",
+    "Is an opening range gap the same as an opening range breakout?",
+    "Does the opening range gap always fill?",
+    "Is a session close the same as settlement?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "opening-range-gap",
+      "term": "Opening Range Gap (ORG)",
+      "summary": "An Opening Range Gap (ORG) is defined between the 09:30 New York cash open and an explicitly selected prior-session reference close. An octant grid divides this range into eight equal parts.",
+      "rules": [
+        "At 9:30 AM ET, note the opening print of the cash session.",
+        "Select a prior-session reference close and record the instrument, venue and close convention.",
+        "Calculate the difference: ORG = |9:30 Open - selected prior-session reference close|.",
+        "Divide the ORG into 8 mathematical octants: 0.125, 0.25 (Lower Quad), 0.375, 0.50 (Consequent Encroachment), 0.625, 0.75 (Upper Quad), 0.875, 1.0 (Full Range)."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/org-octant-grid/",
+          "heading": "Visual blueprint",
+          "quote": "Opening Range Gap (ORG): 09:30 cash open versus selected prior-session reference close. Divided into Octant/Quadrant grid. The 50% midpoint is a reference, with no hit rate established here.",
+          "capturedAt": "2026-12-25T07:57:36.106Z"
+        }
+      ]
+    },
+    {
+      "id": "octant-grid-calculation",
+      "term": "Octant Grid Calculation",
+      "summary": "The ORG span is divided by 8 to determine the point value per octant, allowing traders to plot levels like 0.25, 0.50 (Consequent Encroachment), and 0.75.",
+      "rules": [
+        "Divide the ORG into 8 mathematical octants: 0.125, 0.25 (Lower Quad), 0.375, 0.50 (Consequent Encroachment), 0.625, 0.75 (Upper Quad), 0.875, 1.0 (Full Range)."
+      ],
+      "prerequisites": [
+        "opening-range-gap"
+      ],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/org-octant-grid/",
+          "heading": "Step-by-step breakdown",
+          "quote": "Divide 252 by 8 = 31.50 points per octant. Plot 0.25, 0.50 (CE), 0.75.",
+          "capturedAt": "2026-12-25T07:57:36.106Z"
+        }
+      ]
+    },
+    {
+      "id": "risk-rules-org",
+      "term": "Risk Rules for ORG",
+      "summary": "Risk management guidelines specify the percentage of risk allocated when trading early ORG fills versus confirmed post-10:00 AM expansion.",
+      "rules": [
+        "Risk 0.5% when trading early ORG fills before 10:00 AM; scale up to 1% on confirmed post-10:00 AM expansion."
+      ],
+      "prerequisites": [
+        "opening-range-gap"
+      ],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/org-octant-grid/",
+          "heading": "Risk rules",
+          "quote": "Risk 0.5% when trading early ORG fills before 10:00 AM; scale up to 1% on confirmed post-10:00 AM expansion.",
+          "capturedAt": "2026-12-25T07:57:36.106Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-core-masterclasses-org-octant-grid-vis-1",
+      "route": "/tools/masterclass/core-masterclasses/org-octant-grid/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "Horizontal octant grid with 8 parallel lines, highlighting the bold 0.50 Consequent Encroachment line and downward standard deviation projections.",
+      "domHash": "66df4cfc80762ada",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Horizontal octant grid with 8 parallel lines, highlighting the bold 0.50 Consequent Encroachment line and downward standard deviation projections. on \"ICT opening range gap: calculate and draw the octant grid\". Horizontal octant grid with 8 parallel lines, highlighting the bold 0.50 Consequent Encroachment line and downward standard deviation projections. Includes interactive step/playback controls.",
+        "keyElements": [
+          "1.0 HIGH (9:30 AM Open: $28,576.75)",
+          "0.875 Upper Octant",
+          "0.75 Upper Quadrant",
+          "0.625 Octant",
+          "0.50 C.E. (~70% Hit by 10:00 AM)",
+          "0.375 Octant",
+          "0.25 Lower Quadrant",
+          "0.125 Lower Octant"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:15:50.941Z"
+      }
+    }
+  ]
+}

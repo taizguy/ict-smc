@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-70-core-content-month-9-consolidations-and-bread-and-butter",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+  "title": "Bread-and-Butter Setups: Ranges & Consolidations",
+  "contentHash": "d6aa70d05c3bae61acd3b7551ec447eff7e45f776f03286dcc628d213e99d315",
+  "learnedAt": "2026-12-25T07:47:54.021Z",
+  "rawTextLength": 53055,
+  "headings": [
+    "Bread-and-Butter Setups: Ranges & Consolidations",
+    "Quick Answer",
+    "Key Takeaways",
+    "What Is a Bread-and-Butter Setup?",
+    "The Daily Bakery Routine vs. The Mid-Range Chaser",
+    "Anatomy of Consolidations & Price Ranges",
+    "Consolidation Box Anatomy & Quartile Zones",
+    "The Four-Stage Market Delivery Cycle",
+    "Consolidation -> Expansion -> Retracement -> Reversal",
+    "Power of 3 (AMD) Inside Daily & Session Ranges",
+    "How One Daily Candle Maps Onto Accumulation, Manipulation & Distribution",
+    "Bread-and-Butter Buy Setup: Bullish Anatomy",
+    "Variant A: Offset Sweep-Reclaim vs. Variant B: Re-Accumulation Continuation",
+    "Bread-and-Butter Sell Setup: Bearish Mirror",
+    "Vertical Mirror: Bread-and-Butter Buy vs. Bearish Sell",
+    "Four Ways a Consolidation Resolves & Trap Filters",
+    "How to Read All Four Ways a Consolidation Can Resolve",
+    "Motion Study 02: Interactive 3D Range & Ruler View",
+    "3D Consolidation Sweep Sequence Across Three Authored Outcomes",
+    "Institutional Price Levels & Reference-vs-Forecast Discipline",
+    "Institutional Figure Levels (.00, .20, .50, .80) Around Range Boundaries",
+    "The 20-Pip Objective, Forex vs. Futures Scaling & Costs",
+    "Pre-Cost vs. After-Cost Net R Across Forex, Futures & Gold",
+    "Session Timing, Killzones & Asian Range ADR Filters",
+    "Killzone Timeline & Asian Range Consumption of 5-Day ADR",
+    "Higher-Timeframe Context & Mid-Range Equilibrium Traps",
+    "Why Identical 5-Minute Sweeps Behave Differently Across Daily Locations",
+    "Bread-and-Butter vs. Silver Bullet, 2022, Venom & Classic ORB",
+    "Interactive Five-Model Blueprint Comparator",
+    "The Six-Gate Bread-and-Butter Setup Grader & Checklist",
+    "Six-Gate Bread-and-Butter Setup Grader",
+    "Worked Example 1: EUR/USD 5m Bullish London Range Sweep (Synthetic)",
+    "Step-by-Step London Bullish Range Sweep (1.0806 -> 1.0836)",
+    "Worked Example 2: GBP/USD 5m Bearish Sell - Filled Retest vs. Unfilled Runaway (Synthetic)",
+    "Comparing a Filled Retest (+1.47 Net R) vs. an Unfilled Runaway (0R)",
+    "Whole-Sample Journaling, Unfilled Orders & After-Cost Math",
+    "Honest Chronological Sample vs. Cherry-Picked Highlight Reel",
+    "Five Common Range Mistakes (Stick-Figure Clinic)",
+    "Catching Five Common Consolidation Mistakes Before Clicking",
+    "Day-Trade Routine: Trading Selectively vs. Trading Every Day",
+    "The Selective Day-Trade Routine Chronometer",
+    "Glossary (24 Terms) & Baseline Study Notes",
+    "Bread-and-Butter Setup",
+    "Consolidation Range",
+    "Range Equilibrium (50%)",
+    "Range Quartiles (25% / 75%)",
+    "Asian Range",
+    "Buy-Side Liquidity (BSL)",
+    "Sell-Side Liquidity (SSL)",
+    "Liquidity Sweep (Stop Run)",
+    "True Acceptance (Breakout)",
+    "Power of 3 (AMD)",
+    "Judas Swing",
+    "Displacement",
+    "Fair Value Gap (FVG)",
+    "Order Block (OB)",
+    "Optimal Trade Entry (OTE)",
+    "Re-Accumulation",
+    "Institutional Quarter Levels",
+    "Average Daily Range (ADR)",
+    "Killzone",
+    "Seek-and-Destroy Profile",
+    "Unfilled Deferred Limit",
+    "Cost-Adjusted Net R",
+    "Break-Even Hit Frequency",
+    "Out-of-Sample Evaluation",
+    "45.1 · Define a consolidation before the breakout",
+    "45.2 · A price reference is not a forecast",
+    "45.3 · Twenty pips is an example objective",
+    "45.4 · Evaluate the whole sample",
+    "Frequently Asked Questions About Bread-and-Butter Setups",
+    "What does 'Bread-and-Butter setup' mean in ICT trading?+",
+    "Does a 20-pip intraday example objective mean a trader should target 20 pips every trading day?+",
+    "Which consolidation window works best for Bread-and-Butter setups?+",
+    "How wide is too wide for an Asian consolidation range?+",
+    "Why should I avoid buying or selling near the 50% midpoint of a consolidation?+",
+    "How do I tell a liquidity sweep (Judas Swing) apart from a genuine breakout?+",
+    "Can I use a 20-pip Forex target directly as 20 points on Nasdaq (MNQ) futures?+",
+    "Where should the stop-loss go on a Bread-and-Butter Buy or Sell setup?+",
+    "What should I do if price sweeps the range, displaces cleanly, and hits target without filling my limit order?+",
+    "How does Bread-and-Butter differ from the ICT Silver Bullet or 2022 Model?+",
+    "Are institutional quarter levels (.00, .20, .50, .80) enough to trade a reversal on their own?+",
+    "Should I trade a Bread-and-Butter setup on major news days like CPI, FOMC, or NFP?+",
+    "Is an 85% retail sentiment reading a valid automatic Bread-and-Butter reversal rule?+",
+    "How many sessions should I test in an out-of-sample journal before risking live capital?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Bread-and-Butter Setups & Related Tools",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "bread-and-butter-setup",
+      "term": "Bread-and-Butter Setup",
+      "summary": "A Bread-and-Butter setup is a repeatable, time-anchored intraday entry taken when price exits a pre-defined consolidation range, sweeps an external liquidity boundary (or expands cleanly in higher-timeframe direction), and retraces into an interior fair value gap, order block, or optimal trade entry pocket for a modest, cost-aware intraday objective.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+          "heading": "Quick Answer",
+          "quote": "A Bread-and-Butter setup is a repeatable, time-anchored intraday entry taken when price exits a pre-defined consolidation range, sweeps an external liquidity boundary (or expands cleanly in higher-timeframe direction), and retraces into an interior fair value gap, order block, or optimal trade entry pocket for a modest, cost-aware intraday objective.",
+          "capturedAt": "2026-12-25T07:47:54.021Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-bread-butter-figure-stick-figure-bakery",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "svg",
+      "selector": "figure[data-bread-butter-figure=\"stick-figure-bakery\"]",
+      "caption": "The Daily Bakery Routine vs. The Mid-Range Chaser",
+      "domHash": "448df5505dcf5862",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The Daily Bakery Routine vs. The Mid-Range Chaser on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "keyElements": [
+          "Prep -> Wait -> Execute",
+          "1 Clean Setup · Modest Target",
+          "Pre-Open Box",
+          "50% Midpoint",
+          "1. Sweep",
+          "2. FVG Limit Fill",
+          "3. Modest Target"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:46:30.251Z"
+      }
+    },
+    {
+      "elementId": "data-bread-butter-figure-range-anatomy-explorer",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "svg",
+      "selector": "figure[data-bread-butter-figure=\"range-anatomy-explorer\"]",
+      "caption": "Consolidation Box Anatomy & Quartile Zones",
+      "domHash": "f0aac41cf905a423",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Consolidation Box Anatomy & Quartile Zones on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "keyElements": [
+          "External Buy-Side Liquidity (Resting Buy Stops Above High)",
+          "Upper Quartile (75%–100%) · Premium",
+          "Equilibrium Chop Core (Avoid New Entries)",
+          "Lower Quartile (0%–25%) · Discount",
+          "External Sell-Side Liquidity (Resting Sell Stops Below Low)",
+          "100% · 1.0830",
+          "75% · 1.0823",
+          "50% · 1.0815"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:48:05.670Z"
+      }
+    },
+    {
+      "elementId": "data-bread-butter-figure-market-cycle-stepper",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "svg",
+      "selector": "figure[data-bread-butter-figure=\"market-cycle-stepper\"]",
+      "caption": "Consolidation -> Expansion -> Retracement -> Reversal",
+      "domHash": "def9d8e6793712a7",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Consolidation -> Expansion -> Retracement -> Reversal on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "keyElements": [
+          "1. Consolidation",
+          "2. Expansion",
+          "FVG",
+          "3. Retracement",
+          "Entry Zone",
+          "4. Reversal / Target",
+          "Opposing Liquidity Draw"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:49:41.272Z"
+      }
+    },
+    {
+      "elementId": "data-bread-butter-figure-amd-power-of-three",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "svg",
+      "selector": "figure[data-bread-butter-figure=\"amd-power-of-three\"]",
+      "caption": "How One Daily Candle Maps Onto Accumulation, Manipulation & Distribution",
+      "domHash": "a410612eaa061215",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "How One Daily Candle Maps Onto Accumulation, Manipulation & Distribution on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "keyElements": [
+          "1 Daily Candle",
+          "Open",
+          "Wick = Manipulation",
+          "00:00 NY Midnight Open",
+          "A: Accumulation",
+          "M: Judas Sweep",
+          "D: Distribution Leg"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:51:16.683Z"
+      }
+    },
+    {
+      "elementId": "data-bread-butter-figure-buy-setup-anatomy",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "svg",
+      "selector": "figure[data-bread-butter-figure=\"buy-setup-anatomy\"]",
+      "caption": "Variant A: Offset Sweep-Reclaim vs. Variant B: Re-Accumulation Continuation",
+      "domHash": "3e46a94990ad05df",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Variant A: Offset Sweep-Reclaim vs. Variant B: Re-Accumulation Continuation on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "keyElements": [
+          "Asian Consolidation Box",
+          "1. SSL Sweep Below Box",
+          "2. FVG / OB Limit Fill",
+          "Stop Below Sweep Low",
+          "3. Opposing BSL Objective"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:52:52.280Z"
+      }
+    },
+    {
+      "elementId": "data-bread-butter-figure-sell-vs-buy-mirror",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "svg",
+      "selector": "figure[data-bread-butter-figure=\"sell-vs-buy-mirror\"]",
+      "caption": "Vertical Mirror: Bread-and-Butter Buy vs. Bearish Sell",
+      "domHash": "0afc0abd0b7a66d0",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Vertical Mirror: Bread-and-Butter Buy vs. Bearish Sell on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "keyElements": [
+          "Bullish Buy Setup (Discount Sweep)",
+          "Sweep SSL",
+          "Buy FVG",
+          "BSL Target",
+          "Bearish Sell Setup (Premium Sweep)",
+          "Sweep BSL",
+          "Sell FVG",
+          "SSL Target"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:54:27.508Z"
+      }
+    },
+    {
+      "elementId": "data-bread-butter-figure-range-resolution-filter",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "svg",
+      "selector": "figure[data-bread-butter-figure=\"range-resolution-filter\"]",
+      "caption": "How to Read All Four Ways a Consolidation Can Resolve",
+      "domHash": "ce6e9c5363ddf502",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "How to Read All Four Ways a Consolidation Can Resolve on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "keyElements": [
+          "Actionable · Sweep & Reclaim"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:56:02.397Z"
+      }
+    },
+    {
+      "elementId": "data-bread-butter-figure-cinema-3d",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "interactive",
+      "selector": "figure[data-bread-butter-figure=\"cinema-3d\"]",
+      "caption": "3D Consolidation Sweep Sequence Across Three Authored Outcomes",
+      "domHash": "4f30ff7b0ae746b7",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "3D Consolidation Sweep Sequence Across Three Authored Outcomes on \"Bread-and-Butter Setups: Ranges & Consolidations\". Includes interactive step/playback controls.",
+        "keyElements": [
+          "86",
+          "100",
+          "115",
+          "130",
+          "136",
+          "01:00",
+          "01:30",
+          "02:00"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T15:57:39.880Z"
+      }
+    },
+    {
+      "elementId": "data-bread-butter-figure-institutional-levels-ruler",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "svg",
+      "selector": "figure[data-bread-butter-figure=\"institutional-levels-ruler\"]",
+      "caption": "Institutional Figure Levels (.00, .20, .50, .80) Around Range Boundaries",
+      "domHash": "140de92703e1d9bb",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Institutional Figure Levels (.00, .20, .50, .80) Around Range Boundaries on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "keyElements": [
+          "1.0900 · Big Figure (.00)",
+          "1.0880 · Institutional (.80)",
+          "1.0850 · Mid-Figure (.50)",
+          "1.0820 · Institutional (.20)",
+          "1.0800 · Big Figure (.00)",
+          "Sweep below 1.0800 + Confirmed Reclaim"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:59:15.666Z"
+      }
+    },
+    {
+      "elementId": "data-bread-butter-figure-pip-vs-futures-calculator",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "interactive",
+      "selector": "figure[data-bread-butter-figure=\"pip-vs-futures-calculator\"]",
+      "caption": "Pre-Cost vs. After-Cost Net R Across Forex, Futures & Gold",
+      "domHash": "d5a7dceaf561ccd1",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Pre-Cost vs. After-Cost Net R Across Forex, Futures & Gold on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "keyElements": [
+          "Pre-Cost vs. After-Cost Net R Across Forex, Futures & Gold"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T16:00:50.662Z"
+      }
+    },
+    {
+      "elementId": "data-bread-butter-figure-session-adr-clock",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "svg",
+      "selector": "figure[data-bread-butter-figure=\"session-adr-clock\"]",
+      "caption": "Killzone Timeline & Asian Range Consumption of 5-Day ADR",
+      "domHash": "a677593902fd0a72",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Killzone Timeline & Asian Range Consumption of 5-Day ADR on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "keyElements": [
+          "Asian Box",
+          "20:00–00:00 NY",
+          "London Killzone",
+          "02:00–05:00 NY",
+          "New York Killzone",
+          "07:00–10:00 NY",
+          "London Close",
+          "10:00–12:00 NY"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T16:02:26.665Z"
+      }
+    },
+    {
+      "elementId": "data-bread-butter-figure-htf-context-alignment",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "svg",
+      "selector": "figure[data-bread-butter-figure=\"htf-context-alignment\"]",
+      "caption": "Why Identical 5-Minute Sweeps Behave Differently Across Daily Locations",
+      "domHash": "d3349ccb4549942b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Why Identical 5-Minute Sweeps Behave Differently Across Daily Locations on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "keyElements": [
+          "Daily Buy-Side High (HTF Obstacle)",
+          "Daily 50% Midpoint",
+          "Daily Discount Support / Order Block",
+          "Clean Room to Expand Into Daily High"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T16:04:03.269Z"
+      }
+    },
+    {
+      "elementId": "data-bread-butter-figure-model-comparison-matrix",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "interactive",
+      "selector": "figure[data-bread-butter-figure=\"model-comparison-matrix\"]",
+      "caption": "Interactive Five-Model Blueprint Comparator",
+      "domHash": "f6ee560f72577d85",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Interactive Five-Model Blueprint Comparator on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "keyElements": [
+          "Interactive Five-Model Blueprint Comparator"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T16:05:38.137Z"
+      }
+    },
+    {
+      "elementId": "data-bread-butter-figure-setup-grader",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "interactive",
+      "selector": "figure[data-bread-butter-figure=\"setup-grader\"]",
+      "caption": "Six-Gate Bread-and-Butter Setup Grader",
+      "domHash": "cbafcf15e9d86020",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Six-Gate Bread-and-Butter Setup Grader on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "keyElements": [
+          "Six-Gate Bread-and-Butter Setup Grader"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T16:07:14.668Z"
+      }
+    },
+    {
+      "elementId": "data-bread-butter-figure-worked-eurusd-buy",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "svg",
+      "selector": "figure[data-bread-butter-figure=\"worked-eurusd-buy\"]",
+      "caption": "Step-by-Step London Bullish Range Sweep (1.0806 -> 1.0836)",
+      "domHash": "e4b5ba49922387a9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Step-by-Step London Bullish Range Sweep (1.0806 -> 1.0836) on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "keyElements": [
+          "Target 1.0836",
+          "Box High 1.0830",
+          "Limit 1.0806",
+          "Box Low 1.0800",
+          "Stop 1.0786"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T16:08:50.749Z"
+      }
+    },
+    {
+      "elementId": "data-bread-butter-figure-worked-gbpusd-sell",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "svg",
+      "selector": "figure[data-bread-butter-figure=\"worked-gbpusd-sell\"]",
+      "caption": "Comparing a Filled Retest (+1.47 Net R) vs. an Unfilled Runaway (0R)",
+      "domHash": "72f8a3416bdd7655",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Comparing a Filled Retest (+1.47 Net R) vs. an Unfilled Runaway (0R) on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "keyElements": [
+          "Filled Short Limit (1.2704)",
+          "Stop 1.2722",
+          "Box High 1.2710",
+          "Short Limit 1.2704",
+          "Box Low 1.2680",
+          "Target 1.2674"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T16:10:26.452Z"
+      }
+    },
+    {
+      "elementId": "data-bread-butter-figure-whole-sample-ledger",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "interactive",
+      "selector": "figure[data-bread-butter-figure=\"whole-sample-ledger\"]",
+      "caption": "Honest Chronological Sample vs. Cherry-Picked Highlight Reel",
+      "domHash": "fdc066c63888870a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Honest Chronological Sample vs. Cherry-Picked Highlight Reel on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "keyElements": [
+          "Honest Chronological Sample vs. Cherry-Picked Highlight Reel"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T16:12:02.198Z"
+      }
+    },
+    {
+      "elementId": "data-bread-butter-figure-mistake-clinic",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "svg",
+      "selector": "figure[data-bread-butter-figure=\"mistake-clinic\"]",
+      "caption": "Catching Five Common Consolidation Mistakes Before Clicking",
+      "domHash": "bdb0680b70c8883a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Catching Five Common Consolidation Mistakes Before Clicking on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "keyElements": [
+          "Common Trap",
+          "Bread-and-Butter Fix"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T16:13:37.265Z"
+      }
+    },
+    {
+      "elementId": "data-bread-butter-figure-routine-chronometer",
+      "route": "/learn/core-content-month-9-consolidations-and-bread-and-butter/",
+      "type": "interactive",
+      "selector": "figure[data-bread-butter-figure=\"routine-chronometer\"]",
+      "caption": "The Selective Day-Trade Routine Chronometer",
+      "domHash": "7ca5d78196c3a12d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The Selective Day-Trade Routine Chronometer on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "keyElements": [
+          "The Selective Day-Trade Routine Chronometer"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T16:15:12.532Z"
+      }
+    }
+  ]
+}

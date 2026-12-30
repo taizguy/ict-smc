@@ -18,6 +18,7 @@ interface Env {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
   MARKET_DATA?: R2BucketLike;
   GEMINI_API_KEY?: string;
+  GEMINI_MODEL?: string;
   MENTOR_DAILY_LIMIT?: string;
 }
 
@@ -187,8 +188,9 @@ async function handleMentorApi(request: Request, env: Env): Promise<Response> {
     .join('\n\n');
 
   try {
+    const model = env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite';
     const upstream = await fetch(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
       {
         method: 'POST',
         headers: {

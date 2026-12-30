@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-bsl-vs-ssl",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/bsl-vs-ssl/",
+  "title": "Buyside Liquidity (BSL) vs. Sellside Liquidity (SSL)",
+  "contentHash": "5604bcc0eb7332b88d2945ece9fcee7598ef0d794d24a69e18c7d69450aaa6b7",
+  "learnedAt": "2026-12-25T08:01:06.493Z",
+  "rawTextLength": 4838,
+  "headings": [
+    "Buyside Liquidity (BSL) vs. Sellside Liquidity (SSL)",
+    "Key Operational Distinction",
+    "Step 4-Stage IRL ↔ ERL Liquidity Loop",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "buyside-liquidity",
+      "term": "Buyside Liquidity",
+      "summary": "Buy-stop orders resting above swing highs such as PDH, PWH, EQH, and session highs.",
+      "rules": [
+        "Sweeping BSL often fuels bearish reversals or bullish targets"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/bsl-vs-ssl/",
+          "heading": "Structural Specification Matrix",
+          "quote": "Buy-stop orders resting above swing highs.",
+          "capturedAt": "2026-12-25T08:01:06.493Z"
+        }
+      ]
+    },
+    {
+      "id": "sellside-liquidity",
+      "term": "Sellside Liquidity",
+      "summary": "Sell-stop orders resting below swing lows such as PDL, PWL, EQL, and session lows.",
+      "rules": [
+        "Sweeping SSL often fuels bullish reversals or bearish targets"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/bsl-vs-ssl/",
+          "heading": "Structural Specification Matrix",
+          "quote": "Sell-stop orders resting below swing lows.",
+          "capturedAt": "2026-12-25T08:01:06.493Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/bsl-vs-ssl/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Step 4-Stage IRL ↔ ERL Liquidity Loop",
+      "domHash": "1b7e6ef0890b286a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Step 4-Stage IRL ↔ ERL Liquidity Loop on \"Buyside Liquidity (BSL) vs. Sellside Liquidity (SSL)\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "ERL · BUYSIDE (BSL)",
+          "HTF DISCOUNT / SSL",
+          "ERL",
+          "IRL",
+          "EXEC"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:23:10.144Z"
+      }
+    }
+  ]
+}

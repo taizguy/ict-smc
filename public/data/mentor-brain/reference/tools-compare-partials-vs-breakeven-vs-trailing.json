@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-partials-vs-breakeven-vs-trailing",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/partials-vs-breakeven-vs-trailing/",
+  "title": "Partials vs. Break-Even vs. Trailing Stops",
+  "contentHash": "f5171a991309ded782dc1136949081e70f970874a0ee97d4329597ed09d258be",
+  "learnedAt": "2026-12-25T08:02:38.724Z",
+  "rawTextLength": 4741,
+  "headings": [
+    "Partials vs. Break-Even vs. Trailing Stops",
+    "Key Operational Distinction",
+    "Simulate Trade Management R-Multiple Outcomes",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "partials",
+      "term": "Partials",
+      "summary": "Partials bank realized profit early to reduce variance and protect principal, smoothing the equity curve while potentially capping maximum runner size.",
+      "rules": [
+        "At opposing IRL/1:2 R (Partials) or post-BOS (BE)."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/partials-vs-breakeven-vs-trailing/",
+          "heading": "Key Operational Distinction",
+          "quote": "Partials bank realized profit early; Break-Even removes initial risk after confirmation; Trailing Stops lock in open trend gains behind new swings.",
+          "capturedAt": "2026-12-25T08:02:38.724Z"
+        }
+      ]
+    },
+    {
+      "id": "break-even",
+      "term": "Break-Even",
+      "summary": "Break-Even removes initial risk after confirmation. A common retail trap is moving the stop to break-even too early before structure shifts.",
+      "rules": [
+        "Wait for a confirmed structural swing break before moving your protective stop to Break-Even."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/partials-vs-breakeven-vs-trailing/",
+          "heading": "Key Operational Distinction",
+          "quote": "Break-Even removes initial risk after confirmation",
+          "capturedAt": "2026-12-25T08:02:38.724Z"
+        },
+        {
+          "url": "/tools/compare/partials-vs-breakeven-vs-trailing/",
+          "heading": "Key Invalidation Rule",
+          "quote": "Wait for a confirmed structural swing break before moving your protective stop to Break-Even.",
+          "capturedAt": "2026-12-25T08:02:38.724Z"
+        }
+      ]
+    },
+    {
+      "id": "trailing-stops",
+      "term": "Trailing Stops",
+      "summary": "Structural Trailing Stops lock in open trend gains behind new swings to maximize capture on extended trend runs, increasing outlier wins.",
+      "rules": [
+        "After each new higher low / lower high confirms."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/partials-vs-breakeven-vs-trailing/",
+          "heading": "Key Operational Distinction",
+          "quote": "Trailing Stops lock in open trend gains behind new swings.",
+          "capturedAt": "2026-12-25T08:02:38.724Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/partials-vs-breakeven-vs-trailing/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Simulate Trade Management R-Multiple Outcomes",
+      "domHash": "6747aeb3d9b65419",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Simulate Trade Management R-Multiple Outcomes on \"Partials vs. Break-Even vs. Trailing Stops\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "0R",
+          "+2.0R",
+          "-1.0R"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:56:08.580Z"
+      }
+    }
+  ]
+}

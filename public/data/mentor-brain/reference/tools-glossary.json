@@ -6,7 +6,7 @@
   "route": "/tools/glossary/",
   "title": "ICT & Smart Money Concepts Glossary",
   "contentHash": "bffe393f9f9975af485388b2bd2ebbb6a150a100b804eee1f2970aaad920d65c",
-  "learnedAt": "2026-12-24T12:57:34.819Z",
+  "learnedAt": "2026-12-25T08:02:42.966Z",
   "rawTextLength": 12398,
   "headings": [
     "ICT & Smart Money Concepts Glossary",
@@ -55,17 +55,16 @@
   ],
   "concepts": [
     {
-      "id": "ref-tools-glossary-find-your-next-concept",
-      "term": "ICT & Smart Money Concepts Glossary",
-      "summary": "Find your next concept\n\n41 concepts\n\nGrid\nList\nAll concepts\n41\nMarket Foundations & Microstructure\n2\nLiquidity Pools & Stop Runs\n6\nMarket Structure & Delivery Shift\n3\nImbalances & Fair Value Gaps\n8\nOrder Blocks & Mitigation Breakers\n5\nTime, Macros & Session Killzones\n5\nInstitutional Trade Models & Setups\n12\nOrder book & liquidity\n\nDisplayed bids and offers describe available quoted liquidity at a venue. A candle chart does not reveal the complete order book or hidden orders.",
+      "id": "order-book-liquidity",
+      "term": "Order book & liquidity",
+      "summary": "Displayed bids and offers describe available quoted liquidity at a venue.",
       "rules": [],
       "prerequisites": [],
       "citations": [
         {
           "url": "/tools/glossary/",
-          "heading": "Find your next concept",
-          "quote": "Find your next concept\n\n41 concepts\n\nGrid\nList\nAll concepts\n41\nMarket Foundations & Microstructure\n2\nLiquidity Pools & Stop Runs\n6\nMarket Structure & Delivery Shift\n3\nImbalances & Fair Value Gaps\n8\nOrder Blocks & Mitigation Breakers\n5\nTime, Macros & Session Killzones\n5\nInstitutional Trade Models & Setups\n12\nOrder book & liquidity\n\nDisplayed bids and offers describe available quoted liquidity at a venue. A candle chart does not reveal the complete order book or hidden orders.",
-          "capturedAt": "2026-12-24T12:57:34.819Z"
+          "quote": "Displayed bids and offers describe available quoted liquidity at a venue. A candle chart does not reveal the complete order book or hidden orders.",
+          "capturedAt": "2026-12-25T08:02:42.966Z"
         }
       ]
     }
@@ -78,7 +77,20 @@
       "selector": "figure.gr-hero-figure.gr-hero-index",
       "caption": "One term, its meaning, its boundaries—and the ideas connected to it.",
       "domHash": "8b6767c91c107a36",
-      "hasStepControls": false
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "One term, its meaning, its boundaries—and the ideas connected to it. on \"ICT & Smart Money Concepts Glossary\". One term, its meaning, its boundaries—and the ideas connected to it.",
+        "keyElements": [
+          "Liquidity",
+          "Structure",
+          "A—Z",
+          "ICT / SMC"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:57:46.906Z"
+      }
     }
   ]
 }

@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-97-core-content-months-10-11-12-multi-asset-mega-trades-top-down",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/core-content-months-10-11-12-multi-asset-mega-trades-top-down/",
+  "title": "Multi-Asset Analysis: Top-Down Planning",
+  "contentHash": "cd1a3d919b1177b5a320c841bbba4437aa087e47e2fcadb7ec39040ec414c9f4",
+  "learnedAt": "2026-12-25T07:55:44.099Z",
+  "rawTextLength": 14637,
+  "headings": [
+    "Multi-Asset Analysis: Top-Down Planning",
+    "Key Takeaways",
+    "The Four-Pillar Intermarket Map: Bonds, Dollar, Equities & Commodities",
+    "Source Archive Scope & Honest Attribution Boundaries",
+    "Aligning Feeds, Contracts, Timezones & Rules Across Markets",
+    "A Repeatable Multi-Asset Research Exercise",
+    "Turning Multi-Asset Context Into a Written Study Specification",
+    "Synthetic Worked Multi-Asset Workflow & Correlated Risk Budgeting",
+    "Overfitting, Factor Stacking & Regime Shifts",
+    "Multi-Asset Top-Down Planning Checklist & Final Curriculum Audit",
+    "Frequently Asked Questions",
+    "What is multi-asset top-down analysis in trading?+",
+    "Do falling bond yields or a rising bond market always force equities higher?+",
+    "Why must you declare data feed, contract month, and timezone before comparing two assets?+",
+    "What belongs inside a written multi-asset study specification?+",
+    "How do correlated trades create hidden portfolio risk?+",
+    "Can you apply exact stop sizes and session timings unchanged from forex to futures or crypto?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "multi-asset-top-down-planning",
+      "term": "Multi-Asset Top-Down Planning",
+      "summary": "Connects Treasury yields and bonds, the US Dollar (DXY), equity indices, commodities, and major forex pairs into a structured research workflow by declaring exact data feeds, contract months, timezones, and observation windows upfront.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-months-10-11-12-multi-asset-mega-trades-top-down/",
+          "quote": "Multi-asset top-down planning connects Treasury yields and bonds, the US Dollar (DXY), equity indices (ES/NQ), commodities (Gold/Oil), and major forex pairs into one structured research workflow-declaring exact data feeds, contract months, timezones, and observation windows upfront, testing falsifiable cross-market questions without assuming rigid mechanical correlations, and preventing hidden correlated-risk stacking across instruments.",
+          "capturedAt": "2026-12-25T07:55:44.099Z"
+        }
+      ]
+    },
+    {
+      "id": "written-study-specification",
+      "term": "Written Study Specification",
+      "summary": "A specification defining the higher-timeframe reference, lower-timeframe observation event, invalidation condition, and expiration point, while keeping out-of-sample data separate.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-months-10-11-12-multi-asset-mega-trades-top-down/",
+          "quote": "Write the higher-timeframe reference, the lower-timeframe event you will observe, the invalidation condition and the point at which the idea expires.",
+          "capturedAt": "2026-12-25T07:55:44.099Z"
+        }
+      ]
+    },
+    {
+      "id": "correlated-risk-stacking",
+      "term": "Correlated Risk Stacking",
+      "summary": "Opening multiple positions across different instruments that react to the same underlying macro driver, thereby multiplying effective shock exposure beyond intended limits.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-months-10-11-12-multi-asset-mega-trades-top-down/",
+          "quote": "Correlated positions reacting to the same USD or Treasury yield driver stack factor risk together.",
+          "capturedAt": "2026-12-25T07:55:44.099Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-mat-figure-hero",
+      "route": "/learn/core-content-months-10-11-12-multi-asset-mega-trades-top-down/",
+      "type": "svg",
+      "selector": "figure[data-mat-figure=\"hero\"]",
+      "caption": "Read bonds, the dollar, equities, and commodities as regime-dependent context rather than rigid mechanical promises.",
+      "domHash": "e29c43d93b0de4e2",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Read bonds, the dollar, equities, and commodities as regime-dependent context rather than rigid mechanical promises. on \"Multi-Asset Analysis: Top-Down Planning\". Read bonds, the dollar, equities, and commodities as regime-dependent context rather than rigid mechanical promises.",
+        "keyElements": [
+          "1. Bonds / Yields",
+          "Cost of capital & US10Y",
+          "2. US Dollar (DXY)",
+          "Global FX liquidity anchor",
+          "3. Equities (ES/NQ)",
+          "Growth & earnings appetite",
+          "4. Commodities & FX",
+          "Gold, Oil, EUR/USD, GBP"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:41:17.365Z"
+      }
+    },
+    {
+      "elementId": "data-mat-figure-alignment",
+      "route": "/learn/core-content-months-10-11-12-multi-asset-mega-trades-top-down/",
+      "type": "svg",
+      "selector": "figure[data-mat-figure=\"alignment\"]",
+      "caption": "Normalize feed, contract expiry, clock, and tick/dollar scale before transferring any price rule to another market.",
+      "domHash": "0826bcbbf343af20",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Normalize feed, contract expiry, clock, and tick/dollar scale before transferring any price rule to another market. on \"Multi-Asset Analysis: Top-Down Planning\". Normalize feed, contract expiry, clock, and tick/dollar scale before transferring any price rule to another market.",
+        "keyElements": [
+          "Declare Before Comparing",
+          "Feed (CME vs CFD) + Contract Month",
+          "Same America/New_York window",
+          "Why Blind Copying Fails",
+          "RTH vs 24h feeds create fake gaps",
+          "10 FX pips != 10 NQ pts != $10 BTC"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:42:52.938Z"
+      }
+    },
+    {
+      "elementId": "data-mat-figure-exercise",
+      "route": "/learn/core-content-months-10-11-12-multi-asset-mega-trades-top-down/",
+      "type": "svg",
+      "selector": "figure[data-mat-figure=\"exercise\"]",
+      "caption": "Recording disappeared divergences and failed moves prevents selective hindsight memory in cross-market testing.",
+      "domHash": "754285362dc78c8b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Recording disappeared divergences and failed moves prevents selective hindsight memory in cross-market testing. on \"Multi-Asset Analysis: Top-Down Planning\". Recording disappeared divergences and failed moves prevents selective hindsight memory in cross-market testing.",
+        "keyElements": [
+          "1. One Question",
+          "Do highs diverge?",
+          "2. Lock Specs",
+          "Feed, month & rule",
+          "3. Outcome Column",
+          "Log what followed",
+          "4. Failed Cases",
+          "Include vanished SMT"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:44:28.603Z"
+      }
+    },
+    {
+      "elementId": "data-mat-figure-spec",
+      "route": "/learn/core-content-months-10-11-12-multi-asset-mega-trades-top-down/",
+      "type": "svg",
+      "selector": "figure[data-mat-figure=\"spec\"]",
+      "caption": "Separate the examples used to choose your rules from later out-of-sample periods before drawing performance conclusions.",
+      "domHash": "fe0776c61d7170ae",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Separate the examples used to choose your rules from later out-of-sample periods before drawing performance conclusions. on \"Multi-Asset Analysis: Top-Down Planning\". Separate the examples used to choose your rules from later out-of-sample periods before drawing performance conclusions.",
+        "keyElements": [
+          "In-Sample Rule Definition",
+          "HTF Ref + LTF Trigger + Invalidation",
+          "Explicit time expiry + source vs edit",
+          "Untouched Out-of-Sample Data",
+          "Test later dates with identical rules",
+          "Guards against narrow-stop overfitting"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:46:03.549Z"
+      }
+    },
+    {
+      "elementId": "data-mat-figure-scene",
+      "route": "/learn/core-content-months-10-11-12-multi-asset-mega-trades-top-down/",
+      "type": "interactive",
+      "selector": "figure[data-mat-figure=\"scene\"]",
+      "caption": "Synthetic multi-asset index (93–115): contrasting written specification discipline, vanished divergences, and factor-budgeted risk.",
+      "domHash": "0e046969f962c7d8",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic multi-asset index (93–115): contrasting written specification discipline, vanished divergences, and factor-budgeted risk. on \"Multi-Asset Analysis: Top-Down Planning\". Synthetic multi-asset index (93–115): contrasting written specification discipline, vanished divergences, and factor-budgeted risk. Includes interactive step/playback controls.",
+        "keyElements": [
+          "HTF Target 112",
+          "Invalidation 98",
+          "1. Lock Feeds, Month & NY Clock",
+          "Feeds Locked"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T21:47:39.714Z"
+      }
+    },
+    {
+      "elementId": "data-mat-figure-calculator",
+      "route": "/learn/core-content-months-10-11-12-multi-asset-mega-trades-top-down/",
+      "type": "svg",
+      "selector": "figure[data-mat-figure=\"calculator\"]",
+      "domHash": "4adf3fba9d667d87",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-mat-figure-calculator on \"Multi-Asset Analysis: Top-Down Planning\".",
+        "keyElements": [
+          "SVG element (figure[data-mat-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:49:14.857Z"
+      }
+    },
+    {
+      "elementId": "data-mat-figure-sequence",
+      "route": "/learn/core-content-months-10-11-12-multi-asset-mega-trades-top-down/",
+      "type": "svg",
+      "selector": "figure[data-mat-figure=\"sequence\"]",
+      "domHash": "dc957f8a9382f8ba",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-mat-figure-sequence on \"Multi-Asset Analysis: Top-Down Planning\".",
+        "keyElements": [
+          "SVG element (figure[data-mat-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:50:50.867Z"
+      }
+    },
+    {
+      "elementId": "data-mat-figure-checklist",
+      "route": "/learn/core-content-months-10-11-12-multi-asset-mega-trades-top-down/",
+      "type": "svg",
+      "selector": "figure[data-mat-figure=\"checklist\"]",
+      "domHash": "a7c2beff8f4f72ee",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-mat-figure-checklist on \"Multi-Asset Analysis: Top-Down Planning\".",
+        "keyElements": [
+          "SVG element (figure[data-mat-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:52:26.993Z"
+      }
+    }
+  ]
+}

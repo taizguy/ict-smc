@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-ote-vs-fvg",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/ote-vs-fvg/",
+  "title": "Optimal Trade Entry (OTE) vs. Fair Value Gap (FVG)",
+  "contentHash": "80501f2019bfb7312c34f74eefab54854bf8eb2c01bab6b8c4e7811ed432bfe7",
+  "learnedAt": "2026-12-25T08:00:23.738Z",
+  "rawTextLength": 4837,
+  "headings": [
+    "Optimal Trade Entry (OTE) vs. Fair Value Gap (FVG)",
+    "Key Operational Distinction",
+    "Test OTE 70.5% Fib Zone vs. FVG Confluence",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "optimal-trade-entry",
+      "term": "Optimal Trade Entry (OTE)",
+      "summary": "A proportional Fibonacci zone (62%-79%) of an impulse leg designed to ensure deep discount or premium pricing before entry.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/ote-vs-fvg/",
+          "heading": "Key Operational Distinction",
+          "quote": "OTE is a proportional Fibonacci zone (62%-79%) of an impulse leg; an FVG is an actual 3-candle price imbalance on the tape.",
+          "capturedAt": "2026-12-25T08:00:23.738Z"
+        }
+      ]
+    },
+    {
+      "id": "fair-value-gap",
+      "term": "Fair Value Gap (FVG)",
+      "summary": "An actual 3-candle price imbalance on the tape that identifies exact unfilled price coordinates.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/ote-vs-fvg/",
+          "heading": "Key Operational Distinction",
+          "quote": "an FVG is an actual 3-candle price imbalance on the tape.",
+          "capturedAt": "2026-12-25T08:00:23.738Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/ote-vs-fvg/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Test OTE 70.5% Fib Zone vs. FVG Confluence",
+      "domHash": "216e5a73f60e2601",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Test OTE 70.5% Fib Zone vs. FVG Confluence on \"Optimal Trade Entry (OTE) vs. Fair Value Gap (FVG)\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "OTE 62% - 79% BAND",
+          "70.5% OTE",
+          "C1",
+          "C2",
+          "C3",
+          "C4 (DRAG)",
+          "EXPANSION →"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:08:28.134Z"
+      }
+    }
+  ]
+}

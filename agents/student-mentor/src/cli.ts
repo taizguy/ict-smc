@@ -11,7 +11,7 @@ import {
   loadExistingShardHashes,
   resolvePublicBrainDir,
 } from './compiler.ts';
-import { parseAgentConfig } from './config.ts';
+import { parseAgentConfig, preflightGeminiApi } from './config.ts';
 import { CorpusStore } from './corpusStore.ts';
 import { runBacktestLabPhase } from './phases/backtestLab.ts';
 import { runCapstonePhase, type CapstonePhaseResult } from './phases/capstone.ts';
@@ -35,6 +35,9 @@ import type { BrainIndex, BrainShard, ExamRunSummary, LabRunSummary } from './ty
 
 async function main(): Promise<void> {
   const config = parseAgentConfig();
+  if (config.mode === 'gemini') {
+    await preflightGeminiApi();
+  }
 
   const existingCheckpoint = config.resume
     ? await loadCheckpoint(config.checkpointPath)
@@ -57,6 +60,7 @@ async function main(): Promise<void> {
   let finalMastery: FinalMasteryAudit | undefined;
   let capstoneResult: CapstonePhaseResult | undefined;
   let mentorUiResult: MentorUiPhaseResult | undefined;
+  let brainIndex: BrainIndex | undefined;
 
   const shouldRun = (scope: typeof config.only) => config.only === 'all' || config.only === scope;
 
@@ -172,6 +176,19 @@ async function main(): Promise<void> {
       }
     }
 
+    if (allShards.length > 0) {
+      const masteredChapters =
+        finalMastery?.curriculumDone ?? checkpoint.masterySnapshots.at(-1)?.readCount ?? 0;
+      const compiled = await compileMentorBrain({
+        shards: allShards,
+        config,
+        totalChapters,
+        masteredChapters,
+        outputDir: publicBrainDir,
+      });
+      brainIndex = compiled.index;
+    }
+
     if (config.only === 'capstone' || (config.only === 'all' && config.withCapstone)) {
       try {
         capstoneResult = await runCapstonePhase({
@@ -221,20 +238,6 @@ async function main(): Promise<void> {
     await session.persistState();
   } finally {
     await session.close();
-  }
-
-  let brainIndex: BrainIndex | undefined;
-  if (allShards.length > 0) {
-    const masteredChapters =
-      finalMastery?.curriculumDone ?? checkpoint.masterySnapshots.at(-1)?.readCount ?? 0;
-    const compiled = await compileMentorBrain({
-      shards: allShards,
-      config,
-      totalChapters,
-      masteredChapters,
-      outputDir: publicBrainDir,
-    });
-    brainIndex = compiled.index;
   }
 
   await atomicWriteJson(config.findingsPath, session.findings);

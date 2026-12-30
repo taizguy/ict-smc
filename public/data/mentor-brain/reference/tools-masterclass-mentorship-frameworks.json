@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-mentorship-frameworks",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/mentorship-frameworks/",
+  "title": "ICT Mentorship Frameworks: Time and Session Studies",
+  "contentHash": "cfb948772369a68d735c82c0ec0237db225a62403c3b0e8be2d3ac7310eeaafa",
+  "learnedAt": "2026-12-25T07:56:33.763Z",
+  "rawTextLength": 1835,
+  "headings": [
+    "ICT Mentorship Frameworks: Time and Session Studies",
+    "Find your next study",
+    "The ICT 3-Day Rule Masterclass",
+    "The 8 Institutional Macro Windows Masterclass",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ict-3-day-rule-masterclass",
+      "term": "ICT 3-Day Rule Masterclass",
+      "summary": "Organise a three-day review of selected liquidity and imbalance references.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/mentorship-frameworks/",
+          "heading": "The ICT 3-Day Rule Masterclass",
+          "quote": "Organise a three-day review of selected liquidity and imbalance references.",
+          "capturedAt": "2026-12-25T07:56:33.763Z"
+        }
+      ]
+    },
+    {
+      "id": "the-8-institutional-macro-windows-masterclass",
+      "term": "The 8 Institutional Macro Windows Masterclass",
+      "summary": "Organise the eight named macro windows as time references to investigate.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/mentorship-frameworks/",
+          "heading": "The 8 Institutional Macro Windows Masterclass",
+          "quote": "Organise the eight named macro windows as time references to investigate.",
+          "capturedAt": "2026-12-25T07:56:33.763Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-mentorship-frameworks-vis-1",
+      "route": "/tools/masterclass/mentorship-frameworks/",
+      "type": "interactive",
+      "selector": "figure.mc-stage-front",
+      "caption": "The ICT 3-Day Rule MasterclassIllustrative concept animation",
+      "domHash": "3b8655860b047874",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The ICT 3-Day Rule MasterclassIllustrative concept animation on \"ICT Mentorship Frameworks: Time and Session Studies\". The ICT 3-Day Rule Masterclass Illustrative concept animation Includes interactive step/playback controls.",
+        "keyElements": [
+          "Day −2",
+          "Day −1",
+          "Today",
+          "Rolling review window",
+          "The ICT 3-Day Rule Masterclass"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:02:35.958Z"
+      }
+    }
+  ]
+}

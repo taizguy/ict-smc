@@ -120,7 +120,18 @@ export async function runMentorUiPhase(params: {
   await page.locator('.mentor-tabs button[role="tab"]').nth(2).click();
   await page.locator('.mentor-composer input.mentor-input').fill('What moves price?');
   await page.locator('.mentor-composer button[type="submit"].mentor-primary-btn').click();
-  await page.waitForSelector('.mentor-msg.is-assistant', { state: 'visible', timeout: 10000 }).catch(() => undefined);
+  await page
+    .waitForFunction(
+      () => {
+        const nodes = document.querySelectorAll('.mentor-msg.is-assistant .mentor-msg-text');
+        const last = nodes[nodes.length - 1];
+        const text = last?.textContent?.trim() || '';
+        return text.length > 0 && !/thinking/i.test(text);
+      },
+      undefined,
+      { timeout: 8000 },
+    )
+    .catch(() => undefined);
   const assistantText = await page.locator('.mentor-msg.is-assistant .mentor-msg-text').last().textContent().catch(() => '');
   const offlineFallbackOk = Boolean(assistantText && /offline curriculum index/i.test(assistantText));
   if (!offlineFallbackOk) {
@@ -158,38 +169,47 @@ export async function runMentorUiPhase(params: {
   await page.locator('.mentor-close-btn').click();
   await page.waitForSelector('.mentor-drawer', { state: 'hidden', timeout: 5000 }).catch(() => undefined);
 
-  // 3. Exam Lock check (before & after submission)
+  // 3. Exam Lock check (isolated fresh Playwright context so prior exam runs never leak submission state)
+  let examLockedBeforeSubmit = false;
+  let examUnlockedAfterSubmit = false;
   session.setCurrentRoute(examRoute);
-  await page.goto(`${config.targetUrl}${examRoute}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
-  await waitForAppHydrated(page);
-  await page.waitForSelector('form.op-stack fieldset.op-card', { state: 'visible', timeout: 20000 });
+  const examContext = await session.browser.newContext({ viewport: { width: 1440, height: 900 } });
+  try {
+    const examPage = await examContext.newPage();
+    await examPage.goto(`${config.targetUrl}${examRoute}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await waitForAppHydrated(examPage);
+    await examPage.waitForSelector('form.op-stack fieldset.op-card', { state: 'visible', timeout: 20000 });
 
-  await page.locator('button[aria-label="Open LearnSMC Mentor"]').click();
-  await page.waitForSelector('.mentor-drawer', { state: 'visible', timeout: 15000 });
-  await page.locator('.mentor-tabs button[role="tab"]').nth(2).click();
-  const examLockedBeforeSubmit = await page.locator('.mentor-composer input.mentor-input').isDisabled().catch(() => false);
-  if (!examLockedBeforeSubmit) {
-    await fail(examRoute, 'Exam Lock did not disable Mentor chat input before exam submission.', 'mentor-exam-lock-before');
-  }
-  await page.locator('.mentor-close-btn').click();
+    await examPage.locator('button[aria-label="Open LearnSMC Mentor"]').click();
+    await examPage.waitForSelector('.mentor-drawer', { state: 'visible', timeout: 15000 });
+    await examPage.locator('.mentor-tabs button[role="tab"]').nth(2).click();
+    examLockedBeforeSubmit = await examPage.locator('.mentor-composer input.mentor-input').isDisabled().catch(() => false);
+    if (!examLockedBeforeSubmit) {
+      await fail(examRoute, 'Exam Lock did not disable Mentor chat input before exam submission.', 'mentor-exam-lock-before');
+    }
+    await examPage.locator('.mentor-close-btn').click();
+    await examPage.waitForSelector('.mentor-drawer', { state: 'hidden', timeout: 5000 }).catch(() => undefined);
 
-  const fieldsets = page.locator('form.op-stack fieldset.op-card');
-  const qCount = await fieldsets.count();
-  for (let i = 0; i < qCount; i++) {
-    await fieldsets.nth(i).locator('label.op-option-card').first().click();
-  }
-  await page.locator('form.op-stack button[type="submit"].op-pill-primary').first().click();
-  await page.waitForSelector('section.op-card p.op-h2.op-num', { state: 'visible', timeout: 15000 });
+    const fieldsets = examPage.locator('form.op-stack fieldset.op-card');
+    const qCount = await fieldsets.count();
+    for (let i = 0; i < qCount; i++) {
+      await fieldsets.nth(i).locator('label.op-option-card').first().click();
+    }
+    await examPage.locator('form.op-stack button[type="submit"].op-pill-primary').first().click();
+    await examPage.waitForSelector('section.op-card p.op-h2.op-num', { state: 'visible', timeout: 15000 });
 
-  await page.locator('button[aria-label="Open LearnSMC Mentor"]').click();
-  await page.waitForSelector('.mentor-drawer', { state: 'visible', timeout: 15000 });
-  await page.locator('.mentor-tabs button[role="tab"]').nth(2).click();
-  const disabledAfter = await page.locator('.mentor-composer input.mentor-input').isDisabled().catch(() => true);
-  const examUnlockedAfterSubmit = !disabledAfter;
-  if (!examUnlockedAfterSubmit) {
-    await fail(examRoute, 'Mentor chat input remained disabled after exam submission.', 'mentor-exam-unlock-after');
+    await examPage.locator('button[aria-label="Open LearnSMC Mentor"]').click();
+    await examPage.waitForSelector('.mentor-drawer', { state: 'visible', timeout: 15000 });
+    await examPage.locator('.mentor-tabs button[role="tab"]').nth(2).click();
+    const disabledAfter = await examPage.locator('.mentor-composer input.mentor-input').isDisabled().catch(() => true);
+    examUnlockedAfterSubmit = !disabledAfter;
+    if (!examUnlockedAfterSubmit) {
+      await fail(examRoute, 'Mentor chat input remained disabled after exam submission.', 'mentor-exam-unlock-after');
+    }
+    await examPage.locator('.mentor-close-btn').click();
+  } finally {
+    await examContext.close();
   }
-  await page.locator('.mentor-close-btn').click();
 
   // 4. Storage isolation & sessionStorage persistence check
   const finalStorage = await readProtectedStorageSnapshot(session);

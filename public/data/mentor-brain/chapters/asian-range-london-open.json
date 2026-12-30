@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-39-asian-range-london-open",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/asian-range-london-open/",
+  "title": "The Asian Range and the London Open",
+  "contentHash": "d39cb99f25fa7f0982d245faf0340ae48066cfe6dffa662c06506eb3f9134db0",
+  "learnedAt": "2026-12-25T07:39:48.772Z",
+  "rawTextLength": 23221,
+  "headings": [
+    "The Asian Range and the London Open",
+    "Key Takeaways",
+    "1. Accumulation Context: Why Asia Builds Liquidity Before London",
+    "2. CBDR (14:00-20:00 ET), Asian Range (20:00-00:00 ET) & The Flout",
+    "3. The 20-30 Pip Sweet Spot & 40-Pip Ceiling",
+    "4. London Open (02:00-05:00 ET) & The Judas Swing vs. True Breakout",
+    "5. Linear Box-Multiple (\"Standard Deviation\") Projections",
+    "6. Worked Numerical Walkthrough: EUR/USD Asia-to-London Sequence",
+    "7. Interactive Asian Range, CBDR & Linear Projection Calculator",
+    "8. Cross-Asset Context: FX Pairs vs. Gold & Equity Index Futures",
+    "9. London Open Failure Modes, 6-Gate Checklist & Frequently Asked Questions",
+    "What exact hours define the Asian Range in ICT methodology?+",
+    "How is CBDR different from the Asian Range and The Flout?+",
+    "Why is 20-30 pips ideal and why do ranges over 40 pips fail more often?+",
+    "Should I draw the Asian Range or CBDR using candle bodies or outer wicks?+",
+    "Does London Open reliably sweep one side of the Asian Range and reverse?+",
+    "How do I tell a Judas Swing reversal apart from a true London trend breakout?+",
+    "Are ICT 'Standard Deviation' projections real statistical standard deviations?+",
+    "What is the 00:00 ET Midnight Open line used for alongside the Asian Range?+",
+    "Can I apply the 20-40 pip rule to Gold (XAU/USD) or NQ/ES futures?+",
+    "What is the safest place for invalidation on a London Open Judas Swing trade?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Session Liquidity",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "chapter-39-asian-range-london-open-asian-range",
+      "term": "Asian Range",
+      "summary": "Price consolidation during the quieter Tokyo/Sydney window that builds resting Buy-Side Liquidity above the Asian High and Sell-Side Liquidity below the Asian Low.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/asian-range-london-open/",
+          "quote": "In the asian range london open model, price typically consolidates during the quieter Tokyo/Sydney window (20:00-00:00 ET, or 20:00-02:00 ET under an alternate convention) to build resting Buy-Side Liquidity above the Asian High and Sell-Side Liquidity below the Asian Low.",
+          "capturedAt": "2026-12-25T07:39:48.772Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-39-asian-range-london-open-judas-swing",
+      "term": "Judas Swing",
+      "summary": "A deceptive initial thrust outside one side of the Asian Range or CBDR during the London Open Killzone that triggers breakout orders and resting stops before reversing sharply in the opposite direction.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/asian-range-london-open/",
+          "quote": "Within this three-hour window, price frequently executes what ICT calls a Judas Swing: a deceptive initial thrust outside one side of the Asian Range (or CBDR) that triggers breakout orders and resting stops before reversing sharply in the opposite direction.",
+          "capturedAt": "2026-12-25T07:39:48.772Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-39-asian-range-london-open-central-bank-dealers-range-cb",
+      "term": "Central Bank Dealers Range (CBDR)",
+      "summary": "A pre-London consolidation window covering 14:00-20:00 ET representing the late New York afternoon settlement into the early Pacific rollover.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/asian-range-london-open/",
+          "quote": "CBDR covers 14:00-20:00 ET, the classic Asian Range runs 20:00-00:00 ET (or 20:00-02:00 ET under the extended convention), and The Flout merges 14:00-00:00 ET as a composite baseline.",
+          "capturedAt": "2026-12-25T07:39:48.772Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-39-asian-range-london-open-the-flout",
+      "term": "The Flout",
+      "summary": "A composite pre-London consolidation window that merges CBDR and the Asian Range across 14:00-00:00 ET.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/asian-range-london-open/",
+          "quote": "The Flout (Composite Range) 14:00-00:00 ET (composite span) Merges CBDR and Asian Range across NY afternoon through Midnight Open Fallback baseline when standalone CBDR is skewed or lacks clear upper/lower structure Wider composite height naturally requires smaller multipliers (e.g., ±1.0x vs. ±2.0x)",
+          "capturedAt": "2026-12-25T07:39:48.772Z"
+        }
+      ]
+    },
+    {
+      "id": "chapter-39-asian-range-london-open-london-open-killzone",
+      "term": "London Open Killzone",
+      "summary": "The 02:00-05:00 ET window where European interbank and institutional liquidity arrives, during which a Judas Swing probes outside range boundaries.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/asian-range-london-open/",
+          "quote": "The London Open Killzone (02:00-05:00 ET) marks the arrival of European interbank and institutional liquidity.",
+          "capturedAt": "2026-12-25T07:39:48.772Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-al-figure-hero",
+      "route": "/learn/asian-range-london-open/",
+      "type": "svg",
+      "selector": "figure[data-al-figure=\"hero\"]",
+      "caption": "Power of 3 session flow: Asian Range builds resting BSL/SSL, London Open sweeps one edge in a Judas Swing, and confirmed 5m MSS + FVG frames delivery across the opposite boundary.",
+      "domHash": "6f7b414dfa463546",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image illustrates the Asia-to-London Power of 3 session flow, breaking down the process into Accumulation during the Asian session, Manipulation during the London Open Killzone, and Distribution expansion toward opposing liquidity.",
+        "keyElements": [
+          "1. Accumulation (Asia) from 20:00-00:00 ET featuring a 25-pip compressed box with Asian High (BSL) at 1.0865 and Asian Low (SSL) at 1.0840 where stops cluster",
+          "2. Manipulation (London Open) from 02:00-05:00 ET showing a Judas Sweep to 1.0832 rejecting the SSL, a 5m MSS at 1.0844, and a Bullish FVG retest",
+          "3. Distribution (Expansion) targeting opposing liquidity with a first target at the Asian High of 1.0865 and a second target at the +1.0x multiple of 1.0890"
+        ],
+        "commonMistakes": [
+          "Blindly fading a breakout without waiting for observable rejection or confirmation",
+          "Trading oversized Asian boxes greater than 40 pips where Judas sweeps fail frequently",
+          "Failing to observe lower-timeframe 1m or 5m Market Structure Shifts and Fair Value Gaps"
+        ],
+        "verifiedAt": "2026-12-25T08:43:43.957Z"
+      }
+    },
+    {
+      "elementId": "data-al-figure-ranges",
+      "route": "/learn/asian-range-london-open/",
+      "type": "svg",
+      "selector": "figure[data-al-figure=\"ranges\"]",
+      "caption": "CBDR (14:00–20:00 ET), Asian Range (20:00–00:00 ET), and The Flout (14:00–00:00 ET composite) measure sequential pre-London consolidation. Lock one window and body/wick rule before backtesting.",
+      "domHash": "69c566d7ac1d57ef",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays three sequential pre-London consolidation windows: CBDR (14:00-20:00 ET), the Asian Range (20:00-00:00 ET with an alternate 02:00 ET convention), and The Flout composite (14:00-00:00 ET), along with the London Open Killzone (02:00-05:00 ET). It outlines their specific rules regarding body versus wick boundaries, pip dimensions, and when analysts should prioritize each window.",
+        "keyElements": [
+          "1. CBDR (14:00-20:00 ET) acting as the primary SD ruler for boxes under 40 pips, utilizing candle bodies to trim rollover wicks.",
+          "2. Asian Range (20:00-00:00 ET, alternative 02:00 ET) serving as the default London Open box where wicks mark the exact stop line for 20-30 pip pools.",
+          "3. The Flout (14:00-00:00 ET composite) acting as a fallback when CBDR is messy, requiring scaled-down SD multiples.",
+          "4. London Open Killzone timeline spanning 02:00-05:00 ET."
+        ],
+        "commonMistakes": [
+          "Failing to lock a single window and body/wick rule before backtesting.",
+          "Using oversized boxes (>40 pips) without adjusting expectations or scale.",
+          "Blindly trading breakouts instead of waiting for valid confirmation signals."
+        ],
+        "verifiedAt": "2026-12-25T08:43:47.514Z"
+      }
+    },
+    {
+      "elementId": "data-al-figure-scene",
+      "route": "/learn/asian-range-london-open/",
+      "type": "canvas",
+      "selector": "figure[data-al-figure=\"scene\"]",
+      "caption": "Synthetic 3D bar study: Indigo Asian consolidation cube precedes either an Amber sweep-and-reverse Judas Swing or Cyan breakout acceptance into projected SD target rings.",
+      "domHash": "2d377d6280ee39eb",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The interactive 3D motion study visualizes the Asian consolidation cube leading into either a Judas Swing or true breakout acceptance with standard deviation target rings.",
+        "keyElements": [
+          "Indigo Asian consolidation cube",
+          "Amber sweep-and-reverse Judas Swing",
+          "Cyan breakout acceptance",
+          "Projected SD target rings",
+          "Interactive control buttons including Bullish Judas Reversal, Bearish Judas Reversal, True Breakout Acceptance, Play/Pause, Step, and Reset"
+        ],
+        "commonMistakes": [
+          "Blindly fading a breakout without waiting for rejection",
+          "Failing to observe a lower-timeframe Market Structure Shift and displacement Fair Value Gap confirmation"
+        ],
+        "verifiedAt": "2026-12-25T08:43:59.290Z"
+      }
+    },
+    {
+      "elementId": "data-al-figure-judas-vs-breakout",
+      "route": "/learn/asian-range-london-open/",
+      "type": "svg",
+      "selector": "figure[data-al-figure=\"judas-vs-breakout\"]",
+      "caption": "Wait for the 5m Market Structure Shift before treating a boundary cross as a Judas Swing. Consecutive full-bodied closes holding outside the box signal true breakout acceptance.",
+      "domHash": "7efe032d8a6f11b9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The chart illustrates the difference between a valid Judas Sweep Reversal and a True Trend Breakout during the London Open. Panel A shows a 25-pip Asian Box where price sweeps below the lower boundary, rejects back inside, and forms a 5m Market Structure Shift (MSS) and Fair Value Gap (FVG) targeting the opposing side. Panel B shows a true breakout where consecutive full-bodied candles sustain closes outside an oversized or higher-timeframe Asian Box without any opposing MSS, signaling a trend rather than a Judas swing.",
+        "keyElements": [
+          "Panel A: Judas Sweep + 5m MSS Reversal with a 25-pip Asian Box, rejection back inside, and 5m MSS + FVG",
+          "Panel B: True Breakout (Do Not Fade) with an oversized box (>40p / HTF), no opposing MSS, and sustained closes above the edge",
+          "Caption instruction to wait for the 5m Market Structure Shift before treating a boundary cross as a Judas Swing"
+        ],
+        "commonMistakes": [
+          "Blindly fading a breakout or treating every boundary cross as a Judas Swing without waiting for a 5m Market Structure Shift",
+          "Failing to recognize true breakout acceptance when consecutive full-bodied candles hold outside the box"
+        ],
+        "verifiedAt": "2026-12-25T08:44:03.524Z"
+      }
+    },
+    {
+      "elementId": "data-al-figure-sd-ladder",
+      "route": "/learn/asian-range-london-open/",
+      "type": "svg",
+      "selector": "figure[data-al-figure=\"sd-ladder\"]",
+      "caption": "Each step stacks one exact copy of the fixed box height (H = High - Low). Unlike Gaussian statistical standard deviation (σ), every rung is linear range multiplication.",
+      "domHash": "d8909b1780b3cfc5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The chart shows the Linear Box-Multiple Projections (SD Ladder) for the Asian Range and London Open model. It demonstrates how fixed box heights (H = 25 pips) are stacked linearly as multiples above and below the base box edges to project profit targets.",
+        "keyElements": [
+          "Base Box (0%-100%) with a height H of 25 pips (0.0025) spanning from 1.0840 to 1.0865, and a midpoint of 1.08525.",
+          "Positive multiples stacked above the High, showing +1.0x Multiple at 1.0890 and +2.0x Multiple at 1.0915.",
+          "Negative multiples stacked below the Low, showing -1.0x Multiple at 1.0815.",
+          "Mathematical formula stating Projected = Edge +/- k x Height."
+        ],
+        "commonMistakes": [
+          "Treating the linear box multiples as Gaussian statistical standard deviation (sigma) rather than linear range multiplication.",
+          "Failing to use exact box height copies when projecting target rungs."
+        ],
+        "verifiedAt": "2026-12-25T08:44:09.068Z"
+      }
+    },
+    {
+      "elementId": "data-al-figure-sequence",
+      "route": "/learn/asian-range-london-open/",
+      "type": "svg",
+      "selector": "figure[data-al-figure=\"sequence\"]",
+      "caption": "Walk sequentially from fixed Asian Range measurement to London sweep, 5m MSS confirmation, and opposite-boundary targeting.",
+      "domHash": "d0cf6fb50571e388",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows Stage 1 of a 4-Stage Asia-to-London Execution Simulator, which focuses on freezing the Asian Range bounds (20:00-00:00 ET) and checking the 20-40 pip filter. It details EUR/USD trading between 1.0840 SSL and 1.0865 BSL with a 25-pip height, and pre-computing +1.0x and -1.0x targets before the London open.",
+        "keyElements": [
+          "4-Stage Asia-to-London Execution Simulator with Stage 1 selected",
+          "Stage 1: Freeze Asian High/Low window set to 20:00-00:00 ET",
+          "Lock 20:00-00:00 ET bounds and check 20-40 pip filter",
+          "EUR/USD trading between 1.0840 (SSL) and 1.0865 (BSL) with a 25-pip height",
+          "Pre-computed +1.0x at 1.0890 and -1.0x at 1.0815"
+        ],
+        "commonMistakes": [
+          "Failing to freeze the fixed Asian Range measurement before the London open",
+          "Ignoring the 20-40 pip filter check",
+          "Failing to pre-compute the target multiples prior to market sessions"
+        ],
+        "verifiedAt": "2026-12-25T08:44:31.691Z"
+      }
+    },
+    {
+      "elementId": "data-al-figure-calculator",
+      "route": "/learn/asian-range-london-open/",
+      "type": "svg",
+      "selector": "figure[data-al-figure=\"calculator\"]",
+      "caption": "Linear box-multiple math (Edge ± k × Height) for educational geometry practice. Keep High strictly above Low and declare body vs. wick rules before testing.",
+      "domHash": "dbf476aaed2968c4",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The screenshot shows the Asian Range / CBDR Pip-Filter & Range-Multiple Calculator tool on a trading education page, displaying inputs for EUR/USD Optimal 25p with a Range High of 1.0865, a Range Low of 1.0840, a Box Height of 25 pips, a 50% Midpoint of 1.08525, and upper/lower standard deviation multipliers anchored by outer wicks.",
+        "keyElements": [
+          "Range High: 1.0865",
+          "Range Low: 1.0840",
+          "Box Height: 25 pips (0.0025)",
+          "50% Midpoint: 1.08525",
+          "Upper Multiples (+1.0x / +2.0x): 1.089 / 1.0915",
+          "Lower Multiples (-1.0x / -2.0x): 1.0815 / 1.079",
+          "Volatility Filter Status: Optimal Sweet Spot (20-30 pips)",
+          "Boundary Basis: Outer Wicks (Stop Extremes)"
+        ],
+        "commonMistakes": [
+          "Failing to declare body versus wick rules before testing",
+          "Placing the Range Low above or equal to the Range High",
+          "Using oversized boxes (>40 pips) without adjusting expectations for Judas swing failures"
+        ],
+        "verifiedAt": "2026-12-25T08:44:36.968Z"
+      }
+    },
+    {
+      "elementId": "data-al-figure-checklist",
+      "route": "/learn/asian-range-london-open/",
+      "type": "svg",
+      "selector": "figure[data-al-figure=\"checklist\"]",
+      "domHash": "91934470795ea77a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a 3 London Open Failure Modes & 6-Gate Verification Checklist from a trading education module. It breaks down common failure triggers like oversized ranges, true HTF breakout acceptance, and high-impact news overrides, alongside a 6-gate checklist for pre-London open verification.",
+        "keyElements": [
+          "1. Oversized Range (>40 Pips)",
+          "2. True HTF Breakout Acceptance",
+          "3. High-Impact News Override",
+          "6-Gate Pre-London Open Verification checklist items"
+        ],
+        "commonMistakes": [
+          "Fading oversized ranges where overnight volatility has burned daily ADR",
+          "Fading true HTF breakout acceptances where consecutive 5m body closes hold outside the boundary",
+          "Ignoring high-impact news overrides like scheduled UK/Eurozone CPI, GDP, or rate releases"
+        ],
+        "verifiedAt": "2026-12-25T08:44:45.928Z"
+      }
+    }
+  ]
+}

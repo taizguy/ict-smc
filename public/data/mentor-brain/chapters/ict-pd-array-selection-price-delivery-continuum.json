@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-33-ict-pd-array-selection-price-delivery-continuum",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/ict-pd-array-selection-price-delivery-continuum/",
+  "title": "Premium and Discount: The PD Array Matrix",
+  "contentHash": "dd60491f568be37f0828c40bfffce836ecfd5ac42319af610d2bb9f9640890e0",
+  "learnedAt": "2026-12-25T07:38:07.123Z",
+  "rawTextLength": 36907,
+  "headings": [
+    "Premium and Discount: The PD Array Matrix",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. Why Traders Buy Expensive Tops & Sell Cheap Bottoms (Beginner Comic)",
+    "2. Quick Answer: What Are Premium, Discount & The PD Array Matrix?",
+    "3. Anatomy of a Dealing Range: Equilibrium (50%) & Quadrant Math (3D Cinema)",
+    "4. How to Anchor a Dealing Range Properly (Without Hindsight Bias)",
+    "5. Interactive Dealing Range & Quadrant Matrix Calculator",
+    "6. Lookback Horizons: 20-Day Core Ranges vs. 40-Day & 60-Day Extensions",
+    "7. The Complete PD Array Inventory Ranked From External to Internal",
+    "Order Block (Opening & Mean Threshold)",
+    "8. The Premium PD Array Matrix Stack (Selling Above 50% Equilibrium)",
+    "9. The Discount PD Array Matrix Stack (Buying Below 50% Equilibrium)",
+    "10. Classic Wick FVG vs. Suspension Body-Gap vs. IFVG vs. Reclaimed Blocks",
+    "11. Refining Any PD Array: 50% Consequent Encroachment (CE) vs. Mean Threshold (MT)",
+    "12. Order Blocks, Breakers, Mitigation & Rejection Blocks Compared Side by Side",
+    "13. Time-Based PD Arrays: NWOG, NDOG, Midnight Open & RTH Opening Gaps",
+    "14. The Price Delivery Continuum: How Internal & External Liquidity Cycle",
+    "15. Low-Resistance Liquidity Runs (LRLR) vs. High-Resistance Liquidity Runs (HRLR)",
+    "16. Qualifying Setup Triggers: Confluence Stacking & Entry Gates",
+    "17. Multi-Timeframe Nesting: How a 15M Premium Fits Inside a Daily Discount",
+    "18. Intermediate-Term Highs/Lows & Structural Confirmation Delay",
+    "19. Worked Bullish Blueprint: Synthetic NQ Futures Discount Ladder",
+    "20. Worked Bearish Blueprint: Synthetic EUR/USD Premium Cascade",
+    "21. Six Common Premium, Discount & PD Array Matrix Mistakes to Eliminate",
+    "22. Interactive Pre-Execution PD Array Qualification Checklist",
+    "23. Comprehensive Premium, Discount & PD Array Glossary (24 Terms)",
+    "24. Preserved Study Reference, Baseline Audits & Institutional Sources",
+    "Sources & Institutional References",
+    "25. Frequently Asked Questions About Premium, Discount & The PD Array Matrix",
+    "What does Premium and Discount mean in SMC trading?+",
+    "What does PD stand for in PD Array Matrix?+",
+    "What is the exact 50% Equilibrium formula?+",
+    "Does Premium mean an asset is fundamentally overvalued?+",
+    "What is the difference between Internal Range Liquidity (IRL) and External Range Liquidity (ERL)?+",
+    "What is the PD Array Matrix hierarchy order from strongest location upward or downward?+",
+    "How does Consequent Encroachment (CE) differ from Mean Threshold (MT)?+",
+    "What makes a Suspension Block different from a classic Fair Value Gap?+",
+    "How can price be in Premium on a 15-minute chart while sitting in Daily Discount?+",
+    "Should you trade a Premium or Discount PD array with blind limit orders?+",
+    "Why should you use 20 completed trading days instead of 20 calendar days?+",
+    "What invalidates a Premium or Discount PD Array Matrix setup?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "premium-and-discount",
+      "term": "Premium and Discount",
+      "summary": "In Smart Money Concepts (SMC), Premium and Discount describe relative location inside a completed high-to-low price swing-never fundamental fair value of an asset. Equilibrium sits at the exact 50% midpoint: prices above 50% belong to the Premium half (studied for sells), while prices below 50% belong to the Discount half (studied for buys).",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-pd-array-selection-price-delivery-continuum/",
+          "quote": "Premium and Discount in SMC divide a completed trading range at its 50% Equilibrium midpoint. Prices above 50% sit in Premium (favored for sells), while prices below 50% sit in Discount (favored for buys).",
+          "capturedAt": "2026-12-25T07:38:07.123Z"
+        },
+        {
+          "url": "/learn/ict-pd-array-selection-price-delivery-continuum/",
+          "quote": "In Smart Money Concepts (SMC), Premium and Discount describe relative location inside a completed high-to-low price swing-never fundamental fair value of an asset. Equilibrium sits at the exact 50% midpoint: prices above 50% belong to the Premium half (studied for sells), while prices below 50% belong to the Discount half (studied for buys).",
+          "capturedAt": "2026-12-25T07:38:07.123Z"
+        }
+      ]
+    },
+    {
+      "id": "pd-array-matrix",
+      "term": "PD Array Matrix",
+      "summary": "The PD Array Matrix (Premium/Discount Array Matrix) takes that two-shelf map one step further by organizing specific price-action references-such as Order Blocks, Fair Value Gaps, Breaker Blocks, Mitigation Blocks, Rejection Blocks, and Liquidity Pools-into an ordered hierarchy inside whichever half aligns with the higher-timeframe Draw on Liquidity.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-pd-array-selection-price-delivery-continuum/",
+          "quote": "The PD Array Matrix (Premium/Discount Array Matrix) takes that two-shelf map one step further by organizing specific price-action references-such as Order Blocks, Fair Value Gaps, Breaker Blocks, Mitigation Blocks, Rejection Blocks, and Liquidity Pools-into an ordered hierarchy inside whichever half aligns with the higher-timeframe Draw on Liquidity.",
+          "capturedAt": "2026-12-25T07:38:07.123Z"
+        }
+      ]
+    },
+    {
+      "id": "consequent-encroachment",
+      "term": "Consequent Encroachment (CE)",
+      "summary": "Consequent Encroachment is the exact 50% arithmetic midpoint of a Fair Value Gap, Volume Imbalance, wick, or opening gap.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-pd-array-selection-price-delivery-continuum/",
+          "quote": "Consequent Encroachment (CE) The exact 50% arithmetic midpoint of a Fair Value Gap, Volume Imbalance, wick, or opening gap.",
+          "capturedAt": "2026-12-25T07:38:07.123Z"
+        }
+      ]
+    },
+    {
+      "id": "mean-threshold",
+      "term": "Mean Threshold (MT)",
+      "summary": "Mean Threshold is the exact 50% midpoint of an Order Block or Breaker candle body run: (Body_Open + Body_Close) ÷ 2.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-pd-array-selection-price-delivery-continuum/",
+          "quote": "Mean Threshold (MT) The exact 50% midpoint of an Order Block or Breaker candle body run: (Body_Open + Body_Close) ÷ 2.",
+          "capturedAt": "2026-12-25T07:38:07.123Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-pd-array-figure-pd-comic-intro",
+      "route": "/learn/ict-pd-array-selection-price-delivery-continuum/",
+      "type": "svg",
+      "selector": "figure[data-pd-array-figure=\"pd-comic-intro\"]",
+      "caption": "Original auction comic showing why location inside a declared range separates disciplined entries from emotional Premium chasing.",
+      "domHash": "cf955f9b85682b76",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An auction comic comparing an impulse premium buyer with a patient PD Matrix planner inside a declared trading range.",
+        "keyElements": [
+          "Impulse Chaser buying at 90% Premium in the Q4 zone ($1,300-$1,400) with green candles at $1,360",
+          "50% Equilibrium line marked at $1,200",
+          "PD Matrix Planner waiting for Discount zones and targeting the $1,400 high",
+          "Discount OB + FVG zone marked between $1,100 and $1,140",
+          "Four-step interactive buttons: Impulse Rally, 50% Eq Check, Discount Return, and Target Reached"
+        ],
+        "commonMistakes": [
+          "Chasing green candles deep above Equilibrium in Q4 Premium",
+          "Buying wholesale tops in Premium with tight upside room",
+          "Failing to wait for a return to Discount shelves before entering trades"
+        ],
+        "verifiedAt": "2026-12-25T08:37:44.853Z"
+      }
+    },
+    {
+      "elementId": "data-pd-array-figure-pd-matrix-3d-cinema",
+      "route": "/learn/ict-pd-array-selection-price-delivery-continuum/",
+      "type": "interactive",
+      "selector": "figure[data-pd-array-figure=\"pd-matrix-3d-cinema\"]",
+      "caption": "Bar 9/9 (10:00): Delivers 20,600 BSL Terminus · Original synthetic study candles (Close: 20612) — not live quotes.",
+      "domHash": "858312843bc7f103",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The image shows the Interactive 3D PD Matrix Cinema motion study set to the Bullish Discount Ladder scenario, displaying synthetic study candles from 08:00 to 10:00 within a price range defined by a 0% Low at 20200, 50% Equilibrium at 20400, and a 100% High at 20600.",
+        "keyElements": [
+          "Premium zone (>50%): 20400-20600",
+          "50% Equilibrium: 20400",
+          "Discount zone (<50%): 20200-20400",
+          "Active Array (Discount OB + Fvg): 20260-20305",
+          "Bar 9/9 (10:00) delivering 20600 BSL Terminus with a Close of 20612"
+        ],
+        "commonMistakes": [
+          "Treating synthetic study candles as live quotes",
+          "Switching range anchors mid-move to create hindsight illusions"
+        ],
+        "verifiedAt": "2026-12-25T08:37:51.752Z"
+      }
+    },
+    {
+      "elementId": "data-pd-array-figure-pd-dealing-range-calculator",
+      "route": "/learn/ict-pd-array-selection-price-delivery-continuum/",
+      "type": "svg",
+      "selector": "figure[data-pd-array-figure=\"pd-dealing-range-calculator\"]",
+      "caption": "Live Verdict: 132.00 sits at 80% (Q4 Upper Premium) · Bullish OTE Band: 108.40–115.20 · Bearish OTE Band: 124.80–131.60.",
+      "domHash": "67fdfbf3277c13ca",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The screenshot shows the Interactive Dealing Range & Quadrant Ledger interface calculating a test price of 132.00 inside a declared 100-140 dealing range. It marks the current price at 80% within the Q4 Upper Premium zone, displaying the 50% Equilibrium at 120.00 alongside the Bullish and Bearish OTE bands.",
+        "keyElements": [
+          "Interactive Dealing Range & Quadrant Ledger UI",
+          "Range Low (0%): 100",
+          "Range High (100%): 140",
+          "Test Price: 132",
+          "Equilibrium (50%): 120.00",
+          "Q1 (0-25%) Deep Discount and Q2 (25-50%) Upper Discount zones",
+          "Q3 (50-75%) Lower Premium and Q4 (75-100%) Upper Premium zones",
+          "Live Verdict indicating 132.00 at 80% (Q4 Upper Premium) with Bullish and Bearish OTE Bands"
+        ],
+        "commonMistakes": [
+          "Switching anchors or dealing range limits mid-move to create hindsight illusions",
+          "Treating zones as Premium or Discount without naming both the Swing Low and Swing High anchors",
+          "Assuming location alone triggers a trade without an opposing Draw on Liquidity or confirmation"
+        ],
+        "verifiedAt": "2026-12-25T08:37:57.298Z"
+      }
+    },
+    {
+      "elementId": "data-pd-array-figure-pd-hierarchy-stack",
+      "route": "/learn/ict-pd-array-selection-price-delivery-continuum/",
+      "type": "svg",
+      "selector": "figure[data-pd-array-figure=\"pd-hierarchy-stack\"]",
+      "caption": "Order Block (Opening & Mean Threshold)",
+      "domHash": "f41bd963661689cf",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Interactive 9-Array PD Matrix Hierarchy Explorer for the Discount Stack (<50%), highlighting element number 7, the Order Block (Opening & Mean Threshold), along with its active shelf role, precision anchor, and structural rule.",
+        "keyElements": [
+          "Interactive 9-Array PD Matrix Hierarchy Explorer",
+          "Discount Stack (Buys <50%) selected",
+          "Order Block (Opening & Mean Threshold) selected at index 7",
+          "Active Shelf Role: Consecutive down-close run before energetic bullish departure",
+          "Precision Anchor: Opening price of the run (conservative) or 50% Mean Threshold (body midpoint)",
+          "Structural Rule: Candle bodies must break delivery cleanly; closing beyond the extreme invalidates it"
+        ],
+        "commonMistakes": [
+          "Treating every rectangle equally instead of using an ordered hierarchy",
+          "Failing to wait for a structural rule validation or closing beyond the extreme"
+        ],
+        "verifiedAt": "2026-12-25T08:37:59.626Z"
+      }
+    },
+    {
+      "elementId": "data-pd-array-figure-pd-gap-variants-dissection",
+      "route": "/learn/ict-pd-array-selection-price-delivery-continuum/",
+      "type": "svg",
+      "selector": "figure[data-pd-array-figure=\"pd-gap-variants-dissection\"]",
+      "caption": "Suspension Block Body-Gaps (100–102 & 106–108): Previous close = 100, central candle body = 102–106, next open = 108 while wicks overlap! Keep 100–102 and 106–108 separate—never relabel as a 100–108 wick FVG.",
+      "domHash": "607b6b7b3924ef43",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a Suspension Block Body-Gaps anatomy chart illustrating two distinct body gaps (100-102 and 106-108) while wicks overlap between candles.",
+        "keyElements": [
+          "Previous close at 100",
+          "Central candle body at 102-106",
+          "Next open at 108",
+          "Lower Body Gap spanning 100-102",
+          "Upper Body Gap spanning 106-108",
+          "Overlapping wicks"
+        ],
+        "commonMistakes": [
+          "Relabeling the separate body gaps as a single 100-108 wick Fair Value Gap"
+        ],
+        "verifiedAt": "2026-12-25T08:38:03.357Z"
+      }
+    },
+    {
+      "elementId": "data-pd-array-figure-pd-continuum-flow",
+      "route": "/learn/ict-pd-array-selection-price-delivery-continuum/",
+      "type": "interactive",
+      "selector": "figure[data-pd-array-figure=\"pd-continuum-flow\"]",
+      "caption": "3. Pull back into Discount IRL (FVG/OB) below 50% Equilibrium",
+      "domHash": "9aa9e8f4d1b11034",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The diagram displays an animated Price Delivery Continuum illustrating the cycle between Internal Range Liquidity and External Range Liquidity across a dealing range divided by a 50% equilibrium line, showing a pull back into a Discount IRL below the equilibrium.",
+        "keyElements": [
+          "ERL HIGH (BSL Target Terminus)",
+          "50% Equilibrium",
+          "ERL LOW (SSL Purge Boundary)",
+          "Discount IRL (FVG/Order Block)"
+        ],
+        "commonMistakes": [
+          "Switching anchors mid-move to create hindsight illusions",
+          "Treating every rectangle in the PD Array Matrix equally",
+          "Assuming location alone triggers a trade without confluence"
+        ],
+        "verifiedAt": "2026-12-25T08:38:11.536Z"
+      }
+    },
+    {
+      "elementId": "data-pd-array-figure-pd-confluence-grader",
+      "route": "/learn/ict-pd-array-selection-price-delivery-continuum/",
+      "type": "svg",
+      "selector": "figure[data-pd-array-figure=\"pd-confluence-grader\"]",
+      "caption": "Toggle individual structural gates to see why unconfirmed locations or shifting anchors fail setup qualification.",
+      "domHash": "496e91a698e25730",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Interactive 6-Gate PD Array Qualification Lab, listing structural gates used to determine a qualified PD Array Matrix setup and demonstrating why unconfirmed locations or shifting anchors fail setup qualification.",
+        "keyElements": [
+          "Completed Dealing Range Anchors Frozen Upfront",
+          "Aligned Range Half (Buy <50% Discount / Sell >50% Premium)",
+          "Clear Opposing External Draw on Liquidity (BSL/SSL)",
+          "Unmitigated PD Array With Defined CE or MT Anchor",
+          "Active London or New York Session (America/New_York)",
+          "Confirmed Lower-Timeframe MSS / CISD Trigger",
+          "Qualified PD Array Matrix Setup (6/6 Gates)"
+        ],
+        "commonMistakes": [
+          "Using unconfirmed locations",
+          "Shifting anchors mid-move"
+        ],
+        "verifiedAt": "2026-12-25T08:38:18.707Z"
+      }
+    },
+    {
+      "elementId": "data-pd-array-figure-pd-mtf-nesting",
+      "route": "/learn/ict-pd-array-selection-price-delivery-continuum/",
+      "type": "svg",
+      "selector": "figure[data-pd-array-figure=\"pd-mtf-nesting\"]",
+      "caption": "The exact same price (20,180) reads as Discount on Weekly/4H charts yet Premium inside a tiny 15M swing—wait for 15M Discount inside 4H Discount.",
+      "domHash": "0d3f948bb95226db",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows an interactive multi-timeframe fractal nesting map demonstrating how the exact same price of 20,180 reads differently depending on the timeframe range. It appears as Deep Discount on the Weekly/20-Day chart, Upper Discount on the Daily/4H chart, but Local Premium on the 15M/5M execution leg.",
+        "keyElements": [
+          "Weekly / 20-Day HTF box showing a range of 19,800 to 20,800 and price 20,180 as Deep Discount (38%)",
+          "Daily / 4H Intermediate box showing a range of 20,000 to 20,400 and price 20,180 as Upper Discount (45%)",
+          "15M / 5M Execution Leg box showing a range of 20,100 to 20,210 and price 20,180 as 15M Local Premium (72.7%)",
+          "Instruction text to wait for price to dip into 15M Discount inside the 4H Discount OB to align all three clocks"
+        ],
+        "commonMistakes": [
+          "Treating a single price point as universally Premium or Discount without referencing its specific timeframe dealing range",
+          "Entering a trade on a lower-timeframe local Premium zone without aligning with higher-timeframe Discount contexts"
+        ],
+        "verifiedAt": "2026-12-25T08:38:32.952Z"
+      }
+    },
+    {
+      "elementId": "data-pd-array-figure-pd-mistakes-comic",
+      "route": "/learn/ict-pd-array-selection-price-delivery-continuum/",
+      "type": "svg",
+      "selector": "figure[data-pd-array-figure=\"pd-mistakes-comic\"]",
+      "caption": "Click any tab above to compare common Premium/Discount errors against clean matrix discipline.",
+      "domHash": "50e70096e0e4be8f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An educational figure illustrating common trading mistakes versus clean matrix discipline, specifically highlighting the error of buying a 1M FVG at 80% Premium versus respecting the 50% Equilibrium ceiling.",
+        "keyElements": [
+          "Stick-Figure Mistakes Gallery with four tabs: 80% Premium Long, Anchor Shifting, Counter-HTF Short, and Blind Touch Fill",
+          "Trap panel showing a red stick figure with the thought bubble 'It is a 1M FVG! Who cares about Eq?' under the title 'Trap: Buying Clean 1M FVG at 80% Premium'",
+          "Fix panel showing a green stick figure with the thought bubble 'Too close to Range High. Wait for Discount.' under the title 'Fix: Respect 50% Equilibrium Ceiling'"
+        ],
+        "commonMistakes": [
+          "Buying a clean 1M FVG while price is at 80% Premium",
+          "Ignoring the 50% Equilibrium ceiling and buying too close to the Range High instead of waiting for Discount"
+        ],
+        "verifiedAt": "2026-12-25T08:38:39.703Z"
+      }
+    }
+  ]
+}

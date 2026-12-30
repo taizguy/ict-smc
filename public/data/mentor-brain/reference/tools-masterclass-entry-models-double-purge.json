@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-entry-models-double-purge",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/entry-models/double-purge/",
+  "title": "ICT double purge: two-sided liquidity sweep sequence",
+  "contentHash": "58a1c46203c55de1c8ffbe4ba97acd3e39594af995ab1b11a6b8917aec9a3334",
+  "learnedAt": "2026-12-25T07:59:10.239Z",
+  "rawTextLength": 4368,
+  "headings": [
+    "ICT double purge: two-sided liquidity sweep sequence",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Recognize the Setup",
+    "Let Sweep 1 Occur",
+    "Anticipate Sweep 2",
+    "Execute Post-Sweep 2",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Why can a liquidity sweep be followed by another sweep instead of a reversal?",
+    "What does The ICT Double Purge Masterclass study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "ict-double-purge",
+      "term": "ICT Double Purge",
+      "summary": "A two-sided liquidity sweep sequence where the algorithm sweeps one side of a consolidation range first and then aggressively runs to sweep the opposite side before committing to the true trend.",
+      "rules": [
+        "Risk 0.75% on the confirmed Sweep 2 reversal.",
+        "Stop loss positioned just beyond the Sweep 2 extreme wick."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/entry-models/double-purge/",
+          "heading": "The core idea",
+          "quote": "When institutional order matching requires massive volume, the algorithm executes a Double Purge: first sweeping one side of the range (Sweep 1), then aggressively running to sweep the opposite side (Sweep 2), before committing to the true multi-hour macro trend.",
+          "capturedAt": "2026-12-25T07:59:10.239Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-entry-models-double-purge-vis-1",
+      "route": "/tools/masterclass/entry-models/double-purge/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "A price path crosses both the upper and lower edges of a range before its later response. Illustrative reference geometry, not a historical chart or trade signal.",
+      "domHash": "ba7e3e93aaebe037",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "A price path crosses both the upper and lower edges of a range before its later response. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT double purge: two-sided liquidity sweep sequence\". A price path crosses both the upper and lower edges of a range before its later response. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Both edges crossed",
+          "Then inspect response"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:47:15.173Z"
+      }
+    }
+  ]
+}

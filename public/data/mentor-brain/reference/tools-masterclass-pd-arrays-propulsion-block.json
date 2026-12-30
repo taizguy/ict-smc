@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-pd-arrays-propulsion-block",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/pd-arrays/propulsion-block/",
+  "title": "ICT propulsion block: order block retest and continuation",
+  "contentHash": "d649d8a7a3db3e1ba18a6e47599b872a20e2aeec973e4287ab16e0d188d96132",
+  "learnedAt": "2026-12-25T07:57:51.725Z",
+  "rawTextLength": 4274,
+  "headings": [
+    "ICT propulsion block: order block retest and continuation",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Initial Order Block",
+    "Retest Candle",
+    "Propulsion Ignition",
+    "Precision Entry",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "What makes a propulsion block different from the original order block?",
+    "What does ICT Propulsion Block Masterclass study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "propulsion-block",
+      "term": "Propulsion Block",
+      "summary": "A Propulsion Block occurs when an existing Order Block displaces price, and a subsequent candle pulls back into that Order Block, respects its 50% Mean Threshold, and violently drives price forward. The candle that retested the OB becomes the Propulsion Block.",
+      "rules": [
+        "Must retrace into a pre-existing Order Block",
+        "Must respect its 50% Mean Threshold",
+        "Must violently propel price",
+        "If price body closes below the 50% Mean Threshold of the Propulsion Block itself, the setup is dead"
+      ],
+      "prerequisites": [
+        "Initial Order Block"
+      ],
+      "citations": [
+        {
+          "url": "/tools/masterclass/pd-arrays/propulsion-block/",
+          "heading": "The core idea",
+          "quote": "A Propulsion Block occurs when an existing Order Block displaces price, and a subsequent candle pulls back into that Order Block, respects its 50% Mean Threshold, and violently drives price forward. The candle that retested the OB becomes the Propulsion Block and must not be breached.",
+          "capturedAt": "2026-12-25T07:57:51.725Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-pd-arrays-propulsion-block-vis-1",
+      "route": "/tools/masterclass/pd-arrays/propulsion-block/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "Two sequential order blocks showing the second block tapping into the first, respecting the 50% dashed Mean Threshold line and rocketing higher.",
+      "domHash": "7b4ecce9b003a3e1",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Two sequential order blocks showing the second block tapping into the first, respecting the 50% dashed Mean Threshold line and rocketing higher. on \"ICT propulsion block: order block retest and continuation\". Two sequential order blocks showing the second block tapping into the first, respecting the 50% dashed Mean Threshold line and rocketing higher. Includes interactive step/playback controls.",
+        "keyElements": [
+          "ORIGINAL ORDER BLOCK",
+          "50% MEAN THRESHOLD (MT)",
+          "Touches MT (Body Respects)",
+          "⚡ PROPULSION BLOCK (PB)",
+          "VIOLENT PROPULSION EXPANSION ↑"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:20:48.063Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-34-optimal-trade-entry-ote",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/optimal-trade-entry-ote/",
+  "title": "Optimal Trade Entry (OTE): Fib Zones Inside a Range",
+  "contentHash": "6f549557d101dbe6c2bb4f676f0cdfeca3e4a508595f0559ec35183e319e8b66",
+  "learnedAt": "2026-12-25T07:38:26.110Z",
+  "rawTextLength": 35138,
+  "headings": [
+    "Optimal Trade Entry (OTE): Fib Zones Inside a Range",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. The Retail Chaser vs. The Patient OTE Planner",
+    "2. What Is Optimal Trade Entry (OTE)?",
+    "3. Exact OTE Fibonacci Levels & Platform Template Setup",
+    "4. How to Draw OTE Correctly: 1.0 to 0.0 & Trailing Re-Anchoring",
+    "5. Equilibrium (0.50), Premium, and Discount Logic",
+    "6. Anatomy of the 0.705 Sweet Spot (0.618 vs. 0.62 & 0.786 vs. 0.79)",
+    "7. Impulse Qualification: Liquidity Sweep, Displacement & Dealing Ranges",
+    "8. Wick-to-Wick vs. Body-to-Body Anchor Conventions",
+    "9. High-Probability Confluence: FVG CE, Order Blocks & Unicorn Breakers",
+    "10. Three OTE Entry Triggers: Limit vs. LTF MSS vs. Inverse FVG",
+    "11. Time, Killzones & Macroeconomic Liquidity Windows",
+    "12. Worked Bullish Blueprint: Synthetic NQ (20,400 -> 20,500)",
+    "13. Worked Bearish Blueprint: Synthetic EUR/USD (1.0900 -> 1.0800)",
+    "14. Symmetrical Profit Extensions (-0.27 to -1.618) & Opposing Liquidity",
+    "15. Trade Management: Partial Scaling & Break-Even Timing",
+    "16. Stop Placement, 0.79 / 0.886 Sweeps & Objective 1.0 Invalidation",
+    "17. Leg 1 & Leg 2 Expansion vs. Late-Trend Exhaustion",
+    "18. Multi-Timeframe Nested OTE (HTF Narrative -> MTF Zone -> LTF Entry)",
+    "19. Asset-Specific Nuances (NQ/ES, FX, Gold) & No-Trade Conditions",
+    "20. Comparison: OTE vs. Standard 0.618 Fib vs. Bare Limit Orders",
+    "21. Six Common OTE Mistakes (And How to Fix Them)",
+    "22. Interactive OTE Pre-Execution Checklist",
+    "23. Practice Workflow: OTE Calculator, Simulator & Replay Journal",
+    "24. Complete OTE Glossary (24 Essential Terms)",
+    "25. Analytical Scope, Reference Standards & FAQs",
+    "Sources & Institutional References",
+    "What are the exact Optimal Trade Entry (OTE) Fibonacci levels?+",
+    "Why is 0.705 called the OTE sweet spot?+",
+    "Should I draw OTE from 1.0 to 0.0 or from 0.0 to 1.0?+",
+    "What is the difference between 0.618 and 0.62 in OTE?+",
+    "When do you move or re-anchor the 0.0 point of an OTE Fib?+",
+    "Can I trade OTE using bare Fibonacci lines without an FVG or Order Block?+",
+    "Is a limit order at 0.705 better than waiting for a lower-timeframe MSS?+",
+    "Where should the stop loss go on an Optimal Trade Entry setup?+",
+    "When should I move my OTE stop loss to break-even?+",
+    "What do -0.27, -0.62, -1.0, -1.272, and -1.618 mean on the OTE tool?+",
+    "Should OTE anchors attach to candle wicks or candle bodies?+",
+    "What invalidates an Optimal Trade Entry setup completely?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "optimal-trade-entry",
+      "term": "Optimal Trade Entry (OTE)",
+      "summary": "Optimal Trade Entry (OTE) is the 0.62 to 0.79 Fibonacci retracement pocket centered on the 0.705 sweet spot inside a confirmed displacement swing.",
+      "rules": [
+        "Buy setups require OTE inside Discount (< 50% equilibrium)",
+        "Sell setups require OTE inside Premium (> 50% equilibrium)",
+        "Never place blind limit orders on bare Fibonacci lines"
+      ],
+      "prerequisites": [
+        "Confirmed displacement swing"
+      ],
+      "citations": [
+        {
+          "url": "/learn/optimal-trade-entry-ote/",
+          "quote": "Optimal Trade Entry (OTE) is the 0.62 to 0.79 Fibonacci retracement pocket-centered on the 0.705 sweet spot-inside a confirmed displacement swing.",
+          "capturedAt": "2026-12-25T07:38:26.110Z"
+        }
+      ]
+    },
+    {
+      "id": "sweet-spot-705",
+      "term": "0.705 Sweet Spot",
+      "summary": "The exact arithmetic midpoint between 0.62 and 0.79 inside deep discount or premium.",
+      "rules": [
+        "Calculated as (0.62 + 0.79) ÷ 2 = 0.705"
+      ],
+      "prerequisites": [
+        "0.62 and 0.79 Fibonacci levels"
+      ],
+      "citations": [
+        {
+          "url": "/learn/optimal-trade-entry-ote/",
+          "quote": "0.705 OTE Sweet Spot Exact arithmetic midpoint of 0.62 and 0.79 inside deep discount/premium 20,429.50",
+          "capturedAt": "2026-12-25T07:38:26.110Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-ote-figure-ote-comic-intro",
+      "route": "/learn/optimal-trade-entry-ote/",
+      "type": "svg",
+      "selector": "figure[data-ote-figure=\"ote-comic-intro\"]",
+      "caption": "Retail Chaser: buys 20,500 top (0.0) -> huge risk, tight drawdown panic.",
+      "domHash": "bc9898427b5c9f62",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates a comparison between a retail chaser buying impulsively at the top and a patient OTE planner waiting for the 0.705 sweet spot retracement.",
+        "keyElements": [
+          "Impulse breakout ranging from 20,400 to 20,500",
+          "Retail Chaser side showing a buy decision at the 0.0 top with 105 points risk yielding 0.26R",
+          "Patient OTE Planner side showing a 0.62 to 0.79 OTE zone waiting for 2.83R yield"
+        ],
+        "commonMistakes": [
+          "Buying at the 0.0 top due to FOMO leading to huge risk and tight drawdown panic",
+          "Placing trades without waiting for proper retracement into the discount OTE pocket"
+        ],
+        "verifiedAt": "2026-12-25T08:38:54.979Z"
+      }
+    },
+    {
+      "elementId": "data-ote-figure-ote-anatomy-animated",
+      "route": "/learn/optimal-trade-entry-ote/",
+      "type": "canvas",
+      "selector": "figure[data-ote-figure=\"ote-anatomy-animated\"]",
+      "domHash": "b55a87b3568ddf43",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display the 3D OTE Range Lifecycle & Outcome Branches animation showing NQ / M5 synthetic market data during the NY session, illustrating price action moving from an origin low at 20,400 up to an extreme high at 20,500, with specific markers for the 0.50 equilibrium line, the 0.705 OTE sweet spot, and an FVG zone.",
+        "keyElements": [
+          "1.0 Origin at 20,400",
+          "0.0 Extreme at 20,500",
+          "0.50 Equilibrium at 20,450",
+          "0.705 OTE Sweet Spot at 20,429.5",
+          "Fair Value Gap (FVG) confluence zone",
+          "NY Session timeline progressing from 09:45 NY to 09:55 NY"
+        ],
+        "commonMistakes": [
+          "Placing blind limit orders on bare Fibonacci lines without structural confluence",
+          "Plotting 0.0 at the start of the impulse and 1.0 at the peak, inverting the grid",
+          "Entering trades above the 0.50 equilibrium line for bullish setups"
+        ],
+        "verifiedAt": "2026-12-25T08:38:59.838Z"
+      }
+    },
+    {
+      "elementId": "data-ote-figure-ote-calculator-sandbox",
+      "route": "/learn/optimal-trade-entry-ote/",
+      "type": "svg",
+      "selector": "figure[data-ote-figure=\"ote-calculator-sandbox\"]",
+      "domHash": "1d2a31c10bf1c97c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The interactive OTE range and polarity calculator screenshot displays a bullish discount setup on Nasdaq futures ranging from 20,400.00 to 20,500.00, highlighting the 0.705 sweet spot retracement depth at 20,429.50 alongside key price levels such as the 0.50 equilibrium and 1.0 origin with a 5% buffer stop.",
+        "keyElements": [
+          "Bullish Discount selector for NQ 20,400 to 20,500",
+          "Retracement depth slider set to 0.705",
+          "Horizontal price grid showing 0.00 Extreme (20,500.00)",
+          "0.50 Equilibrium (20,450.00)",
+          "0.705 OTE Sweet Spot (20,429.50)",
+          "1.00 Origin (20,400.00) with a 5% Buffer Stop (20,395.00)",
+          "Calculated price readout, zone reading, and reward-to-risk metrics (2.83R / 3.84R)"
+        ],
+        "commonMistakes": [
+          "Placing blind limit orders on bare Fibonacci lines without overlapping confluence",
+          "Plotting 0.0 at the start of the impulse and 1.0 at the peak, flipping the grid upside down",
+          "Entering trades above 0.50 equilibrium on bullish setups instead of waiting for discount OTE"
+        ],
+        "verifiedAt": "2026-12-25T08:39:07.963Z"
+      }
+    },
+    {
+      "elementId": "data-ote-figure-ote-anchor-comparison",
+      "route": "/learn/optimal-trade-entry-ote/",
+      "type": "svg",
+      "selector": "figure[data-ote-figure=\"ote-anchor-comparison\"]",
+      "caption": "Wick-to-wick snaps 1.0 and 0.0 to extreme highs/lows—protecting exact sweep invalidation at 20,400.00.",
+      "domHash": "21e6fbc42bf89472",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The chart illustrates the Wick-to-Wick anchor method for Optimal Trade Entry (OTE), mapping the 1.0 level at the extreme swing low of 20,400.00 and the 0.0 level at the extreme swing high of 20,500.00, with the 0.62-0.79 OTE zone positioned between 20,438 and 20,421.",
+        "keyElements": [
+          "Valid Displacement (Wick-to-Wick) tab selected",
+          "0.0 Wick High at 20,500.00",
+          "1.0 Wick Low at 20,400.00",
+          "0.62-0.79 OTE zone spanning 20,438 to 20,421",
+          "Three ascending bullish candles showing impulse momentum"
+        ],
+        "commonMistakes": [
+          "Switching mid-study between wick-to-wick and body-to-body conventions, producing inconsistent zones",
+          "Failing to protect exact sweep invalidation at the 1.0 anchor"
+        ],
+        "verifiedAt": "2026-12-25T08:39:32.304Z"
+      }
+    },
+    {
+      "elementId": "data-ote-figure-ote-pd-confluence",
+      "route": "/learn/optimal-trade-entry-ote/",
+      "type": "svg",
+      "selector": "figure[data-ote-figure=\"ote-pd-confluence\"]",
+      "domHash": "1e83db5a305e53c4",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the OTE + PD Array Confluence Inspector interactive widget displaying a 4/4 confluence stack with active filters including the 0.62-0.79 OTE band, an overlapping Fair Value Gap (50% CE), an overlapping Order Block / Breaker, and an active Killzone window (09:30-10:30 NY Time).",
+        "keyElements": [
+          "4/4 Confluence Stack badge indicating active filters",
+          "Active Killzone window indicator showing 09:30-10:30 NY Active",
+          "Graphical line chart illustrating a price swing pulling back into the 0.62-0.79 OTE band",
+          "Overlapping Fair Value Gap showing its 50% CE level at 20,433.00",
+          "Overlapping Order Block spanning 20,424 to 20,430"
+        ],
+        "commonMistakes": [
+          "Placing blind limit orders on bare Fibonacci lines without structural confluence",
+          "Ignoring overlapping PD arrays like Fair Value Gaps or Order Blocks inside the OTE zone"
+        ],
+        "verifiedAt": "2026-12-25T08:39:36.545Z"
+      }
+    },
+    {
+      "elementId": "data-ote-figure-ote-bearish-cinema",
+      "route": "/learn/optimal-trade-entry-ote/",
+      "type": "canvas",
+      "selector": "figure[data-ote-figure=\"ote-bearish-cinema\"]",
+      "domHash": "e8184c40bf7f7195",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The chart illustrates a 3D Bearish Premium Optimal Trade Entry (OTE) cinema setup on an EUR/USD M15 timeframe, highlighting price movement retracing upward from a 0.0 extreme at 1.0800 toward the 1.0 origin at 1.0900, passing through the 0.50 equilibrium at 1.0850 and into the 0.705 sweet spot at 1.08705.",
+        "keyElements": [
+          "3D Bearish Premium OTE Cinema (EUR/USD 1.0900 -> 1.0800)",
+          "Valid Bearish Expansion (-0.62) and Bearish Invalidation (1.0900 Break) controls",
+          "Horizontal price levels marked at 1.0 (1.0900), 0.705 OTE (1.08705), 0.50 equilibrium (1.0850), and 0.0 extreme (1.0800)",
+          "EUR/USD M15 timeframe candlestick animation showing a bearish expansion sequence",
+          "Caption detailing the bearish premium OTE pulling up past 1.0850 into the 1.0862-1.0879 zone before continuing downward to target extensions"
+        ],
+        "commonMistakes": [
+          "Placing blind limit orders on bare Fibonacci lines without overlapping FVG or Order Block confluence",
+          "Failing to wait for price to pull back past the 0.50 equilibrium into premium territory before executing sell setups"
+        ],
+        "verifiedAt": "2026-12-25T08:39:41.234Z"
+      }
+    },
+    {
+      "elementId": "data-ote-figure-ote-extension-targets",
+      "route": "/learn/optimal-trade-entry-ote/",
+      "type": "svg",
+      "selector": "figure[data-ote-figure=\"ote-extension-targets\"]",
+      "domHash": "541c7acc2470c0ea",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The figure illustrates the Symmetrical Target Ladder ranging from -0.27 to -1.62, showing how price scales past the 0.0 extreme after entering at the 0.705 sweet spot (20,429.50) from a 0.0 high of 20,500.00. The active inspection is set on TP2 (-0.62 at 20,562.00), resulting in a gain of 132.50 points and a 3.84R multiple versus a 5% stop.",
+        "keyElements": [
+          "Symmetrical Target Ladder menu displaying TP1 (-0.27, 20,527.00), TP2 (-0.62, 20,562.00), TP3 (-1.00, 20,600.00), and TP4 (-1.62, 20,661.80)",
+          "Highlighted TP2 (-0.62, 20,562.00) selection tab",
+          "Chart graphic showing a price path moving from the 0.705 Entry (20,429.50) up to the 0.0 extreme (20,500.00), retracing to the entry point, and expanding upward to the -0.62 target level",
+          "Metrics panel indicating From 0.705 Entry (20,429.50), Target value 20562.00, Points Gain +132.50 pts, and Multiple vs. 5% Stop of 3.84R"
+        ],
+        "commonMistakes": [
+          "Placing blind limit orders on bare Fibonacci lines without structural confluence",
+          "Failing to use symmetrical extension targets like -0.27, -0.62, -1.0, and -1.62 for scaling milestones",
+          "Placing the 0.0 anchor incorrectly at the start of the impulse instead of the termination"
+        ],
+        "verifiedAt": "2026-12-25T08:39:48.036Z"
+      }
+    },
+    {
+      "elementId": "data-ote-figure-ote-mtf-alignment",
+      "route": "/learn/optimal-trade-entry-ote/",
+      "type": "svg",
+      "selector": "figure[data-ote-figure=\"ote-mtf-alignment\"]",
+      "domHash": "bef954e9a21dad07",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a Multi-Timeframe Nested OTE Matrix displaying the relationship between higher-timeframe narrative ranges, medium-timeframe session dealing ranges, and lower-timeframe execution triggers.",
+        "keyElements": [
+          "Daily / 4H Narrative Range",
+          "1H / 15M Session Dealing Range",
+          "5M / 1M Execution Trigger",
+          "HTF (Daily / 4H) 0.62-0.79 Macro Discount",
+          "MTF (1H / 15M) Session OTE + FVG Overlap",
+          "LTF (5M / 1M) Micro-MSS + Tight Trigger"
+        ],
+        "commonMistakes": [
+          "Placing blind limit orders on bare Fibonacci lines",
+          "Switching mid-study between wick-to-wick and body-to-body anchor conventions",
+          "Wrapping OTE around sluggish overlapping candles inside sideways consolidation"
+        ],
+        "verifiedAt": "2026-12-25T08:39:53.746Z"
+      }
+    },
+    {
+      "elementId": "data-ote-figure-ote-mistakes-comic",
+      "route": "/learn/optimal-trade-entry-ote/",
+      "type": "svg",
+      "selector": "figure[data-ote-figure=\"ote-mistakes-comic\"]",
+      "domHash": "864fa950ed2ae563",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "This diagram illustrates recurring Optimal Trade Entry (OTE) mistakes using a stick-figure gallery, highlighting common pitfalls such as placing bare Fibonacci limit orders without structural confluence.",
+        "keyElements": [
+          "Recurring OTE Mistakes gallery interface",
+          "Trap 1: Bare Fib Limit",
+          "Trap 2: Buying Above 0.50",
+          "Trap 3: Micro Stop at 0.79",
+          "Trap 4: Drawn 0.0 -> 1.0 Backward",
+          "Trap 5: Micro Chop Anchor",
+          "Trap 6: News Spread Trap",
+          "Stick-figure warning and fix display area"
+        ],
+        "commonMistakes": [
+          "No FVG or MSS! Price slices right through bare Fib limits.",
+          "Failing to require overlapping FVG CE or Order Block + LTF structure."
+        ],
+        "verifiedAt": "2026-12-25T08:40:05.680Z"
+      }
+    }
+  ]
+}

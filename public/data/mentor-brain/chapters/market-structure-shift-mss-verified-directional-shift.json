@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-14-market-structure-shift-mss-verified-directional-shift",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/market-structure-shift-mss-verified-directional-shift/",
+  "title": "Market Structure Shift: Context and Rules",
+  "contentHash": "3601c3d1ac37c9f2554e8458beb4421c29149a8af9702bbd74c96ae3b718b7b0",
+  "learnedAt": "2026-12-25T07:32:58.630Z",
+  "rawTextLength": 10320,
+  "headings": [
+    "Market Structure Shift: Context and Rules",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. What Is a Market Structure Shift (MSS)?",
+    "2. A Defined MSS Study Checklist",
+    "3. Interactive 3D Sweep-to-MSS Displacement Engine",
+    "4. The Complete Mechanical MSS Execution Blueprint",
+    "5. Animated Sequence: Liquidity Sweep → MSS → FVG Return",
+    "6. Interactive MSS Rule & Displacement Calculator",
+    "7. An Intraday Shift Is Not a Multi-Day Forecast",
+    "8. Displacement-First Close vs. Initial Crossing Conventions",
+    "9. Pre-Replay MSS 6-Gate Checklist (Interactive)",
+    "10. Frequently Asked Questions (Market Structure Shift)",
+    "What is a Market Structure Shift (MSS) in ICT / SMC?+",
+    "Does every MSS require a candle close beyond the swing?+",
+    "Does an intraday 5-minute MSS reverse the Daily trend?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "market-structure-shift",
+      "term": "Market Structure Shift (MSS)",
+      "summary": "A Market Structure Shift marks a break of a previously identifiable swing high or low, typically studied alongside a prior liquidity sweep, energetic displacement, and a Fair Value Gap.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/market-structure-shift-mss-verified-directional-shift/",
+          "heading": "Quick Answer",
+          "quote": "A Market Structure Shift (MSS) marks a break of a previously identifiable swing high or low-often studied alongside a prior liquidity sweep, energetic displacement, and a Fair Value Gap-whose exact close rule and timeframe scale must be defined before replay.",
+          "capturedAt": "2026-12-25T07:32:58.630Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-mss-figure-mss-comic-intro",
+      "route": "/learn/market-structure-shift-mss-verified-directional-shift/",
+      "type": "svg",
+      "selector": "figure[data-mss-figure=\"mss-comic-intro\"]",
+      "domHash": "afbbcdebd95b9b50",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a conceptual comic with three stages titled Stick-Figure Story: Sweep + MSS vs. Hesitant Drift, illustrating a prior liquidity sweep, a displaced break, and an FVG retest option.",
+        "keyElements": [
+          "1. Prior Liquidity Sweep showing price raiding SSL/BSL before reversing through the opposing swing.",
+          "2. Displacement Break showing a candle breaking a reference line relative to recent candles.",
+          "3. FVG Retest Option showing edge versus midpoint fill and stop tradeoffs inside a Fair Value Gap."
+        ],
+        "commonMistakes": [
+          "Picking a new swing after seeing the outcome.",
+          "Measuring displacement by guesswork instead of relative to recent candles.",
+          "Ignoring the distinct tradeoffs between edge and midpoint FVG entries."
+        ],
+        "verifiedAt": "2026-12-25T08:17:48.551Z"
+      }
+    },
+    {
+      "elementId": "data-mss-figure-mss-swing-rule",
+      "route": "/learn/market-structure-shift-mss-verified-directional-shift/",
+      "type": "svg",
+      "selector": "figure[data-mss-figure=\"mss-swing-rule\"]",
+      "domHash": "95b3cfc86854e979",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The screenshot shows a diagram titled Identifiable Swing + Close Convention Map depicting a pre-selected swing high and a displaced break beyond it.",
+        "keyElements": [
+          "Pre-selected swing high",
+          "Displaced break beyond",
+          "Green price path line with swing points"
+        ],
+        "commonMistakes": [
+          "Picking a new swing after seeing the outcome",
+          "Failing to record an explicit candle-close rule"
+        ],
+        "verifiedAt": "2026-12-25T08:17:52.661Z"
+      }
+    },
+    {
+      "elementId": "data-mss-figure-mss-3d-engine",
+      "route": "/learn/market-structure-shift-mss-verified-directional-shift/",
+      "type": "interactive",
+      "selector": "figure[data-mss-figure=\"mss-3d-engine\"]",
+      "caption": "Price sweeps SSL, displaces through the prior swing high, and leaves an FVG. — Synthetic illustration — not live quotes.",
+      "domHash": "28c35a75ac9e7a2f",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display an interactive educational 3D Sweep-to-MSS Displacement Engine illustrating a bullish Market Structure Shift scenario featuring a pre-marked swing reference, a sell-side liquidity (SSL) sweep, energetic displacement through the swing high, and the formation of a Fair Value Gap (FVG).",
+        "keyElements": [
+          "Pre-marked Swing Reference dashed line",
+          "Sell-Side Liquidity (SSL) dashed level",
+          "Bullish Sweep + MSS + FVG mode selection",
+          "Step-by-step playback controls (Pause, Play, Prev, Step, Reset)",
+          "Candle sequence showing initial setup, SSL sweep, and energetic displacement leaving an FVG"
+        ],
+        "commonMistakes": [
+          "Picking a new swing reference after seeing the outcome",
+          "Confusing a wick-only break with a candle-close break without an explicit rule",
+          "Describing displacement vaguely rather than relative to recent candles",
+          "Treating synthetic educational diagrams as live quotes or trade recommendations"
+        ],
+        "verifiedAt": "2026-12-25T08:17:56.537Z"
+      }
+    },
+    {
+      "elementId": "data-mss-figure-mss-fvg-variants",
+      "route": "/learn/market-structure-shift-mss-verified-directional-shift/",
+      "type": "svg",
+      "selector": "figure[data-mss-figure=\"mss-fvg-variants\"]",
+      "domHash": "6d737783cfae1e06",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image illustrates Mechanical MSS Execution Variants, specifically comparing an FVG Edge Entry (offering a higher fill chance) with a 50% CE Midpoint entry (providing a tighter stop but with a risk of remaining unfilled).",
+        "keyElements": [
+          "Mechanical MSS Execution Variants (Edge vs. Midpoint) heading",
+          "FVG Edge Entry with a higher fill chance",
+          "50% CE Midpoint with a tighter stop and potential to stay unfilled",
+          "Visual shaded box representing the Fair Value Gap with entry markers"
+        ],
+        "commonMistakes": [
+          "Treating either the edge or midpoint entry variant as automatically superior or conservative without checking trade specifics",
+          "Failing to record fill assumptions explicitly before a replay"
+        ],
+        "verifiedAt": "2026-12-25T08:18:00.744Z"
+      }
+    },
+    {
+      "elementId": "data-mss-figure-mss-sequence-sim",
+      "route": "/learn/market-structure-shift-mss-verified-directional-shift/",
+      "type": "interactive",
+      "selector": "figure[data-mss-figure=\"mss-sequence-sim\"]",
+      "domHash": "23c62761cea47553",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The interactive animated sequence illustrates the multi-stage progression of a Market Structure Shift (MSS) model, starting with a liquidity sweep of resting sell-side liquidity (SSL) below a prior low, followed by energetic displacement breaking a pre-marked swing high, and concluding with the formation and retest of a completed 3-candle Fair Value Gap.",
+        "keyElements": [
+          "Step 1: Price sweeps resting SSL below the prior low.",
+          "Step 2: Energetic displacement breaks the pre-marked swing high.",
+          "Step 3: Completed 3-candle Fair Value Gap forms inside the leg.",
+          "Auto-Play, Next Step, and Reset controls for navigating the 4-step sequence."
+        ],
+        "commonMistakes": [
+          "Picking a new swing high or low after seeing the outcome.",
+          "Confusing a wick-only break with a candle-close break without explicitly labeling the close rule.",
+          "Presenting local intraday legs as guaranteed higher-timeframe trend reversals."
+        ],
+        "verifiedAt": "2026-12-25T08:18:04.996Z"
+      }
+    },
+    {
+      "elementId": "data-mss-figure-mss-calculator",
+      "route": "/learn/market-structure-shift-mss-verified-directional-shift/",
+      "type": "svg",
+      "selector": "figure[data-mss-figure=\"mss-calculator\"]",
+      "caption": "100/100 (1.8x) — Close + displacement confirmed; record FVG entry variant and stop assumptions before replay.",
+      "domHash": "8e9a3d9721bf2d3e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Interactive MSS Rule & Displacement Calculator displaying a Verified Mechanical MSS score of 100/100 based on positive inputs for prior sweep, a displacement multiple of 1.8, close beyond swing, and a clean FVG.",
+        "keyElements": [
+          "Interactive MSS Rule & Displacement Calculator interface",
+          "Verified Mechanical MSS status badge",
+          "Prior Sweep set to Yes",
+          "Displacement Multiple set to 1.8",
+          "Close Beyond Swing set to Yes",
+          "Clean FVG set to Yes",
+          "Mechanical MSS Score progress bar at 100/100",
+          "Descriptive text noting close and displacement confirmation with instructions to record FVG entry variant and stop assumptions before replay"
+        ],
+        "commonMistakes": [
+          "Selecting a new swing after seeing the outcome instead of marking it beforehand",
+          "Picking a subjective displacement term without measuring relative to recent candles",
+          "Failing to record the exact close rule and stop assumptions before replay"
+        ],
+        "verifiedAt": "2026-12-25T08:18:11.371Z"
+      }
+    },
+    {
+      "elementId": "data-mss-figure-mss-intraday-scale",
+      "route": "/learn/market-structure-shift-mss-verified-directional-shift/",
+      "type": "svg",
+      "selector": "figure[data-mss-figure=\"mss-intraday-scale\"]",
+      "domHash": "0f7badcdd7c3fcb6",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The chart illustrates the concept that an intraday Market Structure Shift does not automatically end a higher-timeframe trend, showing a 4H bullish trend intact with a 5m counter-trend pullback leg inside a dashed box.",
+        "keyElements": [
+          "4H Bullish Trend Intact",
+          "5m Bearish MSS = Pullback Leg",
+          "5m Counter-Trend Pullback boxed area"
+        ],
+        "commonMistakes": [
+          "Assuming an intraday 5-minute MSS always reverses a higher-timeframe trend like the 4H chart",
+          "Calling every unsuccessful example a fake shift merely because the outcome became known"
+        ],
+        "verifiedAt": "2026-12-25T08:18:15.724Z"
+      }
+    },
+    {
+      "elementId": "data-mss-figure-mss-ep6-vs-ep3",
+      "route": "/learn/market-structure-shift-mss-verified-directional-shift/",
+      "type": "svg",
+      "selector": "figure[data-mss-figure=\"mss-ep6-vs-ep3\"]",
+      "domHash": "be90f37dbede3963",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a comparison of two chart-reference rules for a Market Structure Shift: the Close-preferred rule and the Crossing-first rule.",
+        "keyElements": [
+          "Close-preferred rule displaying a candle body fully closing beyond the horizontal dashed level",
+          "Crossing-first rule displaying a candle with only a wick crossing the horizontal dashed level while the body remains below",
+          "Labels identifying each rule category clearly below the respective candlestick diagrams"
+        ],
+        "commonMistakes": [
+          "Treating a stated close preference as a universal mandatory close rule",
+          "Confusing a wick-only break with a candle-close break without explicitly labeling the close rule"
+        ],
+        "verifiedAt": "2026-12-25T08:18:17.928Z"
+      }
+    },
+    {
+      "elementId": "data-mss-figure-mss-checklist-meter",
+      "route": "/learn/market-structure-shift-mss-verified-directional-shift/",
+      "type": "svg",
+      "selector": "figure[data-mss-figure=\"mss-checklist-meter\"]",
+      "caption": "Verify all six gates before logging an MSS study.",
+      "domHash": "0d9fd3c0edeab3d4",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Pre-Replay MSS 6-Gate Checklist component from a trading education page, displaying a completion status of 2 out of 6 gates checked (33%).",
+        "keyElements": [
+          "Pre-Replay MSS 6-Gate Checklist header with a progress indicator showing 2 / 6 (33%)",
+          "Selected liquidity reference & target swing before price arrived (checked)",
+          "Confirmed 3-candle swing completion (right-hand bar closed) (checked)",
+          "Measured displacement relative to recent candles objectively (unchecked)",
+          "Stated exact close rule (preferable close vs. initial crossing) (unchecked)",
+          "Recorded FVG fill variant (edge vs. midpoint) and costs (unchecked)",
+          "Separated intraday leg from multi-day HTF trend forecast (unchecked)",
+          "A progress bar at the bottom with the instruction to verify all six gates before logging an MSS study"
+        ],
+        "commonMistakes": [
+          "Failing to check all six pre-replay gates before logging an MSS study",
+          "Selecting a new swing after seeing the outcome instead of pre-marking the swing and liquidity reference",
+          "Not separating an intraday leg from a higher-timeframe trend forecast"
+        ],
+        "verifiedAt": "2026-12-25T08:18:21.772Z"
+      }
+    }
+  ]
+}

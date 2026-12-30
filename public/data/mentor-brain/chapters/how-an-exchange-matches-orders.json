@@ -5,9 +5,9 @@
   "locale": "en",
   "route": "/learn/how-an-exchange-matches-orders/",
   "title": "Order Matching: How Exchanges Execute Trades",
-  "contentHash": "e1d398be92c116fa44f9b1436fb6bbc9cc12070aedaf0c1b283266b346b9bbde",
-  "learnedAt": "2026-12-24T12:57:08.486Z",
-  "rawTextLength": 12099,
+  "contentHash": "a9326910d695214b53e3319ef9e9b879a77c0493d2141bb65e256fb17fc82bc2",
+  "learnedAt": "2026-12-25T07:29:50.306Z",
+  "rawTextLength": 12117,
   "headings": [
     "Order Matching: How Exchanges Execute Trades",
     "Key Takeaways",
@@ -35,87 +35,54 @@
   ],
   "concepts": [
     {
-      "id": "chapter-02-how-an-exchange-matches-orders-takeaway-1",
-      "term": "Key Takeaway 1",
-      "summary": "An exchange matching engine pairs resting limit orders (liquidity suppliers) with incoming marketable orders (liquidity takers) using strict allocation rules-most commonly Price-Time Priority (FIFO) or Pro-Rata-meaning queue position, order amendments, fee models, and volume delta dictate who gets filled and at what price.",
-      "rules": [
-        "An exchange matching engine pairs resting limit orders (liquidity suppliers) with incoming marketable orders (liquidity takers) using strict allocation rules-most commonly Price-Time Priority (FIFO) or Pro-Rata-meaning queue position, order amendments, fee models, and volume delta dictate who gets filled and at what price."
-      ],
+      "id": "chapter-02-how-an-exchange-matches-orders-fifo-price-time-priori",
+      "term": "FIFO (Price-Time Priority)",
+      "summary": "Under FIFO, orders at the same price are generally matched in time order, meaning earliest timestamp fills completely first.",
+      "rules": [],
       "prerequisites": [],
       "citations": [
         {
           "url": "/learn/how-an-exchange-matches-orders/",
-          "heading": "Key Takeaways",
-          "quote": "An exchange matching engine pairs resting limit orders (liquidity suppliers) with incoming marketable orders (liquidity takers) using strict allocation rules-most commonly Price-Time Priority (FIFO) or Pro-Rata-meaning queue position, order amendments, fee models, and volume delta dictate who gets filled and at what price.",
-          "capturedAt": "2026-12-24T12:57:08.486Z"
+          "quote": "Under FIFO, orders at the same price are generally matched in time order.",
+          "capturedAt": "2026-12-25T07:29:50.306Z"
+        },
+        {
+          "url": "/learn/how-an-exchange-matches-orders/",
+          "quote": "Earliest timestamp fills completely first.",
+          "capturedAt": "2026-12-25T07:29:50.306Z"
         }
       ]
     },
     {
-      "id": "chapter-02-how-an-exchange-matches-orders-takeaway-2",
-      "term": "Key Takeaway 2",
-      "summary": "The Two Fundamental Matching Engine Rules: FIFO vs. Pro-Rata",
-      "rules": [
-        "The Two Fundamental Matching Engine Rules: FIFO vs. Pro-Rata"
-      ],
+      "id": "chapter-02-how-an-exchange-matches-orders-pro-rata-allocation",
+      "term": "Pro-Rata Allocation",
+      "summary": "Pro-rata allocation splits incoming marketable volume proportionally to resting size, where larger resting size captures more volume.",
+      "rules": [],
       "prerequisites": [],
       "citations": [
         {
           "url": "/learn/how-an-exchange-matches-orders/",
-          "heading": "Key Takeaways",
-          "quote": "The Two Fundamental Matching Engine Rules: FIFO vs. Pro-Rata",
-          "capturedAt": "2026-12-24T12:57:08.486Z"
+          "quote": "then proportional to resting size",
+          "capturedAt": "2026-12-25T07:29:50.306Z"
+        },
+        {
+          "url": "/learn/how-an-exchange-matches-orders/",
+          "quote": "Larger resting size captures more volume.",
+          "capturedAt": "2026-12-25T07:29:50.306Z"
         }
       ]
     },
     {
-      "id": "chapter-02-how-an-exchange-matches-orders-takeaway-3",
-      "term": "Key Takeaway 3",
-      "summary": "Maker vs. Taker Economics & Exchange Incentives",
-      "rules": [
-        "Maker vs. Taker Economics & Exchange Incentives"
-      ],
+      "id": "chapter-02-how-an-exchange-matches-orders-cumulative-volume-delt",
+      "term": "Cumulative Volume Delta (CVD)",
+      "summary": "Cumulative Volume Delta accumulates a feed's classification of buyer-initiated minus seller-initiated executed volume.",
+      "rules": [],
       "prerequisites": [],
       "citations": [
         {
           "url": "/learn/how-an-exchange-matches-orders/",
-          "heading": "Key Takeaways",
-          "quote": "Maker vs. Taker Economics & Exchange Incentives",
-          "capturedAt": "2026-12-24T12:57:08.486Z"
-        }
-      ]
-    },
-    {
-      "id": "chapter-02-how-an-exchange-matches-orders-takeaway-4",
-      "term": "Key Takeaway 4",
-      "summary": "3D Matching Engine Queue & Allocation Visualizer",
-      "rules": [
-        "3D Matching Engine Queue & Allocation Visualizer"
-      ],
-      "prerequisites": [],
-      "citations": [
-        {
-          "url": "/learn/how-an-exchange-matches-orders/",
-          "heading": "Key Takeaways",
-          "quote": "3D Matching Engine Queue & Allocation Visualizer",
-          "capturedAt": "2026-12-24T12:57:08.486Z"
-        }
-      ]
-    },
-    {
-      "id": "chapter-02-how-an-exchange-matches-orders-takeaway-5",
-      "term": "Key Takeaway 5",
-      "summary": "Visualizing Order Matching & Queue Priority",
-      "rules": [
-        "Visualizing Order Matching & Queue Priority"
-      ],
-      "prerequisites": [],
-      "citations": [
-        {
-          "url": "/learn/how-an-exchange-matches-orders/",
-          "heading": "Key Takeaways",
-          "quote": "Visualizing Order Matching & Queue Priority",
-          "capturedAt": "2026-12-24T12:57:08.486Z"
+          "quote": "Cumulative Volume Delta (CVD) accumulates a feed's classification of buyer-initiated minus seller-initiated executed volume.",
+          "capturedAt": "2026-12-25T07:29:50.306Z"
         }
       ]
     }
@@ -127,24 +94,21 @@
       "type": "svg",
       "selector": "figure[data-om-figure=\"hero\"]",
       "caption": "Every trade requires one passive Maker (resting limit) and one active Taker (marketable order) paired by the engine.",
-      "domHash": "099f8872d6524ee8",
+      "domHash": "b96820287a403bef",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Every trade requires one passive Maker (resting limit) and one active Taker (marketable order) paired by the engine. on \"Order Matching: How Exchanges Execute Trades\". Every trade requires one passive Maker (resting limit) and one active Taker (marketable order) paired by the engine.",
+        "summary": "The diagram illustrates the Central Limit Order Book (CLOB) matching flow, showing how passive resting limit orders (Maker Side) and incoming marketable orders (Taker Side) are paired together by an exchange matching engine using deterministic rules like best price first and FIFO or Pro-Rata.",
         "keyElements": [
-          "Resting Limit Orders",
-          "Bid 100.00: A(20) → B(80)",
-          "Supplies passive liquidity",
-          "Maker Side",
-          "Matching Engine",
-          "1. Best Price First",
-          "2. FIFO or Pro-Rata",
-          "Deterministic Rules"
+          "Resting Limit Orders supplying passive liquidity on the Maker Side (e.g., Bid 100.00: A(20) -> B(80))",
+          "A Matching Engine utilizing deterministic rules such as Best Price First and FIFO or Pro-Rata",
+          "A Marketable Order removing resting liquidity on the Taker Side (e.g., Sell 60 lots @ Market)",
+          "Caption text noting that every trade requires one passive Maker and one active Taker paired by the engine"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming trades can occur without pairing both a maker and a taker order",
+          "Ignoring the specific deterministic rules used by the matching engine like price priority and FIFO or pro-rata"
         ],
-        "verifiedAt": "2026-12-24T12:57:56.420Z"
+        "verifiedAt": "2026-12-25T08:07:30.829Z"
       }
     },
     {
@@ -152,24 +116,19 @@
       "route": "/learn/how-an-exchange-matches-orders/",
       "type": "svg",
       "selector": "figure[data-om-figure=\"fees\"]",
-      "domHash": "c6fedc92cc6a2bbb",
+      "domHash": "26076a24487277a2",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-om-figure-fees on \"Order Matching: How Exchanges Execute Trades\".",
+        "summary": "The figure illustrates the financial differences between Standard Maker-Taker exchange venues and Inverted Taker-Maker venues, showing how makers and takers are charged or rebated in each model.",
         "keyElements": [
-          "Standard Maker–Taker",
-          "Maker: +Rebate / Lower Fee",
-          "Taker: Pays Removal Fee",
-          "Incentivizes deep resting quotes",
-          "Inverted (Taker–Maker)",
-          "Maker: Pays Fee to Post",
-          "Taker: Receives Rebate",
-          "Attracts aggressive marketable flow"
+          "Standard Maker-Taker model offering maker rebates or lower fees while charging takers a removal fee to incentivize deep resting quotes",
+          "Inverted Taker-Maker model where makers pay a fee to post and takers receive a rebate to attract aggressive marketable flow"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming every maker is paid a rebate on every exchange",
+          "Failing to check actual schedule and venue rules rather than assuming a universal fee model"
         ],
-        "verifiedAt": "2026-12-24T12:57:56.529Z"
+        "verifiedAt": "2026-12-25T08:07:34.987Z"
       }
     },
     {
@@ -178,25 +137,22 @@
       "type": "interactive",
       "selector": "figure[data-om-figure=\"scene\"]",
       "caption": "Incoming marketable sell order (crimson) consumes resting limit orders competing by arrival time (FIFO), size weight (Pro-Rata), or queue-reset rules.",
-      "domHash": "9ed8a90350840b2e",
+      "domHash": "b26257a5f7652eef",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Incoming marketable sell order (crimson) consumes resting limit orders competing by arrival time (FIFO), size weight (Pro-Rata), or queue-reset rules. on \"Order Matching: How Exchanges Execute Trades\". Incoming marketable sell order (crimson) consumes resting limit orders competing by arrival time (FIFO), size weight (Pro-Rata), or queue-reset rules. Includes interactive step/playback controls.",
+        "summary": "The screenshots display the Matching Engine Queue Visualizer, illustrating how an incoming marketable sell order of 60 lots interacts with resting limit orders at Bid 100.00 under Price-Time Priority (FIFO). It steps through how earliest timestamps are filled first, completely filling Order A and partially filling Order B while leaving Order C untouched.",
         "keyElements": [
-          "FIFO Queue (Price-Time Priority)",
-          "Incoming 60-lot market sell fills earliest timestamp first",
-          "1 / 4 · Resting Book",
-          "Incoming Taker",
-          "SELL 60 LOTS",
-          "Market Order",
-          "Crosses spread to Bid 100.00",
-          "Bid 100.00 Resting Queue"
+          "Matching Engine Queue Visualizer interface with controls like FIFO Queue, Pro-Rata Split, Amend Reset, Pause, Play, Step, and Reset",
+          "Incoming Taker showing a Sell 60 Lots Market Order crossing the spread to Bid 100.00",
+          "Bid 100.00 Resting Queue displaying Order A (20 lots, timestamp 09:30:00.012), Order B (80 lots, timestamp 09:30:00.045), and Order C (40 lots, timestamp 09:30:00.089)",
+          "Sequential fill progression showing Order A getting completely filled (20/20) and Order B receiving a partial fill (40/80)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Assuming all matching engines use FIFO allocation for every product without checking exchange rules",
+          "Believing that increasing a limit order size always maintains front-of-queue priority",
+          "Expecting untouched orders further back in the queue to receive fills when the incoming marketable volume is exhausted earlier"
         ],
-        "verifiedAt": "2026-12-24T12:57:57.724Z"
+        "verifiedAt": "2026-12-25T08:07:40.130Z"
       }
     },
     {
@@ -205,48 +161,140 @@
       "type": "svg",
       "selector": "figure[data-om-figure=\"algo\"]",
       "caption": "With 100 resting lots (A=20, B=80) and a 60-lot market sell, FIFO rewards arrival speed while Pro-Rata rewards resting size.",
-      "domHash": "4861e2a61f01da3d",
-      "hasStepControls": false
+      "domHash": "42cf2bab06f5a19a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram compares FIFO (Price-Time Priority) and Pro-Rata (Size-Weighted) order matching rules using a scenario with 100 resting lots split between Order A (20 lots) and Order B (80 lots), paired with a 60-lot incoming market sell.",
+        "keyElements": [
+          "FIFO (Price-Time Priority) section showing Order A filled 20/20 (100%) and Order B filled 40/80 (50%)",
+          "Pro-Rata (Size-Weighted) section showing Order A filled 12/20 (60%) and Order B filled 48/80 (60%)",
+          "Explanatory text detailing that earliest timestamps fill completely first under FIFO, while incoming lots split proportionally based on resting size under Pro-Rata"
+        ],
+        "commonMistakes": [
+          "Assuming FIFO rules apply to every product or venue without checking specific exchange rules",
+          "Believing that all matching engines allocate fills equally regardless of arrival time or resting order size"
+        ],
+        "verifiedAt": "2026-12-25T08:07:44.025Z"
+      }
     },
     {
       "elementId": "data-om-figure-comics",
       "route": "/learn/how-an-exchange-matches-orders/",
       "type": "svg",
       "selector": "figure[data-om-figure=\"comics\"]",
-      "domHash": "ed011ec1cf662852",
-      "hasStepControls": false
+      "domHash": "abbc1a308a7efbf5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays three trader scenarios detailing queue-priority pitfalls related to matching engine rules: a Size-Up Reset Trap, a Pro-Rata Partial Fill, and an Absorption Overwhelmed situation.",
+        "keyElements": [
+          "Scenario 1: Size-Up Reset Trap showing order #1 A, B, and A+5 with a red indicator curve",
+          "Scenario 2: Pro-Rata Partial Fill illustrating a 20-lot order and an 80-lot order capturing 4x more volume",
+          "Scenario 3: Absorption Overwhelmed showing a CVD divergence chart at support with a green dashed line and declining red price trend"
+        ],
+        "commonMistakes": [
+          "Editing limit order size up on a FIFO book without realizing it loses front-of-line priority",
+          "Failing to account for pro-rata proportional allocation sizes when trading on STIR futures books",
+          "Entering early long positions based on CVD divergence without considering that fresh market sells can exhaust resting bids"
+        ],
+        "verifiedAt": "2026-12-25T08:07:47.565Z"
+      }
     },
     {
       "elementId": "data-om-figure-sequence",
       "route": "/learn/how-an-exchange-matches-orders/",
       "type": "interactive",
       "selector": "figure[data-om-figure=\"sequence\"]",
-      "domHash": "3c0d21517cd8bec2",
-      "hasStepControls": true
+      "domHash": "79b958bfa2b0d76e",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "An interactive 4-Stage Matching Cycle Simulator displaying resting limit orders Order A (20 lots) and Order B (80 lots) at Bid 100.00, along with a market sell complete box, stage selection buttons, play, and reset options.",
+        "keyElements": [
+          "4-Stage Matching Cycle Simulator header",
+          "Stage 1, Stage 2, Stage 3, and Stage 4 interactive buttons",
+          "Play and Reset controls",
+          "Order A (20 lots) showing 0/20 fill status",
+          "Order B (80 lots) showing 0/80 fill status",
+          "Market Sell Complete indicator",
+          "Explanatory text stating Order A (20 lots) and Order B (80 lots) rest at Bid 100.00"
+        ],
+        "commonMistakes": [
+          "Assuming all stages are filled automatically without interacting with the simulator controls",
+          "Confusing initial resting quantities with final filled allocation amounts",
+          "Treating the simulator output as live market data instead of a teaching snapshot"
+        ],
+        "verifiedAt": "2026-12-25T08:07:51.104Z"
+      }
     },
     {
       "elementId": "data-om-figure-calculator",
       "route": "/learn/how-an-exchange-matches-orders/",
       "type": "svg",
       "selector": "figure[data-om-figure=\"calculator\"]",
-      "domHash": "dbb3780fa1f09af5",
-      "hasStepControls": false
+      "domHash": "a593dfd8a736177c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the FIFO vs. Pro-Rata Allocation Calculator tool from a trading education page, displaying the computed fill distribution between Order A and Order B under both FIFO and Pro-Rata matching rules given specific resting sizes and an incoming marketable size.",
+        "keyElements": [
+          "Order A Size set to 20",
+          "Order B Size set to 80",
+          "Incoming Marketable Size set to 60",
+          "FIFO fill results showing 20 for Order A and 40 for Order B",
+          "Pro-Rata fill results showing 12 for Order A and 48 for Order B",
+          "Unfilled Remainder showing 0"
+        ],
+        "commonMistakes": [
+          "Assuming FIFO rules apply identically across every exchange product",
+          "Confusing proportional volume distribution with price-time priority queues"
+        ],
+        "verifiedAt": "2026-12-25T08:07:55.400Z"
+      }
     },
     {
       "elementId": "data-om-figure-cvd",
       "route": "/learn/how-an-exchange-matches-orders/",
       "type": "svg",
       "selector": "figure[data-om-figure=\"cvd\"]",
-      "domHash": "063fbbc1ff1aba6b",
-      "hasStepControls": false
+      "domHash": "1f44a3a9e2d95b5f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a diagram illustrating Cumulative Volume Delta (CVD) divergence and an absorption caveat, displaying price holding flat or making higher lows at support while CVD shows lower lows due to aggressive market sells, along with a warning that this is an observation only and never guarantees a hold.",
+        "keyElements": [
+          "Price: Flat Support / Higher Low (100.00)",
+          "CVD: Lower Lows (Aggressive Market Sells)",
+          "Observation only; never guarantees hold",
+          "Fresh market sells can still break bids"
+        ],
+        "commonMistakes": [
+          "Assuming an absorption hypothesis guarantees a market reversal or floor",
+          "Treating CVD divergence as proof of institutional accumulation without structural confirmation"
+        ],
+        "verifiedAt": "2026-12-25T08:08:01.653Z"
+      }
     },
     {
       "elementId": "data-om-figure-checklist",
       "route": "/learn/how-an-exchange-matches-orders/",
       "type": "svg",
       "selector": "figure[data-om-figure=\"checklist\"]",
-      "domHash": "fc4d313bd07c6694",
-      "hasStepControls": false
+      "domHash": "30be372869578d13",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the 6-Gate Execution Verification interactive checklist with six specific checks to verify before placing passive limit orders or interpreting volume delta.",
+        "keyElements": [
+          "Confirm whether the venue uses FIFO, Pro-Rata, or Hybrid matching.",
+          "Check if amending order size resets your timestamp priority.",
+          "Verify the actual Maker vs. Taker fee or rebate schedule.",
+          "Remember a touched price level does not guarantee your limit order filled.",
+          "Record the feed, reset time, and classification method before reading CVD.",
+          "Separate absorption hypotheses from confirmed structural shifts."
+        ],
+        "commonMistakes": [
+          "Assuming a touched price level guarantees a limit order fill",
+          "Ignoring whether order size amendments reset timestamp priority",
+          "Failing to confirm the venue matching engine rules and fee schedules"
+        ],
+        "verifiedAt": "2026-12-25T08:08:03.845Z"
+      }
     }
   ]
 }

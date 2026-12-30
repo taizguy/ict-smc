@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-liquidity-ict-double-purge",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/liquidity/ict-double-purge/",
+  "title": "Double purge",
+  "contentHash": "695f20c7c93e1d4910b7e1a19f712500fb66e7f4fea10847d8ab4892709e48b3",
+  "learnedAt": "2026-12-25T08:06:07.057Z",
+  "rawTextLength": 5550,
+  "headings": [
+    "Double purge",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Related masterclass",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "double-purge",
+      "term": "Double purge",
+      "summary": "A double purge describes excursions beyond both sides of a selected range, logging excursions beyond both sides in chronological order without proving deliberate stop hunting or guaranteeing a reversal.",
+      "rules": [
+        "Freeze the range and chronological order of breaches.",
+        "Distinguish the second excursion from a reclaim and any later displacement or entry condition.",
+        "Decide the expiry and invalidation before looking at the following bars."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/liquidity/ict-double-purge/",
+          "heading": "Double purge",
+          "quote": "A double purge describes excursions beyond both sides of a selected range. The label does not prove deliberate stop hunting or identify the next trend.",
+          "capturedAt": "2026-12-25T08:06:07.057Z"
+        },
+        {
+          "url": "/tools/glossary/liquidity/ict-double-purge/",
+          "heading": "What to mark",
+          "quote": "Double Purge logs excursions beyond both sides of a range in chronological order; a second sweep alone does not guarantee reversal.",
+          "capturedAt": "2026-12-25T08:06:07.057Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-liquidity-ict-double-purge-vis-1",
+      "route": "/tools/glossary/liquidity/ict-double-purge/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: range 100–110 is breached first to 99, then 111. A return to 108 contrasts with continued closes at 112; both crossed both boundaries.",
+      "domHash": "666ccd714109fa26",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: range 100–110 is breached first to 99, then 111. A return to 108 contrasts with continued closes at 112; both crossed both boundaries. on \"Double purge\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: range 100–110 is breached first to 99, then 111. A return to 108 contrasts with continued closes at 112; both cros",
+        "keyElements": [
+          "Range High (BSL)",
+          "Range Low (SSL)",
+          "1. Purge SSL",
+          "2. Purge BSL",
+          "Reclaim & Expansion"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T01:11:29.325Z"
+      }
+    }
+  ]
+}

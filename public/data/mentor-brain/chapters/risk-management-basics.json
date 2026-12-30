@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-80-risk-management-basics",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/risk-management-basics/",
+  "title": "Risk Management: Risk per Trade, Size and Drawdown",
+  "contentHash": "665e0277fe277210626410f462cf94229ecc1a7864a0a5c5d28fd44520f84170",
+  "learnedAt": "2026-12-25T07:51:27.673Z",
+  "rawTextLength": 13897,
+  "headings": [
+    "Risk Management: Risk per Trade, Size and Drawdown",
+    "Key Takeaways",
+    "Why Risk Management Comes Before Every Entry Setup",
+    "The Universal Position Sizing Formula Across Assets",
+    "Drawdown Math: Why Recovery Grows Exponentially Harder",
+    "Correlated Exposure, Slippage & Hidden Risk Stacking",
+    "Interactive Position Size & Drawdown Simulator",
+    "Daily, Weekly & Equity Drawdown Circuit Breakers",
+    "Three Capital Traps & Six Pre-Trade Risk Gates",
+    "Frequently Asked Questions",
+    "What percentage of my account should I risk per trade?+",
+    "Should I use the same lot size on every trade?+",
+    "Why does a 50% drawdown require a 100% gain to break even?+",
+    "Is a stop-loss order guaranteed to fill at my exact price?+",
+    "How do correlated currency pairs or indices affect risk per trade?+",
+    "What is a daily drawdown circuit breaker?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "risk-management",
+      "term": "Risk Management",
+      "summary": "Trading risk management caps how much capital any single setup, correlated market theme, or losing day can cost your account.",
+      "rules": [
+        "Fixing per-trade risk to a small fraction of equity (typically 0.5% to 1.0%)",
+        "Sizing lots or contracts mathematically from stop-loss distance",
+        "Enforcing daily and maximum drawdown circuit breakers"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/risk-management-basics/",
+          "heading": "Risk Management: Risk per Trade, Size and Drawdown",
+          "quote": "Trading risk management caps how much capital any single setup, correlated market theme, or losing day can cost your account.",
+          "capturedAt": "2026-12-25T07:51:27.673Z"
+        }
+      ]
+    },
+    {
+      "id": "position-sizing",
+      "term": "Position Sizing",
+      "summary": "Position sizing converts your dollar risk budget and structural stop distance into the exact number of shares, forex lots, futures contracts, or crypto units to trade.",
+      "rules": [
+        "Always round calculated contract or share sizes DOWN-never up."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/risk-management-basics/",
+          "heading": "The Universal Position Sizing Formula Across Assets",
+          "quote": "Position sizing converts your dollar risk budget and structural stop distance into the exact number of shares, forex lots, futures contracts, or crypto units to trade.",
+          "capturedAt": "2026-12-25T07:51:27.673Z"
+        }
+      ]
+    },
+    {
+      "id": "drawdown",
+      "term": "Drawdown",
+      "summary": "Drawdown measures the percentage decline from an account's prior equity peak to its lowest subsequent trough.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/risk-management-basics/",
+          "heading": "Drawdown Math: Why Recovery Grows Exponentially Harder",
+          "quote": "Drawdown measures the percentage decline from an account's prior equity peak to its lowest subsequent trough.",
+          "capturedAt": "2026-12-25T07:51:27.673Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-rm-figure-hero",
+      "route": "/learn/risk-management-basics/",
+      "type": "svg",
+      "selector": "figure[data-rm-figure=\"hero\"]",
+      "caption": "Fixing dollar risk first and dividing by structural stop distance keeps exposure uniform whether a setup needs an 8-pip or 35-pip invalidation.",
+      "domHash": "fb14fad90d0f5537",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Fixing dollar risk first and dividing by structural stop distance keeps exposure uniform whether a setup needs an 8-pip or 35-pip invalidation. on \"Risk Management: Risk per Trade, Size and Drawdown\". Fixing dollar risk first and dividing by structural stop distance keeps exposure uniform whether a setup needs an 8-pip or 35-pip invalidation.",
+        "keyElements": [
+          "1. Account Equity",
+          "Current Live Balance",
+          "Example: $10,000",
+          "2. Risk Budget (1R)",
+          "0.5% to 1.0% Ceiling",
+          "1% = $100 Max Plan",
+          "3. Structural Stop",
+          "Beyond Invalidation"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:03:48.402Z"
+      }
+    },
+    {
+      "elementId": "data-rm-figure-asymmetry",
+      "route": "/learn/risk-management-basics/",
+      "type": "svg",
+      "selector": "figure[data-rm-figure=\"asymmetry\"]",
+      "caption": "Because every loss shrinks the remaining capital base, recovery climbs non-linearly—making drawdown prevention far easier than drawdown recovery.",
+      "domHash": "6716051e04f649af",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Because every loss shrinks the remaining capital base, recovery climbs non-linearly—making drawdown prevention far easier than drawdown recovery. on \"Risk Management: Risk per Trade, Size and Drawdown\". Because every loss shrinks the remaining capital base, recovery climbs non-linearly—making drawdown prevention far easier than drawdown recovery.",
+        "keyElements": [
+          "Account Drawdown",
+          "Gain Required to Recover Prior Peak",
+          "-10%",
+          "+11.1%",
+          "-25%",
+          "+33.3%",
+          "-50%",
+          "+100%"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:05:23.066Z"
+      }
+    },
+    {
+      "elementId": "data-rm-figure-correlation",
+      "route": "/learn/risk-management-basics/",
+      "type": "svg",
+      "selector": "figure[data-rm-figure=\"correlation\"]",
+      "caption": "Always measure risk at the macro-driver level so correlated currency pairs or equity index contracts do not multiply your single-idea loss.",
+      "domHash": "1011ef6f94de8d95",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Always measure risk at the macro-driver level so correlated currency pairs or equity index contracts do not multiply your single-idea loss. on \"Risk Management: Risk per Trade, Size and Drawdown\". Always measure risk at the macro-driver level so correlated currency pairs or equity index contracts do not multiply your single-idea loss.",
+        "keyElements": [
+          "Stacked USD Exposure (3% Hidden Risk)",
+          "Long EUR/USD (1%) + Long GBP/USD (1%)",
+          "+ Short USD/CHF (1%) = 3.0% Short USD",
+          "One DXY spike stops all three trades together",
+          "Theme-Capped Budget (1% Isolated)",
+          "Pick the cleanest single USD setup (1.0%)",
+          "Or split 0.5% + 0.5% across two pairs",
+          "Aggregate driver loss stays capped at 1R"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:06:58.151Z"
+      }
+    },
+    {
+      "elementId": "data-rm-figure-scene",
+      "route": "/learn/risk-management-basics/",
+      "type": "interactive",
+      "selector": "figure[data-rm-figure=\"scene\"]",
+      "caption": "Synthetic equity simulation: keeping per-trade risk at 1% or stepping down during cold streaks prevents losing streaks from requiring triple-digit recovery gains.",
+      "domHash": "444bf3188c928008",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic equity simulation: keeping per-trade risk at 1% or stepping down during cold streaks prevents losing streaks from requiring triple-digit recovery gains. on \"Risk Management: Risk per Trade, Size and Drawdown\". Synthetic equity simulation: keeping per-trade risk at 1% or stepping down during cold streaks prevents losing streaks from requiring triple-digit recovery gains. Includes interactive step/playback controls.",
+        "keyElements": [
+          "$10,000",
+          "$7,500",
+          "1.0% / trade",
+          "DD: -0.0%",
+          "Need: +0.0%",
+          "1. Baseline ($10,000 Equity)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T18:08:34.190Z"
+      }
+    },
+    {
+      "elementId": "data-rm-figure-calculator",
+      "route": "/learn/risk-management-basics/",
+      "type": "svg",
+      "selector": "figure[data-rm-figure=\"calculator\"]",
+      "domHash": "e5aeceaeec40b41e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-rm-figure-calculator on \"Risk Management: Risk per Trade, Size and Drawdown\".",
+        "keyElements": [
+          "SVG element (figure[data-rm-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:10:10.438Z"
+      }
+    },
+    {
+      "elementId": "data-rm-figure-breakers",
+      "route": "/learn/risk-management-basics/",
+      "type": "svg",
+      "selector": "figure[data-rm-figure=\"breakers\"]",
+      "caption": "Pre-committed circuit breakers remove tilt decisions in the heat of a drawdown by specifying exact actions before losses occur.",
+      "domHash": "c0b8a6f3b5684f6e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Pre-committed circuit breakers remove tilt decisions in the heat of a drawdown by specifying exact actions before losses occur. on \"Risk Management: Risk per Trade, Size and Drawdown\". Pre-committed circuit breakers remove tilt decisions in the heat of a drawdown by specifying exact actions before losses occur.",
+        "keyElements": [
+          "Tier 1: Daily Cap",
+          "-2R to -3R Session Loss",
+          "Lock platform until next session",
+          "Tier 2: Weekly Throttle",
+          "-4R to -5R Weekly Drop",
+          "Halve risk per trade (1% -> 0.5%)",
+          "Tier 3: Equity Halt",
+          "-8% to -10% Peak Drop"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:11:45.298Z"
+      }
+    },
+    {
+      "elementId": "data-rm-figure-sequence",
+      "route": "/learn/risk-management-basics/",
+      "type": "svg",
+      "selector": "figure[data-rm-figure=\"sequence\"]",
+      "domHash": "061c268a909f8a47",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-rm-figure-sequence on \"Risk Management: Risk per Trade, Size and Drawdown\".",
+        "keyElements": [
+          "SVG element (figure[data-rm-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:13:20.802Z"
+      }
+    },
+    {
+      "elementId": "data-rm-figure-checklist",
+      "route": "/learn/risk-management-basics/",
+      "type": "svg",
+      "selector": "figure[data-rm-figure=\"checklist\"]",
+      "domHash": "740b7013eb4abdc5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-rm-figure-checklist on \"Risk Management: Risk per Trade, Size and Drawdown\".",
+        "keyElements": [
+          "SVG element (figure[data-rm-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:14:56.408Z"
+      }
+    }
+  ]
+}

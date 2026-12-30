@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-core-masterclasses-ifvg-masterclass",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/core-masterclasses/ifvg-masterclass/",
+  "title": "ICT inversion fair value gap: close-through and retest",
+  "contentHash": "0ced3701b55abc0af7ef950d7c905a7628d39a1d2758cff4d3b00f529b80d4a4",
+  "learnedAt": "2026-12-25T07:57:24.736Z",
+  "rawTextLength": 4525,
+  "headings": [
+    "ICT inversion fair value gap: close-through and retest",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Original Gap Creation",
+    "Liquidity Purge at High",
+    "Body Violation (Inversion)",
+    "Retest & Execution",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Does a wick through an FVG make it an inversion?",
+    "What does Inversion Fair Value Gap (I.F.V.G) Masterclass study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "inversion-fair-value-gap",
+      "term": "Inversion Fair Value Gap",
+      "summary": "An Inversion FVG is a failed auction signature where price decisively closes with a candle body through an established FVG, causing its internal polarity to invert so that support flips to resistance, or resistance flips to support.",
+      "rules": [
+        "Locate an existing Fair Value Gap (BISI or SIBI) created during earlier price action.",
+        "Observe price aggressively drive through the FVG rather than respecting it as support/resistance.",
+        "Verify that a candle body closes outside the opposite boundary of the FVG.",
+        "Extend the boundaries of the violated FVG into the future-it is now an Inversion FVG.",
+        "Wait for price to retrace back into the IFVG and execute in the direction of the inversion breakout."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/ifvg-masterclass/",
+          "heading": "The core idea",
+          "quote": "An Inversion FVG is not an anticipation setup-it is confirmation that an auction has already failed. When price decisively closes with a candle body through an established FVG, its internal polarity inverts: support flips to resistance, or resistance flips to support.",
+          "capturedAt": "2026-12-25T07:57:24.736Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-core-masterclasses-ifvg-masterclass-vis-1",
+      "route": "/tools/masterclass/core-masterclasses/ifvg-masterclass/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "A shaded rectangle representing an earlier bullish gap, penetrated by a large bearish displacement candle, followed by an upside retest that acts like a ceiling.",
+      "domHash": "0d9e1f4405be04c8",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "A shaded rectangle representing an earlier bullish gap, penetrated by a large bearish displacement candle, followed by an upside retest that acts like a ceiling. on \"ICT inversion fair value gap: close-through and retest\". A shaded rectangle representing an earlier bullish gap, penetrated by a large bearish displacement candle, followed by an upside retest that acts like a ceiling. Includes interactive step/playback controls.",
+        "keyElements": [
+          "LIQUIDITY RAID (PDH / BSL SWEPT)",
+          "ORIGINAL BULLISH FVG (BISI)",
+          "Stop Hunt (Turtle Soup)",
+          "BODY CLOSED BELOW → IFVG!",
+          "Short on Retest of IFVG",
+          "SELLSIDE LIQUIDITY DRAW (REQLs / PRE-MARKET LOWS)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:10:51.580Z"
+      }
+    }
+  ]
+}

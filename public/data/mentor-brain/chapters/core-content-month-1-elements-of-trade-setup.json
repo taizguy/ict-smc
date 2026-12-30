@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-85-core-content-month-1-elements-of-trade-setup",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/core-content-month-1-elements-of-trade-setup/",
+  "title": "Market Conditions: When Not to Trade",
+  "contentHash": "9c8bc9877612f2cb878c315eba25abf528757f5d401ab0dedce5b61a81ac4c39",
+  "learnedAt": "2026-12-25T07:52:47.322Z",
+  "rawTextLength": 13432,
+  "headings": [
+    "Market Conditions: When Not to Trade",
+    "Key Takeaways",
+    "37.1 Smart Money vs. Uninformed Money: Liquidity Providers vs. Speculators",
+    "37.2 The 4 Interbank Market Conditions",
+    "37.3 Equilibrium vs. Discount/Premium & Fair Valuation",
+    "37.4 Liquidity Runs & The Impulse Dealing Range",
+    "Six Objective 'When Not to Trade' Market Filters",
+    "Interactive Dealing-Range & Stand-Aside Condition Evaluator",
+    "Three Market-Condition Traps & Six Stand-Aside Gates",
+    "Frequently Asked Questions",
+    "How do I recognize choppy consolidation when I should not trade?+",
+    "Why is chasing an expansion candle a dangerous habit?+",
+    "Can the same chart be consolidating and expanding at the same time?+",
+    "Does Premium or Discount guarantee price must reverse at the 50% midpoint?+",
+    "What is the two-whipsaw rule for knowing when to stop trading?+",
+    "Why should I stand aside right before major economic announcements?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "consolidation",
+      "term": "Consolidation",
+      "summary": "Consolidation is one of the four descriptive market conditions, characterized by tight overlapping wicks, small bodies, and flat boundaries within a range-bound overlap.",
+      "rules": [
+        "Avoid breakout entries or scalps inside mid-range chop."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-1-elements-of-trade-setup/",
+          "heading": "37.2 The 4 Interbank Market Conditions",
+          "quote": "Consolidation Tight overlapping wicks, small bodies, flat boundaries Wait for expansion break or extreme sweep-reclaim Avoid breakout entries or scalps inside mid-range chop",
+          "capturedAt": "2026-12-25T07:52:47.322Z"
+        }
+      ]
+    },
+    {
+      "id": "expansion",
+      "term": "Expansion",
+      "summary": "Expansion is a directional departure or strong displacement candle that leaves fair value gaps (FVGs).",
+      "rules": [
+        "Never chase mid-expansion candles with wide stops."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-1-elements-of-trade-setup/",
+          "heading": "37.2 The 4 Interbank Market Conditions",
+          "quote": "Expansion Strong directional displacement candles leaving FVGs Wait for pullback into FVG or OB after impulse Never chase mid-expansion candles with wide stops",
+          "capturedAt": "2026-12-25T07:52:47.322Z"
+        }
+      ]
+    },
+    {
+      "id": "retracement",
+      "term": "Retracement",
+      "summary": "Retracement is an orderly counter-move back toward discount or premium, allowing traders to evaluate continuation setups at defined PD arrays.",
+      "rules": [
+        "Do not treat routine pullbacks as immediate reversals."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-1-elements-of-trade-setup/",
+          "heading": "37.2 The 4 Interbank Market Conditions",
+          "quote": "Retracement Orderly counter-move back toward Discount/Premium Evaluate continuation setup at defined PD array Do not treat routine pullbacks as immediate reversals",
+          "capturedAt": "2026-12-25T07:52:47.322Z"
+        }
+      ]
+    },
+    {
+      "id": "reversal",
+      "term": "Reversal",
+      "summary": "Reversal involves a sweep of a major pool combined with a verified market structure shift.",
+      "rules": [
+        "Enter only after structural shift completes.",
+        "Never catch falling knives on first level touch."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-1-elements-of-trade-setup/",
+          "heading": "37.2 The 4 Interbank Market Conditions",
+          "quote": "Reversal Sweep of major pool + verified Market Structure Shift Enter only after structural shift completes Never catch falling knives on first level touch",
+          "capturedAt": "2026-12-25T07:52:47.322Z"
+        }
+      ]
+    },
+    {
+      "id": "equilibrium-midpoint",
+      "term": "Equilibrium Midpoint",
+      "summary": "The midpoint of a dealing range calculated as (Dealing Range High + Dealing Range Low) divided by 2, which separates relative premium from relative discount.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-1-elements-of-trade-setup/",
+          "heading": "37.3 Equilibrium vs. Discount/Premium & Fair Valuation",
+          "quote": "Equilibrium Midpoint = (Dealing Range High + Dealing Range Low) ÷ 2 - Above = Relative Premium; Below = Relative Discount.",
+          "capturedAt": "2026-12-25T07:52:47.322Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-mc-figure-hero",
+      "route": "/learn/core-content-month-1-elements-of-trade-setup/",
+      "type": "svg",
+      "selector": "figure[data-mc-figure=\"hero\"]",
+      "caption": "Each market condition carries its own structural role and its own specific mistake—knowing when to wait is part of execution edge.",
+      "domHash": "668cd9438b53137b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Each market condition carries its own structural role and its own specific mistake—knowing when to wait is part of execution edge. on \"Market Conditions: When Not to Trade\". Each market condition carries its own structural role and its own specific mistake—knowing when to wait is part of execution edge.",
+        "keyElements": [
+          "1. Consolidation",
+          "Range-Bound Overlap",
+          "Skip mid-range chop",
+          "2. Expansion",
+          "Directional Departure",
+          "Never chase mid-leg",
+          "3. Retracement",
+          "Orderly Counter-Pull"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:07:41.333Z"
+      }
+    },
+    {
+      "elementId": "data-mc-figure-matrix",
+      "route": "/learn/core-content-month-1-elements-of-trade-setup/",
+      "type": "svg",
+      "selector": "figure[data-mc-figure=\"matrix\"]",
+      "caption": "Market-condition categories depend on your chosen timeframe and bounds—always specify scale before calling a move a trend or chop.",
+      "domHash": "91794a967e8832ba",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Market-condition categories depend on your chosen timeframe and bounds—always specify scale before calling a move a trend or chop. on \"Market Conditions: When Not to Trade\". Market-condition categories depend on your chosen timeframe and bounds—always specify scale before calling a move a trend or chop.",
+        "keyElements": [
+          "Higher Timeframe (Daily Bounds)",
+          "Consolidation inside prior week range",
+          "Define HTF boundaries before judging trend",
+          "Lower Timeframe (M15 Inside Range)",
+          "Same path shows expansion & retracement"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:09:16.543Z"
+      }
+    },
+    {
+      "elementId": "data-mc-figure-dealing-range",
+      "route": "/learn/core-content-month-1-elements-of-trade-setup/",
+      "type": "svg",
+      "selector": "figure[data-mc-figure=\"dealing-range\"]",
+      "caption": "Equilibrium midpoint = (High + Low) / 2 measures relative price position inside a chosen range—not intrinsic economic value.",
+      "domHash": "83c0015df22d4942",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Equilibrium midpoint = (High + Low) / 2 measures relative price position inside a chosen range—not intrinsic economic value. on \"Market Conditions: When Not to Trade\". Equilibrium midpoint = (High + Low) / 2 measures relative price position inside a chosen range—not intrinsic economic value.",
+        "keyElements": [
+          "Relative Premium Zone (>50%: 110 to 120)",
+          "Equilibrium = 110",
+          "Relative Discount Zone (<50%: 100 to 110)",
+          "Range High = 120",
+          "Range Low = 100"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:10:51.754Z"
+      }
+    },
+    {
+      "elementId": "data-mc-figure-chop",
+      "route": "/learn/core-content-month-1-elements-of-trade-setup/",
+      "type": "svg",
+      "selector": "figure[data-mc-figure=\"chop\"]",
+      "caption": "Refusing unreadable conditions preserves both financial capital and mental clarity for genuinely asymmetric sessions.",
+      "domHash": "385f521f6fb8be07",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Refusing unreadable conditions preserves both financial capital and mental clarity for genuinely asymmetric sessions. on \"Market Conditions: When Not to Trade\". Refusing unreadable conditions preserves both financial capital and mental clarity for genuinely asymmetric sessions.",
+        "keyElements": [
+          "Overlapping Chop / 50%",
+          "Long two-way wicks inside range",
+          "Wait for clear break outside bounds",
+          "Late Expansion / Knives",
+          "Chasing 80% moved candles",
+          "Wait for pullback or confirmed MSS",
+          "News / Holiday / 2-Stop",
+          "Pre-CPI freeze & double whipsaw"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:12:27.001Z"
+      }
+    },
+    {
+      "elementId": "data-mc-figure-scene",
+      "route": "/learn/core-content-month-1-elements-of-trade-setup/",
+      "type": "interactive",
+      "selector": "figure[data-mc-figure=\"scene\"]",
+      "caption": "Synthetic market-condition drill: standing aside during mid-range chop or unconfirmed falling knives protects capital for clean retracements.",
+      "domHash": "1b18634a821537dc",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic market-condition drill: standing aside during mid-range chop or unconfirmed falling knives protects capital for clean retracements. on \"Market Conditions: When Not to Trade\". Synthetic market-condition drill: standing aside during mid-range chop or unconfirmed falling knives protects capital for clean retracements. Includes interactive step/playback controls.",
+        "keyElements": [
+          "50% Equilibrium Midpoint",
+          "Consolidation",
+          "Wait for Break",
+          "1. Consolidation Origin"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T19:14:03.317Z"
+      }
+    },
+    {
+      "elementId": "data-mc-figure-calculator",
+      "route": "/learn/core-content-month-1-elements-of-trade-setup/",
+      "type": "svg",
+      "selector": "figure[data-mc-figure=\"calculator\"]",
+      "domHash": "d68ef0a2bd1e021d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-mc-figure-calculator on \"Market Conditions: When Not to Trade\".",
+        "keyElements": [
+          "SVG element (figure[data-mc-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:15:38.571Z"
+      }
+    },
+    {
+      "elementId": "data-mc-figure-sequence",
+      "route": "/learn/core-content-month-1-elements-of-trade-setup/",
+      "type": "svg",
+      "selector": "figure[data-mc-figure=\"sequence\"]",
+      "domHash": "fea12062feb90cd7",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-mc-figure-sequence on \"Market Conditions: When Not to Trade\".",
+        "keyElements": [
+          "SVG element (figure[data-mc-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:17:14.001Z"
+      }
+    },
+    {
+      "elementId": "data-mc-figure-checklist",
+      "route": "/learn/core-content-month-1-elements-of-trade-setup/",
+      "type": "svg",
+      "selector": "figure[data-mc-figure=\"checklist\"]",
+      "domHash": "492a9367c25fb11a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-mc-figure-checklist on \"Market Conditions: When Not to Trade\".",
+        "keyElements": [
+          "SVG element (figure[data-mc-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:18:49.644Z"
+      }
+    }
+  ]
+}

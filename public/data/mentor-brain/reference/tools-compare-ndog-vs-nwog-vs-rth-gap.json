@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-ndog-vs-nwog-vs-rth-gap",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/ndog-vs-nwog-vs-rth-gap/",
+  "title": "NDOG vs. NWOG vs. RTH Gap",
+  "contentHash": "01568486a4da4825ee32f88baed600d1ccf1126fe19fb7e5e3e65d43565ceb61",
+  "learnedAt": "2026-12-25T08:00:36.997Z",
+  "rawTextLength": 4730,
+  "headings": [
+    "NDOG vs. NWOG vs. RTH Gap",
+    "Key Operational Distinction",
+    "Test Settlement Gap Equilibrium vs. Reprice",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "ndog-nwog-rth-gap",
+      "term": "NDOG vs. NWOG vs. RTH Gap",
+      "summary": "NDOG and NWOG measure electronic futures settlement breaks between 17:00 and 18:00 ET, while RTH Gaps measure the cash equity close-to-open discontinuity from 16:00 to 09:30 ET.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/ndog-vs-nwog-vs-rth-gap/",
+          "quote": "NDOG/NWOG measure electronic futures settlement breaks (17:00-18:00 ET); RTH Gaps measure the cash equity close-to-open discontinuity (16:00-09:30 ET).",
+          "capturedAt": "2026-12-25T08:00:36.997Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/ndog-vs-nwog-vs-rth-gap/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Test Settlement Gap Equilibrium vs. Reprice",
+      "domHash": "fc1b2d630594568c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Test Settlement Gap Equilibrium vs. Reprice on \"NDOG vs. NWOG vs. RTH Gap\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "NDOG / NWOG GAP",
+          "50% CE",
+          "C1",
+          "C2",
+          "C3",
+          "C4 (DRAG)",
+          "EXPANSION →"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:11:43.600Z"
+      }
+    }
+  ]
+}

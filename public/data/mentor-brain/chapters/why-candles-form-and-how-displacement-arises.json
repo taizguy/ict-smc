@@ -6,7 +6,7 @@
   "route": "/learn/why-candles-form-and-how-displacement-arises/",
   "title": "Displacement Candles: How Price Moves",
   "contentHash": "e45369adbe17f9f159e5bb4e5671c3d54eb385aab807462d5a03c6219d48eccf",
-  "learnedAt": "2026-12-24T10:21:44.474Z",
+  "learnedAt": "2026-12-25T07:30:43.091Z",
   "rawTextLength": 8759,
   "headings": [
     "Displacement Candles: How Price Moves",
@@ -24,6 +24,7 @@
     "Does every displacement candle create a Fair Value Gap (FVG)?+",
     "What body percentage makes a candle look like displacement?+",
     "Does a body close beyond a swing always prove institutional intent?+",
+    "Practice & Quiz",
     "Sources and interpretation",
     "Where judgment is involved",
     "Continue Studying Displacement",
@@ -31,87 +32,58 @@
   ],
   "concepts": [
     {
-      "id": "chapter-05-why-candles-form-and-how-displacement-arises-takeaway",
-      "term": "Key Takeaway 1",
-      "summary": "A displacement candle is a relatively strong, one-sided directional expansion-typically featuring a dominant candle body, minimal opposing wicks, and an aggressive range expansion compared to recent candles-that often leaves behind a Fair Value Gap (FVG) and confirms commitment behind a Market Structure Shift (MSS).",
+      "id": "displacement-candle",
+      "term": "Displacement Candle",
+      "summary": "A displacement candle is a relatively strong, one-sided directional expansion featuring a dominant candle body, minimal opposing wicks, and an aggressive range expansion compared to recent candles, often leaving behind a Fair Value Gap and confirming commitment behind a Market Structure Shift.",
       "rules": [
-        "A displacement candle is a relatively strong, one-sided directional expansion-typically featuring a dominant candle body, minimal opposing wicks, and an aggressive range expansion compared to recent candles-that often leaves behind a Fair Value Gap (FVG) and confirms commitment behind a Market Structure Shift (MSS)."
+        "Typically 60%-85%+ body; tiny wicks",
+        "Compare total candle range against the prior 10-candle baseline"
       ],
       "prerequisites": [],
       "citations": [
         {
           "url": "/learn/why-candles-form-and-how-displacement-arises/",
-          "heading": "Key Takeaways",
+          "heading": "Displacement Candles: How Price Moves",
           "quote": "A displacement candle is a relatively strong, one-sided directional expansion-typically featuring a dominant candle body, minimal opposing wicks, and an aggressive range expansion compared to recent candles-that often leaves behind a Fair Value Gap (FVG) and confirms commitment behind a Market Structure Shift (MSS).",
-          "capturedAt": "2026-12-24T10:21:44.474Z"
+          "capturedAt": "2026-12-25T07:30:43.091Z"
         }
       ]
     },
     {
-      "id": "chapter-05-why-candles-form-and-how-displacement-arises-takeaway",
-      "term": "Key Takeaway 2",
-      "summary": "Candlesticks as Time Containers: Wicks vs. Bodies",
+      "id": "body-ratio-rule-of-thumb",
+      "term": "Body Ratio Rule of Thumb",
+      "summary": "A measure of candle conviction determined by comparing the open-close body to the total high-low range.",
       "rules": [
-        "Candlesticks as Time Containers: Wicks vs. Bodies"
+        "Verify the candle body spans a dominant share of the high-low range"
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "Displacement Candle"
+      ],
       "citations": [
         {
           "url": "/learn/why-candles-form-and-how-displacement-arises/",
-          "heading": "Key Takeaways",
-          "quote": "Candlesticks as Time Containers: Wicks vs. Bodies",
-          "capturedAt": "2026-12-24T10:21:44.474Z"
+          "heading": "1. Candlesticks as Time Containers: Wicks vs. Bodies",
+          "quote": "Body Ratio Rule of Thumb: A candle with a $10.00 total High-Low range and an $8.00 Open-Close body has an 80% body ratio (high conviction, minimal rejection). A candle with a $10.00 range and a $2.50 body has a 25% body ratio (heavy two-sided rejection wicks, low displacement).",
+          "capturedAt": "2026-12-25T07:30:43.091Z"
         }
       ]
     },
     {
-      "id": "chapter-05-why-candles-form-and-how-displacement-arises-takeaway",
-      "term": "Key Takeaway 3",
-      "summary": "The Anatomy of Displacement vs. Retail Momentum & Lazy Drift",
+      "id": "four-step-chronology",
+      "term": "4-Step Chronology",
+      "summary": "The price-delivery study sequence where displacement acts as the bridge between a liquidity sweep and a structural entry zone.",
       "rules": [
-        "The Anatomy of Displacement vs. Retail Momentum & Lazy Drift"
+        "Liquidity Sweep leads to Displacement Surge, which leads to MSS Swing Break, followed by FVG / OB Retrace"
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "Displacement Candle"
+      ],
       "citations": [
         {
           "url": "/learn/why-candles-form-and-how-displacement-arises/",
-          "heading": "Key Takeaways",
-          "quote": "The Anatomy of Displacement vs. Retail Momentum & Lazy Drift",
-          "capturedAt": "2026-12-24T10:21:44.474Z"
-        }
-      ]
-    },
-    {
-      "id": "chapter-05-why-candles-form-and-how-displacement-arises-takeaway",
-      "term": "Key Takeaway 4",
-      "summary": "3D Displacement Expansion Prism",
-      "rules": [
-        "3D Displacement Expansion Prism"
-      ],
-      "prerequisites": [],
-      "citations": [
-        {
-          "url": "/learn/why-candles-form-and-how-displacement-arises/",
-          "heading": "Key Takeaways",
-          "quote": "3D Displacement Expansion Prism",
-          "capturedAt": "2026-12-24T10:21:44.474Z"
-        }
-      ]
-    },
-    {
-      "id": "chapter-05-why-candles-form-and-how-displacement-arises-takeaway",
-      "term": "Key Takeaway 5",
-      "summary": "The 4-Step Chronology: Sweep → Displacement → MSS → FVG",
-      "rules": [
-        "The 4-Step Chronology: Sweep → Displacement → MSS → FVG"
-      ],
-      "prerequisites": [],
-      "citations": [
-        {
-          "url": "/learn/why-candles-form-and-how-displacement-arises/",
-          "heading": "Key Takeaways",
-          "quote": "The 4-Step Chronology: Sweep → Displacement → MSS → FVG",
-          "capturedAt": "2026-12-24T10:21:44.474Z"
+          "heading": "4. The 4-Step Chronology: Sweep → Displacement → MSS → FVG",
+          "quote": "In ICT/SMC price-delivery study, displacement acts as the bridge between a liquidity sweep and a structural entry zone.",
+          "capturedAt": "2026-12-25T07:30:43.091Z"
         }
       ]
     }
@@ -123,7 +95,22 @@
       "type": "svg",
       "selector": "figure[data-dc-figure=\"hero\"]",
       "domHash": "c2c28a65a7e66886",
-      "hasStepControls": false
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram compares a high-conviction displacement candle featuring an 82 percent body ratio with a wicky indecision candle showing a 28 percent body ratio, highlighting differences in range expansion, wick sizes, and structural conviction.",
+        "keyElements": [
+          "Displacement Candle (82% Body) with tiny top and bottom wicks and a close near the high",
+          "Expansion multiple labeled as 1.8x Prior Avg Range",
+          "Wicky Indecision Candle (28% Body) with long upper and lower shadows indicating heavy two-sided rejection",
+          "Label indicating Weak structural conviction for the wicky indecision candle"
+        ],
+        "commonMistakes": [
+          "Chasing Candle 2 by buying at the top of a huge expansion candle without waiting for a pullback",
+          "Treating mid-range news spikes as displacement without a prior liquidity sweep",
+          "Calling slow overlapping drift a structural shift"
+        ],
+        "verifiedAt": "2026-12-25T08:10:53.131Z"
+      }
     },
     {
       "elementId": "data-dc-figure-anatomy",
@@ -131,7 +118,19 @@
       "type": "svg",
       "selector": "figure[data-dc-figure=\"anatomy\"]",
       "domHash": "4f343f6f378ea161",
-      "hasStepControls": false
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image illustrates the Wick Crossing vs. Body Close Nuance, comparing a wick-only crossing of a prior swing reference level against a decisive body close beyond the level.",
+        "keyElements": [
+          "Prior Swing Reference Level",
+          "Wick-Only Crossing",
+          "Decisive Body Close Beyond Level"
+        ],
+        "commonMistakes": [
+          "Treating a wick crossing as an automatic false move or a body close as proof of genuine institutional intent without recording them separately"
+        ],
+        "verifiedAt": "2026-12-25T08:10:56.995Z"
+      }
     },
     {
       "elementId": "data-dc-figure-scene",
@@ -140,7 +139,22 @@
       "selector": "figure[data-dc-figure=\"scene\"]",
       "caption": "Compare energetic one-sided displacement leaving an unmitigated amber Fair Value Gap against slow, overlapping drift candles.",
       "domHash": "dab72e8a517cd7f5",
-      "hasStepControls": true
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The diagram displays an interactive educational module illustrating the 'Displacement Expansion Stage' for bullish displacement and Fair Value Gap (FVG) formation, showing sequential candlestick steps across a Prior Swing High reference level.",
+        "keyElements": [
+          "Bullish Displacement + Fvg toggle and metrics showing 84% Body and 1.9x Avg Range",
+          "Prior Swing High reference line",
+          "Numbered steps detailing consolidation, Candle 1 anchor, and Candle 3 FVG confirmation",
+          "Playback control buttons including Play, Pause, Step, and Reset"
+        ],
+        "commonMistakes": [
+          "Chasing Candle 2 at the top of a huge expansion candle without waiting for a pullback",
+          "Treating mid-range news spikes as high-conviction displacement without key structure sweeps",
+          "Calling slow drifting candles a genuine shift or market structure break"
+        ],
+        "verifiedAt": "2026-12-25T08:11:00.568Z"
+      }
     },
     {
       "elementId": "data-dc-figure-sequence",
@@ -148,7 +162,22 @@
       "type": "svg",
       "selector": "figure[data-dc-figure=\"sequence\"]",
       "domHash": "c27b6dc8df16d115",
-      "hasStepControls": false
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the 4-step chronology of price delivery in ICT/SMC trading: Liquidity Sweep, Displacement Surge, MSS Swing Break, and FVG/OB Retrace.",
+        "keyElements": [
+          "Step 1: Liquidity Sweep",
+          "Step 2: Displacement Surge",
+          "Step 3: MSS Swing Break",
+          "Step 4: FVG / OB Retrace"
+        ],
+        "commonMistakes": [
+          "Chasing Candle 2",
+          "Mid-Range News Spike",
+          "Calling Drift a Shift"
+        ],
+        "verifiedAt": "2026-12-25T08:11:03.760Z"
+      }
     },
     {
       "elementId": "data-dc-figure-comics",
@@ -156,7 +185,21 @@
       "type": "svg",
       "selector": "figure[data-dc-figure=\"comics\"]",
       "domHash": "cffee92d95771f78",
-      "hasStepControls": false
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An educational diagram outlining three common mistakes made when trading displacement candles in market structure analysis.",
+        "keyElements": [
+          "Chasing Candle 2: Buying at the top of a huge green candle and getting stopped out on a pullback.",
+          "Mid-Range News Spike: Treating a sudden spike inside a messy range without sweeping a key high or low as displacement.",
+          "Calling Drift a Shift: Misinterpreting overlapping dojis bleeding past a minor high as a valid market structure shift."
+        ],
+        "commonMistakes": [
+          "Buying at the very top of a large impulse candle instead of waiting for a retracement into the FVG.",
+          "Mistaking mid-range spikes without liquidity sweeps for valid displacement.",
+          "Treating slow, overlapping drift candles as high-conviction structural shifts."
+        ],
+        "verifiedAt": "2026-12-25T08:11:08.084Z"
+      }
     },
     {
       "elementId": "data-dc-figure-animated",
@@ -164,7 +207,22 @@
       "type": "interactive",
       "selector": "figure[data-dc-figure=\"animated\"]",
       "domHash": "57c62c7a4d102bed",
-      "hasStepControls": true
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "An interactive diagram titled 3-Candle Displacement & FVG Formation showing steps to explain how rapid one-sided expansion leaves an unfilled Fair Value Gap, currently focused on Candle 1 (Anchor High).",
+        "keyElements": [
+          "3-Candle Displacement & FVG Formation header",
+          "Control buttons: Candle 1, Candle 2, Candle 3, Play, and Reset",
+          "Candle 1 (Anchor High) display showing a single candle with an upper wick boundary labeled C1",
+          "Descriptive text explaining Candle 1 sets the upper wick boundary before the energetic breakout"
+        ],
+        "commonMistakes": [
+          "Chasing Candle 2 by buying at the top of a huge green candle",
+          "Mid-range news spikes treated as displacement without sweeping key levels",
+          "Calling slow overlapping drift a shift without displacement commitment"
+        ],
+        "verifiedAt": "2026-12-25T08:11:15.056Z"
+      }
     },
     {
       "elementId": "data-dc-figure-calculator",
@@ -172,7 +230,27 @@
       "type": "svg",
       "selector": "figure[data-dc-figure=\"calculator\"]",
       "domHash": "38788cb32ee29e07",
-      "hasStepControls": false
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Displacement Body-Ratio & Expansion Calculator displaying input fields with specific values for Open, High, Low, Close, and Prior Avg Range, along with the resulting Body Ratio, Expansion Multiple, and Classification.",
+        "keyElements": [
+          "Displacement Body-Ratio & Expansion Calculator",
+          "Open value set to 100",
+          "High value set to 110",
+          "Low value set to 99",
+          "Close value set to 109",
+          "Prior Avg Range value set to 5.5",
+          "Body Ratio showing 82%",
+          "Expansion Multiple showing 2x",
+          "Classification showing Strong Displacement"
+        ],
+        "commonMistakes": [
+          "Chasing Candle 2",
+          "Mid-Range News Spike",
+          "Calling Drift a Shift"
+        ],
+        "verifiedAt": "2026-12-25T08:11:17.805Z"
+      }
     },
     {
       "elementId": "data-dc-figure-checklist",
@@ -180,7 +258,24 @@
       "type": "svg",
       "selector": "figure[data-dc-figure=\"checklist\"]",
       "domHash": "f8450ce4153c7ce0",
-      "hasStepControls": false
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the 6-Gate Displacement Checklist from the trading education page, which lists verification steps to define displacement measurement conventions before replaying a chart.",
+        "keyElements": [
+          "Confirm the data feed (last trade, bid, or ask) and session boundary.",
+          "Record initial wick crossing and candle body close separately.",
+          "Verify the candle body spans a dominant share of the high-low range.",
+          "Compare total candle range against the prior 10-candle baseline.",
+          "Check whether the expansion occurred after a liquidity sweep or PD array tap.",
+          "Log any 3-candle Fair Value Gap separately without assuming a guaranteed fill."
+        ],
+        "commonMistakes": [
+          "Chasing Candle 2",
+          "Mid-Range News Spike",
+          "Calling Drift a Shift"
+        ],
+        "verifiedAt": "2026-12-25T08:11:21.162Z"
+      }
     }
   ]
 }

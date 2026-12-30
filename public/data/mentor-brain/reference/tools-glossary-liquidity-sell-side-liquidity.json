@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-liquidity-sell-side-liquidity",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/liquidity/sell-side-liquidity/",
+  "title": "Sell-side liquidity",
+  "contentHash": "c1f8f8f69c06d74f516e31e94dff33cd3a3eca72ad1b2815fafd31f7e6d8705a",
+  "learnedAt": "2026-12-25T08:03:34.915Z",
+  "rawTextLength": 5306,
+  "headings": [
+    "Sell-side liquidity",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "sell-side-liquidity",
+      "term": "Sell-side liquidity",
+      "summary": "In ICT terminology, lows are potential sell-stop references, and a chart low represents a visible price reference rather than a verified inventory of orders.",
+      "rules": [
+        "Mark a prior low and define a reclaim rule before the breach.",
+        "Separate a wick below the low from acceptance beneath it."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/liquidity/sell-side-liquidity/",
+          "heading": "Definition and scope",
+          "quote": "In ICT terminology, lows are potential sell-stop references. A chart low is a visible price reference, not a verified inventory of orders.",
+          "capturedAt": "2026-12-25T08:03:34.915Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-liquidity-sell-side-liquidity-vis-1",
+      "route": "/tools/glossary/liquidity/sell-side-liquidity/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a low at 95 is breached to 94. A return close at 96 is a reclaim; several closes at 93 describe a different outcome.",
+      "domHash": "1eb7249152506024",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a low at 95 is breached to 94. A return close at 96 is a reclaim; several closes at 93 describe a different outcome. on \"Sell-side liquidity\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a low at 95 is breached to 94. A return close at 96 is a reclaim; several closes at 93 describe a different outcome.",
+        "keyElements": [
+          "Previous Low / Equal Lows (SSL)",
+          "Sweep",
+          "Bullish MSS",
+          "Bullish FVG",
+          "Delivery toward BSL"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:13:55.670Z"
+      }
+    }
+  ]
+}

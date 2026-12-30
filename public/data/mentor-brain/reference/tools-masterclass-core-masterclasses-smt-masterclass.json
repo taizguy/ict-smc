@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-core-masterclasses-smt-masterclass",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/core-masterclasses/smt-masterclass/",
+  "title": "ICT SMT divergence: comparing correlated market swings",
+  "contentHash": "31c4ac0dfcbf39124a4192773cfae3dd21218621c098a6c402685eec110a0d9b",
+  "learnedAt": "2026-12-25T07:58:41.841Z",
+  "rawTextLength": 3798,
+  "headings": [
+    "ICT SMT divergence: comparing correlated market swings",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Side-by-Side Monitoring",
+    "Spot the Divergence",
+    "Wait for CISD",
+    "Execute with Precision",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "If ES makes a higher high and NQ does not, must NQ catch up?",
+    "What does Smart Money Technique (SMT) Masterclass study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "smt-divergence",
+      "term": "SMT Divergence",
+      "summary": "SMT Divergence occurs when two fundamentally correlated assets decouple, with one asset making a higher high or lower low while the other fails to do so, revealing institutional accumulation or distribution.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/smt-masterclass/",
+          "heading": "The core idea",
+          "quote": "SMT Divergence occurs when two fundamentally correlated assets decouple: one asset makes a higher high (or lower low), while the other fails to do so.",
+          "capturedAt": "2026-12-25T07:58:41.841Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-core-masterclasses-smt-masterclass-vis-1",
+      "route": "/tools/masterclass/core-masterclasses/smt-masterclass/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "Two stacked market traces share a time guide but form different corresponding highs. Illustrative reference geometry, not a historical chart or trade signal.",
+      "domHash": "d3e7cd03a0568fbf",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Two stacked market traces share a time guide but form different corresponding highs. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT SMT divergence: comparing correlated market swings\". Two stacked market traces share a time guide but form different corresponding highs. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Market A",
+          "Market B",
+          "Corresponding highs"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:35:44.904Z"
+      }
+    }
+  ]
+}

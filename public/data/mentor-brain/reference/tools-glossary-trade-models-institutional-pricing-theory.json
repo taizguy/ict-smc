@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-trade-models-institutional-pricing-theory",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/trade-models/institutional-pricing-theory/",
+  "title": "Pricing Levels (00, 20, 50, 80)",
+  "contentHash": "63e2668e1afbabc54a2f14e7a08435d95c61d5fc40b3266d2c0ac60d47fe7122",
+  "learnedAt": "2026-12-25T08:05:03.071Z",
+  "rawTextLength": 7618,
+  "headings": [
+    "Pricing Levels (00, 20, 50, 80)",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "pricing-levels-00-20-50-80",
+      "term": "Pricing Levels (00, 20, 50, 80)",
+      "summary": "ICT pricing-level teaching uses selected round and fractional references such as 00, 20, 50 and 80. These labels do not establish where institutions must transact.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/institutional-pricing-theory/",
+          "quote": "ICT pricing-level teaching uses selected round and fractional references such as 00, 20, 50 and 80. These labels do not establish where institutions must transact.",
+          "capturedAt": "2026-12-25T08:05:03.071Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-trade-models-institutional-pricing-theory-vis-1",
+      "route": "/tools/glossary/trade-models/institutional-pricing-theory/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: within 100–200, references at 100, 120, 150 and 180 describe positions in the interval. Passing 150 does not require a move to 180.",
+      "domHash": "b0c5ad7bee224926",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: within 100–200, references at 100, 120, 150 and 180 describe positions in the interval. Passing 150 does not require a move to 180. on \"Pricing Levels (00, 20, 50, 80)\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: within 100–200, references at 100, 120, 150 and 180 describe positions in the interval. Passing 15",
+        "keyElements": [
+          "00 (100% High)",
+          "80 Level",
+          "50 Equilibrium",
+          "20 Level",
+          "00 (0% Base)",
+          "Reference scale only — requires entry rules"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:48:27.609Z"
+      }
+    }
+  ]
+}

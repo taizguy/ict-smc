@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-21-inducement-false-breakouts",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/inducement-false-breakouts/",
+  "title": "Inducement and False Breakouts",
+  "contentHash": "114d85e225258f97399e821174e2c629860e4eec8884fc631feb5d4d93db5569",
+  "learnedAt": "2026-12-25T07:34:33.900Z",
+  "rawTextLength": 14227,
+  "headings": [
+    "Inducement and False Breakouts",
+    "Key Takeaways",
+    "What is inducement in trading and why do false breakouts happen?",
+    "Valid vs. invalid pullbacks: how to mark real inducement",
+    "Inducement vs. liquidity sweep vs. false breakout vs. BOS",
+    "Worked numerical example: premature IDM entry vs. extreme POI",
+    "Failed inducement, edge cases, and multi-timeframe nesting",
+    "Frequently Asked Questions",
+    "What is inducement (IDM) in Smart Money Concepts?+",
+    "How do you tell a valid inducement pullback from chart noise?+",
+    "What is the difference between inducement and a false breakout?+",
+    "Should you enter immediately as soon as inducement is swept?+",
+    "Can a false breakout or inducement setup fail?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "inducement-idm",
+      "term": "Inducement (IDM)",
+      "summary": "Inducement (IDM) describes a minor swing high, minor swing low, or short-lived pullback that forms directly in front of a higher-probability Point of Interest such as an unmitigated Order Block or Fair Value Gap, where premature entries and resting stop-loss orders concentrate.",
+      "rules": [
+        "Mechanical qualification requires breaking the prior extreme bar without violating the impulse origin.",
+        "Inside bars are chart noise rather than structural inducement."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/inducement-false-breakouts/",
+          "quote": "Inducement (IDM) is a minor structural pullback or short-term swing sitting directly ahead of a deeper reference zone such as an unmitigated Order Block or Fair Value Gap.",
+          "capturedAt": "2026-12-25T07:34:33.900Z"
+        },
+        {
+          "url": "/learn/inducement-false-breakouts/",
+          "quote": "Inducement (IDM) is an internal pullback or minor swing reference located ahead of a deeper unmitigated Order Block, Fair Value Gap, or extreme swing boundary, where premature entries and resting stop orders often concentrate before the deeper reference is tested.",
+          "capturedAt": "2026-12-25T07:34:33.900Z"
+        }
+      ]
+    },
+    {
+      "id": "false-breakout",
+      "term": "False Breakout",
+      "summary": "A false breakout occurs when price pushes briefly past a visible high, low, trendline, or support and resistance boundary, triggers breakout entries and stop orders sitting beyond that threshold, and then snaps back inside the prior range.",
+      "rules": [
+        "Candlesticks show price crossing a threshold and closing back inside.",
+        "Candlestick data alone never proves who placed those stops or establishes deliberate coordination."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/inducement-false-breakouts/",
+          "quote": "A false breakout occurs when price pushes briefly past a visible high, low, trendline, or support/resistance boundary, triggers breakout entries and stop orders sitting beyond that threshold, and then snaps back inside the prior range.",
+          "capturedAt": "2026-12-25T07:34:33.900Z"
+        }
+      ]
+    },
+    {
+      "id": "break-of-structure-bos",
+      "term": "Break of Structure (BOS)",
+      "summary": "A Break of Structure requires sustained body acceptance beyond a structural swing in the direction of the trend.",
+      "rules": [
+        "Requires sustained body acceptance beyond a structural swing in the trend direction."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/inducement-false-breakouts/",
+          "quote": "A Break of Structure (BOS) requires sustained body acceptance beyond a structural swing in the trend direction, whereas a false breakout or liquidity sweep probes a level and rejects back inside.",
+          "capturedAt": "2026-12-25T07:34:33.900Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-idm-figure-hero",
+      "route": "/learn/inducement-false-breakouts/",
+      "type": "svg",
+      "selector": "figure[data-idm-figure=\"hero\"]",
+      "caption": "An internal pullback ahead of an unmitigated zone attracts early stops, yet clearing it still requires structural MSS confirmation.",
+      "domHash": "5058be0be13b47b0",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a comparison between an early entry trap at an inducement shelf and a disciplined trade sequence that waits for an inducement sweep into an unmitigated order block followed by a Market Structure Shift (MSS).",
+        "keyElements": [
+          "IDM Shelf (110.5) labelled as The Cheese",
+          "Early long at 110.80 trap getting swept",
+          "Deeper Unmitigated OB spanning 102-104",
+          "Sweep clearing IDM into 103.20 OB leading to Bullish MSS"
+        ],
+        "commonMistakes": [
+          "Entering early at the minor IDM shelf instead of waiting for the deeper zone",
+          "Failing to wait for structural MSS confirmation after the IDM sweep"
+        ],
+        "verifiedAt": "2026-12-25T08:24:37.483Z"
+      }
+    },
+    {
+      "elementId": "data-idm-figure-anatomy",
+      "route": "/learn/inducement-false-breakouts/",
+      "type": "svg",
+      "selector": "figure[data-idm-figure=\"anatomy\"]",
+      "caption": "Fixing a candle-sweep rule ahead of chart replay prevents drawing imaginary inducement shelves on inside-bar pauses.",
+      "domHash": "6363aa05f14df809",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates pullback qualification rules for identifying valid inducement (IDM) shelves versus invalid inside-bar noise.",
+        "keyElements": [
+          "Valid pullback section showing Bar 2 breaking below Bar 1 low to form a valid IDM shelf",
+          "Invalid noise section showing Bar 2 staying inside Bar 1 range to be ignored as IDM",
+          "Candle Rule indicator and associated text descriptions"
+        ],
+        "commonMistakes": [
+          "Labeling every minor pause or inside candle as inducement",
+          "Drawing imaginary inducement shelves on inside-bar pauses instead of applying a strict candle-sweep rule ahead of chart replay"
+        ],
+        "verifiedAt": "2026-12-25T08:24:39.959Z"
+      }
+    },
+    {
+      "elementId": "data-idm-figure-comparison",
+      "route": "/learn/inducement-false-breakouts/",
+      "type": "svg",
+      "selector": "figure[data-idm-figure=\"comparison\"]",
+      "caption": "Body closes beyond a boundary vs. quick wick rejections separate trend continuation (BOS) from failed breakouts and sweeps.",
+      "domHash": "8a1c60d59a454efc",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The figure illustrates a comparison of four related market events: Inducement (IDM), False Breakout, Liquidity Sweep, and Valid BOS, highlighting how candle body closures versus quick wick rejections differentiate trend continuations from failed breakouts and sweeps.",
+        "keyElements": [
+          "Inducement (IDM): Internal pre-POI trap cleared before OB/FVG",
+          "False Breakout: Range edge probe that closes back inside the range",
+          "Liquidity Sweep: Major BSL/SSL raid requiring an opposite Market Structure Shift",
+          "Valid BOS: Trend continuation characterized by a sustained body close beyond the boundary"
+        ],
+        "commonMistakes": [
+          "Treating inducement as an automatic reversal trigger without checking higher-timeframe order flow",
+          "Labelling minor inside-bar pauses as valid inducement pullbacks",
+          "Confusing quick wick rejections of false breakouts and sweeps with true trend-continuation body closes"
+        ],
+        "verifiedAt": "2026-12-25T08:24:44.328Z"
+      }
+    },
+    {
+      "elementId": "data-idm-figure-scene",
+      "route": "/learn/inducement-false-breakouts/",
+      "type": "interactive",
+      "selector": "figure[data-idm-figure=\"scene\"]",
+      "caption": "Toggle between bullish sweep, bearish trap, and failed continuation to see why post-sweep confirmation matters.",
+      "domHash": "6fa2b93252772b63",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The image shows an interactive Notebook Quiz Stage illustrating 'Inducement (\"The Cheese\") vs. True POI' within a trading chart. It details a 4-stage process consisting of impulse and extreme Order Block, minor IDM shelf, IDM sweep into OB, and a bullish Market Structure Shift (MSS).",
+        "keyElements": [
+          "Notebook Quiz Stage showing candles C1 through C6",
+          "IDM (\"The Cheese\") shelf marked around 110.5",
+          "True Institutional POI zone spanning 102-104",
+          "Active Recall Quiz panel prompting the user where to wait after C3-C4 prints a pullback",
+          "Stage description highlighting C6 displacing upward to confirm a bullish Market Structure Shift"
+        ],
+        "commonMistakes": [
+          "Entering early at C4 (IDM) instead of waiting for the IDM sweep and POI confirmation",
+          "Failing to wait for a post-sweep Market Structure Shift",
+          "Labeling every minor pause or inside candle as valid inducement"
+        ],
+        "verifiedAt": "2026-12-25T08:24:49.914Z"
+      }
+    },
+    {
+      "elementId": "data-idm-figure-workflow",
+      "route": "/learn/inducement-false-breakouts/",
+      "type": "svg",
+      "selector": "figure[data-idm-figure=\"workflow\"]",
+      "caption": "Always preserve a stand-aside path if price slices through the extreme POI with body closes and fails to confirm an MSS.",
+      "domHash": "05650cad3d26a436",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a 4-stage pre-POI inducement filter and failure branch decision flow workflow consisting of four connected steps: marking the extreme OB/FVG, identifying a valid candle-swept inducement pullback, clearing inducement into the POI via a sweep and tap, and waiting for a Market Structure Shift or standing aside.",
+        "keyElements": [
+          "Step 1: Impulse & POI (Mark extreme OB/FVG)",
+          "Step 2: Valid IDM (Candle-swept pullback)",
+          "Step 3: Sweep + Tap (Clear IDM into POI)",
+          "Step 4: MSS or Skip (Close break -> stand aside)"
+        ],
+        "commonMistakes": [
+          "Slicing through the extreme POI with body closes while failing to confirm an MSS without preserving a stand-aside path."
+        ],
+        "verifiedAt": "2026-12-25T08:24:52.153Z"
+      }
+    },
+    {
+      "elementId": "data-idm-figure-calculator",
+      "route": "/learn/inducement-false-breakouts/",
+      "type": "svg",
+      "selector": "figure[data-idm-figure=\"calculator\"]",
+      "caption": "Separate wick excursion past an inducement shelf from candle-body acceptance beyond your extreme POI.",
+      "domHash": "c1460c6480a35096",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Interactive Inducement & False-Breakout Filter Evaluator calculator displaying a bullish study bias with specific price parameters for IDM shelf, deeper POI, sweep wick extreme, and candle close, resulting in an Inducement Swept + Wick Rejection classification.",
+        "keyElements": [
+          "Interactive Inducement & False-Breakout Filter Evaluator title with Wick vs. Close toggle",
+          "Study Bias set to Bullish (Sweep Low)",
+          "IDM Shelf Price set to 110.5",
+          "Deeper POI Price set to 103.5",
+          "Sweep Wick Extreme set to 103.2",
+          "Candle Close Price set to 111.2",
+          "Pullback Swept Prior Bar set to Yes - Valid Pullback",
+          "Classification box displaying Inducement Swept + Wick Rejection",
+          "Sweep Excursion value of 7.30 pts",
+          "IDM-to-POI Buffer value of 7.00 pts",
+          "Explanatory text advising to wait for a structural shift before committing",
+          "Caption text separating wick excursion past an inducement shelf from candle-body acceptance beyond the extreme POI"
+        ],
+        "commonMistakes": [
+          "Entering prematurely before waiting for a structural shift",
+          "Treating inside bars as valid structural inducement",
+          "Failing to separate wick excursions from candle-body acceptances beyond the extreme POI"
+        ],
+        "verifiedAt": "2026-12-25T08:24:56.363Z"
+      }
+    },
+    {
+      "elementId": "data-idm-figure-sequence",
+      "route": "/learn/inducement-false-breakouts/",
+      "type": "interactive",
+      "selector": "figure[data-idm-figure=\"sequence\"]",
+      "caption": "Keep inducement rules consistent across both winning reversals and losing continuations during chart replay.",
+      "domHash": "89c6268694246195",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The image shows an interactive 4-step inducement replay sequence widget titled 'Interactive 4-Step Inducement Replay Sequence' with Step 1 selected, explaining how to anchor the impulse origin and extreme POI.",
+        "keyElements": [
+          "Interactive 4-Step Inducement Replay Sequence widget",
+          "Step 1 button selected (highlighted in orange)",
+          "Step 2, Step 3, and Step 4 unselected buttons",
+          "Step 1 text describing how to anchor the impulse origin and extreme POI",
+          "Caption instructing to keep inducement rules consistent across both winning reversals and losing continuations during chart replay"
+        ],
+        "commonMistakes": [
+          "Looking for minor pullbacks before identifying the unmitigated Order Block or FVG near the start of the impulse leg",
+          "Inconsistent application of inducement rules across chart replay"
+        ],
+        "verifiedAt": "2026-12-25T08:25:00.552Z"
+      }
+    },
+    {
+      "elementId": "data-idm-figure-checklist",
+      "route": "/learn/inducement-false-breakouts/",
+      "type": "svg",
+      "selector": "figure[data-idm-figure=\"checklist\"]",
+      "caption": "Inducement filters early traps—it never eliminates market risk or replaces predefined stop invalidation.",
+      "domHash": "e470006d6e834cbe",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the 6-Gate Inducement and False-Breakout Replay Checklist interface element with six interactive checkbox items and a completion status indicator of 0 out of 6.",
+        "keyElements": [
+          "Verified the internal pullback swept the preceding extreme bar rather than staying an inside bar.",
+          "Checked whether an unmitigated Order Block or FVG sits directly beyond the inducement shelf.",
+          "Distinguished a wick-back false breakout from consecutive body-close acceptance.",
+          "Waited for a post-sweep Market Structure Shift instead of blind-catching the falling wick.",
+          "Predefined exact invalidation, spread/slippage allowance, and contract sizing before entry.",
+          "Logged failed inducement continuations alongside textbook reversals in my replay sheet."
+        ],
+        "commonMistakes": [
+          "Failing to verify if the internal pullback swept the preceding extreme bar instead of remaining an inside bar.",
+          "Neglecting to check for an unmitigated Order Block or FVG beyond the inducement shelf.",
+          "Confusing a wick-back false breakout with consecutive body-close acceptance.",
+          "Attempting to blind-catch a falling wick instead of waiting for a post-sweep Market Structure Shift.",
+          "Entering without predefining exact invalidation, spread/slippage allowance, and contract sizing.",
+          "Failing to log failed inducement continuations alongside textbook reversals in the replay sheet."
+        ],
+        "verifiedAt": "2026-12-25T08:25:05.066Z"
+      }
+    }
+  ]
+}

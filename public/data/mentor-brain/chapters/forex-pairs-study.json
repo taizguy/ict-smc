@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-95-forex-pairs-study",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/forex-pairs-study/",
+  "title": "Forex Pairs: EUR/USD and GBP/USD Study",
+  "contentHash": "8b510297020773b080b217ed63481dda57ce3dff1bdd84b79f3f31ac399dd628",
+  "learnedAt": "2026-12-25T07:55:14.840Z",
+  "rawTextLength": 14042,
+  "headings": [
+    "Forex Pairs: EUR/USD and GBP/USD Study",
+    "Key Takeaways",
+    "DXY Inverse Correlation: The Top-Down Anchor for EUR/USD & GBP/USD",
+    "EUR/USD ('Fiber') vs. GBP/USD ('Cable') Market Personality",
+    "Using EUR/GBP Relative Strength to Choose the Cleaner Pair",
+    "London Open, New York Overlap & 17:00 NY Rollover Windows",
+    "Synthetic Worked EUR/USD & GBP/USD Pip Sizing Study",
+    "London Sweep vs. New York Continuation or Reversal",
+    "Rollover Spread Widening, Macro Calendars & Correlation Breaks",
+    "Pre-Session Forex Pair Study Checklist",
+    "Frequently Asked Questions",
+    "Why is EUR/USD often recommended over GBP/USD for beginners learning SMC?+",
+    "How does DXY help analyze EUR/USD and GBP/USD?+",
+    "How do you use EUR/GBP when trading EUR/USD or GBP/USD?+",
+    "What are the best hours to trade EUR/USD and GBP/USD in New York time?+",
+    "How much is 1 pip worth on EUR/USD and GBP/USD?+",
+    "Why should forex traders avoid holding tight stops through 17:00 NY rollover?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "eur-usd-gbp-usd-study",
+      "term": "EUR/USD and GBP/USD Study",
+      "summary": "Studying EUR/USD ('Fiber') and GBP/USD ('Cable') with Smart Money Concepts anchors top-down bias on the US Dollar Index (DXY) inverse relationship, filters relative pair strength via EUR/GBP, focuses execution around the London Killzone (02:00-05:00 NY) and New York Overlap (07:00-11:00 NY), and sizes positions using exact pip values ($10/pip per standard lot) adjusted for broker spread and 17:00 NY rollover widening.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/forex-pairs-study/",
+          "heading": "Forex Pairs: EUR/USD and GBP/USD Study",
+          "quote": "Studying EUR/USD ('Fiber') and GBP/USD ('Cable') with Smart Money Concepts anchors top-down bias on the US Dollar Index (DXY) inverse relationship, filters relative pair strength via EUR/GBP, focuses execution around the London Killzone (02:00-05:00 NY) and New York Overlap (07:00-11:00 NY), and sizes positions using exact pip values ($10/pip per standard lot) adjusted for broker spread and 17:00 NY rollover widening.",
+          "capturedAt": "2026-12-25T07:55:14.840Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-fx-figure-hero",
+      "route": "/learn/forex-pairs-study/",
+      "type": "svg",
+      "selector": "figure[data-fx-figure=\"hero\"]",
+      "caption": "Begin with DXY context, verify EUR/GBP relative strength, and confirm Market Structure Shift directly on your chosen pair.",
+      "domHash": "419f49502ca2a08c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Begin with DXY context, verify EUR/GBP relative strength, and confirm Market Structure Shift directly on your chosen pair. on \"Forex Pairs: EUR/USD and GBP/USD Study\". Begin with DXY context, verify EUR/GBP relative strength, and confirm Market Structure Shift directly on your chosen pair.",
+        "keyElements": [
+          "DXY (Dollar Index)",
+          "Top-down USD liquidity anchor",
+          "Inverse tide for EU & GU",
+          "EUR/USD vs. GBP/USD",
+          "Confirm pair MSS separately",
+          "Decouples on ECB / BoE news",
+          "EUR/GBP Cross Filter",
+          "Relative strength tiebreaker"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:15:40.982Z"
+      }
+    },
+    {
+      "elementId": "data-fx-figure-profile",
+      "route": "/learn/forex-pairs-study/",
+      "type": "svg",
+      "selector": "figure[data-fx-figure=\"profile\"]",
+      "caption": "Both quote $10/pip per standard lot, yet Cable often demands slightly wider invalidation buffers than Fiber.",
+      "domHash": "95f26d858e9b111b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Both quote $10/pip per standard lot, yet Cable often demands slightly wider invalidation buffers than Fiber. on \"Forex Pairs: EUR/USD and GBP/USD Study\". Both quote $10/pip per standard lot, yet Cable often demands slightly wider invalidation buffers than Fiber.",
+        "keyElements": [
+          "EUR/USD (\"Fiber\")",
+          "Tighter spreads | Deepest FX liquidity",
+          "Cleaner FVG pullbacks | Fed + ECB",
+          "GBP/USD (\"Cable\")",
+          "Wider ADR | Sharper stop-sweep wicks",
+          "Needs wider structural buffer | Fed + BoE"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:17:16.277Z"
+      }
+    },
+    {
+      "elementId": "data-fx-figure-eurgbp",
+      "route": "/learn/forex-pairs-study/",
+      "type": "svg",
+      "selector": "figure[data-fx-figure=\"eurgbp\"]",
+      "caption": "Check EUR/GBP before execution so you ride the currency leading momentum instead of the laggard.",
+      "domHash": "868b94219c80ce65",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Check EUR/GBP before execution so you ride the currency leading momentum instead of the laggard. on \"Forex Pairs: EUR/USD and GBP/USD Study\". Check EUR/GBP before execution so you ride the currency leading momentum instead of the laggard.",
+        "keyElements": [
+          "DXY Down + EUR/GBP Up",
+          "Favor EUR/USD Longs",
+          "DXY Down + EUR/GBP Down",
+          "Favor GBP/USD Longs",
+          "DXY Up + EUR/GBP Down",
+          "Favor EUR/USD Shorts",
+          "DXY Up + EUR/GBP Up",
+          "Favor GBP/USD Shorts"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:18:51.777Z"
+      }
+    },
+    {
+      "elementId": "data-fx-figure-sessions",
+      "route": "/learn/forex-pairs-study/",
+      "type": "svg",
+      "selector": "figure[data-fx-figure=\"sessions\"]",
+      "caption": "Concentrate intraday forex study inside London and New York Killzones while steering clear of 17:00 NY rollover spread spikes.",
+      "domHash": "14a5ace13b311139",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Concentrate intraday forex study inside London and New York Killzones while steering clear of 17:00 NY rollover spread spikes. on \"Forex Pairs: EUR/USD and GBP/USD Study\". Concentrate intraday forex study inside London and New York Killzones while steering clear of 17:00 NY rollover spread spikes.",
+        "keyElements": [
+          "Asian 20:00–00:00",
+          "Builds range high/low",
+          "London 02:00–05:00",
+          "Judas sweep & high/low",
+          "NY Overlap 07–11",
+          "Peak flow + 08:30 news",
+          "17:00 NY Rollover",
+          "Avoid tight stops (spread)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:20:26.674Z"
+      }
+    },
+    {
+      "elementId": "data-fx-figure-scene",
+      "route": "/learn/forex-pairs-study/",
+      "type": "interactive",
+      "selector": "figure[data-fx-figure=\"scene\"]",
+      "caption": "Synthetic EUR/USD quotes (1.0804–1.0862): illustrating London sweep mechanics, EUR/GBP filtering, and 17:00 rollover spread risk.",
+      "domHash": "5e00a73cc9d96bd0",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic EUR/USD quotes (1.0804–1.0862): illustrating London sweep mechanics, EUR/GBP filtering, and 17:00 rollover spread risk. on \"Forex Pairs: EUR/USD and GBP/USD Study\". Synthetic EUR/USD quotes (1.0804–1.0862): illustrating London sweep mechanics, EUR/GBP filtering, and 17:00 rollover spread risk. Includes interactive step/playback controls.",
+        "keyElements": [
+          "PDH 1.0862",
+          "Asian Low 1.0810",
+          "1. Asian Range (1.0810–1.0835)",
+          "Asian 1.0810–35"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T21:22:02.899Z"
+      }
+    },
+    {
+      "elementId": "data-fx-figure-calculator",
+      "route": "/learn/forex-pairs-study/",
+      "type": "svg",
+      "selector": "figure[data-fx-figure=\"calculator\"]",
+      "domHash": "9c3aceadd3811c75",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-fx-figure-calculator on \"Forex Pairs: EUR/USD and GBP/USD Study\".",
+        "keyElements": [
+          "SVG element (figure[data-fx-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:23:37.515Z"
+      }
+    },
+    {
+      "elementId": "data-fx-figure-sequence",
+      "route": "/learn/forex-pairs-study/",
+      "type": "svg",
+      "selector": "figure[data-fx-figure=\"sequence\"]",
+      "domHash": "506425f47a7bd87c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-fx-figure-sequence on \"Forex Pairs: EUR/USD and GBP/USD Study\".",
+        "keyElements": [
+          "SVG element (figure[data-fx-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:25:13.125Z"
+      }
+    },
+    {
+      "elementId": "data-fx-figure-checklist",
+      "route": "/learn/forex-pairs-study/",
+      "type": "svg",
+      "selector": "figure[data-fx-figure=\"checklist\"]",
+      "domHash": "e77f71aed39e6d6c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-fx-figure-checklist on \"Forex Pairs: EUR/USD and GBP/USD Study\".",
+        "keyElements": [
+          "SVG element (figure[data-fx-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:26:49.426Z"
+      }
+    }
+  ]
+}

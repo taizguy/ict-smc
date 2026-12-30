@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-88-building-a-trading-plan",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/building-a-trading-plan/",
+  "title": "Building a Trading Plan",
+  "contentHash": "7659a006964edf0341a80f0acce46b24bc8a2d168769be9644b54b6105597488",
+  "learnedAt": "2026-12-25T07:53:29.870Z",
+  "rawTextLength": 12346,
+  "headings": [
+    "Building a Trading Plan",
+    "Key Takeaways",
+    "What a trading plan is (and what it replaces)",
+    "The six core pillars of a complete trading plan",
+    "The one-page live desk card versus the full playbook",
+    "Writing If-Then contingencies for abnormal sessions",
+    "Matching your trading plan to schedule and capital",
+    "The 20-30 trade rule lock and version control",
+    "Pre-launch plan audit and first sample review",
+    "Frequently Asked Questions",
+    "What are the essential parts of a trading plan?+",
+    "How long should a live trading plan be?+",
+    "How many trades should I test before changing my trading plan?+",
+    "Should a trading plan include dollar profit targets per week?+",
+    "What happens if an unexpected news event breaks my setup?+",
+    "Can one trading plan work across stocks, forex, and crypto without edits?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "trading-plan",
+      "term": "Trading Plan",
+      "summary": "A written operational manual drafted before market hours that defines what you trade, when you participate, how much you risk, what exact setup triggers an order, how trades are managed, and when rules are reviewed.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/building-a-trading-plan/",
+          "quote": "A trading plan is a written operational manual drafted before market hours that defines what you trade, when you participate, how much you risk, what exact setup triggers an order, how trades are managed, and when rules are reviewed.",
+          "capturedAt": "2026-12-25T07:53:29.870Z"
+        }
+      ]
+    },
+    {
+      "id": "one-page-desk-card",
+      "term": "One-Page Desk Card",
+      "summary": "A concise summary pinned beside the monitor for live sessions containing hard daily risk caps, If-Then contingencies, and binary checklists for quick execution.",
+      "rules": [],
+      "prerequisites": [
+        "trading_plan"
+      ],
+      "citations": [
+        {
+          "url": "/learn/building-a-trading-plan/",
+          "quote": "Keeping live execution on a concise one-page desk card with hard daily risk caps, If-Then contingencies, and a 20-to-30-trade version lock turns sporadic guesswork into a repeatable process.",
+          "capturedAt": "2026-12-25T07:53:29.870Z"
+        }
+      ]
+    },
+    {
+      "id": "strategy-drift",
+      "term": "Strategy Drift",
+      "summary": "Rewriting stop distances or target multiples mid-drawdown which leaves you with zero clean data on whether a plan version failed.",
+      "rules": [],
+      "prerequisites": [
+        "trading_plan"
+      ],
+      "citations": [
+        {
+          "url": "/learn/building-a-trading-plan/",
+          "quote": "Rewriting stop distances or target multiples mid-drawdown creates 'strategy drift'-leaving you with zero clean data on whether Version 1.0 or Version 1.3 failed.",
+          "capturedAt": "2026-12-25T07:53:29.870Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-tpl-figure-hero",
+      "route": "/learn/building-a-trading-plan/",
+      "type": "svg",
+      "selector": "figure[data-tpl-figure=\"hero\"]",
+      "caption": "Every pillar constrains one live decision so nothing is left to mid-candle improvisation.",
+      "domHash": "abd3ff7411632a3f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Every pillar constrains one live decision so nothing is left to mid-candle improvisation. on \"Building a Trading Plan\". Every pillar constrains one live decision so nothing is left to mid-candle improvisation.",
+        "keyElements": [
+          "1. Objectives",
+          "Process & Adherence",
+          "2. Scope",
+          "Pairs & NY Window",
+          "3. Risk Caps",
+          "1% Max / -2R Lock",
+          "4. Setup Spec",
+          "Binary POI + Trigger"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:46:01.371Z"
+      }
+    },
+    {
+      "elementId": "data-tpl-figure-onepage",
+      "route": "/learn/building-a-trading-plan/",
+      "type": "svg",
+      "selector": "figure[data-tpl-figure=\"onepage\"]",
+      "caption": "Keep deep study notes in your playbook and pin only actionable Yes/No gates beside your monitor.",
+      "domHash": "b48790907d730900",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Keep deep study notes in your playbook and pin only actionable Yes/No gates beside your monitor. on \"Building a Trading Plan\". Keep deep study notes in your playbook and pin only actionable Yes/No gates beside your monitor.",
+        "keyElements": [
+          "30-Page Study Binder (Weekend Only)",
+          "Full macro essays & historical case screenshots",
+          "Too slow to scan during live 5-minute entries",
+          "One-Page Desk Card (Live Sessions)",
+          "Scope + Risk Caps + 5-Gate Binary Checklist",
+          "Readable in 10 seconds before every order click"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:47:35.758Z"
+      }
+    },
+    {
+      "elementId": "data-tpl-figure-ifthen",
+      "route": "/learn/building-a-trading-plan/",
+      "type": "svg",
+      "selector": "figure[data-tpl-figure=\"ifthen\"]",
+      "caption": "Pre-committed If-Then rules protect capital when live conditions turn abnormal.",
+      "domHash": "14e5fd133cfde69f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Pre-committed If-Then rules protect capital when live conditions turn abnormal. on \"Building a Trading Plan\". Pre-committed If-Then rules protect capital when live conditions turn abnormal.",
+        "keyElements": [
+          "News < 15m",
+          "Cancel limits / wait",
+          "Gap Past Entry",
+          "Log missed / no chase",
+          "Daily -2R Hit",
+          "Lock platform for day",
+          "Feed Outage",
+          "Verify SL on backup"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:49:10.485Z"
+      }
+    },
+    {
+      "elementId": "data-tpl-figure-scene",
+      "route": "/learn/building-a-trading-plan/",
+      "type": "interactive",
+      "selector": "figure[data-tpl-figure=\"scene\"]",
+      "caption": "Synthetic planning simulation: locking rules across 20–30 trades prevents strategy drift and enables clean version upgrades.",
+      "domHash": "c9b3292b1500e7b8",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic planning simulation: locking rules across 20–30 trades prevents strategy drift and enables clean version upgrades. on \"Building a Trading Plan\". Synthetic planning simulation: locking rules across 20–30 trades prevents strategy drift and enables clean version upgrades. Includes interactive step/playback controls.",
+        "keyElements": [
+          "0.0R",
+          "1. v1.0 Frozen (Trade 1–5)",
+          "v1.0 Locked"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T19:50:46.311Z"
+      }
+    },
+    {
+      "elementId": "data-tpl-figure-calculator",
+      "route": "/learn/building-a-trading-plan/",
+      "type": "svg",
+      "selector": "figure[data-tpl-figure=\"calculator\"]",
+      "domHash": "ed10142abf64dafb",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-tpl-figure-calculator on \"Building a Trading Plan\".",
+        "keyElements": [
+          "SVG element (figure[data-tpl-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:52:21.932Z"
+      }
+    },
+    {
+      "elementId": "data-tpl-figure-versioning",
+      "route": "/learn/building-a-trading-plan/",
+      "type": "svg",
+      "selector": "figure[data-tpl-figure=\"versioning\"]",
+      "caption": "Never mix two rule versions inside the same performance tally.",
+      "domHash": "a3ff642d38dd55aa",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Never mix two rule versions inside the same performance tally. on \"Building a Trading Plan\". Never mix two rule versions inside the same performance tally.",
+        "keyElements": [
+          "1. Write v1.0",
+          "Freeze Rules",
+          "2. Run 20–30 Trades",
+          "No Mid-Sample Edits",
+          "3. Audit Data",
+          "A-Grade Metrics Only",
+          "4. Release v1.1",
+          "Test Out-of-Sample"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:53:56.934Z"
+      }
+    },
+    {
+      "elementId": "data-tpl-figure-sequence",
+      "route": "/learn/building-a-trading-plan/",
+      "type": "svg",
+      "selector": "figure[data-tpl-figure=\"sequence\"]",
+      "domHash": "4136b5f3ce12f853",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-tpl-figure-sequence on \"Building a Trading Plan\".",
+        "keyElements": [
+          "SVG element (figure[data-tpl-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:55:32.747Z"
+      }
+    },
+    {
+      "elementId": "data-tpl-figure-checklist",
+      "route": "/learn/building-a-trading-plan/",
+      "type": "svg",
+      "selector": "figure[data-tpl-figure=\"checklist\"]",
+      "domHash": "910b214efc03c7f5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-tpl-figure-checklist on \"Building a Trading Plan\".",
+        "keyElements": [
+          "SVG element (figure[data-tpl-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:57:09.358Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-imbalances-consequent-encroachment",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/imbalances/consequent-encroachment/",
+  "title": "Consequent encroachment",
+  "contentHash": "7c24679128010c8c94fa0271d6bd192d491500b8833bba2f452fa791dd2fa968",
+  "learnedAt": "2026-12-25T08:03:49.263Z",
+  "rawTextLength": 6041,
+  "headings": [
+    "Consequent encroachment",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "consequent-encroachment",
+      "term": "Consequent encroachment",
+      "summary": "Consequent encroachment (CE) is the arithmetic midpoint of a chosen imbalance interval and serves as a measurement reference rather than a guaranteed support or resistance level.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/imbalances/consequent-encroachment/",
+          "heading": "Consequent encroachment",
+          "quote": "CE is the arithmetic midpoint of a chosen imbalance interval. It is a measurement reference, not a guaranteed support or resistance level.",
+          "capturedAt": "2026-12-25T08:03:49.263Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-imbalances-consequent-encroachment-vis-1",
+      "route": "/tools/glossary/imbalances/consequent-encroachment/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: boundaries 100 and 104 give CE 102. Price can react at 102, cross it but stay inside the zone, or traverse all the way below 100.",
+      "domHash": "85f16db7aa29c596",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: boundaries 100 and 104 give CE 102. Price can react at 102, cross it but stay inside the zone, or traverse all the way below 100. on \"Consequent encroachment\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: boundaries 100 and 104 give CE 102. Price can react at 102, cross it but stay inside the zone, or traverse a",
+        "keyElements": [
+          "Candle 1",
+          "C1 High (Far Edge)",
+          "C2 (Displacement)",
+          "Candle 3",
+          "C3 Low (Near Edge)",
+          "50% CE Midpoint",
+          "Retest Hold",
+          "Close below C1 High invalidates"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:20:29.948Z"
+      }
+    }
+  ]
+}

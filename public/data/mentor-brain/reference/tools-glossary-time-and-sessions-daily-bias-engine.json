@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-time-and-sessions-daily-bias-engine",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/time-and-sessions/daily-bias-engine/",
+  "title": "Daily bias",
+  "contentHash": "1e27568e0695be1b76f99f0494465b8ef3f4a8c6b9030be715368ff3170a5928",
+  "learnedAt": "2026-12-25T08:04:30.030Z",
+  "rawTextLength": 7030,
+  "headings": [
+    "Daily bias",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "daily-bias",
+      "term": "Daily bias",
+      "summary": "Daily bias is a conditional directional hypothesis-evaluating whether price is likelier to reach toward overhead Buy-Side Liquidity (such as PDH) or underlying Sell-Side Liquidity (such as PDL) during a session.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/time-and-sessions/daily-bias-engine/",
+          "heading": "Daily bias",
+          "quote": "Daily bias is a conditional directional hypothesis-evaluating whether price is likelier to reach toward overhead Buy-Side Liquidity (such as PDH) or underlying Sell-Side Liquidity (such as PDL) during a session.",
+          "capturedAt": "2026-12-25T08:04:30.030Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-time-and-sessions-daily-bias-engine-vis-1",
+      "route": "/tools/glossary/time-and-sessions/daily-bias-engine/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a bullish hypothesis targets PDH at 108 after a PDL sweep at 98, but price closes and accepts below 98 (or 96 invalidation). The pre-defined invalidation must override the earlier directional plan.",
+      "domHash": "96eb1db420d647ae",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a bullish hypothesis targets PDH at 108 after a PDL sweep at 98, but price closes and accepts below 98 (or 96 invalidation). The pre-defined invalidation must override the earlier directional plan. on \"Daily bias\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a bullish hypothesis targets PDH at 108 after a PDL s",
+        "keyElements": [
+          "PDH (BSL Objective)",
+          "PDL (SSL Reference)",
+          "PDL Sweep + Reclaim",
+          "Draw to PDH",
+          "Invalidation Branch",
+          "Body close < PDL invalidates",
+          "Neutral Option",
+          "Stand aside on conflict"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:35:19.382Z"
+      }
+    }
+  ]
+}

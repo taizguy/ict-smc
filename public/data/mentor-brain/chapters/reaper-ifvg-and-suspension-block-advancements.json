@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-32-reaper-ifvg-and-suspension-block-advancements",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/reaper-ifvg-and-suspension-block-advancements/",
+  "title": "Suspension Blocks and Reaper FVG",
+  "contentHash": "288ae35c6925fd8e958f41894078b49f8340251a609f810b20c3db8504ddfa7c",
+  "learnedAt": "2026-12-25T07:37:42.291Z",
+  "rawTextLength": 37427,
+  "headings": [
+    "Suspension Blocks and Reaper FVG",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. Why Body Gaps Suspend Price: The Beginner Mental Model",
+    "2. Suspension Block Exact OHLC Anatomy (Lower & Upper Body VIs)",
+    "3. Interactive 3D Motion Study: Suspension Blocks & Reaper Sequences",
+    "4. Bullish vs. Bearish Suspension Blocks: Reading the Isolated Core",
+    "5. Interactive Suspension Dual-VI Calculator & FVG Comparator",
+    "6. Classic 3-Candle FVG vs. Single Volume Imbalance vs. Suspension Block",
+    "7. Suspension Block vs. Order Block vs. Propulsion Block vs. Breaker",
+    "Suspension Block",
+    "8. Introducing the Reaper FVG: Beyond Simple Inversion",
+    "9. Interactive Breaker-to-Reaper Sequence Dissector",
+    "Opposing FVG2 Nests Inside IFVG1",
+    "10. Anatomy of a Sourced Bearish & Bullish Reaper Variant",
+    "11. Reaper FVG vs. Standard IFVG vs. Failed IFVG vs. Unicorn",
+    "12. Separating Source Titles from Verified Chart Rules",
+    "13. Continuous vs. Front-Month Futures Contract Calibration",
+    "14. Interactive 6-Gate Suspension & Reaper Confluence Grader",
+    "15. Multi-Timeframe Fractal Nesting (HTF Suspension to LTF Reaper)",
+    "16. Session Killzones & Time-of-Day Filtering (America/New_York)",
+    "17. Worked Bullish Blueprint: NQ Morning Suspension + LTF Reaper Confirmation",
+    "18. Worked Bearish Blueprint: EUR/USD & Index Breaker + Nested Reaper",
+    "19. Invalidation Geometry, Stop Placement & Futures Tick Precision",
+    "20. Common Beginner & Intermediate Mistakes (Illustrated)",
+    "21. High-Probability vs. Low-Probability Tape Conditions",
+    "22. Pre-Execution 6-Gate Checklist (Interactive)",
+    "23. Comprehensive Glossary & Reference Matrix (24 Terms)",
+    "24. Baseline Reference Retention & Institutional Market Sources",
+    "Sources & Institutional References",
+    "25. Frequently Asked Questions (Suspension Blocks & Reaper FVG)",
+    "What is a Suspension Block in simple terms?+",
+    "How is a Suspension Block different from a Classic Fair Value Gap (FVG)?+",
+    "What makes a Suspension Block different from an Order Block or Propulsion Block?+",
+    "Can a Suspension Block form if all three candles are the same color?+",
+    "What is a Reaper FVG (Reaper IFVG)?+",
+    "Is every failed Inverse FVG automatically a Reaper FVG?+",
+    "How does a Reaper FVG differ from a Balanced Price Range (BPR) or Unicorn?+",
+    "Why do continuous futures charts and front-month contracts show different Suspension Blocks?+",
+    "Does a Suspension Block guarantee that price will bounce on the first touch?+",
+    "Where should a protective stop be placed on a Suspension Block or Reaper FVG?+",
+    "Which session times produce the most reliable Suspension Block and Reaper FVG studies?+",
+    "Can beginners practice identifying Suspension Blocks before risking live capital?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "suspension-block",
+      "term": "Suspension Block",
+      "summary": "A central candle whose open-to-close body is completely separated from both the prior candle's body and the next candle's body, creating dual Volume Imbalances while wicks touch or overlap.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/reaper-ifvg-and-suspension-block-advancements/",
+          "quote": "A Suspension Block is a candle whose real body hangs isolated between two adjacent candle body-to-body Volume Imbalances while wicks overlap.",
+          "capturedAt": "2026-12-25T07:37:42.291Z"
+        },
+        {
+          "url": "/learn/reaper-ifvg-and-suspension-block-advancements/",
+          "quote": "A central candle whose open-to-close body is completely separated from both the prior candle's body and the next candle's body, creating dual Volume Imbalances while wicks touch or overlap.",
+          "capturedAt": "2026-12-25T07:37:42.291Z"
+        }
+      ]
+    },
+    {
+      "id": "reaper-fvg",
+      "term": "Reaper FVG (Reaper IFVG)",
+      "summary": "A documented Breaker-context pattern combining a body-close validated Inverse FVG (IFVG) nested directly inside an overlapping opposing Fair Value Gap.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/reaper-ifvg-and-suspension-block-advancements/",
+          "quote": "A Reaper FVG is a nested Breaker-context setup pairing a validated Inverse FVG and an overlapping opposing FVG-not every failed IFVG-requiring explicit invalidation rules and matched futures contract feeds.",
+          "capturedAt": "2026-12-25T07:37:42.291Z"
+        },
+        {
+          "url": "/learn/reaper-ifvg-and-suspension-block-advancements/",
+          "quote": "A documented Breaker-context pattern combining a body-close validated Inverse FVG (IFVG) nested directly inside an overlapping opposing Fair Value Gap.",
+          "capturedAt": "2026-12-25T07:37:42.291Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-sr-figure-sr-comic-intro",
+      "route": "/learn/reaper-ifvg-and-suspension-block-advancements/",
+      "type": "svg",
+      "selector": "figure[data-sr-figure=\"sr-comic-intro\"]",
+      "caption": "Synthetic illustration: overlapping shadows mask classic outer-wick FVGs while leaving two separated body-to-body Volume Imbalances intact.",
+      "domHash": "73340173ff2e5776",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An illustration comparing how a wick-only scanner misses a suspension block due to overlapping wicks, while a body-gap reader successfully identifies dual volume imbalances with Candle 2 suspended.",
+        "keyElements": [
+          "Wick-Only Scanner showing overlapping shadows and no classic FVG",
+          "Body-Gap Reader displaying VI-1 and VI-2 with C2 body sitting suspended",
+          "Three-candle synthetic sequence with differing body and wick relationships"
+        ],
+        "commonMistakes": [
+          "Assuming price action is completely balanced and ignoring setups simply because outer wicks overlap",
+          "Conflating generic pause candles or order blocks with true Suspension Blocks"
+        ],
+        "verifiedAt": "2026-12-25T08:36:14.871Z"
+      }
+    },
+    {
+      "elementId": "data-sr-figure-sr-3d-motion-cinema",
+      "route": "/learn/reaper-ifvg-and-suspension-block-advancements/",
+      "type": "interactive",
+      "selector": "figure[data-sr-figure=\"sr-3d-motion-cinema\"]",
+      "caption": "Bar 7/7 (E2): Follow-through candle pushes toward upper buy-side objective at 20,476. · Original synthetic study candles (Close: 20472) — not live quotes.",
+      "domHash": "7afdd248b320477a",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The chart shows an interactive 3D motion study titled Bullish Suspension Block displaying a series of candles labeled C1, C2, C3, R1, R2, E1, and E2 along with zones for Initiation VI-1, Suspended C2 Core, and Upper / Second VI-2.",
+        "keyElements": [
+          "Bullish Suspension Block interactive tab selected",
+          "Candles labeled C1, C2, C3, R1, R2, E1, and E2",
+          "Highlighted zones showing Initiation VI-1, Suspended C2 Core, and Upper / Second VI-2",
+          "Control buttons for Play, Rewind, Forward, Reset, and Speed (1x)",
+          "Caption text describing Bar 7/7 (E2) follow-through candle pushing toward upper buy-side objective at 20,476"
+        ],
+        "commonMistakes": [
+          "Confusing synthetic study candles with live market quotes",
+          "Treating single volume imbalances or order blocks as suspension blocks",
+          "Ignoring the body-to-body separation requirements between adjacent candles"
+        ],
+        "verifiedAt": "2026-12-25T08:36:18.987Z"
+      }
+    },
+    {
+      "elementId": "data-sr-figure-sr-dual-vi-calculator",
+      "route": "/learn/reaper-ifvg-and-suspension-block-advancements/",
+      "type": "svg",
+      "selector": "figure[data-sr-figure=\"sr-dual-vi-calculator\"]",
+      "caption": "Synthetic NQ-style triad: shifting Candle 2 open shows how tiny body-gap adjustments change a Single VI into a True Suspension Block.",
+      "domHash": "d66c4baae9f3762b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Interactive Suspension Dual-VI Lab & Classic FVG Comparator calculator tool featuring an NQ-style synthetic triad. It illustrates how tiny adjustments to Candle 2's open price transform a Single Volume Imbalance into a True Suspension Block with overlapping wicks and dual body gaps.",
+        "keyElements": [
+          "Interactive calculator interface with tabs for Bullish Suspension, Bearish Suspension, Single Volume Imbalance, and Classic Outer-Wick FVG + Dual VI",
+          "Visual chart graphic displaying candles C1, C2, and C3 with highlighted Lower VI and Upper VI zones",
+          "Classification Verdict showing True Suspension Block status",
+          "Core C2 Body Range and Total Envelope Midpoint metrics",
+          "Shift Candle 2 Open Price slider set to +0 pts"
+        ],
+        "commonMistakes": [
+          "Conflating generic Fair Value Gaps with dual-VI Suspension Blocks",
+          "Ignoring body-to-body air pockets while focusing solely on outer wicks",
+          "Mislabeling single counter-trend candles without both body separations as Suspension Blocks"
+        ],
+        "verifiedAt": "2026-12-25T08:36:22.590Z"
+      }
+    },
+    {
+      "elementId": "data-sr-figure-sr-taxonomy-matrix",
+      "route": "/learn/reaper-ifvg-and-suspension-block-advancements/",
+      "type": "svg",
+      "selector": "figure[data-sr-figure=\"sr-taxonomy-matrix\"]",
+      "caption": "Suspension Block",
+      "domHash": "ff89710c9d67f2d9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image displays the structural taxonomy explorer interface from a trading education module, specifically detailing the properties, mandatory OHLC prerequisites, wick overlap rules, and invalidation references for a Suspension Block compared against other block types.",
+        "keyElements": [
+          "Structural Taxonomy Explorer header with interactive category buttons",
+          "Selected tab highlighting the Suspension Block definition and Dual Body VIs",
+          "Mandatory OHLC Prerequisite card detailing body separation equations",
+          "Wick Overlap Rule card explaining that wicks can touch or overlap while focusing on body voids",
+          "Invalidation / Stop Reference card providing instructions for setting stops outside initiation volume imbalances"
+        ],
+        "commonMistakes": [
+          "Mislabelling plain Order Blocks as Suspension Blocks by ignoring body-to-body gaps",
+          "Confusing ordinary failed Inverse Fair Value Gaps (IFVGs) with Reaper setups without verifying the nested context",
+          "Scanning outer wicks exclusively while ignoring open-to-close body relationships"
+        ],
+        "verifiedAt": "2026-12-25T08:36:26.620Z"
+      }
+    },
+    {
+      "elementId": "data-sr-figure-sr-reaper-sequence-lab",
+      "route": "/learn/reaper-ifvg-and-suspension-block-advancements/",
+      "type": "svg",
+      "selector": "figure[data-sr-figure=\"sr-reaper-sequence-lab\"]",
+      "caption": "Opposing FVG2 Nests Inside IFVG1",
+      "domHash": "886545c66d6f49c8",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The chart screenshot shows Stage 4 of the Interactive Breaker-to-Reaper Sequence Dissector, titled 'Opposing FVG2 Nests Inside IFVG1'. It illustrates a breaking impulse where Bearish FVG2 (20,514 to 20,526) overlaps with IFVG1 (20,512 to 20,524), isolating a tight 10-point Bearish Reaper FVG overlap window from 20,514 to 20,524 with a 50 percent nested midpoint of 20,519.0.",
+        "keyElements": [
+          "IFVG1: 20,512-20,524",
+          "FVG2: 20,514-20,526",
+          "Nested Window: 20,514-20,524",
+          "Reaper Overlap Interval: 20,514 - 20524",
+          "50 percent Nested Midpoint: 20519.0",
+          "Candle sequence markers labeled B1, B2, SW, BRK, and SIBI"
+        ],
+        "commonMistakes": [
+          "Treating an ordinary violated Inverse FVG as a Reaper without the nested two-gap Breaker overlap",
+          "Failing to verify closing breaches inside the Breaker leg before labeling Bearish FVG2 as a Reaper overlap"
+        ],
+        "verifiedAt": "2026-12-25T08:36:34.259Z"
+      }
+    },
+    {
+      "elementId": "data-sr-figure-sr-contract-calibration-lab",
+      "route": "/learn/reaper-ifvg-and-suspension-block-advancements/",
+      "type": "svg",
+      "selector": "figure[data-sr-figure=\"sr-contract-calibration-lab\"]",
+      "caption": "Synthetic MNQ calibration: a continuous roll basis shifts identical structural levels away from live execution ticks.",
+      "domHash": "baaf689389bf2719",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Continuous (NQ1!) vs. Front-Month Delivery Contract Calibrator tool, which highlights how continuous roll basis shifts structural levels away from live execution ticks using synthetic MNQ calibration data.",
+        "keyElements": [
+          "Continuous Roll Premium Offset (pts): +18",
+          "Continuous Suspension Low (pts): 20416",
+          "Continuous Suspension High (pts): 20435",
+          "Continuous Reference Span: 20416.00 - 20435.00",
+          "Active Front-Month Target Span: 20398.00 - 20417.00",
+          "MNQ Tick-Aligned Midpoint (0.25): 20407.50",
+          "MNQ Zone Depth (Ticks / USD per Contract): 76 ticks ($38.00)",
+          "Guidance note to always chart, measure, and trigger directly from the active delivery month rather than copying unadjusted continuous coordinates."
+        ],
+        "commonMistakes": [
+          "Copying unadjusted continuous coordinates instead of charting, measuring, and triggering directly from the active delivery month",
+          "Failing to account for continuous roll basis shifts which separate identical structural levels away from live execution ticks"
+        ],
+        "verifiedAt": "2026-12-25T08:36:41.596Z"
+      }
+    },
+    {
+      "elementId": "data-sr-figure-sr-confluence-grader",
+      "route": "/learn/reaper-ifvg-and-suspension-block-advancements/",
+      "type": "svg",
+      "selector": "figure[data-sr-figure=\"sr-confluence-grader\"]",
+      "caption": "A scoring rubric helps filter weak Asian micro-gaps from high-conviction London/NY Breaker + Suspension setups.",
+      "domHash": "be9fad9f12407b0a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An interactive 6-Gate Suspension and Reaper Confluence Grader scoring rubric showing a 5/6 High-Discipline Setup, used to filter weak Asian micro-gaps from high-conviction London/NY Breaker and Suspension setups.",
+        "keyElements": [
+          "Interactive 6-Gate Suspension & Reaper Confluence Grader interface",
+          "Confluence Score displaying 5 / 6",
+          "High-Discipline Setup designation",
+          "Checklist items evaluating dual body-gap suspension, prior swing sweeps, explicit closing breaches, opposing FVG alignments, active delivery contract matches, and active session windows"
+        ],
+        "commonMistakes": [
+          "Treating ordinary violated Inverse FVGs as valid Reapers without meeting all criteria",
+          "Failing to match active delivery contracts against continuous references",
+          "Confusing weak Asian micro-gaps with high-conviction London and NY setups"
+        ],
+        "verifiedAt": "2026-12-25T08:36:54.926Z"
+      }
+    },
+    {
+      "elementId": "data-sr-figure-sr-mtf-nesting",
+      "route": "/learn/reaper-ifvg-and-suspension-block-advancements/",
+      "type": "svg",
+      "selector": "figure[data-sr-figure=\"sr-mtf-nesting\"]",
+      "caption": "Nesting prevents stepping blindly in front of higher-timeframe momentum with isolated 1M candles.",
+      "domHash": "9b398cbbd794dc08",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates Multi-Timeframe Fractal Nesting, showing how aligning a higher-timeframe narrative bias with a suspension or breaker shelf and a lower-timeframe nested trigger prevents stepping blindly in front of higher-timeframe momentum using isolated 1M candles.",
+        "keyElements": [
+          "Intraday Index Scalping, Session Day Trading, and Multi-Day Swing Study tabs",
+          "Narrative Bias TF: 15M / 1H",
+          "Suspension / Breaker Shelf: 5M Suspension or Breaker",
+          "Nested Reaper LTF Trigger: 1M Reaper IFVG",
+          "Operational Flow: Align NY AM/PM Sweep + 5M Suspension Core with 1M nested IFVG trigger",
+          "Structural Invalidation: Candle body close through opposite edge of 5M Suspension envelope or Breaker extreme"
+        ],
+        "commonMistakes": [
+          "Stepping blindly in front of higher-timeframe momentum with isolated 1M candles"
+        ],
+        "verifiedAt": "2026-12-25T08:37:22.543Z"
+      }
+    },
+    {
+      "elementId": "data-sr-figure-sr-mistakes-comic",
+      "route": "/learn/reaper-ifvg-and-suspension-block-advancements/",
+      "type": "svg",
+      "selector": "figure[data-sr-figure=\"sr-mistakes-comic\"]",
+      "caption": "Fix: Always verify both VI-1 and VI-2 body separations numerically before marking a Suspension Block.",
+      "domHash": "c65724d9404d96d5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The figure illustrates a common trading mistake where a trader mislabels a standard Order Block as a Suspension Block by assuming any red candle before an upward move is a suspension, and contrasts it with the disciplined correction requiring verified numeric body separations.",
+        "keyElements": [
+          "Common Mistakes Comic: 4 Recurring Errors & Corrections",
+          "Impulsive Trap speech bubble stating that a red candle before an up-move must be a Suspension Block",
+          "Disciplined Correction speech bubble noting zero body gaps exist and it is just an Order Block",
+          "Fix instruction to always verify both VI-1 and VI-2 body separations numerically before marking a Suspension Block"
+        ],
+        "commonMistakes": [
+          "Mistaking a plain Order Block for a Suspension Block",
+          "Assuming a single counter-trend candle with touching open and close points creates volume imbalances"
+        ],
+        "verifiedAt": "2026-12-25T08:37:29.317Z"
+      }
+    }
+  ]
+}

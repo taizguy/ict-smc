@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-smt-vs-regular-divergence",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/smt-vs-regular-divergence/",
+  "title": "SMT Divergence vs. Regular Indicator Divergence",
+  "contentHash": "7b0e231a297325ae898e1a22904d5faf57fe69a1a7256f34d864e5844a3e04bc",
+  "learnedAt": "2026-12-25T08:01:13.164Z",
+  "rawTextLength": 4913,
+  "headings": [
+    "SMT Divergence vs. Regular Indicator Divergence",
+    "Key Operational Distinction",
+    "Compare Cross-Asset SMT vs. Lagging 14-RSI",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "smt-divergence",
+      "term": "SMT Divergence",
+      "summary": "SMT Divergence compares live raw price between two correlated assets at a liquidity level with zero indicator lag.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/smt-vs-regular-divergence/",
+          "heading": "Key Operational Distinction",
+          "quote": "SMT Divergence compares live raw price between two correlated assets at a liquidity level; regular divergence compares one asset against its own lagging oscillator.",
+          "capturedAt": "2026-12-25T08:01:13.164Z"
+        }
+      ]
+    },
+    {
+      "id": "regular-indicator-divergence",
+      "term": "Regular Indicator Divergence",
+      "summary": "Regular indicator divergence compares a single asset against its own lagging oscillator.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/smt-vs-regular-divergence/",
+          "heading": "Key Operational Distinction",
+          "quote": "SMT Divergence compares live raw price between two correlated assets at a liquidity level; regular divergence compares one asset against its own lagging oscillator.",
+          "capturedAt": "2026-12-25T08:01:13.164Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/smt-vs-regular-divergence/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Compare Cross-Asset SMT vs. Lagging 14-RSI",
+      "domHash": "0b22096beab27414",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Compare Cross-Asset SMT vs. Lagging 14-RSI on \"SMT Divergence vs. Regular Indicator Divergence\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "NQ=F (SWEEPS BSL)",
+          "H1",
+          "HH",
+          "ES=F (DRAG SWING 2)",
+          "LH (SMT)",
+          "14-RSI (LAGS 3–4 BARS)",
+          "RSI CONFIRMS LATE"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:26:25.503Z"
+      }
+    }
+  ]
+}

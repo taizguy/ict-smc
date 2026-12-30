@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-time-and-sessions-intraday-macro-continuum",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/time-and-sessions/intraday-macro-continuum/",
+  "title": "Intraday macro windows",
+  "contentHash": "2b9292085201be58dae881116682a56258fd0283ad63aac64be5e6fecc4402ac",
+  "learnedAt": "2026-12-25T08:05:27.276Z",
+  "rawTextLength": 6098,
+  "headings": [
+    "Intraday macro windows",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "intraday-macro-windows",
+      "term": "Intraday macro windows",
+      "summary": "Intraday macros are named observation intervals in ICT teaching that focus attention on time without compelling price expansion or identifying an algorithm from candles.",
+      "rules": [
+        "Intraday macros are named America/New_York observation windows (11:50 Lunch, 13:30 Afternoon, Final Hour); bar open/close rules must stay fixed.",
+        "Specify the source window, session date and New York clock."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/time-and-sessions/intraday-macro-continuum/",
+          "heading": "Intraday macro windows",
+          "quote": "Intraday macros are named observation intervals in ICT teaching. They focus attention on time; they do not compel price expansion or identify an algorithm from candles.",
+          "capturedAt": "2026-12-25T08:05:27.276Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-time-and-sessions-intraday-macro-continuum-vis-1",
+      "route": "/tools/glossary/time-and-sessions/intraday-macro-continuum/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a declared 11:50–12:10 window contains a 12:09 close; a 12:11 close is outside that convention. Neither clock position establishes a trade by itself.",
+      "domHash": "31c1334312f2f1da",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a declared 11:50–12:10 window contains a 12:09 close; a 12:11 close is outside that convention. Neither clock position establishes a trade by itself. on \"Intraday macro windows\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a declared 11:50–12:10 window contains a 12:09 close; a 12:11 close is outside that conve",
+        "keyElements": [
+          "Lunch Macro",
+          "11:50–12:10 NY",
+          "Afternoon Macro",
+          "13:30–14:00 NY",
+          "Final Hour",
+          "15:00–16:00 NY",
+          "America/New_York clock (DST-aware)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:58:18.984Z"
+      }
+    }
+  ]
+}

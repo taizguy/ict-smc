@@ -6,7 +6,7 @@
   "route": "/tools/glossary/foundations/",
   "title": "Market foundations",
   "contentHash": "52cb43caa27b08b2f11b1ff3596840446b6b39ec2befc71eb9d6c295687ef0bf",
-  "learnedAt": "2026-12-24T12:57:35.510Z",
+  "learnedAt": "2026-12-25T08:02:47.113Z",
   "rawTextLength": 1662,
   "headings": [
     "Market foundations",
@@ -55,17 +55,32 @@
   ],
   "concepts": [
     {
-      "id": "ref-tools-glossary-foundations-find-your-next-concept",
-      "term": "Market foundations",
-      "summary": "Find your next concept\n\n2 concepts\n\nGrid\nList\nAll concepts\n41\nMarket Foundations & Microstructure\n2\nLiquidity Pools & Stop Runs\n6\nMarket Structure & Delivery Shift\n3\nImbalances & Fair Value Gaps\n8\nOrder Blocks & Mitigation Breakers\n5\nTime, Macros & Session Killzones\n5\nInstitutional Trade Models & Setups\n12\nOrder book & liquidity\n\nDisplayed bids and offers describe available quoted liquidity at a venue. A candle chart does not reveal the complete order book or hidden orders.",
+      "id": "ref-tools-glossary-foundations-order-book-liquidity",
+      "term": "Order book & liquidity",
+      "summary": "Displayed bids and offers describe available quoted liquidity at a venue while a candle chart does not reveal hidden orders or the complete order book.",
       "rules": [],
       "prerequisites": [],
       "citations": [
         {
           "url": "/tools/glossary/foundations/",
-          "heading": "Find your next concept",
-          "quote": "Find your next concept\n\n2 concepts\n\nGrid\nList\nAll concepts\n41\nMarket Foundations & Microstructure\n2\nLiquidity Pools & Stop Runs\n6\nMarket Structure & Delivery Shift\n3\nImbalances & Fair Value Gaps\n8\nOrder Blocks & Mitigation Breakers\n5\nTime, Macros & Session Killzones\n5\nInstitutional Trade Models & Setups\n12\nOrder book & liquidity\n\nDisplayed bids and offers describe available quoted liquidity at a venue. A candle chart does not reveal the complete order book or hidden orders.",
-          "capturedAt": "2026-12-24T12:57:35.510Z"
+          "heading": "Order book & liquidity",
+          "quote": "Displayed bids and offers describe available quoted liquidity at a venue. A candle chart does not reveal the complete order book or hidden orders.",
+          "capturedAt": "2026-12-25T08:02:47.113Z"
+        }
+      ]
+    },
+    {
+      "id": "ref-tools-glossary-foundations-interest-rate-triad",
+      "term": "Interest rate triad",
+      "summary": "An interest-rate triad compares related fixed-income references as intermarket context, noting that bond prices and yields are different measures.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/foundations/",
+          "heading": "Interest rate triad",
+          "quote": "An interest-rate triad compares related fixed-income references as intermarket context. Yields and bond prices are different measures; their relationship is not a mechanical FX forecast.",
+          "capturedAt": "2026-12-25T08:02:47.113Z"
         }
       ]
     }
@@ -78,7 +93,20 @@
       "selector": "figure.gr-hero-figure.gr-hero-index",
       "caption": "One term, its meaning, its boundaries—and the ideas connected to it.",
       "domHash": "8b6767c91c107a36",
-      "hasStepControls": false
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "One term, its meaning, its boundaries—and the ideas connected to it. on \"Market foundations\". One term, its meaning, its boundaries—and the ideas connected to it.",
+        "keyElements": [
+          "Liquidity",
+          "Structure",
+          "A—Z",
+          "ICT / SMC"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:59:21.497Z"
+      }
     }
   ]
 }

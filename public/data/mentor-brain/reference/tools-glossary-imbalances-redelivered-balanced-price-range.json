@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-imbalances-redelivered-balanced-price-range",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/imbalances/redelivered-balanced-price-range/",
+  "title": "RDRB",
+  "contentHash": "7f59d4048684b2f4c134cf00159331ecdb5cca0cfe8d61b93ae0515b2b86e39b",
+  "learnedAt": "2026-12-25T08:05:55.393Z",
+  "rawTextLength": 7023,
+  "headings": [
+    "RDRB",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Related masterclass",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "rdrb",
+      "term": "RDRB",
+      "summary": "RDRB describes a second revisit to a Balanced Price Range (BPR)-the overlapping band where two opposing three-candle FVGs intersect-after an initial separation.",
+      "rules": [
+        "Confirm strict overlap where max(FVG1_Low, FVG2_Low) < min(FVG1_High, FVG2_High), mark the 50% BPR midpoint, and define what constitutes separation before numbering the first and second visits.",
+        "A second revisit does not establish lower drawdown or a higher win rate. Include BPR zones that failed on the first visit rather than studying only survivors."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/imbalances/redelivered-balanced-price-range/",
+          "heading": "Definition and scope",
+          "quote": "RDRB describes a second revisit to a Balanced Price Range (BPR)-the overlapping band where two opposing three-candle FVGs intersect-after an initial separation. Its touch-counting and invalidation rules must be stated explicitly.",
+          "capturedAt": "2026-12-25T08:05:55.393Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-imbalances-redelivered-balanced-price-range-vis-1",
+      "route": "/tools/glossary/imbalances/redelivered-balanced-price-range/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: opposing gaps 100–104 and 102–106 create a BPR at 102–104 with a 50% equilibrium at 103. A brief reaction followed by separation and a second revisit to 103 differs from a close across 104 invalidating the range.",
+      "domHash": "bc2bcf3e6a6708c2",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: opposing gaps 100–104 and 102–106 create a BPR at 102–104 with a 50% equilibrium at 103. A brief reaction followed by separation and a second revisit to 103 differs from a close across 104 invalidating the range. on \"RDRB\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: opposing gaps 100–104 and 102–106 create a B",
+        "keyElements": [
+          "FVG 1 (Bearish)",
+          "50% BPR",
+          "BPR Overlap",
+          "1st Visit",
+          "Separation",
+          "2nd Visit (RDRB)",
+          "Close beyond BPR invalidates"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T01:06:35.032Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-25-imbalance-and-rebalancing",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/imbalance-and-rebalancing/",
+  "title": "Imbalance and Rebalancing: Why Price Revisits",
+  "contentHash": "3c04e9f4267700df73b6c6c235ff149a36b988d6a1b2f07d0cffe96325f57190",
+  "learnedAt": "2026-12-25T07:35:35.762Z",
+  "rawTextLength": 18138,
+  "headings": [
+    "Imbalance and Rebalancing: Why Price Revisits",
+    "Key Takeaways",
+    "1. Two-Sided Auction vs. One-Sided Displacement Intuition",
+    "2. Anatomy of BISI and SIBI: Exact 3-Candle Measurement",
+    "3. Why Price Revisits an Imbalance (and When It Does Not)",
+    "4. Rebalance Depths: Shallow Touch, Consequent Encroachment (50% CE), and Full Fill",
+    "5. Interactive 3D & 4-Stage Rebalancing Study",
+    "6. Balanced Price Range (BPR): Opposing BISI and SIBI Overlap Mechanics",
+    "7. Interactive Rebalance Depth & BPR Overlap Calculator",
+    "8. Breakaway, Measuring, and Exhaustion Gaps: Bypass & Invalidation Rules",
+    "9. Pre-Session Rebalancing Verification Checklist & FAQ",
+    "What is a price imbalance in trading?+",
+    "What is the difference between BISI and SIBI?+",
+    "Why does price often revisit an imbalance?+",
+    "Must price always return to fill every price imbalance?+",
+    "What is Consequent Encroachment (CE) in rebalancing?+",
+    "What is a Balanced Price Range (BPR)?+",
+    "How is a price imbalance invalidated?+",
+    "What is the difference between a Breakaway Gap and an Exhaustion Gap?+",
+    "Does a three-candle FVG prove zero trades happened inside the gap?+",
+    "Do price imbalances behave differently in futures versus spot forex?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Price Imbalance & Rebalancing",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "bisi",
+      "term": "BISI",
+      "summary": "A bullish three-candle gap formed during an upward surge, measured from Candle 1 High to Candle 3 Low.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/imbalance-and-rebalancing/",
+          "heading": "2. Anatomy of BISI and SIBI: Exact 3-Candle Measurement",
+          "quote": "BISI (Buy-Side Imbalance, Sell-Side Inefficiency): A bullish three-candle gap formed during an upward surge. Measure from Candle 1 High (Gap Low / distal support boundary) to Candle 3 Low (Gap High / proximal entry boundary) whenever Candle 3 Low > Candle 1 High.",
+          "capturedAt": "2026-12-25T07:35:35.762Z"
+        }
+      ]
+    },
+    {
+      "id": "sibi",
+      "term": "SIBI",
+      "summary": "A bearish three-candle gap formed during a downward drop, measured from Candle 3 High to Candle 1 Low.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/imbalance-and-rebalancing/",
+          "heading": "2. Anatomy of BISI and SIBI: Exact 3-Candle Measurement",
+          "quote": "SIBI (Sell-Side Imbalance, Buy-Side Inefficiency): A bearish three-candle gap formed during a downward drop. Measure from Candle 3 High (Gap Low / proximal entry boundary) to Candle 1 Low (Gap High / distal resistance boundary) whenever Candle 3 High < Candle 1 Low.",
+          "capturedAt": "2026-12-25T07:35:35.762Z"
+        }
+      ]
+    },
+    {
+      "id": "consequent-encroachment",
+      "term": "Consequent Encroachment (CE)",
+      "summary": "The 50% midpoint of an imbalance gap.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/imbalance-and-rebalancing/",
+          "heading": "Key Takeaways",
+          "quote": "Consequent Encroachment (CE) is the 50% midpoint of the gap: (100.00 + 102.40) / 2 = 101.20.",
+          "capturedAt": "2026-12-25T07:35:35.762Z"
+        }
+      ]
+    },
+    {
+      "id": "balanced-price-range",
+      "term": "Balanced Price Range (BPR)",
+      "summary": "An overlap band formed when opposing SIBI and BISI displacements intersect across shared price levels.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/imbalance-and-rebalancing/",
+          "heading": "Key Takeaways",
+          "quote": "A BPR requires two opposing displacements (a SIBI and a BISI) to intersect across shared price levels, isolating their overlap band.",
+          "capturedAt": "2026-12-25T07:35:35.762Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-ir-figure-hero",
+      "route": "/learn/imbalance-and-rebalancing/",
+      "type": "svg",
+      "selector": "figure[data-ir-figure=\"hero\"]",
+      "caption": "Synthetic comparison: balanced auctions show overlapping bars around value, whereas rapid one-sided displacement leaves a measurable three-candle gap.",
+      "domHash": "a01c67917c28dc2d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The figure illustrates a synthetic comparison between a balanced two-sided auction and a one-sided price imbalance. It shows how active bids and asks absorb order flow in a balanced market with overlapping wicks and bodies around a fair value of 100.00, contrasted with a rapid one-sided displacement where Candle 1 High and Candle 3 Low fail to overlap, creating a BISI price gap ranging from 100.00 to 102.40 with a 50% consequent encroachment level at 101.20.",
+        "keyElements": [
+          "Balanced Two-Sided Auction panel showing smooth overlap of wicks and bodies around Fair Value ~100.00",
+          "One-Sided Displacement (Imbalance) panel showing non-overlapping candles",
+          "BISI gap interval labeled as 100.00-102.40",
+          "50% Consequent Encroachment midpoint labeled as 101.20",
+          "Text caption describing the synthetic comparison between balanced auctions and rapid one-sided displacement"
+        ],
+        "commonMistakes": [
+          "Assuming price imbalances guarantee a 100% fill rate or mandatory return",
+          "Treating the zero-overlap interval as proof that zero trades occurred on lower timeframes",
+          "Expecting price to always bounce precisely at the 50% CE midpoint"
+        ],
+        "verifiedAt": "2026-12-25T08:27:15.608Z"
+      }
+    },
+    {
+      "elementId": "data-ir-figure-bisi-sibi",
+      "route": "/learn/imbalance-and-rebalancing/",
+      "type": "svg",
+      "selector": "figure[data-ir-figure=\"bisi-sibi\"]",
+      "caption": "Proximal edge = first boundary touched during a pullback. Distal edge = opposite boundary where a candle body close signals invalidation.",
+      "domHash": "0e05f3149f1a5011",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a synthetic 3-candle measurement comparison for a bullish imbalance (BISI) and a bearish imbalance (SIBI). It highlights the candle structures (C1, C2, C3), proximal and distal edges, and the 50% consequent encroachment midpoint for each setup.",
+        "keyElements": [
+          "BISI - Bullish Imbalance diagram with C1, C2, and C3 candles showing a gap between C1 High (distal edge at 100.00) and C3 Low (proximal edge at 102.40), with a 50% CE at 101.20.",
+          "SIBI - Bearish Imbalance diagram with C1, C2, and C3 candles showing a gap between C1 Low (distal edge at 104.00) and C3 High (proximal edge at 101.60), with a 50% CE at 102.80.",
+          "Explanatory caption detailing that the proximal edge represents the first boundary touched during a pullback, while the distal edge is the opposite boundary where a candle body close signals invalidation."
+        ],
+        "commonMistakes": [
+          "Treating a price imbalance as a guaranteed fill or assuming price must bounce precisely at the 50% CE level.",
+          "Failing to recognize that strong trends can completely bypass or invalidate imbalances."
+        ],
+        "verifiedAt": "2026-12-25T08:27:26.515Z"
+      }
+    },
+    {
+      "elementId": "data-ir-figure-scene",
+      "route": "/learn/imbalance-and-rebalancing/",
+      "type": "canvas",
+      "selector": "figure[data-ir-figure=\"scene\"]",
+      "caption": "Synthetic 3D candle study: emerald blocks mark the 3-candle BISI gap, the indigo band marks 50% CE, amber highlights a BPR intersection, and the probe compares CE rebalance vs. breakaway bypass.",
+      "domHash": "440dd903c8604c5b",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display a synthetic 3D candle study from an educational trading page detailing imbalance and rebalancing concepts, specifically highlighting a 3-candle BISI gap marked by emerald blocks, a 50% Consequent Encroachment (CE) indigo band, and scenario toggles for CE 50% Rebalance, BPR Overlap, and Breakaway Bypass.",
+        "keyElements": [
+          "Emerald blocks representing the 3-candle BISI gap",
+          "An indigo band marking the 50% Consequent Encroachment (CE) midpoint",
+          "Interactive scenario controls for CE 50% Rebalance, BPR Overlap, and Breakaway Bypass",
+          "A 3D grid layout showing candlestick formations and price range zones"
+        ],
+        "commonMistakes": [
+          "Treating a price imbalance as a guaranteed fill",
+          "Assuming price must always bounce precisely at the 50% CE midpoint",
+          "Expecting imbalances to always revisit regardless of strong trend momentum or breakaway bypasses"
+        ],
+        "verifiedAt": "2026-12-25T08:27:34.542Z"
+      }
+    },
+    {
+      "elementId": "data-ir-figure-sequence",
+      "route": "/learn/imbalance-and-rebalancing/",
+      "type": "svg",
+      "selector": "figure[data-ir-figure=\"sequence\"]",
+      "domHash": "64ed2880fa45195e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the first stage of the 4-Stage Imbalance & Rebalancing Cycle, illustrating how rapid buying pushes Candle 2 higher so that Candle 3 Low (102.40) stays above Candle 1 High (100.00), forming a 2.40-point BISI gap with a 50% Consequent Encroachment midpoint at 101.20.",
+        "keyElements": [
+          "4-Stage Imbalance & Rebalancing Cycle header with Stage 1 selected",
+          "Candle 1, Candle 2 (wide expansion), and Candle 3 footprint",
+          "Highlighted imbalance zone marked between 100.00 and 102.40",
+          "50% Consequent Encroachment (CE) midpoint line marked at 101.20",
+          "Explanatory text detailing Stage 1: Displacement Prints Gap"
+        ],
+        "commonMistakes": [
+          "Treating the price imbalance as a guaranteed fill",
+          "Assuming price must bounce exactly at the 50% CE level",
+          "Expecting all imbalances to be revisited rather than bypassed by strong trends"
+        ],
+        "verifiedAt": "2026-12-25T08:27:48.505Z"
+      }
+    },
+    {
+      "elementId": "data-ir-figure-bpr",
+      "route": "/learn/imbalance-and-rebalancing/",
+      "type": "svg",
+      "selector": "figure[data-ir-figure=\"bpr\"]",
+      "caption": "A Balanced Price Range isolates the exact intersection where two rapid opposing displacements passed through the same prices.",
+      "domHash": "0292a807a8919481",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a Balanced Price Range (BPR) showing the intersection of opposing SIBI and BISI gaps, with overlapping price levels, an indicated midpoint of 102.65, and a refined width of 1.70.",
+        "keyElements": [
+          "SIBI range of 101.00 to 103.50",
+          "BISI range of 101.80 to 104.20",
+          "BPR Overlap Interval from 101.80 to 103.50",
+          "Midpoint at 102.65",
+          "Width of 1.70 representing the refined band"
+        ],
+        "commonMistakes": [
+          "Treating the entire wider gap uniformly instead of focusing on the BPR intersection",
+          "Assuming a BPR is immune to failure without monitoring for a decisive candle body close beyond its outer boundary"
+        ],
+        "verifiedAt": "2026-12-25T08:27:55.578Z"
+      }
+    },
+    {
+      "elementId": "data-ir-figure-calculator",
+      "route": "/learn/imbalance-and-rebalancing/",
+      "type": "svg",
+      "selector": "figure[data-ir-figure=\"calculator\"]",
+      "domHash": "f4b399c3d24a97e1",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Rebalance Depth, 50% CE & BPR Overlap Calculator tool with input fields for Imbalance Type set to BISI (Bullish Gap), Gap Low set to 100, Gap High set to 102.4, Test Pullback Price set to 101.2, Opposing Gap Low set to 100.6, and Opposing Gap High set to 101.9. The calculated outputs display a 50% Consequent Encroachment of 101.20, 25% / 75% Quartiles of 100.60 / 101.80, a Rebalance Penetration of 50.0% (50% CE Zone), a BPR Overlap Interval of 100.60 - 101.90, and a progress bar illustrating the rebalance depth.",
+        "keyElements": [
+          "Rebalance Depth, 50% CE & BPR Overlap Calculator header with Synthetic Sandbox tag",
+          "Imbalance Type dropdown selector set to BISI (Bullish Gap)",
+          "Input fields for Gap Low (100), Gap High (102.4), and Test Pullback Price (101.2)",
+          "Input fields for Opposing Gap Low (100.6) and Opposing Gap High (101.9)",
+          "Output card for 50% Consequent Encroachment showing 101.20",
+          "Output card for 25% / 75% Quartiles showing 100.60 / 101.80",
+          "Output card for Rebalance Penetration showing 50.0% (50% CE Zone)",
+          "Output card for BPR Overlap Interval showing 100.60 - 101.90",
+          "Visual progress bar ranging from 0% Proximal to 100% Distal with 50% CE (101.20) marked"
+        ],
+        "commonMistakes": [
+          "Treating a price imbalance as a guaranteed fill or assuming price must bounce at 50%",
+          "Expecting a single fixed outcome during a price revisit instead of tracking standardized depth thresholds",
+          "Failing to account for opposing gaps when evaluating balanced price range overlap intervals"
+        ],
+        "verifiedAt": "2026-12-25T08:27:59.373Z"
+      }
+    },
+    {
+      "elementId": "data-ir-figure-taxonomy",
+      "route": "/learn/imbalance-and-rebalancing/",
+      "type": "svg",
+      "selector": "figure[data-ir-figure=\"taxonomy\"]",
+      "caption": "Context separates breakaway bypasses from measuring continuation pullbacks and late-trend exhaustion failures.",
+      "domHash": "15158404d87a8b69",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a gap taxonomy illustrating three distinct outcome branches: Breakaway Gap, Measuring Gap, and Exhaustion Gap, showing how context separates breakaway bypasses from measuring continuation pullbacks and late-trend exhaustion failures.",
+        "keyElements": [
+          "1. Breakaway Gap leaves a range after MSS/BOS and is often bypassed completely.",
+          "2. Measuring Gap shows mid-trend continuation and pulls back to 50% CE and holds.",
+          "3. Exhaustion Gap shows a late climax into HTF liquidity leading to a full fill, breach, or IFVG flip."
+        ],
+        "commonMistakes": [
+          "Treating a price imbalance as a guaranteed fill.",
+          "Assuming price must bounce at the 50% CE level."
+        ],
+        "verifiedAt": "2026-12-25T08:28:02.537Z"
+      }
+    },
+    {
+      "elementId": "data-ir-figure-checklist",
+      "route": "/learn/imbalance-and-rebalancing/",
+      "type": "svg",
+      "selector": "figure[data-ir-figure=\"checklist\"]",
+      "domHash": "52d9787904468b32",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the 6-Gate Pre-Session Rebalancing Checklist UI element, displaying a progress indicator of 0% and six interactive checklist items related to verifying price imbalances, higher-timeframe structure, context classification, key edges, BPR overlap, and exit rules.",
+        "keyElements": [
+          "6-Gate Pre-Session Rebalancing Checklist title",
+          "Progress indicator showing 0%",
+          "Confirm strict 3-candle non-overlap checklist item",
+          "Verify the imbalance aligns with higher-timeframe structure checklist item",
+          "Classify context first checklist item",
+          "Mark both the proximal edge, 50% Consequent Encroachment, and distal invalidation level checklist item",
+          "Check whether an opposing imbalance overlaps to narrow the zone into a BPR checklist item",
+          "Define your exit rule before entry checklist item"
+        ],
+        "commonMistakes": [
+          "Treating a price imbalance as a guaranteed fill or assuming price must bounce at 50%",
+          "Failing to confirm strict 3-candle non-overlap before marking gaps",
+          "Ignoring higher-timeframe structure and context classification"
+        ],
+        "verifiedAt": "2026-12-25T08:28:09.922Z"
+      }
+    }
+  ]
+}

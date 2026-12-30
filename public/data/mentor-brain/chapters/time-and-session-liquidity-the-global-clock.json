@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-37-time-and-session-liquidity-the-global-clock",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/time-and-session-liquidity-the-global-clock/",
+  "title": "Trading Sessions: Time and Liquidity",
+  "contentHash": "fdae4b831fa3605cdeb05ae9a24896d051527b8d8c7f476a0d567bf2a0230574",
+  "learnedAt": "2026-12-25T07:39:17.336Z",
+  "rawTextLength": 21165,
+  "headings": [
+    "Trading Sessions: Time and Liquidity",
+    "Key Takeaways",
+    "1. New York Local Time, America/New_York, and Daylight-Saving Rules",
+    "2. Choosing Session Observation Windows vs. Exchange Core Openings",
+    "3. The 20-Minute Macro Windows: Observation Filters vs. Algorithmic Myths",
+    "4. Forex vs. Index Windows: Episode Context and Multi-Product Calendars",
+    "5. Global FX Overlaps, Liquidity Depth, and Spread Compression",
+    "6. CME Globex 23-Hour Futures vs. Spot FX OTC & Equity RTH Clocks",
+    "7. Interactive 3D Liquidity Depth Study, Handoff Simulator & DST Clock Converter",
+    "8. Common Time-Zone Mistakes, DST Mismatch Traps, and Calendar Blunders",
+    "9. 6-Gate Pre-Session Clock Verification Checklist & FAQ",
+    "Why should ICT trading sessions use America/New_York instead of a fixed UTC offset?+",
+    "What happens during US and UK daylight-saving mismatch weeks?+",
+    "How do New York session times convert to Pakistan Standard Time (PKT)?+",
+    "When is the London-New York session overlap and why does liquidity peak there?+",
+    "What is the CME Globex daily maintenance break?+",
+    "How is spot FX 17:00 ET rollover different from the CME maintenance break?+",
+    "Are 02:00-05:00 and 08:00-11:00 NY time official exchange openings?+",
+    "Do 20-minute macro windows force price to hit a target?+",
+    "Why should Forex and Index killzones be kept separate?+",
+    "What should you record in a session-study journal before claiming an edge?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Trading Sessions & Time Windows",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "america-new-york-timezone",
+      "term": "America/New_York Timezone",
+      "summary": "The IANA timezone used for anchoring session windows, replacing fixed UTC offsets to properly account for standard and daylight saving time rules.",
+      "rules": [
+        "Use the IANA timezone America/New_York rather than a fixed UTC offset for all ICT-style New York references."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/time-and-session-liquidity-the-global-clock/",
+          "heading": "1. New York Local Time, America/New_York, and Daylight-Saving Rules",
+          "quote": "State the clock used for every session window. For ICT-style New York references, use the IANA timezone America/New_York rather than a fixed UTC offset.",
+          "capturedAt": "2026-12-25T07:39:17.336Z"
+        }
+      ]
+    },
+    {
+      "id": "20-minute-macro-windows",
+      "term": "20-Minute Macro Windows",
+      "summary": "Short clock intervals straddling the top of the hour used as observation filters during analytical study, rather than proof of algorithmic control.",
+      "rules": [
+        "Fix exact start and end minutes in America/New_York before opening historical charts.",
+        "Compare the same setup inside and outside the window, including days with no entry and losing examples."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/time-and-session-liquidity-the-global-clock/",
+          "heading": "3. The 20-Minute Macro Windows: Observation Filters vs. Algorithmic Myths",
+          "quote": "Macro windows are timing references used in ICT-style study. For example, a researcher may observe 09:50 to 10:10 New York local time. A clock interval is not evidence that a particular program executes a predetermined price move.",
+          "capturedAt": "2026-12-25T07:39:17.336Z"
+        }
+      ]
+    },
+    {
+      "id": "cme-globex-maintenance-break",
+      "term": "CME Globex Maintenance Break",
+      "summary": "A daily 60-minute exchange halt from 17:00 to 18:00 ET (Monday to Thursday) where CME Globex equity futures halt completely.",
+      "rules": [
+        "Distinguish the CME Globex exchange pause from spot FX rollovers and equity RTH sessions."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/time-and-session-liquidity-the-global-clock/",
+          "heading": "6. CME Globex 23-Hour Futures vs. Spot FX OTC & Equity RTH Clocks",
+          "quote": "Because CME Globex equity futures halt completely between 17:00 and 18:00 ET, the 18:00 ET print starts a new exchange trade date and can leave a genuine settlement-to-reopen gap.",
+          "capturedAt": "2026-12-25T07:39:17.336Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-sess-figure-hero",
+      "route": "/learn/time-and-session-liquidity-the-global-clock/",
+      "type": "svg",
+      "selector": "figure[data-sess-figure=\"hero\"]",
+      "caption": "Global FX liquidity flows sequentially across Sydney, Tokyo, London, and New York; overlapping centers compress spreads and lift volume.",
+      "domHash": "ca0fd0895ca7d6e3",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a 24-hour global session clock anchored to America/New_York (Winter EST reference) matching the CME Globex electronic trade date from 18:00 to 18:00 ET. It maps the sequential operations and overlaps of Sydney, Tokyo, London, and New York trading sessions, highlighting the London-New York overlap and the CME Break.",
+        "keyElements": [
+          "24-Hour Global Session Clock anchored to America/New_York",
+          "Winter EST Reference timeline running from 18:00 ET to 18:00 ET (+1d)",
+          "Sydney session time window: ~17:00-02:00 ET",
+          "Tokyo session time window: ~19:00-04:00 ET",
+          "London session time window: ~03:00-12:00 ET",
+          "New York session time window: 08:00-17:00 ET",
+          "London-NY Overlap highlighted box",
+          "CME Break time window and marker around 17:00 to 18:00 ET",
+          "U.S. RTH cash open marker at 09:30 ET"
+        ],
+        "commonMistakes": [
+          "Treating all market sessions as operating on a single universal room clock rather than regional rolling hours",
+          "Assuming fixed UTC offsets without accounting for regional daylight-saving shifts",
+          "Confusing exchange maintenance pauses with forex rollovers"
+        ],
+        "verifiedAt": "2026-12-25T08:41:57.042Z"
+      }
+    },
+    {
+      "elementId": "data-sess-figure-dst",
+      "route": "/learn/time-and-session-liquidity-the-global-clock/",
+      "type": "svg",
+      "selector": "figure[data-sess-figure=\"dst\"]",
+      "caption": "Because Pakistan (PKT) and Japan (JST) stay fixed year-round while US and UK shift on different Sundays, only America/New_York keeps historical offsets accurate.",
+      "domHash": "1495ad78ad7f5632",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "A 2026 Calendar Matrix diagram illustrating DST alignment across Winter Standard, Spring/Autumn Mismatch, and Summer Daylight scenarios between New York, London, Pakistan, and Japan.",
+        "keyElements": [
+          "1. Winter Standard (Jan) showing New York EST (UTC-5), London GMT (UTC+0), and a +5h gap.",
+          "2. Mismatch (Mar 8-28) showing New York EDT (UTC-4), London GMT (UTC+0), and a +4h gap.",
+          "3. Summer Daylight (Jul) showing New York EDT (UTC-4), London BST (UTC+1), and a +5h gap."
+        ],
+        "commonMistakes": [
+          "Assuming Pakistan and Japan observe daylight saving time.",
+          "Failing to account for mismatched US and UK shift weeks, leading to inaccurate historical time offsets."
+        ],
+        "verifiedAt": "2026-12-25T08:42:03.034Z"
+      }
+    },
+    {
+      "elementId": "data-sess-figure-macro",
+      "route": "/learn/time-and-session-liquidity-the-global-clock/",
+      "type": "svg",
+      "selector": "figure[data-sess-figure=\"macro\"]",
+      "caption": "Evaluating any 20-minute macro window requires fixed entry rules and an out-of-window control sample, including losing and no-entry days.",
+      "domHash": "829cb802169cbf78",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The figure illustrates the concept of a 20-minute macro study bracket (09:50-10:10 ET) versus scientific testing, emphasizing that observation filters require fixed clock boundaries and rigorous out-of-window controls rather than assuming windows force price delivery.",
+        "keyElements": [
+          "Fixed Clock Bracket from 09:50 to 10:10 ET with a central 10:00 ET marker",
+          "Boundary is fixed before replay and never moved after seeing candles",
+          "Inside 09:50-10:10 sample tracking wins, losses, and no-entry days",
+          "Outside window control testing identical entry and horizon rules in adjacent intervals like 10:20-10:40",
+          "Observation filter labeling confirming that a clock window filters data rather than forcing price delivery"
+        ],
+        "commonMistakes": [
+          "Moving or nudging macro window boundaries after seeing candles during chart replay",
+          "Treating a clock interval as absolute proof or an algorithmic guarantee that price must execute a specific move",
+          "Failing to log non-event days and no-entry sessions alongside winning and losing trades",
+          "Neglecting to run an out-of-window control sample during adjacent time blocks to verify if the macro window adds actual signal"
+        ],
+        "verifiedAt": "2026-12-25T08:42:05.724Z"
+      }
+    },
+    {
+      "elementId": "data-sess-figure-feeds",
+      "route": "/learn/time-and-session-liquidity-the-global-clock/",
+      "type": "svg",
+      "selector": "figure[data-sess-figure=\"feeds\"]",
+      "caption": "Always tag the instrument and feed: 17:00 ET is a hard exchange pause on CME Globex, a spread-widening rollover in spot FX, and post-close on NYSE RTH.",
+      "domHash": "a058b2980118d8ab",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays three distinct product clocks comparing CME Globex Futures, Spot FX (OTC 24/5), and NYSE/Nasdaq RTH sessions, highlighting their respective operating hours, daily pauses or rollovers, and key events.",
+        "keyElements": [
+          "CME Globex Futures operating from 18:00 to 17:00 ET with a daily maintenance pause from 17:00 to 18:00 ET",
+          "Spot FX (OTC 24/5) running 24h continuous with a 17:00 ET swap rollover",
+          "NYSE/Nasdaq RTH operating from 09:30 to 16:00 ET with a 09:30 ET core opening bell",
+          "Caption instruction to always tag the instrument and feed regarding 17:00 ET events"
+        ],
+        "commonMistakes": [
+          "Treating pre-market futures like the NYSE cash open",
+          "Confusing an exchange maintenance pause with a forex rollover",
+          "Mixing spot currency timings with U.S. equity index futures timings"
+        ],
+        "verifiedAt": "2026-12-25T08:42:09.589Z"
+      }
+    },
+    {
+      "elementId": "data-sess-figure-scene",
+      "route": "/learn/time-and-session-liquidity-the-global-clock/",
+      "type": "canvas",
+      "selector": "figure[data-sess-figure=\"scene\"]",
+      "caption": "Synthetic 3D liquidity depth model: cyan marks Asian consolidation, emerald marks London open, indigo shows peak London–NY overlap depth, and crimson marks the 17:00 ET break.",
+      "domHash": "98a0a720b66f39c3",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display a synthetic 3D liquidity depth model illustrating different global trading sessions and market phases, including Asian consolidation, London open, London-New York overlap depth, and the 17:00 ET break.",
+        "keyElements": [
+          "Cyan block marking Asian consolidation",
+          "Emerald block marking the London open",
+          "Indigo block showing peak London-NY overlap depth",
+          "Crimson block marking the 17:00 ET break",
+          "Interactive buttons for London-NY Peak, Asian Range, CME 17:00 Break, Pause, Play, Step, and Reset"
+        ],
+        "commonMistakes": [
+          "Confusing exchange core openings with research observation windows",
+          "Mixing spot currency timings with U.S. equity index futures timings",
+          "Treating observation time windows as proof that one algorithm controls price movement"
+        ],
+        "verifiedAt": "2026-12-25T08:42:23.736Z"
+      }
+    },
+    {
+      "elementId": "data-sess-figure-sequence",
+      "route": "/learn/time-and-session-liquidity-the-global-clock/",
+      "type": "svg",
+      "selector": "figure[data-sess-figure=\"sequence\"]",
+      "domHash": "56f5fb7ab18d80fe",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image displays the 4-Stage Intraday Liquidity Handoff Simulator showing Stage 1 (Asian Consolidation, 20:00-00:00 ET) with a relative liquidity depth profile for Tokyo and Sydney handling regional bank flow.",
+        "keyElements": [
+          "4-Stage Intraday Liquidity Handoff Simulator interface",
+          "Stage 1 active button",
+          "Relative Liquidity Depth Profile chart",
+          "Asian Consolidation time window (20:00-00:00 ET)"
+        ],
+        "commonMistakes": [
+          "Treating the session observation window as an absolute guarantee of price delivery",
+          "Confusing exchange core openings with analytical study windows",
+          "Mixing spot currency timings with US equity index futures timings"
+        ],
+        "verifiedAt": "2026-12-25T08:42:28.872Z"
+      }
+    },
+    {
+      "elementId": "data-sess-figure-calculator",
+      "route": "/learn/time-and-session-liquidity-the-global-clock/",
+      "type": "svg",
+      "selector": "figure[data-sess-figure=\"calculator\"]",
+      "domHash": "17983f011d4977d8",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The screenshot shows the Global Session Clock & DST Converter tool configured with Date-Aware Math, displaying session times and conversions for Summer Daylight (EDT UTC-4) with New York set to 09:30 EDT.",
+        "keyElements": [
+          "Global Session Clock & DST Converter tool interface",
+          "Active session buttons including Asian 21:00 ET, London 03:00 ET, NYSE RTH 09:30 ET, Macro 09:55 ET, and CME Break 17:15 ET",
+          "New York Hour (0-23) input box set to 9",
+          "New York Minute (0-59) input box set to 30",
+          "DST Calendar Regime dropdown set to Summer Daylight (EDT UTC-4)",
+          "Converted time boxes for New York Local (09:30 EDT), UTC Reference (13:30), London Local (14:30 BST), Tokyo (22:30), and Pakistan (18:30)",
+          "Active Window Status panel displaying Forex NY study and regional gap information"
+        ],
+        "commonMistakes": [
+          "Confusing exchange opening bells with general session observation windows",
+          "Assuming fixed UTC offsets instead of using date-aware America/New_York local time during daylight-saving shifts",
+          "Failing to account for mismatched US and UK daylight-saving transition weeks"
+        ],
+        "verifiedAt": "2026-12-25T08:42:32.248Z"
+      }
+    },
+    {
+      "elementId": "data-sess-figure-checklist",
+      "route": "/learn/time-and-session-liquidity-the-global-clock/",
+      "type": "svg",
+      "selector": "figure[data-sess-figure=\"checklist\"]",
+      "domHash": "4c7bdc324ebbf956",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a 6-Gate Pre-Session Clock and Calendar Checklist used to standardize trading routines, verify timezones, and avoid common errors related to session observation windows.",
+        "keyElements": [
+          "Confirm chart and spreadsheet timezone is set to IANA America/New_York",
+          "Verify today is not inside a US-UK DST mismatch week before aligning 02:00-05:00 ET with London 08:00",
+          "Check official exchange and economic calendar for holidays, early closes, and 08:30 ET releases",
+          "Keep product clocks separate: Spot FX, CME Globex, and NYSE RTH",
+          "Lock macro/session start and end minutes before replay",
+          "Record spread, failing trades, no-entry days, and an out-of-window control sample before claiming an edge"
+        ],
+        "commonMistakes": [
+          "Using static UTC-5 instead of IANA America/New_York",
+          "Ignoring US-UK DST mismatch weeks",
+          "Mixing up product clocks between spot FX, CME Globex, and NYSE RTH",
+          "Nudging window edges after viewing candles during replay",
+          "Claiming an edge without recording spreads, failing trades, or out-of-window control samples"
+        ],
+        "verifiedAt": "2026-12-25T08:42:35.560Z"
+      }
+    }
+  ]
+}

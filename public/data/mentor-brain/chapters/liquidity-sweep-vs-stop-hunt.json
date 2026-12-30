@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-19-liquidity-sweep-vs-stop-hunt",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/liquidity-sweep-vs-stop-hunt/",
+  "title": "Liquidity Sweep or Stop Hunt? What You Can Observe",
+  "contentHash": "2eee9290ef47a605382a0273a317bf872069d624f40407725bc9dd369f8374af",
+  "learnedAt": "2026-12-25T07:34:04.773Z",
+  "rawTextLength": 11682,
+  "headings": [
+    "Liquidity Sweep or Stop Hunt? What You Can Observe",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. Mind-Reading vs. Tape Evidence: Why the Distinction Matters",
+    "2. Liquidity Sweep vs. Stop Hunt: Observable vs. Unobserved Matrix",
+    "3. Interactive 3D Order-Book Sweep & Slippage Engine",
+    "4. Why Stop-Market Cascades Create Long Wicks & Slippage",
+    "5. Animated Sequence: Stop Cascade → Absorption → Reclaim",
+    "6. Interactive Wick Excursion & Slippage Buffer Calculator",
+    "7. Sweep-and-Reclaim vs. News-Driven Volatility Spike",
+    "8. When Sweeps Cluster: Session Opens & Macro Windows",
+    "9. Worked Blueprints: ES Open Sweep vs. FX News Whipsaw",
+    "10. Common Mistakes in Calling Moves 'Stop Hunts'",
+    "11. Pre-Replay Sweep Observation 6-Gate Checklist (Interactive)",
+    "12. Frequently Asked Questions (Liquidity Sweep vs. Stop Hunt)",
+    "What is the difference between a liquidity sweep and a stop hunt?+",
+    "Can you prove a stop hunt from a candlestick chart?+",
+    "Why do stop-losses experience slippage during a liquidity sweep?+",
+    "How do traders avoid getting caught in routine liquidity sweeps?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "liquidity-sweep",
+      "term": "Liquidity Sweep",
+      "summary": "In SMC study, 'liquidity sweep' describes the mechanical absorption of resting orders where price spikes beyond a prior high or low, triggers resting stop orders, and leaves a wick if it snaps back inside.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-sweep-vs-stop-hunt/",
+          "heading": "Key Takeaways",
+          "quote": "In SMC study, 'liquidity sweep' describes the mechanical absorption of resting orders, whereas 'stop hunt' frames the same move as targeting retail stops.",
+          "capturedAt": "2026-12-25T07:34:04.773Z"
+        },
+        {
+          "url": "/learn/liquidity-sweep-vs-stop-hunt/",
+          "heading": "Quick Answer",
+          "quote": "On a price chart, a liquidity sweep and a stop hunt describe the same observable event: price spikes beyond a prior high or low, triggers resting stop orders, and leaves a wick if it snaps back inside-though candlesticks alone never prove deliberate intent.",
+          "capturedAt": "2026-12-25T07:34:04.773Z"
+        }
+      ]
+    },
+    {
+      "id": "stop-hunt",
+      "term": "Stop Hunt",
+      "summary": "An unobserved intent lens term that frames a price spike past a level as predatory targeting by dealers or funds to trigger stops, which cannot be proven by candlesticks alone.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-sweep-vs-stop-hunt/",
+          "heading": "2. Liquidity Sweep vs. Stop Hunt: Observable vs. Unobserved Matrix",
+          "quote": "Claim that large players deliberately pushed price to trigger stops",
+          "capturedAt": "2026-12-25T07:34:04.773Z"
+        },
+        {
+          "url": "/learn/liquidity-sweep-vs-stop-hunt/",
+          "heading": "Key Takeaways",
+          "quote": "A candlestick chart shows price excursion, wick rejection, and closing location-it never proves who pushed price or whether a spike was intentional manipulation.",
+          "capturedAt": "2026-12-25T07:34:04.773Z"
+        }
+      ]
+    },
+    {
+      "id": "stop-market-cascades-and-slippage",
+      "term": "Stop-Market Cascades and Slippage",
+      "summary": "Triggered stop-loss orders execute as market orders. When many stops trigger together in a thin book, rapid slippage exaggerates the candle wick as price leaps across ticks until opposing limits absorb.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-sweep-vs-stop-hunt/",
+          "heading": "Key Takeaways",
+          "quote": "Triggered stop-loss orders execute as market orders; when many stops trigger together in a thin book, rapid slippage exaggerates the candle wick.",
+          "capturedAt": "2026-12-25T07:34:04.773Z"
+        },
+        {
+          "url": "/learn/liquidity-sweep-vs-stop-hunt/",
+          "heading": "4. Why Stop-Market Cascades Create Long Wicks & Slippage",
+          "quote": "Price leaps across ticks until opposing limits absorb.",
+          "capturedAt": "2026-12-25T07:34:04.773Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-sh-figure-sh-comic-intro",
+      "route": "/learn/liquidity-sweep-vs-stop-hunt/",
+      "type": "svg",
+      "selector": "figure[data-sh-figure=\"sh-comic-intro\"]",
+      "domHash": "ce6a64549011a75b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The study card diagram illustrates the mechanical differences between observable sweep anatomy and unobservable stop-hunt intentions using three distinct candlestick panels, emphasizing that price wicks show liquidity probes while candle bodies confirm acceptance or rejection.",
+        "keyElements": [
+          "Panel 01 (Observable): 1-Tick Wick Sweep showing price piercing a high or low reference line and snapping back inside.",
+          "Panel 02 (Confirmation): Body Close Reclaim demonstrating a close back inside the range to prove trapped breakout order flow.",
+          "Panel 03 (Unobservable): Highlighting that candles show price and close rather than secret participant intent or who triggered the move.",
+          "Rule banner at the bottom stating that wicks show liquidity probes and candle bodies show whether price accepted or rejected."
+        ],
+        "commonMistakes": [
+          "Assuming that candlestick charts or wicks can prove deliberate intent or who manipulated the market.",
+          "Confusing observable price excursions and body closes with unverified participant motives or conspiracy stories."
+        ],
+        "verifiedAt": "2026-12-25T08:22:07.980Z"
+      }
+    },
+    {
+      "elementId": "data-sh-figure-sh-evidence-matrix",
+      "route": "/learn/liquidity-sweep-vs-stop-hunt/",
+      "type": "svg",
+      "selector": "figure[data-sh-figure=\"sh-evidence-matrix\"]",
+      "domHash": "4cc423844a4c4a58",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Evidence Matrix comparing what is observable on a chart versus what is unobservable, helping traders separate mechanical price action from unverified intent claims.",
+        "keyElements": [
+          "Exact swing high/low reference price",
+          "Wick excursion distance beyond pool",
+          "Candle-body close (inside vs. beyond)",
+          "Session & economic news timestamp",
+          "Exact number of resting stop contracts",
+          "Whether one fund or many caused it",
+          "Future direction without close confirm",
+          "Hidden iceberg sizes in dark venues"
+        ],
+        "commonMistakes": [
+          "Risking capital on unobservable guesses",
+          "Confusing unverified intent with mechanical price action",
+          "Failing to separate observable price action from narrative stories"
+        ],
+        "verifiedAt": "2026-12-25T08:22:11.537Z"
+      }
+    },
+    {
+      "elementId": "data-sh-figure-sh-3d-engine",
+      "route": "/learn/liquidity-sweep-vs-stop-hunt/",
+      "type": "interactive",
+      "selector": "figure[data-sh-figure=\"sh-3d-engine\"]",
+      "caption": "Price pierces the pool by a single wick and closes back inside, signaling institutional absorption. — Synthetic illustration — not live quotes.",
+      "domHash": "795b6b4fff93ffa2",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The diagram displays an interactive synthetic illustration titled Monochrome Sweep Stage: Bodies vs. Wicks, showing a four-stage sequence of a price chart piercing a reference PDH / Resting Buy-Stops level by a single tick wick and closing back inside to signal institutional absorption.",
+        "keyElements": [
+          "Monochrome candlestick chart showing a sequence where price spikes past a dashed PDH / Resting Buy-Stops line via a single wick and closes back inside.",
+          "Control panel with buttons for Wick Sweep (Rejection), Body Close (True Expansion), First-Retracement Stop Run, Play, Reset, and step navigation.",
+          "Retail trader perspective (Trader A) noting 'It broke the high! Buy the breakout.'",
+          "SMC trader perspective (Trader B) noting 'Wick pierced stops, body closed inside.'",
+          "Stage progression indicator showing step progression up to Stage 4 of 4."
+        ],
+        "commonMistakes": [
+          "Entering long prematurely based on the assumption that a break of the high indicates a valid continuation without waiting for the candle close.",
+          "Treating unverified participant intent or hidden order-book motives as guaranteed facts from candlestick patterns alone.",
+          "Failing to account for candle body locations versus wick excursions when evaluating market structure shifts."
+        ],
+        "verifiedAt": "2026-12-25T08:22:16.111Z"
+      }
+    },
+    {
+      "elementId": "data-sh-figure-sh-cascade-slippage",
+      "route": "/learn/liquidity-sweep-vs-stop-hunt/",
+      "type": "svg",
+      "selector": "figure[data-sh-figure=\"sh-cascade-slippage\"]",
+      "domHash": "07353184eb3f0f5a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates stop-cascade and market slippage mechanics, showing how price action interacts with a Stop Trigger Line and why stops fill with slippage due to market-order conversion and thin resting books.",
+        "keyElements": [
+          "Stop Trigger Line representing the level of clustered stops",
+          "Candlestick sequence showing a rapid wick spike past the trigger line",
+          "Explanation that trigger converts stop into Market Order",
+          "Explanation that thin resting book forces worse fills",
+          "Instruction to always add 2-4 ticks slippage buffer in replay"
+        ],
+        "commonMistakes": [
+          "Assuming tight stops always fill at the exact trigger price without accounting for slippage",
+          "Failing to recognize how clustered stop triggers in a thin book create exaggerated candle wicks"
+        ],
+        "verifiedAt": "2026-12-25T08:22:19.874Z"
+      }
+    },
+    {
+      "elementId": "data-sh-figure-sh-sequence-sim",
+      "route": "/learn/liquidity-sweep-vs-stop-hunt/",
+      "type": "interactive",
+      "selector": "figure[data-sh-figure=\"sh-sequence-sim\"]",
+      "domHash": "ca61ec55e2451ee3",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display the 4-Step Sweep Verification Sequence interactive widget from a trading education page. The widget illustrates the mechanical stages of a liquidity sweep: marking a reference pool, a wick raid piercing the stop line, a body close reclaim inside the range, and a displacement or market structure shift (Shift & FVG) confirming entry.",
+        "keyElements": [
+          "01. Pool Marked: Clean reference swing set showing a dashed stop line above price candles.",
+          "02. Wick Raid: Excursion where the wick pierces the stop line.",
+          "03. Body Reclaim: Candle closes back inside the reference range.",
+          "04. Shift & FVG: Displacement confirming entry with subsequent candles.",
+          "Interactive controls including Auto-Play, Next Step, Reset, and step status indicators (Step 1/4 through Step 3/4)."
+        ],
+        "commonMistakes": [
+          "Entering trades while the sweep candle is still open instead of waiting for a close back inside.",
+          "Failing to account for slippage or assuming tight stop-market orders always fill at the exact price.",
+          "Treating news whipsaws or high-impact releases as normal intraday liquidity sweeps."
+        ],
+        "verifiedAt": "2026-12-25T08:22:25.112Z"
+      }
+    },
+    {
+      "elementId": "data-sh-figure-sh-calculator",
+      "route": "/learn/liquidity-sweep-vs-stop-hunt/",
+      "type": "svg",
+      "selector": "figure[data-sh-figure=\"sh-calculator\"]",
+      "caption": "Wick pierced 14 ticks beyond reference and closed back inside; add >= 4 ticks buffer when modeling stop-market slippage.",
+      "domHash": "e082d7df5153446e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the interactive Wick Excursion & Slippage Buffer Calculator widget from the liquidity sweep training module. It displays numerical input fields for the reference level, wick extreme, candle close, tick size, and planned slippage, alongside calculated outputs showing the classification as Sweep & Reclaim, an excursion of 14 ticks, and a slippage buffer of 4 ticks.",
+        "keyElements": [
+          "Wick Excursion & Slippage Buffer Calculator interface",
+          "Reference Level input set to 5950",
+          "Wick Extreme input set to 5946.5",
+          "Candle Close input set to 5952",
+          "Tick Size input set to 0.25",
+          "Planned Slippage input set to 4 ticks",
+          "Classification output showing Sweep & Reclaim",
+          "Excursion output showing 14 ticks",
+          "Slippage Buffer output showing 4 ticks",
+          "Caption text stating that the wick pierced 14 ticks beyond reference and closed back inside"
+        ],
+        "commonMistakes": [
+          "Entering before the candle close is confirmed back inside the range",
+          "Failing to include a planned slippage buffer when modeling stop-market orders",
+          "Treating news whipsaws or unconfirmed breakouts as clean liquidity sweeps"
+        ],
+        "verifiedAt": "2026-12-25T08:22:55.519Z"
+      }
+    },
+    {
+      "elementId": "data-sh-figure-sh-sweep-vs-news",
+      "route": "/learn/liquidity-sweep-vs-stop-hunt/",
+      "type": "svg",
+      "selector": "figure[data-sh-figure=\"sh-sweep-vs-news\"]",
+      "domHash": "0b5d8dfe9762efa8",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image compares a clean killzone liquidity sweep against an 08:30 ET news whipsaw, highlighting the difference between a one-sided raid with a clean close inside versus erratic two-sided spread spikes during high-impact economic releases.",
+        "keyElements": [
+          "Clean Sweep panel showing a one-sided raid with a wick piercing a horizontal reference level and closing back inside",
+          "News Whipsaw panel showing 08:30 ET spread spikes with two-sided wicks",
+          "Red and green interactive toggle buttons for Clean Sweep and News Whipsaw",
+          "Text descriptions indicating that a clean sweep is tradeable while news whipsaws require sitting on hands until calm"
+        ],
+        "commonMistakes": [
+          "Treating 08:30 CPI chaos as a normal intraday sweep",
+          "Fading a level during high-impact news releases when spreads widen and erratic wicks form"
+        ],
+        "verifiedAt": "2026-12-25T08:23:06.582Z"
+      }
+    },
+    {
+      "elementId": "data-sh-figure-sh-session-windows",
+      "route": "/learn/liquidity-sweep-vs-stop-hunt/",
+      "type": "svg",
+      "selector": "figure[data-sh-figure=\"sh-session-windows\"]",
+      "domHash": "460d8b51b5abec3a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a comparison of three market killzone timing and macro windows in Eastern Time (ET), categorizing them into tradeable setups, periods to avoid chasing due to news spreads, and prime windows.",
+        "keyElements": [
+          "02:00-05:00 ET London session featuring Clean Asia High/Low Sweeps and normal spreads labeled as TRADEABLE",
+          "08:30 ET CPI/NFP release featuring Spread Expansion and Slippage labeled as AVOID CHASING",
+          "09:30-11:00 ET NY AM Open featuring Judas Swing and 10:00 Macro labeled as PRIME WINDOW"
+        ],
+        "commonMistakes": [
+          "Treating 08:30 CPI chaos as a normal intraday sweep",
+          "Failing to wait 5-15 minutes for liquidity to settle during major news releases",
+          "Chasing price action during red-folder news windows with wide spreads"
+        ],
+        "verifiedAt": "2026-12-25T08:23:14.735Z"
+      }
+    },
+    {
+      "elementId": "data-sh-figure-sh-blueprints",
+      "route": "/learn/liquidity-sweep-vs-stop-hunt/",
+      "type": "svg",
+      "selector": "figure[data-sh-figure=\"sh-blueprints\"]",
+      "domHash": "16cf775487aa5080",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a chart case study blueprint comparing a clean ES 5-minute pre-market low (PDL) sweep against a CPI news spike, specifically highlighting a clean ES sweep where price spikes past the 5950.00 PDL and closes back inside the range.",
+        "keyElements": [
+          "ES 5m Clean PDL Sweep selected tab",
+          "CPI 08:30 Whipsaw No-Trade unselected tab",
+          "Clean sweep inset graph",
+          "Main candlestick chart area featuring multiple candles",
+          "Dashed reference line labeled 5950.00 PDL · Swept + Closed Inside",
+          "A prominent green candlestick with a long lower wick piercing below the reference line and closing back inside"
+        ],
+        "commonMistakes": [
+          "Entering trades while the sweep candle is still open instead of waiting for the body close back inside",
+          "Assuming tight stops always fill without accounting for slippage",
+          "Treating high-impact news spikes as normal intraday sweeps"
+        ],
+        "verifiedAt": "2026-12-25T08:23:17.060Z"
+      }
+    },
+    {
+      "elementId": "data-sh-figure-sh-mistakes-comic",
+      "route": "/learn/liquidity-sweep-vs-stop-hunt/",
+      "type": "svg",
+      "selector": "figure[data-sh-figure=\"sh-mistakes-comic\"]",
+      "domHash": "27382e7b690871b9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays three common traps associated with trading liquidity sweeps, alongside their respective fixes and a rule on when not to trade.",
+        "keyElements": [
+          "Entering Before Close",
+          "Zero Slippage Buffer",
+          "Trading News Whipsaws"
+        ],
+        "commonMistakes": [
+          "Buying or selling while the sweep candle is still open",
+          "Assuming tight 1-tick stops always fill at exact price",
+          "Treating 08:30 CPI chaos as a normal intraday sweep"
+        ],
+        "verifiedAt": "2026-12-25T08:23:20.711Z"
+      }
+    },
+    {
+      "elementId": "data-sh-figure-sh-checklist-meter",
+      "route": "/learn/liquidity-sweep-vs-stop-hunt/",
+      "type": "svg",
+      "selector": "figure[data-sh-figure=\"sh-checklist-meter\"]",
+      "caption": "Log wick excursion and close location before classifying any sweep.",
+      "domHash": "00bed2b176ddb1ca",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Pre-Replay Sweep Verification 6-Gate Checklist interactive widget from a trading education page, highlighting steps to objectively verify price action before classifying liquidity sweeps.",
+        "keyElements": [
+          "Pre-Replay Sweep Verification 6-Gate Checklist title and progress tracker showing 2 out of 6 completed",
+          "Mark the exact reference swing high/low prior to the sweep",
+          "Measure wick excursion in ticks/pips beyond the reference level",
+          "Verify candle-body close back inside (not acceptance beyond)",
+          "Check economic calendar for CPI/NFP/FOMC spread-widening events",
+          "Add a realistic stop-market slippage buffer in replay logs",
+          "Separate observable price action from unverified intent claims",
+          "Caption instructing to log wick excursion and close location before classifying any sweep"
+        ],
+        "commonMistakes": [
+          "Entering before the candle close",
+          "Assuming zero slippage buffer on stops",
+          "Trading news whipsaws as normal intraday sweeps",
+          "Confusing unverified intent claims with observable price action"
+        ],
+        "verifiedAt": "2026-12-25T08:23:25.024Z"
+      }
+    }
+  ]
+}

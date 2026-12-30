@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-29-order-blocks-ob-and-mitigation",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/order-blocks-ob-and-mitigation/",
+  "title": "Order Blocks: Selection, Boundaries & Mitigation",
+  "contentHash": "d0f42a556e96597860f79df3c419a5af83715d45e28a662421348aeb6bb8e577",
+  "learnedAt": "2026-12-25T07:36:47.499Z",
+  "rawTextLength": 61273,
+  "headings": [
+    "Order Blocks: Selection, Boundaries & Mitigation",
+    "Quick Answer",
+    "Key Takeaways",
+    "What Is an Order Block? Plain-English Definition & Core Purpose",
+    "The Warehouse Loading Dock Analogy vs. Verifiable OHLC Facts",
+    "How an Order Block Forms: The 5-Step Departure Sequence",
+    "The 5-Step Bullish Order Block Departure & Mitigation Player",
+    "Single Candle vs. Consecutive Candle Run: Freezing Your Selection Rule",
+    "Single Candle (C) vs. Consecutive 3-Candle Run (A-C) Boundaries",
+    "How to Draw Order Block Boundaries & Calculate Mean Threshold (50%)",
+    "Inspect Every Order Block Boundary & Mean Threshold Formula",
+    "Bullish vs. Bearish Order Blocks: Mirroring the Complete Sequence",
+    "Bullish Discount Order Block vs. Bearish Premium Order Block",
+    "Motion Study 02: Interactive 3D & Ruler Measurement Studio",
+    "Explore Physical 3D Candles, 50% Mean Threshold Rail & 3 Authored Mitigation Branches",
+    "Change in State of Delivery (CISD) vs. Market Structure Shift (MSS)",
+    "CISD (Close > 106.0) vs. Market Structure Shift (Close > 109.0)",
+    "What Is Order Block Mitigation? Depth, Timing & The 3-Candle Window",
+    "Compare All 4 Mitigation Outcomes Inside the Same Bullish Order Block",
+    "Inducement (IDM) & Why Many Order Blocks Fail Before the Real Move",
+    "Inducement (IDM) Mid-Leg Trap vs. True Extreme Discount Order Block",
+    "Order Block vs. Supply & Demand, Breaker, Mitigation, Propulsion & Rejection Blocks",
+    "Click Any Concept to Compare Geometry, Sweep Requirement & Polarity",
+    "Order Block vs. Fair Value Gap (FVG): Exact Interval Overlap Arithmetic",
+    "Calculate Exact Order Block + Fair Value Gap Overlap Zone",
+    "Advanced Variants: Propulsion Blocks & Reclaimed Order Blocks",
+    "Propulsion Block (Springboard) vs. Reclaimed Order Block (Buy-Curve Re-Use)",
+    "Multi-Timeframe Refinement (4H -> 15M -> 1M): Precision vs. Missed Fills",
+    "Nested Multi-Timeframe Refinement (4H -> 15M -> 1M) Trade-Off Lens",
+    "High-Probability Order Block Checklist & 7-Gate Confluence Grader",
+    "Grade Any Order Block Before Committing Paper Risk",
+    "Worked Bullish Example: NQ 5M Discount Order Block (09:15-10:20 NY)",
+    "NQ 5M Bullish Discount Order Block (09:15-10:20 NY)",
+    "Worked Bearish Example: EUR/USD 15M Premium Order Block (07:30-10:15 NY)",
+    "EUR/USD 15M Bearish Premium Order Block & Intrabar Stop-Spike Test",
+    "Paper-Trade Execution, Order Types, Stop Tiers & Risk Arithmetic",
+    "Compare Opening Limit, 50% MT Limit & Confirmation Entry Across 3 Stop Tiers",
+    "Common Order Block Mistakes & How to Fix Them",
+    "Spot & Fix the 4 Most Frequent Order Block Journaling Errors",
+    "Pre-Trade Execution & Journaling Checklist",
+    "24-Term Order Block & Mitigation Glossary",
+    "Original Baseline Textbook Reference (15.1-15.9)",
+    "15.1 · What is an order block? Start with the departure",
+    "15.2 · One candle or a consecutive run? Save the rule first",
+    "15.3 · How do you draw order block boundaries?",
+    "15.4 · Why some candles deserve attention and others do not",
+    "15.5 · What is order block mitigation?",
+    "15.6 · Bullish and bearish examples: mirror the whole sequence",
+    "15.7 · Order block versus FVG: related references, different geometry",
+    "15.8 · A paper-trade plan: separate the drawing from the order",
+    "15.9 · Study routine: keep the misses, not just the beautiful returns",
+    "Frequently Asked Questions About Order Blocks",
+    "What is an Order Block in trading in simple words?+",
+    "How do you identify a valid Order Block vs. random chart candles?+",
+    "Should I draw an Order Block using candle bodies or full wicks?+",
+    "Should I select a single candle or a consecutive candle run as my Order Block?+",
+    "What is the Mean Threshold of an Order Block?+",
+    "What does Order Block mitigation mean?+",
+    "Do candlesticks prove that banks left unfilled orders inside an Order Block?+",
+    "What is the difference between an Order Block and a Fair Value Gap (FVG)?+",
+    "What is the difference between an Order Block and a Supply or Demand zone?+",
+    "What is the difference between an Order Block and a Breaker Block?+",
+    "What is Change in State of Delivery (CISD) and how does it relate to Order Blocks?+",
+    "Why do so many Order Blocks fail right before the real move happens?+",
+    "What is a Propulsion Block vs. a Reclaimed Order Block?+",
+    "Can an Order Block be mitigated more than once, and does a protective stop wait for candle close?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Order Blocks & Related Tools",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "order-block",
+      "term": "Order Block (OB)",
+      "summary": "An Order Block is a selected opposing candle or consecutive same-direction candle run immediately preceding a forceful directional departure that breaks a structural reference.",
+      "rules": [
+        "Never treat a colored box as proof of hidden bank orders",
+        "Treat an Order Block as a pre-committed coordinate rule",
+        "Pick one convention per study sample and log it in advance"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/order-blocks-ob-and-mitigation/",
+          "quote": "An Order Block (OB) is a selected opposing candle or consecutive same-direction candle run immediately preceding a forceful directional departure that breaks a structural reference.",
+          "capturedAt": "2026-12-25T07:36:47.499Z"
+        }
+      ]
+    },
+    {
+      "id": "mean-threshold",
+      "term": "Mean Threshold",
+      "summary": "The Mean Threshold is the exact 50% arithmetic midpoint of an explicitly declared Order Block range.",
+      "rules": [
+        "Always state which range your midpoint measures"
+      ],
+      "prerequisites": [
+        "Order Block (OB)"
+      ],
+      "citations": [
+        {
+          "url": "/learn/order-blocks-ob-and-mitigation/",
+          "quote": "The Mean Threshold is the exact 50% arithmetic midpoint of an explicitly declared Order Block range.",
+          "capturedAt": "2026-12-25T07:36:47.499Z"
+        }
+      ]
+    },
+    {
+      "id": "cisd",
+      "term": "Change in State of Delivery (CISD)",
+      "summary": "CISD measures immediate delivery change through the consecutive run opening price, offering earlier confirmation with higher whipsaw risk.",
+      "rules": [],
+      "prerequisites": [
+        "Order Block (OB)"
+      ],
+      "citations": [
+        {
+          "url": "/learn/order-blocks-ob-and-mitigation/",
+          "quote": "CISD measures immediate delivery change through the consecutive run opening price, offering earlier confirmation with higher whipsaw risk; MSS requires clearing the broader structural swing.",
+          "capturedAt": "2026-12-25T07:36:47.499Z"
+        }
+      ]
+    },
+    {
+      "id": "mss",
+      "term": "Market Structure Shift (MSS)",
+      "summary": "MSS requires clearing the broader structural swing.",
+      "rules": [],
+      "prerequisites": [
+        "Order Block (OB)"
+      ],
+      "citations": [
+        {
+          "url": "/learn/order-blocks-ob-and-mitigation/",
+          "quote": "CISD measures immediate delivery change through the consecutive run opening price, offering earlier confirmation with higher whipsaw risk; MSS requires clearing the broader structural swing.",
+          "capturedAt": "2026-12-25T07:36:47.499Z"
+        }
+      ]
+    },
+    {
+      "id": "order-block-mitigation",
+      "term": "Order Block Mitigation",
+      "summary": "Order Block Mitigation is the observable return of price into a previously frozen Order Block interval after departure.",
+      "rules": [],
+      "prerequisites": [
+        "Order Block (OB)"
+      ],
+      "citations": [
+        {
+          "url": "/learn/order-blocks-ob-and-mitigation/",
+          "quote": "Order Block Mitigation is the observable return of price into a previously frozen Order Block interval after departure.",
+          "capturedAt": "2026-12-25T07:36:47.499Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-ob-figure",
+      "route": "/learn/order-blocks-ob-and-mitigation/",
+      "type": "svg",
+      "selector": "figure[data-ob-figure=\"\"]",
+      "caption": "The Warehouse Loading Dock Analogy vs. Verifiable OHLC Facts",
+      "domHash": "28c2ea76e859e876",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a three-panel visual comic comparing the warehouse loading dock story analogy with verifiable OHLC facts for order block study, contrasting story-based assumptions with measurable chart execution.",
+        "keyElements": [
+          "Panel 1: Last Down Run (Origin) illustrating boxes staged at 101-106 before the fast launch, prompting traders to mark Open 106 and Low 99.",
+          "Panel 2: Fast Departure and Market Structure Shift (MSS) showing a truck speeding out past swing 109 with the rule that no displacement equals no order block.",
+          "Panel 3: Return and Mitigation showing price revisiting the dock at the 50% mean threshold of 103.5 with a note that it is an analogy only and not order-book proof.",
+          "Toggle buttons for switching between Story Analogy and What Candles Actually Prove.",
+          "Footnote stating that charts display executed price candles rather than live resting order-book queues."
+        ],
+        "commonMistakes": [
+          "Treating a colored chart box as definitive proof of hidden bank orders.",
+          "Confusing story-based analogies with verifiable OHLC facts.",
+          "Failing to separate observable price geometry from unverified institutional order-book assumptions."
+        ],
+        "verifiedAt": "2026-12-25T08:32:15.413Z"
+      }
+    },
+    {
+      "elementId": "data-ob-figure",
+      "route": "/learn/order-blocks-ob-and-mitigation/",
+      "type": "interactive",
+      "selector": "figure[data-ob-figure=\"\"]",
+      "caption": "The 5-Step Bullish Order Block Departure & Mitigation Player",
+      "domHash": "4347686979478437",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The diagram displays a visual comic with three distinct panels illustrating the Warehouse Loading Dock Analogy versus verifiable OHLC facts for an Order Block setup, including the last down run origin, fast departure with Market Structure Shift (MSS), and return and mitigation.",
+        "keyElements": [
+          "Panel 1: Last Down Run (Origin) showing a Loading Dock and box staging at 101-106 before the fast launch, noting Open 106 and Low 99.",
+          "Panel 2: Fast Departure plus MSS showing a truck speeding past Swing 109 with green candles and no displacement meaning no Order Block.",
+          "Panel 3: Return and Mitigation showing price revisiting the dock with a 50% Mean Threshold at 103.5 and measuring the reaction, explicitly noting it is an analogy only and not order-book proof.",
+          "A toggle control above the panels allowing the user to switch between Story Analogy and What Candles Actually Prove.",
+          "A footer note explaining that charts display executed price candles rather than live resting order-book queues."
+        ],
+        "commonMistakes": [
+          "Treating the colored box as absolute proof of hidden bank orders rather than a pre-committed coordinate rule.",
+          "Failing to separate observable OHLC geometry from unverified institutional order-book assumptions."
+        ],
+        "verifiedAt": "2026-12-25T08:32:18.771Z"
+      }
+    },
+    {
+      "elementId": "data-ob-figure",
+      "route": "/learn/order-blocks-ob-and-mitigation/",
+      "type": "svg",
+      "selector": "figure[data-ob-figure=\"\"]",
+      "caption": "Single Candle (C) vs. Consecutive 3-Candle Run (A–C) Boundaries",
+      "domHash": "8cec5668d4f9f463",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a three-panel visual comic comparing the warehouse loading dock story analogy against verifiable OHLC facts for an order block, highlighting the origin down run, fast departure past swing 109, and return/mitigation at the 50% mean threshold of 103.5.",
+        "keyElements": [
+          "Panel 1: Last Down Run (Origin) showing a loading dock graphic and marking Open 106 and Low 99",
+          "Panel 2: Fast Departure and MSS showing a truck speeding past Swing 109 with candle graphics",
+          "Panel 3: Return and Mitigation showing price revisiting the dock and measuring reaction at 50% MT 103.5",
+          "Toggle buttons for Story Analogy and What Candles Actually Prove"
+        ],
+        "commonMistakes": [
+          "Treating the analogy or colored box as literal proof of hidden bank orders rather than observable OHLC price data",
+          "Switching conventions or mixing up the order block rules after seeing the price bounce"
+        ],
+        "verifiedAt": "2026-12-25T08:32:24.268Z"
+      }
+    },
+    {
+      "elementId": "data-ob-figure",
+      "route": "/learn/order-blocks-ob-and-mitigation/",
+      "type": "svg",
+      "selector": "figure[data-ob-figure=\"\"]",
+      "caption": "Inspect Every Order Block Boundary & Mean Threshold Formula",
+      "domHash": "aa9f5c7a63916559",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a three-panel visual comic comparing the warehouse loading dock story analogy with verifiable OHLC facts for an order block, highlighting the last down run origin, fast departure past swing 109 with Market Structure Shift (MSS), and return/mitigation at the 50% Mean Threshold of 103.5.",
+        "keyElements": [
+          "Panel 1: Last Down Run (Origin) showing loading dock, boxes staged at 101-106, and instructions to mark open 106 and low 99.",
+          "Panel 2: Fast Departure + MSS showing a truck speeding past swing 109 and green candles indicating displacement.",
+          "Panel 3: Return & Mitigation showing price revisiting the dock, measuring the reaction at 50% MT 103.5, and a note indicating it is an analogy only, not order-book proof.",
+          "Toggle buttons at the top to switch between 'Story Analogy (3 Panels)' and 'What Candles Actually Prove'."
+        ],
+        "commonMistakes": [
+          "Treating the colored box as proof of hidden bank orders instead of a pre-committed coordinate rule.",
+          "Failing to separate observable OHLC geometry from unverified institutional order-book assumptions."
+        ],
+        "verifiedAt": "2026-12-25T08:32:26.521Z"
+      }
+    },
+    {
+      "elementId": "data-ob-figure",
+      "route": "/learn/order-blocks-ob-and-mitigation/",
+      "type": "svg",
+      "selector": "figure[data-ob-figure=\"\"]",
+      "caption": "Bullish Discount Order Block vs. Bearish Premium Order Block",
+      "domHash": "f529526b70351be9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a 3-panel visual comic comparing the Warehouse Loading Dock analogy with verifiable OHLC facts for an order block, covering the last down run origin, fast departure past swing 109, and the return and mitigation at the 50% mean threshold of 103.5.",
+        "keyElements": [
+          "Panel 1: Last Down Run (Origin) showing a loading dock and the instruction to mark Open 106 and Low 99",
+          "Panel 2: Fast Departure + MSS showing a truck speeding past Swing 109 with green and brown candle representations",
+          "Panel 3: Return & Mitigation showing price revisiting the dock and measuring reaction at the 50% MT 103.5",
+          "Toggle buttons for Story Analogy (3 Panels) and What Candles Actually Prove"
+        ],
+        "commonMistakes": [
+          "Treating the story analogy as literal order-book proof rather than an analogy",
+          "Failing to recognize that charts display executed price candles rather than live resting order-book queues"
+        ],
+        "verifiedAt": "2026-12-25T08:32:34.169Z"
+      }
+    },
+    {
+      "elementId": "data-ob-figure",
+      "route": "/learn/order-blocks-ob-and-mitigation/",
+      "type": "interactive",
+      "selector": "figure[data-ob-figure=\"\"]",
+      "caption": "Explore Physical 3D Candles, 50% Mean Threshold Rail & 3 Authored Mitigation Branches",
+      "domHash": "cc3fed6acad3df7a",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The image shows a three-panel visual comic comparing the warehouse loading dock story analogy with verifiable OHLC facts for order blocks, featuring labels for the last down run origin, fast departure past swing 109, and return/mitigation at the 50% mean threshold of 103.5.",
+        "keyElements": [
+          "Panel 1: Last Down Run (Origin) showing a loading dock and the instruction to mark Open 106 and Low 99",
+          "Panel 2: Fast Departure + MSS showing a truck speeding past Swing 109 and candles with displacement",
+          "Panel 3: Return & Mitigation showing a price revisit to the dock and the 50% Mean Threshold at 103.5",
+          "Toggle buttons for Story Analogy (3 Panels) and What Candles Actually Prove"
+        ],
+        "commonMistakes": [
+          "Treating a colored box as proof of hidden bank orders rather than a pre-committed coordinate rule",
+          "Assuming the story analogy represents actual order-book proof"
+        ],
+        "verifiedAt": "2026-12-25T08:32:36.696Z"
+      }
+    },
+    {
+      "elementId": "data-ob-figure",
+      "route": "/learn/order-blocks-ob-and-mitigation/",
+      "type": "interactive",
+      "selector": "figure[data-ob-figure=\"\"]",
+      "caption": "CISD (Close > 106.0) vs. Market Structure Shift (Close > 109.0)",
+      "domHash": "3e6b738ad032707b",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The image shows a three-panel visual comic comparing the warehouse loading dock analogy to verifiable OHLC facts for order blocks, illustrating the origin down run at boxes 101-106, the fast departure past swing 109 with MSS, and the return and mitigation at the 50% mean threshold of 103.5.",
+        "keyElements": [
+          "Panel 1: Last Down Run (Origin) showing a loading dock box range at 101-106 and instructions to mark Open 106 & Low 99.",
+          "Panel 2: Fast Departure + MSS showing a truck speeding past Swing 109 with no displacement meaning no order block.",
+          "Panel 3: Return & Mitigation showing price revisiting the dock and measuring the reaction at 50% MT 103.5, marked as an analogy only and not order-book proof.",
+          "Toggle buttons at the top to switch between Story Analogy and What Candles Actually Prove."
+        ],
+        "commonMistakes": [
+          "Treating the colored box as proof of hidden bank orders instead of verifiable OHLC price coordinates.",
+          "Failing to confirm lack of displacement when evaluating market structure shifts.",
+          "Confusing story analogies with actual order-book queues."
+        ],
+        "verifiedAt": "2026-12-25T08:32:40.031Z"
+      }
+    },
+    {
+      "elementId": "data-ob-figure",
+      "route": "/learn/order-blocks-ob-and-mitigation/",
+      "type": "svg",
+      "selector": "figure[data-ob-figure=\"\"]",
+      "caption": "Compare All 4 Mitigation Outcomes Inside the Same Bullish Order Block",
+      "domHash": "73e2fecb1ed01444",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image presents a visual comic illustrating the Warehouse Loading Dock Analogy versus Verifiable OHLC Facts in three sequential panels: showing the last down run origin, fast departure with MSS, and return with mitigation.",
+        "keyElements": [
+          "Panel 1: Last Down Run (Origin) with a Loading Dock graphic, text 'Boxes staged at 101-106!', and instructions to Mark Open 106 & Low 99.",
+          "Panel 2: Fast Departure + MSS showing a Swing 109 level, a truck graphic, and text stating 'Truck speeds out past 109! No displacement = No OB'.",
+          "Panel 3: Return & Mitigation showing a price line dipping to the 50% MT 103.5 level and a note that it is an analogy only, not order-book proof.",
+          "Interactive toggles above the panels for 'Story Analogy (3 Panels)' and 'What Candles Actually Prove'."
+        ],
+        "commonMistakes": [
+          "Treating the colored story analogy box as literal proof of hidden bank orders rather than a pre-committed coordinate rule.",
+          "Failing to recognize that charts display executed price candles rather than live resting order-book queues."
+        ],
+        "verifiedAt": "2026-12-25T08:32:44.001Z"
+      }
+    },
+    {
+      "elementId": "data-ob-figure",
+      "route": "/learn/order-blocks-ob-and-mitigation/",
+      "type": "svg",
+      "selector": "figure[data-ob-figure=\"\"]",
+      "caption": "Inducement (IDM) Mid-Leg Trap vs. True Extreme Discount Order Block",
+      "domHash": "9aef3d4abf5133f3",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates the Warehouse Loading Dock Analogy versus verifiable OHLC facts through a 3-panel visual comic. It contrasts metaphorical institutional order storage with the actual OHLC price delivery structure, detailing the origin run, fast departure past swing 109, and the subsequent return and mitigation at the 50% mean threshold of 103.5.",
+        "keyElements": [
+          "Panel 1: Last Down Run (Origin) showing a loading dock analogy with boxes staged at 101-106 and instructions to mark open 106 and low 99.",
+          "Panel 2: Fast Departure + MSS showing a truck speeding past swing 109 and noting that no displacement equals no order block.",
+          "Panel 3: Return & Mitigation showing price revisiting the dock and measuring the reaction at the 50% mean threshold of 103.5.",
+          "Toggle buttons allowing users to switch between Story Analogy (3 Panels) and What Candles Actually Prove."
+        ],
+        "commonMistakes": [
+          "Treating the story analogy as literal order-book proof rather than a memory aid.",
+          "Forgetting that charts display executed price candles rather than live resting order-book queues."
+        ],
+        "verifiedAt": "2026-12-25T08:32:48.305Z"
+      }
+    },
+    {
+      "elementId": "data-ob-figure",
+      "route": "/learn/order-blocks-ob-and-mitigation/",
+      "type": "svg",
+      "selector": "figure[data-ob-figure=\"\"]",
+      "caption": "Click Any Concept to Compare Geometry, Sweep Requirement & Polarity",
+      "domHash": "3018ebb2692912d0",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a three-panel visual comic comparing a warehouse loading dock analogy to verifiable OHLC facts for order blocks. It illustrates the last down run origin, fast departure with market structure shift, and subsequent price return to the mitigation zone with a 50 percent mean threshold.",
+        "keyElements": [
+          "Panel 1: Last Down Run (Origin) showing a loading dock and boxes staged at 101-106 with open 106 and low 99 marked.",
+          "Panel 2: Fast Departure plus MSS showing a truck speeding past swing 109.",
+          "Panel 3: Return and Mitigation showing price revisiting the dock and measuring reaction at the 50% MT 103.5 level.",
+          "Interactive toggle buttons for Story Analogy and What Candles Actually Prove."
+        ],
+        "commonMistakes": [
+          "Treating the story analogy as verified order-book proof rather than an educational memory aid.",
+          "Failing to separate observable OHLC geometry from unverified institutional order-book assumptions."
+        ],
+        "verifiedAt": "2026-12-25T08:32:52.583Z"
+      }
+    },
+    {
+      "elementId": "data-ob-figure",
+      "route": "/learn/order-blocks-ob-and-mitigation/",
+      "type": "svg",
+      "selector": "figure[data-ob-figure=\"\"]",
+      "caption": "Calculate Exact Order Block + Fair Value Gap Overlap Zone",
+      "domHash": "d2652c943c99385f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a visual comic contrasting a warehouse loading dock story analogy with verifiable OHLC candlestick facts across three panels, illustrating the origin of an Order Block, its fast departure past a market structure shift, and a subsequent price return and mitigation.",
+        "keyElements": [
+          "Panel 1: Last Down Run (Origin) showing a loading dock analog and the instruction to mark Open 106 and Low 99.",
+          "Panel 2: Fast Departure + MSS showing a price expansion past Swing 109.",
+          "Panel 3: Return & Mitigation showing price revisiting the dock with a marked 50% Mean Threshold at 103.5.",
+          "Toggle buttons for 'Story Analogy (3 Panels)' and 'What Candles Actually Prove'."
+        ],
+        "commonMistakes": [
+          "Treating the story analogy as literal order-book proof rather than an observational memory aid.",
+          "Failing to separate observable OHLC geometry from unverified institutional assumptions."
+        ],
+        "verifiedAt": "2026-12-25T08:32:56.154Z"
+      }
+    },
+    {
+      "elementId": "data-ob-figure",
+      "route": "/learn/order-blocks-ob-and-mitigation/",
+      "type": "interactive",
+      "selector": "figure[data-ob-figure=\"\"]",
+      "caption": "Propulsion Block (Springboard) vs. Reclaimed Order Block (Buy-Curve Re-Use)",
+      "domHash": "9fd035b9617c4ecb",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The image illustrates a 3-panel visual comic comparing the Warehouse Loading Dock memory aid analogy with verifiable OHLC facts for an Order Block. It breaks down the sequence into the last down run origin, fast departure past swing 109, and the return and mitigation phase reaching the 50% mean threshold at 103.5.",
+        "keyElements": [
+          "Story Analogy and What Candles Actually Prove toggle buttons",
+          "Panel 1 showing the Last Down Run (Origin) with a Loading Dock box and Mark Open 106 & Low 99",
+          "Panel 2 showing Fast Departure plus Market Structure Shift (MSS) past Swing 109",
+          "Panel 3 showing Return and Mitigation with a 50% Mean Threshold at 103.5",
+          "Explanatory caption stating that charts display executed price candles rather than live resting order-book queues"
+        ],
+        "commonMistakes": [
+          "Treating the story analogy or colored box as literal proof of hidden bank orders",
+          "Failing to separate observable OHLC geometry from unverified institutional order-book assumptions"
+        ],
+        "verifiedAt": "2026-12-25T08:33:00.071Z"
+      }
+    },
+    {
+      "elementId": "data-ob-figure",
+      "route": "/learn/order-blocks-ob-and-mitigation/",
+      "type": "svg",
+      "selector": "figure[data-ob-figure=\"\"]",
+      "caption": "Nested Multi-Timeframe Refinement (4H -> 15M -> 1M) Trade-Off Lens",
+      "domHash": "6326049d66710e41",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a visual comic comparing the Warehouse Loading Dock analogy with verifiable OHLC facts across three distinct panels: Last Down Run (Origin), Fast Departure plus MSS, and Return plus Mitigation, highlighting order block boundaries and the 50% mean threshold.",
+        "keyElements": [
+          "Panel 1: Last Down Run (Origin) showing a loading dock metaphor and instructions to mark Open 106 and Low 99 before the fast launch.",
+          "Panel 2: Fast Departure plus MSS displaying a truck speeding out past Swing 109 with the note that no displacement equals no order block.",
+          "Panel 3: Return plus Mitigation showing price revisiting the dock with the 50% Mean Threshold at 103.5 and the disclaimer that it is an analogy only, not order-book proof.",
+          "A toggle control at the top to switch between 'Story Analogy (3 Panels)' and 'What Candles Actually Prove'."
+        ],
+        "commonMistakes": [
+          "Treating the colored box as literal proof of hidden bank orders rather than a pre-committed coordinate rule based on OHLC candles.",
+          "Failing to record whether the midpoint measures the body range or the full wick range."
+        ],
+        "verifiedAt": "2026-12-25T08:33:04.584Z"
+      }
+    },
+    {
+      "elementId": "data-ob-figure",
+      "route": "/learn/order-blocks-ob-and-mitigation/",
+      "type": "interactive",
+      "selector": "figure[data-ob-figure=\"\"]",
+      "caption": "Grade Any Order Block Before Committing Paper Risk",
+      "domHash": "21fce6ce64d7e9c3",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a three-panel visual comic comparing the warehouse loading dock story analogy with verifiable OHLC facts for an order block, covering the origin run, fast departure with market structure shift, and return with mitigation.",
+        "keyElements": [
+          "Panel 1 illustrating the last down run origin labeled as a Loading Dock with staged boxes at 101-106 and instructions to mark open 106 and low 99",
+          "Panel 2 showing fast departure and market structure shift past swing reference 109",
+          "Panel 3 showing price return and mitigation revisiting the dock at 50% mean threshold 103.5"
+        ],
+        "commonMistakes": [
+          "Treating the analogy or colored box as literal proof of hidden bank orders",
+          "Failing to separate observable OHLC geometry from unverified institutional order book assumptions"
+        ],
+        "verifiedAt": "2026-12-25T08:33:10.205Z"
+      }
+    },
+    {
+      "elementId": "data-ob-figure",
+      "route": "/learn/order-blocks-ob-and-mitigation/",
+      "type": "interactive",
+      "selector": "figure[data-ob-figure=\"\"]",
+      "caption": "NQ 5M Bullish Discount Order Block (09:15–10:20 NY)",
+      "domHash": "a34dc9996e591019",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The diagram displays a 3-panel visual comic comparing the warehouse loading dock story analogy against verifiable OHLC facts for an Order Block setup, featuring the origin run, fast departure past swing 109, and the return and mitigation at the 50% Mean Threshold of 103.5.",
+        "keyElements": [
+          "Panel 1: Last Down Run (Origin) showing a loading dock analogy and instructions to mark Open 106 and Low 99",
+          "Panel 2: Fast Departure plus Market Structure Shift (MSS) showing price crossing Swing 109",
+          "Panel 3: Return and Mitigation showing price revisiting the dock and measuring reaction at the 50% Mean Threshold of 103.5",
+          "Interactive toggle buttons between Story Analogy and What Candles Actually Prove",
+          "Descriptive caption clarifying that charts display executed price candles rather than live resting order-book queues"
+        ],
+        "commonMistakes": [
+          "Treating the colored box as proof of hidden bank orders instead of verifiable OHLC candle data",
+          "Marking order blocks backward from convenient bounces instead of starting chronologically from the departure"
+        ],
+        "verifiedAt": "2026-12-25T08:33:13.392Z"
+      }
+    },
+    {
+      "elementId": "data-ob-figure",
+      "route": "/learn/order-blocks-ob-and-mitigation/",
+      "type": "interactive",
+      "selector": "figure[data-ob-figure=\"\"]",
+      "caption": "EUR/USD 15M Bearish Premium Order Block & Intrabar Stop-Spike Test",
+      "domHash": "2f0832e0af8093f8",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The image shows a visual comic illustrating the Warehouse Loading Dock Analogy versus verifiable OHLC facts across three panels representing the last down run origin, fast departure with MSS, and return and mitigation.",
+        "keyElements": [
+          "Panel 1: Last Down Run (Origin) with a Loading Dock box marked at Open 106 and Low 99.",
+          "Panel 2: Fast Departure + MSS showing a Swing 109 reference and price movement.",
+          "Panel 3: Return & Mitigation showing a 50% MT at 103.5 and price revisiting the dock."
+        ],
+        "commonMistakes": [
+          "Treating the analogy as absolute order-book proof rather than an educational memory aid."
+        ],
+        "verifiedAt": "2026-12-25T08:33:16.276Z"
+      }
+    },
+    {
+      "elementId": "data-ob-figure",
+      "route": "/learn/order-blocks-ob-and-mitigation/",
+      "type": "interactive",
+      "selector": "figure[data-ob-figure=\"\"]",
+      "caption": "Compare Opening Limit, 50% MT Limit & Confirmation Entry Across 3 Stop Tiers",
+      "domHash": "d74c5f01c835a560",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a visual comic contrasting a warehouse loading dock story analogy with verifiable OHLC facts across three panels representing the order block formation, fast departure with market structure shift, and return with mitigation.",
+        "keyElements": [
+          "Panel 1: Last Down Run (Origin) showing a loading dock and instruction to mark Open 106 and Low 99",
+          "Panel 2: Fast Departure + MSS showing a truck speeding past swing 109 with green candles and note that no displacement means no order block",
+          "Panel 3: Return & Mitigation showing price revisiting the dock and measuring the reaction at 50% Mean Threshold 103.5",
+          "Toggle buttons for Story Analogy and What Candles Actually Prove"
+        ],
+        "commonMistakes": [
+          "Treating the story analogy as verified order-book proof rather than an educational memory aid",
+          "Marking an order block without a forceful directional departure or market structure shift"
+        ],
+        "verifiedAt": "2026-12-25T08:33:20.271Z"
+      }
+    },
+    {
+      "elementId": "data-ob-figure",
+      "route": "/learn/order-blocks-ob-and-mitigation/",
+      "type": "svg",
+      "selector": "figure[data-ob-figure=\"\"]",
+      "caption": "Spot & Fix the 4 Most Frequent Order Block Journaling Errors",
+      "domHash": "4bd18a10f6e1e8f8",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a three-panel visual comic comparing the story analogy of a warehouse loading dock to verifiable OHLC facts for order block study, featuring panels for the last down run origin, fast departure plus market structure shift, and return with mitigation.",
+        "keyElements": [
+          "Last Down Run Origin with Loading Dock graphic and Mark Open 106 & Low 99",
+          "Fast Departure plus MSS showing Swing 109 and truck departure",
+          "Return & Mitigation showing price revisiting the dock and measuring reaction at 50% MT 103.5"
+        ],
+        "commonMistakes": [
+          "Treating a colored box as proof of hidden bank orders rather than a pre-committed coordinate rule",
+          "Failing to separate observable OHLC geometry from unverified institutional order-book assumptions"
+        ],
+        "verifiedAt": "2026-12-25T08:33:26.797Z"
+      }
+    }
+  ]
+}

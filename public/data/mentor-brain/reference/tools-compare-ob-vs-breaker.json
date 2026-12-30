@@ -6,7 +6,7 @@
   "route": "/tools/compare/ob-vs-breaker/",
   "title": "Order Block (OB) vs. Breaker Block",
   "contentHash": "0894d70744223d183dcff0f26d7fd80d4da848e773ecda625d215a3b2bddf2d7",
-  "learnedAt": "2026-12-24T12:57:32.993Z",
+  "learnedAt": "2026-12-25T07:59:43.322Z",
   "rawTextLength": 5373,
   "headings": [
     "Order Block (OB) vs. Breaker Block",
@@ -21,17 +21,44 @@
   ],
   "concepts": [
     {
-      "id": "ref-tools-compare-ob-vs-breaker-order-block-ob-vs-breaker-block",
-      "term": "Order Block (OB) vs. Breaker Block",
-      "summary": "Practice Lab · Microstructure Reference · 40 ICT Pairings\n\nOrder Block (OB) vs. Breaker Block\n\nPinpoint the exact structural line between setups that look alike on the surface-body close vs.",
+      "id": "order-block",
+      "term": "Order Block (OB)",
+      "summary": "An Order Block is the primary launchpad of a move, acting as the original base of momentum and the last opposing candle before significant displacement that led to a structural break.",
       "rules": [],
       "prerequisites": [],
       "citations": [
         {
           "url": "/tools/compare/ob-vs-breaker/",
-          "heading": "Order Block (OB) vs. Breaker Block",
-          "quote": "Practice Lab · Microstructure Reference · 40 ICT Pairings\n\nOrder Block (OB) vs. Breaker Block\n\nPinpoint the exact structural line between setups that look alike on the surface-body close vs.",
-          "capturedAt": "2026-12-24T12:57:32.993Z"
+          "heading": "Key Operational Distinction",
+          "quote": "An Order Block is the primary launchpad of a move; a Breaker Block is a launchpad that got overrun and is now used by the opposing side.",
+          "capturedAt": "2026-12-25T07:59:43.322Z"
+        },
+        {
+          "url": "/tools/compare/ob-vs-breaker/",
+          "heading": "Structural Specification Matrix",
+          "quote": "The last opposing candle before significant displacement that led to a structural break, acting as the original base of momentum.",
+          "capturedAt": "2026-12-25T07:59:43.322Z"
+        }
+      ]
+    },
+    {
+      "id": "breaker-block",
+      "term": "Breaker Block",
+      "summary": "A Breaker Block is an Order Block that got overrun and is now used by the opposing side. It originates from a previously valid Order Block that made a new high or low and swept liquidity before being violated, subsequently flipping roles to act as opposing support or resistance.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/ob-vs-breaker/",
+          "heading": "Test Structural Preconditions Live",
+          "quote": "A true Breaker Block requires a liquidity sweep (HH or LL) prior to being violated.",
+          "capturedAt": "2026-12-25T07:59:43.322Z"
+        },
+        {
+          "url": "/tools/compare/ob-vs-breaker/",
+          "heading": "Structural Specification Matrix",
+          "quote": "A failed Order Block that produced a liquidity sweep before being violated, which subsequently flips role to act as opposing support/resistance.",
+          "capturedAt": "2026-12-25T07:59:43.322Z"
         }
       ]
     }
@@ -44,7 +71,23 @@
       "selector": "#microstructure-lab",
       "caption": "Test Structural Preconditions Live",
       "domHash": "ddde9d68134756b3",
-      "hasStepControls": false
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Test Structural Preconditions Live on \"Order Block (OB) vs. Breaker Block\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "PRIOR HIGH (SWEPT)",
+          "BREAKER ZONE",
+          "H1",
+          "OB",
+          "SWEEP",
+          "BREAK",
+          "RETEST"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T22:55:24.128Z"
+      }
     }
   ]
 }

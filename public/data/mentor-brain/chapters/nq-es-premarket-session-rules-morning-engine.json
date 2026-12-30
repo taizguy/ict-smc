@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-43-nq-es-premarket-session-rules-morning-engine",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/nq-es-premarket-session-rules-morning-engine/",
+  "title": "Pre-Market Range: NQ and ES 7-9 AM Study",
+  "contentHash": "d1ec3d114dc59ee6eabdbabc7e1fb4e3d47b39031e876efe52edb42f1b3ccf92",
+  "learnedAt": "2026-12-25T07:40:50.976Z",
+  "rawTextLength": 12550,
+  "headings": [
+    "Pre-Market Range: NQ and ES 7-9 AM Study",
+    "Key Takeaways",
+    "What is the ICT 7-9 AM pre-market range?",
+    "How to study the ICT 7-9 AM pre-market range step by step",
+    "The ICT 7-9 AM pre-market range: a worked example",
+    "When the ICT 7-9 AM pre-market range interpretation fails",
+    "Draw the range without mixing sessions",
+    "A trending morning versus a balanced morning",
+    "Combine location, event and execution",
+    "Frequently Asked Questions",
+    "What is the ICT 2026 pre-market range?+",
+    "How do I calculate its octants?+",
+    "Is 7-9 AM the Venom range?+",
+    "Does a trending pre-market guarantee a reversal?+",
+    "Can the range be changed after an entry?+",
+    "Why should NQ and ES pre-market ranges be tracked side by side?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ict-7-9-am-pre-market-range",
+      "term": "ICT 7-9 AM pre-market range",
+      "summary": "The ICT 7-9 AM pre-market range tracks the highest and lowest traded prices between 07:00 and 09:00 New York local time (or an explicitly declared 08:30 cutoff on major release days) to place later Fair Value Gaps and PD arrays into defined midpoint, quarter, and octant locations.",
+      "rules": [
+        "Freeze L and H at the declared cutoff using America/New_York chart time, then calculate midpoint, quarters, and 0.125 octant steps.",
+        "Keep it separate from the 08:00-09:30 Venom window and pair location with an actual event and execution rule."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/nq-es-premarket-session-rules-morning-engine/",
+          "heading": "Pre-Market Range: NQ and ES 7-9 AM Study",
+          "quote": "The ICT 7-9 AM pre-market range tracks the highest and lowest traded prices between 07:00 and 09:00 New York local time (or an explicitly declared 08:30 cutoff on major release days) to place later Fair Value Gaps and PD arrays into defined midpoint, quarter, and octant locations.",
+          "capturedAt": "2026-12-25T07:40:50.976Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-pmr-figure-hero",
+      "route": "/learn/nq-es-premarket-session-rules-morning-engine/",
+      "type": "svg",
+      "selector": "figure[data-pmr-figure=\"hero\"]",
+      "caption": "Freeze L and H at the declared cutoff using America/New_York chart time, then calculate midpoint, quarters, and 0.125 octant steps.",
+      "domHash": "161953a7ef482a26",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Freeze L and H at the declared cutoff using America/New_York chart time, then calculate midpoint, quarters, and 0.125 octant steps. on \"Pre-Market Range: NQ and ES 7-9 AM Study\". Freeze L and H at the declared cutoff using America/New_York chart time, then calculate midpoint, quarters, and 0.125 octant steps.",
+        "keyElements": [
+          "Pre-Market Window",
+          "Standard: 07:00–08:59 (freeze at 09:00)",
+          "08:30 News Day: earlier 08:30 cutoff",
+          "Do NOT merge with 08:00–09:30 Venom",
+          "Frozen 100–116 Octant Grid (+2 Steps)",
+          "H = 116 (100%) | 7/8 Octant = 114 (113–115 FVG)",
+          "Mid = 108 (50%) | 109–110 FVG misses 114",
+          "L = 100 (0%) | Quarters: 104 & 112"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:24:56.276Z"
+      }
+    },
+    {
+      "elementId": "data-pmr-figure-calculator",
+      "route": "/learn/nq-es-premarket-session-rules-morning-engine/",
+      "type": "svg",
+      "selector": "figure[data-pmr-figure=\"calculator\"]",
+      "caption": "Octants map location cleanly; always pair location with a post-cutoff event and predefined invalidation.",
+      "domHash": "321d9973dab06a65",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Octants map location cleanly; always pair location with a post-cutoff event and predefined invalidation. on \"Pre-Market Range: NQ and ES 7-9 AM Study\". Octants map location cleanly; always pair location with a post-cutoff event and predefined invalidation.",
+        "keyElements": [
+          "SVG element (figure[data-pmr-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:26:32.147Z"
+      }
+    },
+    {
+      "elementId": "data-pmr-figure-octants",
+      "route": "/learn/nq-es-premarket-session-rules-morning-engine/",
+      "type": "svg",
+      "selector": "figure[data-pmr-figure=\"octants\"]",
+      "caption": "Two valid 3-candle gaps answer different location questions—require the 116 sweep and return before treating 113–115 as post-sweep confirmation.",
+      "domHash": "7daf9fef793891b8",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Two valid 3-candle gaps answer different location questions—require the 116 sweep and return before treating 113–115 as post-sweep confirmation. on \"Pre-Market Range: NQ and ES 7-9 AM Study\". Two valid 3-candle gaps answer different location questions—require the 116 sweep and return before treating 113–115 as post-sweep confirmation.",
+        "keyElements": [
+          "100",
+          "0%",
+          "102",
+          "12.5%",
+          "104",
+          "25%",
+          "106",
+          "37.5%"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:28:07.448Z"
+      }
+    },
+    {
+      "elementId": "data-pmr-figure-scene",
+      "route": "/learn/nq-es-premarket-session-rules-morning-engine/",
+      "type": "interactive",
+      "selector": "figure[data-pmr-figure=\"scene\"]",
+      "caption": "Compare post-sweep 114 FVG reversal, trend continuation beyond 117, and 08:30 report-day cutoff adjustments.",
+      "domHash": "eb94a32ef415a0cf",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Compare post-sweep 114 FVG reversal, trend continuation beyond 117, and 08:30 report-day cutoff adjustments. on \"Pre-Market Range: NQ and ES 7-9 AM Study\". Compare post-sweep 114 FVG reversal, trend continuation beyond 117, and 08:30 report-day cutoff adjustments. Includes interactive step/playback controls.",
+        "keyElements": [
+          "7/8 Octant (114)",
+          "Midpoint (108)",
+          "07:30",
+          "08:59",
+          "09:30",
+          "09:00 Cutoff: 100–116",
+          "Octant Step = 2 pts",
+          "09:30 Close: 113.0"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T09:29:44.320Z"
+      }
+    },
+    {
+      "elementId": "data-pmr-figure-windows",
+      "route": "/learn/nq-es-premarket-session-rules-morning-engine/",
+      "type": "svg",
+      "selector": "figure[data-pmr-figure=\"windows\"]",
+      "caption": "On 1-minute bar-open charts, a 09:00 bar belongs to the next interval—never let cash-open approach bars bleed into 7–9 AM.",
+      "domHash": "ecd3083ad8c312da",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "On 1-minute bar-open charts, a 09:00 bar belongs to the next interval—never let cash-open approach bars bleed into 7–9 AM. on \"Pre-Market Range: NQ and ES 7-9 AM Study\". On 1-minute bar-open charts, a 09:00 bar belongs to the next interval—never let cash-open approach bars bleed into 7–9 AM.",
+        "keyElements": [
+          "00:00–00:30",
+          "Midnight Box",
+          "Overnight reference",
+          "07:00–09:00",
+          "Pre-Market (2026)",
+          "08:30 cutoff on news",
+          "08:00–09:30",
+          "Venom (2025)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:31:19.284Z"
+      }
+    },
+    {
+      "elementId": "data-pmr-figure-regimes",
+      "route": "/learn/nq-es-premarket-session-rules-morning-engine/",
+      "type": "svg",
+      "selector": "figure[data-pmr-figure=\"regimes\"]",
+      "caption": "Define trend vs. balance using swing sequence and closing location before replay—never decide based on whether a later trade won.",
+      "domHash": "7b63a04bc69465af",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Define trend vs. balance using swing sequence and closing location before replay—never decide based on whether a later trade won. on \"Pre-Market Range: NQ and ES 7-9 AM Study\". Define trend vs. balance using swing sequence and closing location before replay—never decide based on whether a later trade won.",
+        "keyElements": [
+          "Trending Morning",
+          "Climbs 100 -> 116 steadily",
+          "May reverse OR keep trending",
+          "Balanced Morning",
+          "Crosses 108 repeatedly",
+          "Same 100–116 math, choppy path",
+          "3-Layer Rule",
+          "114 Location + 116->113 Event"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:32:54.049Z"
+      }
+    },
+    {
+      "elementId": "data-pmr-figure-sequence",
+      "route": "/learn/nq-es-premarket-session-rules-morning-engine/",
+      "type": "interactive",
+      "selector": "figure[data-pmr-figure=\"sequence\"]",
+      "caption": "Retain original study anchors after entry—document any revised range as a separate version.",
+      "domHash": "343beaf8ae4067ec",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Retain original study anchors after entry—document any revised range as a separate version. on \"Pre-Market Range: NQ and ES 7-9 AM Study\". Retain original study anchors after entry—document any revised range as a separate version. Includes interactive step/playback controls.",
+        "keyElements": [
+          "INTERACTIVE element (figure[data-pmr-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T09:34:30.109Z"
+      }
+    },
+    {
+      "elementId": "data-pmr-figure-checklist",
+      "route": "/learn/nq-es-premarket-session-rules-morning-engine/",
+      "type": "svg",
+      "selector": "figure[data-pmr-figure=\"checklist\"]",
+      "caption": "Retain both unfilled limit misses and stopped-out executions in your pre-market log.",
+      "domHash": "a7cff1e4e8022322",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Retain both unfilled limit misses and stopped-out executions in your pre-market log. on \"Pre-Market Range: NQ and ES 7-9 AM Study\". Retain both unfilled limit misses and stopped-out executions in your pre-market log.",
+        "keyElements": [
+          "SVG element (figure[data-pmr-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:36:06.092Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-forex-vs-futures-vs-cfds",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/forex-vs-futures-vs-cfds/",
+  "title": "Forex vs. Index Futures (NQ/ES) vs. CFDs",
+  "contentHash": "1708d8d90eb85de9749c1baa3aa30ac06197c098e101fd42b2ef410faa397ca9",
+  "learnedAt": "2026-12-25T08:02:31.083Z",
+  "rawTextLength": 5055,
+  "headings": [
+    "Forex vs. Index Futures (NQ/ES) vs. CFDs",
+    "Key Operational Distinction",
+    "Compare Execution Profiles Across Trading Sessions",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "forex-futures-cfds",
+      "term": "Forex vs. Index Futures (NQ/ES) vs. CFDs",
+      "summary": "Futures trade on a centralized exchange with official settlement gaps, whereas Spot Forex and CFDs are decentralized OTC feeds where broker spreads and minor wicks vary.",
+      "rules": [
+        "Keep contract basis, tick value, and spread buffers strictly tied to the live venue you execute on."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/forex-vs-futures-vs-cfds/",
+          "heading": "Key Operational Distinction",
+          "quote": "Futures trade on a centralized exchange with official settlement gaps; Spot Forex and CFDs are decentralized OTC feeds where broker spreads and minor wicks vary.",
+          "capturedAt": "2026-12-25T08:02:31.083Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/forex-vs-futures-vs-cfds/",
+      "type": "interactive",
+      "selector": "#microstructure-lab",
+      "caption": "Compare Execution Profiles Across Trading Sessions",
+      "domHash": "b40a574f5d0755a7",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Compare Execution Profiles Across Trading Sessions on \"Forex vs. Index Futures (NQ/ES) vs. CFDs\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "Compare Execution Profiles Across Trading Sessions",
+          "CME Futures Orderbook Peaks at 09:30 ET"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:52:51.887Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-liquidity-event-volatility-hrlr",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/liquidity/event-volatility-hrlr/",
+  "title": "Event calendars & resistance",
+  "contentHash": "a255b14ba57469fadf2fbb97df8605098369b9cdbbb448bac5dd7bdbf5c49431",
+  "learnedAt": "2026-12-25T08:05:36.452Z",
+  "rawTextLength": 5938,
+  "headings": [
+    "Event calendars & resistance",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "event-calendars-resistance",
+      "term": "Event calendars & resistance",
+      "summary": "Event-aware HRLR analysis records obstacles and scheduled releases before a proposed price objective. Event days are not guaranteed to be choppy or directional.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/liquidity/event-volatility-hrlr/",
+          "heading": "Event calendars & resistance",
+          "quote": "Event-aware HRLR analysis records obstacles and scheduled releases before a proposed price objective. Event days are not guaranteed to be choppy or directional.",
+          "capturedAt": "2026-12-25T08:05:36.452Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-liquidity-event-volatility-hrlr-vis-1",
+      "route": "/tools/glossary/liquidity/event-volatility-hrlr/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: target 110 lies beyond ranges at 103–105 and 107–108 before a scheduled announcement. A sudden jump across them does not prove that the obstacles were never relevant.",
+      "domHash": "a2414f84aac1d6ec",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: target 110 lies beyond ranges at 103–105 and 107–108 before a scheduled announcement. A sudden jump across them does not prove that the obstacles were never relevant. on \"Event calendars & resistance\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: target 110 lies beyond ranges at 103–105 and 107–108 before a sche",
+        "keyElements": [
+          "Pre-Event HRLR",
+          "Release (CPI / NFP / FOMC)",
+          "Spread & Slippage Zone",
+          "Post-Release"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:59:57.489Z"
+      }
+    }
+  ]
+}

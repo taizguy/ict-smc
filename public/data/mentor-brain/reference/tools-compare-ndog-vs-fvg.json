@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-ndog-vs-fvg",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/ndog-vs-fvg/",
+  "title": "New Day Opening Gap (NDOG) vs. Regular Fair Value Gap (FVG)",
+  "contentHash": "e6220502489670b556b915e28fa058a31ea682785f9a94b14197f025e9acb47f",
+  "learnedAt": "2026-12-25T08:02:07.185Z",
+  "rawTextLength": 5643,
+  "headings": [
+    "New Day Opening Gap (NDOG) vs. Regular Fair Value Gap (FVG)",
+    "Key Operational Distinction",
+    "Test Settlement Gap Equilibrium vs. Reprice",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "ndog",
+      "term": "New Day Opening Gap (NDOG)",
+      "summary": "An inter-session settlement gap between the 17:00 ET daily futures close and the 18:00 ET electronic re-open that anchors the daily template and retains algorithmic memory.",
+      "rules": [
+        "A wick through the far edge is not an inversion. Only a decisive candle body close beyond the zone flips polarity."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/ndog-vs-fvg/",
+          "heading": "Key Operational Distinction",
+          "quote": "An NDOG is an inter-session settlement gap that anchors the daily template regardless of overnight candle overlap; an FVG is a continuous 3-candle imbalance that seeks prompt rebalancing.",
+          "capturedAt": "2026-12-25T08:02:07.185Z"
+        }
+      ]
+    },
+    {
+      "id": "fvg",
+      "term": "Regular Fair Value Gap (FVG)",
+      "summary": "A continuous three-candle price imbalance created during active continuous trading by aggressive one-sided displacement that seeks prompt rebalancing.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/ndog-vs-fvg/",
+          "heading": "Key Operational Distinction",
+          "quote": "An NDOG is an inter-session settlement gap that anchors the daily template regardless of overnight candle overlap; an FVG is a continuous 3-candle imbalance that seeks prompt rebalancing.",
+          "capturedAt": "2026-12-25T08:02:07.185Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/ndog-vs-fvg/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Test Settlement Gap Equilibrium vs. Reprice",
+      "domHash": "b9e3f6b5ec220834",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Test Settlement Gap Equilibrium vs. Reprice on \"New Day Opening Gap (NDOG) vs. Regular Fair Value Gap (FVG)\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "17:00-18:00 NDOG",
+          "50% CE",
+          "C1",
+          "C2",
+          "C3",
+          "C4 (DRAG)",
+          "EXPANSION →"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:44:18.867Z"
+      }
+    }
+  ]
+}

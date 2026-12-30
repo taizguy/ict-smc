@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-20-liquidity-engineering-and-liquidity-runs",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/liquidity-engineering-and-liquidity-runs/",
+  "title": "Liquidity Runs: Sweeps, Context and Limits",
+  "contentHash": "df86334a780b72b76ebffaf9aea0b24398836a44226d8b7a2a6617f92a7d88bc",
+  "learnedAt": "2026-12-25T07:34:19.648Z",
+  "rawTextLength": 13041,
+  "headings": [
+    "Liquidity Runs: Sweeps, Context and Limits",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. Highway vs. Traffic Jam: The Liquidity Run Mental Model",
+    "2. The Architecture of Liquidity Engineering (EQH, EQL & Tolerance)",
+    "3. Interactive 3D Hydraulic Corridor: LRLR vs. HRLR Flow",
+    "4. Trendline Phantom Liquidity: Why Drawn Lines Do Not Show Stops",
+    "5. Animated Sequence: LRLR Displacement vs. HRLR Grinding",
+    "6. Low-Resistance vs. High-Resistance Corridor & Exposure Calculator",
+    "7. Distinguishing a Liquidity Sweep from Sustained Continuation",
+    "8. Session Engineering Flow: Asia Consolidation → London → NY AM",
+    "9. Worked Blueprints: NQ LRLR Continuation vs. EUR/USD HRLR Sweep",
+    "10. Common Mistakes in Liquidity Run Studies (Stick-Figure Comic)",
+    "11. Pre-Replay Liquidity Run 6-Gate Checklist (Interactive)",
+    "12. Frequently Asked Questions (Liquidity Engineering & Runs)",
+    "What is a liquidity run in trading?+",
+    "What is the difference between LRLR and HRLR?+",
+    "Does liquidity engineering prove that institutions created a pattern on purpose?+",
+    "Why is trendline liquidity called phantom liquidity?+",
+    "How do you distinguish a liquidity sweep from a continued breakout?+",
+    "Does an LRLR label allow aggressive pyramiding or fixed retracement rules?+",
+    "How should you define Equal Highs (EQH) and Equal Lows (EQL) before replay?+",
+    "Which Killzones produce the cleanest Low-Resistance Liquidity Runs?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "liquidity-run",
+      "term": "Liquidity Run",
+      "summary": "A directional price move toward visible highs, lows, or trendline clusters where resting orders may sit.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/liquidity-engineering-and-liquidity-runs/",
+          "quote": "A liquidity run is a directional price move toward visible highs, lows, or trendline clusters where resting orders may sit.",
+          "capturedAt": "2026-12-25T07:34:19.648Z"
+        }
+      ]
+    },
+    {
+      "id": "lrlr",
+      "term": "Low-Resistance Liquidity Run (LRLR)",
+      "summary": "A liquidity run that travels smoothly through unobstructed Fair Value Gaps.",
+      "rules": [],
+      "prerequisites": [
+        "liquidity-run"
+      ],
+      "citations": [
+        {
+          "url": "/learn/liquidity-engineering-and-liquidity-runs/",
+          "quote": "Low-Resistance Liquidity Runs (LRLR) travel smoothly through unobstructed Fair Value Gaps",
+          "capturedAt": "2026-12-25T07:34:19.648Z"
+        }
+      ]
+    },
+    {
+      "id": "hrlr",
+      "term": "High-Resistance Liquidity Run (HRLR)",
+      "summary": "A liquidity run that grinds through dense opposing structure and often stalls or reverses.",
+      "rules": [],
+      "prerequisites": [
+        "liquidity-run"
+      ],
+      "citations": [
+        {
+          "url": "/learn/liquidity-engineering-and-liquidity-runs/",
+          "quote": "High-Resistance Liquidity Runs (HRLR) grind through dense opposing structure and often stall or reverse.",
+          "capturedAt": "2026-12-25T07:34:19.648Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-lr-figure-lr-comic-intro",
+      "route": "/learn/liquidity-engineering-and-liquidity-runs/",
+      "type": "svg",
+      "selector": "figure[data-lr-figure=\"lr-comic-intro\"]",
+      "domHash": "5b12d78343e386e9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a study card titled 'Study Card: LRLR vs. HRLR vs. Engineered Liquidity' which outlines liquidity corridors and path resistance through three schematic panels: LRLR Clean (Low-Resistance Run), HRLR Choppy (High-Resistance Run), and Engineered DOL (Mid-Delivery Fuel). A rule at the bottom notes that LRLR begins only after a major HTF pool has been raided with displacement.",
+        "keyElements": [
+          "01 · LRLR · CLEAN: Low-Resistance Run where post-sweep leg glides through clean FVGs",
+          "02 · HRLR · CHOPPY: High-Resistance Run where stacked opposing OBs cause deep pullbacks",
+          "03 · ENGINEERED DOL: Mid-Delivery Fuel where internal swings become targets after flip",
+          "Rule banner stating that LRLR begins only after a major HTF pool has already been raided with displacement"
+        ],
+        "commonMistakes": [
+          "Forcing HRLR targets through stacked opposing order blocks",
+          "Ignoring path resistance before picking price targets",
+          "Failing to wait for a major HTF pool raid before assuming an LRLR continuation"
+        ],
+        "verifiedAt": "2026-12-25T08:23:34.983Z"
+      }
+    },
+    {
+      "elementId": "data-lr-figure-lr-eqh-tolerance",
+      "route": "/learn/liquidity-engineering-and-liquidity-runs/",
+      "type": "svg",
+      "selector": "figure[data-lr-figure=\"lr-eqh-tolerance\"]",
+      "domHash": "c3b2c9f9e8128f18",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a corridor view map illustrating a bullish Low-Resistance Liquidity Run toward an overhead Equal Highs (EQH) pool, highlighting how clean Fair Value Gap steps launch price smoothly.",
+        "keyElements": [
+          "Corridor View map with tabs for EQH Run, EQL Run, and Session Pool Run",
+          "Bullish LRLR moving toward an overhead EQH Pool indicator line",
+          "Candlestick progression showing upward movement",
+          "Corridor check panel noting that clean FVG steps launch price smoothly into overhead EQH",
+          "Reminder that fewer opposing swings equal a faster run and to count barriers before entering"
+        ],
+        "commonMistakes": [
+          "Forcing targets through stacked opposing order blocks",
+          "Over-scaling exposure on a single run",
+          "Ignoring internal liquidity created during rallies"
+        ],
+        "verifiedAt": "2026-12-25T08:23:38.343Z"
+      }
+    },
+    {
+      "elementId": "data-lr-figure-lr-3d-corridor",
+      "route": "/learn/liquidity-engineering-and-liquidity-runs/",
+      "type": "interactive",
+      "selector": "figure[data-lr-figure=\"lr-3d-corridor\"]",
+      "caption": "Once HTF liquidity is swept with displacement, internal lows/highs act as low-resistance stepping stones. — Synthetic illustration — not live quotes.",
+      "domHash": "75f7425c17e6b21a",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display the Blueprint State Machine diagram showing an LRLR (Low-Resistance Liquidity Run) Unobstructed Engineered Delivery sequence across steps, highlighting HTF sweep, SSL sweep, engineered highs, and ERL target levels.",
+        "keyElements": [
+          "Blueprint State Machine: LRLR vs. HRLR interface with control buttons",
+          "Fig. 04 LRLR Unobstructed Engineered Delivery chart with grid background",
+          "Needs First box: HTF Sweep + Displacement Shift (MSS/CISD)",
+          "Then box: Target clean internal swings (no major opposing OB/FVG)",
+          "Marked points including SSL Sweep, Eng. High 1, Eng. High 2, and ERL Target",
+          "Bottom banner stating: LRLR ONLY EXISTS AFTER HTF LIQUIDITY HAS ALREADY BEEN RAIDED"
+        ],
+        "commonMistakes": [
+          "Assuming an LRLR can exist without a prior major HTF liquidity raid",
+          "Treating synthetic illustrations as live market quotes",
+          "Failing to evaluate the path resistance and internal swing stepping stones before entry"
+        ],
+        "verifiedAt": "2026-12-25T08:23:43.327Z"
+      }
+    },
+    {
+      "elementId": "data-lr-figure-lr-trendline-phantom",
+      "route": "/learn/liquidity-engineering-and-liquidity-runs/",
+      "type": "svg",
+      "selector": "figure[data-lr-figure=\"lr-trendline-phantom\"]",
+      "domHash": "ad663d9e491c2b3f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image displays a comparison chart titled 'Trendline Illusion vs. Liquidity Reality' with two selectable views: Retail Trendline View and Smart-Money Stop Pool View. The left panel, Retail Trendline View, illustrates diagonal support where retail traders buy trendline touches #3 and #4. The right panel, Smart-Money Stop Pool View, illustrates stacked sell-stop fuel with trailing stops positioned beneath each touch that can fuel a fast run.",
+        "keyElements": [
+          "Retail Trendline View toggle button",
+          "Smart-Money Stop Pool View toggle button",
+          "Retail View - Diagonal Support panel showing trendline touches",
+          "SMC View - Stacked Sell-Stop Fuel panel showing trailing stops marked with $$$ symbols beneath each touch"
+        ],
+        "commonMistakes": [
+          "Treating a drawn trendline as verified stop inventory",
+          "Assuming trendlines prove institutional creation of exact stop quantities"
+        ],
+        "verifiedAt": "2026-12-25T08:23:46.522Z"
+      }
+    },
+    {
+      "elementId": "data-lr-figure-lr-sequence-sim",
+      "route": "/learn/liquidity-engineering-and-liquidity-runs/",
+      "type": "interactive",
+      "selector": "figure[data-lr-figure=\"lr-sequence-sim\"]",
+      "domHash": "8fe4771caa7956fb",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The images display the interactive 4-Step Progressive LRLR Run Sequence interface, illustrating the step-by-step progression of a Low-Resistance Liquidity Run from an initial Higher Timeframe raid to reaching the external range liquidity target.",
+        "keyElements": [
+          "Auto-Play, Next Step, and Reset control buttons",
+          "Step counter showing progression such as Step 1 / 4, Step 2 / 4, and Step 3 / 4",
+          "Four sequential blueprint cards titled 01. HTF Raid, 02. Displacement, 03. Clean Steps, and 04. ERL Reached",
+          "Descriptive text under each card detailing the mechanics like Opposite SSL swept first, MSS + FVG launches leg, and Internal highs swept fast"
+        ],
+        "commonMistakes": [
+          "Skipping the initial HTF raid and displacement validation step before expecting an LRLR",
+          "Treating intermediate internal highs incorrectly without identifying clean FVG corridors",
+          "Failing to follow the progressive sequence rules when evaluating market structure"
+        ],
+        "verifiedAt": "2026-12-25T08:23:53.160Z"
+      }
+    },
+    {
+      "elementId": "data-lr-figure-lr-calculator",
+      "route": "/learn/liquidity-engineering-and-liquidity-runs/",
+      "type": "svg",
+      "selector": "figure[data-lr-figure=\"lr-calculator\"]",
+      "caption": "Unobstructed corridor with clean FVG displacement; watch combined exposure if scaling.",
+      "domHash": "ea2a9ccd0b0d64d7",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows an interactive LRLR vs. HRLR Corridor & Combined Exposure Calculator widget with inputs for opposing swings, clean FVG presence, scaled entries, and risk per entry, yielding a Low-Resistance classification with an 88 out of 100 clarity score and 1 percent combined exposure.",
+        "keyElements": [
+          "LRLR vs. HRLR Corridor & Combined Exposure Calculator header",
+          "Opposing Swings in Corridor input set to 1",
+          "Clean FVG Present dropdown set to Yes - Unmitigated Gap",
+          "Scaled Entries input set to 2",
+          "Risk Per Entry percentage input set to 0.5",
+          "Corridor Class output showing Low-Resistance (LRLR)",
+          "Clarity Score output showing 88 out of 100",
+          "Combined Exposure output showing 1 percent",
+          "Caption text stating unobstructed corridor with clean FVG displacement and warning to watch combined exposure if scaling"
+        ],
+        "commonMistakes": [
+          "Pyramiding aggressively without tracking combined exposure",
+          "Failing to account for the number of opposing swings in the corridor",
+          "Ignoring the risk per entry percentage when scaling multiple positions"
+        ],
+        "verifiedAt": "2026-12-25T08:23:55.352Z"
+      }
+    },
+    {
+      "elementId": "data-lr-figure-lr-sweep-vs-run",
+      "route": "/learn/liquidity-engineering-and-liquidity-runs/",
+      "type": "svg",
+      "selector": "figure[data-lr-figure=\"lr-sweep-vs-run\"]",
+      "domHash": "be0737341ab880d3",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a diagram contrasting a Single Liquidity Sweep with a Full Liquidity Run (LRLR), highlighting how price wicks a pool and reverses versus clearing multiple internal swings toward an HTF DOL.",
+        "keyElements": [
+          "Single Sweep & Reversal diagram showing price wicking one pool and immediately reversing",
+          "Full Liquidity Run (LRLR) diagram clearing multiple internal swings toward HTF DOL",
+          "Interactive buttons for Single Sweep and Multi-Swing Run selection"
+        ],
+        "commonMistakes": [
+          "Treating every single liquidity sweep as a full structural continuation",
+          "Failing to record outcomes under predefined rules when price reaches engineered extremes"
+        ],
+        "verifiedAt": "2026-12-25T08:24:00.811Z"
+      }
+    },
+    {
+      "elementId": "data-lr-figure-lr-session-flow",
+      "route": "/learn/liquidity-engineering-and-liquidity-runs/",
+      "type": "svg",
+      "selector": "figure[data-lr-figure=\"lr-session-flow\"]",
+      "domHash": "6a4c6d3465a413c4",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a session liquidity handoff showing how intraday liquidity engineering unfolds across session boundaries, dividing the process into Asia, London, and NY AM phases.",
+        "keyElements": [
+          "1. ASIA - ENGINEERS FUEL: Tight range builds opposing Asia High (BSL) and Low (SSL).",
+          "2. LONDON - SWEEPS & SHIFTS: Raids one side of Asia range and prints CISD + clean FVG.",
+          "3. NY AM - DELIVERS LRLR: Expands cleanly toward the opposite London/HTF pool."
+        ],
+        "commonMistakes": [
+          "Forcing HRLR targets through stacked opposing Order Blocks.",
+          "Over-scaling exposure by adding multiple full-size entries onto a single directional run.",
+          "Ignoring internal liquidity created during a mid-rally."
+        ],
+        "verifiedAt": "2026-12-25T08:24:04.337Z"
+      }
+    },
+    {
+      "elementId": "data-lr-figure-lr-blueprints",
+      "route": "/learn/liquidity-engineering-and-liquidity-runs/",
+      "type": "svg",
+      "selector": "figure[data-lr-figure=\"lr-blueprints\"]",
+      "domHash": "d8c8a26ecc152e18",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a case study chart diagram comparing an NQ clean Low-Resistance Liquidity Run (LRLR) expansion against a EUR/USD High-Resistance Liquidity Run (HRLR) chop, featuring an inset map and rising candle formations targeting a PWH / Clean BSL Draw.",
+        "keyElements": [
+          "Case Study: NQ LRLR Expansion vs. EUR/USD HRLR Chop title",
+          "Selectable buttons for NQ · Clean LRLR and EUR/USD · HRLR Warning",
+          "LRLR INSET box displaying a clean rising path",
+          "Candlestick chart showing ascending bullish candles leading toward a dashed target line",
+          "Target label indicating Target: PWH / Clean BSL Draw"
+        ],
+        "commonMistakes": [
+          "Targeting distant highs through stacked opposing Order Blocks instead of waiting for a clean post-sweep LRLR leg",
+          "Adding too many full-size entries onto a single directional run without capping combined risk",
+          "Ignoring internal liquidity created during a mid-rally"
+        ],
+        "verifiedAt": "2026-12-25T08:24:15.467Z"
+      }
+    },
+    {
+      "elementId": "data-lr-figure-lr-mistakes-comic",
+      "route": "/learn/liquidity-engineering-and-liquidity-runs/",
+      "type": "svg",
+      "selector": "figure[data-lr-figure=\"lr-mistakes-comic\"]",
+      "domHash": "bc2bb2df0380fb27",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a diagram titled 3 Liquidity Run Traps & When NOT to Trade, outlining three common trading traps with their corresponding fixes, followed by a warning banner instructing traders to sit out when price chops inside HRLR overlap without a prior HTF raid.",
+        "keyElements": [
+          "1. Forcing HRLR Targets: Targeting distant highs through stacked opposing Order Blocks, fixed by only pressing targets in clean post-sweep LRLR legs.",
+          "2. Over-Scaling Exposure: Adding 3-4 full-size entries onto a single directional run, fixed by capping combined risk across all add-on entries before entry.",
+          "3. Ignoring Engineered Lows: Missing internal liquidity created during a mid-rally, fixed by marking internal lows as next DOL if CISD flips bearish.",
+          "WHEN NOT TO TRADE: Sit out when price chops inside HRLR overlap with no prior HTF raid."
+        ],
+        "commonMistakes": [
+          "Targeting distant highs through stacked opposing Order Blocks",
+          "Adding 3-4 full-size entries onto a single directional run",
+          "Missing internal liquidity created during a mid-rally"
+        ],
+        "verifiedAt": "2026-12-25T08:24:18.827Z"
+      }
+    },
+    {
+      "elementId": "data-lr-figure-lr-checklist-meter",
+      "route": "/learn/liquidity-engineering-and-liquidity-runs/",
+      "type": "svg",
+      "selector": "figure[data-lr-figure=\"lr-checklist-meter\"]",
+      "caption": "Classify the corridor before selecting an entry or scale-in plan.",
+      "domHash": "e945023a4b403ec5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An interactive pre-replay checklist meter with six gates used to evaluate liquidity runs, showing 2 out of 6 items checked (33% progress).",
+        "keyElements": [
+          "Pre-Replay LRLR / HRLR 6-Gate Checklist title with progress counter 2 / 6 (33%)",
+          "Checkbox items for marking EQH/EQL tolerance, distinguishing anchors from order-book depth, counting swing barriers, classifying corridors, checking candle-body closes, and capping exposure",
+          "A progress bar at the bottom showing completion status",
+          "Caption text stating to classify the corridor before selecting an entry or scale-in plan"
+        ],
+        "commonMistakes": [
+          "Failing to classify the corridor before selecting an entry or scale-in plan",
+          "Skipping pre-replay checklist gates",
+          "Ignoring opposition swing barriers or combined exposure rules"
+        ],
+        "verifiedAt": "2026-12-25T08:24:26.947Z"
+      }
+    }
+  ]
+}

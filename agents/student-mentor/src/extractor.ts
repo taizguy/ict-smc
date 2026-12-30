@@ -1,4 +1,8 @@
 import crypto from 'node:crypto';
+import {
+  GEMINI_MODEL,
+  geminiFetchWithRetry,
+} from './config.ts';
 import type { Page } from 'playwright';
 import { verifyAndFilterConcepts } from './citationVerifier.ts';
 import { VISUAL_INVENTORY_SELECTOR } from './config.ts';
@@ -350,10 +354,11 @@ async function buildGeminiConcepts(
   apiKey: string,
   model: string,
 ): Promise<BrainConcept[]> {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const prompt = [
     'You are a closed-book student studying ONLY the single webpage provided below.',
-    'Do NOT use outside knowledge or invent facts. Every concept MUST include at least one exact verbatim substring quote copied character-for-character from the page text below.',
+    'Do NOT use outside knowledge or invent facts.',
+    `CRITICAL CITATION RULE 1: Every citation "url" MUST be exactly "${snapshot.route}" — NEVER use shorthand chapter labels like "Ch. 3" or any other route.`,
+    'CRITICAL CITATION RULE 2: Every citation "quote" MUST be an exact verbatim substring copied character-for-character from the page text below.',
     `Route URL: ${snapshot.route}`,
     `Page Title: ${snapshot.title}`,
     `Headings: ${snapshot.headings.join(' | ')}`,
@@ -362,10 +367,8 @@ async function buildGeminiConcepts(
     '--- PAGE TEXT END ---',
   ].join('\n\n');
 
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
+  const response = await geminiFetchWithRetry(
+    {
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
       generationConfig: {
         temperature: 0.1,
@@ -403,8 +406,9 @@ async function buildGeminiConcepts(
           required: ['concepts'],
         },
       },
-    }),
-  });
+    },
+    { apiKey, model },
+  );
 
   if (!response.ok) {
     throw new Error(`Gemini API request failed with HTTP ${response.status}`);
@@ -416,6 +420,7 @@ async function buildGeminiConcepts(
   const rawContent = json.candidates?.[0]?.content?.parts?.[0]?.text;
   if (!rawContent) return [];
 
+  const normalizedPageText = normalizeCorpusText(snapshot.rawText);
   const parsed = JSON.parse(rawContent) as GeminiConceptPayload;
   return (parsed.concepts ?? [])
     .filter((c) => Boolean(c.term && c.summary))
@@ -427,12 +432,21 @@ async function buildGeminiConcepts(
       prerequisites: Array.isArray(c.prerequisites)
         ? c.prerequisites.map((p) => String(p).trim()).filter(Boolean)
         : [],
-      citations: (c.citations ?? []).map((cit) => ({
-        url: cit.url?.trim() || snapshot.route,
-        ...(cit.heading ? { heading: cit.heading.trim() } : {}),
-        quote: cit.quote?.trim() || '',
-        capturedAt,
-      })),
+      citations: (c.citations ?? [])
+        .map((cit) => {
+          const quote = cit.quote?.trim() || '';
+          const normQuote = normalizeCorpusText(quote);
+          if (!normQuote || !normalizedPageText.includes(normQuote)) {
+            return null;
+          }
+          return {
+            url: snapshot.route,
+            ...(cit.heading ? { heading: cit.heading.trim() } : {}),
+            quote,
+            capturedAt,
+          };
+        })
+        .filter((cit): cit is NonNullable<typeof cit> => cit !== null),
     }));
 }
 
@@ -474,7 +488,7 @@ export async function extractBrainShard(params: {
         snapshot,
         capturedAt,
         apiKey,
-        params.geminiModel ?? 'gemini-2.5-flash',
+        params.geminiModel ?? GEMINI_MODEL,
       );
     } catch (err) {
       findings.push({

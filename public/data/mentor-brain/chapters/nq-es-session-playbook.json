@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-94-nq-es-session-playbook",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/nq-es-session-playbook/",
+  "title": "Index Futures: NQ and ES Session Playbook",
+  "contentHash": "0e189135aa2b4183ffceedc4a431f1d06e41039fc41d96f39150c7a878c4d6e0",
+  "learnedAt": "2026-12-25T07:55:02.675Z",
+  "rawTextLength": 14530,
+  "headings": [
+    "Index Futures: NQ and ES Session Playbook",
+    "Key Takeaways",
+    "Why NQ and ES Move Together Yet Behave Differently",
+    "CME Contract Specifications: NQ, MNQ, ES, and MES",
+    "Full America/New_York Session Map: ETH Globex vs. RTH",
+    "NQ vs. ES SMT Divergence at Key Session Extremes",
+    "The 09:30 Opening Range & MSS/FVG Pullback Playbook",
+    "Synthetic Worked NQ/MNQ vs. ES/MES Sizing Example",
+    "When the NQ/ES Session Playbook Fails or Calls to Stand Aside",
+    "Pre-Bell Index Futures Execution Checklist",
+    "Frequently Asked Questions",
+    "Should beginners trade NQ or ES futures first?+",
+    "What is the difference between ETH Globex and RTH charts on NQ and ES?+",
+    "How do you trade NQ and ES SMT divergence safely?+",
+    "Why wait 5 to 15 minutes after the 09:30 NY opening bell?+",
+    "What are the tick and point values for NQ, MNQ, ES, and MES?+",
+    "Which NY hours are typically best avoided on index futures?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "index-futures-session-playbook",
+      "term": "Index Futures Session Playbook",
+      "summary": "An NQ and ES session playbook organizes Nasdaq-100 and S&P 500 index futures around America/New_York liquidity windows.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/nq-es-session-playbook/",
+          "quote": "An NQ and ES session playbook organizes Nasdaq-100 (NQ/MNQ) and S&P 500 (ES/MES) index futures around America/New_York liquidity windows-Overnight Globex (18:00-07:00), Pre-Market (07:00-09:30), the 09:30 Equity Opening Bell, AM Silver Bullet (10:00-11:00), NY Lunch (12:00-13:30), and PM Session (13:30-16:00)-pairing NQ-vs-ES SMT divergence and Opening Range MSS/FVG pullbacks with exact tick-scaled micro contract sizing.",
+          "capturedAt": "2026-12-25T07:55:02.675Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-nq-figure-hero",
+      "route": "/learn/nq-es-session-playbook/",
+      "type": "svg",
+      "selector": "figure[data-nq-figure=\"hero\"]",
+      "caption": "High directional correlation does not mean equal tick noise—size MNQ and MES individually by structural stop distance.",
+      "domHash": "b7c699b76bbc3fef",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "High directional correlation does not mean equal tick noise—size MNQ and MES individually by structural stop distance. on \"Index Futures: NQ and ES Session Playbook\". High directional correlation does not mean equal tick noise—size MNQ and MES individually by structural stop distance.",
+        "keyElements": [
+          "NQ / MNQ (Nasdaq-100)",
+          "100 tech/growth names",
+          "$20/pt ($2 micro) | Higher ATR",
+          "ES / MES (S&P 500)",
+          "500 broad large-caps",
+          "$50/pt ($5 micro) | Deeper book",
+          "Playbook Rule",
+          "Match stop to volatility"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:02:50.904Z"
+      }
+    },
+    {
+      "elementId": "data-nq-figure-specs",
+      "route": "/learn/nq-es-session-playbook/",
+      "type": "svg",
+      "selector": "figure[data-nq-figure=\"specs\"]",
+      "caption": "Micro contracts preserve identical chart structure while compressing dollar risk to 1/10th of E-mini contracts.",
+      "domHash": "61e6268dfbaee2f1",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Micro contracts preserve identical chart structure while compressing dollar risk to 1/10th of E-mini contracts. on \"Index Futures: NQ and ES Session Playbook\". Micro contracts preserve identical chart structure while compressing dollar risk to 1/10th of E-mini contracts.",
+        "keyElements": [
+          "NQ: $5/tick",
+          "25 pt stop = $500",
+          "MNQ: $0.50/tick",
+          "25 pt stop = $50",
+          "ES: $12.50/tick",
+          "8 pt stop = $400",
+          "MES: $1.25/tick",
+          "8 pt stop = $40"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:04:25.728Z"
+      }
+    },
+    {
+      "elementId": "data-nq-figure-timeline",
+      "route": "/learn/nq-es-session-playbook/",
+      "type": "svg",
+      "selector": "figure[data-nq-figure=\"timeline\"]",
+      "caption": "Declare ETH Globex vs RTH-only feed upfront—09:30 RTH gaps often reflect overnight Globex execution rather than missing liquidity.",
+      "domHash": "a34ddc42e1ba162c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Declare ETH Globex vs RTH-only feed upfront—09:30 RTH gaps often reflect overnight Globex execution rather than missing liquidity. on \"Index Futures: NQ and ES Session Playbook\". Declare ETH Globex vs RTH-only feed upfront—09:30 RTH gaps often reflect overnight Globex execution rather than missing liquidity.",
+        "keyElements": [
+          "18:00–07:00 ETH",
+          "Overnight & 00:00 MO",
+          "07:00–09:30 Pre",
+          "08:30 macro + PMH/PML",
+          "09:30–11:00 AM",
+          "Opening bell + Silver Bullet",
+          "12:00 Lunch / PM",
+          "Skip chop -> 13:30–16:00"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:06:00.420Z"
+      }
+    },
+    {
+      "elementId": "data-nq-figure-smt",
+      "route": "/learn/nq-es-session-playbook/",
+      "type": "svg",
+      "selector": "figure[data-nq-figure=\"smt\"]",
+      "caption": "Check both contracts at identical New York timestamps; if the lagging index catches up and breaks the extreme, exit the divergence thesis.",
+      "domHash": "c56c7aa522a7abf7",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Check both contracts at identical New York timestamps; if the lagging index catches up and breaks the extreme, exit the divergence thesis. on \"Index Futures: NQ and ES Session Playbook\". Check both contracts at identical New York timestamps; if the lagging index catches up and breaks the extreme, exit the divergence thesis.",
+        "keyElements": [
+          "ES Sweeps Pre-Market High",
+          "Takes buy-side high, then shifts down",
+          "NQ Prints Lower High (Weaker)",
+          "Divergence valid only if MSS follows"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:07:35.999Z"
+      }
+    },
+    {
+      "elementId": "data-nq-figure-scene",
+      "route": "/learn/nq-es-session-playbook/",
+      "type": "interactive",
+      "selector": "figure[data-nq-figure=\"scene\"]",
+      "caption": "Synthetic NQ index-futures path (21,392–21,475): comparing opening-bell confirmation, SMT context, and lunch chop avoidance.",
+      "domHash": "99355f7752418b31",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic NQ index-futures path (21,392–21,475): comparing opening-bell confirmation, SMT context, and lunch chop avoidance. on \"Index Futures: NQ and ES Session Playbook\". Synthetic NQ index-futures path (21,392–21,475): comparing opening-bell confirmation, SMT context, and lunch chop avoidance. Includes interactive step/playback controls.",
+        "keyElements": [
+          "PMH 21,475",
+          "PML 21,400",
+          "1. Pre-Market Low at 21,400"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T21:09:12.410Z"
+      }
+    },
+    {
+      "elementId": "data-nq-figure-calculator",
+      "route": "/learn/nq-es-session-playbook/",
+      "type": "svg",
+      "selector": "figure[data-nq-figure=\"calculator\"]",
+      "domHash": "a44af1a98d1dbb4e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-nq-figure-calculator on \"Index Futures: NQ and ES Session Playbook\".",
+        "keyElements": [
+          "SVG element (figure[data-nq-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:10:48.257Z"
+      }
+    },
+    {
+      "elementId": "data-nq-figure-sequence",
+      "route": "/learn/nq-es-session-playbook/",
+      "type": "svg",
+      "selector": "figure[data-nq-figure=\"sequence\"]",
+      "domHash": "2185dab0cc43c5d9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-nq-figure-sequence on \"Index Futures: NQ and ES Session Playbook\".",
+        "keyElements": [
+          "SVG element (figure[data-nq-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:12:24.184Z"
+      }
+    },
+    {
+      "elementId": "data-nq-figure-checklist",
+      "route": "/learn/nq-es-session-playbook/",
+      "type": "svg",
+      "selector": "figure[data-nq-figure=\"checklist\"]",
+      "domHash": "b75047be25687542",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-nq-figure-checklist on \"Index Futures: NQ and ES Session Playbook\".",
+        "keyElements": [
+          "SVG element (figure[data-nq-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:14:00.524Z"
+      }
+    }
+  ]
+}

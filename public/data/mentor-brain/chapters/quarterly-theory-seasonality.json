@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-49-quarterly-theory-seasonality",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/quarterly-theory-seasonality/",
+  "title": "Quarterly Theory and Seasonal Tendencies",
+  "contentHash": "2f009d53ca9bf0617371d2416c48500b714736ab421797023c45e3d543d030e7",
+  "learnedAt": "2026-12-25T07:42:15.404Z",
+  "rawTextLength": 13213,
+  "headings": [
+    "Quarterly Theory and Seasonal Tendencies",
+    "Key Takeaways",
+    "What Is Quarterly Theory in Trading?",
+    "The Fractal Four-Quarter Ladder (Yearly to 22.5-Minute)",
+    "AMDX vs. XAMD Sequences and the True Open",
+    "Live New York Quarterly Clock & True Open Lookup",
+    "Seasonal Tendencies: Historical Priors, Not Guarantees",
+    "Quarterly SMT Divergence & Multi-Timeframe Alignment",
+    "Quarterly Overfitting Traps & Verification Checklist",
+    "Frequently Asked Questions",
+    "What is Quarterly Theory in ICT and SMC trading?+",
+    "What is the difference between AMDX and XAMD?+",
+    "What is the 'True Open' in Quarterly Theory?+",
+    "How do the 90-minute quarters inside New York AM work?+",
+    "Are seasonal tendencies reliable on their own for entries?+",
+    "How does Quarterly SMT Divergence work?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "quarterly-theory",
+      "term": "Quarterly Theory",
+      "summary": "Quarterly Theory is a time-segmentation framework that divides any repeating calendar or trading session into four equal quarters: Q1, Q2, Q3, and Q4.",
+      "rules": [
+        "Always keep the chart clock set to DST-aware America/New_York so 6-hour session quarters stay aligned with futures and cash equity transitions year-round."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/quarterly-theory-seasonality/",
+          "heading": "Quarterly Theory and Seasonal Tendencies",
+          "quote": "Quarterly Theory divides recurring market time cycles-Yearly, Monthly, Weekly, 6-Hour Sessions, and 90-Minute blocks-into four equal quarters (Q1-Q4) to track Accumulation, Manipulation, Distribution, and Reversal/Continuation (AMDX or XAMD) relative to each cycle's Q2 True Open.",
+          "capturedAt": "2026-12-25T07:42:15.404Z"
+        },
+        {
+          "url": "/learn/quarterly-theory-seasonality/",
+          "heading": "What Is Quarterly Theory in Trading?",
+          "quote": "Quarterly Theory is a time-segmentation framework that divides any repeating calendar or trading session into four equal quarters: Q1, Q2, Q3, and Q4.",
+          "capturedAt": "2026-12-25T07:42:15.404Z"
+        }
+      ]
+    },
+    {
+      "id": "true-open",
+      "term": "True Open",
+      "summary": "In Quarterly Theory, Q2 marks the True Open anchor across cycle scales, such as 07:30 ET inside the 06:00-12:00 NY AM block.",
+      "rules": [
+        "Q2 True Open anchor must be plotted accurately."
+      ],
+      "prerequisites": [
+        "Quarterly Theory"
+      ],
+      "citations": [
+        {
+          "url": "/learn/quarterly-theory-seasonality/",
+          "heading": "Key Takeaways",
+          "quote": "In Quarterly Theory, Q2 marks the True Open across cycle scales-07:30 ET inside the 06:00-12:00 NY AM block.",
+          "capturedAt": "2026-12-25T07:42:15.404Z"
+        },
+        {
+          "url": "/learn/quarterly-theory-seasonality/",
+          "heading": "The Fractal Four-Quarter Ladder (Yearly to 22.5-Minute)",
+          "quote": "Each quarter contains four nested sub-quarters; Q2 repeatedly marks the True Open anchor across yearly, weekly, daily, and 90-minute scales.",
+          "capturedAt": "2026-12-25T07:42:15.404Z"
+        }
+      ]
+    },
+    {
+      "id": "amdx-xamd-sequences",
+      "term": "AMDX vs XAMD Sequences",
+      "summary": "Cycles generally follow AMDX (Accumulation, Manipulation, Distribution, Continuation/Reversal) or XAMD (Early Expansion/Reversal, Accumulation, Manipulation, Distribution) templates.",
+      "rules": [
+        "Identify which sequence is unfolding before forcing Q2 reversals."
+      ],
+      "prerequisites": [
+        "Quarterly Theory",
+        "True Open"
+      ],
+      "citations": [
+        {
+          "url": "/learn/quarterly-theory-seasonality/",
+          "heading": "AMDX vs. XAMD Sequences and the True Open",
+          "quote": "Cycles generally follow one of two rotational templates: AMDX (Accumulation -> Manipulation -> Distribution -> Continuation/Reversal) or XAMD (Early Expansion/Reversal -> Accumulation -> Manipulation -> Distribution).",
+          "capturedAt": "2026-12-25T07:42:15.404Z"
+        },
+        {
+          "url": "/learn/quarterly-theory-seasonality/",
+          "heading": "Key Takeaways",
+          "quote": "When early spillover or reversal occurs in Q1 (X), the remaining A-M-D sequence shifts one quarter forward into Q2-Q3-Q4.",
+          "capturedAt": "2026-12-25T07:42:15.404Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-qt-figure-hero",
+      "route": "/learn/quarterly-theory-seasonality/",
+      "type": "svg",
+      "selector": "figure[data-qt-figure=\"hero\"]",
+      "caption": "Each quarter contains four nested sub-quarters; Q2 repeatedly marks the True Open anchor across yearly, weekly, daily, and 90-minute scales.",
+      "domHash": "93e5a6a9aae4e5ad",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Each quarter contains four nested sub-quarters; Q2 repeatedly marks the True Open anchor across yearly, weekly, daily, and 90-minute scales. on \"Quarterly Theory and Seasonal Tendencies\". Each quarter contains four nested sub-quarters; Q2 repeatedly marks the True Open anchor across yearly, weekly, daily, and 90-minute scales.",
+        "keyElements": [
+          "Yearly (12M): Q1 Jan–Mar | Q2 Apr–Jun (True Open) | Q3 Jul–Sep | Q4 Oct–Dec",
+          "Daily 6h Sessions (ET): Q1 18:00 Asia | Q2 00:00 London (True Open) | Q3 06:00 NY AM | Q4 12:00 NY PM",
+          "90-Min NY AM Quarters: Q1 06:00 | Q2 07:30 (True Open) | Q3 09:00 | Q4 10:30–12:00",
+          "22.5-Min Micro-Quarters: 4 x 22.5m Execution Windows Inside Each 90m Block"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:41:49.153Z"
+      }
+    },
+    {
+      "elementId": "data-qt-figure-intraday90",
+      "route": "/learn/quarterly-theory-seasonality/",
+      "type": "svg",
+      "selector": "figure[data-qt-figure=\"intraday90\"]",
+      "caption": "Notice how the 08:30 macro release lands inside Q2 (07:30–09:00) and the 09:30 cash open lands inside Q3 (09:00–10:30) under AMDX.",
+      "domHash": "60bb32af05e96bc4",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Notice how the 08:30 macro release lands inside Q2 (07:30–09:00) and the 09:30 cash open lands inside Q3 (09:00–10:30) under AMDX. on \"Quarterly Theory and Seasonal Tendencies\". Notice how the 08:30 macro release lands inside Q2 (07:30–09:00) and the 09:30 cash open lands inside Q3 (09:00–10:30) under AMDX.",
+        "keyElements": [
+          "Q1 (06:00–07:30)",
+          "Pre-NY accumulation",
+          "Sets initial NY AM range",
+          "Q2 (07:30–09:00)",
+          "07:30 True Open",
+          "08:30 news / sweep zone",
+          "Q3 (09:00–10:30)",
+          "09:30 Cash Open"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:43:23.988Z"
+      }
+    },
+    {
+      "elementId": "data-qt-figure-amdx",
+      "route": "/learn/quarterly-theory-seasonality/",
+      "type": "svg",
+      "selector": "figure[data-qt-figure=\"amdx\"]",
+      "caption": "Recognize when Q1 already delivered an early X move so you wait through Q2 balance instead of prematurely fading Q2.",
+      "domHash": "f86b319ac8d71fcf",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Recognize when Q1 already delivered an early X move so you wait through Q2 balance instead of prematurely fading Q2. on \"Quarterly Theory and Seasonal Tendencies\". Recognize when Q1 already delivered an early X move so you wait through Q2 balance instead of prematurely fading Q2.",
+        "keyElements": [
+          "AMDX (Standard Sequence)",
+          "Q1 -> A : Accumulation / Balance",
+          "Q2 -> M : Sweep vs. True Open",
+          "Q3 -> D : Main Directional Run",
+          "Q4 -> X : Continue or Rebalance",
+          "Most textbook setups anchor on Q2 -> Q3",
+          "XAMD (Shifted Sequence)",
+          "Q1 -> X : Early Spillover / Turn"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:44:59.798Z"
+      }
+    },
+    {
+      "elementId": "data-qt-figure-scene",
+      "route": "/learn/quarterly-theory-seasonality/",
+      "type": "interactive",
+      "selector": "figure[data-qt-figure=\"scene\"]",
+      "caption": "Synthetic four-quarter study: distinguish standard AMDX timing from shifted XAMD sequences and range-bound cycles.",
+      "domHash": "447e9216f7f6e33b",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic four-quarter study: distinguish standard AMDX timing from shifted XAMD sequences and range-bound cycles. on \"Quarterly Theory and Seasonal Tendencies\". Synthetic four-quarter study: distinguish standard AMDX timing from shifted XAMD sequences and range-bound cycles. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Q2 True Open (110)",
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T10:46:37.116Z"
+      }
+    },
+    {
+      "elementId": "data-qt-figure-calculator",
+      "route": "/learn/quarterly-theory-seasonality/",
+      "type": "svg",
+      "selector": "figure[data-qt-figure=\"calculator\"]",
+      "domHash": "3e642524fc2d376c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-qt-figure-calculator on \"Quarterly Theory and Seasonal Tendencies\".",
+        "keyElements": [
+          "SVG element (figure[data-qt-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:48:12.443Z"
+      }
+    },
+    {
+      "elementId": "data-qt-figure-seasonality",
+      "route": "/learn/quarterly-theory-seasonality/",
+      "type": "svg",
+      "selector": "figure[data-qt-figure=\"seasonality\"]",
+      "caption": "Historical seasonal tendencies show what occurred on average across prior years—always require live market structure confirmation before acting.",
+      "domHash": "a45b47deb6492816",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Historical seasonal tendencies show what occurred on average across prior years—always require live market structure confirmation before acting. on \"Quarterly Theory and Seasonal Tendencies\". Historical seasonal tendencies show what occurred on average across prior years—always require live market structure confirmation before acting.",
+        "keyElements": [
+          "Solid Cyan: 15-Year Seasonal Average (Background Context)",
+          "Dashed Crimson: Single Live Year Inverting Average (Macro Shock)",
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:49:47.849Z"
+      }
+    },
+    {
+      "elementId": "data-qt-figure-sequence",
+      "route": "/learn/quarterly-theory-seasonality/",
+      "type": "svg",
+      "selector": "figure[data-qt-figure=\"sequence\"]",
+      "domHash": "a76593a949f5617d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-qt-figure-sequence on \"Quarterly Theory and Seasonal Tendencies\".",
+        "keyElements": [
+          "SVG element (figure[data-qt-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:51:23.548Z"
+      }
+    },
+    {
+      "elementId": "data-qt-figure-checklist",
+      "route": "/learn/quarterly-theory-seasonality/",
+      "type": "svg",
+      "selector": "figure[data-qt-figure=\"checklist\"]",
+      "domHash": "0371b54b0ed60f28",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-qt-figure-checklist on \"Quarterly Theory and Seasonal Tendencies\".",
+        "keyElements": [
+          "SVG element (figure[data-qt-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:52:59.297Z"
+      }
+    }
+  ]
+}

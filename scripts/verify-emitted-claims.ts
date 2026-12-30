@@ -14,12 +14,12 @@ function check(text:string,context:string,file:string,line:number,structuralReas
  // A caveat must occur in the same sentence, not anywhere on a long page.
  // A bare metric label may use its containing paragraph's explicit assumed/sample context.
  const metricLabel=rule.id==='win-rate'&&text.trim().length<35&&/\b(?:calculated|sample|record|assumed|hypothetical|authored)\b/i.test(context);
- const answeredQuestion=/[?؟]$/.test(text.trim())&&caveat.test(context);
+ const answeredQuestion=/[?؟]\s*\+?$/.test(text.trim())&&caveat.test(context);
  const negative=/\b(?:no|not|never|cannot|can't|without|neither|doesn't|isn't|rather than|distinct from|inaccurate|unverified|unsupported|unsourced)\b|نہیں|غیر مصدقہ|اخذ نہ/i.test(sentence);
  const boundedLabel=text.trim().length<60&&/:$/.test(text.trim())&&caveat.test(context);
  const namedTerm=rule.id==='algorithmic-delivery'&&text.length<350&&!/\b(?:is|are|has|have|makes?|ensures?|guarantees?|guaranteed|confirms?|proves?|drives?|controls?|determines?|indication|reveals?)\b/i.test(text);
  const metricInstruction=rule.id==='win-rate'&&!/\d\s*%|highest|profitable|wealthy|proven|guarantee|statistical/i.test(text)&&/\b(?:record|track|review|calculate|report|journal|metrics?)\b/i.test(text);
- const rejectedEquivalence=/\b(?:separate|distinguish|confusing|mistake)\b.{0,150}\b(?:from|with)\b.{0,150}\bguaranteed\b/i.test(sentence);
+ const rejectedEquivalence=rule.id==='guarantee'&&(/\b(?:separate|distinguish|confusing|mistak(?:e|ing)|treating|assuming|presenting)\b.{0,150}\b(?:from|with|for|as(?:\s+a)?)\b.{0,150}\bguaranteed\b/i.test(sentence)||/\bassuming\b.{0,150}\bguaranteed\b/i.test(sentence));
  const metricReporting=rule.id==='win-rate'&&/\breport\b.{0,120}\b(?:sample size|unresolved|costs)\b/i.test(sentence)&&!/%|profitable|wealthy|highest|guarantee/i.test(sentence);
  const unqualifiedPerformancePromise=rule.id==='win-rate'&&/highest|consistently wealthy|highly profitable|will experience/i.test(sentence)&&!negative;
  // Algebraic break-even identity is not an observed strategy win-rate claim.
@@ -68,6 +68,21 @@ function json(value:any,file:string,line:number){
   // A structured FAQ question is evaluated with its actual accepted answer,
   // just as the visible details element is. Other strings stay sentence-local.
   if(k==='name'&&value['@type']==='Question'&&typeof v==='string'&&value.acceptedAnswer?.text){check(v,v+' '+value.acceptedAnswer.text,file,line);continue;}
+  if(k==='question'&&typeof v==='string'&&typeof value.answer==='string'){check(v,v+' '+value.answer,file,line);continue;}
+  if(k==='headings'&&Array.isArray(v)&&Array.isArray(value.concepts)){
+   const docContext=[
+    ...value.concepts.flatMap((c:any)=>[c?.term,c?.summary,...(Array.isArray(c?.rules)?c.rules:[]),...(Array.isArray(c?.citations)?c.citations.map((ct:any)=>ct?.quote):[])]),
+    ...(Array.isArray(value.visuals)?value.visuals.flatMap((vis:any)=>[vis?.caption,vis?.wave2Explanation?.summary,...(Array.isArray(vis?.wave2Explanation?.commonMistakes)?vis.wave2Explanation.commonMistakes:[])]):[])
+   ].filter((s):s is string=>typeof s==='string').join(' ');
+   for(const h of v){
+    if(typeof h!=='string'){json(h,file,line);continue;}
+    if(/[?؟]\s*\+?$/.test(h.trim())){check(h,h+' '+docContext,file,line);}
+    else if(/win[ -]rate/i.test(h)&&h.trim().length<80&&!/highest|profit|wealthy|guarantee|\d\s*%/i.test(h)&&caveat.test(docContext)){
+     check(h,h+' '+docContext,file,line,'neutral metric heading qualified by document concepts');
+    }else{check(h,h,file,line);}
+   }
+   continue;
+  }
   check(k,k,file,line);json(v,file,line);
  }
 }

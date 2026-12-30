@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-internal-vs-external-structure",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/internal-vs-external-structure/",
+  "title": "Internal Structure vs. External Market Structure",
+  "contentHash": "f1487e5ae7169d440fe2070f4489890a812aebe75c0b70f2a1d41896dcf280c7",
+  "learnedAt": "2026-12-25T08:01:10.601Z",
+  "rawTextLength": 4741,
+  "headings": [
+    "Internal Structure vs. External Market Structure",
+    "Key Operational Distinction",
+    "Step 4-Stage IRL ↔ ERL Liquidity Loop",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "external-structure",
+      "term": "External Structure",
+      "summary": "External structure defines the macro dealing range and trend, establishing directional bias and major liquidity targets.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/internal-vs-external-structure/",
+          "heading": "Key Operational Distinction",
+          "quote": "External structure defines the macro dealing range and trend; internal structure governs pullbacks and lower-timeframe entries inside that range.",
+          "capturedAt": "2026-12-25T08:01:10.601Z"
+        }
+      ]
+    },
+    {
+      "id": "internal-structure",
+      "term": "Internal Structure",
+      "summary": "Internal structure governs pullbacks and lower-timeframe entries inside the macro dealing range without reversing the higher-timeframe trend.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/internal-vs-external-structure/",
+          "heading": "Step 4-Stage IRL ↔ ERL Liquidity Loop",
+          "quote": "Internal swing breaks during a pullback do not reverse the higher-timeframe dealing range.",
+          "capturedAt": "2026-12-25T08:01:10.601Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/internal-vs-external-structure/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Step 4-Stage IRL ↔ ERL Liquidity Loop",
+      "domHash": "1b7e6ef0890b286a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Step 4-Stage IRL ↔ ERL Liquidity Loop on \"Internal Structure vs. External Market Structure\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "ERL · BUYSIDE (BSL)",
+          "HTF DISCOUNT / SSL",
+          "ERL",
+          "IRL",
+          "EXEC"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:24:48.050Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-84-core-content-month-2-growing-small-accounts",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/core-content-month-2-growing-small-accounts/",
+  "title": "Small Accounts: Risk Math and Growth Limits",
+  "contentHash": "319535b261f95dd88986dde5fcae68dab2a0a4d059a131b420a9867537433dbe",
+  "learnedAt": "2026-12-25T07:52:33.982Z",
+  "rawTextLength": 13490,
+  "headings": [
+    "Small Accounts: Risk Math and Growth Limits",
+    "Key Takeaways",
+    "38.1 Compounding Arithmetic Is Not a Return Forecast",
+    "38.2 Asymmetric Risk: Framing 3:1 to 5:1+ Reward-to-Risk",
+    "38.3 Managing Drawdown as the Operational Cost of Business",
+    "38.4 The Anti-FOMO Execution Checklist & Trading Plan Discipline",
+    "Interactive Minimum-Increment & Drawdown Step-Down Lab",
+    "Choosing the Right Vehicle for Small Balances",
+    "Three Small-Account Traps & Six Anti-FOMO Gates",
+    "Frequently Asked Questions",
+    "Can I risk 10%-20% per trade just to grow a $500 account faster?+",
+    "What if the smallest contract (like 1 MES or 0.01 lot) exceeds my 1% risk budget?+",
+    "Does compounding guarantee exponential account growth over 12 weeks?+",
+    "What should I do immediately after a big winning trade or a missed move?+",
+    "How should risk change during a losing streak on a small account?+",
+    "Why must profitable rule violations still be logged as mistakes?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "compounding-arithmetic",
+      "term": "Compounding Arithmetic",
+      "summary": "Compounding acts as a sizing multiplier applied to realized equity changes rather than supplying an independent return or guaranteeing exponential growth.",
+      "rules": [
+        "Do not treat compounding spreadsheets as income schedules.",
+        "Compare flat and changing position sizes using the same recorded sequence."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-2-growing-small-accounts/",
+          "heading": "38.1 Compounding Arithmetic Is Not a Return Forecast",
+          "quote": "Compounding changes the base used for later position sizing. It does not supply a positive return.",
+          "capturedAt": "2026-12-25T07:52:33.982Z"
+        }
+      ]
+    },
+    {
+      "id": "minimum-unit-risk",
+      "term": "Minimum Unit Risk & Sizing Constraints",
+      "summary": "The process of verifying whether the smallest tradable contract or lot increment fits safely inside a targeted percentage risk budget before entering a trade.",
+      "rules": [
+        "Never force 10% bets if the minimum unit exceeds the risk budget.",
+        "Verify that the smallest tradable lot or contract increment fits inside the planned percentage risk cap."
+      ],
+      "prerequisites": [
+        "compounding_arithmetic"
+      ],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-2-growing-small-accounts/",
+          "heading": "Small Accounts: Risk Math and Growth Limits",
+          "quote": "When the smallest tradable contract exceeds your planned risk budget, standing aside protects capital far better than forcing oversized positions.",
+          "capturedAt": "2026-12-25T07:52:33.982Z"
+        }
+      ]
+    },
+    {
+      "id": "drawdown-step-down",
+      "term": "Drawdown Step-Down Rules",
+      "summary": "The operational practice of reducing planned risk after consecutive losses to protect scarce small-account equity until execution clarity returns.",
+      "rules": [
+        "Halve planned risk after a 3-loss sequence.",
+        "Pause live trading and move to paper or replay after 5+ losses or tilt triggers."
+      ],
+      "prerequisites": [
+        "minimum_unit_risk"
+      ],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-2-growing-small-accounts/",
+          "heading": "38.3 Managing Drawdown as the Operational Cost of Business",
+          "quote": "Reducing risk after consecutive losses protects scarce small-account equity until execution clarity returns.",
+          "capturedAt": "2026-12-25T07:52:33.982Z"
+        }
+      ]
+    },
+    {
+      "id": "anti-fomo-discipline",
+      "term": "Anti-FOMO Execution Discipline",
+      "summary": "Behavioral controls designed to manage urges after big wins, missed moves, or losing streaks by enforcing session limits, cool-down rules, and strict journaling.",
+      "rules": [
+        "A profitable rule violation is still a violation.",
+        "Write daily session trade count limits and maximum loss cutoffs prior to open."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-2-growing-small-accounts/",
+          "heading": "38.4 The Anti-FOMO Execution Checklist & Trading Plan Discipline",
+          "quote": "Disciplined study routines address the urge to trade again after a large win-such as stepping back to a paper account instead of risking more live capital-and accepting a missed move.",
+          "capturedAt": "2026-12-25T07:52:33.982Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-sa-figure-hero",
+      "route": "/learn/core-content-month-2-growing-small-accounts/",
+      "type": "svg",
+      "selector": "figure[data-sa-figure=\"hero\"]",
+      "caption": "Small accounts succeed through granular position sizing and strict drawdown ceilings—not high leverage or weekly doubling targets.",
+      "domHash": "e796cbae0ef8a674",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Small accounts succeed through granular position sizing and strict drawdown ceilings—not high leverage or weekly doubling targets. on \"Small Accounts: Risk Math and Growth Limits\". Small accounts succeed through granular position sizing and strict drawdown ceilings—not high leverage or weekly doubling targets.",
+        "keyElements": [
+          "1. Small Equity",
+          "Example: $500–$2,000",
+          "High cost sensitivity",
+          "2. Min Increment",
+          "0.01 Lot / 1 MES / Share",
+          "Check smallest unit risk",
+          "3. Budget Fit Check",
+          "Reject Oversized Units"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:54:53.379Z"
+      }
+    },
+    {
+      "elementId": "data-sa-figure-compounding",
+      "route": "/learn/core-content-month-2-growing-small-accounts/",
+      "type": "svg",
+      "selector": "figure[data-sa-figure=\"compounding\"]",
+      "caption": "Compare flat and compounded sizing across the exact same recorded sequence instead of projecting smooth exponential curves.",
+      "domHash": "0162e9350973a2c1",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Compare flat and compounded sizing across the exact same recorded sequence instead of projecting smooth exponential curves. on \"Small Accounts: Risk Math and Growth Limits\". Compare flat and compounded sizing across the exact same recorded sequence instead of projecting smooth exponential curves.",
+        "keyElements": [
+          "Spreadsheet Myth (Smooth Curve)",
+          "Ignores losing streaks, spreads & costs",
+          "Recorded Reality (Jagged Distribution)",
+          "Flat vs. compounded tested on same log"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:56:28.812Z"
+      }
+    },
+    {
+      "elementId": "data-sa-figure-increment",
+      "route": "/learn/core-content-month-2-growing-small-accounts/",
+      "type": "svg",
+      "selector": "figure[data-sa-figure=\"increment\"]",
+      "caption": "Checking the minimum tradable unit against your percentage risk budget prevents hidden over-leveraging on small accounts.",
+      "domHash": "16bbc7d095285b7e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Checking the minimum tradable unit against your percentage risk budget prevents hidden over-leveraging on small accounts. on \"Small Accounts: Risk Math and Growth Limits\". Checking the minimum tradable unit against your percentage risk budget prevents hidden over-leveraging on small accounts.",
+        "keyElements": [
+          "$500 Account + 1 MES (10-Pt Stop)",
+          "Min Risk = $50.00 (10.0% of Balance!)",
+          "Exceeds 1% ($5) ceiling by 10×",
+          "Arithmetic forbids trading this contract",
+          "$500 Account + 0.01 Micro FX (25-Pip)",
+          "Min Risk = $2.50 (0.5% of Balance)",
+          "Fits cleanly inside 1% ($5) cap",
+          "Preserves 20+ losses of survival room"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:58:04.314Z"
+      }
+    },
+    {
+      "elementId": "data-sa-figure-stepdown",
+      "route": "/learn/core-content-month-2-growing-small-accounts/",
+      "type": "svg",
+      "selector": "figure[data-sa-figure=\"stepdown\"]",
+      "caption": "Reducing risk after consecutive losses protects scarce small-account equity until execution clarity returns.",
+      "domHash": "347f52cb2239dcac",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Reducing risk after consecutive losses protects scarce small-account equity until execution clarity returns. on \"Small Accounts: Risk Math and Growth Limits\". Reducing risk after consecutive losses protects scarce small-account equity until execution clarity returns.",
+        "keyElements": [
+          "Baseline (Normal Form)",
+          "0.5%–1.0% Planned Risk",
+          "Requires verified unit fit",
+          "3-Loss Sequence",
+          "Halve Planned Risk (0.5×)",
+          "Slows equity slide immediately",
+          "5+ Losses / Tilt Trigger",
+          "Pause Live -> Paper / Replay"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:59:39.875Z"
+      }
+    },
+    {
+      "elementId": "data-sa-figure-scene",
+      "route": "/learn/core-content-month-2-growing-small-accounts/",
+      "type": "interactive",
+      "selector": "figure[data-sa-figure=\"scene\"]",
+      "caption": "Synthetic small-account exercise: matching minimum contract increments to balance and stepping risk down during drawdowns protects small equity.",
+      "domHash": "1c5071d93fa75823",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic small-account exercise: matching minimum contract increments to balance and stepping risk down during drawdowns protects small equity. on \"Small Accounts: Risk Math and Growth Limits\". Synthetic small-account exercise: matching minimum contract increments to balance and stepping risk down during drawdowns protects small equity. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Eq: $1,000",
+          "1.0% ($10)",
+          "1. $1,000 Base + 0.01 FX Lots"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T19:01:15.073Z"
+      }
+    },
+    {
+      "elementId": "data-sa-figure-calculator",
+      "route": "/learn/core-content-month-2-growing-small-accounts/",
+      "type": "svg",
+      "selector": "figure[data-sa-figure=\"calculator\"]",
+      "domHash": "e15ca491655566a6",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-sa-figure-calculator on \"Small Accounts: Risk Math and Growth Limits\".",
+        "keyElements": [
+          "SVG element (figure[data-sa-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:02:50.853Z"
+      }
+    },
+    {
+      "elementId": "data-sa-figure-sequence",
+      "route": "/learn/core-content-month-2-growing-small-accounts/",
+      "type": "interactive",
+      "selector": "figure[data-sa-figure=\"sequence\"]",
+      "domHash": "ca4e89ce8cf9ef01",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Visual data-sa-figure-sequence on \"Small Accounts: Risk Math and Growth Limits\". Includes interactive step/playback controls.",
+        "keyElements": [
+          "INTERACTIVE element (figure[data-sa-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T19:04:25.868Z"
+      }
+    },
+    {
+      "elementId": "data-sa-figure-checklist",
+      "route": "/learn/core-content-month-2-growing-small-accounts/",
+      "type": "interactive",
+      "selector": "figure[data-sa-figure=\"checklist\"]",
+      "domHash": "5eeafc73ef5a22f8",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Visual data-sa-figure-checklist on \"Small Accounts: Risk Math and Growth Limits\". Includes interactive step/playback controls.",
+        "keyElements": [
+          "INTERACTIVE element (figure[data-sa-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T19:06:02.255Z"
+      }
+    }
+  ]
+}

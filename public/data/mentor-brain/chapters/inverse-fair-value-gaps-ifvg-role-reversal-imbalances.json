@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-28-inverse-fair-value-gaps-ifvg-role-reversal-imbalances",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/inverse-fair-value-gaps-ifvg-role-reversal-imbalances/",
+  "title": "Inverse Fair Value Gaps: Role Reversal",
+  "contentHash": "a9b13ca47d5da33fe0a52e78b1aa463ba2f421d3f7eff55359b8a41d235dd931",
+  "learnedAt": "2026-12-25T07:36:27.171Z",
+  "rawTextLength": 25644,
+  "headings": [
+    "Inverse Fair Value Gaps: Role Reversal",
+    "Key Takeaways",
+    "1. What Is an Inverse Fair Value Gap (IFVG)?",
+    "2. Bullish IFVG vs. Bearish IFVG Side by Side",
+    "3. Confirming an IFVG: Wick Probe vs. Close-Through vs. Full Body",
+    "4. The 4-Stage IFVG Lifecycle: Formation, Breach, Retest, Response",
+    "5. Context & Multi-Timeframe Confluence: Liquidity Sweep, MSS, Killzones",
+    "6. Worked Bearish Example: Entry Variants, Stop Loss vs. Invalidation",
+    "7. Failure Branches, No-Retest Cases & Fair Strategy Evaluation",
+    "8. Connecting IFVGs to FVGs, Order Blocks & Breaker Blocks",
+    "9. Pre-Trade 6-Gate IFVG Audit & Frequently Asked Questions",
+    "What is an inverse fair value gap (IFVG) in trading?+",
+    "What is the difference between a bullish IFVG and a bearish IFVG?+",
+    "Does a wick through an FVG confirm an inverse fair value gap?+",
+    "What is the difference between a close-through and a full-body-outside IFVG?+",
+    "Where should I enter an IFVG trade: near edge, CE midpoint, or rejection close?+",
+    "Where do you place a stop loss on an IFVG setup, and how does it differ from invalidation?+",
+    "Why do random IFVGs in sideways consolidation fail so often?+",
+    "Should you trade an IFVG if price never comes back to retest the zone?+",
+    "How is an IFVG different from a Breaker Block or Order Block?+",
+    "Can an IFVG be combined with liquidity sweeps, MSS, and Killzones?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Inverse Fair Value Gaps",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ifvg-definition",
+      "term": "Inverse Fair Value Gap (IFVG)",
+      "summary": "An inverse fair value gap (IFVG) is a completed three-candle Fair Value Gap (FVG) whose original support or resistance expectation fails under a defined breach rule-typically a completed candle close beyond its far boundary-causing traders to study the same fixed price interval from the opposite side as potential resistance (bearish IFVG) or support (bullish IFVG).",
+      "rules": [
+        "Completed FVG + qualifying breach beyond the far edge"
+      ],
+      "prerequisites": [
+        "Completed 3-candle formation only"
+      ],
+      "citations": [
+        {
+          "url": "/learn/inverse-fair-value-gaps-ifvg-role-reversal-imbalances/",
+          "heading": "1. What Is an Inverse Fair Value Gap (IFVG)?",
+          "quote": "An inverse fair value gap (IFVG) is a completed three-candle Fair Value Gap (FVG) whose original support or resistance expectation fails under a defined breach rule-typically a completed candle close beyond its far boundary-causing traders to study the same fixed price interval from the opposite side as potential resistance (bearish IFVG) or support (bullish IFVG).",
+          "capturedAt": "2026-12-25T07:36:27.171Z"
+        }
+      ]
+    },
+    {
+      "id": "bearish-ifvg",
+      "term": "Bearish IFVG",
+      "summary": "A bearish inversion begins with a bullish FVG where a qualifying break below its lower boundary occurs, leading to a possible rally into the saved zone from below to act as a resistance or supply candidate.",
+      "rules": [
+        "Completed candle close below lower edge (< 100, e.g., 99)"
+      ],
+      "prerequisites": [
+        "Bullish FVG (example: 100-104, CE 102)"
+      ],
+      "citations": [
+        {
+          "url": "/learn/inverse-fair-value-gaps-ifvg-role-reversal-imbalances/",
+          "heading": "2. Bullish IFVG vs. Bearish IFVG Side by Side",
+          "quote": "A bearish inversion begins with a bullish FVG. The sequence is: original bullish gap, qualifying break below its lower boundary, then a possible rally into the saved zone from below.",
+          "capturedAt": "2026-12-25T07:36:27.171Z"
+        }
+      ]
+    },
+    {
+      "id": "bullish-ifvg",
+      "term": "Bullish IFVG",
+      "summary": "A bullish inversion begins with a bearish FVG where a completed close above its upper edge occurs, leading to a potential pullback from above into the saved interval to act as support or demand.",
+      "rules": [
+        "Completed candle close above upper edge (> 110, e.g., 111)"
+      ],
+      "prerequisites": [
+        "Bearish FVG (example: 106-110, CE 108)"
+      ],
+      "citations": [
+        {
+          "url": "/learn/inverse-fair-value-gaps-ifvg-role-reversal-imbalances/",
+          "heading": "2. Bullish IFVG vs. Bearish IFVG Side by Side",
+          "quote": "A bullish inversion is the mirror image. Start with a bearish FVG at 106-110. A completed close at 111 is above its upper edge. If price later falls to 108, it is revisiting the saved interval from above.",
+          "capturedAt": "2026-12-25T07:36:27.171Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-ifvg-figure-hero",
+      "route": "/learn/inverse-fair-value-gaps-ifvg-role-reversal-imbalances/",
+      "type": "svg",
+      "selector": "figure[data-ifvg-figure=\"hero\"]",
+      "caption": "The saved 100–104 coordinates never shift. After a completed candle closes at 99 (below 100), a subsequent rally to 101 tests the same box from underneath as potential resistance.",
+      "domHash": "e7ea2c3abed4281d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The chart illustrates the fixed role-reversal geometry of a 100-104 price box across three sequential stages: a formed bullish FVG, a completed close-through breach at 99, and a subsequent retest at 101 acting as potential resistance from underneath.",
+        "keyElements": [
+          "Fixed 100-104 coordinates with 102.00 Consequent Encroachment midpoint",
+          "Stage 1: Bullish FVG (100-104)",
+          "Stage 2: Close-through at 99 below the lower edge",
+          "Stage 3: Bearish IFVG retest at 101 testing the box from underneath"
+        ],
+        "commonMistakes": [
+          "Assuming the saved coordinates shift after a breach",
+          "Treating a wick touch without a completed candle close as a valid inversion",
+          "Confusing a simple close-below condition with a full-body-outside requirement"
+        ],
+        "verifiedAt": "2026-12-25T08:31:26.596Z"
+      }
+    },
+    {
+      "elementId": "data-ifvg-figure-flip",
+      "route": "/learn/inverse-fair-value-gaps-ifvg-role-reversal-imbalances/",
+      "type": "svg",
+      "selector": "figure[data-ifvg-figure=\"flip\"]",
+      "caption": "The directional label always tracks the new proposed side: a breached bullish gap creates a Bearish IFVG (left), while a breached bearish gap creates a Bullish IFVG (right).",
+      "domHash": "896f14e1f30712a1",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The figure illustrates the side-by-side mirror symmetry of Inverse Fair Value Gaps (IFVGs), demonstrating how a breached bullish gap creates a Bearish IFVG and a breached bearish gap creates a Bullish IFVG.",
+        "keyElements": [
+          "Mirror Symmetry: Bearish IFVG vs. Bullish IFVG side-by-side comparison",
+          "Bearish Inversion diagram (left): Originates from a Bullish FVG (100-104), undergoes a Close 99 breach below the lower edge, and is followed by a Retest at 101",
+          "Bullish Inversion diagram (right): Originates from a Bearish FVG (106-110), undergoes a Close 111 breach above the upper edge, and is followed by a Retest at 108",
+          "Interactive toggle controls at the top right for viewing Side by Side, Bearish IFVG, or Bullish IFVG"
+        ],
+        "commonMistakes": [
+          "Predicting an inversion before any breach happens",
+          "Treating any mid-candle wick touch as a confirmed inversion without a qualifying close",
+          "Forgetting that the directional label tracks the new proposed side rather than the color of the original gap"
+        ],
+        "verifiedAt": "2026-12-25T08:31:29.070Z"
+      }
+    },
+    {
+      "elementId": "data-ifvg-figure-confirm",
+      "route": "/learn/inverse-fair-value-gaps-ifvg-role-reversal-imbalances/",
+      "type": "svg",
+      "selector": "figure[data-ifvg-figure=\"confirm\"]",
+      "caption": "Distinguish a wick probe (Close 102 inside the gap) from a close-through bar (Open 102, Close 99) and a stricter full-body-outside bar (Open 99.5, Close 98).",
+      "domHash": "3db071789171c9fb",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays three distinct breach confirmation rules on a 100-104 bullish FVG: a wick-only probe where the close remains inside the gap, a standard close-through bar with a close below the lower boundary, and a strict full-body-outside bar where both open and close are completely outside the gap interval.",
+        "keyElements": [
+          "Wick-Only Probe (Low 99, Close 102) labeled as Not Confirmed because the close stays inside",
+          "Close-Through Standard (Open 102, Close 99) labeled as Confirmed since close is below 100",
+          "Full-Body-Outside Strict Filter (Open 99.5, Close 98) labeled as Confirmed",
+          "Fixed 100-104 bullish FVG box shown across all three sub-diagrams"
+        ],
+        "commonMistakes": [
+          "Treating any mid-candle wick touch as a confirmed inversion",
+          "Using wick-based and close-based variants interchangeably",
+          "Failing to distinguish between a simple close-through condition and a stricter full-body-outside condition"
+        ],
+        "verifiedAt": "2026-12-25T08:31:35.213Z"
+      }
+    },
+    {
+      "elementId": "data-ifvg-figure-sequence",
+      "route": "/learn/inverse-fair-value-gaps-ifvg-role-reversal-imbalances/",
+      "type": "svg",
+      "selector": "figure[data-ifvg-figure=\"sequence\"]",
+      "domHash": "192db94bbbd9c7ec",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Stage 1 view of the 4-Stage IFVG Lifecycle Simulator, displaying a completed bullish FVG with fixed coordinates from 100 to 104 and a 50% Consequent Encroachment at 102, with future candles hidden.",
+        "keyElements": [
+          "Stage 1 active button",
+          "Bullish FVG zone between 100 and 104",
+          "50% Consequent Encroachment (CE) line at 102",
+          "Three-candle formation preview",
+          "Hidden future candles area",
+          "Stage description card for saving completed bullish FVG",
+          "Rule and journaling discipline summary box"
+        ],
+        "commonMistakes": [
+          "Predicting an inversion before any breach happens",
+          "Treating the zone as an inverse fair value gap before qualification"
+        ],
+        "verifiedAt": "2026-12-25T08:31:37.362Z"
+      }
+    },
+    {
+      "elementId": "data-ifvg-figure-scene",
+      "route": "/learn/inverse-fair-value-gaps-ifvg-role-reversal-imbalances/",
+      "type": "canvas",
+      "selector": "figure[data-ifvg-figure=\"scene\"]",
+      "caption": "Translucent slab: fixed 3-candle FVG coordinates with 50% CE midpoint line. Switch modes to compare a Bearish IFVG rejection, Bullish IFVG bounce, and a Failed Retest closing back across the far boundary.",
+      "domHash": "bc5cea11e57284d7",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The images show the 3D Motion Study interactive scene from the inverse fair value gap education page, displaying a translucent slab representing fixed 3-candle FVG coordinates with an orange 50% Consequent Encroachment (CE) midpoint line, interactive mode buttons, and candle objects interacting with the slab.",
+        "keyElements": [
+          "Translucent slab with fixed 3-candle FVG coordinates",
+          "Orange 50% CE midpoint line",
+          "Interactive mode buttons including Bearish IFVG, Bullish IFVG, and Failed Retest",
+          "Playback controls such as Pause, Play, Step, and Reset",
+          "Candle objects representing price action crossing and retesting the slab"
+        ],
+        "commonMistakes": [
+          "Predicting an inversion before any qualifying breach happens",
+          "Treating any mid-candle wick touch as a confirmed inversion",
+          "Switching from edge-limit to close-entry retroactively"
+        ],
+        "verifiedAt": "2026-12-25T08:31:41.778Z"
+      }
+    },
+    {
+      "elementId": "data-ifvg-figure-context",
+      "route": "/learn/inverse-fair-value-gaps-ifvg-role-reversal-imbalances/",
+      "type": "svg",
+      "selector": "figure[data-ifvg-figure=\"context\"]",
+      "domHash": "d3c6a278d2e350fd",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a context filter comparing a high-confluence IFVG sequence with a low-context range whipsaw. The left side (High-Context IFVG Sequence) outlines steps involving a prior BSL high sweep, MSS + breach, and a killzone retest. The right side (Low-Context Range Whipsaw) shows repeated crossings inside tight chop, instructing to skip or log expiry.",
+        "keyElements": [
+          "High-Context IFVG Sequence panel with green border",
+          "Prior BSL High dashed line and price peak",
+          "Orange horizontal zone representing the interval",
+          "Low-Context Range Whipsaw panel with red border showing repeated tight crossings"
+        ],
+        "commonMistakes": [
+          "Treating repeated crossings inside tight chop as a valid IFVG setup",
+          "Failing to filter out low-context range whipsaws"
+        ],
+        "verifiedAt": "2026-12-25T08:31:45.302Z"
+      }
+    },
+    {
+      "elementId": "data-ifvg-figure-calculator",
+      "route": "/learn/inverse-fair-value-gaps-ifvg-role-reversal-imbalances/",
+      "type": "svg",
+      "selector": "figure[data-ifvg-figure=\"calculator\"]",
+      "caption": "Hypothetical paper math only. Changing from a limit entry inside the box to a post-rejection close entry changes initial risk distance and requires recalculating R.",
+      "domHash": "d53fc34684873598",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An interactive calculator interface for assessing IFVG risk, R-multiples, and invalidation parameters using hypothetical paper math.",
+        "keyElements": [
+          "Interactive IFVG Risk, R-Multiple & Invalidation Calculator title",
+          "Bearish Preset (100-104) and Bullish Preset (106-110) selector buttons",
+          "Input fields for Saved Gap Low (100), Saved Gap High (104), Breach Bar Open (102), and Breach Bar Close (99)",
+          "Entry Assumption dropdown set to Custom / Close Entry, with Custom Entry Price (101), Protective Stop Price (105), and Target Price (93)",
+          "Calculated summary boxes showing Fixed Box / CE (50%) at 100-104 / 102, Breach Qualification as Close-Through (Confirmed), Entry / Risk / Reward as 101 / 4 / 8, Planned R at 2R, and Pattern Invalidation Close at > 104",
+          "Caption indicating hypothetical paper math only and noting that changing from a limit entry to a post-rejection close entry alters initial risk distance and requires recalculating R"
+        ],
+        "commonMistakes": [
+          "Switching from a limit entry to a close entry retroactively without recalculating initial risk distance and R"
+        ],
+        "verifiedAt": "2026-12-25T08:31:50.940Z"
+      }
+    },
+    {
+      "elementId": "data-ifvg-figure-checklist",
+      "route": "/learn/inverse-fair-value-gaps-ifvg-role-reversal-imbalances/",
+      "type": "svg",
+      "selector": "figure[data-ifvg-figure=\"checklist\"]",
+      "domHash": "32757fb72c7dbcb1",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a 3 Failure Branches & 6-Gate IFVG Audit Checklist used for verifying inverse fair value gap trades, featuring distinct failure conditions like no retests, intrabar stops vs. close rules, and repeated flip whipsaws, alongside a 6-gate pre-trade verification checklist.",
+        "keyElements": [
+          "3 Failure Branches (No Retest, Intrabar Stop vs. Close Rule, Repeated Flip Whipsaw)",
+          "Pre-Trade 6-Gate Verification checklist with actionable steps",
+          "Verification of original 3-candle FVG outer-wick boundaries",
+          "Confirmation of completed candle close beyond the far edge",
+          "Check higher-timeframe bias and liquidity sweeps",
+          "Declaration of entry type upfront",
+          "Placement of protective stops and logging sample results honestly"
+        ],
+        "commonMistakes": [
+          "Inventing a 99 entry afterward during a straight run with no retest",
+          "Losing trades due to intrabar tags even when the closing-rule thesis stays intact",
+          "Treating repeated close whipsaws across boundaries as valid signals instead of expiring the zone"
+        ],
+        "verifiedAt": "2026-12-25T08:32:01.051Z"
+      }
+    }
+  ]
+}

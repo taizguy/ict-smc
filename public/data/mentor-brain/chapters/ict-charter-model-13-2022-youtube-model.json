@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-69-ict-charter-model-13-2022-youtube-model",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/ict-charter-model-13-2022-youtube-model/",
+  "title": "ICT 2022 Model: A Time-Based Entry Framework",
+  "contentHash": "e66af78dcd8ac5e9d82786dcc9de1eb61f503fee54391d998fab9f062f2bc588",
+  "learnedAt": "2026-12-25T07:47:34.326Z",
+  "rawTextLength": 32216,
+  "headings": [
+    "ICT 2022 Model: A Time-Based Entry Framework",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. Why Impulsive Traders Get Trapped - A Stick-Figure Story",
+    "2. Plain-Language Definition: What Is the ICT 2022 Model?",
+    "3. Essential Prerequisites Before Studying the 2022 Sequence",
+    "4. The Chronological 5-Step Blueprint & Failure Branch",
+    "5. Step 1: Higher-Timeframe Narrative & Draw on Liquidity (ERL vs. IRL)",
+    "6. Step 2: Time Is Supreme - NY Local Clock, Midnight Open & Killzones",
+    "7. Step 3: Liquidity Sweeps, 3 Drives & ES/NQ SMT Divergence",
+    "8. Step 4: Displacement, CISD vs. MSS & Confirmation Rules",
+    "9. Step 5: Fair Value Gap (FVG), Consequent Encroachment & OTE Confluence",
+    "10. First vs. Second FVG & Order Block Overlap (OB, Breaker & IFVG)",
+    "11. Midnight Open, Power of Three (AMD) & the 8:30 / 9:30 Judas Swing",
+    "12. Worked Bullish & Bearish Examples (NQ Futures & EUR/USD Forex)",
+    "13. Execution Variants, Stop Placement, Partial Exits & Expiry",
+    "14. Multi-Timeframe Hierarchy Matrix (15m -> 5m -> 1m & Beyond)",
+    "15. Model Comparison: ICT 2022 vs. Silver Bullet vs. MMXM vs. Unicorn vs. OTE",
+    "16. Common Mistakes That Break the 2022 Model (Stick-Figure Gallery)",
+    "17. When the 2022 Model Fails: Invalidations, News Shocks & No-Trade Days",
+    "18. Replay Integrity, Backtest Discipline & Evidence Boundaries",
+    "19. Interactive Pre-Execution Qualification Checklist",
+    "20. Complete Glossary of ICT 2022 Model Terms (20 Terms)",
+    "21. Frequently Asked Questions (People Also Ask)",
+    "What is the ICT 2022 Model in simple terms?+",
+    "What are the best timeframes for the ICT 2022 Model?+",
+    "What time window should I trade the ICT 2022 Model?+",
+    "Where should the stop loss go in the ICT 2022 Model?+",
+    "What is the difference between the ICT 2022 Model and the Silver Bullet?+",
+    "Should you enter at the edge or the 50% midpoint (CE) of the FVG?+",
+    "What happens if price sweeps liquidity and breaks structure without leaving an FVG?+",
+    "How do Midnight Open and OTE combine with the 2022 Model?+",
+    "Can you trade the ICT 2022 Model against the Daily Bias?+",
+    "What are the most common mistakes beginners make with the 2022 Model?+",
+    "22. Technical Market References & Practice Lab",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ict-2022-model",
+      "term": "ICT 2022 Model",
+      "summary": "The ICT 2022 Model is a strict, chronological time-and-price framework designed for repeatable intraday observation. Inside an active New York-local Killzone, a trader aligns with a higher-timeframe Draw on Liquidity, waits for price to sweep a visible pool of resting stops, confirms energetic displacement with a Market Structure Shift (MSS), and enters on a retracement into the trailing Fair Value Gap (often inside the 62%-79% OTE zone).",
+      "rules": [
+        "Chronology is non-negotiable: Higher-Timeframe Draw -> New York Time Window -> Liquidity Sweep -> Displacement MSS -> Fair Value Gap return.",
+        "Time filters noise before patterns appear: always evaluate windows using America/New_York local time (with daylight saving) rather than a frozen UTC offset."
+      ],
+      "prerequisites": [
+        "Candlestick OHLC anatomy",
+        "Confirmed Swing Highs and Swing Lows",
+        "Buy-Side Liquidity (BSL) and Sell-Side Liquidity (SSL)",
+        "Fair Value Gaps (FVG / BISI / SIBI)",
+        "Product Contract Specs & Broker Feeds"
+      ],
+      "citations": [
+        {
+          "url": "/learn/ict-charter-model-13-2022-youtube-model/",
+          "heading": "Quick Answer",
+          "quote": "The ICT 2022 Model is a strict, chronological time-and-price framework designed for repeatable intraday observation.",
+          "capturedAt": "2026-12-25T07:47:34.326Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-model-2022-figure-model2022-comic-intro",
+      "route": "/learn/ict-charter-model-13-2022-youtube-model/",
+      "type": "svg",
+      "selector": "figure[data-model-2022-figure=\"model2022-comic-intro\"]",
+      "caption": "Stage 1: At 09:30 AM NY Open, price consolidates inside a tight morning box while the Planner marks resting SSL below.",
+      "domHash": "1fef94bd0b500d28",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Stage 1: At 09:30 AM NY Open, price consolidates inside a tight morning box while the Planner marks resting SSL below. on \"ICT 2022 Model: A Time-Based Entry Framework\". Stage 1: At 09:30 AM NY Open, price consolidates inside a tight morning box while the Planner marks resting SSL below.",
+        "keyElements": [
+          "Morning Range (09:30)",
+          "Sell-Side Liquidity (SSL)",
+          "BSL Objective",
+          "Chaser: Watching every bar!",
+          "Planner: Awaiting 09:30 sweep"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:33:40.211Z"
+      }
+    },
+    {
+      "elementId": "data-model-2022-figure-animated-2022-lifecycle",
+      "route": "/learn/ict-charter-model-13-2022-youtube-model/",
+      "type": "interactive",
+      "selector": "figure[data-model-2022-figure=\"animated-2022-lifecycle\"]",
+      "caption": "Active Step: 4. Calm Retracement fills limit entry inside FVG / 21,022 CE",
+      "domHash": "b0be66404805670b",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Active Step: 4. Calm Retracement fills limit entry inside FVG / 21,022 CE on \"ICT 2022 Model: A Time-Based Entry Framework\". Active Step: 4. Calm Retracement fills limit entry inside FVG / 21,022 CE Includes interactive step/playback controls.",
+        "keyElements": [
+          "Target BSL 21,085",
+          "MSS Level 21,020",
+          "Prior SSL 21,000",
+          "Sweep 20,986",
+          "FVG 21,012–21,032 (50% CE)",
+          "09:20",
+          "09:25",
+          "09:30"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T15:35:15.768Z"
+      }
+    },
+    {
+      "elementId": "data-model-2022-figure-killzone-clock-timeline",
+      "route": "/learn/ict-charter-model-13-2022-youtube-model/",
+      "type": "svg",
+      "selector": "figure[data-model-2022-figure=\"killzone-clock-timeline\"]",
+      "caption": "2022 Model Role: Core index volatility window: 09:30 frequently sweeps 08:30 or London extremes before 5m/1m MSS.",
+      "domHash": "c1d0d6b60474985c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "2022 Model Role: Core index volatility window: 09:30 frequently sweeps 08:30 or London extremes before 5m/1m MSS. on \"ICT 2022 Model: A Time-Based Entry Framework\". 2022 Model Role: Core index volatility window: 09:30 frequently sweeps 08:30 or London extremes before 5m/1m MSS.",
+        "keyElements": [
+          "00:00",
+          "03:30",
+          "07:00",
+          "09:30",
+          "12:00",
+          "14:30",
+          "17:00",
+          "Lunch Chop"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:36:50.624Z"
+      }
+    },
+    {
+      "elementId": "data-model-2022-figure-displacement-mss-inspector",
+      "route": "/learn/ict-charter-model-13-2022-youtube-model/",
+      "type": "svg",
+      "selector": "figure[data-model-2022-figure=\"displacement-mss-inspector\"]",
+      "domHash": "c27a34ea83358543",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-model-2022-figure-displacement-mss-inspector on \"ICT 2022 Model: A Time-Based Entry Framework\".",
+        "keyElements": [
+          "SVG element (figure[data-model-2022-figure=\"displacement-mss-inspector\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:38:24.976Z"
+      }
+    },
+    {
+      "elementId": "data-model-2022-figure-fvg-ote-confluence-sandbox",
+      "route": "/learn/ict-charter-model-13-2022-youtube-model/",
+      "type": "svg",
+      "selector": "figure[data-model-2022-figure=\"fvg-ote-confluence-sandbox\"]",
+      "domHash": "9a1a92f2d3e46043",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-model-2022-figure-fvg-ote-confluence-sandbox on \"ICT 2022 Model: A Time-Based Entry Framework\".",
+        "keyElements": [
+          "Target BSL: 21,085",
+          "Impulse High: 21,060",
+          "OTE 62%–79% Band (70.5% = 21,007.8)",
+          "FVG 21,012–21,032 (50% CE = 21,022)",
+          "Stop Beyond Sweep: 20,984",
+          "21022.0 (50%)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:40:00.231Z"
+      }
+    },
+    {
+      "elementId": "data-model-2022-figure-midnight-open-po3-lab",
+      "route": "/learn/ict-charter-model-13-2022-youtube-model/",
+      "type": "svg",
+      "selector": "figure[data-model-2022-figure=\"midnight-open-po3-lab\"]",
+      "domHash": "f48e07a89156b4bc",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-model-2022-figure-midnight-open-po3-lab on \"ICT 2022 Model: A Time-Based Entry Framework\".",
+        "keyElements": [
+          "Above Midnight Open (Intraday Premium)",
+          "Below Midnight Open (Ideal Long Discount)",
+          "00:00 NY Midnight Open",
+          "Asian Accumulation",
+          "Judas Swing Sweeps Low (08:30 / 09:30)",
+          "2022 FVG Entry",
+          "Distribution Toward PDH"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:41:35.999Z"
+      }
+    },
+    {
+      "elementId": "data-model-2022-figure-mtf-2022-matrix",
+      "route": "/learn/ict-charter-model-13-2022-youtube-model/",
+      "type": "svg",
+      "selector": "figure[data-model-2022-figure=\"mtf-2022-matrix\"]",
+      "caption": "Session Guidance: Standard intraday pairing applied across NQ, ES, and major FX session examples.",
+      "domHash": "6307c9c885d0d53b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Session Guidance: Standard intraday pairing applied across NQ, ES, and major FX session examples. on \"ICT 2022 Model: A Time-Based Entry Framework\". Session Guidance: Standard intraday pairing applied across NQ, ES, and major FX session examples.",
+        "keyElements": [
+          "SVG element (figure[data-model-2022-figure=\"mtf-2022-matrix\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:43:11.734Z"
+      }
+    },
+    {
+      "elementId": "data-model-2022-figure-mistakes-stick-comic",
+      "route": "/learn/ict-charter-model-13-2022-youtube-model/",
+      "type": "svg",
+      "selector": "figure[data-model-2022-figure=\"mistakes-stick-comic\"]",
+      "domHash": "f1339088fc8d5d2f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-model-2022-figure-mistakes-stick-comic on \"ICT 2022 Model: A Time-Based Entry Framework\".",
+        "keyElements": [
+          "Entering pretty 1m FVGs during 12:30 PM lunch chop",
+          "Fix: Only trigger 2022 entries inside active NY Killzones."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:44:47.289Z"
+      }
+    }
+  ]
+}

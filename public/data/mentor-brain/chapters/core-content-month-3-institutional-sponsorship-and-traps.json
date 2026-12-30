@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-53-core-content-month-3-institutional-sponsorship-and-traps",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/core-content-month-3-institutional-sponsorship-and-traps/",
+  "title": "Timeframe Selection: Higher-Timeframe Context",
+  "contentHash": "0474faaf98677097c56aa8332dfd57655643c036e49d401db4ccd30ededc31bc",
+  "learnedAt": "2026-12-25T07:43:22.764Z",
+  "rawTextLength": 13114,
+  "headings": [
+    "Timeframe Selection: Higher-Timeframe Context",
+    "Key Takeaways",
+    "1. Why Timeframe Selection & Alignment Prevent Scale Confusion",
+    "2. Top-Down Timeframe Selection: The Interbank Hierarchy",
+    "3. Institutional Sponsorship: Interpretation and Evidence",
+    "4. The Trendline Phantom: Engineering Retail Liquidity",
+    "5. Classical Retail Traps: Head & Shoulders & Double Tops",
+    "6. 3D Timeframe Lenses & Interactive Trap Risk Evaluator",
+    "7. Anti-Timeframe-Hopping Checklist & FAQs",
+    "What are the best ICT timeframe pairings for day trading vs. scalping?+",
+    "What does 'institutional sponsorship' mean in ICT?+",
+    "How do you avoid lower-timeframe traps in ICT trading?+",
+    "What is a Trendline Phantom?+",
+    "Why shouldn't I drop from a 4H chart to a 1m chart to justify a trade?+",
+    "Do choppy candles prove institutions are not involved?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Timeframe Selection",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "timeframe-selection-and-alignment",
+      "term": "Timeframe Selection and Alignment",
+      "summary": "ICT timeframe selection pairs one higher timeframe for macro context, dealing ranges, and invalidation boundaries with a narrower intermediate and execution timeframe stepping down typically 4x-24x in scale.",
+      "rules": [
+        "Select one 3-chart stack matched to your holding period and never widen a lower-timeframe stop to a higher-timeframe level mid-trade."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-3-institutional-sponsorship-and-traps/",
+          "quote": "ICT timeframe selection pairs one higher timeframe (for macro context, dealing ranges, and invalidation boundaries) with a narrower intermediate and execution timeframe (typically stepping down 4x-24x in scale).",
+          "capturedAt": "2026-12-25T07:43:22.764Z"
+        }
+      ]
+    },
+    {
+      "id": "institutional-sponsorship",
+      "term": "Institutional Sponsorship",
+      "summary": "Institutional sponsorship is an interpretation based on measurable criteria like body size, Fair Value Gaps, or fast breaks, rather than an identity visible in candle geometry.",
+      "rules": [
+        "Define displacement numerically against a prior candle sample instead of projecting unverified participant narratives onto individual bars."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-3-institutional-sponsorship-and-traps/",
+          "quote": "Institutional sponsorship is an interpretation, not an identity visible in candle geometry. A large body, an FVG or a fast break can be measured, but cannot by itself identify a bank, verify its inventory or establish its intended target.",
+          "capturedAt": "2026-12-25T07:43:22.764Z"
+        }
+      ]
+    },
+    {
+      "id": "trendline-phantom",
+      "term": "Trendline Phantom",
+      "summary": "A trendline connects selected pivots under a chosen rule where breaks can be measured, but the line does not reveal stop counts or prove algorithmic harvesting.",
+      "rules": [
+        "Select pivots and wick-vs.-close breach criteria before price hits the trendline, then track reversals, continuations, and failures evenly."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-3-institutional-sponsorship-and-traps/",
+          "quote": "A trendline connects selected pivots under a chosen rule. A break below it can be measured, but the line does not reveal the number of stops or prove that a centralized algorithm deliberately harvested them.",
+          "capturedAt": "2026-12-25T07:43:22.764Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-tfs-figure-hero",
+      "route": "/learn/core-content-month-3-institutional-sponsorship-and-traps/",
+      "type": "svg",
+      "selector": "figure[data-tfs-figure=\"hero\"]",
+      "caption": "Select one 3-chart stack matched to your holding period and never widen a lower-timeframe stop to a higher-timeframe level mid-trade.",
+      "domHash": "42966c049ffdb3e5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Select one 3-chart stack matched to your holding period and never widen a lower-timeframe stop to a higher-timeframe level mid-trade. on \"Timeframe Selection: Higher-Timeframe Context\". Select one 3-chart stack matched to your holding period and never widen a lower-timeframe stop to a higher-timeframe level mid-trade.",
+        "keyElements": [
+          "Swing / Position Stack",
+          "Weekly / Daily (Context) → 4H (Bridge) → 1H (Execution Trigger)",
+          "Intraday Day-Trade Stack",
+          "Daily / 4H (Context) → 1H (Bridge) → 15m / 5m (Execution Trigger)",
+          "Session Scalp Stack",
+          "4H / 1H (Context) → 15m (Bridge) → 5m / 1m (Kill Zone Trigger)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:33:08.451Z"
+      }
+    },
+    {
+      "elementId": "data-tfs-figure-sponsorship",
+      "route": "/learn/core-content-month-3-institutional-sponsorship-and-traps/",
+      "type": "svg",
+      "selector": "figure[data-tfs-figure=\"sponsorship\"]",
+      "caption": "Define displacement numerically against a prior candle sample instead of projecting unverified participant narratives onto individual bars.",
+      "domHash": "1482ed035988bad3",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Define displacement numerically against a prior candle sample instead of projecting unverified participant narratives onto individual bars. on \"Timeframe Selection: Higher-Timeframe Context\". Define displacement numerically against a prior candle sample instead of projecting unverified participant narratives onto individual bars.",
+        "keyElements": [
+          "Measured Displacement (≥1.8x Avg Body)",
+          "3-Bar FVG",
+          "Geometry is measurable; bank identity is NOT visible.",
+          "Overlapping Chop (<1.2x Avg Body)",
+          "Low expansion only—never proves institutions are absent."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:34:43.181Z"
+      }
+    },
+    {
+      "elementId": "data-tfs-figure-trendline-phantom",
+      "route": "/learn/core-content-month-3-institutional-sponsorship-and-traps/",
+      "type": "svg",
+      "selector": "figure[data-tfs-figure=\"trendline-phantom\"]",
+      "caption": "Select pivots and wick-vs.-close breach criteria before price hits the trendline, then track reversals, continuations, and failures evenly.",
+      "domHash": "6f46c3af6337740a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Select pivots and wick-vs.-close breach criteria before price hits the trendline, then track reversals, continuations, and failures evenly. on \"Timeframe Selection: Higher-Timeframe Context\". Select pivots and wick-vs.-close breach criteria before price hits the trendline, then track reversals, continuations, and failures evenly.",
+        "keyElements": [
+          "Pivot 1 (Logged)",
+          "Pivot 2 (Logged)",
+          "Wick Breach vs. Close Rule",
+          "Log All 3 Outcomes:",
+          "1. Reversal after breach",
+          "2. Clean continuation break",
+          "3. Dull chop / no follow-through",
+          "Never move pivots afterward"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:36:18.516Z"
+      }
+    },
+    {
+      "elementId": "data-tfs-figure-retail-trap",
+      "route": "/learn/core-content-month-3-institutional-sponsorship-and-traps/",
+      "type": "svg",
+      "selector": "figure[data-tfs-figure=\"retail-trap\"]",
+      "caption": "Invented ES study levels: checking the 4H chart before executing a 5m breakout prevents buying directly beneath an unmitigated higher-timeframe FVG.",
+      "domHash": "b37b02640b91ede8",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Invented ES study levels: checking the 4H chart before executing a 5m breakout prevents buying directly beneath an unmitigated higher-timeframe FVG. on \"Timeframe Selection: Higher-Timeframe Context\". Invented ES study levels: checking the 4H chart before executing a 5m breakout prevents buying directly beneath an unmitigated higher-timeframe FVG.",
+        "keyElements": [
+          "4H Bearish FVG Ceiling: 5,840.00 – 5,855.00",
+          "5m Retail Neckline (5,836.00)",
+          "5m Buyers Enter Below 4H Ceiling",
+          "HTF Resistance Rejects"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:37:54.578Z"
+      }
+    },
+    {
+      "elementId": "data-tfs-figure-scene",
+      "route": "/learn/core-content-month-3-institutional-sponsorship-and-traps/",
+      "type": "canvas",
+      "selector": "figure[data-tfs-figure=\"scene\"]",
+      "caption": "Synthetic 3D demonstration contrasting aligned HTF/LTF displacement against a 5m retail breakout trap crashing directly into an opposing 4H FVG ceiling.",
+      "domHash": "b272b5c4af22a118",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic 3D demonstration contrasting aligned HTF/LTF displacement against a 5m retail breakout trap crashing directly into an opposing 4H FVG ceiling. on \"Timeframe Selection: Higher-Timeframe Context\". Synthetic 3D demonstration contrasting aligned HTF/LTF displacement against a 5m retail breakout trap crashing directly into an opposing 4H FVG ceiling. Includes interactive step/playback controls.",
+        "keyElements": [
+          "CANVAS element (figure[data-tfs-figure=\"scene\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T11:39:30.927Z"
+      }
+    },
+    {
+      "elementId": "data-tfs-figure-sequence",
+      "route": "/learn/core-content-month-3-institutional-sponsorship-and-traps/",
+      "type": "svg",
+      "selector": "figure[data-tfs-figure=\"sequence\"]",
+      "caption": "Follow one consistent scale ladder instead of switching timeframes to justify a directional preference.",
+      "domHash": "02d762e154f99143",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Follow one consistent scale ladder instead of switching timeframes to justify a directional preference. on \"Timeframe Selection: Higher-Timeframe Context\". Follow one consistent scale ladder instead of switching timeframes to justify a directional preference.",
+        "keyElements": [
+          "SVG element (figure[data-tfs-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:41:05.849Z"
+      }
+    },
+    {
+      "elementId": "data-tfs-figure-calculator",
+      "route": "/learn/core-content-month-3-institutional-sponsorship-and-traps/",
+      "type": "svg",
+      "selector": "figure[data-tfs-figure=\"calculator\"]",
+      "caption": "Sample-relative displacement compares candle size against prior bars; it never verifies institutional order identities.",
+      "domHash": "ba47cea7812ceb60",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Sample-relative displacement compares candle size against prior bars; it never verifies institutional order identities. on \"Timeframe Selection: Higher-Timeframe Context\". Sample-relative displacement compares candle size against prior bars; it never verifies institutional order identities.",
+        "keyElements": [
+          "SVG element (figure[data-tfs-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:42:40.801Z"
+      }
+    },
+    {
+      "elementId": "data-tfs-figure-checklist",
+      "route": "/learn/core-content-month-3-institutional-sponsorship-and-traps/",
+      "type": "svg",
+      "selector": "figure[data-tfs-figure=\"checklist\"]",
+      "caption": "Consistent scale discipline keeps higher-timeframe context honest without turning into confirmation bias.",
+      "domHash": "d4165edb4798d92c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Consistent scale discipline keeps higher-timeframe context honest without turning into confirmation bias. on \"Timeframe Selection: Higher-Timeframe Context\". Consistent scale discipline keeps higher-timeframe context honest without turning into confirmation bias.",
+        "keyElements": [
+          "SVG element (figure[data-tfs-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:44:15.503Z"
+      }
+    }
+  ]
+}

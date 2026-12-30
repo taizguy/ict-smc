@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-35-rdrb-balanced-price-range-and-enigma-fvg",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/rdrb-balanced-price-range-and-enigma-fvg/",
+  "title": "Balanced Price Range (BPR), RDRB & Enigma FVG",
+  "contentHash": "fec12094431c585b824cc27ec2e05fddeaf428a8a344eda4d3b1f9f1cfa58d68",
+  "learnedAt": "2026-12-25T07:38:43.519Z",
+  "rawTextLength": 35963,
+  "headings": [
+    "Balanced Price Range (BPR), RDRB & Enigma FVG",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. The Beginner Story: Why Single-Gap Guessing Collides With Two-Sided Rebalancing",
+    "2. What Is a Balanced Price Range (BPR) in Plain English?",
+    "3. Exact BPR Overlap Anatomy & the 50% Equilibrium Formula",
+    "4. Bullish vs. Bearish BPR Polarity Rules",
+    "5. Interactive BPR Intersection & 50% Midpoint Verification",
+    "6. True BPR Overlap vs. Touch-Point Kiss vs. Sequential Rebalance",
+    "7. BPR vs. Inverse FVG (IFVG) vs. Order Block vs. Breaker Block",
+    "8. What Is RDRB (Redelivered Rebalanced)? Moving Beyond the First Touch",
+    "9. RDRB Touch-Counting Rules & Market Maker Curve Symmetry",
+    "10. Enigma FVG: Hidden Delivery, Volume Imbalances & Boundary Sensitivity",
+    "11. Enigma Projection Arithmetic & Guarding Against Hindsight Fitting",
+    "12. Range Qualification: Separating High-Conviction BPRs From Mid-Range Chop",
+    "13. PD Array Confluence Stack: BPR + OTE + Order Block + Breaker",
+    "14. Three Entry Triggers: Near-Edge Passive, 50% Midpoint Limit & LTF Confirmation",
+    "15. Stop Placement, Far-Edge Invalidation & Profit Target Ladders",
+    "16. Multi-Timeframe Nested BPR: Aligning Daily/4H With 15M/5M Execution",
+    "17. Session Timing, Killzones & High-Resistance Chop Filters",
+    "18. Instrument Calibration: NQ/ES Futures vs. EUR/USD vs. XAU/USD",
+    "19. Worked Bullish Blueprint: Synthetic NQ Futures BPR + RDRB Walk-Through",
+    "20. Worked Bearish Blueprint: Synthetic EUR/USD BPR Walk-Through & Mistakes Gallery",
+    "21. Six Common Balanced Price Range & RDRB Mistakes to Eliminate",
+    "22. Interactive Pre-Execution BPR & RDRB Qualification Checklist",
+    "23. Comprehensive BPR, RDRB & Enigma Glossary (24 Terms)",
+    "24. Preserved Source Boundaries, Anchor Verification & Institutional References",
+    "Sources & Institutional References",
+    "25. Frequently Asked Questions About Balanced Price Range (BPR), RDRB & Enigma",
+    "What is a Balanced Price Range (BPR) in simple terms?+",
+    "How do you draw and calculate the 50% BPR midpoint accurately?+",
+    "How do you know if a BPR is bullish or bearish?+",
+    "What is the difference between a BPR and an Inverse FVG (IFVG)?+",
+    "What does RDRB stand for and how does it differ from a standard BPR?+",
+    "Does RDRB guarantee lower drawdown or a higher win rate than a first touch?+",
+    "What is an Enigma FVG and how does it connect to volume imbalances?+",
+    "Where should a protective stop loss go on a Balanced Price Range trade?+",
+    "What completely invalidates a Balanced Price Range?+",
+    "Can two Fair Value Gaps that barely touch at one single tick form a BPR?+",
+    "Does a Balanced Price Range prove institutions cleared all resting orders?+",
+    "Which session windows and timeframes work best for studying BPR and RDRB?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "balanced-price-range",
+      "term": "Balanced Price Range (BPR)",
+      "summary": "A Balanced Price Range (BPR) is the overlapping price band formed when two opposing three-candle Fair Value Gaps intersect-bounded by max(FVG1_Low, FVG2_Low) and min(FVG1_High, FVG2_High)-with a 50% midpoint.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/rdrb-balanced-price-range-and-enigma-fvg/",
+          "heading": "Quick Answer",
+          "quote": "A Balanced Price Range (BPR) is the overlapping price band formed when two opposing three-candle Fair Value Gaps intersect-bounded by max(FVG1_Low, FVG2_Low) and min(FVG1_High, FVG2_High)-with a 50% midpoint.",
+          "capturedAt": "2026-12-25T07:38:43.519Z"
+        }
+      ]
+    },
+    {
+      "id": "rdrb",
+      "term": "RDRB (Redelivered Rebalanced)",
+      "summary": "RDRB describes a second revisit after an initial BPR reaction and separation, requiring explicit touch-counting and invalidation rules.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/rdrb-balanced-price-range-and-enigma-fvg/",
+          "heading": "Key Takeaways",
+          "quote": "RDRB describes a second revisit after an initial BPR reaction and separation, requiring explicit touch-counting and invalidation rules.",
+          "capturedAt": "2026-12-25T07:38:43.519Z"
+        }
+      ]
+    },
+    {
+      "id": "enigma-fvg",
+      "term": "Enigma FVG",
+      "summary": "Enigma conventions compare wick edges, body gaps, and 1.25 projections to measure imbalances when adjacent candle bodies, volume imbalances, or tight wick overlaps complicate standard three-candle boxes.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/rdrb-balanced-price-range-and-enigma-fvg/",
+          "heading": "Quick Answer",
+          "quote": "Enigma conventions compare wick edges, body gaps, and 1.25 projections.",
+          "capturedAt": "2026-12-25T07:38:43.519Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-rdrb-figure-rdrb-comic-intro",
+      "route": "/learn/rdrb-balanced-price-range-and-enigma-fvg/",
+      "type": "svg",
+      "selector": "figure[data-rdrb-figure=\"rdrb-comic-intro\"]",
+      "domHash": "e4bbb22ac8f03d81",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a comic-style illustration comparing two trader approaches during a market drop: an impatient single-gap seller who places a blind short versus a patient BPR planner who waits to measure both legs first.",
+        "keyElements": [
+          "Tab selection for different comic stages including Leg 1 SIBI Drop, Blind Short vs. Sweep, Overlapping BPR Core, and 50% BPR Hold",
+          "Left red panel illustrating Leg 1 Drop from 20,470 to 20,426 with a SIBI zone of 20,440-20,460, showing a trader figure entering a blind short at 20,450",
+          "Right teal panel illustrating a patient planner waiting after the SIBI forms, measuring both legs first with a calm two-sided plan and a fixed far-edge stop"
+        ],
+        "commonMistakes": [
+          "Placing a blind short immediately after a single Fair Value Gap forms without waiting for opposing price delivery",
+          "Ignoring sell-side liquidity sweeps and the second leg BISI counter-move"
+        ],
+        "verifiedAt": "2026-12-25T08:40:18.536Z"
+      }
+    },
+    {
+      "elementId": "data-rdrb-figure-rdrb-overlap-3d-cinema",
+      "route": "/learn/rdrb-balanced-price-range-and-enigma-fvg/",
+      "type": "canvas",
+      "selector": "figure[data-rdrb-figure=\"rdrb-overlap-3d-cinema\"]",
+      "domHash": "8382980e3472b2e9",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The provided images display the 3D Three.js BPR, RDRB & Invalidation Cinema interactive WebGL widget from the trading education page, illustrating the formation of a Bullish Balanced Price Range (BPR) on Nasdaq (NQ) futures with price coordinates between 20,440 and 20,454, a 50% midpoint at 20,447.00, and a far-edge invalidation stop at 20,440.",
+        "keyElements": [
+          "Bullish BPR (NQ) scenario showing Leg 1 SIBI (20,440-20,460) overlapped upward by Leg 2 BISI (20,432-20,454)",
+          "Bullish BPR Core (20,440-20,454) and 50% BPR equilibrium line marked at 20,447",
+          "Far-Edge Stop (20,440) serving as the invalidation line",
+          "Interactive animation control elements including Play, Step Forward, Reset, Speed options, and an Animation Progress slider"
+        ],
+        "commonMistakes": [
+          "Boxing the entire outer extreme of both displacement legs instead of measuring strictly the mathematical intersection shared by Leg 1 and Leg 2",
+          "Confusing a Balanced Price Range with an Inverse Fair Value Gap or standard single-gap price delivery",
+          "Failing to honor the directional bias of the most recent displacement leg"
+        ],
+        "verifiedAt": "2026-12-25T08:40:34.211Z"
+      }
+    },
+    {
+      "elementId": "data-rdrb-figure-rdrb-calculator-sandbox",
+      "route": "/learn/rdrb-balanced-price-range-and-enigma-fvg/",
+      "type": "svg",
+      "selector": "figure[data-rdrb-figure=\"rdrb-calculator-sandbox\"]",
+      "domHash": "e16284ce425b0b4d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Interactive BPR Overlap & 50% Equilibrium Calculator interface from the trading education page. It visually represents price geometry using sliders for FVG 1 and FVG 2 bounds, showing presets like Partial Bullish Overlap, Contained Nested Overlap, Touch-Point Kiss, and Non-Overlapping Void, along with calculated values for BPR span, midpoint, overlap percentages, and the invalidation edge.",
+        "keyElements": [
+          "Interactive BPR Overlap & 50% Equilibrium Calculator title and horizontal price geometry layout",
+          "Preset buttons: Partial Bullish Overlap, Contained Nested Overlap Preset, Touch-Point Kiss (Zero Span), Non-Overlapping Void",
+          "Slider controls for FVG 1 Low (20440), FVG 1 High (20460), FVG 2 Low (20432), and FVG 2 High (20454)",
+          "A chart visualization displaying FVG 1, FVG 2, and the resulting BPR overlap zone with its 50% midpoint line",
+          "Summary metrics panels showing BPR Span (20440 - 20454, 14 pts), 50% Midpoint (20447.00), Overlap % (70% / 63.6%), and Invalidation Edge (< 20440)"
+        ],
+        "commonMistakes": [
+          "Boxing the entire outer extreme of both displacement legs instead of strictly measuring the mathematical intersection",
+          "Treating non-overlapping gaps as artificial rectangles rather than separate PD arrays when BPR_Low equals or exceeds BPR_High",
+          "Confusing a Balanced Price Range with a standard single Fair Value Gap or an Inverse Fair Value Gap"
+        ],
+        "verifiedAt": "2026-12-25T08:40:36.903Z"
+      }
+    },
+    {
+      "elementId": "data-rdrb-figure-rdrb-vs-ifvg-comparison",
+      "route": "/learn/rdrb-balanced-price-range-and-enigma-fvg/",
+      "type": "svg",
+      "selector": "figure[data-rdrb-figure=\"rdrb-vs-ifvg-comparison\"]",
+      "domHash": "5e0e78924cb12df1",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a 3-structure visual comparison illustrating True BPR Overlap, Sequential Non-Overlap, and a Single Inverse FVG (IFVG).",
+        "keyElements": [
+          "True BPR Overlap: max(L1,L2) < min(H1,H2) where two opposing FVGs intersect and share an overlapping price slice.",
+          "Sequential Non-Overlap: max(L1,L2) > min(H1,H2) showing an empty gap separation with zero shared BPR slice.",
+          "Single Inverse FVG (IFVG): A slow close across a single FVG with only one gap and no opposing FVG."
+        ],
+        "commonMistakes": [
+          "Treating sequential non-overlapping gaps as an active BPR slice.",
+          "Confusing a single Inverse FVG that lacks a second opposing FVG with a true Balanced Price Range."
+        ],
+        "verifiedAt": "2026-12-25T08:40:44.563Z"
+      }
+    },
+    {
+      "elementId": "data-rdrb-figure-rdrb-rdrb-timeline",
+      "route": "/learn/rdrb-balanced-price-range-and-enigma-fvg/",
+      "type": "svg",
+      "selector": "figure[data-rdrb-figure=\"rdrb-rdrb-timeline\"]",
+      "domHash": "fb551a0bcfa4eb4b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image illustrates the RDRB Multi-Visit Redelivery Explorer diagram detailing the stages of price action relative to a balanced price range band, highlighting the progression from Visit 0 formation through Visit 1 initial reaction to Visit 2 RDRB redelivery following interim swing clearance.",
+        "keyElements": [
+          "Valid RDRB (Swing Separation) tab selected",
+          "False Count (Continuous Hover) and Failed First/Second Test selector options",
+          "BPR Band with Near Edge at 20,454 and 50% at 20,447",
+          "Far Edge Invalidation level set at 20,440",
+          "Visit 0 representing BPR formation",
+          "Visit 1 Initial Reaction marked with a point",
+          "Interim Swing Cleared peak point",
+          "Visit 2 (RDRB Redelivery) retest point inside the BPR band"
+        ],
+        "commonMistakes": [
+          "Counting continuous hover as a valid second or third touch",
+          "Failing to establish strict swing separation between visits",
+          "Misidentifying the far edge invalidation boundary"
+        ],
+        "verifiedAt": "2026-12-25T08:40:47.275Z"
+      }
+    },
+    {
+      "elementId": "data-rdrb-figure-rdrb-enigma-dissection",
+      "route": "/learn/rdrb-balanced-price-range-and-enigma-fvg/",
+      "type": "svg",
+      "selector": "figure[data-rdrb-figure=\"rdrb-enigma-dissection\"]",
+      "domHash": "af597fc29e820d67",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays an Enigma Anchor and Boundary Sensitivity Lab comparing Wick vs. Body-Gap configurations, highlighting a Wick Anchor from 100.00 to 108.00 with an FVG zone between 104.00 and 108.00, a selected endpoint of 108.00, and a 1.25x projection target at 110.0000.",
+        "keyElements": [
+          "Wick Anchor (100.00 -> 108.00) button and active state",
+          "Body-Adjusted Anchor (100.00 -> 107.75) toggle",
+          "FVG 104.00-108.00 shaded box with candlesticks",
+          "Origin Open line at 100.00",
+          "Selected Endpoint line at 108.00",
+          "1.25x Projection Target line at 110.0000"
+        ],
+        "commonMistakes": [
+          "Confusing wick edges with body-adjusted anchors",
+          "Failing to keep measurement rules frozen before testing",
+          "Miscalculating the 1.25x range projection target"
+        ],
+        "verifiedAt": "2026-12-25T08:40:51.304Z"
+      }
+    },
+    {
+      "elementId": "data-rdrb-figure-rdrb-confluence-lab",
+      "route": "/learn/rdrb-balanced-price-range-and-enigma-fvg/",
+      "type": "svg",
+      "selector": "figure[data-rdrb-figure=\"rdrb-confluence-lab\"]",
+      "domHash": "de2a6bf4d141ac97",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a BPR Qualification and PD Confluence Evaluator 5-Gate Filter Matrix showing five checked criteria: True FVG1/FVG2 Overlap, Preceding BSL/SSL Liquidity Sweep Origin, Energetic Counter-Displacement + MSS Close, Inside Discount or Premium PD Context, and Active London/NY Killzone. All five gates pass with a score of 5/5, confirming a qualified BPR confluence.",
+        "keyElements": [
+          "Gate 1: PASS - Overlap (True FVG1 / FVG2 Overlap)",
+          "Gate 2: PASS - Sweep (Preceding BSL/SSL Liquidity Sweep Origin)",
+          "Gate 3: PASS - MSS (Energetic Counter-Displacement + MSS Close)",
+          "Gate 4: PASS - PD (Inside Discount or Premium PD Context)",
+          "Gate 5: PASS - Session (Active London / NY Killzone)",
+          "Score 5/5 - Qualified BPR Confluence banner"
+        ],
+        "commonMistakes": [
+          "Assuming a BPR exists without verifying true opposing FVG overlap",
+          "Failing to check preceding liquidity sweep or active session time windows"
+        ],
+        "verifiedAt": "2026-12-25T08:40:56.597Z"
+      }
+    },
+    {
+      "elementId": "data-rdrb-figure-rdrb-mtf-matrix",
+      "route": "/learn/rdrb-balanced-price-range-and-enigma-fvg/",
+      "type": "svg",
+      "selector": "figure[data-rdrb-figure=\"rdrb-mtf-matrix\"]",
+      "domHash": "2e23ca964cf4028d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a multi-timeframe nested Balanced Price Range (BPR) alignment framework consisting of higher timeframe, setup structure, and execution trigger levels.",
+        "keyElements": [
+          "Daily/4H Discount BPR + 15M/5M BPR",
+          "4H BPR Visit 1 + 15M RDRB Visit 2",
+          "5M Bullish BPR Directly Beneath 4H Bearish BPR",
+          "1. Higher Timeframe (Daily / 4H) showing 4H Bullish (SSL Swept -> 4H BPR Support)",
+          "2. Setup Structure (1H / 15M) showing 15M Bullish BPR inside 4H Discount",
+          "3. Execution Trigger (5M / 1M) showing 5M FVG + 50% BPR Midpoint Reclaim with Aligned Context"
+        ],
+        "commonMistakes": [
+          "Misidentifying single-timeframe gaps without higher-timeframe alignment",
+          "Failing to separate initial visits from RDRB second visits",
+          "Confusing execution triggers with higher timeframe directional draws"
+        ],
+        "verifiedAt": "2026-12-25T08:40:59.085Z"
+      }
+    },
+    {
+      "elementId": "data-rdrb-figure-rdrb-mistakes-comic",
+      "route": "/learn/rdrb-balanced-price-range-and-enigma-fvg/",
+      "type": "svg",
+      "selector": "figure[data-rdrb-figure=\"rdrb-mistakes-comic\"]",
+      "domHash": "278f9e0280de0435",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates four recurring BPR and RDRB mistakes using a stick-figure error gallery format, warning traders against non-overlapping gaps, oversized boxes, counter-HTF lunch chop, and fake RDRB hover counts.",
+        "keyElements": [
+          "Trap 1: Non-Overlapping Gaps (max(L1,L2) > min(H1,H2) = No BPR)",
+          "Trap 2: Full-Swing Oversized Box (inflates stop by boxing non-shared wings)",
+          "Trap 3: Lunch Chop Counter-HTF (buys 5M overlap beneath 4H resistance)",
+          "Trap 4: Fake RDRB Hover Count (counts 3 candles in 1 chop as Visit 2)"
+        ],
+        "commonMistakes": [
+          "Treating non-overlapping gaps as a valid BPR",
+          "Boxing non-shared wings which inflates the stop loss",
+          "Trading the 5M overlap against higher timeframe (HTF) resistance",
+          "Misinterpreting choppy candle hover as a valid second RDRB visit"
+        ],
+        "verifiedAt": "2026-12-25T08:41:03.175Z"
+      }
+    }
+  ]
+}

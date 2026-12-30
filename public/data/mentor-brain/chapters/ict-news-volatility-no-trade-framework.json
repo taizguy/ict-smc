@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-78-ict-news-volatility-no-trade-framework",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/ict-news-volatility-no-trade-framework/",
+  "title": "News Trading: CPI, NFP, FOMC and Volatility",
+  "contentHash": "9edfa211e7342bd90f9296e8beb79b8f3b976ed63b0509f02168315cef2563a6",
+  "learnedAt": "2026-12-25T07:50:57.837Z",
+  "rawTextLength": 14904,
+  "headings": [
+    "News Trading: CPI, NFP, FOMC and Volatility",
+    "Start with the event calendar, not a prediction",
+    "A two-stage event can produce opposite moves",
+    "Worked execution example: the chart cannot resolve every fill",
+    "What does a useful no-trade plan contain?",
+    "Express slippage in the same unit as the plan",
+    "What is a high resistance liquidity run in ICT?",
+    "How to study ICT news volatility and HRLR step by step",
+    "ICT news volatility and HRLR: a worked example",
+    "When the ICT news volatility and HRLR interpretation fails",
+    "NQ, MNQ and CFD risk: a point is not a dollar",
+    "Low-probability opening ranges: observe before probing",
+    "Map the route before naming its resistance",
+    "Write a news-day participation rule in advance",
+    "Read risk in points, ticks and dollars",
+    "Frequently Asked Questions",
+    "What does HRLR mean in ICT?+",
+    "Can I predict NFP direction from an FVG?+",
+    "Are all news days high resistance?+",
+    "Is a stop price a guaranteed exit?+",
+    "Can a beginner skip the event?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "high-resistance-liquidity-run",
+      "term": "High Resistance Liquidity Run",
+      "summary": "A proposed path in price that faces intervening opposing references and potentially overlapping delivery, requiring careful mapping of the route rather than relying on a simple label.",
+      "rules": [
+        "Map the route in price order before naming resistance.",
+        "Do not treat calendar events alone as automatic proof of HRLR."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-news-volatility-no-trade-framework/",
+          "quote": "High resistance liquidity run, or HRLR, describes a proposed path with intervening opposing references and potentially overlapping delivery.",
+          "capturedAt": "2026-12-25T07:50:57.837Z"
+        }
+      ]
+    },
+    {
+      "id": "news-day-participation-rule",
+      "term": "News-Day Participation Rule",
+      "summary": "A pre-declared rule to sit out or observe scheduled high-impact macro releases to manage wider spreads, speed, and order execution risks.",
+      "rules": [
+        "Stand aside 15-30 minutes before scheduled releases.",
+        "Never place blind market orders during the release second."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-news-volatility-no-trade-framework/",
+          "quote": "A disciplined news-day framework starts with the exchange calendar, maps High Resistance Liquidity Run (HRLR) obstacles, measures exposure in points, ticks, and dollars (NQ $20/pt vs. MNQ $2/pt), and enforces a pre-declared no-trade or post-news observation rule.",
+          "capturedAt": "2026-12-25T07:50:57.837Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-nvn-figure-calendar-flowchart",
+      "route": "/learn/ict-news-volatility-no-trade-framework/",
+      "type": "svg",
+      "selector": "figure[data-nvn-figure=\"calendar-flowchart\"]",
+      "domHash": "36125f6ca8e87780",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-nvn-figure-calendar-flowchart on \"News Trading: CPI, NFP, FOMC and Volatility\".",
+        "keyElements": [
+          "FIG. 01 · NEWS-DAY YES / NO DECISION FLOWCHART",
+          "START · CHECK",
+          "CPI / NFP / FOMC",
+          "on ET calendar?",
+          "CHECK · SPREAD",
+          "Within 15–30m",
+          "release window?",
+          "YES → STAND ASIDE"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:44:39.274Z"
+      }
+    },
+    {
+      "elementId": "learn-ict-news-volatility-no-trade-framework-vis-2",
+      "route": "/learn/ict-news-volatility-no-trade-framework/",
+      "type": "interactive",
+      "selector": "svg.nvn-svg-stage",
+      "caption": "Two-Stage Event Reversal",
+      "domHash": "85e73ebc7cb6cf90",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Two-Stage Event Reversal on \"News Trading: CPI, NFP, FOMC and Volatility\". Includes interactive step/playback controls.",
+        "keyElements": [
+          "LAB LOG · STATEMENT SPIKE VS. PRESSER REVERSAL",
+          "STAGE 1 DISPLACEMENT ≠ STAGE 2 CONTINUATION · FREEZE EACH TIMESTAMP",
+          "FOMC 14:00 → 14:30",
+          "T1",
+          "T2",
+          "T3",
+          "STAGE 1 (STATEMENT)",
+          "Initial spike clears buy-stops."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T17:46:14.156Z"
+      }
+    },
+    {
+      "elementId": "data-nvn-figure-ohlc-ambiguity",
+      "route": "/learn/ict-news-volatility-no-trade-framework/",
+      "type": "svg",
+      "selector": "figure[data-nvn-figure=\"ohlc-ambiguity\"]",
+      "domHash": "bd7ff25d681abb0d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-nvn-figure-ohlc-ambiguity on \"News Trading: CPI, NFP, FOMC and Volatility\".",
+        "keyElements": [
+          "FIG. 03 · WHY ONE OHLC CANDLE CANNOT PROVE TARGET-FIRST",
+          "Entry 100 · Stop 98 · Target 104 · Next Bar High 105 / Low 97",
+          "PATH A: 100 → 97 → 105",
+          "Stop hit first (-1R+ slippage).",
+          "PATH B: 100 → 105 → 97",
+          "Target hit first; needs tick data."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:47:49.208Z"
+      }
+    },
+    {
+      "elementId": "data-nvn-figure-contract-bars",
+      "route": "/learn/ict-news-volatility-no-trade-framework/",
+      "type": "svg",
+      "selector": "figure[data-nvn-figure=\"contract-bars\"]",
+      "domHash": "0f33022e127bbfbf",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-nvn-figure-contract-bars on \"News Trading: CPI, NFP, FOMC and Volatility\".",
+        "keyElements": [
+          "FIG. 06 · 10-POINT ADVERSE MOVE EXPOSURE (1 CONTRACT)",
+          "ES ($50/pt)",
+          "$500",
+          "NQ ($20/pt)",
+          "$200",
+          "MES ($5/pt)",
+          "$50",
+          "MNQ ($2/pt)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:49:24.617Z"
+      }
+    },
+    {
+      "elementId": "data-nvn-figure-hrlr-route",
+      "route": "/learn/ict-news-volatility-no-trade-framework/",
+      "type": "svg",
+      "selector": "figure[data-nvn-figure=\"hrlr-route\"]",
+      "domHash": "c49a0fd8c1837815",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-nvn-figure-hrlr-route on \"News Trading: CPI, NFP, FOMC and Volatility\".",
+        "keyElements": [
+          "FIG. 05 · MAP THE ROUTE BEFORE NAMING ITS RESISTANCE (108 → 120)",
+          "108",
+          "Origin",
+          "110",
+          "Array 1",
+          "113",
+          "Array 2",
+          "116"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:50:59.633Z"
+      }
+    },
+    {
+      "elementId": "data-nvn-figure-no-trade-log",
+      "route": "/learn/ict-news-volatility-no-trade-framework/",
+      "type": "svg",
+      "selector": "figure[data-nvn-figure=\"no-trade-log\"]",
+      "domHash": "be574a9e1395112b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-nvn-figure-no-trade-log on \"News Trading: CPI, NFP, FOMC and Volatility\".",
+        "keyElements": [
+          "FIG. 07 · PRESERVE EXCLUDED NEWS INTERVALS IN YOUR SAMPLE",
+          "Keep skipped releases—even moves that looked profitable—in your audit log.",
+          "Deleting difficult minutes after seeing them creates artificial backtest smoothness.",
+          "Observation-only is a legitimate, disciplined study outcome—never a failed trade."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:52:33.866Z"
+      }
+    }
+  ]
+}

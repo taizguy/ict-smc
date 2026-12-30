@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-core-masterclasses-weekly-move",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/core-masterclasses/weekly-move/",
+  "title": "ICT weekly profiles: weekly open, Judas swing and TGIF",
+  "contentHash": "7c1760318c4906a9c84104351bc76634c20fe101b9fff715b3d0b43d9aa818a4",
+  "learnedAt": "2026-12-25T07:56:35.541Z",
+  "rawTextLength": 5176,
+  "headings": [
+    "ICT weekly profiles: weekly open, Judas swing and TGIF",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Weekly Open Anchor",
+    "Judas Swing Window",
+    "True Expansion Leg",
+    "TGIF Profiling",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Does the weekly low have to form on Tuesday?",
+    "What does How Smart Money Engineers a Weekly Move study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "weekly-open-anchor",
+      "term": "Weekly Open Anchor",
+      "summary": "Compare each day with the recorded weekly open. The opening-price line alone does not define a dealing range's premium and discount halves.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/weekly-move/",
+          "heading": "Step-by-step breakdown",
+          "quote": "Weekly Open Anchor",
+          "capturedAt": "2026-12-25T07:56:35.541Z"
+        }
+      ]
+    },
+    {
+      "id": "judas-swing-window",
+      "term": "Judas Swing Window",
+      "summary": "This weekly-profile framework studies Tuesday/Wednesday extremes and London/New York windows. Their frequency is not established by a dataset here.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/weekly-move/",
+          "heading": "Step-by-step breakdown",
+          "quote": "Judas Swing Window",
+          "capturedAt": "2026-12-25T07:56:35.541Z"
+        }
+      ]
+    },
+    {
+      "id": "true-expansion-leg",
+      "term": "True Expansion Leg",
+      "summary": "Look for a later move toward the selected higher-timeframe reference; record continuation, hesitation and failure as different outcomes.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/weekly-move/",
+          "heading": "Step-by-step breakdown",
+          "quote": "True Expansion Leg",
+          "capturedAt": "2026-12-25T07:56:35.541Z"
+        }
+      ]
+    },
+    {
+      "id": "tgif-profiling",
+      "term": "TGIF Profiling",
+      "summary": "Friday can retrace or continue. Observe the response rather than assuming a 10:00 reversal or inferring who is hedging.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/weekly-move/",
+          "heading": "Step-by-step breakdown",
+          "quote": "TGIF Profiling",
+          "capturedAt": "2026-12-25T07:56:35.541Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-core-masterclasses-weekly-move-vis-1",
+      "route": "/tools/masterclass/core-masterclasses/weekly-move/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "Five weekday columns connect a weekly opening reference, an early excursion and later expansion. Illustrative reference geometry, not a historical chart or trade signal.",
+      "domHash": "e7f806fbcc996eaa",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Five weekday columns connect a weekly opening reference, an early excursion and later expansion. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT weekly profiles: weekly open, Judas swing and TGIF\". Five weekday columns connect a weekly opening reference, an early excursion and later expansion. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Weekly opening reference",
+          "Excursion"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:04:13.962Z"
+      }
+    }
+  ]
+}

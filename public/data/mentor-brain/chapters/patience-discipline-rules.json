@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-87-patience-discipline-rules",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/patience-discipline-rules/",
+  "title": "Patience, Discipline and Written Rules",
+  "contentHash": "bf17e0fe45b8954408a5c9e5a24dc2ecf579536de2eb9f895b843976baaf77b9",
+  "learnedAt": "2026-12-25T07:53:14.330Z",
+  "rawTextLength": 12321,
+  "headings": [
+    "Patience, Discipline and Written Rules",
+    "Key Takeaways",
+    "Cold-state rules versus hot-state impulses",
+    "Rewriting vague ideas into binary, auditable rules",
+    "Active patience: waiting by design, not willpower",
+    "The binary pre-trade flight checklist",
+    "Post-trade A/B/C grading and rule adherence math",
+    "Overcoming the C-grade win trap",
+    "Building a sustainable 20-trade discipline sprint",
+    "Frequently Asked Questions",
+    "How do you build patience in trading when waiting for setups feels boring?+",
+    "Why should trading rules be written down instead of kept in your head?+",
+    "What is a good Rule Adherence score in a trading journal?+",
+    "What makes a pre-trade checklist effective?+",
+    "How should you handle a rule-breaking trade that made money?+",
+    "How many trades should you execute before modifying written rules?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "trading-discipline",
+      "term": "Trading Discipline",
+      "summary": "Trading discipline is defined as the measurable habit of taking only setups that pass every pre-written rule while sitting out everything else.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/patience-discipline-rules/",
+          "quote": "Trading discipline is the measurable habit of taking only setups that pass every pre-written rule while sitting out everything else.",
+          "capturedAt": "2026-12-25T07:53:14.330Z"
+        }
+      ]
+    },
+    {
+      "id": "cold-state-vs-hot-state",
+      "term": "Cold-State Rules vs Hot-State Impulses",
+      "summary": "Human decision quality shifts between a calm cold state before the market opens and an aroused hot state during fast price action. Consistent execution relies on binary rules written beforehand in a cold state to replace mid-candle improvisation.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/patience-discipline-rules/",
+          "quote": "Most learners confuse trading discipline with heroic mental toughness while watching live candles. Behavioral psychology shows a sharper truth: human decision quality shifts dramatically between a calm 'cold state' before the market opens and an aroused 'hot state' during fast price action or after an unexpected stop-out.",
+          "capturedAt": "2026-12-25T07:53:14.330Z"
+        }
+      ]
+    },
+    {
+      "id": "active-patience",
+      "term": "Active Patience",
+      "summary": "Active patience is architectural: traders mark key liquidity pools and price zones beforehand, attach automated price alerts, and stay away from order tickets until price enters the designated window.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/patience-discipline-rules/",
+          "quote": "True patience is architectural: you mark key liquidity pools and price zones beforehand, attach automated price alerts, and stay away from order tickets until price enters your window.",
+          "capturedAt": "2026-12-25T07:53:14.330Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-pd-figure-hero",
+      "route": "/learn/patience-discipline-rules/",
+      "type": "svg",
+      "selector": "figure[data-pd-figure=\"hero\"]",
+      "caption": "Written checklists force impulsive live decisions through calm pre-market rules.",
+      "domHash": "90f7942597f6ce4f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Written checklists force impulsive live decisions through calm pre-market rules. on \"Patience, Discipline and Written Rules\". Written checklists force impulsive live decisions through calm pre-market rules.",
+        "keyElements": [
+          "Cold-State Design (Pre-Market)",
+          "1. Written Scope & Window",
+          "2. Binary Pre-Trade Gate",
+          "3. Fixed 1R & Daily Lock",
+          "Hot-State Traps (Live Ticks)",
+          "Boredom Overtrading",
+          "Rule Bending & Chasing",
+          "Unplanned Size Creep"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:33:14.106Z"
+      }
+    },
+    {
+      "elementId": "data-pd-figure-vague",
+      "route": "/learn/patience-discipline-rules/",
+      "type": "svg",
+      "selector": "figure[data-pd-figure=\"vague\"]",
+      "caption": "Binary criteria remove mid-candle rationalization.",
+      "domHash": "9dbe9bb41aacd33e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Binary criteria remove mid-candle rationalization. on \"Patience, Discipline and Written Rules\". Binary criteria remove mid-candle rationalization.",
+        "keyElements": [
+          "Vague: \"Trade bullish momentum\"",
+          "Binary: \"M5 close above swing + FVG\"",
+          "Vague: \"Buy near support\"",
+          "Binary: \"Prior day low sweep + reclaim\"",
+          "Vague: \"Stop when frustrated\"",
+          "Binary: \"Lock terminal at -2R daily\""
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:34:49.980Z"
+      }
+    },
+    {
+      "elementId": "data-pd-figure-friction",
+      "route": "/learn/patience-discipline-rules/",
+      "type": "svg",
+      "selector": "figure[data-pd-figure=\"friction\"]",
+      "caption": "Replacing continuous screen watching with alerts and daily caps turns patience into an effortless system.",
+      "domHash": "97327e2a7333b441",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Replacing continuous screen watching with alerts and daily caps turns patience into an effortless system. on \"Patience, Discipline and Written Rules\". Replacing continuous screen watching with alerts and daily caps turns patience into an effortless system.",
+        "keyElements": [
+          "Price Alerts",
+          "Notify at POI only",
+          "Session Window",
+          "2–3 hr focus block",
+          "Daily Trade Cap",
+          "Max 1–2 tickets/day",
+          "Loss Lockout",
+          "Halt at -2R limit"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:36:25.970Z"
+      }
+    },
+    {
+      "elementId": "data-pd-figure-sequence",
+      "route": "/learn/patience-discipline-rules/",
+      "type": "svg",
+      "selector": "figure[data-pd-figure=\"sequence\"]",
+      "domHash": "0f0d1d2e1fe5d5f7",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-pd-figure-sequence on \"Patience, Discipline and Written Rules\".",
+        "keyElements": [
+          "SVG element (figure[data-pd-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:38:00.792Z"
+      }
+    },
+    {
+      "elementId": "data-pd-figure-grading",
+      "route": "/learn/patience-discipline-rules/",
+      "type": "svg",
+      "selector": "figure[data-pd-figure=\"grading\"]",
+      "caption": "Grading rule adherence independently from profit stops lucky C-grade wins from corrupting your habits.",
+      "domHash": "31ad292ca37982dc",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Grading rule adherence independently from profit stops lucky C-grade wins from corrupting your habits. on \"Patience, Discipline and Written Rules\". Grading rule adherence independently from profit stops lucky C-grade wins from corrupting your habits.",
+        "keyElements": [
+          "A-Grade Execution",
+          "100% checklist pass",
+          "Count in edge sample",
+          "B-Grade Minor Drift",
+          "Valid setup + early trim",
+          "Log trigger & refine",
+          "C-Grade Rule Breach",
+          "Unplanned / no gate"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:39:35.138Z"
+      }
+    },
+    {
+      "elementId": "data-pd-figure-scene",
+      "route": "/learn/patience-discipline-rules/",
+      "type": "interactive",
+      "selector": "figure[data-pd-figure=\"scene\"]",
+      "caption": "Synthetic process simulation: structured patience reserves capital and mental energy exclusively for fully qualified setups.",
+      "domHash": "3bd550ebb6c7db7f",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic process simulation: structured patience reserves capital and mental energy exclusively for fully qualified setups. on \"Patience, Discipline and Written Rules\". Synthetic process simulation: structured patience reserves capital and mental energy exclusively for fully qualified setups. Includes interactive step/playback controls.",
+        "keyElements": [
+          "0.0R",
+          "4. Target & Daily Done (+2.2R)",
+          "100% A-Grade"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T19:41:10.800Z"
+      }
+    },
+    {
+      "elementId": "data-pd-figure-calculator",
+      "route": "/learn/patience-discipline-rules/",
+      "type": "svg",
+      "selector": "figure[data-pd-figure=\"calculator\"]",
+      "domHash": "8e54bfdc0e517d78",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-pd-figure-calculator on \"Patience, Discipline and Written Rules\".",
+        "keyElements": [
+          "SVG element (figure[data-pd-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:42:45.987Z"
+      }
+    },
+    {
+      "elementId": "data-pd-figure-checklist",
+      "route": "/learn/patience-discipline-rules/",
+      "type": "svg",
+      "selector": "figure[data-pd-figure=\"checklist\"]",
+      "domHash": "a7a3cb0f6613fb6d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-pd-figure-checklist on \"Patience, Discipline and Written Rules\".",
+        "keyElements": [
+          "SVG element (figure[data-pd-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:44:21.804Z"
+      }
+    }
+  ]
+}

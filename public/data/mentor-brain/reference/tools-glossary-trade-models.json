@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-trade-models",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/trade-models/",
+  "title": "Trade models",
+  "contentHash": "8a19b99ce9da70e42e1b0beb873cca608fde7b4b519a81bf36cebe29624ad0a9",
+  "learnedAt": "2026-12-25T08:03:14.909Z",
+  "rawTextLength": 4614,
+  "headings": [
+    "Trade models",
+    "Find your next concept",
+    "Order book & liquidity",
+    "Buy-side liquidity",
+    "Sell-side liquidity",
+    "BOS, MSS & CHoCH",
+    "Displacement",
+    "Fair value gap",
+    "Consequent encroachment",
+    "Order block",
+    "Breaker block",
+    "Inverse fair value gap",
+    "ICT 2022 model",
+    "Silver Bullet",
+    "Power of Three",
+    "Sessions & killzones",
+    "SMT divergence",
+    "Daily bias",
+    "Gold Legacy model",
+    "Inducement & external liquidity",
+    "ICT opening range (09:30-10:00)",
+    "Propulsion & reclaimed blocks",
+    "Interest rate triad",
+    "IPDA lookbacks & quarterly shifts",
+    "Low & high resistance runs",
+    "Pricing Levels (00, 20, 50, 80)",
+    "Multi-asset trade framework",
+    "Vision to execution",
+    "Market Alchemy & ATH",
+    "NDOG & NWOG",
+    "Changing state of delivery",
+    "Intraday macro windows",
+    "Event calendars & resistance",
+    "Venom model",
+    "Reaper FVG",
+    "Suspension block",
+    "RDRB",
+    "Candle range theory",
+    "Sick Sister",
+    "Double purge",
+    "Hangman PD array",
+    "Enigma FVG",
+    "CISD vs MSS"
+  ],
+  "concepts": [
+    {
+      "id": "ict-2022-model",
+      "term": "ICT 2022 model",
+      "summary": "The ICT 2022 model combines a selected liquidity reference, displacement, a structural break and an FVG return. The sequence is a conditional study framework, not a standalone signal.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/",
+          "heading": "ICT 2022 model",
+          "quote": "The ICT 2022 model combines a selected liquidity reference, displacement, a structural break and an FVG return. The sequence is a conditional study framework, not a standalone signal.",
+          "capturedAt": "2026-12-25T08:03:14.909Z"
+        }
+      ]
+    },
+    {
+      "id": "silver-bullet",
+      "term": "Silver Bullet",
+      "summary": "Silver Bullet is an ICT time-window model pairing a liquidity objective with a completed FVG during one of three New York-local windows: 03:00-04:00 (London), 10:00-11:00 (NY AM), and 14:00-15:00 (NY PM).",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/",
+          "heading": "Silver Bullet",
+          "quote": "Silver Bullet is an ICT time-window model pairing a liquidity objective with a completed FVG during one of three New York-local windows: 03:00-04:00 (London), 10:00-11:00 (NY AM), and 14:00-15:00 (NY PM).",
+          "capturedAt": "2026-12-25T08:03:14.909Z"
+        }
+      ]
+    },
+    {
+      "id": "smt-divergence",
+      "term": "SMT divergence",
+      "summary": "SMT compares corresponding highs or lows in related markets. A disagreement is an observation, not proof of accumulation or an automatic reversal signal.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/",
+          "heading": "SMT divergence",
+          "quote": "SMT compares corresponding highs or lows in related markets. A disagreement is an observation, not proof of accumulation or an automatic reversal signal.",
+          "capturedAt": "2026-12-25T08:03:14.909Z"
+        }
+      ]
+    },
+    {
+      "id": "gold-legacy-model",
+      "term": "Gold Legacy model",
+      "summary": "Gold Legacy is an XAUUSD study framework covered in the Abdullah Masood masterclass notes, combining daily bias, session timing, liquidity sweeps, and price-array retests.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/",
+          "heading": "Gold Legacy model",
+          "quote": "Gold Legacy is an XAUUSD study framework covered in the Abdullah Masood masterclass notes, combining daily bias, session timing, liquidity sweeps, and price-array retests.",
+          "capturedAt": "2026-12-25T08:03:14.909Z"
+        }
+      ]
+    },
+    {
+      "id": "ict-opening-range-0930-1000",
+      "term": "ICT opening range (09:30-10:00)",
+      "summary": "An opening range is the highest and lowest traded price within a stated time window-in this study, the 09:30-10:00 New York cash-opening window.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/",
+          "heading": "ICT opening range (09:30-10:00)",
+          "quote": "An opening range is the highest and lowest traded price within a stated time window-in this study, the 09:30-10:00 New York cash-opening window.",
+          "capturedAt": "2026-12-25T08:03:14.909Z"
+        }
+      ]
+    },
+    {
+      "id": "pricing-levels-00-20-50-80",
+      "term": "Pricing Levels (00, 20, 50, 80)",
+      "summary": "ICT pricing-level teaching uses selected round and fractional references such as 00, 20, 50 and 80. These labels do not establish where institutions must transact.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/",
+          "heading": "Pricing Levels (00, 20, 50, 80)",
+          "quote": "ICT pricing-level teaching uses selected round and fractional references such as 00, 20, 50 and 80. These labels do not establish where institutions must transact.",
+          "capturedAt": "2026-12-25T08:03:14.909Z"
+        }
+      ]
+    },
+    {
+      "id": "multi-asset-trade-framework",
+      "term": "Multi-asset trade framework",
+      "summary": "The Mega-Trades label organises higher-timeframe context and comparisons across assets. It is a framework for investigation, not a promise of unusually large returns.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/",
+          "heading": "Multi-asset trade framework",
+          "quote": "The Mega-Trades label organises higher-timeframe context and comparisons across assets. It is a framework for investigation, not a promise of unusually large returns.",
+          "capturedAt": "2026-12-25T08:03:14.909Z"
+        }
+      ]
+    },
+    {
+      "id": "vision-to-execution",
+      "term": "Vision to execution",
+      "summary": "Top-down vision to execution connects higher-timeframe context to lower-timeframe execution triggers.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/",
+          "heading": "Vision to execution",
+          "quote": "Top-down vision to execution connects higher-timeframe context (where price sits inside a dealing range and which external or internal liquidity pool is next) to lower-timeframe execution triggers (sweep, displacement, and entry array).",
+          "capturedAt": "2026-12-25T08:03:14.909Z"
+        }
+      ]
+    },
+    {
+      "id": "market-alchemy-ath",
+      "term": "Market Alchemy & ATH",
+      "summary": "Market Alchemy studies reference ranges and projections near all-time highs. A projected level is a conditional measurement, not an untraded destination price must reach.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/",
+          "heading": "Market Alchemy & ATH",
+          "quote": "Market Alchemy studies reference ranges and projections near all-time highs. A projected level is a conditional measurement, not an untraded destination price must reach.",
+          "capturedAt": "2026-12-25T08:03:14.909Z"
+        }
+      ]
+    },
+    {
+      "id": "venom-model",
+      "term": "Venom model",
+      "summary": "The ICT Venom Model is a New York opening-session framework built on three events: freezing the 08:00-09:30 New York extended-hours range, a post-09:30 close beyond one boundary with an inefficient sweep leg (Fang 1), and an opposing inefficient displacement back inside the range (Fang 2).",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/",
+          "heading": "Venom model",
+          "quote": "The ICT Venom Model is a New York opening-session framework built on three events: freezing the 08:00-09:30 New York extended-hours range, a post-09:30 close beyond one boundary with an inefficient sweep leg (Fang 1), and an opposing inefficient displacement back inside the range (Fang 2).",
+          "capturedAt": "2026-12-25T08:03:14.909Z"
+        }
+      ]
+    },
+    {
+      "id": "candle-range-theory",
+      "term": "Candle range theory",
+      "summary": "CRT organises a chosen candle range, a breach of one boundary and a possible return across the range. The reference candle and confirmation rule are model choices.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/",
+          "heading": "Candle range theory",
+          "quote": "CRT organises a chosen candle range, a breach of one boundary and a possible return across the range. The reference candle and confirmation rule are model choices.",
+          "capturedAt": "2026-12-25T08:03:14.909Z"
+        }
+      ]
+    },
+    {
+      "id": "sick-sister",
+      "term": "Sick Sister",
+      "summary": "Sick Sister compares Dow (YM), ES, and Nasdaq (NQ) highs in consolidation and studies lagging Nasdaq for a conditional catch-up move. It is not a rule to buy the weakest index.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/",
+          "heading": "Sick Sister",
+          "quote": "Sick Sister compares Dow (YM), ES, and Nasdaq (NQ) highs in consolidation and studies lagging Nasdaq for a conditional catch-up move. It is not a rule to buy the weakest index.",
+          "capturedAt": "2026-12-25T08:03:14.909Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-trade-models-vis-1",
+      "route": "/tools/glossary/trade-models/",
+      "type": "svg",
+      "selector": "figure.gr-hero-figure.gr-hero-index",
+      "caption": "One term, its meaning, its boundaries—and the ideas connected to it.",
+      "domHash": "8b6767c91c107a36",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "One term, its meaning, its boundaries—and the ideas connected to it. on \"Trade models\". One term, its meaning, its boundaries—and the ideas connected to it.",
+        "keyElements": [
+          "Liquidity",
+          "Structure",
+          "A—Z",
+          "ICT / SMC"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:09:00.908Z"
+      }
+    }
+  ]
+}

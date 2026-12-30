@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-fpfvg-vs-regular-fvg",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/fpfvg-vs-regular-fvg/",
+  "title": "First Presented FVG (FPFVG) vs. Regular Intraday FVG",
+  "contentHash": "f74d270e07a7c7cc4cba59a3b162a5905f70a4904521f380424aaf67d86d4f2d",
+  "learnedAt": "2026-12-25T08:01:58.681Z",
+  "rawTextLength": 4927,
+  "headings": [
+    "First Presented FVG (FPFVG) vs. Regular Intraday FVG",
+    "Key Operational Distinction",
+    "Test the Body-Close Threshold Live",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "fpfvg",
+      "term": "First Presented FVG (FPFVG)",
+      "summary": "The FPFVG is the unique first imbalance printed right after the 09:30 ET cash open that remains a session-long anchor.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/fpfvg-vs-regular-fvg/",
+          "heading": "Key Operational Distinction",
+          "quote": "The FPFVG is the unique first imbalance printed right after the 09:30 ET cash open that remains a session-long anchor; a regular FVG is a local 3-candle imbalance.",
+          "capturedAt": "2026-12-25T08:01:58.681Z"
+        }
+      ]
+    },
+    {
+      "id": "regular-fvg",
+      "term": "Regular Intraday FVG",
+      "summary": "A regular FVG is a local 3-candle imbalance formed during continuous trading across any session or timeframe.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/fpfvg-vs-regular-fvg/",
+          "heading": "Structural Specification Matrix",
+          "quote": "Any 3-candle imbalance formed during continuous trading.",
+          "capturedAt": "2026-12-25T08:01:58.681Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/fpfvg-vs-regular-fvg/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Test the Body-Close Threshold Live",
+      "domHash": "d91cdd67802b84c0",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Test the Body-Close Threshold Live on \"First Presented FVG (FPFVG) vs. Regular Intraday FVG\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "09:31 FPFVG ZONE",
+          "50% CE",
+          "C1",
+          "C2",
+          "C3",
+          "C4 (DRAG)",
+          "EXPANSION →"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:41:05.097Z"
+      }
+    }
+  ]
+}

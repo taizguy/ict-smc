@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-10-internal-vs-external-structure",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/internal-vs-external-structure/",
+  "title": "Internal vs External Market Structure",
+  "contentHash": "0a360ea483350f812cb92b2193d269f89fd8a6ff6bd7434ab9cca9ec4cff6696",
+  "learnedAt": "2026-12-25T07:31:55.265Z",
+  "rawTextLength": 23409,
+  "headings": [
+    "Internal vs External Market Structure",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. What is internal vs external market structure?",
+    "2. Internal vs external structure at a glance",
+    "3. Choose the reference range before naming the swings",
+    "4. How to mark internal and external structure, step by step",
+    "Step 1: Fix the larger reference",
+    "Step 2: Confirm the local pivots",
+    "Step 3: Keep the two maps separate",
+    "Step 4: Name the exact break",
+    "Step 5: Save an evidence note",
+    "5. Can internal structure turn bearish while external structure stays bullish?",
+    "6. Internal break, external break or sweep?",
+    "Wick excursion",
+    "Internal break",
+    "External break",
+    "7. The same swing can belong to two different maps",
+    "8. Worked example: the internal pullback ends",
+    "9. Contrasting example: the external reference fails",
+    "10. When neither map is clear",
+    "11. Structure is not the same as liquidity",
+    "12. Common mistakes and myths",
+    "13. A practical chart-reading checklist",
+    "14. Glossary",
+    "15. Frequently asked questions",
+    "What is the difference between internal and external market structure?+",
+    "How do I choose internal and external swing points?+",
+    "Can internal structure change while external structure stays intact?+",
+    "Must internal and external structure use different timeframes?+",
+    "Is internal and external structure the same as IRL and ERL?+",
+    "16. Next steps and practice",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "external-structure",
+      "term": "External structure",
+      "summary": "External structure refers to the larger swing sequence selected as the reference for a chart study.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/internal-vs-external-structure/",
+          "quote": "External structure is the larger swing sequence selected as the reference for a chart study.",
+          "capturedAt": "2026-12-25T07:31:55.265Z"
+        }
+      ]
+    },
+    {
+      "id": "internal-structure",
+      "term": "Internal structure",
+      "summary": "Internal structure is the smaller sequence of swings inside a selected reference leg or range.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/internal-vs-external-structure/",
+          "quote": "Internal structure is the smaller sequence of swings inside that reference leg or range.",
+          "capturedAt": "2026-12-25T07:31:55.265Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-structure-figure-nested",
+      "route": "/learn/internal-vs-external-structure/",
+      "type": "svg",
+      "selector": "figure[data-structure-figure=\"nested\"]",
+      "caption": "Two maps, one price path. The selected larger anchors remain 100.00 and 140.00. Smaller turns at 132.00, 136.00 and 124.00 describe movement inside that map.Illustrative index · five-minute detail · America/New_York · invented prices; no historical trading date.",
+      "domHash": "afa2e5734a20f770",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The figure illustrates two maps sharing one price path, showing how external anchors (100.00 and 140.00) frame the larger structure while smaller turns (132.00, 136.00, and 124.00) describe internal movement.",
+        "keyElements": [
+          "External low anchor at 100.00",
+          "External high anchor at 140.00",
+          "Internal high reference at 136.00",
+          "Smaller turns at 132.00, 136.00, and 124.00",
+          "Illustrative index with five-minute detail and America/New_York timezone"
+        ],
+        "commonMistakes": [
+          "Confusing internal movements with external breaks",
+          "Assuming internal labels are absolute properties rather than relative to a selected map",
+          "Treating invented prices and illustrative study frameworks as historical trading dates or complete trade plans"
+        ],
+        "verifiedAt": "2026-12-25T08:14:16.430Z"
+      }
+    },
+    {
+      "elementId": "data-structure-figure-range",
+      "route": "/learn/internal-vs-external-structure/",
+      "type": "svg",
+      "selector": "figure[data-structure-figure=\"range\"]",
+      "caption": "Step 1 · Fix the boundaries. 100.00–140.00 spans 40.00 points. These are supplied reference anchors, not a trade entry and target.Illustrative index · five-minute detail · America/New_York · invented prices; no historical trading date.",
+      "domHash": "0bca4b15862bf2de",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The figure illustrates Step 1 of fixing boundaries for market structure analysis, showing a range from 100.00 to 140.00 spanning 40.00 points using supplied reference anchors.",
+        "keyElements": [
+          "External reference low at 100.00",
+          "External reference high at 140.00",
+          "Range width of 40.00 points",
+          "Supplied reference anchors rather than trade entries or targets"
+        ],
+        "commonMistakes": [
+          "Treating the reference anchors as a trade entry and target",
+          "Choosing reference anchors based on whether the later outcome looks tidy"
+        ],
+        "verifiedAt": "2026-12-25T08:14:19.696Z"
+      }
+    },
+    {
+      "elementId": "data-structure-figure-pivots",
+      "route": "/learn/internal-vs-external-structure/",
+      "type": "svg",
+      "selector": "figure[data-structure-figure=\"pivots\"]",
+      "caption": "Step 2 · Wait for the right-hand close. Neighboring highs of 134.00 and 133.00 are below 136.00. The center high is confirmed only at the right-hand close.Illustrative index · five-minute detail · America/New_York · invented prices; no historical trading date.",
+      "domHash": "97f26b62a50bfc67",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Step 2 of the internal versus external structure lesson demonstrates how to confirm a local pivot using a strict three-candle rule on completed bars, showing a center high at 136.00 flanked by neighboring highs of 134.00 and 133.00.",
+        "keyElements": [
+          "C1 at 134.00",
+          "C2 at 136.00",
+          "C3 at 133.00",
+          "Right-hand close confirmation rule"
+        ],
+        "commonMistakes": [
+          "Confirming a center high before the right-hand bar closes",
+          "Assuming equal neighboring extremes satisfy the strict pivot rule",
+          "Relying on candle color instead of price levels to determine pivot qualification"
+        ],
+        "verifiedAt": "2026-12-25T08:14:23.544Z"
+      }
+    },
+    {
+      "elementId": "data-structure-figure-internal",
+      "route": "/learn/internal-vs-external-structure/",
+      "type": "svg",
+      "selector": "figure[data-structure-figure=\"internal\"]",
+      "caption": "Step 3 · Separate the smaller turns. The internal move from 132.00 to 124.00 spans 8.00 points; it remains above the external low at 100.00.Illustrative index · five-minute detail · America/New_York · invented prices; no historical trading date.",
+      "domHash": "8985ee983b90ec8a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Step 3 illustrates how to separate smaller turns in internal vs external market structure. The chart shows an internal move from 132.00 to 124.00 spanning 8.00 points, which remains safely above the external low boundary at 100.00.",
+        "keyElements": [
+          "External low at 100.00",
+          "Internal high at 136.00",
+          "External high at 140.00",
+          "Smaller turns and line styles distinguishing internal movements",
+          "Illustrative index, five-minute detail, America/New_York timezone with invented prices"
+        ],
+        "commonMistakes": [
+          "Confusing internal swings with external breaks",
+          "Assuming internal price movement invalidates the selected external low",
+          "Relying solely on candle appearance or color rather than stated rules and maps"
+        ],
+        "verifiedAt": "2026-12-25T08:14:28.069Z"
+      }
+    },
+    {
+      "elementId": "data-structure-figure-break",
+      "route": "/learn/internal-vs-external-structure/",
+      "type": "svg",
+      "selector": "figure[data-structure-figure=\"break\"]",
+      "caption": "Step 4 · Name the broken reference. 137.00 is above the internal high at 136.00 and below the external high at 140.00. Those are different tests.Illustrative index · five-minute detail · America/New_York · invented prices; no historical trading date.",
+      "domHash": "4281c8c7aa75e97b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Step 4 of the internal versus external structure lesson demonstrates naming the broken reference. A completed close at 137.00 is 1.00 point above the internal high at 136.00, changing the local bearish sequence, but remains 3.00 points below the external high at 140.00.",
+        "keyElements": [
+          "Internal high reference at 136.00",
+          "Completed close reference at 137.00 with an internal difference of 1.00 point",
+          "External high reference at 140.00, remaining 3.00 points above the close",
+          "An arrow indicating movement from the internal high to the completed close"
+        ],
+        "commonMistakes": [
+          "Assuming an internal break at 137.00 automatically constitutes a break of the external high at 140.00",
+          "Treating different structural tests as the same level"
+        ],
+        "verifiedAt": "2026-12-25T08:14:32.673Z"
+      }
+    },
+    {
+      "elementId": "data-structure-figure-note",
+      "route": "/learn/internal-vs-external-structure/",
+      "type": "interactive",
+      "selector": "figure[data-structure-figure=\"note\"]",
+      "caption": "Step 5 · Keep an evidence note. At 10:35, record the completed close and both reference scales. This note is an observation, not an order ticket.Illustrative index · five-minute detail · America/New_York · invented prices; no historical trading date.",
+      "domHash": "2f996b01a7fbc4bd",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An observation note displayed as Step 5 in a trading education module showing recorded market structure data for an illustrative index at 10:35 America/New_York.",
+        "keyElements": [
+          "Time: 10:35 · America/New_York",
+          "External references: 100.00 / 140.00",
+          "Internal reference: 136.00",
+          "Completed close: 137.00",
+          "Interpretation: Internal change; external low intact."
+        ],
+        "commonMistakes": [
+          "Treating the observation note as a trade order ticket",
+          "Assuming structure labels establish a complete trade plan or guaranteed reversal",
+          "Confusing internal changes with an external structure break"
+        ],
+        "verifiedAt": "2026-12-25T08:14:35.858Z"
+      }
+    },
+    {
+      "elementId": "data-structure-figure-contrast",
+      "route": "/learn/internal-vs-external-structure/",
+      "type": "svg",
+      "selector": "figure[data-structure-figure=\"contrast\"]",
+      "caption": "Wick excursion",
+      "domHash": "9d98c9ce9323b137",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates three distinct price action events and their classifications under the fixed map rules: a wick excursion where price reaches a high of 138.00 but closes at 135.00 without a close-based break; an internal break with reference 136.00 and close at 137.00; and an external break with reference 100.00 and close at 99.00.",
+        "keyElements": [
+          "Wick excursion with high 138.00 and close 135.00",
+          "Internal break with reference 136.00 and close 137.00",
+          "External break with reference 100.00 and close 99.00",
+          "Three events, three descriptions section layout labeled 10 / CONTRAST"
+        ],
+        "commonMistakes": [
+          "Assuming a wick excursion or touch alone constitutes a valid close-based break",
+          "Confusing an internal break with an external break",
+          "Treating these structural labels as guaranteed trade entries or reversals"
+        ],
+        "verifiedAt": "2026-12-25T08:14:39.544Z"
+      }
+    },
+    {
+      "elementId": "data-structure-figure-scale",
+      "route": "/learn/internal-vs-external-structure/",
+      "type": "svg",
+      "selector": "figure[data-structure-figure=\"scale\"]",
+      "caption": "A label depends on the selected map. 136.00 bounds the smaller 124.00–136.00 map but sits inside the larger 100.00–140.00 map. Neither label is absolute.Illustrative index · five-minute detail · America/New_York · invented prices; no historical trading date.",
+      "domHash": "28406f7a5df70706",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The chart diagram illustrates that structural labels are relative and depend entirely on the selected map scale. Specifically, the level at 136.00 serves as the upper boundary for a smaller 124.00-136.00 map, but sits internally within the larger 100.00-140.00 reference map.",
+        "keyElements": [
+          "Larger map bounds set at 100.00 and 140.00",
+          "Smaller map bounds set at 124.00 and 136.00",
+          "Level 136.00 acting as a boundary for the smaller map while functioning internally within the larger map"
+        ],
+        "commonMistakes": [
+          "Assuming structural labels like internal or external are absolute properties of a single candle or price level",
+          "Failing to define the reference scale and range before assigning structure labels"
+        ],
+        "verifiedAt": "2026-12-25T08:14:43.545Z"
+      }
+    },
+    {
+      "elementId": "data-structure-figure-worked",
+      "route": "/learn/internal-vs-external-structure/",
+      "type": "interactive",
+      "selector": "figure[data-structure-figure=\"worked\"]",
+      "caption": "Reveal the internal change. Reveal completed five-minute bars. The internal high becomes known at 10:15; the 137.00 close is known at 10:35. The external high remains unbroken.Illustrative index · five-minute detail · America/New_York · invented prices; no historical trading date.",
+      "domHash": "f7cb0f6986d9e92e",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display the step-by-step progress of revealing completed five-minute bars in an interactive trading exercise. The chart tracks price movement between an external low of 100.00 and an external high of 140.00, incorporating an internal high reference at 136.00. As each candle closes from 10:10 to 10:20, the status of the internal high confirmation and last completed close updates below the chart.",
+        "keyElements": [
+          "External low fixed at 100.00 and external high at 140.00",
+          "Internal high reference line at 136.00",
+          "Series of completed five-minute candles updating by timestamp (10:10, 10:15, 10:20)",
+          "Status indicators tracking whether the internal high is confirmed and recording the last completed close",
+          "Interactive controls including Play, Step, Previous candle, Reveal next candle, and Reset"
+        ],
+        "commonMistakes": [
+          "Confusing an internal change or wick excursion with an external structure break",
+          "Treating the structural labels as a guaranteed trade entry or complete trade plan",
+          "Assuming an unfinished candle or wick alone qualifies as a confirmed breakout without a completed close",
+          "Selecting reference anchors based on subsequent price outcomes rather than strict rule-based confirmation"
+        ],
+        "verifiedAt": "2026-12-25T08:14:50.733Z"
+      }
+    },
+    {
+      "elementId": "data-structure-figure-failed",
+      "route": "/learn/internal-vs-external-structure/",
+      "type": "interactive",
+      "selector": "figure[data-structure-figure=\"failed\"]",
+      "caption": "Reveal the external failure. The first seven bars match the worked example. The next completed close is 99.00, below the fixed external low at 100.00; the prior condition fails.Illustrative index · five-minute detail · America/New_York · invented prices; no historical trading date.",
+      "domHash": "e12d327df407fc4c",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display interactive steps from an educational figure titled 'Reveal the external failure' under route /learn/internal-vs-external-structure/. The charts track price action within fixed external boundaries of 100.00 (external low) and 140.00 (external high), alongside internal reference levels like 136.00, demonstrating how candles confirm or fail internal and external structural conditions using completed bars on an illustrative five-minute timeframe.",
+        "keyElements": [
+          "External low fixed at 100.00 and external high fixed at 140.00",
+          "Internal high referenced at 136.00",
+          "Step-by-step interactive controls: Play, Step, Previous candle, Reveal next candle, and Reset",
+          "Candle progress indicators (e.g., 3/9, 4/9, 5/9)",
+          "Status text detailing last completed close, time zone (America/New_York), and confirmation status of internal highs and lows"
+        ],
+        "commonMistakes": [
+          "Assuming candles crossing a level via wick excursion alone constitutes a confirmed break",
+          "Treating internal structure changes as automatic breaks of the selected external swing",
+          "Confusing illustrative invented prices and study frameworks with actual trade entry, stop, or target order execution rules"
+        ],
+        "verifiedAt": "2026-12-25T08:14:54.591Z"
+      }
+    },
+    {
+      "elementId": "data-structure-figure-chop",
+      "route": "/learn/internal-vs-external-structure/",
+      "type": "svg",
+      "selector": "figure[data-structure-figure=\"chop\"]",
+      "caption": "Local breaks inside a larger box. Repeated smaller turns can occur while both external boundaries remain intact. The box alone does not establish a directional trade.Illustrative index · five-minute detail · America/New_York · invented prices; no historical trading date.",
+      "domHash": "e0cacc50829dc39c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The figure illustrates local price swings occurring inside a larger fixed box between an external low of 100.00 and an external high of 140.00, featuring an internal high reference at 136.00.",
+        "keyElements": [
+          "External low fixed at 100.00",
+          "Internal high fixed at 136.00",
+          "External high fixed at 140.00",
+          "Repeated smaller price turns occurring between the boundaries"
+        ],
+        "commonMistakes": [
+          "Assuming the box alone establishes a directional trade",
+          "Failing to keep external boundaries intact while local turns occur"
+        ],
+        "verifiedAt": "2026-12-25T08:14:58.213Z"
+      }
+    }
+  ]
+}

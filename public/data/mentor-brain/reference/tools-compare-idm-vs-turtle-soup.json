@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-idm-vs-turtle-soup",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/idm-vs-turtle-soup/",
+  "title": "Inducement (IDM) vs. Turtle Soup",
+  "contentHash": "57920052dda777b71cca7fa08bcde921a0e41fcc3fef0073f8938f19c4400689",
+  "learnedAt": "2026-12-25T08:01:01.114Z",
+  "rawTextLength": 4789,
+  "headings": [
+    "Inducement (IDM) vs. Turtle Soup",
+    "Key Operational Distinction",
+    "Step Bar-by-Bar: Sweep vs. Acceptance",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "inducement",
+      "term": "Inducement (IDM)",
+      "summary": "Inducement is an internal trap that clears early entries right before a deeper continuation PD array, functioning as an internal swing trap preceding a deeper PD array.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/idm-vs-turtle-soup/",
+          "heading": "Key Operational Distinction",
+          "quote": "Inducement is an internal trap that clears early entries right before a deeper continuation PD array; Turtle Soup is a failed-breakout reversal at a major external swing.",
+          "capturedAt": "2026-12-25T08:01:01.114Z"
+        }
+      ]
+    },
+    {
+      "id": "turtle-soup",
+      "term": "Turtle Soup",
+      "summary": "Turtle Soup is a failed-breakout reversal at a major external swing, capturing mean-reversion or reversal after a false breakout.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/idm-vs-turtle-soup/",
+          "heading": "Key Operational Distinction",
+          "quote": "Turtle Soup is a failed-breakout reversal at a major external swing.",
+          "capturedAt": "2026-12-25T08:01:01.114Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/idm-vs-turtle-soup/",
+      "type": "interactive",
+      "selector": "#microstructure-lab",
+      "caption": "Step Bar-by-Bar: Sweep vs. Acceptance",
+      "domHash": "0c640ba0cdce941e",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Step Bar-by-Bar: Sweep vs. Acceptance on \"Inducement (IDM) vs. Turtle Soup\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "keyElements": [
+          "SWEEP RECLAIM LEVEL",
+          "ACCEPTANCE BREAK LEVEL",
+          "HL1",
+          "HH1",
+          "HL2",
+          "SWEEP",
+          "CISD"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T23:21:31.865Z"
+      }
+    }
+  ]
+}

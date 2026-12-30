@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-82-stop-placement-invalidation",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/stop-placement-invalidation/",
+  "title": "Stop Placement and Trade Invalidation",
+  "contentHash": "a14506b99155df8114d7abe30ddca72ad6227dc96d3a25bacea824d567db180a",
+  "learnedAt": "2026-12-25T07:52:03.486Z",
+  "rawTextLength": 13791,
+  "headings": [
+    "Stop Placement and Trade Invalidation",
+    "Key Takeaways",
+    "Trade Invalidation vs. Arbitrary Dollar or Fixed-Pip Stops",
+    "Why Obvious Stops Get Swept: Liquidity Pools vs. Protected Extremes",
+    "Invalidation Anchors Across SMC & Price-Action Entry Models",
+    "Spread Padding, Bid/Ask Mechanics & Volatility Buffers",
+    "Interactive Stop Buffer & Invalidation Geometry Lab",
+    "Time-Based Invalidation & The Never-Widen-Stops Rule",
+    "Three Stop-Placement Traps & Six Invalidation Gates",
+    "Frequently Asked Questions",
+    "Where should I place my stop loss on a liquidity sweep setup?+",
+    "Why did my short stop loss trigger even though the chart candle never touched my line?+",
+    "Is a mental stop loss as effective as a hard broker stop?+",
+    "Should my stop go behind the Fair Value Gap or behind the full swing extreme?+",
+    "Is it ever acceptable to widen my stop loss after entering a trade?+",
+    "What is time-based trade invalidation?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "trade-invalidation",
+      "term": "Trade Invalidation",
+      "summary": "Trade invalidation defines the exact chart price where the structural premise of a setup fails, forcing an objective exit rather than relying on arbitrary fixed-pip or dollar distances.",
+      "rules": [
+        "Anchor stops to structural invalidation first and calculate position size second."
+      ],
+      "prerequisites": [
+        "Market Structure Basics"
+      ],
+      "citations": [
+        {
+          "url": "/learn/stop-placement-invalidation/",
+          "heading": "Trade Invalidation vs. Arbitrary Dollar or Fixed-Pip Stops",
+          "quote": "Trade invalidation is the exact chart price where the structural premise of your setup fails-such as breaking below the swing low or liquidity-sweep wick that initiated a bullish displacement-forcing an objective exit.",
+          "capturedAt": "2026-12-25T07:52:03.486Z"
+        }
+      ]
+    },
+    {
+      "id": "spread-padding-bid-ask-mechanics",
+      "term": "Spread Padding and Bid/Ask Mechanics",
+      "summary": "Because charts display Bid prices by default, long stops trigger at the Bid while short stops trigger at the Ask. Short positions require adding current spread plus a volatility buffer to prevent premature spread tags.",
+      "rules": [
+        "Always turn on the Ask price line or add current spread plus buffer above swing highs when placing protective stops on short trades."
+      ],
+      "prerequisites": [
+        "Trade Invalidation"
+      ],
+      "citations": [
+        {
+          "url": "/learn/stop-placement-invalidation/",
+          "heading": "Key Takeaways",
+          "quote": "Short positions cover at the Ask price; adding current spread plus a small volatility buffer prevents premature spread tags.",
+          "capturedAt": "2026-12-25T07:52:03.486Z"
+        },
+        {
+          "url": "/learn/stop-placement-invalidation/",
+          "heading": "Spread Padding, Bid/Ask Mechanics & Volatility Buffers",
+          "quote": "Buffered Stop = Structural Invalidation ± (Session Bid/Ask Spread + 0.15×-0.25× Local ATR Noise Buffer)",
+          "capturedAt": "2026-12-25T07:52:03.486Z"
+        }
+      ]
+    },
+    {
+      "id": "time-based-invalidation",
+      "term": "Time-Based Invalidation",
+      "summary": "Time is an invalidation variable; if a setup stalls into midday chop and fails to expand toward session liquidity during a Kill Zone, the time premise expires and the position should be closed.",
+      "rules": [
+        "Close stagnant positions flat or reduce exposure before scheduled high-impact news or session rollovers if expansion fails to materialize."
+      ],
+      "prerequisites": [
+        "Trade Invalidation"
+      ],
+      "citations": [
+        {
+          "url": "/learn/stop-placement-invalidation/",
+          "heading": "Time-Based Invalidation & The Never-Widen-Stops Rule",
+          "quote": "Price is not the only invalidation variable-time matters too. If you enter an intraday setup during the London or New York morning Kill Zone expecting displacement toward session liquidity, and price stalls sideways into midday lunch chop, the time premise of the setup has expired even if price never hit your stop.",
+          "capturedAt": "2026-12-25T07:52:03.486Z"
+        }
+      ]
+    },
+    {
+      "id": "never-widen-stops-rule",
+      "term": "Never-Widen-Stops Rule",
+      "summary": "Widening a stop-loss further away mid-trade transforms a planned -1R loss into a larger loss, violating the fundamental position-sizing mathematics.",
+      "rules": [
+        "You may tighten a stop only after structure confirms in your favor-never widen a stop away from price to give a losing idea more room."
+      ],
+      "prerequisites": [
+        "Trade Invalidation"
+      ],
+      "citations": [
+        {
+          "url": "/learn/stop-placement-invalidation/",
+          "heading": "Time-Based Invalidation & The Never-Widen-Stops Rule",
+          "quote": "Never Widen a Stop: Moving a stop further away mid-trade turns a planned -1R loss into -2R or -3R and invalidates your entire position-sizing math.",
+          "capturedAt": "2026-12-25T07:52:03.486Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-spi-figure-hero",
+      "route": "/learn/stop-placement-invalidation/",
+      "type": "svg",
+      "selector": "figure[data-spi-figure=\"hero\"]",
+      "caption": "Place stops strictly where market structure proves the setup wrong, pad for spread/volatility, and adjust position size rather than shrinking stops arbitrarily.",
+      "domHash": "ecfbf550e9035476",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Place stops strictly where market structure proves the setup wrong, pad for spread/volatility, and adjust position size rather than shrinking stops arbitrarily. on \"Stop Placement and Trade Invalidation\". Place stops strictly where market structure proves the setup wrong, pad for spread/volatility, and adjust position size rather than shrinking stops arbitrarily.",
+        "keyElements": [
+          "1. Spot Pool Trap",
+          "Avoid Flush Equal Lows",
+          "Where crowd stops cluster",
+          "2. Structural Anchor",
+          "Sweep Wick / OB Edge",
+          "Where thesis is disproven",
+          "3. Spread + ATR Pad",
+          "Ask/Bid Noise Buffer"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:29:20.534Z"
+      }
+    },
+    {
+      "elementId": "data-spi-figure-trap",
+      "route": "/learn/stop-placement-invalidation/",
+      "type": "svg",
+      "selector": "figure[data-spi-figure=\"trap\"]",
+      "caption": "Waiting for the sweep and displacement before placing your stop beyond the sweep extreme aligns invalidation with objective structural failure.",
+      "domHash": "bdc88c2990b583f6",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Waiting for the sweep and displacement before placing your stop beyond the sweep extreme aligns invalidation with objective structural failure. on \"Stop Placement and Trade Invalidation\". Waiting for the sweep and displacement before placing your stop beyond the sweep extreme aligns invalidation with objective structural failure.",
+        "keyElements": [
+          "Wrong: Stop Parked on Equal Lows",
+          "Wick sweeps 1.0840 pool, stops you, then rallies",
+          "Right: Stop Beyond Sweep Wick + Buffer",
+          "Enter after reclaim; invalidation sits past sweep"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:30:55.792Z"
+      }
+    },
+    {
+      "elementId": "data-spi-figure-anchors",
+      "route": "/learn/stop-placement-invalidation/",
+      "type": "svg",
+      "selector": "figure[data-spi-figure=\"anchors\"]",
+      "caption": "Tighter internal FVG stops raise nominal R:R ratios on paper while wider swing-extreme stops reduce wick stop-out frequency.",
+      "domHash": "68ea344dabcd0bed",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Tighter internal FVG stops raise nominal R:R ratios on paper while wider swing-extreme stops reduce wick stop-out frequency. on \"Stop Placement and Trade Invalidation\". Tighter internal FVG stops raise nominal R:R ratios on paper while wider swing-extreme stops reduce wick stop-out frequency.",
+        "keyElements": [
+          "1. Sweep + MSS Anchor",
+          "Beyond Sweep Extreme + Buffer",
+          "Highest structural survival",
+          "2. Order Block Anchor",
+          "Beyond Opposite OB Extreme",
+          "50% mid-OB close is aggressive",
+          "3. Fair Value Gap Anchor",
+          "Beyond Candle 1 Extreme"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:32:31.404Z"
+      }
+    },
+    {
+      "elementId": "data-spi-figure-buffer",
+      "route": "/learn/stop-placement-invalidation/",
+      "type": "svg",
+      "selector": "figure[data-spi-figure=\"buffer\"]",
+      "caption": "Because short buy-to-cover orders fill at the Ask price, failing to pad above swing highs exposes shorts to spread-widening stop tags.",
+      "domHash": "6c361594d3bea76a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Because short buy-to-cover orders fill at the Ask price, failing to pad above swing highs exposes shorts to spread-widening stop tags. on \"Stop Placement and Trade Invalidation\". Because short buy-to-cover orders fill at the Ask price, failing to pad above swing highs exposes shorts to spread-widening stop tags.",
+        "keyElements": [
+          "Long Position Protective Stop",
+          "Triggers on Bid Price (Matches Chart Low)",
+          "Add 0.15x–0.25x ATR noise pad below low",
+          "Short Position Protective Stop",
+          "Triggers on Ask Price (Bid + Spread)",
+          "Must pad Swing High + Spread + Buffer"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:34:06.606Z"
+      }
+    },
+    {
+      "elementId": "data-spi-figure-scene",
+      "route": "/learn/stop-placement-invalidation/",
+      "type": "interactive",
+      "selector": "figure[data-spi-figure=\"scene\"]",
+      "caption": "Synthetic invalidation exercise: place stops beyond confirmed sweep extremes plus spread buffer, and honor hard exits without widening.",
+      "domHash": "0bfca6ad6158f4ae",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic invalidation exercise: place stops beyond confirmed sweep extremes plus spread buffer, and honor hard exits without widening. on \"Stop Placement and Trade Invalidation\". Synthetic invalidation exercise: place stops beyond confirmed sweep extremes plus spread buffer, and honor hard exits without widening. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Equal Low Liquidity Pool",
+          "Protective Stop Line",
+          "Pool: 1.0840",
+          "Waiting for Sweep",
+          "1. Prior Swing Low Pool"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T18:35:42.505Z"
+      }
+    },
+    {
+      "elementId": "data-spi-figure-calculator",
+      "route": "/learn/stop-placement-invalidation/",
+      "type": "svg",
+      "selector": "figure[data-spi-figure=\"calculator\"]",
+      "domHash": "32d7d7768ba3f6bf",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-spi-figure-calculator on \"Stop Placement and Trade Invalidation\".",
+        "keyElements": [
+          "SVG element (figure[data-spi-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:37:17.544Z"
+      }
+    },
+    {
+      "elementId": "data-spi-figure-sequence",
+      "route": "/learn/stop-placement-invalidation/",
+      "type": "svg",
+      "selector": "figure[data-spi-figure=\"sequence\"]",
+      "domHash": "48b5005efb2217c8",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-spi-figure-sequence on \"Stop Placement and Trade Invalidation\".",
+        "keyElements": [
+          "SVG element (figure[data-spi-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:38:53.211Z"
+      }
+    },
+    {
+      "elementId": "data-spi-figure-checklist",
+      "route": "/learn/stop-placement-invalidation/",
+      "type": "svg",
+      "selector": "figure[data-spi-figure=\"checklist\"]",
+      "domHash": "6bbd58eb3f32c491",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-spi-figure-checklist on \"Stop Placement and Trade Invalidation\".",
+        "keyElements": [
+          "SVG element (figure[data-spi-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:40:28.219Z"
+      }
+    }
+  ]
+}

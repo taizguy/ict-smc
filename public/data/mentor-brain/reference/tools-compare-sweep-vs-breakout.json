@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-sweep-vs-breakout",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/sweep-vs-breakout/",
+  "title": "Liquidity Sweep vs. Genuine Breakout",
+  "contentHash": "b5424290957494fe7f0b116ee690472f7d8b9f901ced1850e36363aa20a62f3a",
+  "learnedAt": "2026-12-25T08:00:45.891Z",
+  "rawTextLength": 5155,
+  "headings": [
+    "Liquidity Sweep vs. Genuine Breakout",
+    "Key Operational Distinction",
+    "Step Bar-by-Bar: Sweep vs. Acceptance",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "liquidity-sweep",
+      "term": "Liquidity Sweep",
+      "summary": "A price action event where price pierces a key level, collects stops, and immediately rejects back inside the range with opposite displacement.",
+      "rules": [
+        "A Sweep rejects and reclaims the old range"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/sweep-vs-breakout/",
+          "heading": "Key Operational Distinction",
+          "quote": "A Sweep rejects and reclaims the old range; a Breakout accepts and builds a new range beyond the level.",
+          "capturedAt": "2026-12-25T08:00:45.891Z"
+        }
+      ]
+    },
+    {
+      "id": "genuine-breakout",
+      "term": "Genuine Breakout",
+      "summary": "A price action event where price drives through a key level, closes firmly beyond it, and establishes sustained acceptance.",
+      "rules": [
+        "A Breakout accepts and builds a new range beyond the level"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/sweep-vs-breakout/",
+          "heading": "Key Operational Distinction",
+          "quote": "A Sweep rejects and reclaims the old range; a Breakout accepts and builds a new range beyond the level.",
+          "capturedAt": "2026-12-25T08:00:45.891Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/sweep-vs-breakout/",
+      "type": "interactive",
+      "selector": "#microstructure-lab",
+      "caption": "Step Bar-by-Bar: Sweep vs. Acceptance",
+      "domHash": "0c640ba0cdce941e",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Step Bar-by-Bar: Sweep vs. Acceptance on \"Liquidity Sweep vs. Genuine Breakout\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "keyElements": [
+          "SWEEP RECLAIM LEVEL",
+          "ACCEPTANCE BREAK LEVEL",
+          "HL1",
+          "HH1",
+          "HL2",
+          "SWEEP",
+          "CISD"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T23:15:00.885Z"
+      }
+    }
+  ]
+}

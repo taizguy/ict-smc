@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-09-what-is-a-swing-the-atom-of-structure",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/what-is-a-swing-the-atom-of-structure/",
+  "title": "What Is a Swing? The Atom of Structure",
+  "contentHash": "11f081cbd374de5a2473a13e75cc7a4a82b6589d9566288cb0f614b941bd1869",
+  "learnedAt": "2026-12-25T07:31:38.266Z",
+  "rawTextLength": 34662,
+  "headings": [
+    "What Is a Swing? The Atom of Structure",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. What Is a Swing High and Swing Low?",
+    "2. Anatomy: The Strict 3-Candle Rule",
+    "The Mathematical Conditions",
+    "Edge Cases You Will Meet on Real Charts",
+    "3. Why Swings Form: The Auction & Order-Book Mechanism",
+    "4. Wicks vs. Bodies: The Non-Negotiable Convention",
+    "5. Step-by-Step: How to Mark Swings on a Blank Chart",
+    "6. The Swing Hierarchy: STL, ITL, LTL and STH, ITH, LTH",
+    "Bullish Lows Hierarchy (Support Structure)",
+    "Bearish Highs Hierarchy (Resistance Structure)",
+    "7. Protected Swings vs. Weak (Target) Swings",
+    "Protected Swing (The Trend Anchor)",
+    "Weak Swing (The Liquidity Target)",
+    "8. How Swings Build Market Structure (HH, HL, LH, LL)",
+    "9. Swings as Liquidity Pools (BSL, SSL, Equal Highs/Lows)",
+    "10. Worked Examples with Exact Futures Numbers (NQ & ES)",
+    "Example A: Valid 3-Candle Swing High on NQ (15-Minute Chart)",
+    "Example B: Protected Swing Low vs. Sweep on ES (5-Minute Chart)",
+    "Example C: Invalidated Swing (No Confirmation)",
+    "11. Swing High/Low vs. Related Concepts",
+    "12. Multi-Timeframe Swing Alignment",
+    "13. Futures-Specific Rules: RTH, ETH, Ticks, and Rollovers",
+    "14. When Swings Fail: Sweeps, Traps, and Chop",
+    "15. Detecting Swings: Manual, Indicators, and Code Logic",
+    "Manual vs. Automated Indicators",
+    "Clean Pine Script / Python Detection Logic (No Look-Ahead Bias)",
+    "16. Common Mistakes (And How to Fix Them)",
+    "17. Pros, Cons, and Myths",
+    "Pros & Cons",
+    "Myths vs. Reality",
+    "18. Learning Roadmap (Beginner to Advanced)",
+    "19. Glossary",
+    "20. Frequently Asked Questions (FAQs)",
+    "What is a swing high and swing low in trading?+",
+    "Do you use candle wicks or bodies to mark swing highs and lows?+",
+    "How many candles does it take to form a swing high or swing low?+",
+    "What is the difference between a protected swing and a weak swing?+",
+    "What do STL, ITL, and LTL mean?+",
+    "Why do swing highs and lows get swept before price reverses?+",
+    "How do swing highs and lows work in futures trading like NQ and ES?+",
+    "21. Next Steps & Practice",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters"
+  ],
+  "concepts": [
+    {
+      "id": "swing-high",
+      "term": "Swing High",
+      "summary": "A swing high is a three-candle price peak where the middle candle's high sits strictly above the highs of the candles immediately to its left and right.",
+      "rules": [
+        "C2 High must be strictly greater than C1 High",
+        "C2 High must be strictly greater than C3 High",
+        "Confirmation occurs at the close of C3",
+        "Mark the exact tip of C2's upper wick"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/what-is-a-swing-the-atom-of-structure/",
+          "heading": "Quick Answer",
+          "quote": "A swing high is a three-candle price peak where the middle candle's high sits strictly above the highs of the candles immediately to its left and right.",
+          "capturedAt": "2026-12-25T07:31:38.266Z"
+        }
+      ]
+    },
+    {
+      "id": "swing-low",
+      "term": "Swing Low",
+      "summary": "A swing low is a three-candle trough where the middle candle's low sits strictly below both neighboring lows.",
+      "rules": [
+        "C2 Low must be strictly less than C1 Low",
+        "C2 Low must be strictly less than C3 Low",
+        "Confirmation occurs at the close of C3",
+        "Mark the exact tip of C2's lower wick"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/what-is-a-swing-the-atom-of-structure/",
+          "heading": "Quick Answer",
+          "quote": "A swing low is the mirror image: a three-candle trough where the middle candle's low sits strictly below both neighboring lows.",
+          "capturedAt": "2026-12-25T07:31:38.266Z"
+        }
+      ]
+    },
+    {
+      "id": "protected-swing",
+      "term": "Protected Swing",
+      "summary": "A protected swing is a swing level that caused a confirmed Break of Structure and serves as a structural invalidation reference.",
+      "rules": [
+        "Must have caused a confirmed Break of Structure",
+        "Serves as a structural invalidation reference"
+      ],
+      "prerequisites": [
+        "Swing High",
+        "Swing Low"
+      ],
+      "citations": [
+        {
+          "url": "/learn/what-is-a-swing-the-atom-of-structure/",
+          "heading": "Key Takeaways",
+          "quote": "The swing that launched a qualifying structure break is labelled protected; a weak swing is a potential target within the chosen framework.",
+          "capturedAt": "2026-12-25T07:31:38.266Z"
+        }
+      ]
+    },
+    {
+      "id": "weak-swing",
+      "term": "Weak Swing",
+      "summary": "A weak swing is a potential target within the chosen framework that failed to break opposing structure or sits in the path of the trend.",
+      "rules": [
+        "Failed to break opposing structure, or sits in the path of the trend",
+        "Acts as a potential target within the framework"
+      ],
+      "prerequisites": [
+        "Swing High",
+        "Swing Low"
+      ],
+      "citations": [
+        {
+          "url": "/learn/what-is-a-swing-the-atom-of-structure/",
+          "heading": "Key Takeaways",
+          "quote": "a weak swing is a potential target within the chosen framework.",
+          "capturedAt": "2026-12-25T07:31:38.266Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-swing-figure-atom",
+      "route": "/learn/what-is-a-swing-the-atom-of-structure/",
+      "type": "svg",
+      "selector": "figure[data-swing-figure=\"atom\"]",
+      "caption": "The Atom of Structure. Connecting confirmed 3-candle swing highs and swing lows turns raw price noise into a readable structural skeleton.Illustrative diagram, not historical market data.",
+      "domHash": "0fd5fdc76e407f1c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates the concept of the atom of structure by showing how raw price candle data on the left is transformed into a readable structural skeleton of alternating swing highs and swing lows on the right.",
+        "keyElements": [
+          "Raw candles panel showing chaotic price movement",
+          "Confirmed swing skeleton panel displaying connected turning points",
+          "Swing High (SH) labels marking price peaks",
+          "Swing Low (SL) labels marking price troughs",
+          "An arrow pointing from the raw candles to the confirmed structural skeleton"
+        ],
+        "commonMistakes": [
+          "Treating unconfirmed three-candle formations as finished swings before the third candle closes",
+          "Switching between candle wicks and candle bodies inconsistently when marking swings",
+          "Treating every tiny three-candle bump on lower timeframes as equal in weight without filtering structural context"
+        ],
+        "verifiedAt": "2026-12-25T08:13:29.025Z"
+      }
+    },
+    {
+      "elementId": "data-swing-figure-validator",
+      "route": "/learn/what-is-a-swing-the-atom-of-structure/",
+      "type": "svg",
+      "selector": "figure[data-swing-figure=\"validator\"]",
+      "caption": "3-Candle Swing Validator. Compare C2 with both neighbors, then close C3. A tie fails the strict rule; an unfinished C3 cannot confirm a swing.NQ · 15 minutes · America/New_York · illustrative, invented prices; no historical trading date.",
+      "domHash": "44c6fae7bd9ec0d5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the 3-Candle Swing Validator interactive element displaying a confirmed swing high based on three candles labeled C1, C2, and C3 with invented NQ prices.",
+        "keyElements": [
+          "C1 high price at 20,445.50",
+          "C2 high price at 20,468.75 representing the peak",
+          "C3 high price at 20,442.00",
+          "Selected toggle for Swing high",
+          "Checkbox indicating C3 has closed",
+          "Confirmation message showing mathematical verification where 20,468.75 is greater than both C1 and C3 highs",
+          "Pivot time at 10:00 and confirmation time at 10:30 America/New_York"
+        ],
+        "commonMistakes": [
+          "Treating an unfinished C3 as a confirmed swing",
+          "Ignoring ties which fail the strict greater-than rule",
+          "Confusing price wick extremes with candle bodies"
+        ],
+        "verifiedAt": "2026-12-25T08:13:33.171Z"
+      }
+    },
+    {
+      "elementId": "data-swing-figure-auction",
+      "route": "/learn/what-is-a-swing-the-atom-of-structure/",
+      "type": "interactive",
+      "selector": "figure[data-swing-figure=\"auction\"]",
+      "caption": "One possible auction sequence. Hypothetical buying, passive selling and later selling illustrate one possible explanation. Candles cannot verify the orders or participant motives.Illustrative diagram, not historical market data.",
+      "domHash": "e4a789f9199b2a36",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display an illustrative diagram detailing one possible auction sequence at a swing high, showing a hypothetical order book alongside a three-candle sequence (C1, C2, C3). It highlights concepts like aggressive buying, absorption at the peak, later selling, and inferred stops.",
+        "keyElements": [
+          "Three-candle price sequence labeled C1, C2, and C3",
+          "Hypothetical order book showing C2 high and ask levels",
+          "Inferred stops indicated above the swing high",
+          "Interactive controls including Play, Step, and Reset buttons",
+          "Explanatory text stating that candles cannot verify orders or participant motives"
+        ],
+        "commonMistakes": [
+          "Assuming candles alone can verify underlying orders or participant motives",
+          "Treating the illustrative diagram as actual historical market data",
+          "Confusing inferred stop levels with visible order book data"
+        ],
+        "verifiedAt": "2026-12-25T08:13:38.212Z"
+      }
+    },
+    {
+      "elementId": "data-swing-figure-wick",
+      "route": "/learn/what-is-a-swing-the-atom-of-structure/",
+      "type": "svg",
+      "selector": "figure[data-swing-figure=\"wick\"]",
+      "caption": "Wick vs. Body Rule Strip. Under this chapter’s close-based convention, a wick marks the swing, a trade-through and return is a sweep, and a close beyond the selected reference is a structural break.Illustrative diagram, not historical market data.",
+      "domHash": "f6ed97a205c51398",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays three illustrative panels explaining the Wick vs. Body Rule Strip convention: the first shows a wick reference defining a swing level, the second depicts a trade-through and return illustrating a liquidity sweep, and the third demonstrates a candle body closing beyond the reference line for a structural break.",
+        "keyElements": [
+          "Wick reference panel showing a horizontal dashed line and a candle marking the swing level",
+          "Trade-through and return panel illustrating the sweep convention with a wick extending above the dashed line",
+          "Close beyond reference panel illustrating the close-based BOS convention with a candle body closing past the dashed line"
+        ],
+        "commonMistakes": [
+          "Switching inconsistently between candle wicks and candle bodies when marking swings",
+          "Treating a wick piercing followed by a return as a confirmed structural break rather than a sweep"
+        ],
+        "verifiedAt": "2026-12-25T08:13:41.736Z"
+      }
+    },
+    {
+      "elementId": "data-swing-figure-hierarchy",
+      "route": "/learn/what-is-a-swing-the-atom-of-structure/",
+      "type": "interactive",
+      "selector": "figure[data-swing-figure=\"hierarchy\"]",
+      "caption": "The 3-Tier Fractal Pyramid (STL → ITL → LTL). Neighboring confirmed short-term lows establish intermediate lows; neighboring confirmed intermediate lows establish a long-term low. An FVG or sweep does not replace those comparisons.Illustrative diagram, not historical market data.",
+      "domHash": "f93012185552b2c8",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The diagrams illustrate the 3-Tier Fractal Pyramid hierarchy (STL to ITL to LTL) where raw 3-candle short-term lows stack into intermediate and long-term structures based strictly on neighbor comparisons.",
+        "keyElements": [
+          "Nine confirmed short-term lows (STL 1 through STL 9)",
+          "Intermediate-term lows (ITL) established by neighboring confirmed STLs",
+          "Long-term low (LTL) established by neighboring intermediate-term lows",
+          "Interactive controls including Play, Step buttons, and Reset"
+        ],
+        "commonMistakes": [
+          "Assuming an FVG rebalance or liquidity sweep can replace the strict neighbor comparisons required to promote an STL to an ITL or LTL",
+          "Treating every tiny 3-candle bump as equal without organizing them into the fractal hierarchy"
+        ],
+        "verifiedAt": "2026-12-25T08:13:46.115Z"
+      }
+    },
+    {
+      "elementId": "data-swing-figure-protected",
+      "route": "/learn/what-is-a-swing-the-atom-of-structure/",
+      "type": "svg",
+      "selector": "figure[data-swing-figure=\"protected\"]",
+      "caption": "Protected vs. Weak Swings. The invented ES rally closes above 5,894.00 at 5,896.50. Its origin at 5,880.25 is a selected protected-low reference, not a guaranteed defense or safe stop.ES · 5 minutes · America/New_York · illustrative, invented prices; no historical trading date.",
+      "domHash": "adb4f495eef88236",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image illustrates protected versus weak swings using an invented ES rally closing above the 5,894.00 prior high at 5,896.50, with its origin marked as a selected protected-low reference at 5,880.25.",
+        "keyElements": [
+          "Prior high at 5,894.00",
+          "Rally closing at 5,896.50",
+          "Selected protected low at 5,880.25",
+          "A structural reference can still fail",
+          "Intermediate low point at 5,883.50",
+          "ES 5 minutes America/New_York illustrative chart"
+        ],
+        "commonMistakes": [
+          "Treating a selected protected-low reference as a guaranteed defense or safe stop",
+          "Assuming structural references cannot fail"
+        ],
+        "verifiedAt": "2026-12-25T08:13:49.118Z"
+      }
+    },
+    {
+      "elementId": "data-swing-figure-states",
+      "route": "/learn/what-is-a-swing-the-atom-of-structure/",
+      "type": "svg",
+      "selector": "figure[data-swing-figure=\"states\"]",
+      "caption": "The Three Structural States. Three-panel comparison of bullish uptrend swings, bearish downtrend swings, and sideways range swings.Illustrative diagram, not historical market data.",
+      "domHash": "2117ebfc48971c13",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a three-panel comparison illustrating the three structural states of market swings: bullish uptrend swings, bearish downtrend swings, and sideways range swings.",
+        "keyElements": [
+          "Bullish panel showing a sequence of HL and HH structural states",
+          "Bearish panel showing a sequence of LH and LL structural states",
+          "Range panel showing EQH and EQL structural states"
+        ],
+        "commonMistakes": [
+          "Treating structural states as guaranteed future outcomes",
+          "Confusing the different types of swing states without proper context"
+        ],
+        "verifiedAt": "2026-12-25T08:13:54.470Z"
+      }
+    },
+    {
+      "elementId": "data-swing-figure-fractal",
+      "route": "/learn/what-is-a-swing-the-atom-of-structure/",
+      "type": "svg",
+      "selector": "figure[data-swing-figure=\"fractal\"]",
+      "caption": "3-Candle Swing vs. 5-Bar Williams Fractal. The same candles can meet a one-bar-right swing rule and fail a two-bars-right fractal filter. These are different definitions, not competing guarantees.Illustrative diagram, not historical market data.",
+      "domHash": "e035fde2b34ad211",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram compares a 3-candle swing rule against a 5-bar Williams fractal, showing that identical price candles can qualify as a swing under a one-bar-right rule while failing a two-bars-right fractal filter.",
+        "keyElements": [
+          "One bar on each side panel showing a confirmed local peak with a solid circle on the middle candle wick",
+          "Two bars on each side panel showing the same candles where the second right bar exceeds the peak, indicated by a dashed circle",
+          "Caption text detailing that these are different definitions and not competing guarantees"
+        ],
+        "commonMistakes": [
+          "Treating different swing definitions as competing guarantees rather than distinct lookback rules",
+          "Assuming that a 3-candle swing confirmation guarantees the same outcome as a 5-bar fractal filter"
+        ],
+        "verifiedAt": "2026-12-25T08:13:57.447Z"
+      }
+    },
+    {
+      "elementId": "data-swing-figure-session",
+      "route": "/learn/what-is-a-swing-the-atom-of-structure/",
+      "type": "svg",
+      "selector": "figure[data-swing-figure=\"session\"]",
+      "caption": "Futures RTH vs. ETH Session Map. US cash-equity window: 09:30–16:00 America/New_York. Globex and platform session templates differ; session membership alone does not establish depth or swing quality.Illustrative diagram, not historical market data.",
+      "domHash": "e825f666ffd58fa3",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a Futures RTH vs. ETH Session Map illustrating the US cash-equity study window from 09:30 to 16:00 America/New_York relative to overnight and extended session hours.",
+        "keyElements": [
+          "US cash-equity study window spanning 09:30 to 16:00 America/New_York",
+          "Overnight session region prior to 09:30",
+          "Post-market or extended session region after 16:00 up to 17:00 and beyond",
+          "Schematic price line showing highs and lows across the session timeline"
+        ],
+        "commonMistakes": [
+          "Assuming session membership alone establishes order flow depth or swing quality",
+          "Treating illustrative schematic diagrams as historical market data"
+        ],
+        "verifiedAt": "2026-12-25T08:14:04.738Z"
+      }
+    }
+  ]
+}

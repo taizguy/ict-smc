@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-mmbm-vs-mmsm",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/mmbm-vs-mmsm/",
+  "title": "Market Maker Buy Model (MMBM) vs. Market Maker Sell Model (MMSM)",
+  "contentHash": "5b30ffbdc921a188df1fabdda2706066c8c0d25f456b0e788a719d4916f1722b",
+  "learnedAt": "2026-12-25T08:01:49.950Z",
+  "rawTextLength": 4867,
+  "headings": [
+    "Market Maker Buy Model (MMBM) vs. Market Maker Sell Model (MMSM)",
+    "Key Operational Distinction",
+    "Step 4-Stage Market Maker Curve",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "mmbm",
+      "term": "Market Maker Buy Model (MMBM)",
+      "summary": "MMBM pairs a left-side sell-off into HTF discount with a right-side rally to original highs.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/mmbm-vs-mmsm/",
+          "heading": "Key Operational Distinction",
+          "quote": "MMBM pairs a left-side sell-off into HTF discount with a right-side rally to original highs",
+          "capturedAt": "2026-12-25T08:01:49.950Z"
+        }
+      ]
+    },
+    {
+      "id": "mmsm",
+      "term": "Market Maker Sell Model (MMSM)",
+      "summary": "MMSM pairs a left-side rally into HTF premium with a right-side sell-off to original lows.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/mmbm-vs-mmsm/",
+          "heading": "Key Operational Distinction",
+          "quote": "MMSM pairs a left-side rally into HTF premium with a right-side sell-off to original lows.",
+          "capturedAt": "2026-12-25T08:01:49.950Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/mmbm-vs-mmsm/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Step 4-Stage Market Maker Curve",
+      "domHash": "c310e8be4fadec24",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Step 4-Stage Market Maker Curve on \"Market Maker Buy Model (MMBM) vs. Market Maker Sell Model (MMSM)\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "ERL · BUYSIDE (BSL)",
+          "HTF DISCOUNT / SSL",
+          "ORIG",
+          "LEFT",
+          "SMR",
+          "TARGET"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:37:50.117Z"
+      }
+    }
+  ]
+}

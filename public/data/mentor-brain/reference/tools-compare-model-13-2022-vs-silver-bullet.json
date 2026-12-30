@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-model-13-2022-vs-silver-bullet",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/model-13-2022-vs-silver-bullet/",
+  "title": "ICT 2022 Mentorship vs. Silver Bullet: Study Variants",
+  "contentHash": "29f5b837058f07518726dd8ea7eb9b639a07c93cae248d662afcdf8fb12aa6c3",
+  "learnedAt": "2026-12-25T08:01:30.668Z",
+  "rawTextLength": 6111,
+  "headings": [
+    "ICT 2022 Mentorship vs. Silver Bullet: Study Variants",
+    "Key Operational Distinction",
+    "Scrub NY-ET Session Clock & Forming AMD Candle",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "ref-tools-compare-model-13-2022-vs-silver-bullet-ict-2022-mentor",
+      "term": "ICT 2022 Mentorship Model",
+      "summary": "A source-guided study of liquidity references, displacement, local structure and possible FVG retracement. The opening of the Charter Model 13 lecture explicitly connects it to the public 2022 model.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/model-13-2022-vs-silver-bullet/",
+          "heading": "Structural Specification Matrix",
+          "quote": "A source-guided study of liquidity references, displacement, local structure and possible FVG retracement. The opening of the Charter Model 13 lecture explicitly connects it to the public 2022 model.",
+          "capturedAt": "2026-12-25T08:01:30.668Z"
+        }
+      ]
+    },
+    {
+      "id": "ref-tools-compare-model-13-2022-vs-silver-bullet-ict-silver-bull",
+      "term": "ICT Silver Bullet Model",
+      "summary": "A time-based study model with entry windows in New York local time. The source distinguishes the available price framework from the smaller portion a trader might capture; exit need not occur within the entry hour.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/model-13-2022-vs-silver-bullet/",
+          "heading": "Structural Specification Matrix",
+          "quote": "A time-based study model with entry windows in New York local time. The source distinguishes the available price framework from the smaller portion a trader might capture; exit need not occur within the entry hour.",
+          "capturedAt": "2026-12-25T08:01:30.668Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/model-13-2022-vs-silver-bullet/",
+      "type": "interactive",
+      "selector": "#microstructure-lab",
+      "caption": "Scrub NY-ET Session Clock & Forming AMD Candle",
+      "domHash": "9d42f1dd23234848",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Scrub NY-ET Session Clock & Forming AMD Candle on \"ICT 2022 Mentorship vs. Silver Bullet: Study Variants\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "keyElements": [
+          "ASIA",
+          "LONDON",
+          "NY AM",
+          "NY PM",
+          "DAILY AMD",
+          "PO3",
+          "00:00",
+          "05:00"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T23:29:41.502Z"
+      }
+    }
+  ]
+}

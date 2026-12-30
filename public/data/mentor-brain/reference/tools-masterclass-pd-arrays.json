@@ -6,7 +6,7 @@
   "route": "/tools/masterclass/pd-arrays/",
   "title": "ICT PD Arrays: Gaps, Blocks and Their Boundaries",
   "contentHash": "09e9fe72c06bbbdec339f87a5e5999baee4042ebc046ef910e2327909e9ec668",
-  "learnedAt": "2026-12-24T12:57:28.829Z",
+  "learnedAt": "2026-12-25T07:56:19.270Z",
   "rawTextLength": 2673,
   "headings": [
     "ICT PD Arrays: Gaps, Blocks and Their Boundaries",
@@ -23,17 +23,170 @@
   ],
   "concepts": [
     {
-      "id": "ref-tools-masterclass-pd-arrays-ict-pd-arrays-gaps-blocks-and-th",
-      "term": "ICT PD Arrays: Gaps, Blocks and Their Boundaries",
-      "summary": "ICT PD Arrays: Gaps, Blocks and Their Boundaries\n\nSee the reference. Check its boundaries.",
+      "id": "ict-propulsion-block-masterclass",
+      "term": "ICT Propulsion Block Masterclass",
+      "summary": "Covers comparing an earlier order block with the later retest used in a propulsion study.",
       "rules": [],
       "prerequisites": [],
       "citations": [
         {
           "url": "/tools/masterclass/pd-arrays/",
+          "heading": "ICT Propulsion Block Masterclass",
+          "quote": "ICT Propulsion Block Masterclass",
+          "capturedAt": "2026-12-25T07:56:19.270Z"
+        },
+        {
+          "url": "/tools/masterclass/pd-arrays/",
           "heading": "ICT PD Arrays: Gaps, Blocks and Their Boundaries",
-          "quote": "ICT PD Arrays: Gaps, Blocks and Their Boundaries\n\nSee the reference. Check its boundaries.",
-          "capturedAt": "2026-12-24T12:57:28.829Z"
+          "quote": "Compare an earlier order block with the later retest used in a propulsion study.",
+          "capturedAt": "2026-12-25T07:56:19.270Z"
+        }
+      ]
+    },
+    {
+      "id": "ict-implied-fair-value-gap-masterclass",
+      "term": "ICT Implied Fair Value Gap Masterclass",
+      "summary": "Involves inspecting wick overlap and the midpoint references used for an implied FVG.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/pd-arrays/",
+          "heading": "ICT Implied Fair Value Gap Masterclass",
+          "quote": "ICT Implied Fair Value Gap Masterclass",
+          "capturedAt": "2026-12-25T07:56:19.270Z"
+        },
+        {
+          "url": "/tools/masterclass/pd-arrays/",
+          "heading": "ICT PD Arrays: Gaps, Blocks and Their Boundaries",
+          "quote": "Inspect wick overlap and the midpoint references used for an implied FVG.",
+          "capturedAt": "2026-12-25T07:56:19.270Z"
+        }
+      ]
+    },
+    {
+      "id": "ict-rejection-block-masterclass",
+      "term": "ICT Rejection Block Masterclass",
+      "summary": "Separates the wick extreme from the body-close reference in a rejection block.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/pd-arrays/",
+          "heading": "ICT Rejection Block Masterclass",
+          "quote": "ICT Rejection Block Masterclass",
+          "capturedAt": "2026-12-25T07:56:19.270Z"
+        },
+        {
+          "url": "/tools/masterclass/pd-arrays/",
+          "heading": "ICT PD Arrays: Gaps, Blocks and Their Boundaries",
+          "quote": "Separate the wick extreme from the body-close reference in a rejection block.",
+          "capturedAt": "2026-12-25T07:56:19.270Z"
+        }
+      ]
+    },
+    {
+      "id": "ict-mitigation-block-masterclass",
+      "term": "ICT Mitigation Block Masterclass",
+      "summary": "Follows the failure swing and reference revisit in a mitigation-block study.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/pd-arrays/",
+          "heading": "ICT Mitigation Block Masterclass",
+          "quote": "ICT Mitigation Block Masterclass",
+          "capturedAt": "2026-12-25T07:56:19.270Z"
+        },
+        {
+          "url": "/tools/masterclass/pd-arrays/",
+          "heading": "ICT PD Arrays: Gaps, Blocks and Their Boundaries",
+          "quote": "Follow the failure swing and reference revisit in a mitigation-block study.",
+          "capturedAt": "2026-12-25T07:56:19.270Z"
+        }
+      ]
+    },
+    {
+      "id": "reaper-fvg-a-sourced-nested-gap-variant",
+      "term": "Reaper FVG: A Sourced Nested-Gap Variant",
+      "summary": "Inspects the sourced nested-gap Reaper variant in its breaker context.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/pd-arrays/",
+          "heading": "Reaper FVG: A Sourced Nested-Gap Variant",
+          "quote": "Reaper FVG: A Sourced Nested-Gap Variant",
+          "capturedAt": "2026-12-25T07:56:19.270Z"
+        },
+        {
+          "url": "/tools/masterclass/pd-arrays/",
+          "heading": "ICT PD Arrays: Gaps, Blocks and Their Boundaries",
+          "quote": "Inspect the sourced nested-gap Reaper variant in its breaker context.",
+          "capturedAt": "2026-12-25T07:56:19.270Z"
+        }
+      ]
+    },
+    {
+      "id": "suspension-block-body-gaps-and-contract-context",
+      "term": "Suspension Block: Body Gaps and Contract Context",
+      "summary": "Compares adjacent body gaps with wick overlap and contract context.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/pd-arrays/",
+          "heading": "Suspension Block: Body Gaps and Contract Context",
+          "quote": "Suspension Block: Body Gaps and Contract Context",
+          "capturedAt": "2026-12-25T07:56:19.270Z"
+        },
+        {
+          "url": "/tools/masterclass/pd-arrays/",
+          "heading": "ICT PD Arrays: Gaps, Blocks and Their Boundaries",
+          "quote": "Compare adjacent body gaps with wick overlap and contract context.",
+          "capturedAt": "2026-12-25T07:56:19.270Z"
+        }
+      ]
+    },
+    {
+      "id": "rdrb-a-later-balanced-range-visit",
+      "term": "RDRB: A Later Balanced-Range Visit",
+      "summary": "Defines a later balanced-range revisit while keeping source limitations visible.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/pd-arrays/",
+          "heading": "RDRB: A Later Balanced-Range Visit",
+          "quote": "RDRB: A Later Balanced-Range Visit",
+          "capturedAt": "2026-12-25T07:56:19.270Z"
+        },
+        {
+          "url": "/tools/masterclass/pd-arrays/",
+          "heading": "ICT PD Arrays: Gaps, Blocks and Their Boundaries",
+          "quote": "Define a later balanced-range revisit while keeping source limitations visible.",
+          "capturedAt": "2026-12-25T07:56:19.270Z"
+        }
+      ]
+    },
+    {
+      "id": "the-ict-hangman-pd-array-masterclass",
+      "term": "The ICT Hangman PD Array Masterclass",
+      "summary": "Examines wick rejection and consequent-encroachment references in the named study.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/pd-arrays/",
+          "heading": "The ICT Hangman PD Array Masterclass",
+          "quote": "The ICT Hangman PD Array Masterclass",
+          "capturedAt": "2026-12-25T07:56:19.270Z"
+        },
+        {
+          "url": "/tools/masterclass/pd-arrays/",
+          "heading": "ICT PD Arrays: Gaps, Blocks and Their Boundaries",
+          "quote": "Examine wick rejection and consequent-encroachment references in the named study.",
+          "capturedAt": "2026-12-25T07:56:19.270Z"
         }
       ]
     }
@@ -46,7 +199,21 @@
       "selector": "figure.mc-stage-front",
       "caption": "ICT Propulsion Block MasterclassIllustrative concept animation",
       "domHash": "cf0f40e534cb3dae",
-      "hasStepControls": true
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "ICT Propulsion Block MasterclassIllustrative concept animation on \"ICT PD Arrays: Gaps, Blocks and Their Boundaries\". ICT Propulsion Block Masterclass Illustrative concept animation Includes interactive step/playback controls.",
+        "keyElements": [
+          "Earlier OB",
+          "Retest OB",
+          "Later block tests the earlier reference",
+          "ICT Propulsion Block Masterclass"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T21:57:34.203Z"
+      }
     }
   ]
 }

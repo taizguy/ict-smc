@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-sweep-vs-liquidity-run",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/sweep-vs-liquidity-run/",
+  "title": "Liquidity Sweep vs. Liquidity Run",
+  "contentHash": "760978b0e84330095a9779a3ecf0d3f28f9e21f1bcd4261850c1da874079a934",
+  "learnedAt": "2026-12-25T08:00:57.918Z",
+  "rawTextLength": 4765,
+  "headings": [
+    "Liquidity Sweep vs. Liquidity Run",
+    "Key Operational Distinction",
+    "Step Bar-by-Bar: Sweep vs. Acceptance",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "liquidity-sweep",
+      "term": "Liquidity Sweep",
+      "summary": "A short-lived stop raid followed by immediate reversal that initiates a reversal leg back into the range.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/sweep-vs-liquidity-run/",
+          "heading": "Key Operational Distinction",
+          "quote": "A Liquidity Sweep rejects the level and reverses; a Liquidity Run drives through the level with acceptance to reach a further target.",
+          "capturedAt": "2026-12-25T08:00:57.918Z"
+        },
+        {
+          "url": "/tools/compare/sweep-vs-liquidity-run/",
+          "heading": "Structural Specification Matrix",
+          "quote": "Short-lived stop raid followed by immediate reversal.",
+          "capturedAt": "2026-12-25T08:00:57.918Z"
+        }
+      ]
+    },
+    {
+      "id": "liquidity-run",
+      "term": "Liquidity Run",
+      "summary": "Sustained directional expansion through a liquidity pool toward a further target, expanding an active trend leg to external targets.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/sweep-vs-liquidity-run/",
+          "heading": "Structural Specification Matrix",
+          "quote": "Sustained directional expansion through a pool toward a further target.",
+          "capturedAt": "2026-12-25T08:00:57.918Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/sweep-vs-liquidity-run/",
+      "type": "interactive",
+      "selector": "#microstructure-lab",
+      "caption": "Step Bar-by-Bar: Sweep vs. Acceptance",
+      "domHash": "0c640ba0cdce941e",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Step Bar-by-Bar: Sweep vs. Acceptance on \"Liquidity Sweep vs. Liquidity Run\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "keyElements": [
+          "SWEEP RECLAIM LEVEL",
+          "ACCEPTANCE BREAK LEVEL",
+          "HL1",
+          "HH1",
+          "HL2",
+          "SWEEP",
+          "CISD"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T23:19:54.447Z"
+      }
+    }
+  ]
+}

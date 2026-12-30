@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-57-standard-deviation-projections",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/standard-deviation-projections/",
+  "title": "Standard Deviation Projections: Targets Beyond the Range",
+  "contentHash": "c73c8d271c5679dc2ce26e1d952b91b6a0346b7fbcff3ee6f293206b6b7af116",
+  "learnedAt": "2026-12-25T07:44:25.103Z",
+  "rawTextLength": 13764,
+  "headings": [
+    "Standard Deviation Projections: Targets Beyond the Range",
+    "Key Takeaways",
+    "Why traders project targets beyond the current range",
+    "Linear projection formula and Fibonacci orientation",
+    "Which leg should you anchor: manipulation leg, CBDR, or Asian range?",
+    "Reading -1.0, -2.0/-2.5, and -4.0 with HTF confluence",
+    "Invalidation rules and common projection errors",
+    "Interactive 3D Scene, SD Target Calculator & Verification Checklist",
+    "Frequently Asked Questions",
+    "What are standard deviation projections in ICT trading?+",
+    "Are ICT standard deviation levels the same as statistical standard deviation?+",
+    "How do you anchor Fibonacci for bullish vs. bearish standard deviation projections?+",
+    "Why are -2.0 and -2.5 considered key projection levels?+",
+    "When does price extend to the -4.0 standard deviation target?+",
+    "What invalidates an ICT standard deviation projection?+",
+    "Should you measure manipulation legs using candle wicks or candle bodies?+",
+    "Practice & Quiz",
+    "Scope and limitations",
+    "Where judgment is involved",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "standard-deviation-projections",
+      "term": "Standard Deviation Projections",
+      "summary": "Standard deviation projections replicate the height of a chosen manipulation leg, CBDR, or session range outward as linear multiples (-1.0, -2.0, -2.5, -4.0) using a two-point Fibonacci tool. They locate candidate targets and reaction zones beyond an old range rather than computing statistical sample variance or guaranteeing reversals.",
+      "rules": [
+        "ICT SD projections replicate a chosen price leg linearly using a two-point Fibonacci tool; they do not compute statistical sigma.",
+        "Declare one yardstick before expansion begins-switching from CBDR to a random candle leg mid-move invalidates backtest consistency.",
+        "Complete every verification gate before assigning -2.0/-2.5 or -4.0 as study objectives."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/standard-deviation-projections/",
+          "quote": "Standard deviation projections replicate the height of a chosen manipulation leg, CBDR, or session range outward as linear multiples (-1.0, -2.0, -2.5, -4.0) using a two-point Fibonacci tool. They locate candidate targets and reaction zones beyond an old range rather than computing statistical sample variance or guaranteeing reversals.",
+          "capturedAt": "2026-12-25T07:44:25.103Z"
+        }
+      ]
+    },
+    {
+      "id": "linear-projection-formula",
+      "term": "Linear Projection Formula",
+      "summary": "Formula used to calculate standard deviation projection levels based on two Fibonacci anchor points and a negative ratio multiplier.",
+      "rules": [
+        "Place Fib 1 on the manipulation sweep origin and Fib 0 on the inner pivot so negative ratios extend strictly in the expansion direction.",
+        "Keep log scale off."
+      ],
+      "prerequisites": [
+        "Standard Deviation Projections"
+      ],
+      "citations": [
+        {
+          "url": "/learn/standard-deviation-projections/",
+          "quote": "P(r) = P0 + r × (P1 - P0), where P1 is the Fib 1 origin extreme, P0 is the Fib 0 inner pivot, and r is the negative projection ratio (-1, -2, -2.5, -4).",
+          "capturedAt": "2026-12-25T07:44:25.103Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-sdp-figure-hero",
+      "route": "/learn/standard-deviation-projections/",
+      "type": "svg",
+      "selector": "figure[data-sdp-figure=\"hero\"]",
+      "caption": "Place Fib 1 on the manipulation sweep origin and Fib 0 on the inner pivot so negative ratios extend strictly in the expansion direction.",
+      "domHash": "89d59927599898a2",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Place Fib 1 on the manipulation sweep origin and Fib 0 on the inner pivot so negative ratios extend strictly in the expansion direction. on \"Standard Deviation Projections: Targets Beyond the Range\". Place Fib 1 on the manipulation sweep origin and Fib 0 on the inner pivot so negative ratios extend strictly in the expansion direction.",
+        "keyElements": [
+          "Bullish Expansion (Upward Targets)",
+          "1.0 Origin Sweep: 20,100.00",
+          "0.0 Pivot Start: 20,140.00",
+          "-1.0 (1x): 20,180.00",
+          "-2.0 to -2.5 Zone: 20,220 – 20,240",
+          "-4.0 Max: 20,300.00",
+          "Bearish Expansion (Downward Targets)",
+          "1.0 Origin Sweep High (Fib 1)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:24:19.402Z"
+      }
+    },
+    {
+      "elementId": "data-sdp-figure-math",
+      "route": "/learn/standard-deviation-projections/",
+      "type": "svg",
+      "selector": "figure[data-sdp-figure=\"math\"]",
+      "caption": "Linear projections locate geometric inspection prices; they never calculate statistical probability percentages.",
+      "domHash": "fb705efe8e8bccf8",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Linear projections locate geometric inspection prices; they never calculate statistical probability percentages. on \"Standard Deviation Projections: Targets Beyond the Range\". Linear projections locate geometric inspection prices; they never calculate statistical probability percentages.",
+        "keyElements": [
+          "Statistical Sigma (σ)",
+          "Computed from squared deviations",
+          "of N historical returns around mean",
+          "Not what Fib 0 / 1 / -2 computes",
+          "ICT Linear Range Projection",
+          "Replicates fixed leg width R = |P0 - P1|",
+          "P(r) = P0 + r × (P1 - P0) (Log OFF)",
+          "Candidate price locator only"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:25:54.424Z"
+      }
+    },
+    {
+      "elementId": "data-sdp-figure-anchors",
+      "route": "/learn/standard-deviation-projections/",
+      "type": "svg",
+      "selector": "figure[data-sdp-figure=\"anchors\"]",
+      "caption": "Declare one yardstick before expansion begins—switching from CBDR to a random candle leg mid-move invalidates backtest consistency.",
+      "domHash": "6b265bfd49f8c65e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Declare one yardstick before expansion begins—switching from CBDR to a random candle leg mid-move invalidates backtest consistency. on \"Standard Deviation Projections: Targets Beyond the Range\". Declare one yardstick before expansion begins—switching from CBDR to a random candle leg mid-move invalidates backtest consistency.",
+        "keyElements": [
+          "Manipulation Leg",
+          "Sweep before MSS",
+          "Best for intraday setups",
+          "Consistent wicks/bodies",
+          "CBDR (14:00–20:00 NY)",
+          "Afternoon consolidation",
+          "Daily range symmetry",
+          "Skip if abnormally wide"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:27:30.356Z"
+      }
+    },
+    {
+      "elementId": "data-sdp-figure-confluence",
+      "route": "/learn/standard-deviation-projections/",
+      "type": "svg",
+      "selector": "figure[data-sdp-figure=\"confluence\"]",
+      "caption": "Projection bands identify where to watch price behavior—always confirm structural evidence rather than blind limit fading.",
+      "domHash": "25452614e2559f61",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Projection bands identify where to watch price behavior—always confirm structural evidence rather than blind limit fading. on \"Standard Deviation Projections: Targets Beyond the Range\". Projection bands identify where to watch price behavior—always confirm structural evidence rather than blind limit fading.",
+        "keyElements": [
+          "1. Core Reaction (-2.0/-2.5)",
+          "Overlaps HTF Liquidity / FVG",
+          "LTF MSS confirms exhaustion",
+          "Take partials / review flip",
+          "2. Runaway Expansion (-4.0)",
+          "Full-bodied closes past -2.5",
+          "No LTF counter-shift appears",
+          "Avoid blind counter-fades"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:29:06.361Z"
+      }
+    },
+    {
+      "elementId": "data-sdp-figure-scene",
+      "route": "/learn/standard-deviation-projections/",
+      "type": "interactive",
+      "selector": "figure[data-sdp-figure=\"scene\"]",
+      "caption": "Inspect how P(r) = P0 + r × (P1 - P0) keeps all projection targets fixed while separating -2.5 reversals, -4.0 runaway expansions, and Fib 1 invalidations.",
+      "domHash": "5c7b73475ffa3ca9",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Inspect how P(r) = P0 + r × (P1 - P0) keeps all projection targets fixed while separating -2.5 reversals, -4.0 runaway expansions, and Fib 1 invalidations. on \"Standard Deviation Projections: Targets Beyond the Range\". Inspect how P(r) = P0 + r × (P1 - P0) keeps all projection targets fixed while separating -2.5 reversals, -4.0 runaway expansions, and Fib 1 invalidations. Includes interactive step/playback controls.",
+        "keyElements": [
+          "R=40",
+          "0.0 Pivot: 20140",
+          "1.0 Origin: 20100",
+          "08:30",
+          "08:45"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T12:30:43.111Z"
+      }
+    },
+    {
+      "elementId": "data-sdp-figure-sequence",
+      "route": "/learn/standard-deviation-projections/",
+      "type": "interactive",
+      "selector": "figure[data-sdp-figure=\"sequence\"]",
+      "caption": "Follow this exact 4-step sequence so anchors remain auditable before expansion unfolds.",
+      "domHash": "fd3ee7e01d5821a8",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Follow this exact 4-step sequence so anchors remain auditable before expansion unfolds. on \"Standard Deviation Projections: Targets Beyond the Range\". Follow this exact 4-step sequence so anchors remain auditable before expansion unfolds. Includes interactive step/playback controls.",
+        "keyElements": [
+          "INTERACTIVE element (figure[data-sdp-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T12:32:18.374Z"
+      }
+    },
+    {
+      "elementId": "data-sdp-figure-calculator",
+      "route": "/learn/standard-deviation-projections/",
+      "type": "svg",
+      "selector": "figure[data-sdp-figure=\"calculator\"]",
+      "caption": "Verify Fib 0 and Fib 1 positions immediately—if the orientation warning triggers, your Fib tool is inverted.",
+      "domHash": "c8013a6faaf61d15",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Verify Fib 0 and Fib 1 positions immediately—if the orientation warning triggers, your Fib tool is inverted. on \"Standard Deviation Projections: Targets Beyond the Range\". Verify Fib 0 and Fib 1 positions immediately—if the orientation warning triggers, your Fib tool is inverted.",
+        "keyElements": [
+          "SVG element (figure[data-sdp-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:33:52.860Z"
+      }
+    },
+    {
+      "elementId": "data-sdp-figure-checklist",
+      "route": "/learn/standard-deviation-projections/",
+      "type": "svg",
+      "selector": "figure[data-sdp-figure=\"checklist\"]",
+      "caption": "Complete every verification gate before assigning -2.0/-2.5 or -4.0 as study objectives.",
+      "domHash": "1bfd2dfff43edd61",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Complete every verification gate before assigning -2.0/-2.5 or -4.0 as study objectives. on \"Standard Deviation Projections: Targets Beyond the Range\". Complete every verification gate before assigning -2.0/-2.5 or -4.0 as study objectives.",
+        "keyElements": [
+          "SVG element (figure[data-sdp-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:35:28.279Z"
+      }
+    }
+  ]
+}

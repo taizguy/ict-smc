@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-41-0930-am-opening-range-theory",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/0930-am-opening-range-theory/",
+  "title": "ICT Opening Range: 9:30 to 10:00",
+  "contentHash": "94d484ab8410876281eeb6739ed6dfd7143f51583a5c132773fb00418abd2168",
+  "learnedAt": "2026-12-25T07:40:21.458Z",
+  "rawTextLength": 12870,
+  "headings": [
+    "ICT Opening Range: 9:30 to 10:00",
+    "Key Takeaways",
+    "What is an ICT opening range?",
+    "Which session windows should you study?",
+    "Worked example: freeze the range before judging the break",
+    "How do daylight saving, holidays and feeds change the study?",
+    "How to build a morning observation sheet",
+    "Compare the morning with the afternoon fairly",
+    "Frequently Asked Questions",
+    "Is the ICT 9:30 opening range the same as the first 1-minute candle?+",
+    "Why can't I lock the opening range before 10:00 AM New York?+",
+    "How is the 09:30-10:00 opening range different from the 08:00-09:30 Venom range?+",
+    "Should 09:30-10:00 and 13:30-14:00 opening ranges be combined in one dataset?+",
+    "What post-10:00 outcomes should an observation sheet track?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ict-opening-range-930-to-1000",
+      "term": "ICT Opening Range: 9:30 to 10:00",
+      "summary": "In ICT study, the 09:30-10:00 New York Opening Range is the highest and lowest traded price inside the first thirty minutes of the U.S. cash equity session. The range boundaries and 50% midpoint are frozen at the 10:00 close to classify subsequent price action.",
+      "rules": [
+        "Mark the 09:30 opening print immediately",
+        "Treat the high and low as developing until 10:00 closes",
+        "Freeze the boundaries and 50% midpoint only after 10:00 closes"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/0930-am-opening-range-theory/",
+          "quote": "In ICT study, the 09:30-10:00 New York Opening Range is the highest and lowest traded price inside the first thirty minutes of the U.S. cash equity session (America/New_York).",
+          "capturedAt": "2026-12-25T07:40:21.458Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-or-figure-hero",
+      "route": "/learn/0930-am-opening-range-theory/",
+      "type": "svg",
+      "selector": "figure[data-or-figure=\"hero\"]",
+      "caption": "Mark the 09:30 opening price immediately, update highs/lows only as they print, and freeze the 98–106 opening range at 10:00 ET.",
+      "domHash": "04b62aedcbded99a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Mark the 09:30 opening price immediately, update highs/lows only as they print, and freeze the 98–106 opening range at 10:00 ET. on \"ICT Opening Range: 9:30 to 10:00\". Mark the 09:30 opening price immediately, update highs/lows only as they print, and freeze the 98–106 opening range at 10:00 ET.",
+        "keyElements": [
+          "Developing Window (09:30–09:59)",
+          "09:30 Open: 100 | 09:40 Span: 98–103",
+          "09:52 New High: 106 expands box upward",
+          "Do NOT backdate 106 onto a 09:35 chart",
+          "Frozen Range at 10:00 ET",
+          "Frozen High: 106",
+          "50% Midpoint: 102",
+          "Frozen Low: 98"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T08:59:15.096Z"
+      }
+    },
+    {
+      "elementId": "data-or-figure-clock",
+      "route": "/learn/0930-am-opening-range-theory/",
+      "type": "svg",
+      "selector": "figure[data-or-figure=\"clock\"]",
+      "caption": "Each window uses date-aware America/New_York time; never merge 08:00 pre-open or 16:00 MOC context into the 09:30–10:00 opening range.",
+      "domHash": "7ab168a75b7a4515",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Each window uses date-aware America/New_York time; never merge 08:00 pre-open or 16:00 MOC context into the 09:30–10:00 opening range. on \"ICT Opening Range: 9:30 to 10:00\". Each window uses date-aware America/New_York time; never merge 08:00 pre-open or 16:00 MOC context into the 09:30–10:00 opening range.",
+        "keyElements": [
+          "00:00–00:30",
+          "Midnight",
+          "Overnight open",
+          "08:00–09:30",
+          "Venom Ref",
+          "Pre-open range",
+          "09:30–10:00",
+          "Morning OR"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:00:51.479Z"
+      }
+    },
+    {
+      "elementId": "data-or-figure-freeze",
+      "route": "/learn/0930-am-opening-range-theory/",
+      "type": "svg",
+      "selector": "figure[data-or-figure=\"freeze\"]",
+      "caption": "An excursion to 107 after 10:00 is above the frozen 98–106 box; returning below 106 is a different observation from sustained acceptance above it.",
+      "domHash": "edf7a2123239cd15",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An excursion to 107 after 10:00 is above the frozen 98–106 box; returning below 106 is a different observation from sustained acceptance above it. on \"ICT Opening Range: 9:30 to 10:00\". An excursion to 107 after 10:00 is above the frozen 98–106 box; returning below 106 is a different observation from sustained acceptance above it.",
+        "keyElements": [
+          "09:30 Open",
+          "100",
+          "Initial print only",
+          "09:40 Running",
+          "98–103",
+          "Running mid 100.5",
+          "09:52 Expansion",
+          "98–106"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:02:26.495Z"
+      }
+    },
+    {
+      "elementId": "data-or-figure-scene",
+      "route": "/learn/0930-am-opening-range-theory/",
+      "type": "interactive",
+      "selector": "figure[data-or-figure=\"scene\"]",
+      "caption": "Freeze the 98–106 boundaries at 10:00 ET before classifying later bars as acceptance, rejection, or unresolved chop.",
+      "domHash": "4cb53f94e96eebea",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Freeze the 98–106 boundaries at 10:00 ET before classifying later bars as acceptance, rejection, or unresolved chop. on \"ICT Opening Range: 9:30 to 10:00\". Freeze the 98–106 boundaries at 10:00 ET before classifying later bars as acceptance, rejection, or unresolved chop. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Midpoint 102",
+          "09:30",
+          "09:40",
+          "Developing Range",
+          "Wait for 10:00 close",
+          "09:40 Close: 102.5",
+          "1. 09:30 Open (100)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T09:04:02.566Z"
+      }
+    },
+    {
+      "elementId": "data-or-figure-outcomes",
+      "route": "/learn/0930-am-opening-range-theory/",
+      "type": "svg",
+      "selector": "figure[data-or-figure=\"outcomes\"]",
+      "caption": "A frozen opening range alone never supplies an entry signal—check whether a separate qualifying model triggered before the objective was reached.",
+      "domHash": "1a7dd0ec52d92194",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "A frozen opening range alone never supplies an entry signal—check whether a separate qualifying model triggered before the objective was reached. on \"ICT Opening Range: 9:30 to 10:00\". A frozen opening range alone never supplies an entry signal—check whether a separate qualifying model triggered before the objective was reached.",
+        "keyElements": [
+          "Sustained Acceptance",
+          "Breaks 106 -> holds 107+",
+          "Separate entry model check",
+          "Failed Break / Rejection",
+          "Pushes 107 -> closes < 106",
+          "Tests midpoint 102 / low 98",
+          "Unresolved Balance",
+          "Rotates inside 98–106"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:05:38.435Z"
+      }
+    },
+    {
+      "elementId": "data-or-figure-sequence",
+      "route": "/learn/0930-am-opening-range-theory/",
+      "type": "interactive",
+      "selector": "figure[data-or-figure=\"sequence\"]",
+      "caption": "Recording each stage in real-time order stops you from pretending a 09:52 high was known at 09:35.",
+      "domHash": "dd8846f51a9d14d5",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Recording each stage in real-time order stops you from pretending a 09:52 high was known at 09:35. on \"ICT Opening Range: 9:30 to 10:00\". Recording each stage in real-time order stops you from pretending a 09:52 high was known at 09:35. Includes interactive step/playback controls.",
+        "keyElements": [
+          "INTERACTIVE element (figure[data-or-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T09:07:14.504Z"
+      }
+    },
+    {
+      "elementId": "data-or-figure-checklist",
+      "route": "/learn/0930-am-opening-range-theory/",
+      "type": "svg",
+      "selector": "figure[data-or-figure=\"checklist\"]",
+      "caption": "A clean observation sheet prevents mistaking hindsight boxes for tradable real-time setups.",
+      "domHash": "392301e1051fe059",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "A clean observation sheet prevents mistaking hindsight boxes for tradable real-time setups. on \"ICT Opening Range: 9:30 to 10:00\". A clean observation sheet prevents mistaking hindsight boxes for tradable real-time setups.",
+        "keyElements": [
+          "SVG element (figure[data-or-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:08:50.149Z"
+      }
+    },
+    {
+      "elementId": "data-or-figure-calculator",
+      "route": "/learn/0930-am-opening-range-theory/",
+      "type": "svg",
+      "selector": "figure[data-or-figure=\"calculator\"]",
+      "caption": "Compare narrow vs. wide opening ranges fairly in points/ticks before choosing stop distances or midpoint expectations.",
+      "domHash": "18e4e65ee75f823d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Compare narrow vs. wide opening ranges fairly in points/ticks before choosing stop distances or midpoint expectations. on \"ICT Opening Range: 9:30 to 10:00\". Compare narrow vs. wide opening ranges fairly in points/ticks before choosing stop distances or midpoint expectations.",
+        "keyElements": [
+          "SVG element (figure[data-or-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:10:26.591Z"
+      }
+    }
+  ]
+}

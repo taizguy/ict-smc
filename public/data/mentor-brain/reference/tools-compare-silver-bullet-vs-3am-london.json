@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-silver-bullet-vs-3am-london",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/silver-bullet-vs-3am-london/",
+  "title": "Silver Bullet 60-Minute Window vs. 3 AM London Open Execution",
+  "contentHash": "5779862b8fdd7d83f36e2902ebdabc7062babdde6a20e8a1bd747585cf9271c4",
+  "learnedAt": "2026-12-25T08:01:37.092Z",
+  "rawTextLength": 5821,
+  "headings": [
+    "Silver Bullet 60-Minute Window vs. 3 AM London Open Execution",
+    "Key Operational Distinction",
+    "Scrub NY-ET Session Clock & Forming AMD Candle",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "silver-bullet-vs-3am-london",
+      "term": "Silver Bullet vs. 3 AM London",
+      "summary": "The London Silver Bullet entry hour overlaps part of a broader London-session study. Their entry conditions and exit rules should be stated separately.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/silver-bullet-vs-3am-london/",
+          "heading": "Key Operational Distinction",
+          "quote": "The London Silver Bullet entry hour overlaps part of a broader London-session study. Their entry conditions and exit rules should be stated separately.",
+          "capturedAt": "2026-12-25T08:01:37.092Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/silver-bullet-vs-3am-london/",
+      "type": "interactive",
+      "selector": "#microstructure-lab",
+      "caption": "Scrub NY-ET Session Clock & Forming AMD Candle",
+      "domHash": "9d42f1dd23234848",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Scrub NY-ET Session Clock & Forming AMD Candle on \"Silver Bullet 60-Minute Window vs. 3 AM London Open Execution\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "keyElements": [
+          "ASIA",
+          "LONDON",
+          "NY AM",
+          "NY PM",
+          "DAILY AMD",
+          "PO3",
+          "00:00",
+          "05:00"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T23:32:57.497Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-opening-ranges",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/opening-ranges/",
+  "title": "ICT Opening Ranges: Compare the Time References",
+  "contentHash": "0a8dd909df329b2b8dea5c52935ad78da5b89597ad009a8f9f70bb37bd5c57b4",
+  "learnedAt": "2026-12-25T07:56:29.697Z",
+  "rawTextLength": 1610,
+  "headings": [
+    "ICT Opening Ranges: Compare the Time References",
+    "Find your next study",
+    "The 5 Algorithmic Opening Ranges",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ref-tools-masterclass-opening-ranges-opening-ranges",
+      "term": "Opening Ranges",
+      "summary": "Five opening references compared in a focused lesson, including Midnight, London, NY Killzone, AM session, and PM session.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/opening-ranges/",
+          "heading": "ICT Opening Ranges: Compare the Time References",
+          "quote": "This focused lesson compares five opening-range references rather than presenting five separate courses.",
+          "capturedAt": "2026-12-25T07:56:29.697Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-opening-ranges-vis-1",
+      "route": "/tools/masterclass/opening-ranges/",
+      "type": "interactive",
+      "selector": "figure.mc-stage-front",
+      "caption": "The 5 Algorithmic Opening RangesIllustrative concept animation",
+      "domHash": "f1c3ce4cf5ca4464",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The 5 Algorithmic Opening RangesIllustrative concept animation on \"ICT Opening Ranges: Compare the Time References\". The 5 Algorithmic Opening Ranges Illustrative concept animation Includes interactive step/playback controls.",
+        "keyElements": [
+          "Midnight",
+          "London",
+          "NY Killzone",
+          "AM session",
+          "PM session",
+          "Session references",
+          "The 5 Algorithmic Opening Ranges"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:00:55.356Z"
+      }
+    }
+  ]
+}

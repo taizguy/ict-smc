@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-time-and-sessions-quarterly-shifts-ipda",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/time-and-sessions/quarterly-shifts-ipda/",
+  "title": "IPDA lookbacks & quarterly shifts",
+  "contentHash": "068d42394998d5275e7487d13d8aa231007c67506277078ed12f63af0580a6b8",
+  "learnedAt": "2026-12-25T08:04:54.988Z",
+  "rawTextLength": 6943,
+  "headings": [
+    "IPDA lookbacks & quarterly shifts",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "power-of-three",
+      "term": "Power of Three",
+      "summary": "AMD describes accumulation, manipulation and distribution as an ICT reading of a price path. Not every candle or session follows those three phases.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/time-and-sessions/quarterly-shifts-ipda/",
+          "heading": "Power of Three",
+          "quote": "AMD describes accumulation, manipulation and distribution as an ICT reading of a price path. Not every candle or session follows those three phases.",
+          "capturedAt": "2026-12-25T08:04:54.988Z"
+        }
+      ]
+    },
+    {
+      "id": "sessions-and-killzones",
+      "term": "Sessions & killzones",
+      "summary": "Killzones are named ICT observation windows around trading sessions. Liquidity and volatility vary by instrument, venue, holidays and news.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/time-and-sessions/quarterly-shifts-ipda/",
+          "heading": "Sessions & killzones",
+          "quote": "Killzones are named ICT observation windows around trading sessions. Liquidity and volatility vary by instrument, venue, holidays and news.",
+          "capturedAt": "2026-12-25T08:04:54.988Z"
+        }
+      ]
+    },
+    {
+      "id": "daily-bias",
+      "term": "Daily bias",
+      "summary": "Daily bias is a conditional directional hypothesis-evaluating whether price is likelier to reach toward overhead Buy-Side Liquidity (such as PDH) or underlying Sell-Side Liquidity (such as PDL) during a session. It pairs a 4-Pillar review with pre-defined invalidation and a Neutral stand-aside option, not a certainty.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/time-and-sessions/quarterly-shifts-ipda/",
+          "heading": "Daily bias",
+          "quote": "Daily bias is a conditional directional hypothesis-evaluating whether price is likelier to reach toward overhead Buy-Side Liquidity (such as PDH) or underlying Sell-Side Liquidity (such as PDL) during a session. It pairs a 4-Pillar review with pre-defined invalidation and a Neutral stand-aside option, not a certainty.",
+          "capturedAt": "2026-12-25T08:04:54.988Z"
+        }
+      ]
+    },
+    {
+      "id": "ipda-lookbacks-and-quarterly-shifts",
+      "term": "IPDA lookbacks & quarterly shifts",
+      "summary": "IPDA lookbacks measure 20, 40, and 60 completed trading days on the Daily chart to define nested short-term (~1 month), intermediate (~2 months), and quarterly (~3 months) dealing ranges. They are rolling measurements, not a fixed calendar-quarter reset rule.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/time-and-sessions/quarterly-shifts-ipda/",
+          "heading": "IPDA lookbacks & quarterly shifts",
+          "quote": "IPDA lookbacks measure 20, 40, and 60 completed trading days on the Daily chart to define nested short-term (~1 month), intermediate (~2 months), and quarterly (~3 months) dealing ranges. They are rolling measurements, not a fixed calendar-quarter reset rule.",
+          "capturedAt": "2026-12-25T08:04:54.988Z"
+        }
+      ]
+    },
+    {
+      "id": "intraday-macro-windows",
+      "term": "Intraday macro windows",
+      "summary": "Intraday macros are named observation intervals in ICT teaching. They focus attention on time; they do not compel price expansion or identify an algorithm from candles.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/time-and-sessions/quarterly-shifts-ipda/",
+          "heading": "Intraday macro windows",
+          "quote": "Intraday macros are named observation intervals in ICT teaching. They focus attention on time; they do not compel price expansion or identify an algorithm from candles.",
+          "capturedAt": "2026-12-25T08:04:54.988Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-time-and-sessions-quarterly-shifts-ipda-vis-1",
+      "route": "/tools/glossary/time-and-sessions/quarterly-shifts-ipda/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a 20-day lookback spans 90–120 with 50% equilibrium at 105 while price trades at 115. A breakout above 120 and a pullback toward 105 both remain valid test outcomes in the record.",
+      "domHash": "975a1eb8c052aa8c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a 20-day lookback spans 90–120 with 50% equilibrium at 105 while price trades at 115. A breakout above 120 and a pullback toward 105 both remain valid test outcomes in the record. on \"IPDA lookbacks & quarterly shifts\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a 20-day lookback spans 90–120 with 50% equilibr",
+        "keyElements": [
+          "60-Day Lookback (~3M)",
+          "40-Day Lookback (~2M)",
+          "20-Day Lookback (~1M)",
+          "50% Equilibrium",
+          "Anchor Date",
+          "Cast forward",
+          "Rolling trading days (not calendar quarters)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:45:10.828Z"
+      }
+    }
+  ]
+}

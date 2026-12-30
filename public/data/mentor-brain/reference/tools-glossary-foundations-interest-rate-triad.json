@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-foundations-interest-rate-triad",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/foundations/interest-rate-triad/",
+  "title": "Interest rate triad",
+  "contentHash": "129b68833a24811c6dbac569f29b72bbfcd511c116def147b2801979259d1f24",
+  "learnedAt": "2026-12-25T08:04:53.239Z",
+  "rawTextLength": 5262,
+  "headings": [
+    "Interest rate triad",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "interest-rate-triad",
+      "term": "Interest rate triad",
+      "summary": "An interest-rate triad compares related fixed-income references as intermarket context, noting that yields and bond prices are different measures and their relationship is not a mechanical FX forecast.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/foundations/interest-rate-triad/",
+          "quote": "An interest-rate triad compares related fixed-income references as intermarket context. Yields and bond prices are different measures; their relationship is not a mechanical FX forecast.",
+          "capturedAt": "2026-12-25T08:04:53.239Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-foundations-interest-rate-triad-vis-1",
+      "route": "/tools/glossary/foundations/interest-rate-triad/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a 10-year yield rises from 4.0% to 4.1% while a longer maturity is unchanged. That difference is context, not an instruction to buy or sell a currency.",
+      "domHash": "0b4608d40e5535b8",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a 10-year yield rises from 4.0% to 4.1% while a longer maturity is unchanged. That difference is context, not an instruction to buy or sell a currency. on \"Interest rate triad\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a 10-year yield rises from 4.0% to 4.1% while a longer maturity is unchanged. That differe",
+        "keyElements": [
+          "US 10Y vs 30Y Yields",
+          "10Y Higher High",
+          "30Y fails to confirm",
+          "DXY & FX Context",
+          "Context only, not a fixed FX signal",
+          "Verify unit & matched timestamps"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:43:31.650Z"
+      }
+    }
+  ]
+}

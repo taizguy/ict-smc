@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-opening-ranges-five-opening-ranges",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/opening-ranges/five-opening-ranges/",
+  "title": "ICT opening ranges: five session references in New York time",
+  "contentHash": "053d688b9f962fdf77771d6feb8a32ed33e5840e3be93868eae2056b93c7bebe",
+  "learnedAt": "2026-12-25T07:57:46.849Z",
+  "rawTextLength": 4446,
+  "headings": [
+    "ICT opening ranges: five session references in New York time",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Midnight Calibration",
+    "London Impulse Check",
+    "NY Cash Open Execution",
+    "PM Settlement Extraction",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Is an ICT opening range the same as an opening range breakout?",
+    "What does The 5 Algorithmic Opening Ranges study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "ref-tools-masterclass-opening-ranges-five-opening-ranges-the-5-a",
+      "term": "The 5 Algorithmic Opening Ranges",
+      "summary": "Every trading day is governed by five specific 30-minute opening ranges in New York local time: Midnight, London, NY Killzone, AM Session, and PM Session.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/opening-ranges/five-opening-ranges/",
+          "heading": "The core idea",
+          "quote": "Every trading day is governed by five specific 30-minute opening ranges (all New York local time): Midnight (12:00-12:30 AM), London (1:30-2:00 AM), NY Killzone (7:00-7:30 AM), AM Session (9:30-10:00 AM - The Master Range), and PM Session (1:30-2:00 PM).",
+          "capturedAt": "2026-12-25T07:57:46.849Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-opening-ranges-five-opening-ranges-vis-1",
+      "route": "/tools/masterclass/opening-ranges/five-opening-ranges/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "A 5-column dashboard comparing each opening range with its local NY time, purpose, and standard deviation projection targets.",
+      "domHash": "94f697ff21456b25",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "A 5-column dashboard comparing each opening range with its local NY time, purpose, and standard deviation projection targets. on \"ICT opening ranges: five session references in New York time\". A 5-column dashboard comparing each opening range with its local NY time, purpose, and standard deviation projection targets. Includes interactive step/playback controls.",
+        "keyElements": [
+          "INTERACTIVE element (figure.mj-lesson-art)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:19:08.483Z"
+      }
+    }
+  ]
+}

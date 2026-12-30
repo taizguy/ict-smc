@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-47-daily-profiles-and-intraday-power-of-three-po3",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/daily-profiles-and-intraday-power-of-three-po3/",
+  "title": "Daily Profiles and Power of Three",
+  "contentHash": "c00b96563cb9ef8e37e276264892708f5a1d29651d8aaefda4bfd1594c627eb1",
+  "learnedAt": "2026-12-25T07:41:47.086Z",
+  "rawTextLength": 15450,
+  "headings": [
+    "Daily Profiles and Power of Three",
+    "Key Takeaways",
+    "The Mechanics of Power of Three (PO3 / AMD)",
+    "Using the New York Midnight Open as a Reference",
+    "Core Daily Profiles & Session Archetypes",
+    "Evaluating Midnight Open & 08:30 Filters Live",
+    "When Price Does Not Return to the Open",
+    "Connecting Daily Candles to the Weekly Cycle",
+    "Daily Profile Research Traps & Checklist",
+    "Frequently Asked Questions",
+    "What does PO3 (Power of Three) mean in ICT trading?+",
+    "What time is the New York Midnight Open?+",
+    "Does price always return to the New York Midnight Open before expanding?+",
+    "Is being below the Midnight Open the same as being in Discount?+",
+    "What is a Judas Swing in a daily profile?+",
+    "Why should fixed percentage claims like 70% Tuesday lows or 20% London Close pullbacks be avoided?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "power-of-three-po3-amd",
+      "term": "Power of Three (PO3 / AMD)",
+      "summary": "An analytical model breaking a daily OHLC bar into three sequential behavioral hypotheses: Accumulation (range formation around the open), Manipulation (opposing sweep or Judas Swing forming the candle wick), and Distribution (directional expansion forming the candle body).",
+      "rules": [
+        "Treat AMD strictly as a hypothesis to test.",
+        "Record the opening reference, expected direction and observation window first."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/daily-profiles-and-intraday-power-of-three-po3/",
+          "quote": "An analytical model breaking a daily OHLC bar into three sequential behavioral hypotheses: Accumulation (range formation around the open), Manipulation (opposing sweep or Judas Swing forming the candle wick), and Distribution (directional expansion forming the candle body).",
+          "capturedAt": "2026-12-25T07:41:47.086Z"
+        }
+      ]
+    },
+    {
+      "id": "new-york-midnight-open",
+      "term": "New York Midnight Open",
+      "summary": "The first available price at or after 00:00 America/New_York under the selected feed and session convention. It serves as a chart reference anchor rather than a universal exchange opening or a directly observable institutional cost basis.",
+      "rules": [
+        "Use DST-aware America/New_York time on the active data feed.",
+        "Do not treat above or below the daily open as equivalent to premium or discount of every dealing range."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/daily-profiles-and-intraday-power-of-three-po3/",
+          "quote": "The midnight open is the first available price at or after 00:00 America/New_York under the selected feed and session convention. It is a chart reference, not a universal exchange opening or a directly observable institutional cost basis.",
+          "capturedAt": "2026-12-25T07:41:47.086Z"
+        }
+      ]
+    },
+    {
+      "id": "judas-swing",
+      "term": "Judas Swing",
+      "summary": "An opposing sweep or manipulation phase forming the candle wick during a daily profile, such as a London Open move against the expected daily direction.",
+      "rules": [
+        "Require displacement and market structure shift after any sweep rather than blind fading."
+      ],
+      "prerequisites": [
+        "Power of Three (PO3 / AMD)"
+      ],
+      "citations": [
+        {
+          "url": "/learn/daily-profiles-and-intraday-power-of-three-po3/",
+          "quote": "Manipulation (opposing sweep or Judas Swing forming the candle wick)",
+          "capturedAt": "2026-12-25T07:41:47.086Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-dp-figure-hero",
+      "route": "/learn/daily-profiles-and-intraday-power-of-three-po3/",
+      "type": "svg",
+      "selector": "figure[data-dp-figure=\"hero\"]",
+      "caption": "PO3 interprets the candle wick below the Midnight Open as early Manipulation and the body expansion as Distribution—always treat it as one possible session narrative.",
+      "domHash": "c517798fff473d2a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "PO3 interprets the candle wick below the Midnight Open as early Manipulation and the body expansion as Distribution—always treat it as one possible session narrative. on \"Daily Profiles and Power of Three\". PO3 interprets the candle wick below the Midnight Open as early Manipulation and the body expansion as Distribution—always treat it as one possible session narrative.",
+        "keyElements": [
+          "1 Daily OHLC Candle",
+          "High (Close Trim)",
+          "Close (D)",
+          "Open (A)",
+          "Wick Low (M)",
+          "Intraday PO3 Hypothesis (Synthetic Path)",
+          "00:00 NY Midnight Open",
+          "A: Accumulation"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:16:15.071Z"
+      }
+    },
+    {
+      "elementId": "data-dp-figure-midnight",
+      "route": "/learn/daily-profiles-and-intraday-power-of-three-po3/",
+      "type": "svg",
+      "selector": "figure[data-dp-figure=\"midnight\"]",
+      "caption": "Midnight Open is a time-stamped anchor on the active feed, distinct from the 50% midpoint of a higher-timeframe dealing range.",
+      "domHash": "25137b4c1181b8d5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Midnight Open is a time-stamped anchor on the active feed, distinct from the 50% midpoint of a higher-timeframe dealing range. on \"Daily Profiles and Power of Three\". Midnight Open is a time-stamped anchor on the active feed, distinct from the 50% midpoint of a higher-timeframe dealing range.",
+        "keyElements": [
+          "Above 00:00 ET Midnight Open (Bearish Entry Filter Zone)",
+          "Bearish PO3 models look for Judas sweeps above Midnight Open before shorting—still requires structure shift.",
+          "00:00 America/New_York Midnight Open (First Available Price)",
+          "Below 00:00 ET Midnight Open (Bullish Entry Filter Zone)",
+          "Bullish PO3 models filter entries below 00:00 or 08:30 ET; this is a model rule, not universal dealing-range discount."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:17:50.145Z"
+      }
+    },
+    {
+      "elementId": "data-dp-figure-profiles",
+      "route": "/learn/daily-profiles-and-intraday-power-of-three-po3/",
+      "type": "svg",
+      "selector": "figure[data-dp-figure=\"profiles\"]",
+      "caption": "Always separate London Open and London Close observation windows; neither window guarantees a reversal or fixed retracement ratio.",
+      "domHash": "71764d2b43e4f0d3",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Always separate London Open and London Close observation windows; neither window guarantees a reversal or fixed retracement ratio. on \"Daily Profiles and Power of Three\". Always separate London Open and London Close observation windows; neither window guarantees a reversal or fixed retracement ratio.",
+        "keyElements": [
+          "Classic PO3",
+          "LDN sweep -> NY AM trend",
+          "NY Reversal",
+          "LDN impulse flips at 08:30",
+          "London Close",
+          "Target hit -> partial trim",
+          "Consolidation",
+          "Two-sided chop -> wait"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:19:25.763Z"
+      }
+    },
+    {
+      "elementId": "data-dp-figure-scene",
+      "route": "/learn/daily-profiles-and-intraday-power-of-three-po3/",
+      "type": "interactive",
+      "selector": "figure[data-dp-figure=\"scene\"]",
+      "caption": "Synthetic intraday sequence: compare classic London manipulation below 00:00 ET with a mid-session NY reversal and a trend day that never retests Midnight Open.",
+      "domHash": "2e7fd9c5044c84b2",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic intraday sequence: compare classic London manipulation below 00:00 ET with a mid-session NY reversal and a trend day that never retests Midnight Open. on \"Daily Profiles and Power of Three\". Synthetic intraday sequence: compare classic London manipulation below 00:00 ET with a mid-session NY reversal and a trend day that never retests Midnight Open. Includes interactive step/playback controls.",
+        "keyElements": [
+          "00:00 NY Midnight Open (110.5)",
+          "Asia",
+          "00:00",
+          "LDN",
+          "NY AM",
+          "Close"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T10:21:01.705Z"
+      }
+    },
+    {
+      "elementId": "data-dp-figure-calculator",
+      "route": "/learn/daily-profiles-and-intraday-power-of-three-po3/",
+      "type": "svg",
+      "selector": "figure[data-dp-figure=\"calculator\"]",
+      "domHash": "c14bfeacb0020077",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-dp-figure-calculator on \"Daily Profiles and Power of Three\".",
+        "keyElements": [
+          "SVG element (figure[data-dp-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:22:36.661Z"
+      }
+    },
+    {
+      "elementId": "data-dp-figure-noreturn",
+      "route": "/learn/daily-profiles-and-intraday-power-of-three-po3/",
+      "type": "svg",
+      "selector": "figure[data-dp-figure=\"noreturn\"]",
+      "caption": "Midnight and 08:30 opens are reference anchors, not mandatory return targets; skipping a no-return trend keeps rule testing honest.",
+      "domHash": "5ad0ccb9795f3f48",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Midnight and 08:30 opens are reference anchors, not mandatory return targets; skipping a no-return trend keeps rule testing honest. on \"Daily Profiles and Power of Three\". Midnight and 08:30 opens are reference anchors, not mandatory return targets; skipping a no-return trend keeps rule testing honest.",
+        "keyElements": [
+          "Retest Above 00:00 / 08:30 (Fill)",
+          "00:00 & 08:30 Opens",
+          "Rally above open satisfies filter",
+          "No-Return Trend Day (Stand Aside)",
+          "00:00 Open (Never Revisited)",
+          "Do not chase or delete filter late"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:24:11.894Z"
+      }
+    },
+    {
+      "elementId": "data-dp-figure-sequence",
+      "route": "/learn/daily-profiles-and-intraday-power-of-three-po3/",
+      "type": "svg",
+      "selector": "figure[data-dp-figure=\"sequence\"]",
+      "domHash": "22da55039349ad18",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-dp-figure-sequence on \"Daily Profiles and Power of Three\".",
+        "keyElements": [
+          "SVG element (figure[data-dp-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:25:46.815Z"
+      }
+    },
+    {
+      "elementId": "data-dp-figure-checklist",
+      "route": "/learn/daily-profiles-and-intraday-power-of-three-po3/",
+      "type": "svg",
+      "selector": "figure[data-dp-figure=\"checklist\"]",
+      "domHash": "d7408a7d5edaf917",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-dp-figure-checklist on \"Daily Profiles and Power of Three\".",
+        "keyElements": [
+          "SVG element (figure[data-dp-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:27:22.191Z"
+      }
+    }
+  ]
+}

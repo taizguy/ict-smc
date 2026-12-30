@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-60-core-content-month-6-swing-trading-mastery",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/core-content-month-6-swing-trading-mastery/",
+  "title": "COT Reports: Open Interest and Seasonality",
+  "contentHash": "9c8e505afa1d81e3e84b5f4ad245f45d35040f1fdae9f35f3c68ed9c12bc0afc",
+  "learnedAt": "2026-12-25T07:45:10.241Z",
+  "rawTextLength": 14213,
+  "headings": [
+    "COT Reports: Open Interest and Seasonality",
+    "Key Takeaways",
+    "42.1 Higher-timeframe structure and the optional COT filter",
+    "42.2 COT: context with a publication delay",
+    "42.3 Open interest: measurement versus inference",
+    "Seasonality tendencies as a non-trigger macro filter",
+    "42.4 Build a falsifiable swing journal",
+    "Frequently Asked Questions",
+    "What is the COT report and when does the CFTC release it?+",
+    "Are COT confirmation and seasonality mandatory in ICT swing trading?+",
+    "Why must you avoid using Tuesday COT figures before Friday 15:30 ET in backtests?+",
+    "Does rising Open Interest prove that Commercials are buying?+",
+    "Can you swap Legacy, Disaggregated, and TFF COT reports freely?+",
+    "How does contract roll affect Open Interest analysis?+",
+    "Does seasonal tendency alone justify entering a swing trade?+",
+    "Practice & Quiz",
+    "Scope and limitations",
+    "Where judgment is involved",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "cot-report",
+      "term": "COT Report",
+      "summary": "A weekly U.S. regulatory breakdown of open futures positions held by Commercial hedgers, Non-Commercial large speculators, and Non-Reportable smaller accounts as of Tuesday close.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-6-swing-trading-mastery/",
+          "heading": "42.1 Higher-timeframe structure and the optional COT filter",
+          "quote": "The CFTC Commitments of Traders (COT) report is a weekly U.S. regulatory breakdown of open futures (and optional futures-plus-options) positions held by Commercial hedgers, Non-Commercial large speculators, and Non-Reportable smaller accounts as of Tuesday close.",
+          "capturedAt": "2026-12-25T07:45:10.241Z"
+        }
+      ]
+    },
+    {
+      "id": "open-interest",
+      "term": "Open Interest (OI)",
+      "summary": "Tracks the total number of active futures or options contracts that remain open at session close, where rising OI measures contract count rather than directional intent.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-6-swing-trading-mastery/",
+          "heading": "42.3 Open interest: measurement versus inference",
+          "quote": "Open Interest (OI) tracks the total number of active futures or options contracts that remain open at session close. Separate raw measurement from analytical interpretation: rising open interest means more outstanding contracts exist-each pairing both a buyer and a seller-and does not by itself prove commercial buying or reveal either side's motives.",
+          "capturedAt": "2026-12-25T07:45:10.241Z"
+        }
+      ]
+    },
+    {
+      "id": "seasonal-tendencies",
+      "term": "Seasonal Tendencies",
+      "summary": "Multi-year historical averages across calendar months or quarters that act as a non-trigger macro filter to narrow which months merit extra attention.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-6-swing-trading-mastery/",
+          "heading": "Seasonality tendencies as a non-trigger macro filter",
+          "quote": "Seasonal tendencies examine multi-year historical averages across calendar months or quarters-such as agricultural planting/harvest cycles, energy inventory windows, or quarterly portfolio rebalancing flows. In macro swing planning, seasonality narrows which months merit extra attention on Weekly and Daily charts, but it never overrides live market structure or acts as a calendar buy/sell alarm.",
+          "capturedAt": "2026-12-25T07:45:10.241Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-cot-figure-hero",
+      "route": "/learn/core-content-month-6-swing-trading-mastery/",
+      "type": "svg",
+      "selector": "figure[data-cot-figure=\"hero\"]",
+      "caption": "In historical backtests, use only the COT report publicly available at your decision timestamp—never apply Tuesday positions before Friday 15:30 ET.",
+      "domHash": "13a812bdbef862cd",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "In historical backtests, use only the COT report publicly available at your decision timestamp—never apply Tuesday positions before Friday 15:30 ET. on \"COT Reports: Open Interest and Seasonality\". In historical backtests, use only the COT report publicly available at your decision timestamp—never apply Tuesday positions before Friday 15:30 ET.",
+        "keyElements": [
+          "Tuesday Close",
+          "Open positions snapshot",
+          "Wed – Fri Afternoon",
+          "3-day blind lag in real time",
+          "Friday 15:30 ET",
+          "Public release (holiday shifts)",
+          "Commercials (Hedgers)",
+          "Business/hedging; net extreme ≠ instant turn"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:02:48.296Z"
+      }
+    },
+    {
+      "elementId": "data-cot-figure-reports",
+      "route": "/learn/core-content-month-6-swing-trading-mastery/",
+      "type": "svg",
+      "selector": "figure[data-cot-figure=\"reports\"]",
+      "caption": "Always record which report type and Futures-Only vs. Combined basis you logged; mixing formats breaks historical comparisons.",
+      "domHash": "05269096fe76a927",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Always record which report type and Futures-Only vs. Combined basis you logged; mixing formats breaks historical comparisons. on \"COT Reports: Open Interest and Seasonality\". Always record which report type and Futures-Only vs. Combined basis you logged; mixing formats breaks historical comparisons.",
+        "keyElements": [
+          "Legacy (Futures-Only/Comb.)",
+          "Commercial + Non-Commercial",
+          "+ Non-Reportable",
+          "CFTC futures report choice",
+          "Disaggregated",
+          "Producers vs. Swap Dealers",
+          "+ Managed Money + Other",
+          "Physical commodities"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:04:25.013Z"
+      }
+    },
+    {
+      "elementId": "data-cot-figure-oi-quadrants",
+      "route": "/learn/core-content-month-6-swing-trading-mastery/",
+      "type": "svg",
+      "selector": "figure[data-cot-figure=\"oi-quadrants\"]",
+      "caption": "Never read rising Open Interest as automatic commercial accumulation, and never mix an expiring contract OI series with continuous prices.",
+      "domHash": "a8e9e579cf7694e0",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Never read rising Open Interest as automatic commercial accumulation, and never mix an expiring contract OI series with continuous prices. on \"COT Reports: Open Interest and Seasonality\". Never read rising Open Interest as automatic commercial accumulation, and never mix an expiring contract OI series with continuous prices.",
+        "keyElements": [
+          "Direct Measurement Fact",
+          "Rising OI = More open contracts",
+          "Every contract has 1 Long & 1 Short",
+          "Does NOT show who initiated",
+          "Study Interpretation & Roll Trap",
+          "Price ↑ + OI ↓ often read as covering",
+          "Roll & expiry shift OI across months",
+          "Match contract maturity basis"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:05:59.731Z"
+      }
+    },
+    {
+      "elementId": "data-cot-figure-scene",
+      "route": "/learn/core-content-month-6-swing-trading-mastery/",
+      "type": "interactive",
+      "selector": "figure[data-cot-figure=\"scene\"]",
+      "caption": "Upper pane tracks weekly price closes; lower pane tracks contract Open Interest—showing why falling OI or quarterly rolls never confirm trader intent alone.",
+      "domHash": "f530d6cf3eaedcdd",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Upper pane tracks weekly price closes; lower pane tracks contract Open Interest—showing why falling OI or quarterly rolls never confirm trader intent alone. on \"COT Reports: Open Interest and Seasonality\". Upper pane tracks weekly price closes; lower pane tracks contract Open Interest—showing why falling OI or quarterly rolls never confirm trader intent alone. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Price",
+          "OI",
+          "42k",
+          "W1",
+          "56k",
+          "W2",
+          "72k",
+          "W3"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T13:07:36.865Z"
+      }
+    },
+    {
+      "elementId": "data-cot-figure-seasonality",
+      "route": "/learn/core-content-month-6-swing-trading-mastery/",
+      "type": "svg",
+      "selector": "figure[data-cot-figure=\"seasonality\"]",
+      "caption": "Treat COT and seasonal tendencies as optional context; fixed pip targets, 3–10 day rules, and 50/25/25 exits are not universal rules.",
+      "domHash": "0261996e99659150",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Treat COT and seasonal tendencies as optional context; fixed pip targets, 3–10 day rules, and 50/25/25 exits are not universal rules. on \"COT Reports: Open Interest and Seasonality\". Treat COT and seasonal tendencies as optional context; fixed pip targets, 3–10 day rules, and 50/25/25 exits are not universal rules.",
+        "keyElements": [
+          "1. HTF Map",
+          "W/D/4H PD Arrays",
+          "2. Optional COT",
+          "Friday 15:30 ET data",
+          "3. Seasonal Check",
+          "Non-trigger context",
+          "4. Swing Journal",
+          "Stop, costs & no-trade"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:09:11.745Z"
+      }
+    },
+    {
+      "elementId": "data-cot-figure-calculator",
+      "route": "/learn/core-content-month-6-swing-trading-mastery/",
+      "type": "svg",
+      "selector": "figure[data-cot-figure=\"calculator\"]",
+      "caption": "Recall from Section 42.2 that net positioning alone is insufficient without historical range context, release delay, and price structure.",
+      "domHash": "ed0089c376be3409",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Recall from Section 42.2 that net positioning alone is insufficient without historical range context, release delay, and price structure. on \"COT Reports: Open Interest and Seasonality\". Recall from Section 42.2 that net positioning alone is insufficient without historical range context, release delay, and price structure.",
+        "keyElements": [
+          "SVG element (figure[data-cot-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:10:46.829Z"
+      }
+    },
+    {
+      "elementId": "data-cot-figure-sequence",
+      "route": "/learn/core-content-month-6-swing-trading-mastery/",
+      "type": "interactive",
+      "selector": "figure[data-cot-figure=\"sequence\"]",
+      "caption": "Enforce release-date and contract-basis discipline before interpreting net positioning extremes.",
+      "domHash": "818d91b1845709be",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Enforce release-date and contract-basis discipline before interpreting net positioning extremes. on \"COT Reports: Open Interest and Seasonality\". Enforce release-date and contract-basis discipline before interpreting net positioning extremes. Includes interactive step/playback controls.",
+        "keyElements": [
+          "INTERACTIVE element (figure[data-cot-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T13:12:22.687Z"
+      }
+    },
+    {
+      "elementId": "data-cot-figure-checklist",
+      "route": "/learn/core-content-month-6-swing-trading-mastery/",
+      "type": "svg",
+      "selector": "figure[data-cot-figure=\"checklist\"]",
+      "caption": "Lower screen frequency does not make swing trading automatically safer—document gaps, financing, and stop-execution limits honestly.",
+      "domHash": "3dea3fc4cd30d0c9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Lower screen frequency does not make swing trading automatically safer—document gaps, financing, and stop-execution limits honestly. on \"COT Reports: Open Interest and Seasonality\". Lower screen frequency does not make swing trading automatically safer—document gaps, financing, and stop-execution limits honestly.",
+        "keyElements": [
+          "SVG element (figure[data-cot-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:13:59.060Z"
+      }
+    }
+  ]
+}

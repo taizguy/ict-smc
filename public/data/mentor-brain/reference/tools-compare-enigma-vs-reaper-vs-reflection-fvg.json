@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-enigma-vs-reaper-vs-reflection-fvg",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/enigma-vs-reaper-vs-reflection-fvg/",
+  "title": "Enigma FVG vs. Reaper FVG vs. Reflection FVG",
+  "contentHash": "b12be3e0f9a3a0e5567f4226f2b39ff23553c619c074a186c247abfbec01681b",
+  "learnedAt": "2026-12-25T08:00:33.732Z",
+  "rawTextLength": 4923,
+  "headings": [
+    "Enigma FVG vs. Reaper FVG vs. Reflection FVG",
+    "Key Operational Distinction",
+    "Test the Body-Close Threshold Live",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "enigma-reaper-reflection-fvg",
+      "term": "Enigma FVG vs. Reaper FVG vs. Reflection Fvg",
+      "summary": "A comparison framework distinguishing between Enigma Fvg, Reaper Fvg, and Reflection Fvg based on structural specification matrix dimensions, definitions, operational distinctions, and rules.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/enigma-vs-reaper-vs-reflection-fvg/",
+          "heading": "Key Operational Distinction",
+          "quote": "Reaper FVG specifically pairs nested opposing gaps inside a breaker context; Enigma and Reflection FVGs focus on broader matrix alignment and mirrored symmetry.",
+          "capturedAt": "2026-12-25T08:00:33.732Z"
+        },
+        {
+          "url": "/tools/compare/enigma-vs-reaper-vs-reflection-fvg/",
+          "heading": "Structural Specification Matrix",
+          "quote": "Two nested opposing gaps inside a Breaker Block context.",
+          "capturedAt": "2026-12-25T08:00:33.732Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/enigma-vs-reaper-vs-reflection-fvg/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Test the Body-Close Threshold Live",
+      "domHash": "23ebd95a592a0daf",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Test the Body-Close Threshold Live on \"Enigma FVG vs. Reaper FVG vs. Reflection FVG\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "IMBALANCE ZONE (FVG)",
+          "50% CE",
+          "C1",
+          "C2",
+          "C3",
+          "C4 (DRAG)",
+          "EXPANSION →"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:10:06.502Z"
+      }
+    }
+  ]
+}

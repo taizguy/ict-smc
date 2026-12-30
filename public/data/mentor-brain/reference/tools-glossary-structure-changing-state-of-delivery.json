@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-structure-changing-state-of-delivery",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/structure/changing-state-of-delivery/",
+  "title": "Changing state of delivery",
+  "contentHash": "64a5e67263a579a40aa9b4bb037d63e78b7b02da5bd535fea56e79faf7aa9afe",
+  "learnedAt": "2026-12-25T08:05:23.695Z",
+  "rawTextLength": 5444,
+  "headings": [
+    "Changing state of delivery",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Related masterclass",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "csod",
+      "term": "Changing state of delivery",
+      "summary": "CSoD and related delivery labels describe a change around a selected candle-body reference where a body-reference break occurs independently of a swing-based structure break.",
+      "rules": [
+        "Select the opposing candle run and its opening reference before a close crosses it.",
+        "Record the separate swing level needed for an MSS comparison.",
+        "Do not call the earliest body cross a confirmed reversal or retrospectively move the reference to improve the example."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/structure/changing-state-of-delivery/",
+          "heading": "Definition and scope",
+          "quote": "CSoD and related delivery labels describe a change around a selected candle-body reference. A body-reference break is not identical to a swing-based structure break.",
+          "capturedAt": "2026-12-25T08:05:23.695Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-structure-changing-state-of-delivery-vis-1",
+      "route": "/tools/glossary/structure/changing-state-of-delivery/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: an opening reference at 103 is crossed by a close at 102 while the selected swing low remains 100. The body condition occurred, but the swing condition has not.",
+      "domHash": "0e4c2eacde728c6a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: an opening reference at 103 is crossed by a close at 102 while the selected swing low remains 100. The body condition occurred, but the swing condition has not. on \"Changing state of delivery\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: an opening reference at 103 is crossed by a close at 102 while the selecte",
+        "keyElements": [
+          "Prior Swing Low (Still Intact)",
+          "Delivery Run Open",
+          "CSoD Close < Run Open"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:56:40.857Z"
+      }
+    }
+  ]
+}

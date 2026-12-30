@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-internal-vs-external-liquidity",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/internal-vs-external-liquidity/",
+  "title": "Internal vs. External Range Liquidity (IRL vs ERL)",
+  "contentHash": "5024531076fd1c3f3b932eb9fe6eb6dd2599c27b100d0e7f70bf2292d589e6d2",
+  "learnedAt": "2026-12-25T08:00:49.059Z",
+  "rawTextLength": 5128,
+  "headings": [
+    "Internal vs. External Range Liquidity (IRL vs ERL)",
+    "Key Operational Distinction",
+    "Step 4-Stage IRL ↔ ERL Liquidity Loop",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "erl",
+      "term": "External Range Liquidity (ERL)",
+      "summary": "External Range Liquidity (ERL) represents major structural swing highs and lows defining the outer boundaries of the current dealing range, such as the Previous Week High/Low or Monthly High/Low.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/internal-vs-external-liquidity/",
+          "heading": "Structural Specification Matrix",
+          "quote": "Major structural swing highs and lows defining the outer boundaries of the current dealing range (e.g. Previous Week High/Low, Monthly High/Low).",
+          "capturedAt": "2026-12-25T08:00:49.059Z"
+        }
+      ]
+    },
+    {
+      "id": "irl",
+      "term": "Internal Range Liquidity (IRL)",
+      "summary": "Internal Range Liquidity (IRL) encompasses minor swing highs, lows, and Fair Value Gaps residing inside the active dealing range, acting as intermediate steps or fuel along the journey.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/internal-vs-external-liquidity/",
+          "heading": "Structural Specification Matrix",
+          "quote": "Minor swing highs, lows, and Fair Value Gaps residing inside the active dealing range.",
+          "capturedAt": "2026-12-25T08:00:49.059Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/internal-vs-external-liquidity/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Step 4-Stage IRL ↔ ERL Liquidity Loop",
+      "domHash": "1b7e6ef0890b286a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Step 4-Stage IRL ↔ ERL Liquidity Loop on \"Internal vs. External Range Liquidity (IRL vs ERL)\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "ERL · BUYSIDE (BSL)",
+          "HTF DISCOUNT / SSL",
+          "ERL",
+          "IRL",
+          "EXEC"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:16:39.133Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-45-the-weekly-profile-and-five-day-delivery-model",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/the-weekly-profile-and-five-day-delivery-model/",
+  "title": "Weekly Profile: The Five-Day Range",
+  "contentHash": "2f260d31e86bba9960ba37d6dc02ae0c0cde05c29a56cdd1d2cef99e1f687c71",
+  "learnedAt": "2026-12-25T07:41:18.342Z",
+  "rawTextLength": 14013,
+  "headings": [
+    "Weekly Profile: The Five-Day Range",
+    "Key Takeaways",
+    "The Anatomy of the Weekly Candlestick",
+    "The Classic Tuesday LOW/HOW Template",
+    "Core Five-Day Weekly Profile Archetypes",
+    "Measuring the Developing Weekly Range Live",
+    "How Economic Calendars Reshape Weekday Timing",
+    "Day-by-Day Forward Logging Without Post-Close Bias",
+    "Verification Protocol & Hindsight Traps",
+    "Frequently Asked Questions",
+    "Does Tuesday always form the High or Low of the Week in an ICT weekly profile?+",
+    "Why must I avoid filtering only closed bullish weeks when backtesting Tuesday LOW?+",
+    "What timestamp defines the Weekly Open on index futures and forex charts?+",
+    "When is a Midweek Reversal weekly profile more plausible than Classic Tuesday Expansion?+",
+    "How should I treat Monday-Thursday price action during a Friday NFP week?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "weekly-profile",
+      "term": "Weekly Profile",
+      "summary": "A conditional study of how Monday through Friday assemble one weekly OHLC bar around the Sunday 18:00 ET opening reference.",
+      "rules": [
+        "Never treat the weekly profile as a fixed timetable that forces Tuesday to set the weekly high or low."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-weekly-profile-and-five-day-delivery-model/",
+          "quote": "A weekly profile is a conditional study of how Monday through Friday assemble one weekly OHLC bar around the Sunday 18:00 ET opening reference-never a fixed timetable that forces Tuesday to set the weekly high or low.",
+          "capturedAt": "2026-12-25T07:41:18.342Z"
+        }
+      ]
+    },
+    {
+      "id": "weekly-open",
+      "term": "Weekly Open",
+      "summary": "The opening reference timestamp anchored at Sunday 18:00 New York futures reopen for most index and FX studies.",
+      "rules": [
+        "Anchor one exact Weekly Open timestamp before labeling any Monday-to-Friday sequence."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-weekly-profile-and-five-day-delivery-model/",
+          "quote": "Before labeling any Monday-to-Friday sequence, anchor one exact Weekly Open timestamp-most index and FX studies use the Sunday 18:00 New York futures reopen (or Monday cash session open if explicitly logged).",
+          "capturedAt": "2026-12-25T07:41:18.342Z"
+        }
+      ]
+    },
+    {
+      "id": "post-close-selection-bias",
+      "term": "Post-Close Selection Bias",
+      "summary": "An invalid backtesting method where a completed Friday weekly candle is used to filter observations, leaking future outcomes into the sample.",
+      "rules": [
+        "Do not use Friday's closed candle color to filter Tuesday observations."
+      ],
+      "prerequisites": [
+        "Weekly Profile"
+      ],
+      "citations": [
+        {
+          "url": "/learn/the-weekly-profile-and-five-day-delivery-model/",
+          "quote": "Using Friday's closed candle color to filter Tuesday observations leaks future outcomes into the sample and overstates reliability.",
+          "capturedAt": "2026-12-25T07:41:18.342Z"
+        }
+      ]
+    },
+    {
+      "id": "classic-expansion",
+      "term": "Classic Expansion",
+      "summary": "A five-day weekly profile archetype where an early sweep sets an initial extreme near the Weekly Open followed by Wed-Thu trend expansion.",
+      "rules": [],
+      "prerequisites": [
+        "Weekly Profile"
+      ],
+      "citations": [
+        {
+          "url": "/learn/the-weekly-profile-and-five-day-delivery-model/",
+          "quote": "Classic Expansion Early sweep sets initial extreme near Weekly Open Wed-Thu trend expansion; Fri consolidation Monday already forms extreme and never retests Tuesday",
+          "capturedAt": "2026-12-25T07:41:18.342Z"
+        }
+      ]
+    },
+    {
+      "id": "midweek-reversal",
+      "term": "Midweek Reversal",
+      "summary": "A weekly profile archetype where a Monday-Tuesday rally or drop into a higher-timeframe PD array is reversed by a Wednesday catalyst.",
+      "rules": [],
+      "prerequisites": [
+        "Weekly Profile"
+      ],
+      "citations": [
+        {
+          "url": "/learn/the-weekly-profile-and-five-day-delivery-model/",
+          "quote": "Midweek Reversal Mon-Tue rally or drop into HTF PD array Wednesday catalyst reverses range Wed-Fri Calling reversal early on Tuesday while trend runs",
+          "capturedAt": "2026-12-25T07:41:18.342Z"
+        }
+      ]
+    },
+    {
+      "id": "pre-nfp-compression",
+      "term": "Pre-NFP Compression",
+      "summary": "A weekly profile archetype characterized by tight Monday-to-Wednesday overlap around the weekly open, leading to Thursday compression and Friday expansion.",
+      "rules": [],
+      "prerequisites": [
+        "Weekly Profile"
+      ],
+      "citations": [
+        {
+          "url": "/learn/the-weekly-profile-and-five-day-delivery-model/",
+          "quote": "Pre-NFP Consolidation Tight Mon-Wed overlap around weekly open Thursday compression, Friday 08:30 expansion Over-trading chop Monday through Thursday",
+          "capturedAt": "2026-12-25T07:41:18.342Z"
+        }
+      ]
+    },
+    {
+      "id": "two-sided-range",
+      "term": "Two-Sided Range",
+      "summary": "An archetype where early breakouts fail quickly above or below the open with alternating Wednesday and Thursday sweeps and weak follow-through.",
+      "rules": [],
+      "prerequisites": [
+        "Weekly Profile"
+      ],
+      "citations": [
+        {
+          "url": "/learn/the-weekly-profile-and-five-day-delivery-model/",
+          "quote": "Two-Sided Range (Seek & Destroy) Early breakout fails quickly above/below open Alternating Wed/Thu sweeps with weak follow-through Expecting multi-day expansion in balanced conditions",
+          "capturedAt": "2026-12-25T07:41:18.342Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-wp-figure-hero",
+      "route": "/learn/the-weekly-profile-and-five-day-delivery-model/",
+      "type": "svg",
+      "selector": "figure[data-wp-figure=\"hero\"]",
+      "caption": "A completed weekly candle shows Open, High, Low, and Close, while daily and session bars reveal whether Monday, Tuesday, Wednesday, or Friday printed the actual extreme.",
+      "domHash": "3018a546aa59205e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "A completed weekly candle shows Open, High, Low, and Close, while daily and session bars reveal whether Monday, Tuesday, Wednesday, or Friday printed the actual extreme. on \"Weekly Profile: The Five-Day Range\". A completed weekly candle shows Open, High, Low, and Close, while daily and session bars reveal whether Monday, Tuesday, Wednesday, or Friday printed the actual extreme.",
+        "keyElements": [
+          "1 Weekly OHLC Bar",
+          "HOW",
+          "Close",
+          "Open",
+          "LOW",
+          "Weekday order is hidden",
+          "5 Daily Sessions Assemble the Same OHLC",
+          "Sun 18:00 Open"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:50:35.604Z"
+      }
+    },
+    {
+      "elementId": "data-wp-figure-hindsight",
+      "route": "/learn/the-weekly-profile-and-five-day-delivery-model/",
+      "type": "svg",
+      "selector": "figure[data-wp-figure=\"hindsight\"]",
+      "caption": "A bullish-week filter chosen after Friday’s close leaks future information; test Tuesday observations across all consecutive weeks including opposing extremes.",
+      "domHash": "d12fadd423a43097",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "A bullish-week filter chosen after Friday’s close leaks future information; test Tuesday observations across all consecutive weeks including opposing extremes. on \"Weekly Profile: The Five-Day Range\". A bullish-week filter chosen after Friday’s close leaks future information; test Tuesday observations across all consecutive weeks including opposing extremes.",
+        "keyElements": [
+          "Biased Post-Close Study (Invalid)",
+          "1. Wait until Friday close shows a green weekly bar",
+          "2. Discard red, reversal, and chop weeks",
+          "Result: Fake high \"Tuesday LOW\" hit rate",
+          "Causal Replay Protocol (Valid)",
+          "1. Freeze Sunday Open + Monday range on Tuesday AM",
+          "2. Count EVERY week—winners, losers, Wed–Fri flips",
+          "Result: Honest base rates & uncertainty"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:52:11.141Z"
+      }
+    },
+    {
+      "elementId": "data-wp-figure-templates",
+      "route": "/learn/the-weekly-profile-and-five-day-delivery-model/",
+      "type": "svg",
+      "selector": "figure[data-wp-figure=\"templates\"]",
+      "caption": "Because a week can expand immediately, reverse midweek, stay range-bound, or compress into Friday news, always classify alternatives side by side.",
+      "domHash": "017cf6eec9ff2e18",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Because a week can expand immediately, reverse midweek, stay range-bound, or compress into Friday news, always classify alternatives side by side. on \"Weekly Profile: The Five-Day Range\". Because a week can expand immediately, reverse midweek, stay range-bound, or compress into Friday news, always classify alternatives side by side.",
+        "keyElements": [
+          "Classic Expansion",
+          "Early sweep -> Wed–Thu run",
+          "Midweek Reversal",
+          "Wed pivot flips early trend",
+          "Pre-NFP Compression",
+          "Mon–Thu chop -> Fri impulse",
+          "Two-Sided Range",
+          "Dual sweeps, weak follow-through"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:53:46.915Z"
+      }
+    },
+    {
+      "elementId": "data-wp-figure-scene",
+      "route": "/learn/the-weekly-profile-and-five-day-delivery-model/",
+      "type": "interactive",
+      "selector": "figure[data-wp-figure=\"scene\"]",
+      "caption": "Switch branches above to watch how the same early Monday–Tuesday start diverges between classic expansion, midweek reversal, and Friday NFP compression.",
+      "domHash": "675947a1a2c64335",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Switch branches above to watch how the same early Monday–Tuesday start diverges between classic expansion, midweek reversal, and Friday NFP compression. on \"Weekly Profile: The Five-Day Range\". Switch branches above to watch how the same early Monday–Tuesday start diverges between classic expansion, midweek reversal, and Friday NFP compression. Includes interactive step/playback controls.",
+        "keyElements": [
+          "105",
+          "115",
+          "125",
+          "Weekly Open",
+          "Mon"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T09:55:22.915Z"
+      }
+    },
+    {
+      "elementId": "data-wp-figure-calculator",
+      "route": "/learn/the-weekly-profile-and-five-day-delivery-model/",
+      "type": "svg",
+      "selector": "figure[data-wp-figure=\"calculator\"]",
+      "caption": "Track unfinished Mon–Wed highs and lows against the Weekly Open without pretending Friday’s completed close is already known.",
+      "domHash": "6057b4d8f8493389",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Track unfinished Mon–Wed highs and lows against the Weekly Open without pretending Friday’s completed close is already known. on \"Weekly Profile: The Five-Day Range\". Track unfinished Mon–Wed highs and lows against the Weekly Open without pretending Friday’s completed close is already known.",
+        "keyElements": [
+          "SVG element (figure[data-wp-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:56:58.373Z"
+      }
+    },
+    {
+      "elementId": "data-wp-figure-calendar",
+      "route": "/learn/the-weekly-profile-and-five-day-delivery-model/",
+      "type": "svg",
+      "selector": "figure[data-wp-figure=\"calendar\"]",
+      "caption": "Scheduled New York macro catalysts reshape when weekly expansion unfolds; keep DST shifts and shortened holiday weeks tagged explicitly.",
+      "domHash": "263f4cc25b9e3e84",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Scheduled New York macro catalysts reshape when weekly expansion unfolds; keep DST shifts and shortened holiday weeks tagged explicitly. on \"Weekly Profile: The Five-Day Range\". Scheduled New York macro catalysts reshape when weekly expansion unfolds; keep DST shifts and shortened holiday weeks tagged explicitly.",
+        "keyElements": [
+          "Mon Open",
+          "Initial range",
+          "Check bank holidays",
+          "Tue 08:30",
+          "CPI / Early sweep",
+          "London–NY test",
+          "Wed 14:00",
+          "FOMC pivot window"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:58:33.521Z"
+      }
+    },
+    {
+      "elementId": "data-wp-figure-sequence",
+      "route": "/learn/the-weekly-profile-and-five-day-delivery-model/",
+      "type": "svg",
+      "selector": "figure[data-wp-figure=\"sequence\"]",
+      "caption": "Keeping Monday-to-Tuesday timestamps immutable stops hindsight cherry-picking once Friday closes.",
+      "domHash": "15d6fa9852c8d2d3",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Keeping Monday-to-Tuesday timestamps immutable stops hindsight cherry-picking once Friday closes. on \"Weekly Profile: The Five-Day Range\". Keeping Monday-to-Tuesday timestamps immutable stops hindsight cherry-picking once Friday closes.",
+        "keyElements": [
+          "SVG element (figure[data-wp-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:00:08.939Z"
+      }
+    },
+    {
+      "elementId": "data-wp-figure-checklist",
+      "route": "/learn/the-weekly-profile-and-five-day-delivery-model/",
+      "type": "svg",
+      "selector": "figure[data-wp-figure=\"checklist\"]",
+      "caption": "Verify every gate before claiming a weekday profile edge across historical or forward journal samples.",
+      "domHash": "b6cabdc222cfbdc5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Verify every gate before claiming a weekday profile edge across historical or forward journal samples. on \"Weekly Profile: The Five-Day Range\". Verify every gate before claiming a weekday profile edge across historical or forward journal samples.",
+        "keyElements": [
+          "SVG element (figure[data-wp-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:01:44.172Z"
+      }
+    }
+  ]
+}

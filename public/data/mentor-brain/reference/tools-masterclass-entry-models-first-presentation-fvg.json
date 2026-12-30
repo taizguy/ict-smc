@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-entry-models-first-presentation-fvg",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/entry-models/first-presentation-fvg/",
+  "title": "ICT 1st presented FVG: first qualifying gap after the open",
+  "contentHash": "a44c2ed7ede0266a6ef5b2db6bd8979a70c1011b4dd8c13dfedba098dd3c25be",
+  "learnedAt": "2026-12-25T07:58:18.155Z",
+  "rawTextLength": 4393,
+  "headings": [
+    "ICT 1st presented FVG: first qualifying gap after the open",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "9:30 Open Filter",
+    "Raid Confirmation",
+    "Identify 1st Gap",
+    "Execute on Pullback",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Which timeframe and session define the first presented FVG?",
+    "What does The 1st Presentation FVG Model study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "ict-1st-presented-fvg",
+      "term": "ICT 1st Presented FVG",
+      "summary": "The very first Fair Value Gap formed after 9:31 AM that occurs following a liquidity raid and breaks away from equilibrium with real displacement.",
+      "rules": [
+        "Risk 1% with stop loss 1 tick beyond the raid swing point."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/entry-models/first-presentation-fvg/",
+          "heading": "The core idea",
+          "quote": "The 1st Presentation FVG is the very first Fair Value Gap formed AFTER 9:31 AM that occurs following a liquidity raid and breaks away from equilibrium with real displacement.",
+          "capturedAt": "2026-12-25T07:58:18.155Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-entry-models-first-presentation-fvg-vis-1",
+      "route": "/tools/masterclass/entry-models/first-presentation-fvg/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "Chart showing the 9:30 open line, Judas raid down to 9:31, violent up-candle creating the highlighted 1st Presentation FVG, and retest entry.",
+      "domHash": "61a688f971108bf5",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Chart showing the 9:30 open line, Judas raid down to 9:31, violent up-candle creating the highlighted 1st Presentation FVG, and retest entry. on \"ICT 1st presented FVG: first qualifying gap after the open\". Chart showing the 9:30 open line, Judas raid down to 9:31, violent up-candle creating the highlighted 1st Presentation FVG, and retest entry. Includes interactive step/playback controls.",
+        "keyElements": [
+          "9:30 AM OPEN LINE",
+          "Pre-Market Engineered SSL",
+          "1. Stop Raid on SSL",
+          "2. Real Displacement (Post-9:31)",
+          "★ 1st PRESENTED FVG",
+          "3. Execution on 1st FVG Retest",
+          "4. Delivery into REQHs / PSH ↑"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:30:46.850Z"
+      }
+    }
+  ]
+}

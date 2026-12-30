@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-74-ict-charter-model-1-intraday-scalping",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/ict-charter-model-1-intraday-scalping/",
+  "title": "Intraday Scalping: Session Frameworks",
+  "contentHash": "8129676056eb321f2be77e27dd2aac31d578a2933b7fe1534c032f0b56195c73",
+  "learnedAt": "2026-12-25T07:49:29.524Z",
+  "rawTextLength": 11795,
+  "headings": [
+    "Intraday Scalping: Session Frameworks",
+    "28.1 Model 1 Trade Plan & Strategic Objective",
+    "28.3 Amplified Lecture: OTE Execution & Stop Discipline",
+    "28.4 Profit Target Metrics & Rebalancing Outcomes",
+    "32.1 Model 5 Trade Plan & Intraday Horizon",
+    "32.2 The Asian Range Reference & London Judas Swing",
+    "32.3 Amplified Lecture: NY Open Continuation & ADR Targets",
+    "32.4 High-Impact News Execution Protocol",
+    "Frequently Asked Questions",
+    "What is the main difference between intraday scalping and session-day trading?+",
+    "How should risk be divided across multiple entry orders on one setup?+",
+    "Does a 90%-100% Average Daily Range (ADR) reading guarantee a reversal?+",
+    "Why must the Asian Range be anchored to America/New_York time?+",
+    "What should you do with an unfilled limit order when the Kill Zone ends?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "intraday-scalping-framework",
+      "term": "Intraday Scalping Framework",
+      "summary": "Scalping isolates short-horizon rotations using prior-day references, 62%-79% OTE or FVG entries, and strict per-idea risk budgets.",
+      "rules": [
+        "Keep intraday scalping rules separate from session-day rules: never mix a 15-20 pip scalp stop with an ADR session-day target."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-charter-model-1-intraday-scalping/",
+          "heading": "Intraday Scalping: Session Frameworks",
+          "quote": "Scalping isolates short-horizon rotations using prior-day references, 62%-79% OTE or FVG entries, and strict per-idea risk budgets",
+          "capturedAt": "2026-12-25T07:49:29.524Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-isc-figure-workbook-card",
+      "route": "/learn/ict-charter-model-1-intraday-scalping/",
+      "type": "svg",
+      "selector": "figure[data-isc-figure=\"workbook-card\"]",
+      "domHash": "07433dd6555965e9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-isc-figure-workbook-card on \"Intraday Scalping: Session Frameworks\".",
+        "keyElements": [
+          "FIG. 01 · WORKBOOK: SCALPING HORIZON VS. SESSION-DAY HORIZON",
+          "01 · INTRADAY SCALPING",
+          "15–20 pip rotation (FX example)",
+          "Split 90-unit budget (30 × 3 orders)",
+          "OTE / FVG / OB kept separate",
+          "02 · SESSION-DAY MODEL",
+          "Asia Range → London Judas → NY",
+          "Anchored to America/New_York clock"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:06:28.733Z"
+      }
+    },
+    {
+      "elementId": "learn-ict-charter-model-1-intraday-scalping-vis-2",
+      "route": "/learn/ict-charter-model-1-intraday-scalping/",
+      "type": "interactive",
+      "selector": "svg.isc-svg-stage",
+      "caption": "Model 1 OTE Scalp",
+      "domHash": "f5403901a4aa26db",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Model 1 OTE Scalp on \"Intraday Scalping: Session Frameworks\". Includes interactive step/playback controls.",
+        "keyElements": [
+          "ASIA",
+          "LONDON",
+          "NY AM / PM",
+          "PRIOR-DAY SWEEP + OTE ROTATION",
+          "DIVIDE ONE 90-UNIT IDEA BUDGET ACROSS SPLIT ENTRIES (30 + 30 + 30)",
+          "62%–79% OTE · Split Budget",
+          "MODEL 1 SCALP RULE",
+          "Wait for PDH/PDL sweep + MSS."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T17:08:03.345Z"
+      }
+    },
+    {
+      "elementId": "data-isc-figure-partial-vs-stop",
+      "route": "/learn/ict-charter-model-1-intraday-scalping/",
+      "type": "svg",
+      "selector": "figure[data-isc-figure=\"partial-vs-stop\"]",
+      "domHash": "d5b744d24ba699f7",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-isc-figure-partial-vs-stop on \"Intraday Scalping: Session Frameworks\".",
+        "keyElements": [
+          "FIG. 04 · PARTIAL EXIT VS. STOP MODIFICATION",
+          "PARTIAL EXIT",
+          "Realizes PnL on closed size only.",
+          "Remaining units stay open to market.",
+          "STOP MODIFICATION",
+          "Changes open exposure only.",
+          "Realizes zero PnL until triggered."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:09:37.453Z"
+      }
+    },
+    {
+      "elementId": "data-isc-figure-session-ribbon",
+      "route": "/learn/ict-charter-model-1-intraday-scalping/",
+      "type": "svg",
+      "selector": "figure[data-isc-figure=\"session-ribbon\"]",
+      "domHash": "1be8981671436923",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-isc-figure-session-ribbon on \"Intraday Scalping: Session Frameworks\".",
+        "keyElements": [
+          "FIG. 05 · 24-HOUR AMERICA/NEW_YORK SESSION RIBBON",
+          "20:00–00:00 ET",
+          "ASIAN RANGE",
+          "Consolidation frame",
+          "02:00–05:00 ET",
+          "LONDON KZ",
+          "Judas / sweep test",
+          "07:00–10:00 ET"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:11:13.257Z"
+      }
+    },
+    {
+      "elementId": "data-isc-figure-adr-gauge",
+      "route": "/learn/ict-charter-model-1-intraday-scalping/",
+      "type": "svg",
+      "selector": "figure[data-isc-figure=\"adr-gauge\"]",
+      "domHash": "7e4a6a0b153b3f5d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-isc-figure-adr-gauge on \"Intraday Scalping: Session Frameworks\".",
+        "keyElements": [
+          "FIG. 06 · ADR FUEL GAUGE (SAMPLE MEAN ≠ HARD CEILING)",
+          "85% ADR",
+          "High ADR consumption shrinks remaining intraday reward-to-risk.",
+          "Note: Strong trend or news sessions can exceed 100% of historical ADR."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:12:47.834Z"
+      }
+    },
+    {
+      "elementId": "data-isc-figure-news-gate",
+      "route": "/learn/ict-charter-model-1-intraday-scalping/",
+      "type": "svg",
+      "selector": "figure[data-isc-figure=\"news-gate\"]",
+      "domHash": "fd9b6476e77c8ca7",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-isc-figure-news-gate on \"Intraday Scalping: Session Frameworks\".",
+        "keyElements": [
+          "FIG. 07 · HIGH-IMPACT NEWS EXECUTION GATE",
+          "AVOID RELEASE SECOND",
+          "Spreads widen & fills slip past stops.",
+          "Sitting out is a valid, disciplined choice.",
+          "POST-NEWS STUDY",
+          "Declare expiry, order type & slippage.",
+          "Log whipsaws and no-entry outcomes."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:14:22.582Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-pd-arrays-implied-fvg",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/pd-arrays/implied-fvg/",
+  "title": "ICT implied fair value gap: wick overlap and midpoints",
+  "contentHash": "5d3130fee102257589a5e486ccdbc5f758b748d6d42640dc9eb944695bdacce0",
+  "learnedAt": "2026-12-25T07:57:55.773Z",
+  "rawTextLength": 4167,
+  "headings": [
+    "ICT implied fair value gap: wick overlap and midpoints",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Identify Wick Density",
+    "Calculate CE of Wicks",
+    "Shade Corridor",
+    "Execute on Tap",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Is an implied fair value gap the same as an inversion FVG?",
+    "What does ICT Implied Fair Value Gap Masterclass study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "ict-implied-fair-value-gap",
+      "term": "ICT Implied Fair Value Gap",
+      "summary": "An Implied FVG forms when consecutive candles have overlapping long wicks without a traditional body void, acting as institutional support or resistance across the Consequent Encroachment (50%) of both wicks.",
+      "rules": [
+        "Risk 1% with stop loss placed at the extreme of the wicks."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/pd-arrays/implied-fvg/",
+          "quote": "When two consecutive candles have overlapping long wicks that prevent the formation of a traditional Fair Value Gap, an Implied FVG exists across the Consequent Encroachment (50%) of both wicks.",
+          "capturedAt": "2026-12-25T07:57:55.773Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-pd-arrays-implied-fvg-vis-1",
+      "route": "/tools/masterclass/pd-arrays/implied-fvg/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "Three candles where Candle 1 and Candle 3 wicks overlap, with red circles at their 50% wick midpoints framing a blue Implied FVG box.",
+      "domHash": "2785106d08a331b8",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Three candles where Candle 1 and Candle 3 wicks overlap, with red circles at their 50% wick midpoints framing a blue Implied FVG box. on \"ICT implied fair value gap: wick overlap and midpoints\". Three candles where Candle 1 and Candle 3 wicks overlap, with red circles at their 50% wick midpoints framing a blue Implied FVG box. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Candle 1",
+          "C.E. Lower Wick",
+          "Candle 2",
+          "Candle 3",
+          "C.E. Upper Wick",
+          "IMPLIED FAIR VALUE GAP (Wick CE Space)",
+          "Expansion from Implied FVG ↑"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:22:28.435Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-31-mitigation-and-rejection-blocks",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/mitigation-and-rejection-blocks/",
+  "title": "Mitigation Blocks and Rejection Blocks",
+  "contentHash": "2541d31c4d128b71639e02b91824950acddc827a906a21ed2fa0124bc3523e84",
+  "learnedAt": "2026-12-25T07:37:25.697Z",
+  "rawTextLength": 33170,
+  "headings": [
+    "Mitigation Blocks and Rejection Blocks",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. First, What 'Mitigation' Means (and What It Does Not)",
+    "One-minute order-block recap (beginners)",
+    "2. What Is a Mitigation Block?",
+    "Why is it called 'mitigation'?",
+    "3. How to Identify a Mitigation Block",
+    "Mitigation block worked example (invented prices, bearish)",
+    "4. Mitigation Block vs Breaker Block",
+    "5. Ways Teachers Draw the Mitigation Block",
+    "6. What Is a Rejection Block?",
+    "7. How to Identify a Rejection Block",
+    "The 50% level of the wick",
+    "The wick-size filter",
+    "A second method: the three-candle version",
+    "Rejection block worked example (invented prices, bearish)",
+    "8. The Block Family Compared",
+    "Which block do I mark? A quick decision guide",
+    "9. Entries, Stops, Targets and Invalidation",
+    "Entry models compared",
+    "Arithmetic you can rely on",
+    "A plan template (works for either block)",
+    "10. Confluence: What to Pair Them With",
+    "11. Timeframes and Time of Day",
+    "12. Markets",
+    "13. Indicators, Repainting and Detection Logic",
+    "What a sound indicator should do",
+    "Plain-language logic: bearish mitigation block",
+    "Plain-language logic: bearish rejection block",
+    "14. Evidence and Testing",
+    "15. Common Mistakes",
+    "16. Myths, Pros and Cons",
+    "17. Learning Roadmap",
+    "18. Glossary",
+    "19. Frequently Asked Questions",
+    "What is a mitigation block?+",
+    "What does mitigation mean in ICT trading?+",
+    "What is the difference between a mitigation block and a breaker block?+",
+    "What is the difference between a mitigation block and an order block?+",
+    "How do you identify a bearish mitigation block?+",
+    "How do you identify a bullish mitigation block?+",
+    "Where do you place the stop on a mitigation block trade?+",
+    "Do mitigation blocks work?+",
+    "What is a rejection block?+",
+    "How do you mark a rejection block?+",
+    "What is the difference between a rejection block and an order block?+",
+    "Is a rejection block the same as a vacuum block?+",
+    "What is the 50% level of a rejection block?+",
+    "How big does the wick need to be?+",
+    "Should I use a mitigation block or a rejection block?+",
+    "Do these work on all timeframes and markets?+",
+    "Can I use an indicator to find them?+",
+    "Does a rejection block need a liquidity sweep?+",
+    "Are these concepts part of ICT teaching?+",
+    "How can a beginner practise?+",
+    "20. Final Thoughts",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue learning",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "mitigation-block",
+      "term": "Mitigation Block",
+      "summary": "A specific zone defined by a failed swing and a structure break in ICT and smart money teaching, forming when a trend attempt fails to take out its prior extreme and price breaks structure the other way.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/mitigation-and-rejection-blocks/",
+          "heading": "Quick Answer",
+          "quote": "A mitigation block is an order-block variant in ICT and smart money teaching: after a trend attempt fails to take out its prior extreme, price breaks structure the other way, and the last candle or small group of candles in the failed push is marked as a zone to watch on a return.",
+          "capturedAt": "2026-12-25T07:37:25.697Z"
+        }
+      ]
+    },
+    {
+      "id": "rejection-block",
+      "term": "Rejection Block",
+      "summary": "A wick zone spanning from a candle's body edge to the tip of a long wick at a swing high or low, typically forming after a sweep of an old extreme.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/mitigation-and-rejection-blocks/",
+          "heading": "Quick Answer",
+          "quote": "A rejection block is a wick zone: the span from a candle's body edge to the tip of a long wick at a swing high or low.",
+          "capturedAt": "2026-12-25T07:37:25.697Z"
+        }
+      ]
+    },
+    {
+      "id": "breaker-block",
+      "term": "Breaker Block",
+      "summary": "A failed order block whose role flips, separated from a mitigation block by whether the final swing swept the prior extreme before reversing.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/mitigation-and-rejection-blocks/",
+          "heading": "4. Mitigation Block vs Breaker Block",
+          "quote": "Did the final swing sweep beyond the prior extreme before reversing? Yes → a breaker block (the extreme was swept first). No, it fell short → a mitigation block.",
+          "capturedAt": "2026-12-25T07:37:25.697Z"
+        }
+      ]
+    },
+    {
+      "id": "vacuum-block",
+      "term": "Vacuum Block",
+      "summary": "An untraded gap-based jump in ICT vocabulary, distinct from a wick zone.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/mitigation-and-rejection-blocks/",
+          "heading": "6. What Is a Rejection Block?",
+          "quote": "Do not confuse it with the vacuum block. In ICT vocabulary a vacuum block is a gap-based idea (an untraded jump), not a wick zone.",
+          "capturedAt": "2026-12-25T07:37:25.697Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-mitigation-figure-family",
+      "route": "/learn/mitigation-and-rejection-blocks/",
+      "type": "svg",
+      "selector": "figure[data-mitigation-figure=\"family\"]",
+      "caption": "Order block, mitigation block and rejection block. Three panels comparing an order block, a mitigation block and a rejection block.Schematic, not market data",
+      "domHash": "0a5a15c66390d569",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows three panels comparing an order block, a mitigation block, and a rejection block as schematic diagrams without market data.",
+        "keyElements": [
+          "Order block panel showing a marked zone near the origin of a strong move",
+          "Mitigation block panel illustrating a failed push falling short of a prior extreme followed by a structure break",
+          "Rejection block panel displaying a wick zone from the candle body edge to the tip of the long wick"
+        ],
+        "commonMistakes": [
+          "Confusing a mitigation block with a breaker block by ignoring whether the final swing swept the prior extreme",
+          "Treating the explanatory market stories as guaranteed factual outcomes rather than simple chart references"
+        ],
+        "verifiedAt": "2026-12-25T08:35:03.227Z"
+      }
+    },
+    {
+      "elementId": "data-mitigation-figure-formation",
+      "route": "/learn/mitigation-and-rejection-blocks/",
+      "type": "interactive",
+      "selector": "figure[data-mitigation-figure=\"formation\"]",
+      "caption": "The failed push, then the break. Animation of a failed rally forming a bearish mitigation block after a structure break.Schematic, not market dataPrior high 110.00; pullback low 104.00; lower high 108.50. Zone 107.20–108.50; return 107.50; stop 108.80; target 103.60. Risk 1.30; reward 3.90 = 3R before costs.",
+      "domHash": "6fdf884db60a77d8",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates the formation of a bearish mitigation block through a sequence involving a failed rally that creates a lower high, followed by a break of structure below the pullback low.",
+        "keyElements": [
+          "Prior high at 110.00",
+          "Pullback low at 104.00",
+          "Lower high at 108.50",
+          "Structure break with a close below 104.00",
+          "Mitigation block zone marked between 107.20 and 108.50"
+        ],
+        "commonMistakes": [
+          "Treating schematic diagrams as live market data",
+          "Confusing a mitigation block with an order block or breaker block without verifying if the prior extreme was swept"
+        ],
+        "verifiedAt": "2026-12-25T08:35:07.483Z"
+      }
+    },
+    {
+      "elementId": "data-mitigation-figure-steps",
+      "route": "/learn/mitigation-and-rejection-blocks/",
+      "type": "svg",
+      "selector": "figure[data-mitigation-figure=\"steps\"]",
+      "caption": "Six checks on one chart. Annotated chart showing the six steps for marking a bearish mitigation block.Schematic, not market dataPrior high 110.00; pullback low 104.00; lower high 108.50. Zone 107.20–108.50; return 107.50; stop 108.80; target 103.60. Risk 1.30; reward 3.90 = 3R before costs.",
+      "domHash": "c219c24188af10c2",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An annotated schematic chart illustrating the six sequential steps required to mark a bearish mitigation block based on ICT trading concepts, including a prior high of 110.00, a pullback low of 104.00, and a lower high of 108.50.",
+        "keyElements": [
+          "Prior high at 110.00 marked as step 1",
+          "Lower high at 108.50 marked as step 2",
+          "Close below the pullback low of 104.00 marked as step 3",
+          "The mitigation block zone spanning 107.20 to 108.50 marked as step 4",
+          "The return to 107.50 marked as step 5",
+          "Stop loss level at 108.80 marked as step 6"
+        ],
+        "commonMistakes": [
+          "Confusing a mitigation block with a breaker block when the final swing sweeps the prior extreme",
+          "Treating the narrative of trapped traders as a proven market mechanism rather than a visual chart reference",
+          "Drawing inconsistent zones by mixing full candle ranges with body-only rules"
+        ],
+        "verifiedAt": "2026-12-25T08:35:20.116Z"
+      }
+    },
+    {
+      "elementId": "data-mitigation-figure-sweep",
+      "route": "/learn/mitigation-and-rejection-blocks/",
+      "type": "svg",
+      "selector": "figure[data-mitigation-figure=\"sweep\"]",
+      "caption": "The sweep test. Decision diagram separating a breaker block from a mitigation block by whether the prior extreme was swept.Schematic, not market data",
+      "domHash": "3afda1405d3fe043",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image displays a schematic decision diagram labeled 'The sweep test' that separates a breaker block from a mitigation block by showing whether a prior extreme is swept. Specifically, the view is set to 'Falls short', demonstrating a mitigation block where price fails to exceed the prior high of 110.00 before breaking structure below the pullback low of 104.00.",
+        "keyElements": [
+          "Prior high at 110.00 indicated by a dotted line",
+          "Pullback low at 104.00 indicated by a dotted line",
+          "Interactive toggle buttons reading 'Falls short' and 'Sweeps the high'",
+          "Candlestick formations illustrating a failed push below the prior extreme",
+          "Text stating 'Falls short: mitigation block' and descriptive numerical notes about no sweep versus a structural close below 104.00"
+        ],
+        "commonMistakes": [
+          "Confusing a mitigation block with a breaker block when the prior extreme is actually swept",
+          "Treating the schematic diagram as real live market data instead of a conceptual illustration"
+        ],
+        "verifiedAt": "2026-12-25T08:35:24.036Z"
+      }
+    },
+    {
+      "elementId": "data-mitigation-figure-anatomy",
+      "route": "/learn/mitigation-and-rejection-blocks/",
+      "type": "svg",
+      "selector": "figure[data-mitigation-figure=\"anatomy\"]",
+      "caption": "The wick is the zone. Bearish rejection block drawn from the candle body top to the wick high with a dashed midpoint.Schematic, not market data",
+      "domHash": "256f390801bde09e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a schematic anatomy of rejection blocks, showing a bearish wick zone and a bullish wick zone with dashed midpoints.",
+        "keyElements": [
+          "Bearish wick zone",
+          "Bullish wick zone",
+          "Dashed midpoint lines"
+        ],
+        "commonMistakes": [
+          "Treating schematics as actual market data",
+          "Confusing rejection blocks with vacuum blocks"
+        ],
+        "verifiedAt": "2026-12-25T08:35:28.225Z"
+      }
+    },
+    {
+      "elementId": "data-mitigation-figure-rejection",
+      "route": "/learn/mitigation-and-rejection-blocks/",
+      "type": "interactive",
+      "selector": "figure[data-mitigation-figure=\"rejection\"]",
+      "caption": "A return can hold or fail. Animation of a rejection block forming after a sweep and being tested on a return.Schematic, not market data",
+      "domHash": "dcd56af4ef0e7ef7",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display an animated schematic diagram illustrating a rejection block forming after a price sweep of an old high, showing a wick zone from 98.20 to 99.00 with a 50 percent midpoint at 98.60, tested upon a return.",
+        "keyElements": [
+          "Old high at 98.80",
+          "Wick zone from 98.20 to 99.00",
+          "Midpoint 50 percent at 98.60",
+          "Respected and Closed beyond options",
+          "Schematic price action path showing a sweep and return"
+        ],
+        "commonMistakes": [
+          "Confusing the rejection block with a vacuum block",
+          "Treating the schematic chart as live market data",
+          "Assuming the visual story proves why traders entered without a tested rule"
+        ],
+        "verifiedAt": "2026-12-25T08:35:33.012Z"
+      }
+    },
+    {
+      "elementId": "data-mitigation-figure-calculator",
+      "route": "/learn/mitigation-and-rejection-blocks/",
+      "type": "interactive",
+      "selector": "figure[data-mitigation-figure=\"calculator\"]",
+      "caption": "Wick-zone calculator. Measure the body edge, wick zone, midpoint and wick share from the candle values.Schematic, not market data",
+      "domHash": "1839c3bf50decba2",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a wick-zone calculator interface for measuring rejection block values such as body edge, wick zone, midpoint, and wick share using candle inputs.",
+        "keyElements": [
+          "Wick-zone calculator title with reference tag 31 / CALCULATOR",
+          "Toggle buttons for Bearish and Bullish setups",
+          "Input fields for Open, High, Low, and Close candle values",
+          "Calculated output showing the zone, midpoint, and wick share",
+          "Formulas displaying body top, body bottom, and bearish midpoint calculations",
+          "Caption indicating the tool measures body edge, wick zone, midpoint, and wick share from candle values as a schematic rather than live market data"
+        ],
+        "commonMistakes": [
+          "Confusing rejection blocks with vacuum blocks which are gap-based",
+          "Treating schematic educational tools as real-time market data",
+          "Miscalculating the wick zone by using the entire candle range instead of the body edge to the wick tip"
+        ],
+        "verifiedAt": "2026-12-25T08:35:35.775Z"
+      }
+    },
+    {
+      "elementId": "data-mitigation-figure-shared-path",
+      "route": "/learn/mitigation-and-rejection-blocks/",
+      "type": "svg",
+      "selector": "figure[data-mitigation-figure=\"shared-path\"]",
+      "caption": "Separate formations on a shared chart. Distinct order-block, failed-push mitigation-block and swept-wick rejection-block formations on one schematic timeline.Schematic, not market data",
+      "domHash": "0ef338a706ad9aac",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a schematic timeline illustrating separate formations including an order block, a failed-push mitigation-block, and a later swept-wick rejection-block.",
+        "keyElements": [
+          "Order block",
+          "Failed push / mitigation block",
+          "Later swept wick / rejection block",
+          "Schematic timeline"
+        ],
+        "commonMistakes": [
+          "Treating schematic illustrations as actual market data",
+          "Confusing mitigation blocks with rejection blocks or breaker blocks"
+        ],
+        "verifiedAt": "2026-12-25T08:35:39.263Z"
+      }
+    },
+    {
+      "elementId": "data-mitigation-figure-decision",
+      "route": "/learn/mitigation-and-rejection-blocks/",
+      "type": "interactive",
+      "selector": "figure[data-mitigation-figure=\"decision\"]",
+      "caption": "Which block do I mark?. Compare the wick, failed-push and swept-extreme questions without treating a label as an entry signal.Schematic, not market data",
+      "domHash": "bab352e8c7484cb2",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a decision guide titled 'Which block do I mark?' with three comparative options matching chart patterns to trading blocks: a long wick at a swing extreme corresponding to a rejection block, a failed push followed by a structure break corresponding to a mitigation block, and a swept extreme followed by a failed order block corresponding to a breaker block.",
+        "keyElements": [
+          "Option 1: A long wick at a swing extreme mapped to a Rejection block",
+          "Option 2: A failed push, then a structure break mapped to a Mitigation block",
+          "Option 3: A swept extreme, then a failed order block mapped to a Breaker block",
+          "Note instructing to choose a definition before drawing and warning that overlapping labels are not independent proof"
+        ],
+        "commonMistakes": [
+          "Treating a label as an entry signal",
+          "Confusing wick zones with failed pushes or swept extremes"
+        ],
+        "verifiedAt": "2026-12-25T08:35:59.016Z"
+      }
+    }
+  ]
+}

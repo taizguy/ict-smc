@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-order-blocks-breaker-block",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/order-blocks/breaker-block/",
+  "title": "Breaker block",
+  "contentHash": "aa5b45d41f0c135033c284d4613f86de800dfb4c981a8dc6546c1b477a1cae32",
+  "learnedAt": "2026-12-25T08:03:59.272Z",
+  "rawTextLength": 7490,
+  "headings": [
+    "Breaker block",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "breaker-block",
+      "term": "Breaker block",
+      "summary": "A Breaker Block is a failed Order Block whose polarity flips after price sweeps an opposing liquidity extreme (A-B-C) and closes decisively through the origin swing (B-D).",
+      "rules": [
+        "Mark the swept swing and origin block first, then confirm an OHLC body close through the block before evaluating a role-reversal retest.",
+        "A Breaker requires a sweep of Point A before closing through the origin OB (Point B to D), inverting support into resistance."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/order-blocks/breaker-block/",
+          "heading": "Breaker block",
+          "quote": "A Breaker Block is a failed Order Block whose polarity flips after price sweeps an opposing liquidity extreme (A-B-C) and closes decisively through the origin swing (B-D).",
+          "capturedAt": "2026-12-25T08:03:59.272Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-order-blocks-breaker-block-vis-1",
+      "route": "/tools/glossary/order-blocks/breaker-block/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a bullish support block at 100–102 fails after a high sweep and an OHLC close at 99. A retest from below rejecting 101 differs from an invalidating close back above 102 reclaiming the range.",
+      "domHash": "a844414a8d9a1f3c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a bullish support block at 100–102 fails after a high sweep and an OHLC close at 99. A retest from below rejecting 101 differs from an invalidating close back above 102 reclaiming the range. on \"Breaker block\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a bullish support block at 100–102 fails after a high swe",
+        "keyElements": [
+          "Point A (BSL)",
+          "Point B: Failed OB -> Breaker",
+          "Point C (Sweeps A)",
+          "Point D (Close < OB)",
+          "Invalidation (Close > Breaker)",
+          "Breaker Retest",
+          "Delivery toward SSL"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:23:47.694Z"
+      }
+    }
+  ]
+}

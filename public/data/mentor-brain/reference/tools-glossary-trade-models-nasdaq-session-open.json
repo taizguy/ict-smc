@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-trade-models-nasdaq-session-open",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/trade-models/nasdaq-session-open/",
+  "title": "ICT opening range (09:30-10:00)",
+  "contentHash": "3bf10c0f003f292a617f005f4488940c8a31bddf8f3688dff370c574d0519f90",
+  "learnedAt": "2026-12-25T08:04:43.758Z",
+  "rawTextLength": 8061,
+  "headings": [
+    "ICT opening range (09:30-10:00)",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "ict-opening-range",
+      "term": "ICT opening range (09:30-10:00)",
+      "summary": "An opening range is the highest and lowest traded price within the 09:30-10:00 New York cash-opening window.",
+      "rules": [
+        "Mark the 09:30 opening price immediately, treat the high and low as developing until 10:00 New York closes, and keep separate windows distinct (such as 00:00-00:30 midnight and 08:00-09:30 Venom).",
+        "Never use a 09:52 high retrospectively as a 09:35 range boundary."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/nasdaq-session-open/",
+          "quote": "An opening range is the highest and lowest traded price within a stated time window-in this study, the 09:30-10:00 New York cash-opening window. It is not just the first candle, the opening print alone, or a market-closure gap.",
+          "capturedAt": "2026-12-25T08:04:43.758Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-trade-models-nasdaq-session-open-vis-1",
+      "route": "/tools/glossary/trade-models/nasdaq-session-open/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a completed 09:30–10:00 range of 18000–18020 is breached to 18025 after 10:00. A close back inside 18020 differs from sustained acceptance above 18020.",
+      "domHash": "2d3534961ea70ec9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a completed 09:30–10:00 range of 18000–18020 is breached to 18025 after 10:00. A close back inside 18020 differs from sustained acceptance above 18020. on \"ICT opening range (09:30-10:00)\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a completed 09:30–10:00 range of 18000–18020 is breached to 18025 after 10:00.",
+        "keyElements": [
+          "09:30–10:00 Developing OR",
+          "10:00 OR High",
+          "10:00 OR Low",
+          "10:00 Range Complete",
+          "Sweep & Return",
+          "OR Acceptance"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:40:13.030Z"
+      }
+    }
+  ]
+}

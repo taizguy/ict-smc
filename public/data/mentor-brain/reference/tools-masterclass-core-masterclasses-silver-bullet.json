@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-core-masterclasses-silver-bullet",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/core-masterclasses/silver-bullet/",
+  "title": "ICT Silver Bullet: time windows and setup sequence",
+  "contentHash": "21a4bdd11a3d7beac60e69fcd2f9118a350dda30b5eb5395a2aaabcea75ca8ce",
+  "learnedAt": "2026-12-25T07:57:28.637Z",
+  "rawTextLength": 4191,
+  "headings": [
+    "ICT Silver Bullet: time windows and setup sequence",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Window Activation",
+    "Displacement FVG",
+    "Execution at 50% CE",
+    "Fixed Target Extraction",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Is the Silver Bullet just any FVG inside a one-hour window?",
+    "What does ICT Silver Bullet Model Masterclass study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "ict-silver-bullet",
+      "term": "ICT Silver Bullet",
+      "summary": "A model operating inside three strict 60-minute windows requiring a liquidity sweep, an MSS with displacement leaving an FVG, and targeting 10 to 15 handles on NQ.",
+      "rules": [
+        "Risk fixed 1% per trade.",
+        "Target 2R or 10-15 handles on Nasdaq.",
+        "If the 60-minute window expires without an entry trigger, cancel all orders immediately."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/silver-bullet/",
+          "heading": "The core idea",
+          "quote": "The Silver Bullet operates inside three strict 60-minute windows: London 03:00-04:00 AM ET, NY AM 10:00-11:00 AM ET, and NY PM 14:00-15:00 PM ET. It requires a liquidity sweep, an MSS with displacement leaving an FVG, targeting 10 to 15 handles on NQ or 15 pips on Forex.",
+          "capturedAt": "2026-12-25T07:57:28.637Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-core-masterclasses-silver-bullet-vis-1",
+      "route": "/tools/masterclass/core-masterclasses/silver-bullet/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "A clock highlights a one-hour study window beside a separate three-candle gap sketch. Illustrative reference geometry, not a historical chart or trade signal.",
+      "domHash": "95157e438d44d7f3",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "A clock highlights a one-hour study window beside a separate three-candle gap sketch. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT Silver Bullet: time windows and setup sequence\". A clock highlights a one-hour study window beside a separate three-candle gap sketch. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "keyElements": [
+          "10–11 NY",
+          "One study window",
+          "Timing + price conditions"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:12:29.233Z"
+      }
+    }
+  ]
+}

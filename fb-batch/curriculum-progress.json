@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "totalPublishedChapters": 97,
+  "currentChapterIndex": 1,
+  "currentChapterSlug": "how-an-exchange-matches-orders",
+  "completedAnglesInCurrentChapter": [
+    1,
+    2,
+    3
+  ],
+  "curriculumCompleted": false,
+  "batchesGenerated": 1,
+  "lastRunAt": "2026-12-14T08:13:23.642Z",
+  "lastGeneratedRange": {
+    "startChapterIndex": 0,
+    "startSlug": "what-actually-moves-price",
+    "endChapterIndex": 1,
+    "endSlug": "how-an-exchange-matches-orders",
+    "postCount": 7
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-79-ict-weekly-options-payoffs-and-risk",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/ict-weekly-options-payoffs-and-risk/",
+  "title": "Weekly Options: SPX Premium and Risk",
+  "contentHash": "b5979e179f346f3b010ecafcfb8c0eb4d1de29e42c1e0b2d334cb70b66bca2fb",
+  "learnedAt": "2026-12-25T07:51:10.493Z",
+  "rawTextLength": 10406,
+  "headings": [
+    "Weekly Options: SPX Premium and Risk",
+    "Why an options position is different from a futures position",
+    "SPX cash settlement is not share delivery",
+    "Worked payoff: an uncovered short call",
+    "Contrast: a defined-width call credit spread",
+    "Break-even and the cost of being only slightly right",
+    "Frequently Asked Questions",
+    "How is an SPX weekly option different from an SPY ETF option?+",
+    "Why is an uncovered short call dangerous even if you collect a high premium?+",
+    "How does a defined-width call credit spread cap risk?+",
+    "Can you still lose money on an option if your directional view is slightly right?+",
+    "Does a terminal expiry payoff diagram show interim margin calls?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "spx-weekly-options",
+      "term": "SPX Weekly Options",
+      "summary": "SPX weekly options are European-style, cash-settled contracts with a $100 multiplier whose payoff depends on strike, expiry, implied volatility, and time decay.",
+      "rules": [
+        "Always separate uncovered short calls from defined-width credit spreads",
+        "Verify exact contract specifications before trading"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-weekly-options-payoffs-and-risk/",
+          "heading": "Weekly Options: SPX Premium and Risk",
+          "quote": "SPX weekly options are European-style, cash-settled contracts with a $100 multiplier whose payoff depends on strike, expiry, implied volatility, and time decay (Theta)-meaning a correct directional view can still lose if the move is too small or arrives too late.",
+          "capturedAt": "2026-12-25T07:51:10.493Z"
+        }
+      ]
+    },
+    {
+      "id": "uncovered-short-call",
+      "term": "Uncovered Short Call",
+      "summary": "An uncovered short call collects a capped premium while taking theoretically unbounded upside loss as settlement rises.",
+      "rules": [
+        "Never sell uncovered weekly SPX calls into CPI/FOMC volatility",
+        "Never sell uncovered weekly SPX options without institutional margin tolerance"
+      ],
+      "prerequisites": [
+        "SPX Weekly Options"
+      ],
+      "citations": [
+        {
+          "url": "/learn/ict-weekly-options-payoffs-and-risk/",
+          "heading": "Weekly Options: SPX Premium and Risk",
+          "quote": "An uncovered short call collects a capped premium (e.g., $250) while taking theoretically unbounded upside loss.",
+          "capturedAt": "2026-12-25T07:51:10.493Z"
+        }
+      ]
+    },
+    {
+      "id": "defined-width-call-credit-spread",
+      "term": "Defined-Width Call Credit Spread",
+      "summary": "A defined-width call credit spread caps maximum gain and maximum loss using a protective long leg to bound the tail risk.",
+      "rules": [
+        "Use defined-width credit spreads to cap maximum upside tail loss"
+      ],
+      "prerequisites": [
+        "SPX Weekly Options"
+      ],
+      "citations": [
+        {
+          "url": "/learn/ict-weekly-options-payoffs-and-risk/",
+          "heading": "Weekly Options: SPX Premium and Risk",
+          "quote": "A defined-width 100/105 call credit spread receiving 1.2 points caps max gain at $120 and max loss at $380 before costs.",
+          "capturedAt": "2026-12-25T07:51:10.493Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-wop-figure-options-vs-futures",
+      "route": "/learn/ict-weekly-options-payoffs-and-risk/",
+      "type": "svg",
+      "selector": "figure[data-wop-figure=\"options-vs-futures\"]",
+      "domHash": "ad166f3e9e861e55",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-wop-figure-options-vs-futures on \"Weekly Options: SPX Premium and Risk\".",
+        "keyElements": [
+          "FIG. 01 · OPTIONS NON-LINEARITY VS. LINEAR FUTURES",
+          "OPTIONS CONTRACT",
+          "Strike + Expiry + IV + Theta + Multiplier.",
+          "Right direction can still lose if late.",
+          "FUTURES CONTRACT",
+          "Linear PnL per index point moved.",
+          "No time decay, though gap risk remains."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:54:12.753Z"
+      }
+    },
+    {
+      "elementId": "data-wop-figure-spx-vs-spy",
+      "route": "/learn/ict-weekly-options-payoffs-and-risk/",
+      "type": "svg",
+      "selector": "figure[data-wop-figure=\"spx-vs-spy\"]",
+      "domHash": "e139a442afe0a6e9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-wop-figure-spx-vs-spy on \"Weekly Options: SPX Premium and Risk\".",
+        "keyElements": [
+          "FIG. 02 · SPX CASH SETTLEMENT ≠ SPY SHARE DELIVERY",
+          "SPX INDEX OPTIONS",
+          "Cash-settled · European-style.",
+          "Check AM vs. PM settlement series.",
+          "SPY ETF OPTIONS",
+          "Share delivery · American-style.",
+          "Early assignment risk applies."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:55:48.050Z"
+      }
+    },
+    {
+      "elementId": "data-wop-figure-uncovered-bars",
+      "route": "/learn/ict-weekly-options-payoffs-and-risk/",
+      "type": "svg",
+      "selector": "figure[data-wop-figure=\"uncovered-bars\"]",
+      "domHash": "1d4513b6e45a9360",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-wop-figure-uncovered-bars on \"Weekly Options: SPX Premium and Risk\".",
+        "keyElements": [
+          "FIG. 03 · UNCOVERED SHORT CALL (STRIKE 100 · CREDIT 2.5)",
+          "Settlement 99",
+          "+$250",
+          "Settlement 102",
+          "+$50",
+          "Settlement 110",
+          "-$750"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:57:22.907Z"
+      }
+    },
+    {
+      "elementId": "learn-ict-weekly-options-payoffs-and-risk-vis-4",
+      "route": "/learn/ict-weekly-options-payoffs-and-risk/",
+      "type": "interactive",
+      "selector": "svg.wop-svg-stage",
+      "caption": "Defined Call Credit Spread",
+      "domHash": "fa76a34d7694fe9c",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Defined Call Credit Spread on \"Weekly Options: SPX Premium and Risk\". Includes interactive step/playback controls.",
+        "keyElements": [
+          "SWISS PAYOFF CARD · DEFINED-WIDTH CALL CREDIT SPREAD",
+          "CREDIT 1.2 PTS ($120 MAX GAIN) · PROTECTIVE 105 CALL CAPS MAX LOSS AT $380",
+          "100/105 · Max -$380",
+          "$0 BREAK-EVEN LINE",
+          "CAPPED UPSIDE GAIN",
+          "Settlement <= 100 → +$120",
+          "Break-even = 101.20 pre-cost.",
+          "DEFINED MAX LOSS"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T17:58:58.219Z"
+      }
+    },
+    {
+      "elementId": "data-wop-figure-spread-compare",
+      "route": "/learn/ict-weekly-options-payoffs-and-risk/",
+      "type": "svg",
+      "selector": "figure[data-wop-figure=\"spread-compare\"]",
+      "domHash": "117778c7e30a6652",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-wop-figure-spread-compare on \"Weekly Options: SPX Premium and Risk\".",
+        "keyElements": [
+          "FIG. 05 · UNCOVERED CALL VS. 100/105 CALL CREDIT SPREAD",
+          "UNCOVERED CALL",
+          "Max Gain: $250 · Max Loss: Unbounded.",
+          "100/105 CREDIT SPREAD",
+          "Max Gain: $120 · Max Loss: $380."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:00:33.691Z"
+      }
+    },
+    {
+      "elementId": "data-wop-figure-breakeven-card",
+      "route": "/learn/ict-weekly-options-payoffs-and-risk/",
+      "type": "svg",
+      "selector": "figure[data-wop-figure=\"breakeven-card\"]",
+      "domHash": "a28e6f5f84462fdd",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-wop-figure-breakeven-card on \"Weekly Options: SPX Premium and Risk\".",
+        "keyElements": [
+          "FIG. 07 · TERMINAL BREAK-EVEN & COST EROSION",
+          "Uncovered Call (100, +2.5) Break-Even: 102.50 · 100/105 Spread (+1.2) Break-Even: 101.20",
+          "A close just inside break-even can still lose net money once commissions and spreads apply.",
+          "Always pair payoff diagrams with broker margin rules and contract specifications."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:02:08.671Z"
+      }
+    }
+  ]
+}

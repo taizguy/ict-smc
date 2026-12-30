@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-46-the-12-weekly-profiles",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/the-12-weekly-profiles/",
+  "title": "Weekly Profiles: Scenarios and Limits",
+  "contentHash": "12f79d4ed8624cfd57d3b3af36fb71ec8d7f8abe4d8367cf70c2839b8574a20b",
+  "learnedAt": "2026-12-25T07:41:33.501Z",
+  "rawTextLength": 15543,
+  "headings": [
+    "Weekly Profiles: Scenarios and Limits",
+    "Key Takeaways",
+    "What Do the 12 Weekly Profiles Actually Describe?",
+    "The 6 Bullish & 6 Bearish Scenario Pairings",
+    "Worked Week: Updating the Thesis as Evidence Arrives",
+    "Testing Developing Weekly Scenarios Live",
+    "All-Time Highs and the Limits of Friday Retracements",
+    "Separating Daily Draws From Weekly Objectives",
+    "Scenario Journal Discipline & Common Traps",
+    "Frequently Asked Questions",
+    "What are the 12 ICT weekly profiles?+",
+    "Why should weekly profiles be treated as scenarios rather than fixed rules?+",
+    "What happens to weekly profiles at all-time highs (ATH)?+",
+    "Is a Friday TGIF retracement guaranteed after a strong Mon-Thu move?+",
+    "Can I hold an invalidated intraday trade because the weekly profile points the same way?+",
+    "How do you recognize a Seek & Destroy weekly profile early?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "12-ict-weekly-profiles",
+      "term": "12 ICT Weekly Profiles",
+      "summary": "The 12 ICT weekly profiles consist of six bullish and six bearish mirror templates utilized for tracking how a week's extremes and expansions unfold from Monday through Friday. They function as competing scenarios that must be updated as evidence arrives rather than guaranteed scripts.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-12-weekly-profiles/",
+          "quote": "The '12 ICT weekly profiles' are six bullish and six bearish mirror templates for tracking how a week's extremes and expansions unfold across Monday through Friday. Treat them as competing scenarios updated as evidence arrives-never as guaranteed weekday scripts.",
+          "capturedAt": "2026-12-25T07:41:33.501Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-wp12-figure-hero",
+      "route": "/learn/the-12-weekly-profiles/",
+      "type": "svg",
+      "selector": "figure[data-wp12-figure=\"hero\"]",
+      "caption": "Every bullish weekly profile has an exact bearish mirror; at Monday open, every one of the twelve paths stays provisional until Tuesday–Wednesday evidence confirms acceptance or rejection.",
+      "domHash": "c8ea2eb432795142",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Every bullish weekly profile has an exact bearish mirror; at Monday open, every one of the twelve paths stays provisional until Tuesday–Wednesday evidence confirms acceptance or rejection. on \"Weekly Profiles: Scenarios and Limits\". Every bullish weekly profile has an exact bearish mirror; at Monday open, every one of the twelve paths stays provisional until Tuesday–Wednesday evidence confirms acceptance or rejection.",
+        "keyElements": [
+          "6 Bullish Scenario Templates",
+          "1. Classic Tue Low Expansion",
+          "3. Extended Wed Low Expansion",
+          "5. Wed Midweek Bullish Reversal",
+          "7. Consolidation Thu Bull Reversal",
+          "9. Consolidation Midweek Rally",
+          "11. Seek & Destroy (Bull Bias / Sit Out)",
+          "6 Bearish Mirror Templates"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:03:24.805Z"
+      }
+    },
+    {
+      "elementId": "data-wp12-figure-archetypes",
+      "route": "/learn/the-12-weekly-profiles/",
+      "type": "svg",
+      "selector": "figure[data-wp12-figure=\"archetypes\"]",
+      "caption": "Weekly extremes shift from Tuesday to Wednesday or Thursday depending on early-week compression and catalyst timing; Seek & Destroy clears stops on both sides.",
+      "domHash": "ce2feb6f02963fc1",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Weekly extremes shift from Tuesday to Wednesday or Thursday depending on early-week compression and catalyst timing; Seek & Destroy clears stops on both sides. on \"Weekly Profiles: Scenarios and Limits\". Weekly extremes shift from Tuesday to Wednesday or Thursday depending on early-week compression and catalyst timing; Seek & Destroy clears stops on both sides.",
+        "keyElements": [
+          "Classic Tue",
+          "Tue sweep -> Wed/Thu run",
+          "Wed Reversal",
+          "Wed sweep flips Mon–Tue",
+          "Thu Reversal",
+          "3-day range -> Thu trap",
+          "Seek & Destroy",
+          "Both sides swept -> sit out"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:05:00.752Z"
+      }
+    },
+    {
+      "elementId": "data-wp12-figure-worked",
+      "route": "/learn/the-12-weekly-profiles/",
+      "type": "svg",
+      "selector": "figure[data-wp12-figure=\"worked\"]",
+      "caption": "Synthetic 100–120 study: record the exact time each scenario becomes plausible and the observation that cancels it rather than treating Tuesday as an inevitable extreme.",
+      "domHash": "e97da60b3e5d5514",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Synthetic 100–120 study: record the exact time each scenario becomes plausible and the observation that cancels it rather than treating Tuesday as an inevitable extreme. on \"Weekly Profiles: Scenarios and Limits\". Synthetic 100–120 study: record the exact time each scenario becomes plausible and the observation that cancels it rather than treating Tuesday as an inevitable extreme.",
+        "keyElements": [
+          "Fixed Early Facts",
+          "Prior: 100–120 | Open: 116",
+          "Mon: 114–119 | Tue: > 120",
+          "Branch A: Wednesday Accepts Back Below 120",
+          "Bearish reversal thesis toward lower references (116 / 110 / 100) becomes testable.",
+          "Invalidation logged above Tuesday sweep extreme.",
+          "Branch B: Wednesday Holds > 120 and Runs to 124",
+          "Bullish continuation confirmed; calling Tuesday the weekly high was hindsight error."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:06:36.972Z"
+      }
+    },
+    {
+      "elementId": "data-wp12-figure-scene",
+      "route": "/learn/the-12-weekly-profiles/",
+      "type": "interactive",
+      "selector": "figure[data-wp12-figure=\"scene\"]",
+      "caption": "Synthetic 100–120 illustration: identical Monday–Tuesday bars can resolve into either Wednesday acceptance below 120, continuation to 124, or two-sided Seek & Destroy.",
+      "domHash": "3bac1f225b4b0052",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic 100–120 illustration: identical Monday–Tuesday bars can resolve into either Wednesday acceptance below 120, continuation to 124, or two-sided Seek & Destroy. on \"Weekly Profiles: Scenarios and Limits\". Synthetic 100–120 illustration: identical Monday–Tuesday bars can resolve into either Wednesday acceptance below 120, continuation to 124, or two-sided Seek & Destroy. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Prior Week High: 120",
+          "Weekly Open: 116",
+          "Mon",
+          "119",
+          "Tue",
+          "122",
+          "Wed",
+          "121.5"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T10:08:14.290Z"
+      }
+    },
+    {
+      "elementId": "data-wp12-figure-calculator",
+      "route": "/learn/the-12-weekly-profiles/",
+      "type": "svg",
+      "selector": "figure[data-wp12-figure=\"calculator\"]",
+      "domHash": "78bf2d2326d4fbc6",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-wp12-figure-calculator on \"Weekly Profiles: Scenarios and Limits\".",
+        "keyElements": [
+          "SVG element (figure[data-wp12-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:09:49.223Z"
+      }
+    },
+    {
+      "elementId": "data-wp12-figure-limits",
+      "route": "/learn/the-12-weekly-profiles/",
+      "type": "svg",
+      "selector": "figure[data-wp12-figure=\"limits\"]",
+      "caption": "Neither an all-time high nor the arrival of Friday forces a retracement; define the completed expansion and retracement anchor before logging.",
+      "domHash": "72664954efe93dd2",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Neither an all-time high nor the arrival of Friday forces a retracement; define the completed expansion and retracement anchor before logging. on \"Weekly Profiles: Scenarios and Limits\". Neither an all-time high nor the arrival of Friday forces a retracement; define the completed expansion and retracement anchor before logging.",
+        "keyElements": [
+          "All-Time High (ATH) Discovery",
+          "Old ATH (No Left-Side Ceiling Above)",
+          "Absence of prior high != reversal signal",
+          "Conditional Friday Retracement",
+          "Conditional pullback",
+          "Or strong close",
+          "Keep both extensions and pullbacks in log"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:11:24.355Z"
+      }
+    },
+    {
+      "elementId": "data-wp12-figure-sequence",
+      "route": "/learn/the-12-weekly-profiles/",
+      "type": "svg",
+      "selector": "figure[data-wp12-figure=\"sequence\"]",
+      "domHash": "46a750f9d9e30270",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-wp12-figure-sequence on \"Weekly Profiles: Scenarios and Limits\".",
+        "keyElements": [
+          "SVG element (figure[data-wp12-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:12:58.520Z"
+      }
+    },
+    {
+      "elementId": "data-wp12-figure-checklist",
+      "route": "/learn/the-12-weekly-profiles/",
+      "type": "svg",
+      "selector": "figure[data-wp12-figure=\"checklist\"]",
+      "domHash": "eb509a939ece6247",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-wp12-figure-checklist on \"Weekly Profiles: Scenarios and Limits\".",
+        "keyElements": [
+          "SVG element (figure[data-wp12-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T10:14:34.116Z"
+      }
+    }
+  ]
+}

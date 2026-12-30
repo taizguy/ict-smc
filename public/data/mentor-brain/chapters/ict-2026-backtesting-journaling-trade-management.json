@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-91-ict-2026-backtesting-journaling-trade-management",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/ict-2026-backtesting-journaling-trade-management/",
+  "title": "Backtesting: Samples, Hindsight and Management",
+  "contentHash": "ab345ca4829d13189bece97949d497968ea7c642c52b990b659184f7b0a49956",
+  "learnedAt": "2026-12-25T07:54:16.803Z",
+  "rawTextLength": 13004,
+  "headings": [
+    "Backtesting: Samples, Hindsight and Management",
+    "Key Takeaways",
+    "What does an ICT backtest actually measure?",
+    "How to study ICT backtesting and journaling step by step",
+    "ICT backtesting and journaling: a worked example",
+    "When the ICT backtesting and journaling interpretation fails",
+    "A journal row another learner can audit",
+    "Calculate a partial exit rather than awarding the full target",
+    "Win rate is one part of the result",
+    "In-sample tuning versus out-of-sample validation and checklists",
+    "Frequently Asked Questions",
+    "What should an ICT replay journal contain?+",
+    "What is R in a backtest?+",
+    "Can I count an almost-filled entry?+",
+    "Must all ICT backtesting be manual?+",
+    "Does a high win rate prove a strategy?+",
+    "Why separate in-sample backtesting from out-of-sample validation?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "backtesting",
+      "term": "Backtesting",
+      "summary": "Backtesting measures how a fully specified trading idea behaved across a recorded historical sample-including missed fills, costs, partial-exit math, and losing streaks-without proving future profitability.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-2026-backtesting-journaling-trade-management/",
+          "quote": "Backtesting measures how a fully specified trading idea behaved across a recorded historical sample-including missed fills, costs, partial-exit math, and losing streaks-without proving future profitability.",
+          "capturedAt": "2026-12-25T07:54:16.803Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-bt-figure-hero",
+      "route": "/learn/ict-2026-backtesting-journaling-trade-management/",
+      "type": "svg",
+      "selector": "figure[data-bt-figure=\"hero\"]",
+      "caption": "Separating rule discovery from out-of-sample evaluation prevents mistaking historical noise for durable edge.",
+      "domHash": "4addbf233d951272",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Separating rule discovery from out-of-sample evaluation prevents mistaking historical noise for durable edge. on \"Backtesting: Samples, Hindsight and Management\". Separating rule discovery from out-of-sample evaluation prevents mistaking historical noise for durable edge.",
+        "keyElements": [
+          "1. Fixed Spec",
+          "Entry, SL, TP, Expiry",
+          "2. In-Sample (70%)",
+          "Build & Refine",
+          "3. Cost Model",
+          "Spread + Slippage",
+          "4. Holdout (30%)",
+          "Untouched Dates"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:24:25.270Z"
+      }
+    },
+    {
+      "elementId": "data-bt-figure-split",
+      "route": "/learn/ict-2026-backtesting-journaling-trade-management/",
+      "type": "svg",
+      "selector": "figure[data-bt-figure=\"split\"]",
+      "caption": "Never re-optimize rules repeatedly on the same 30% holdout set or it loses out-of-sample independence.",
+      "domHash": "a5087f15cb6413ef",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Never re-optimize rules repeatedly on the same 30% holdout set or it loses out-of-sample independence. on \"Backtesting: Samples, Hindsight and Management\". Never re-optimize rules repeatedly on the same 30% holdout set or it loses out-of-sample independence.",
+        "keyElements": [
+          "70% In-Sample Training Window",
+          "Allowed to inspect setups & freeze v1.0",
+          "30% Out-of-Sample Holdout",
+          "Zero rule edits — test frozen v1.0 once"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:26:00.404Z"
+      }
+    },
+    {
+      "elementId": "data-bt-figure-outcomes",
+      "route": "/learn/ict-2026-backtesting-journaling-trade-management/",
+      "type": "svg",
+      "selector": "figure[data-bt-figure=\"outcomes\"]",
+      "caption": "Separating adherence from profit stops lucky chases and near-miss limits from corrupting sample statistics.",
+      "domHash": "d88b4fd9f5150471",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Separating adherence from profit stops lucky chases and near-miss limits from corrupting sample statistics. on \"Backtesting: Samples, Hindsight and Management\". Separating adherence from profit stops lucky chases and near-miss limits from corrupting sample statistics.",
+        "keyElements": [
+          "Missed Limit (102.25)",
+          "No Fill Recorded",
+          "Excluded from R",
+          "Clean Loss (97.75)",
+          "-1.06R Slippage Cost",
+          "Valid Process",
+          "Rule-Break Profit",
+          "Chased Extended Bar"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:27:35.059Z"
+      }
+    },
+    {
+      "elementId": "data-bt-figure-partials",
+      "route": "/learn/ict-2026-backtesting-journaling-trade-management/",
+      "type": "svg",
+      "selector": "figure[data-bt-figure=\"partials\"]",
+      "caption": "Remainder exit at entry (102) yields +0.5R total rather than 0R; never confuse remainder BE with full-position BE.",
+      "domHash": "99f11e3e8e68823f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Remainder exit at entry (102) yields +0.5R total rather than 0R; never confuse remainder BE with full-position BE. on \"Backtesting: Samples, Hindsight and Management\". Remainder exit at entry (102) yields +0.5R total rather than 0R; never confuse remainder BE with full-position BE.",
+        "keyElements": [
+          "Full Target (110)",
+          "+2.0R (+8 pts)",
+          "50% @106 + 50% @110",
+          "+1.5R (+6 pts)",
+          "50% @106 + 50% @102 (BE)",
+          "+0.5R (+2 pts)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:29:10.007Z"
+      }
+    },
+    {
+      "elementId": "data-bt-figure-scene",
+      "route": "/learn/ict-2026-backtesting-journaling-trade-management/",
+      "type": "interactive",
+      "selector": "figure[data-bt-figure=\"scene\"]",
+      "caption": "Synthetic backtest simulation: exact fill rules, slippage, and partial weights determine real sample arithmetic.",
+      "domHash": "4126b667ae8a40a4",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic backtest simulation: exact fill rules, slippage, and partial weights determine real sample arithmetic. on \"Backtesting: Samples, Hindsight and Management\". Synthetic backtest simulation: exact fill rules, slippage, and partial weights determine real sample arithmetic. Includes interactive step/playback controls.",
+        "keyElements": [
+          "110 (+2R)",
+          "106 (+1R)",
+          "102 Entry",
+          "98 Stop",
+          "4. Final Half @110 = +1.5R Gross",
+          "+1.5R Weighted"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T20:30:47.086Z"
+      }
+    },
+    {
+      "elementId": "data-bt-figure-calculator",
+      "route": "/learn/ict-2026-backtesting-journaling-trade-management/",
+      "type": "svg",
+      "selector": "figure[data-bt-figure=\"calculator\"]",
+      "domHash": "9bd28ce7d115bff3",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-bt-figure-calculator on \"Backtesting: Samples, Hindsight and Management\".",
+        "keyElements": [
+          "SVG element (figure[data-bt-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:32:22.412Z"
+      }
+    },
+    {
+      "elementId": "data-bt-figure-sequence",
+      "route": "/learn/ict-2026-backtesting-journaling-trade-management/",
+      "type": "svg",
+      "selector": "figure[data-bt-figure=\"sequence\"]",
+      "domHash": "634efcc2df216458",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-bt-figure-sequence on \"Backtesting: Samples, Hindsight and Management\".",
+        "keyElements": [
+          "SVG element (figure[data-bt-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:33:58.862Z"
+      }
+    },
+    {
+      "elementId": "data-bt-figure-checklist",
+      "route": "/learn/ict-2026-backtesting-journaling-trade-management/",
+      "type": "interactive",
+      "selector": "figure[data-bt-figure=\"checklist\"]",
+      "domHash": "c71a612df9ac9d44",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Visual data-bt-figure-checklist on \"Backtesting: Samples, Hindsight and Management\". Includes interactive step/playback controls.",
+        "keyElements": [
+          "INTERACTIVE element (figure[data-bt-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T20:35:34.441Z"
+      }
+    }
+  ]
+}

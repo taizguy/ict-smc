@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-entry-models-venom-model",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/entry-models/venom-model/",
+  "title": "ICT Venom model: opening range and liquidity sequence",
+  "contentHash": "29c9551f0ec58a1d9a6fca4ef4ced50310e8edeac05b8b2c1e8e38a8a4bac9c0",
+  "learnedAt": "2026-12-25T07:58:45.953Z",
+  "rawTextLength": 5821,
+  "headings": [
+    "ICT Venom model: opening range and liquidity sequence",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Freeze the pre-open range",
+    "Set direction and liquidity reference",
+    "Observe the raid and opposing delivery",
+    "Distinguish aggressive and deferred entries",
+    "Study the deferred FVG variation",
+    "Record execution assumptions",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Which range does the sourced Venom example use?",
+    "What does ICT Venom Model: The 2025 Opening-Session Example study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "ict-venom-model",
+      "term": "ICT Venom Model",
+      "summary": "An opening range and liquidity sequence model that starts at 09:30 New York local time by marking the high and low of the 08:00-09:30 window.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/entry-models/venom-model/",
+          "heading": "Step-by-step breakdown",
+          "quote": "At 09:30 New York local time, mark the high and low of the preceding 08:00-09:30 window. Use the correct date and daylight-saving offset.",
+          "capturedAt": "2026-12-25T07:58:45.953Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-entry-models-venom-model-vis-1",
+      "route": "/tools/masterclass/entry-models/venom-model/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "The 08:00 to 09:30 New York reference range is followed by an excursion and return. Illustrative reference geometry, not a historical chart or trade signal.",
+      "domHash": "472277d2451bdf7c",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The 08:00 to 09:30 New York reference range is followed by an excursion and return. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT Venom model: opening range and liquidity sequence\". The 08:00 to 09:30 New York reference range is followed by an excursion and return. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "keyElements": [
+          "08:00",
+          "09:30 NY",
+          "Observe after the open"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:37:24.260Z"
+      }
+    }
+  ]
+}

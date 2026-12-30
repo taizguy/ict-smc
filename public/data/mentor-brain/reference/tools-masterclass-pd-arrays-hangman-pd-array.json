@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-pd-arrays-hangman-pd-array",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/pd-arrays/hangman-pd-array/",
+  "title": "ICT Hangman PD array: wick rejection and midpoint retest",
+  "contentHash": "e32e57e7543a90a10a2568c897251c424579b61b9f8b4e7ac938cc20ff62df53",
+  "learnedAt": "2026-12-25T07:59:13.720Z",
+  "rawTextLength": 4391,
+  "headings": [
+    "ICT Hangman PD array: wick rejection and midpoint retest",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Identify the Interaction",
+    "Check the Wick Ratio",
+    "Mark the 50% CE",
+    "Enter on Retest",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "How do I calculate consequent encroachment of the selected rejection wick?",
+    "What does The ICT Hangman PD Array Masterclass study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "hangman-signature",
+      "term": "Hangman signature",
+      "summary": "Formed when a candle wick sweeps an institutional liquidity pool or PD array and the candle body closes firmly in the opposite half, leaving a wick comprising at least 65% of the total range.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/pd-arrays/hangman-pd-array/",
+          "heading": "The core idea",
+          "quote": "When a candle wick sweeps an institutional liquidity pool or PD array and the candle body closes firmly in the opposite half (leaving a wick comprising ≥65% of the total range), it forms a Hangman signature.",
+          "capturedAt": "2026-12-25T07:59:13.720Z"
+        }
+      ]
+    },
+    {
+      "id": "consequent-encroachment",
+      "term": "Consequent Encroachment",
+      "summary": "The exact 50% midpoint between the wick tip and candle body that acts as an unbreakable institutional rejection level.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/pd-arrays/hangman-pd-array/",
+          "heading": "The core idea",
+          "quote": "The 50% Consequent Encroachment of that wick acts as an unbreakable institutional rejection level.",
+          "capturedAt": "2026-12-25T07:59:13.720Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-pd-arrays-hangman-pd-array-vis-1",
+      "route": "/tools/masterclass/pd-arrays/hangman-pd-array/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "A highlighted rejection wick is split by its midpoint guide beside a later response candle. Illustrative reference geometry, not a historical chart or trade signal.",
+      "domHash": "17ef3c5c1402619f",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "A highlighted rejection wick is split by its midpoint guide beside a later response candle. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT Hangman PD array: wick rejection and midpoint retest\". A highlighted rejection wick is split by its midpoint guide beside a later response candle. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Wick midpoint",
+          "Response"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:48:53.685Z"
+      }
+    }
+  ]
+}

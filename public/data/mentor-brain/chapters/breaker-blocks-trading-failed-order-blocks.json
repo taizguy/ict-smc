@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-30-breaker-blocks-trading-failed-order-blocks",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+  "title": "Breaker Blocks: Trading Failed Order Blocks",
+  "contentHash": "ffa5285e10bc7cb9877dfa2078b53684fcb827d5950509ea4d04c684db292663",
+  "learnedAt": "2026-12-25T07:37:07.045Z",
+  "rawTextLength": 57214,
+  "headings": [
+    "Breaker Blocks: Trading Failed Order Blocks",
+    "Quick Answer",
+    "Key Takeaways",
+    "What Is a Breaker Block? The Beginner Mental Model",
+    "The Trapped Breakout & The Floor-to-Ceiling Flip",
+    "The 4-Point A-B-C-D Sequence & Polarity Flip Mechanics",
+    "Watch A -> B -> C -> D -> E Unfold Bar by Bar",
+    "Interactive 3D Breaker Block Motion Study",
+    "Breaker Block Polarity, Unicorn Overlap & Wick-Trap Studio",
+    "Bullish vs. Bearish Breaker Blocks: Mirroring Structure Correctly",
+    "Bullish vs. Bearish Breaker Geometry Stepper",
+    "Exact OHLC Marking Conventions: Opening Price, Body, Full Range & Mean Threshold",
+    "Click Each Breaker Coordinate to Inspect Its Exact Measurement",
+    "Single Candle vs. Consecutive Run & The Wick-vs.-Body Violation Rule",
+    "Single Candle vs. Consecutive Run & Wick vs. Body Close",
+    "Trapped-Participant Narrative vs. Observable OHLC Evidence",
+    "What the Trapped-Trader Story Assumes vs. What OHLC Actually Proves",
+    "Breaker Block vs. Order Block vs. Mitigation Block vs. Propulsion Block",
+    "Order Block vs. Breaker vs. Mitigation vs. Propulsion",
+    "The ICT Unicorn Model: Breaker Block + Fair Value Gap Overlap",
+    "How One Displacement Leg Creates Both the Breaker Flip and the Overlapping FVG",
+    "Interactive Unicorn Overlap Calculator & Zero-Width Boundary Traps",
+    "Breaker Block + Fair Value Gap Intersection Calculator",
+    "Inverse Breakers (Reclaimed / Failed Breakers): When Polarity Flips Twice",
+    "Support -> Bearish Breaker -> Closing Failure -> Reclaimed Bullish Support",
+    "High-Probability vs. Low-Probability Breaker Blocks",
+    "High-Probability Killzone-Session Breaker vs. Low-Probability Chop Trap",
+    "Interactive 6-Gate Breaker Confluence Grader",
+    "6-Gate High-Probability Breaker Confluence Grader",
+    "Killzone Timing & Liquidity Draw Alignment (America/New_York)",
+    "Click a New York Session Window to Inspect Sweep Pools & Volatility",
+    "Multi-Timeframe Fractal Execution: Aligning HTF Bias with LTF Breakers",
+    "Multi-Timeframe Breaker Execution Stack",
+    "Worked Bullish Blueprint: NQ Morning Session Sweep -> Breaker -> Unicorn",
+    "NQ Morning Sweep (20,084) -> Bullish Breaker (20,124-20,140) -> 3.0R Unicorn Replay",
+    "Worked Bearish Blueprint: EUR/USD High Sweep -> Bearish Breaker",
+    "EUR/USD High Sweep (1.0914) -> Bearish Breaker (1.0870-1.0882) -> 2.0R Replay",
+    "Invalidation Rules, Stop Placement, Intrabar Risk & Three Endings",
+    "Compare All Three Empirical Breaker Endings & Stop-Placement Tiers",
+    "Four Costly Breaker Block Mistakes (And How to Fix Them)",
+    "Four Costly Breaker Block Mistakes & Practical Fixes",
+    "Pre-Execution 6-Gate Breaker Block Study Checklist",
+    "Authoritative Breaker Block Glossary (22 Terms)",
+    "Baseline Curriculum Reference Retention & Primary Sources",
+    "16.1 · What changes when an old reference fails?",
+    "16.2 · Bearish breaker: follow A, B, C and D in time",
+    "16.3 · Bullish breaker: reverse the structure, not just the arrows",
+    "16.4 · Breaker block vs. mitigation block: what is the difference?",
+    "16.5 · What is a Unicorn setup, and how do you measure the overlap?",
+    "16.6 · Retest, response and failure: three different endings",
+    "16.7 · How FVG, IFVG, order blocks and breakers fit together",
+    "Frequently Asked Questions About Breaker Blocks",
+    "What is a breaker block in trading?+",
+    "What is the exact difference between an Order Block and a Breaker Block?+",
+    "How is a Breaker Block different from a Mitigation Block?+",
+    "How do you identify a Bullish Breaker Block step by step?+",
+    "How do you identify a Bearish Breaker Block step by step?+",
+    "Should I draw a Breaker Block using candle bodies, wicks, or consecutive candles?+",
+    "Does a wick past Point B confirm a Breaker Block, or do I need a body close?+",
+    "What is the ICT Unicorn Model and how is the overlap measured?+",
+    "What is the 50% Mean Threshold of a Breaker Block?+",
+    "What is an Inverse Breaker or Reclaimed Breaker?+",
+    "Where do traders place stop losses and what invalidates a Breaker Block?+",
+    "Which markets and timeframes work best for studying Breaker Blocks?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Breaker Blocks & Related Tools",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "breaker-block",
+      "term": "Breaker Block",
+      "summary": "A breaker block is a failed order block whose polarity flips after price sweeps an external swing high or low (Point A to C) and then closes decisively through the opposing swing (Point B to D).",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/breaker-blocks-trading-failed-order-blocks/",
+          "heading": "Quick Answer",
+          "quote": "A breaker block is a failed order block whose polarity flips after price sweeps an external swing high or low (Point A to C) and then closes decisively through the opposing swing (Point B to D).",
+          "capturedAt": "2026-12-25T07:37:07.045Z"
+        }
+      ]
+    },
+    {
+      "id": "ict-unicorn-model",
+      "term": "ICT Unicorn Model",
+      "summary": "An ICT Unicorn setup occurs only when a confirmed Breaker Block and a same-direction displacement Fair Value Gap share a strictly positive-width price intersection.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/breaker-blocks-trading-failed-order-blocks/",
+          "heading": "The ICT Unicorn Model: Breaker Block + Fair Value Gap Overlap",
+          "quote": "An ICT Unicorn setup occurs only when a confirmed Breaker Block and a same-direction displacement Fair Value Gap share a strictly positive-width price intersection (Unicorn_High > Unicorn_Low).",
+          "capturedAt": "2026-12-25T07:37:07.045Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "svg",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "The Trapped Breakout & The Floor-to-Ceiling Flip",
+      "domHash": "0e406c099dfa2f99",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates a stick-figure story titled 'The Trapped Breakout & The Floor-to-Ceiling Flip,' showing three stages of a bearish breaker block formation where initial support breaks and turns into overhead resistance.",
+        "keyElements": [
+          "Stage 1. Old Support (B): Buyers stand on Point B celebrating above A while price sweeps past Point C.",
+          "Stage 2. Floor Breaks (D): A vertical dashed red line represents a decisive body close below Point B.",
+          "Stage 3. New Ceiling (E): The old floor acts as a bearish breaker, resisting from above as the stick figure looks up."
+        ],
+        "commonMistakes": [
+          "Treating any broken rectangle as a breaker block without confirming an initial external liquidity sweep.",
+          "Switching between body and wick marking conventions in hindsight to force a precision retest.",
+          "Entering a trade before the candle body successfully closes past the opposing structural level."
+        ],
+        "verifiedAt": "2026-12-25T08:33:39.691Z"
+      }
+    },
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "interactive",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "Watch A -> B -> C -> D -> E Unfold Bar by Bar",
+      "domHash": "3f712763e6bb4b5d",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "An illustrated stick-figure diagram titled 'The Trapped Breakout & The Floor-to-Ceiling Flip' showing three sequential stages: Old Support at Point B with an external Sweep C, Floor Breaks at Point D with a decisive body close, and New Ceiling at Point E establishing a Bearish Breaker.",
+        "keyElements": [
+          "Panel 1 representing The Glass Floor order block with buyers celebrating above A and Point B looking solid while sweep C occurs",
+          "Panel 2 showing floor breaks at D with a body closing decisively below B",
+          "Panel 3 illustrating the New Ceiling at E representing a Bearish Breaker where the old floor acts as overhead resistance",
+          "Navigation buttons for Stage A -> B -> C, Stage D Displacement, and Stage E Polarity Flip"
+        ],
+        "commonMistakes": [
+          "Treating any broken rectangle as a valid breaker without checking for a prior external swing sweep",
+          "Erasing broken order blocks in frustration instead of checking for a chronological four-point sequence",
+          "Switching between body-only and full-range marking conventions in hindsight after seeing where a wick turned"
+        ],
+        "verifiedAt": "2026-12-25T08:33:44.586Z"
+      }
+    },
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "interactive",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "Breaker Block Polarity, Unicorn Overlap & Wick-Trap Studio",
+      "domHash": "9f00fcb80d037439",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "An illustrated stick-figure diagram depicting the concept of a breaker block as a glass floor that cracks and turns into a ceiling, showing three sequential stages: Stage A to C featuring a trapped breakout and support sweep, Stage D showing a market structure shift where the body closes decisively below the support level, and Stage E showing the polarity flip where the old floor acts as a bearish breaker resistance.",
+        "keyElements": [
+          "Stage A -> B -> C showing old support (B) and a sweep past point A",
+          "Stage D Displacement showing a body closing decisively below support point B",
+          "Stage E Polarity Flip showing the old floor acting as a new ceiling for a Bearish Breaker"
+        ],
+        "commonMistakes": [
+          "Treating breaker blocks like generic support-and-resistance lines drawn anywhere without checking for an external swing sweep",
+          "Switching marking conventions or rectangle boundaries in hindsight after seeing how wicks react"
+        ],
+        "verifiedAt": "2026-12-25T08:33:46.824Z"
+      }
+    },
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "interactive",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "Bullish vs. Bearish Breaker Geometry Stepper",
+      "domHash": "5676691eca5ba98e",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates a stick-figure story showing the progression of a bearish breaker block setup across three stages: Stage A to C featuring a sweep above Point A with buyers celebrating on solid-looking support at Point B; Stage D where the floor breaks as price closes decisively below Point B; and Stage E showing the new ceiling acting as a bearish breaker where the old floor resists from above.",
+        "keyElements": [
+          "Stage A -> B -> C showing old support at Point B and a sweep at Point C",
+          "Stage D Displacement showing a body closing decisively below Point B",
+          "Stage E Polarity Flip illustrating the Bearish Breaker where the old floor now resists from above",
+          "Interactive stage buttons to toggle between Stage A -> B -> C, Stage D, and Stage E"
+        ],
+        "commonMistakes": [
+          "Treating any broken support level as a breaker block without checking for an external liquidity sweep",
+          "Switching boundary conventions between body and wick mid-trade after seeing where a price wick turned"
+        ],
+        "verifiedAt": "2026-12-25T08:33:53.074Z"
+      }
+    },
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "svg",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "Click Each Breaker Coordinate to Inspect Its Exact Measurement",
+      "domHash": "91fba24e838b4d77",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An illustrated stick-figure diagram titled 'The Trapped Breakout & The Floor-to-Ceiling Flip' showing three stages of a bearish breaker block formation: Old Support at Point B with a Sweep at Point C, Floor Breaks at Point D with a decisive body close below B, and New Ceiling at Point E establishing a Bearish Breaker.",
+        "keyElements": [
+          "Stage A -> B -> C: Buyers celebrate above Point A while Point B appears solid, followed by a sweep at Point C.",
+          "Stage D · Displacement: Price breaks the floor with a candle body closing decisively below Point B.",
+          "Stage E · Polarity Flip: The old floor becomes a new overhead ceiling acting as a Bearish Breaker."
+        ],
+        "commonMistakes": [
+          "Treating any broken rectangle as a valid breaker block without checking for an external liquidity sweep first.",
+          "Switching between body-only and full-range OHLC marking conventions in hindsight after observing price action."
+        ],
+        "verifiedAt": "2026-12-25T08:33:55.209Z"
+      }
+    },
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "svg",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "Single Candle vs. Consecutive Run & Wick vs. Body Close",
+      "domHash": "87966d273c254561",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image illustrates the mental model of a Bearish Breaker Block through a stick-figure story divided into three stages: Old Support at Point B, Floor Breaks at Point D with a body closing decisively below B, and New Ceiling at Point E acting as a resistance zone.",
+        "keyElements": [
+          "Stage A -> B -> C showing breakout traders standing on Point B expecting support to hold while price sweeps past Point A",
+          "Stage D Displacement showing a body closing decisively below Point B",
+          "Stage E Polarity Flip showing the old floor acting as a new overhead ceiling (Bearish Breaker)"
+        ],
+        "commonMistakes": [
+          "Erasing the broken order block zone in frustration instead of checking for an external swing sweep",
+          "Treating random support-and-resistance lines as valid breaker blocks without the four-point A-B-C-D sequence"
+        ],
+        "verifiedAt": "2026-12-25T08:33:59.123Z"
+      }
+    },
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "svg",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "What the Trapped-Trader Story Assumes vs. What OHLC Actually Proves",
+      "domHash": "7c15e7ad368deed3",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An illustrated mental model explaining the trapped-trader story through a stick-figure analogy of a glass floor breaking and turning into a ceiling, consisting of three stages: Stage A to C (Old Support and Sweep), Stage D (Floor Breaks with displacement body-close), and Stage E (New Ceiling Polarity Flip).",
+        "keyElements": [
+          "Stage A -> B -> C showing a stick figure standing on Point B (Old Support) while price sweeps past Point A",
+          "Stage D Displacement showing a dashed red line representing a body closing decisively below Point B",
+          "Stage E Polarity Flip showing a Bearish Breaker where the old floor acts as a new ceiling",
+          "Panel 1 caption explaining that breakout traders stand on Point B expecting support to hold forever while price runs past Point A"
+        ],
+        "commonMistakes": [
+          "Treating any broken support or resistance zone as a valid breaker block without verifying the chronological A-B-C-D sequence",
+          "Switching between body-only and full-range drawing conventions in hindsight to create an illusion of precision",
+          "Entering trades prematurely before the candle body closes definitively past the opposing swing point"
+        ],
+        "verifiedAt": "2026-12-25T08:34:03.344Z"
+      }
+    },
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "svg",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "Order Block vs. Breaker vs. Mitigation vs. Propulsion",
+      "domHash": "94ad7e2cf67ee046",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates the conceptual mechanism of a bearish breaker block through a stick-figure analogy showing three stages: a breakout trader standing on an old support floor expecting it to hold (Stage 1), the floor breaking as price displaces decisively through it (Stage 2), and the old floor turning into a new overhead ceiling acting as a bearish breaker (Stage 3).",
+        "keyElements": [
+          "Stage A -> B -> C: Buyers celebrate above Point A while Point B looks solid as a glass floor, accompanied by an external liquidity sweep at Point C.",
+          "Stage D · Displacement: A market structure shift where the body closes decisively below Point B, breaking the floor.",
+          "Stage E · Polarity Flip: The formation of the Bearish Breaker where the old floor now acts as resistance from above."
+        ],
+        "commonMistakes": [
+          "Treating any broken rectangle as a breaker block without checking for a prior external liquidity sweep.",
+          "Switching between body-only and full-range OHLC marking conventions in hindsight to force precision.",
+          "Entering a retest trade before candle D has officially closed past Point B."
+        ],
+        "verifiedAt": "2026-12-25T08:34:07.306Z"
+      }
+    },
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "interactive",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "How One Displacement Leg Creates Both the Breaker Flip and the Overlapping FVG",
+      "domHash": "8e75ce5a894db506",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The illustrated mental model stick-figure story showing the trapped breakout and the floor-to-ceiling flip, depicting buyers celebrating on old support (Point B) before a sweep at Point C, followed by a body close breaking the floor at Point D, and finally forming a new ceiling acting as a bearish breaker at Point E.",
+        "keyElements": [
+          "Stage A -> B -> C with Old Support at Point B and Sweep at Point C",
+          "Stage D Displacement with body closing decisively below Point B",
+          "Stage E Polarity Flip showing the Bearish Breaker acting as a new ceiling from above",
+          "Panel 1 caption explaining the glass floor order block and breakout traders standing on Point B"
+        ],
+        "commonMistakes": [
+          "Treating the initial floor as permanent support without waiting for an external liquidity sweep and structural break",
+          "Ignoring the chronological sequence of A, B, C, D, and E stages",
+          "Drawing random lines without confirming a decisive body-close break"
+        ],
+        "verifiedAt": "2026-12-25T08:34:10.917Z"
+      }
+    },
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "svg",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "Breaker Block + Fair Value Gap Intersection Calculator",
+      "domHash": "bc1eb0ac2fa0097f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An illustrated mental model diagram titled The Trapped Breakout and The Floor-to-Ceiling Flip, showing three chronological stages (Stage A->B->C, Stage D, and Stage E) explaining how an order block floor breaks and becomes a new ceiling for a bearish breaker block.",
+        "keyElements": [
+          "Stage A->B->C: Old Support (B) showing a stick figure standing on a support level, buyers celebrating above A, and a sweep C label.",
+          "Stage D Displacement: Floor Breaks (D) where a dashed line shows the body closing decisively below B.",
+          "Stage E Polarity Flip: New Ceiling (E) representing a Bearish Breaker where the old floor now resists from above.",
+          "Panel 1 caption explaining the Glass Floor and how breakout traders stand on Point B expecting support to hold."
+        ],
+        "commonMistakes": [
+          "Assuming an order block will hold forever without checking for an external liquidity sweep.",
+          "Treating any broken rectangle as a valid breaker block without confirming a decisive candle body close through the intervening structure."
+        ],
+        "verifiedAt": "2026-12-25T08:34:15.896Z"
+      }
+    },
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "interactive",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "Support -> Bearish Breaker -> Closing Failure -> Reclaimed Bullish Support",
+      "domHash": "fc7ee326b27da03a",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The image illustrates the mental model of a Bearish Breaker Block through a three-stage stick-figure story showing a trapped breakout, an old floor cracking, and a polarity flip where the old floor becomes a new overhead ceiling.",
+        "keyElements": [
+          "Stage A -> B -> C: Buyers standing on Point B (Old Support) expecting it to hold while price sweeps past Point A.",
+          "Stage D Displacement: Price breaks the floor with a candle body closing decisively below B.",
+          "Stage E Polarity Flip: The old floor becomes the Bearish Breaker ceiling that resists from above."
+        ],
+        "commonMistakes": [
+          "Assuming support will hold forever without waiting for a confirmed candle body close.",
+          "Failing to check if an external liquidity sweep occurred before the structural break."
+        ],
+        "verifiedAt": "2026-12-25T08:34:19.052Z"
+      }
+    },
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "svg",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "High-Probability Killzone-Session Breaker vs. Low-Probability Chop Trap",
+      "domHash": "826a480264878d0b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates the mental model of a Bearish Breaker Block through a stick-figure story divided into three stages: an initial breakout where buyers rely on old support at Point B while a sweep occurs at Point C, a subsequent structural break where the floor breaks through a decisive body close at Point D, and the final polarity flip where the old floor acts as a new ceiling for a Bearish Breaker at Point E.",
+        "keyElements": [
+          "Stage 1. Old Support (B) with a stick figure standing on a solid floor, celebrating above Point A while price sweeps to Point C.",
+          "Stage 2. Floor Breaks (D) showing a stick figure being crossed by a vertical dashed red line representing a decisive body close below Point B.",
+          "Stage 3. New Ceiling (E) depicting a Bearish Breaker where the old floor acts as a resistance zone overhead.",
+          "Panel 1 caption explaining the Glass Floor (Order Block) where breakout traders stand on Point B expecting support to hold forever."
+        ],
+        "commonMistakes": [
+          "Expecting support at Point B to hold forever without checking for an external liquidity sweep.",
+          "Treating any broken rectangle as a valid breaker block without a confirmed body-close displacement through the structure."
+        ],
+        "verifiedAt": "2026-12-25T08:34:23.121Z"
+      }
+    },
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "svg",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "6-Gate High-Probability Breaker Confluence Grader",
+      "domHash": "be8f7976ce8ec384",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image illustrates a stick-figure story explaining a bearish breaker block setup, showing the concept of a glass floor turning into a ceiling. It breaks down the process into three visual stages: buyers standing on old support at Point B during a sweep at Point C, the floor breaking at Point D with a decisive body close below B, and the old floor acting as a new bearish ceiling at Point E.",
+        "keyElements": [
+          "Stage A -> B -> C: Buyers celebrating above Point A while Point B acts as solid support, followed by an external liquidity sweep at Point C.",
+          "Stage D Displacement: Price drops and a red dashed line shows a candle body closing decisively below Point B.",
+          "Stage E Polarity Flip: The old floor transforms into a bearish breaker ceiling that resists price from above."
+        ],
+        "commonMistakes": [
+          "Treating any broken rectangle as a breaker block without verifying the sequence of an external liquidity sweep first.",
+          "Switching marking conventions or moving boundary lines mid-trade after observing where price wicks turn."
+        ],
+        "verifiedAt": "2026-12-25T08:34:28.102Z"
+      }
+    },
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "svg",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "Click a New York Session Window to Inspect Sweep Pools & Volatility",
+      "domHash": "be6cb7bd7125d010",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The figure illustrates the mental model of a Bearish Breaker Block through a stick-figure story showing a floor-to-ceiling flip. It features three sequential stages: Stage A to C showing old support holding briefly while a sweep occurs past point A, Stage D depicting a breakout floor breaking with a decisive body close below point B, and Stage E illustrating the new ceiling acting as a bearish breaker where the old floor resists from above.",
+        "keyElements": [
+          "Stage A -> B -> C showing buyers celebrating above A with point B looking solid and sweep C occurring",
+          "Stage D Displacement showing a red dashed line representing a candle body closing decisively below point B",
+          "Stage E Polarity Flip showing a stick figure under a labeled Bearish Breaker where the old floor now resists from above",
+          "Panel 1 caption explaining the Glass Floor (Order Block) where breakout traders stand on point B expecting support to hold"
+        ],
+        "commonMistakes": [
+          "Erasing broken order block rectangles in frustration instead of checking for a prior external swing sweep",
+          "Drawing random support-and-resistance lines without an observable four-point swing sequence",
+          "Switching boundary conventions or definitions in hindsight after seeing where a wick turned"
+        ],
+        "verifiedAt": "2026-12-25T08:34:31.762Z"
+      }
+    },
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "svg",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "Multi-Timeframe Breaker Execution Stack",
+      "domHash": "519ef09b30fc9a2d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The figure illustrates a stick-figure conceptual story titled 'The Trapped Breakout & The Floor-to-Ceiling Flip' depicting three stages of a bearish breaker block formation: Stage A to C (Old Support), Stage D (Floor Breaks), and Stage E (New Ceiling).",
+        "keyElements": [
+          "Stage A -> B -> C: Buyers celebrating above Point A while Point B acts as solid support, followed by a liquidity sweep at Point C.",
+          "Stage D · Displacement: A market structure shift where the body closes decisively below Point B, cracking the old floor.",
+          "Stage E · Polarity Flip: The formation of a Bearish Breaker where the old floor acts as a new ceiling resisting from above."
+        ],
+        "commonMistakes": [
+          "Erasing a broken order block rectangle in frustration instead of checking for a prior external liquidity sweep.",
+          "Treating any broken support line as a valid breaker block without verifying the chronological four-point swing sequence."
+        ],
+        "verifiedAt": "2026-12-25T08:34:35.852Z"
+      }
+    },
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "interactive",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "NQ Morning Sweep (20,084) -> Bullish Breaker (20,124–20,140) -> 3.0R Unicorn Replay",
+      "domHash": "e0262d7bec863d9a",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates the conceptual mechanism of a breaker block using a stick-figure story showing a trapped breakout and floor-to-ceiling flip. It breaks down into three main stages: old support where buyers stand expecting support to hold while price runs past a point, floor breaks where the body closes decisively below the support level, and the new ceiling where the old floor acts as a bearish breaker resisting from above.",
+        "keyElements": [
+          "Stage A -> B -> C: Old Support (B) where buyers celebrate above A and Point B looks solid as price sweeps C",
+          "Stage D · Displacement: Floor breaks where the body closes decisively below B",
+          "Stage E · Polarity Flip: New Ceiling showing a Bearish Breaker where the old floor now resists from above"
+        ],
+        "commonMistakes": [
+          "Erasing broken order blocks in frustration instead of checking for external swings",
+          "Switching marking conventions between body and wick in hindsight"
+        ],
+        "verifiedAt": "2026-12-25T08:34:40.371Z"
+      }
+    },
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "interactive",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "EUR/USD High Sweep (1.0914) -> Bearish Breaker (1.0870–1.0882) -> 2.0R Replay",
+      "domHash": "8dbae76dea594a12",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The illustrated mental model panel displays the concept of the Trapped Breakout & The Floor-to-Ceiling Flip, showing three stages: Stage A -> B -> C where old support holds and price sweeps C, Stage D where the floor breaks with a body close below B, and Stage E where the old floor acts as a new bearish breaker ceiling.",
+        "keyElements": [
+          "Stage A -> B -> C showing old support at Point B and a sweep at Point C",
+          "Stage D Displacement showing a body closing decisively below Point B",
+          "Stage E Polarity Flip showing the old floor acting as a new Bearish Breaker ceiling"
+        ],
+        "commonMistakes": [
+          "Erasing a broken order block rectangle in frustration instead of checking for an external liquidity sweep",
+          "Switching boundary conventions between body and wick in hindsight"
+        ],
+        "verifiedAt": "2026-12-25T08:34:43.226Z"
+      }
+    },
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "svg",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "Compare All Three Empirical Breaker Endings & Stop-Placement Tiers",
+      "domHash": "bde9dab789ed3110",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The illustrated diagram demonstrates the stick-figure mental model for a bearish breaker block, showing the transition from an initial breakout stage with a solid glass floor (Point B) and a liquidity sweep (Point C), to a floor-breaking displacement stage with a body close (Point D), and finally to a new ceiling acting as a bearish breaker resistance during a retest (Stage E).",
+        "keyElements": [
+          "Stage A -> B -> C showing old support at Point B and a sweep at Point C",
+          "Stage D Displacement showing a body closing decisively below B",
+          "Stage E Polarity Flip showing the old floor acting as a new ceiling (Bearish Breaker)",
+          "Stick-figure illustrations depicting breakout traders and price movements"
+        ],
+        "commonMistakes": [
+          "Treating any broken rectangle as a valid breaker block without checking for an external liquidity sweep first",
+          "Switching boundary conventions or adjusting lines in hindsight"
+        ],
+        "verifiedAt": "2026-12-25T08:34:47.554Z"
+      }
+    },
+    {
+      "elementId": "data-bb-figure",
+      "route": "/learn/breaker-blocks-trading-failed-order-blocks/",
+      "type": "svg",
+      "selector": "figure[data-bb-figure=\"\"]",
+      "caption": "Four Costly Breaker Block Mistakes & Practical Fixes",
+      "domHash": "117ea3c5062bbf64",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An illustrated stick-figure story showing the conceptual mechanics of a Trapped Breakout and Floor-to-Ceiling Flip, highlighting three stages: Stage A to C featuring old support at Point B and a liquidity sweep at C, Stage D showing a decisive body close breaking the floor, and Stage E showing the new ceiling acting as a bearish breaker block.",
+        "keyElements": [
+          "Panel 1 illustrating buyers celebrating above Point A with Point B looking solid as old support while price sweeps past Point C",
+          "Panel 2 displaying a candle body closing decisively below Point B during displacement in Stage D",
+          "Panel 3 depicting the old floor transformed into a new overhead ceiling acting as a bearish breaker block in Stage E"
+        ],
+        "commonMistakes": [
+          "Treating the setup as a valid breaker block without waiting for an external liquidity sweep past Point A",
+          "Failing to wait for a completed candle body close past Point B before assuming a structural role reversal",
+          "Switching boundary conventions between body and wick in hindsight after observing how price reacts"
+        ],
+        "verifiedAt": "2026-12-25T08:34:51.276Z"
+      }
+    }
+  ]
+}

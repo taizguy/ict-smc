@@ -3,6 +3,10 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { Page } from 'playwright';
 import { waitForAppHydrated, type BrowserSession } from '../browser.ts';
+import {
+  GEMINI_MODEL,
+  geminiFetchWithRetry,
+} from '../config.ts';
 import { saveCheckpoint } from '../checkpoint.ts';
 import { normalizeRoutePath } from '../corpusStore.ts';
 import type {
@@ -56,11 +60,8 @@ async function askGeminiForCanvasAction(
   if (!apiKey) return null;
 
   const buf = await fs.readFile(screenshotPath);
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
+  const res = await geminiFetchWithRetry(
+    {
       contents: [
         {
           role: 'user',
@@ -90,8 +91,9 @@ async function askGeminiForCanvasAction(
           required: ['action', 'x1Pct', 'y1Pct', 'x2Pct', 'y2Pct'],
         },
       },
-    }),
-  });
+    },
+    { apiKey, model: GEMINI_MODEL },
+  );
 
   if (!res.ok) return null;
   const json = (await res.json()) as {

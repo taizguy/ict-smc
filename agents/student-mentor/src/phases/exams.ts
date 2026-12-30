@@ -1,5 +1,9 @@
 import crypto from 'node:crypto';
 import { waitForAppHydrated, type BrowserSession } from '../browser.ts';
+import {
+  GEMINI_MODEL,
+  geminiFetchWithRetry,
+} from '../config.ts';
 import { recordMasterySnapshot, saveCheckpoint } from '../checkpoint.ts';
 import { normalizeForCitationMatch, verifyCitation } from '../citationVerifier.ts';
 import { CorpusStore, normalizeRoutePath } from '../corpusStore.ts';
@@ -125,11 +129,8 @@ async function pickExamOptionWithGemini(
     .map((r) => `Route: ${r.entry.route}\n${r.entry.normalizedText.slice(0, 3500)}`)
     .join('\n\n---\n\n');
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
+  const res = await geminiFetchWithRetry(
+    {
       contents: [
         {
           role: 'user',
@@ -160,8 +161,9 @@ async function pickExamOptionWithGemini(
           required: ['chosenIndex', 'url', 'quote'],
         },
       },
-    }),
-  });
+    },
+    { apiKey, model: GEMINI_MODEL },
+  );
 
   if (!res.ok) return null;
   const json = (await res.json()) as {

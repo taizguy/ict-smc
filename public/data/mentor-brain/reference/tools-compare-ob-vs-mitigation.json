@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-ob-vs-mitigation",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/ob-vs-mitigation/",
+  "title": "Order Block (OB) vs. Mitigation Block",
+  "contentHash": "804a610ea5371c3ef139b95bb5c29e96629018774b87c5ad87e8121898bf2cf6",
+  "learnedAt": "2026-12-25T07:59:53.848Z",
+  "rawTextLength": 5192,
+  "headings": [
+    "Order Block (OB) vs. Mitigation Block",
+    "Key Operational Distinction",
+    "Test Structural Preconditions Live",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "order-block",
+      "term": "Order Block",
+      "summary": "An Order Block represents the origin of an impulse move that successfully broke structure and maintains its original directional role, defending its zone until a body closes beyond it.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/ob-vs-mitigation/",
+          "heading": "Structural Specification Matrix",
+          "quote": "Core Role Origin of an impulse move that successfully broke structure and maintains its original directional role.",
+          "capturedAt": "2026-12-25T07:59:53.848Z"
+        }
+      ]
+    },
+    {
+      "id": "mitigation-block",
+      "term": "Mitigation Block",
+      "summary": "A Mitigation Block is a failed swing level where price failed to sweep external liquidity before reversing, signifying market exhaustion and the sudden abandonment of the trend.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/ob-vs-mitigation/",
+          "heading": "Structural Specification Matrix",
+          "quote": "A failed swing level where price FAILED to sweep external liquidity (formed a failure swing / lower high / higher low) before reversing.",
+          "capturedAt": "2026-12-25T07:59:53.848Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/ob-vs-mitigation/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Test Structural Preconditions Live",
+      "domHash": "34595f28549ca935",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Test Structural Preconditions Live on \"Order Block (OB) vs. Mitigation Block\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "PRIOR HIGH (UNSWEPT)",
+          "ORDER BLOCK ZONE",
+          "H1",
+          "OB",
+          "LH",
+          "HOLD",
+          "RETEST"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T22:58:38.343Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-73-ict-2026-obsidian-model",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/ict-2026-obsidian-model/",
+  "title": "Obsidian Model: Context and Anchors",
+  "contentHash": "c554aebceb5d3e33acd8481226e4251a7a43db87832135e1626505ae3cd9056b",
+  "learnedAt": "2026-12-25T07:49:17.162Z",
+  "rawTextLength": 11517,
+  "headings": [
+    "Obsidian Model: Context and Anchors",
+    "What is the ICT Obsidian model?",
+    "How to study the ICT Obsidian model step by step",
+    "The ICT Obsidian model: a worked example",
+    "When the ICT Obsidian model interpretation fails",
+    "Write the bearish scenario before the protraction",
+    "Version the range when a new high forms",
+    "Keep a missing return separate from a failed return",
+    "Frequently Asked Questions",
+    "What is protraction in this study?+",
+    "Can projection anchors develop after the open?+",
+    "Does the name guarantee a reversal?+",
+    "What if the return misses my limit?+",
+    "Why does range versioning prevent hindsight bias?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ict-obsidian-model",
+      "term": "ICT Obsidian Model",
+      "summary": "The ICT Obsidian Model pairs a higher-timeframe directional reference with a morning protraction and a conditional intraday return, requiring pre-declared anchors, time-stamped range versioning, and strict separation between missing and failed returns.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-2026-obsidian-model/",
+          "quote": "The ICT Obsidian Model pairs a higher-timeframe directional reference (such as a daily opposing wick or gap and its 50% Consequent Encroachment) with a morning protraction and a conditional intraday return. It requires pre-declared anchors, time-stamped range versioning whenever a new post-open high or low prints, and a strict separation between a missing return (no fill) and a failed return (stopped out).",
+          "capturedAt": "2026-12-25T07:49:17.162Z"
+        }
+      ]
+    },
+    {
+      "id": "range-versioning",
+      "term": "Range Versioning",
+      "summary": "Range versioning involves versioning anchored ranges with timestamps whenever a new post-open extreme forms to prevent hindsight bias.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-2026-obsidian-model/",
+          "quote": "Version your anchored range with timestamps whenever a new post-09:30 extreme forms (e.g., 100→120 at 09:40 vs. 100→124 at 09:50).",
+          "capturedAt": "2026-12-25T07:49:17.162Z"
+        }
+      ]
+    },
+    {
+      "id": "missing-vs-failed-return",
+      "term": "Missing vs. Failed Return",
+      "summary": "A missing return represents no fill when price misses the limit, whereas a failed return occurs when price is filled and then stopped out.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-2026-obsidian-model/",
+          "quote": "Keep a missing return (no fill) strictly separate from a failed return (filled and stopped out) when logging results.",
+          "capturedAt": "2026-12-25T07:49:17.162Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-obs-figure-anchor-blueprint",
+      "route": "/learn/ict-2026-obsidian-model/",
+      "type": "svg",
+      "selector": "figure[data-obs-figure=\"anchor-blueprint\"]",
+      "domHash": "009d94c65bec766e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-obs-figure-anchor-blueprint on \"Obsidian Model: Context and Anchors\".",
+        "keyElements": [
+          "FIG. 01 · OBSIDIAN CONDITIONAL STATE MACHINE (NEEDS FIRST → THEN)",
+          "01 · NEEDS FIRST",
+          "Daily Reference + CE",
+          "Opposing wick / gap 120–128",
+          "50% CE = 124 invalidation",
+          "02 · THEN OBSERVE",
+          "07–09 NY + Protraction",
+          "Pre-market 100–116 frozen"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T16:56:53.883Z"
+      }
+    },
+    {
+      "elementId": "learn-ict-2026-obsidian-model-vis-2",
+      "route": "/learn/ict-2026-obsidian-model/",
+      "type": "interactive",
+      "selector": "svg.obs-svg-stage",
+      "caption": "Anchored Protraction",
+      "domHash": "e4b88c75d9fe50d5",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Anchored Protraction on \"Obsidian Model: Context and Anchors\". Includes interactive step/playback controls.",
+        "keyElements": [
+          "MORNING PROTRACTION INTO DAILY CE",
+          "DAILY REFERENCE 120–128 · CE 124 · PRE-MARKET 100–116",
+          "09:40 → 09:50 NY",
+          "Daily CE 124 (Invalidation)",
+          "Protraction high 124",
+          "B1",
+          "B2",
+          "B3"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T16:58:29.249Z"
+      }
+    },
+    {
+      "elementId": "data-obs-figure-invalidation-gate",
+      "route": "/learn/ict-2026-obsidian-model/",
+      "type": "svg",
+      "selector": "figure[data-obs-figure=\"invalidation-gate\"]",
+      "domHash": "b95c099dfa387b95",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-obs-figure-invalidation-gate on \"Obsidian Model: Context and Anchors\".",
+        "keyElements": [
+          "FIG. 04 · REJECTION BELOW 120 VS. CONTINUED CLOSES ABOVE 124",
+          "VALID REJECTION PATH",
+          "Wick probes 124 CE; body closes < 120.",
+          "Wait for conditional return to 121.",
+          "CANCELLED / INVALIDATED",
+          "Consecutive candle bodies close > 124.",
+          "Conflicts with bearish bias; stand down."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:00:04.887Z"
+      }
+    },
+    {
+      "elementId": "data-obs-figure-scenario-tree",
+      "route": "/learn/ict-2026-obsidian-model/",
+      "type": "svg",
+      "selector": "figure[data-obs-figure=\"scenario-tree\"]",
+      "domHash": "744b7cf8648d51b4",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-obs-figure-scenario-tree on \"Obsidian Model: Context and Anchors\".",
+        "keyElements": [
+          "FIG. 05 · THREE PRE-DECLARED REFERENCES BEFORE PROTRACTION",
+          "1. DAILY AREA",
+          "120–128 Bearish Zone",
+          "50% CE = 124",
+          "2. PRE-MARKET",
+          "100–116 Interval",
+          "Completed 07–09 NY",
+          "3. DESTINATION"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:01:39.826Z"
+      }
+    },
+    {
+      "elementId": "data-obs-figure-range-diff",
+      "route": "/learn/ict-2026-obsidian-model/",
+      "type": "svg",
+      "selector": "figure[data-obs-figure=\"range-diff\"]",
+      "domHash": "df7d46000038a1da",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-obs-figure-range-diff on \"Obsidian Model: Context and Anchors\".",
+        "keyElements": [
+          "FIG. 06 · V1 (09:40) VS. V2 (09:50) ANCHOR COMPARISON",
+          "V1 · 09:40 NY (100 → 120)",
+          "Width: 20.0 · Midpoint: 110.0",
+          "Available before 124 traded",
+          "V2 · 09:50 NY (100 → 124)",
+          "Width: 24.0 · Midpoint: 112.0",
+          "Updated when 124 printed"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:03:14.941Z"
+      }
+    },
+    {
+      "elementId": "data-obs-figure-outcome-matrix",
+      "route": "/learn/ict-2026-obsidian-model/",
+      "type": "svg",
+      "selector": "figure[data-obs-figure=\"outcome-matrix\"]",
+      "domHash": "a010cec6ac60cf27",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-obs-figure-outcome-matrix on \"Obsidian Model: Context and Anchors\".",
+        "keyElements": [
+          "FIG. 07 · FOUR MUTUALLY EXCLUSIVE AUDIT OUTCOMES",
+          "VALID FILL",
+          "Tags 121, holds < 124, hits 116",
+          "NO FILL",
+          "Drops 120→116; misses 121 limit",
+          "FILLED FAILURE",
+          "Tags 121, then closes > 124 stop",
+          "PRE-CANCELLED"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:04:49.240Z"
+      }
+    }
+  ]
+}

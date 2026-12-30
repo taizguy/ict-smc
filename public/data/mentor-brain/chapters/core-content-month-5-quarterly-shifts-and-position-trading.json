@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-54-core-content-month-5-quarterly-shifts-and-position-trading",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/core-content-month-5-quarterly-shifts-and-position-trading/",
+  "title": "IPDA Lookbacks: 20, 40 and 60 Days",
+  "contentHash": "5c60b9ae7a6d3a7b62d7f47c169fb8486421b77f5ced07cac197d54ac24e0e7d",
+  "learnedAt": "2026-12-25T07:43:38.053Z",
+  "rawTextLength": 13861,
+  "headings": [
+    "IPDA Lookbacks: 20, 40 and 60 Days",
+    "Key Takeaways",
+    "1. What 20, 40, and 60 Trading Days Measure (Beginner Overview)",
+    "2. The 20-Day IPDA Data Range Framework",
+    "3. Quarterly Shifts Are Not a Fixed Calendar",
+    "4. Define the Rolling Lookback Precisely & Cast Forward",
+    "5. Observed Prices vs. Inferred Orders (Open Float)",
+    "6. 3D Nested Lookbacks & Interactive IPDA + Sleeve-Risk Calculator",
+    "7. Allocation, Position Sizing and Exit Uncertainty",
+    "8. IPDA Lookback Checklist & FAQs",
+    "What are the 20, 40, and 60-day IPDA data ranges?+",
+    "How do you anchor the 20/40/60-day lookback?+",
+    "Do ICT Quarterly Shifts always happen in March, June, September, and December?+",
+    "What is Open Float in ICT?+",
+    "Why does Sunday-candle data affect a 20/40/60-bar lookback on Forex charts?+",
+    "What is the allocation-denominator mistake in position sizing?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying IPDA Lookbacks",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ipda-lookbacks",
+      "term": "IPDA Lookbacks",
+      "summary": "Nested short-term (~1 month), intermediate (~2 months), and quarterly (~3 months) dealing ranges on the Daily chart measured using 20, 40, and 60 completed trading days.",
+      "rules": [
+        "Count completed trading days to the left of your stated anchor date.",
+        "Exclude the live incomplete session."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-5-quarterly-shifts-and-position-trading/",
+          "heading": "IPDA Lookbacks: 20, 40 and 60 Days",
+          "quote": "IPDA lookbacks (20, 40, and 60 completed trading days) define nested short-term (~1 month), intermediate (~2 months), and quarterly (~3 months) dealing ranges on the Daily chart.",
+          "capturedAt": "2026-12-25T07:43:38.053Z"
+        }
+      ]
+    },
+    {
+      "id": "open-float",
+      "term": "Open Float",
+      "summary": "An analytical model used for potential resting stops around major historical extremes, keeping observed prices separate from inferred order pools.",
+      "rules": [
+        "Keep the observation separate from the interpretation."
+      ],
+      "prerequisites": [
+        "IPDA Lookbacks"
+      ],
+      "citations": [
+        {
+          "url": "/learn/core-content-month-5-quarterly-shifts-and-position-trading/",
+          "heading": "Key Takeaways",
+          "quote": "Open float is an analytical model for potential resting stops around major historical extremes; testing stronger claims requires order-book execution data.",
+          "capturedAt": "2026-12-25T07:43:38.053Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-ipda-figure-hero",
+      "route": "/learn/core-content-month-5-quarterly-shifts-and-position-trading/",
+      "type": "svg",
+      "selector": "figure[data-ipda-figure=\"hero\"]",
+      "caption": "All three lookbacks count completed trading days to the left of your stated anchor date, mapping nested Premium/Discount partitions.",
+      "domHash": "330cfa89a5d82146",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "All three lookbacks count completed trading days to the left of your stated anchor date, mapping nested Premium/Discount partitions. on \"IPDA Lookbacks: 20, 40 and 60 Days\". All three lookbacks count completed trading days to the left of your stated anchor date, mapping nested Premium/Discount partitions.",
+        "keyElements": [
+          "60-Day Window (~1 Quarter): 1.0720 – 1.1120 (EQ 1.0920)",
+          "40-Day (~2 Mo): 1.0760 – 1.1040 (EQ 1.0900)",
+          "20-Day (~1 Mo): 1.0800 – 1.1000",
+          "EQ 1.0900 | Current 1.0870 (Discount)",
+          "Anchor Date (Incomplete Day Excluded)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:45:55.051Z"
+      }
+    },
+    {
+      "elementId": "data-ipda-figure-quarterly-shift",
+      "route": "/learn/core-content-month-5-quarterly-shifts-and-position-trading/",
+      "type": "svg",
+      "selector": "figure[data-ipda-figure=\"quarterly-shift\"]",
+      "caption": "Delivery changes do not adhere strictly to March/June/September/December dates; always log delayed and failed candidates alongside clean shifts.",
+      "domHash": "7ad60a2dccf842de",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Delivery changes do not adhere strictly to March/June/September/December dates; always log delayed and failed candidates alongside clean shifts. on \"IPDA Lookbacks: 20, 40 and 60 Days\". Delivery changes do not adhere strictly to March/June/September/December dates; always log delayed and failed candidates alongside clean shifts.",
+        "keyElements": [
+          "Mar",
+          "Jun",
+          "Sep",
+          "Dec",
+          "Clean Shift",
+          "Swing + displacement +",
+          "logged invalidation holds",
+          "May occur off-calendar"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:47:30.002Z"
+      }
+    },
+    {
+      "elementId": "data-ipda-figure-cast-forward",
+      "route": "/learn/core-content-month-5-quarterly-shifts-and-position-trading/",
+      "type": "svg",
+      "selector": "figure[data-ipda-figure=\"cast-forward\"]",
+      "caption": "Mark prior extremes from fixed historical data left of the anchor before casting forward—never cherry-pick a rolling window afterward.",
+      "domHash": "178ebabf9cafa1b8",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Mark prior extremes from fixed historical data left of the anchor before casting forward—never cherry-pick a rolling window afterward. on \"IPDA Lookbacks: 20, 40 and 60 Days\". Mark prior extremes from fixed historical data left of the anchor before casting forward—never cherry-pick a rolling window afterward.",
+        "keyElements": [
+          "Look Back Left (-60 / -40 / -20 Days)",
+          "Mark observable highs, lows & FVGs",
+          "Exclude live incomplete session",
+          "Observed Prices Only",
+          "Anchor Date (1st Session of Month)",
+          "Cast Forward Right (+20 / +40 / +60 Days)",
+          "Track reactions at projected levels",
+          "Open Float = inferred resting interest"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:49:04.935Z"
+      }
+    },
+    {
+      "elementId": "data-ipda-figure-scene",
+      "route": "/learn/core-content-month-5-quarterly-shifts-and-position-trading/",
+      "type": "canvas",
+      "selector": "figure[data-ipda-figure=\"scene\"]",
+      "caption": "Synthetic 3D geometry showing how 20-, 40-, and 60-trading-day lookbacks nest inside one another relative to a fixed anchor pillar before casting references forward.",
+      "domHash": "e27a6ca6c80ae297",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic 3D geometry showing how 20-, 40-, and 60-trading-day lookbacks nest inside one another relative to a fixed anchor pillar before casting references forward. on \"IPDA Lookbacks: 20, 40 and 60 Days\". Synthetic 3D geometry showing how 20-, 40-, and 60-trading-day lookbacks nest inside one another relative to a fixed anchor pillar before casting references forward. Includes interactive step/playback controls.",
+        "keyElements": [
+          "CANVAS element (figure[data-ipda-figure=\"scene\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T11:50:41.262Z"
+      }
+    },
+    {
+      "elementId": "data-ipda-figure-sequence",
+      "route": "/learn/core-content-month-5-quarterly-shifts-and-position-trading/",
+      "type": "svg",
+      "selector": "figure[data-ipda-figure=\"sequence\"]",
+      "caption": "Reproducible anchors and explicit cash-risk math keep multi-week studies testable across unseen data.",
+      "domHash": "a38ed6115b11403d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Reproducible anchors and explicit cash-risk math keep multi-week studies testable across unseen data. on \"IPDA Lookbacks: 20, 40 and 60 Days\". Reproducible anchors and explicit cash-risk math keep multi-week studies testable across unseen data.",
+        "keyElements": [
+          "SVG element (figure[data-ipda-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:52:16.556Z"
+      }
+    },
+    {
+      "elementId": "data-ipda-figure-calculator",
+      "route": "/learn/core-content-month-5-quarterly-shifts-and-position-trading/",
+      "type": "svg",
+      "selector": "figure[data-ipda-figure=\"calculator\"]",
+      "caption": "Equilibrium partitions chosen ranges only; always verify contract increments, correlated exposure, and overnight gap risk.",
+      "domHash": "9accefc15a5e477f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Equilibrium partitions chosen ranges only; always verify contract increments, correlated exposure, and overnight gap risk. on \"IPDA Lookbacks: 20, 40 and 60 Days\". Equilibrium partitions chosen ranges only; always verify contract increments, correlated exposure, and overnight gap risk.",
+        "keyElements": [
+          "SVG element (figure[data-ipda-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:53:51.908Z"
+      }
+    },
+    {
+      "elementId": "data-ipda-figure-allocation",
+      "route": "/learn/core-content-month-5-quarterly-shifts-and-position-trading/",
+      "type": "svg",
+      "selector": "figure[data-ipda-figure=\"allocation\"]",
+      "caption": "Always compute potential cash loss against your whole-account denominator and remember stop orders do not guarantee exact fills.",
+      "domHash": "43b3de95a7e4cce4",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Always compute potential cash loss against your whole-account denominator and remember stop orders do not guarantee exact fills. on \"IPDA Lookbacks: 20, 40 and 60 Days\". Always compute potential cash loss against your whole-account denominator and remember stop orders do not guarantee exact fills.",
+        "keyElements": [
+          "Total Account Equity = $100,000",
+          "25% Allocated Sleeve ($25,000)",
+          "2% of Sleeve = $500 cash risk",
+          "= 0.50% of Whole Account",
+          "Whole-Account Denominator ($100,000)",
+          "2% of Account = $2,000 cash risk",
+          "Plus gap, swap & correlated exposure"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:55:27.788Z"
+      }
+    },
+    {
+      "elementId": "data-ipda-figure-checklist",
+      "route": "/learn/core-content-month-5-quarterly-shifts-and-position-trading/",
+      "type": "svg",
+      "selector": "figure[data-ipda-figure=\"checklist\"]",
+      "caption": "Testing identical lookback rules across unseen data beats retrofitting the cleanest historical window.",
+      "domHash": "acebadd7ab26bc38",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Testing identical lookback rules across unseen data beats retrofitting the cleanest historical window. on \"IPDA Lookbacks: 20, 40 and 60 Days\". Testing identical lookback rules across unseen data beats retrofitting the cleanest historical window.",
+        "keyElements": [
+          "SVG element (figure[data-ipda-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:57:02.423Z"
+      }
+    }
+  ]
+}

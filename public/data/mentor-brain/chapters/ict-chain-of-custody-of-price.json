@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-55-ict-chain-of-custody-of-price",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/ict-chain-of-custody-of-price/",
+  "title": "Chain of Custody: Daily to Intraday Price",
+  "contentHash": "abc61667566eb92e51ed007aedea228a5320dc6bc36d6e56a96734ed269bebea",
+  "learnedAt": "2026-12-25T07:43:54.511Z",
+  "rawTextLength": 14414,
+  "headings": [
+    "Chain of Custody: Daily to Intraday Price",
+    "Key Takeaways",
+    "What is ICT chain of custody of price?",
+    "How to study ICT chain of custody of price step by step",
+    "ICT chain of custody of price: a worked example",
+    "When the ICT chain of custody of price interpretation fails",
+    "Make the reference traceable across timeframes",
+    "Separate a destination from the route toward it",
+    "A three-line chain-of-custody note",
+    "3D Daily-to-Intraday Handoff & Three-Line Audit Generator",
+    "Chain of Custody Verification & FAQs",
+    "What is a wick midpoint?+",
+    "Does a CE touch confirm the thesis?+",
+    "Can I choose the best daily wick afterward?+",
+    "Does this prove algorithmic control?+",
+    "Why should you carry the exact Daily price interval onto the 1-minute chart?+",
+    "Why does Chain of Custody separate a nearer waypoint from the final destination?+",
+    "What goes into a three-line Chain-of-Custody study note?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Chain of Custody",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ict-chain-of-custody-of-price",
+      "term": "ICT Chain of Custody of Price",
+      "summary": "A disciplined top-down tracking method that carries an exact, dated Daily PD array onto intraday charts before the session opens, verifying step by step how lower-timeframe candles react.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-chain-of-custody-of-price/",
+          "quote": "ICT Chain of Custody of Price is a disciplined top-down tracking method that carries an exact, dated Daily PD array (its upper/lower prices and 50% midpoint) onto intraday charts before the session opens, then verifies step by step how lower-timeframe candles react to that fixed interval-separating touch from body close, intermediate waypoints from distant targets, and pre-session facts from hindsight boxes.",
+          "capturedAt": "2026-12-25T07:43:54.511Z"
+        }
+      ]
+    },
+    {
+      "id": "consequent-encroachment-ce-midpoint",
+      "term": "Consequent Encroachment (CE) Midpoint",
+      "summary": "The 50% midpoint calculated from a daily array's edges, such as body edges and wick extremes.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-chain-of-custody-of-price/",
+          "quote": "Wick Midpoint (CE) = Body Edge + 0.50 × (Wick Extreme − Body Edge).",
+          "capturedAt": "2026-12-25T07:43:54.511Z"
+        }
+      ]
+    },
+    {
+      "id": "three-line-chain-of-custody-note",
+      "term": "Three-Line Chain-of-Custody Note",
+      "summary": "A study written as a chain of explicit statements detailing the daily anchor, intraday confirmation check, and local observations or nearer waypoints.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-chain-of-custody-of-price/",
+          "quote": "Write the study as a chain of explicit statements. First: the daily upper wick is 112-120, selected before the session. Second: the lower-timeframe candle closes at 115, below its 116 midpoint. Third: a later bearish gap at 113-114 is observed and its return will be studied.",
+          "capturedAt": "2026-12-25T07:43:54.511Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-coc-figure-hero",
+      "route": "/learn/ict-chain-of-custody-of-price/",
+      "type": "svg",
+      "selector": "figure[data-coc-figure=\"hero\"]",
+      "caption": "Order matters: pre-dated Daily reference first, intraday CE reaction second, local Fair Value Gap and nearer waypoint third.",
+      "domHash": "3cbf7e2031fc0be5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Order matters: pre-dated Daily reference first, intraday CE reaction second, local Fair Value Gap and nearer waypoint third. on \"Chain of Custody: Daily to Intraday Price\". Order matters: pre-dated Daily reference first, intraday CE reaction second, local Fair Value Gap and nearer waypoint third.",
+        "keyElements": [
+          "1. Dated D1 Array",
+          "Tag date, edges & CE",
+          "112 – 120 (CE 116)",
+          "Selected Pre-Session",
+          "2. LTF Touch",
+          "Exact same prices",
+          "1m reaches 118",
+          "No Box Sliding"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:58:41.946Z"
+      }
+    },
+    {
+      "elementId": "data-coc-figure-wick-ce",
+      "route": "/learn/ict-chain-of-custody-of-price/",
+      "type": "svg",
+      "selector": "figure[data-coc-figure=\"wick-ce\"]",
+      "caption": "Invented numerical study: carrying exact 112 / 116 / 120 coordinates from Daily to 1m keeps every observation directly traceable.",
+      "domHash": "d83f1bf1f1a80af1",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Invented numerical study: carrying exact 112 / 116 / 120 coordinates from Daily to 1m keeps every observation directly traceable. on \"Chain of Custody: Daily to Intraday Price\". Invented numerical study: carrying exact 112 / 116 / 120 coordinates from Daily to 1m keeps every observation directly traceable.",
+        "keyElements": [
+          "Daily Chart",
+          "120",
+          "116 CE",
+          "112",
+          "1-Minute Chart (Exact Same Interval)",
+          "120.00",
+          "116.00 Daily-Wick Midpoint",
+          "112.00 Body Edge"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:00:17.176Z"
+      }
+    },
+    {
+      "elementId": "data-coc-figure-pass-fail",
+      "route": "/learn/ict-chain-of-custody-of-price/",
+      "type": "svg",
+      "selector": "figure[data-coc-figure=\"pass-fail\"]",
+      "caption": "A valid framework explains both why an idea qualified and why an invalid close must be discarded without adding extra hindsight boxes.",
+      "domHash": "0a1abb1a63590f4a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "A valid framework explains both why an idea qualified and why an invalid close must be discarded without adding extra hindsight boxes. on \"Chain of Custody: Daily to Intraday Price\". A valid framework explains both why an idea qualified and why an invalid close must be discarded without adding extra hindsight boxes.",
+        "keyElements": [
+          "Qualifies: Close at 115 (< 116 CE)",
+          "116 CE",
+          "Statement 2 holds → study 113–114 bearish FVG.",
+          "Fails: Touch 116, Close at 118 (> 116 CE)",
+          "Close below CE absent → reject bearish claim."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:01:52.508Z"
+      }
+    },
+    {
+      "elementId": "data-coc-figure-staged-route",
+      "route": "/learn/ict-chain-of-custody-of-price/",
+      "type": "svg",
+      "selector": "figure[data-coc-figure=\"staged-route\"]",
+      "caption": "Test one completed waypoint at a time across intervening swings rather than treating the distant destination as inevitable.",
+      "domHash": "5b3e109b12f95f0e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Test one completed waypoint at a time across intervening swings rather than treating the distant destination as inevitable. on \"Chain of Custody: Daily to Intraday Price\". Test one completed waypoint at a time across intervening swings rather than treating the distant destination as inevitable.",
+        "keyElements": [
+          "116 CE",
+          "Intraday Close < 116",
+          "113–114 FVG Entry",
+          "Waypoint: 112",
+          "Check reaction here first",
+          "Does NOT guarantee 108",
+          "Distant Idea: 108",
+          "Evaluated only if 112"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:03:28.755Z"
+      }
+    },
+    {
+      "elementId": "data-coc-figure-scene",
+      "route": "/learn/ict-chain-of-custody-of-price/",
+      "type": "canvas",
+      "selector": "figure[data-coc-figure=\"scene\"]",
+      "caption": "Synthetic 3D geometry showing how a pre-selected Daily upper wick (112–120, CE 116) hands off to intraday closes below CE (115), rejects unconfirmed closes above CE (118), and tests nearer waypoint 112.",
+      "domHash": "f3ac31f2ac41fc21",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic 3D geometry showing how a pre-selected Daily upper wick (112–120, CE 116) hands off to intraday closes below CE (115), rejects unconfirmed closes above CE (118), and tests nearer waypoint 112. on \"Chain of Custody: Daily to Intraday Price\". Synthetic 3D geometry showing how a pre-selected Daily upper wick (112–120, CE 116) hands off to intraday closes below CE (115), rejects unconfirmed closes above CE (118), and tests nearer waypoint 1",
+        "keyElements": [
+          "CANVAS element (figure[data-coc-figure=\"scene\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T12:05:05.137Z"
+      }
+    },
+    {
+      "elementId": "data-coc-figure-sequence",
+      "route": "/learn/ict-chain-of-custody-of-price/",
+      "type": "svg",
+      "selector": "figure[data-coc-figure=\"sequence\"]",
+      "caption": "Every link in the chain can be checked objectively on timestamped bars.",
+      "domHash": "e929088ba6cd648d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Every link in the chain can be checked objectively on timestamped bars. on \"Chain of Custody: Daily to Intraday Price\". Every link in the chain can be checked objectively on timestamped bars.",
+        "keyElements": [
+          "SVG element (figure[data-coc-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:06:40.509Z"
+      }
+    },
+    {
+      "elementId": "data-coc-figure-calculator",
+      "route": "/learn/ict-chain-of-custody-of-price/",
+      "type": "svg",
+      "selector": "figure[data-coc-figure=\"calculator\"]",
+      "caption": "Try changing the close from 115 to 118 to see how the second statement updates automatically without hiding the failed case.",
+      "domHash": "c58eb16d23cf3cde",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Try changing the close from 115 to 118 to see how the second statement updates automatically without hiding the failed case. on \"Chain of Custody: Daily to Intraday Price\". Try changing the close from 115 to 118 to see how the second statement updates automatically without hiding the failed case.",
+        "keyElements": [
+          "SVG element (figure[data-coc-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:08:16.318Z"
+      }
+    },
+    {
+      "elementId": "data-coc-figure-checklist",
+      "route": "/learn/ict-chain-of-custody-of-price/",
+      "type": "svg",
+      "selector": "figure[data-coc-figure=\"checklist\"]",
+      "caption": "Traceable records replace hindsight arrows with verifiable multi-timeframe observations.",
+      "domHash": "b7309e3246ad71c8",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Traceable records replace hindsight arrows with verifiable multi-timeframe observations. on \"Chain of Custody: Daily to Intraday Price\". Traceable records replace hindsight arrows with verifiable multi-timeframe observations.",
+        "keyElements": [
+          "SVG element (figure[data-coc-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:09:51.037Z"
+      }
+    }
+  ]
+}

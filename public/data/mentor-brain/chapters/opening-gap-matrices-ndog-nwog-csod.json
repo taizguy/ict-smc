@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-44-opening-gap-matrices-ndog-nwog-csod",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/opening-gap-matrices-ndog-nwog-csod/",
+  "title": "Opening Gaps: NDOG, NWOG and RTH",
+  "contentHash": "5dfb06c2ce138418bff180707aa5209307089abb3a83f13f5d954cb62e8e9552",
+  "learnedAt": "2026-12-25T07:41:04.585Z",
+  "rawTextLength": 16620,
+  "headings": [
+    "Opening Gaps: NDOG, NWOG and RTH",
+    "Key Takeaways",
+    "What are ICT opening gaps and CISD?",
+    "How to study ICT opening gaps and CISD step by step",
+    "ICT opening gaps and CISD: a worked example",
+    "When the ICT opening gaps and CISD interpretation fails",
+    "A first opposite FVG does not replace the wider gap context",
+    "Build a gap register rather than an undated wall of boxes",
+    "Opening above or below the selected prior close",
+    "A CISD reference needs a defined candle run",
+    "Midnight opening range versus opening price",
+    "How do you measure an RTH opening gap?",
+    "What is a new week opening gap?",
+    "Gap tests: partial return, full traversal and no return",
+    "A downward gap uses the same arithmetic",
+    "Choose which historical gaps remain relevant",
+    "Frequently Asked Questions",
+    "What is an ICT opening gap?+",
+    "What does CE mean for an opening gap?+",
+    "Is a half-gap touch a full fill?+",
+    "Is settlement always the chart close?+",
+    "Does CISD guarantee a reversal?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ict-opening-gaps",
+      "term": "ICT Opening Gaps",
+      "summary": "ICT opening gaps measure the price interval between two declared session closes and opens rather than three-candle FVGs or 30-minute opening ranges. They include NDOG (New Day Opening Gap), NWOG (New Week Opening Gap), and RTH regular-session gaps.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/opening-gap-matrices-ndog-nwog-csod/",
+          "heading": "Opening Gaps: NDOG, NWOG and RTH",
+          "quote": "ICT opening gaps-NDOG (New Day), NWOG (New Week), and RTH regular-session gaps-measure the price interval between two declared session closes and opens rather than three-candle FVGs or 30-minute opening ranges.",
+          "capturedAt": "2026-12-25T07:41:04.585Z"
+        }
+      ]
+    },
+    {
+      "id": "cisd",
+      "term": "CISD (Change in State of Delivery)",
+      "summary": "CISD is defined as a completed close through the opening price of a specified consecutive opposing candle run.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/opening-gap-matrices-ndog-nwog-csod/",
+          "heading": "What are ICT opening gaps and CISD?",
+          "quote": "CISD (Change in State of Delivery) is a completed close through the opening price of a specified consecutive opposing candle run.",
+          "capturedAt": "2026-12-25T07:41:04.585Z"
+        }
+      ]
+    },
+    {
+      "id": "consequent-encroachment",
+      "term": "Consequent Encroachment (CE)",
+      "summary": "Consequent Encroachment is the 50% midpoint of an opening gap, calculated as (Low + High) divided by 2.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/opening-gap-matrices-ndog-nwog-csod/",
+          "heading": "What are ICT opening gaps and CISD?",
+          "quote": "An opening gap is the price interval [Low, High] between a declared prior closing/settlement reference and the next session open (NDOG daily, NWOG weekly, RTH cash session), with Consequent Encroachment at (Low + High) ÷ 2.",
+          "capturedAt": "2026-12-25T07:41:04.585Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-og-figure-hero",
+      "route": "/learn/opening-gap-matrices-ndog-nwog-csod/",
+      "type": "svg",
+      "selector": "figure[data-og-figure=\"hero\"]",
+      "caption": "Always declare whether an anchor uses official exchange settlement or last chart close—they are not automatically identical.",
+      "domHash": "f01625858234ef91",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Always declare whether an anchor uses official exchange settlement or last chart close—they are not automatically identical. on \"Opening Gaps: NDOG, NWOG and RTH\". Always declare whether an anchor uses official exchange settlement or last chart close—they are not automatically identical.",
+        "keyElements": [
+          "NDOG",
+          "Daily close -> daily open",
+          "Track settlement vs bar",
+          "NWOG",
+          "Friday -> Sunday reopen",
+          "e.g., 104–108 (CE 106)",
+          "RTH Gap",
+          "Prior RTH -> 09:30 open"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:37:46.021Z"
+      }
+    },
+    {
+      "elementId": "data-og-figure-calculator",
+      "route": "/learn/opening-gap-matrices-ndog-nwog-csod/",
+      "type": "svg",
+      "selector": "figure[data-og-figure=\"calculator\"]",
+      "caption": "Unvisited older gaps remain historical context—not a debt the market is required to repay.",
+      "domHash": "ee0f5900139b5a5d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Unvisited older gaps remain historical context—not a debt the market is required to repay. on \"Opening Gaps: NDOG, NWOG and RTH\". Unvisited older gaps remain historical context—not a debt the market is required to repay.",
+        "keyElements": [
+          "SVG element (figure[data-og-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:39:22.136Z"
+      }
+    },
+    {
+      "elementId": "data-og-figure-scene",
+      "route": "/learn/opening-gap-matrices-ndog-nwog-csod/",
+      "type": "interactive",
+      "selector": "figure[data-og-figure=\"scene\"]",
+      "caption": "Separate half-gap CE touches from full 120 traversals, and verify whether price closes past the 112 CISD run open.",
+      "domHash": "6c16eebbdeabc2a8",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Separate half-gap CE touches from full 120 traversals, and verify whether price closes past the 112 CISD run open. on \"Opening Gaps: NDOG, NWOG and RTH\". Separate half-gap CE touches from full 120 traversals, and verify whether price closes past the 112 CISD run open. Includes interactive step/playback controls.",
+        "keyElements": [
+          "CE 114",
+          "CISD Open 112",
+          "Prev",
+          "Open",
+          "B2",
+          "RTH Gap: 108–120",
+          "CE 114 (50%)",
+          "B2 Close: 110.2"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T09:40:58.617Z"
+      }
+    },
+    {
+      "elementId": "data-og-figure-register",
+      "route": "/learn/opening-gap-matrices-ndog-nwog-csod/",
+      "type": "svg",
+      "selector": "figure[data-og-figure=\"register\"]",
+      "caption": "Never erase untouched historical gaps or merge overlapping RTH and NWOG levels into an undated rectangle.",
+      "domHash": "b046dbc57cf21561",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Never erase untouched historical gaps or merge overlapping RTH and NWOG levels into an undated rectangle. on \"Opening Gaps: NDOG, NWOG and RTH\". Never erase untouched historical gaps or merge overlapping RTH and NWOG levels into an undated rectangle.",
+        "keyElements": [
+          "Entry 1: RTH Gap (108–120 | CE 114)",
+          "Log: Type, Date, Contract, 2 Timestamps",
+          "Status: Untouched / Midpoint / Traversed",
+          "Entry 2: NWOG (112–116 | CE 114)",
+          "Overlaps price yet keeps separate origin",
+          "Track revisit count & retention/expiry rule"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:42:33.866Z"
+      }
+    },
+    {
+      "elementId": "data-og-figure-orientation",
+      "route": "/learn/opening-gap-matrices-ndog-nwog-csod/",
+      "type": "svg",
+      "selector": "figure[data-og-figure=\"orientation\"]",
+      "caption": "Both gaps share midpoint 114 and quarters 111/117, yet session delivery begins at opposite edges—always mark opening-side vs. far edge.",
+      "domHash": "bc614d251721ff46",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Both gaps share midpoint 114 and quarters 111/117, yet session delivery begins at opposite edges—always mark opening-side vs. far edge. on \"Opening Gaps: NDOG, NWOG and RTH\". Both gaps share midpoint 114 and quarters 111/117, yet session delivery begins at opposite edges—always mark opening-side vs. far edge.",
+        "keyElements": [
+          "Discount Gap (Close 120 -> Open 108)",
+          "Far Edge: 120 (Full Traversal)",
+          "CE 50%: 114 (Rise from 108)",
+          "Opening Edge: 108",
+          "Premium Gap (Close 108 -> Open 120)",
+          "Opening Edge: 120",
+          "CE 50%: 114 (Drop from 120)",
+          "Far Edge: 108 (Full Traversal)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:44:09.256Z"
+      }
+    },
+    {
+      "elementId": "data-og-figure-cisd",
+      "route": "/learn/opening-gap-matrices-ndog-nwog-csod/",
+      "type": "svg",
+      "selector": "figure[data-og-figure=\"cisd\"]",
+      "caption": "Specify the preceding candle run and close convention in advance—CISD does not guarantee the full 120 gap will fill.",
+      "domHash": "534bd7e23911b88f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Specify the preceding candle run and close convention in advance—CISD does not guarantee the full 120 gap will fill. on \"Opening Gaps: NDOG, NWOG and RTH\". Specify the preceding candle run and close convention in advance—CISD does not guarantee the full 120 gap will fill.",
+        "keyElements": [
+          "Wick Reject (Does NOT Confirm CISD)",
+          "Bearish Run Open: 112",
+          "Wicks to 113, closes back at 111",
+          "Fails completed-close-above-112 rule",
+          "Completed Close (CISD Satisfied)",
+          "Body closes decisively at 113 (>112)",
+          "Separate from swing-based BOS/MSS"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:45:45.148Z"
+      }
+    },
+    {
+      "elementId": "data-og-figure-sequence",
+      "route": "/learn/opening-gap-matrices-ndog-nwog-csod/",
+      "type": "interactive",
+      "selector": "figure[data-og-figure=\"sequence\"]",
+      "caption": "A clean first revisit to a midpoint differs materially from a level chopped five times—log visit counts honestly.",
+      "domHash": "92fe6d6bd5f02131",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "A clean first revisit to a midpoint differs materially from a level chopped five times—log visit counts honestly. on \"Opening Gaps: NDOG, NWOG and RTH\". A clean first revisit to a midpoint differs materially from a level chopped five times—log visit counts honestly. Includes interactive step/playback controls.",
+        "keyElements": [
+          "INTERACTIVE element (figure[data-og-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T09:47:20.682Z"
+      }
+    },
+    {
+      "elementId": "data-og-figure-checklist",
+      "route": "/learn/opening-gap-matrices-ndog-nwog-csod/",
+      "type": "svg",
+      "selector": "figure[data-og-figure=\"checklist\"]",
+      "caption": "Preserve historical register records even after removing older gap boxes from your active chart.",
+      "domHash": "72cf6126a9f02fe2",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Preserve historical register records even after removing older gap boxes from your active chart. on \"Opening Gaps: NDOG, NWOG and RTH\". Preserve historical register records even after removing older gap boxes from your active chart.",
+        "keyElements": [
+          "SVG element (figure[data-og-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T09:48:56.088Z"
+      }
+    }
+  ]
+}

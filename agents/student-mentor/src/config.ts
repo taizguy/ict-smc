@@ -7,6 +7,144 @@ export const COMPLETED_CHAPTERS_STORAGE_KEY = 'ict_academy_completed_chapters';
 export const VISUAL_INVENTORY_SELECTOR =
   'main .rr-chapter-body figure, main .rr-chapter-body svg[role="img"]:not([aria-hidden="true"]), main .rr-chapter-body canvas, main .rr-chapter-body [data-scene-ready]';
 
+export const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+
+export const GEMINI_MIN_INTERVAL_MS = (() => {
+  const raw = process.env.GEMINI_MIN_INTERVAL_MS;
+  if (raw === undefined) return 4000;
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : 4000;
+})();
+
+const GEMINI_RETRY_BACKOFFS_MS = [5000, 12000, 25000, 45000];
+let geminiPacingTail: Promise<void> = Promise.resolve();
+let lastGeminiRequestAt = 0;
+
+function sleepMs(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function parseRetryAfterMs(headerVal: string | null): number | null {
+  if (!headerVal) return null;
+  const seconds = Number(headerVal.trim());
+  if (Number.isFinite(seconds) && seconds >= 0) return Math.ceil(seconds * 1000);
+  const dateMs = Date.parse(headerVal);
+  if (Number.isFinite(dateMs)) {
+    return Math.max(0, dateMs - Date.now());
+  }
+  return null;
+}
+
+async function waitForGeminiPacingSlot(): Promise<void> {
+  if (GEMINI_MIN_INTERVAL_MS <= 0) return;
+  const slot = geminiPacingTail.then(async () => {
+    const elapsed = Date.now() - lastGeminiRequestAt;
+    const waitMs = GEMINI_MIN_INTERVAL_MS - elapsed;
+    if (waitMs > 0) {
+      await sleepMs(waitMs);
+    }
+    lastGeminiRequestAt = Date.now();
+  });
+  geminiPacingTail = slot.catch(() => undefined);
+  await slot;
+}
+
+export function getGeminiGenerateContentUrl(model = GEMINI_MODEL): string {
+  return `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+}
+
+export function getGeminiRequestHeaders(apiKey: string): Record<string, string> {
+  return {
+    'Content-Type': 'application/json',
+    'x-goog-api-key': apiKey,
+  };
+}
+
+/**
+ * Shared Gemini fetch wrapper with Free-Tier-safe pacing and exponential backoff
+ * on HTTP 429 / 503 and transient network/timeout errors.
+ */
+export async function geminiFetchWithRetry(
+  body: unknown,
+  opts: {
+    apiKey?: string;
+    model?: string;
+    signal?: AbortSignal;
+    timeoutMs?: number;
+  } = {},
+): Promise<Response> {
+  const apiKey = (opts.apiKey ?? process.env.GEMINI_API_KEY)?.trim();
+  if (!apiKey) {
+    throw new Error('GEMINI_API_KEY is required when running in --mode=gemini.');
+  }
+  const model = opts.model ?? GEMINI_MODEL;
+  const endpoint = getGeminiGenerateContentUrl(model);
+  const headers = getGeminiRequestHeaders(apiKey);
+  const payload = JSON.stringify(body);
+  const timeoutMs = opts.timeoutMs ?? 30000;
+
+  for (let attempt = 0; attempt <= GEMINI_RETRY_BACKOFFS_MS.length; attempt++) {
+    await waitForGeminiPacingSlot();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const onExternalAbort = () => controller.abort();
+    opts.signal?.addEventListener('abort', onExternalAbort, { once: true });
+
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers,
+        body: payload,
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      opts.signal?.removeEventListener('abort', onExternalAbort);
+
+      if ((res.status === 429 || res.status === 503) && attempt < GEMINI_RETRY_BACKOFFS_MS.length) {
+        const retryAfterMs = parseRetryAfterMs(res.headers.get('Retry-After'));
+        const baseDelay = GEMINI_RETRY_BACKOFFS_MS[attempt];
+        const jitter = Math.floor(Math.random() * 800);
+        await sleepMs(Math.max(baseDelay + jitter, retryAfterMs ?? 0));
+        continue;
+      }
+      return res;
+    } catch (err) {
+      clearTimeout(timer);
+      opts.signal?.removeEventListener('abort', onExternalAbort);
+      if (opts.signal?.aborted || attempt >= GEMINI_RETRY_BACKOFFS_MS.length) {
+        throw err;
+      }
+      const baseDelay = GEMINI_RETRY_BACKOFFS_MS[attempt];
+      const jitter = Math.floor(Math.random() * 800);
+      await sleepMs(baseDelay + jitter);
+    }
+  }
+
+  throw new Error('Gemini request exhausted retries.');
+}
+
+export async function preflightGeminiApi(
+  apiKey = process.env.GEMINI_API_KEY,
+  model = GEMINI_MODEL,
+): Promise<void> {
+  const trimmedKey = apiKey?.trim();
+  if (!trimmedKey) {
+    throw new Error('GEMINI_API_KEY is required when running in --mode=gemini.');
+  }
+  const res = await fetch(getGeminiGenerateContentUrl(model), {
+    method: 'POST',
+    headers: getGeminiRequestHeaders(trimmedKey),
+    body: JSON.stringify({
+      contents: [{ role: 'user', parts: [{ text: 'ping' }] }],
+      generationConfig: { maxOutputTokens: 8 },
+    }),
+  });
+  if (!res.ok) {
+    const body = (await res.text().catch(() => '')).slice(0, 200);
+    throw new Error(`Gemini preflight failed (HTTP ${res.status}) for model "${model}": ${body}`);
+  }
+}
+
 const VALID_SCOPES: readonly CrawlScope[] = [
   'curriculum',
   'reference',

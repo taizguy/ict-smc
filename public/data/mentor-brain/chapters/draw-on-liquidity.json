@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-23-draw-on-liquidity",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/draw-on-liquidity/",
+  "title": "Draw on Liquidity: Choosing the Next Target",
+  "contentHash": "d98b46a674ef14700a0c52fff5c489b323588e9b3929ed8b98995a92e8638757",
+  "learnedAt": "2026-12-25T07:35:04.269Z",
+  "rawTextLength": 17876,
+  "headings": [
+    "Draw on Liquidity: Choosing the Next Target",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. Why Arbitrary Take-Profits Fail: The Draw on Liquidity Mental Model",
+    "2. What Is a Draw on Liquidity (DOL)?",
+    "3. Interactive 3D Compass: Magnetic Pull Field (IRL vs. ERL)",
+    "4. The 5-Step Framework for Choosing the Next Target",
+    "5. Interactive DOL Target-Selection Decision Tree",
+    "6. External vs. Internal Liquidity Targets: When Each Takes Priority",
+    "7. Reading Displacement & Order Flow to Confirm the Active Draw",
+    "8. Animated Tug-of-War: Nearby IRL FVG vs. Distant ERL High",
+    "9. Daily Bias & Multi-Timeframe Alignment (Weekly → 4H → 15M)",
+    "10. Competing Targets: How to Handle Conflicting Pools",
+    "11. LRLR vs. HRLR: Scoring the Path to Your Target",
+    "12. Interactive 5-Factor DOL Target Priority Scorer",
+    "13. Choosing Between Immediate, Intermediate & Ultimate Targets",
+    "14. Time-of-Day Synergy: When Draws Complete (Killzones)",
+    "15. Worked Bullish Case: EUR/USD Daily SSL Sweep to 4H EQH",
+    "16. Worked Bearish Case: NQ Futures ERL Sweep to 4H Discount FVG",
+    "17. Advanced Tie-Breaker: SMT Divergence Across Correlated Pairs",
+    "18. Invalidation Rules: Knowing When Your Draw Has Changed",
+    "19. Common Mistakes When Choosing a Target (Stick-Figure Comic)",
+    "20. Trade Management: Partials, Break-Even & Runner Logic at DOL",
+    "21. High-Clarity vs. Low-Clarity Draw on Liquidity Conditions",
+    "22. Pre-Trade Draw on Liquidity Selection Checklist (Interactive)",
+    "23. Frequently Asked Questions (Draw on Liquidity)",
+    "What does Draw on Liquidity (DOL) mean in ICT trading?+",
+    "How do you find the next Draw on Liquidity step by step?+",
+    "What is the difference between IRL and ERL as targets?+",
+    "Should I target an internal FVG or an external swing high first?+",
+    "How does Daily Bias relate to Draw on Liquidity?+",
+    "How does displacement confirm a Draw on Liquidity?+",
+    "What is the difference between LRLR and HRLR when choosing a target?+",
+    "Can a Draw on Liquidity guarantee that price will reach my take-profit?+",
+    "What should I do when Weekly and 4H Draws on Liquidity conflict?+",
+    "Why is fixed 1:3 risk-to-reward inferior to Draw on Liquidity targeting?+",
+    "How do Killzones affect Draw on Liquidity completion?+",
+    "How do you know when an active Draw on Liquidity is invalidated?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "draw-on-liquidity",
+      "term": "Draw on Liquidity (DOL)",
+      "summary": "Draw on Liquidity (DOL) refers to the primary resting liquidity pool or price inefficiency toward which the market is currently expanding.",
+      "rules": [
+        "A Draw on Liquidity is a directional working hypothesis, never a guaranteed destination"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/draw-on-liquidity/",
+          "heading": "Quick Answer",
+          "quote": "Draw on Liquidity (DOL) is the primary resting liquidity pool or price inefficiency toward which the market is currently expanding.",
+          "capturedAt": "2026-12-25T07:35:04.269Z"
+        }
+      ]
+    },
+    {
+      "id": "external-range-liquidity",
+      "term": "External Range Liquidity (ERL)",
+      "summary": "External Range Liquidity involves resting stop-losses or buy/sell stops outside an established range, such as old swing highs, Equal Highs (EQH), PDH, or PWH.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/draw-on-liquidity/",
+          "heading": "2. What Is a Draw on Liquidity (DOL)?",
+          "quote": "External Draw (ERL): Resting buy-stops above old swing highs, Equal Highs (EQH), PDH, or PWH, and resting sell-stops below old swing lows, Equal Lows (EQL), PDL, or PWL.",
+          "capturedAt": "2026-12-25T07:35:04.269Z"
+        }
+      ]
+    },
+    {
+      "id": "internal-range-liquidity",
+      "term": "Internal Range Liquidity (IRL)",
+      "summary": "Internal Range Liquidity consists of unmitigated Fair Value Gaps (FVGs), Order Blocks, Breaker Blocks, or Balanced Price Ranges trapped inside an established dealing range.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/draw-on-liquidity/",
+          "heading": "2. What Is a Draw on Liquidity (DOL)?",
+          "quote": "Internal Draw (IRL): Unmitigated Fair Value Gaps (FVGs), Order Blocks (OBs), Breaker Blocks, or Balanced Price Ranges (BPRs) trapped inside an established dealing range.",
+          "capturedAt": "2026-12-25T07:35:04.269Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-dol-figure-dol-comic-intro",
+      "route": "/learn/draw-on-liquidity/",
+      "type": "svg",
+      "selector": "figure[data-dol-figure=\"dol-comic-intro\"]",
+      "domHash": "3db10534da543c80",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a study card titled 'The 3 Universal IRL / ERL Delivery Models' that illustrates three delivery loops for Draw on Liquidity: Continuation (IRL -> ERL), Retracement (ERL -> IRL), and Reversal (ERL -> ERL). It emphasizes the rule to pick one primary Draw on Liquidity from the HTF chart before looking for an LTF entry.",
+        "keyElements": [
+          "Continuation (IRL -> ERL): Retraces into internal FVG, then expands to external liquidity pool",
+          "Retracement (ERL -> IRL): Sweeps external high/low, then pulls back to nearest 4H FVG",
+          "Reversal (ERL -> ERL): Major external sweep + MSS flips delivery to the opposite range edge",
+          "Rule banner at the bottom instructing to pick one primary Draw on Liquidity from the HTF chart before looking for an LTF entry"
+        ],
+        "commonMistakes": [
+          "Using rigid take-profit rules like arbitrary 1:3 ratios without looking at market geography",
+          "Failing to identify the higher-timeframe Draw on Liquidity before dropping to lower timeframes",
+          "Ignoring internal range liquidity targets when they sit directly in front of distant external targets"
+        ],
+        "verifiedAt": "2026-12-25T08:26:05.371Z"
+      }
+    },
+    {
+      "elementId": "data-dol-figure-dol-3d-compass",
+      "route": "/learn/draw-on-liquidity/",
+      "type": "interactive",
+      "selector": "figure[data-dol-figure=\"dol-3d-compass\"]",
+      "caption": "Price retraces into an Internal Range Liquidity FVG, then expands toward External Range Liquidity (BSL). — Synthetic illustration — not live quotes.",
+      "domHash": "1435372804380233",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The provided research infographic illustrates the Draw on Liquidity (DOL) concept focusing on the continuation delivery model where price retraces into an Internal Range Liquidity Fair Value Gap (IRL - Bullish FVG) and subsequently expands toward External Range Liquidity (ERL - Range High BSL).",
+        "keyElements": [
+          "Research Infographic: Draw on Liquidity (IRL <-> ERL)",
+          "IRL to ERL - Continuation Delivery chart visualization showing step-by-step price action",
+          "ERL - Range High (BSL) and ERL - Range Low (SSL) boundary lines",
+          "IRL - Bullish FVG zone with tagged points labeled 1, 2, and 3",
+          "Interactive control buttons including Play, Reset, and step selectors (04 / 04)"
+        ],
+        "commonMistakes": [
+          "Assuming fixed-ratio 1:3 risk-to-reward targets without accounting for market geography or opposing FVG/swing structures",
+          "Failing to wait for displacement confirmation before determining which liquidity pool is actively drawing order flow",
+          "Treating the Draw on Liquidity as a guaranteed destination rather than a directional working hypothesis"
+        ],
+        "verifiedAt": "2026-12-25T08:26:09.605Z"
+      }
+    },
+    {
+      "elementId": "data-dol-figure-dol-decision-tree",
+      "route": "/learn/draw-on-liquidity/",
+      "type": "svg",
+      "selector": "figure[data-dol-figure=\"dol-decision-tree\"]",
+      "domHash": "41b961762b68cd72",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Interactive DOL Target-Selection Decision Tree element, specifically displaying the result when 'Just Swept Daily SSL' is selected as the current state, pointing to the next logical target and invalidation criteria.",
+        "keyElements": [
+          "Interactive DOL Target-Selection Decision Tree title",
+          "IRL Launch -> ERL indicator badge",
+          "Current state button: Just Swept Daily SSL",
+          "Other state buttons: Just Swept Weekly BSL, Bounced from 4H FVG + MSS, Choppy Range / No Displacement",
+          "Current State box: Just Swept Daily SSL",
+          "Next Logical Target box: Opposing External BSL (EQH / PDH) after LTF Market Structure Shift",
+          "Invalidation box: 15M/1H body close back below the swept SSL low"
+        ],
+        "commonMistakes": [
+          "Choosing targets without checking HTF bias or waiting for structural confirmation",
+          "Ignoring invalidation rules and holding positions past structural breaks"
+        ],
+        "verifiedAt": "2026-12-25T08:26:14.122Z"
+      }
+    },
+    {
+      "elementId": "data-dol-figure-dol-erl-vs-irl-tug",
+      "route": "/learn/draw-on-liquidity/",
+      "type": "interactive",
+      "selector": "figure[data-dol-figure=\"dol-erl-vs-irl-tug\"]",
+      "caption": "Step 4: EQH Magnet (ERL): Stronger External Equal Highs magnet completes the draw.",
+      "domHash": "5b920cbf8f2daccb",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates the sequential IRL Launchpad to ERL Magnet sequence, specifically showing Step 4 where the External Range Liquidity (ERL) 4H EQH magnet completes the draw after price interacts with the internal 4H FVG.",
+        "keyElements": [
+          "External Draw: 4H EQH (ERL)",
+          "Internal Draw: 4H FVG (IRL)",
+          "PDL Swept (SSL Origin)",
+          "Interactive controls including Play, Next Step, Reset buttons, and step indicator Step 4 / 4"
+        ],
+        "commonMistakes": [
+          "Ignoring the internal 4H FVG pullback before targeting external Equal Highs",
+          "Treating the Draw on Liquidity as a guaranteed destination rather than a directional hypothesis"
+        ],
+        "verifiedAt": "2026-12-25T08:26:17.707Z"
+      }
+    },
+    {
+      "elementId": "data-dol-figure-dol-priority-scorer",
+      "route": "/learn/draw-on-liquidity/",
+      "type": "svg",
+      "selector": "figure[data-dol-figure=\"dol-priority-scorer\"]",
+      "domHash": "e158c79b8534fbef",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Interactive 5-Factor DOL Target Priority Scorer component, displaying a clarity score of 100/100, high clarity classification, a reward-to-risk ratio of 3.20R, and specific metric fields for entry reference, close invalidation, selected DOL target, and target/stop ticks.",
+        "keyElements": [
+          "HTF Bias Aligned: Yes",
+          "Displacement Confirmed: Yes",
+          "Path: LRLR",
+          "In Killzone: Yes",
+          "Entry Reference: 1.084",
+          "Close Invalidation: 1.0815",
+          "Selected DOL Target: 1.092",
+          "Clarity Score: 100 / 100",
+          "Classification: High Clarity",
+          "Reward / Risk: 3.20R",
+          "Target / Stop Ticks: 80 / 25"
+        ],
+        "commonMistakes": [
+          "Forcing a distant target through a nearby HTF barrier",
+          "Failing to check displacement confirmation",
+          "Neglecting proper risk-to-reward metrics before committing capital"
+        ],
+        "verifiedAt": "2026-12-25T08:26:21.515Z"
+      }
+    },
+    {
+      "elementId": "data-dol-figure-dol-mistakes-comic",
+      "route": "/learn/draw-on-liquidity/",
+      "type": "svg",
+      "selector": "figure[data-dol-figure=\"dol-mistakes-comic\"]",
+      "domHash": "03d98e15836c4c29",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays three common target-selection traps and their respective fixes when trading using the Draw on Liquidity (DOL) framework, alongside a rule on when to stay out of the market.",
+        "keyElements": [
+          "1. Moving the Goalpost: Trap of deleting take-profit right as EQH is tagged; fix is to scale out at the pre-planned DOL pool.",
+          "2. Ignoring Nearby 4H FVG: Trap of aiming past an unmitigated HTF FVG; fix is to expect a reaction at opposing IRL first.",
+          "3. Fighting Displacement: Trap of longing against strong bearish displacement; fix is to align DOL with the active displacement leg.",
+          "When Not to Trade: Stand aside inside 45%-55% Equilibrium when no sweep or displacement is active."
+        ],
+        "commonMistakes": [
+          "Moving the goalpost by deleting take-profit targets when EQH is reached.",
+          "Aiming past an unmitigated HTF Fair Value Gap without anticipating a reaction.",
+          "Longing against strong bearish displacement instead of aligning with active order flow."
+        ],
+        "verifiedAt": "2026-12-25T08:26:26.054Z"
+      }
+    }
+  ]
+}

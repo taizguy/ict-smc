@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-76-ict-charter-model-3-swing-trading-cot",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/ict-charter-model-3-swing-trading-cot/",
+  "title": "Swing and Position Trading: Study Frameworks",
+  "contentHash": "bf05b44f44857c0683853eb74ed9ca467c3e5378b13e3ed09d525614c2d89a43",
+  "learnedAt": "2026-12-25T07:49:57.386Z",
+  "rawTextLength": 14113,
+  "headings": [
+    "Swing and Position Trading: Study Frameworks",
+    "30.1 Model 3 Trade Plan & Strategic Horizon",
+    "30.2 The CFTC Commitment of Traders (COT) Engine",
+    "30.3 Amplified Lecture: 4-Hour Entry Refinement",
+    "30.4 Position Management & Trailing Architecture",
+    "31.1 Model 4 Trade Plan: Macro Position Trading",
+    "31.2 Calendar Quarters and Rolling Windows",
+    "31.3 Amplified Lecture: The Stage, Setup, and Pattern Triad",
+    "31.4 Seasonal Tendencies & Pyramid Scaling",
+    "35.1 Model 10: Follow the swing and its management plan",
+    "35.2 Model 11: A different day-trading objective",
+    "35.3 Model 12: Sequence before confluence",
+    "35.4 Compare the models without mixing their rules",
+    "Frequently Asked Questions",
+    "Why must you distinguish the COT snapshot date from its publication time?+",
+    "Does a 40- or 60-trading-day lookback represent a fixed central-bank inventory cycle?+",
+    "Can pyramiding on unrealized profit eliminate drawdown risk?+",
+    "Why keep Models 10, 11, and 12 separated in the journal?+",
+    "Are calendar quarters and 60-trading-day rolling windows identical?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "model-3-swing-trading",
+      "term": "Model 3 Swing Trading",
+      "summary": "The Model 3 swing study uses broader context and a longer observation horizon than an intraday study.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-charter-model-3-swing-trading-cot/",
+          "heading": "30.1 Model 3 Trade Plan & Strategic Horizon",
+          "quote": "The Model 3 swing study uses broader context and a longer observation horizon than an intraday study.",
+          "capturedAt": "2026-12-25T07:49:57.386Z"
+        }
+      ]
+    },
+    {
+      "id": "cftc-cot",
+      "term": "CFTC Commitment of Traders (COT)",
+      "summary": "COT is a delayed positioning report, not a live order book.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-charter-model-3-swing-trading-cot/",
+          "heading": "30.2 The CFTC Commitment of Traders (COT) Engine",
+          "quote": "COT is a delayed positioning report, not a live order book.",
+          "capturedAt": "2026-12-25T07:49:57.386Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-spc-figure-horizon-grid",
+      "route": "/learn/ict-charter-model-3-swing-trading-cot/",
+      "type": "svg",
+      "selector": "figure[data-spc-figure=\"horizon-grid\"]",
+      "domHash": "31b5e05d1e1379e7",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-spc-figure-horizon-grid on \"Swing and Position Trading: Study Frameworks\".",
+        "keyElements": [
+          "FIG. 01 · LAB LOG: SWING VS. MACRO POSITION HORIZONS",
+          "MODEL 3 · SWING",
+          "40/60-day IPDA + 4H entry refinement",
+          "Wider scale ≠ safer trade",
+          "MODEL 4 · POSITION",
+          "Monthly/Weekly + Quarterly Seasonality",
+          "Includes swap, gap & leverage risk"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:25:33.463Z"
+      }
+    },
+    {
+      "elementId": "data-spc-figure-cot-lag-log",
+      "route": "/learn/ict-charter-model-3-swing-trading-cot/",
+      "type": "svg",
+      "selector": "figure[data-spc-figure=\"cot-lag-log\"]",
+      "domHash": "8857839562324ffc",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-spc-figure-cot-lag-log on \"Swing and Position Trading: Study Frameworks\".",
+        "keyElements": [
+          "FIG. 02 · CFTC COT REPORT: SNAPSHOT DATE VS. PUBLICATION TIME",
+          "TUESDAY SNAPSHOT",
+          "Positions measured, NOT yet public.",
+          "Do not use in Wed/Thu replay.",
+          "FRIDAY PUBLICATION",
+          "Release available for weekend prep.",
+          "Pair net figures with open interest."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:27:08.089Z"
+      }
+    },
+    {
+      "elementId": "learn-ict-charter-model-3-swing-trading-cot-vis-3",
+      "route": "/learn/ict-charter-model-3-swing-trading-cot/",
+      "type": "interactive",
+      "selector": "svg.spc-svg-stage",
+      "caption": "HTF Weekly/COT → 4H Entry",
+      "domHash": "f7223e682887362c",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "HTF Weekly/COT → 4H Entry on \"Swing and Position Trading: Study Frameworks\". Includes interactive step/playback controls.",
+        "keyElements": [
+          "DAILY / WEEKLY CONTEXT ↔ 4-HOUR REFINEMENT",
+          "COT PUBLICATION LAG RESPECTED · 4H OTE/FVG REFINES ENTRY WITHOUT ELIMINATING GAP RISK",
+          "40/60-Day IPDA",
+          "HTF (DAILY / WEEKLY)",
+          "LTF (4H REFINEMENT)",
+          "Dashed projection links HTF discount reference to 4H MSS + FVG return."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T17:28:43.610Z"
+      }
+    },
+    {
+      "elementId": "data-spc-figure-quarters-vs-rolling",
+      "route": "/learn/ict-charter-model-3-swing-trading-cot/",
+      "type": "svg",
+      "selector": "figure[data-spc-figure=\"quarters-vs-rolling\"]",
+      "domHash": "4a73ebc0a55e23a4",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-spc-figure-quarters-vs-rolling on \"Swing and Position Trading: Study Frameworks\".",
+        "keyElements": [
+          "FIG. 05 · CALENDAR QUARTERS VS. 60-TRADING-DAY ROLLING WINDOWS",
+          "CALENDAR QUARTERS",
+          "Q1–Q4 (Mar / Jun / Sep / Dec)",
+          "Fixed calendar boundaries",
+          "ROLLING 60-DAY WINDOW",
+          "Shifts daily across ~3 months",
+          "Declare window before checking turns"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:30:19.056Z"
+      }
+    },
+    {
+      "elementId": "data-spc-figure-triad-diagram",
+      "route": "/learn/ict-charter-model-3-swing-trading-cot/",
+      "type": "svg",
+      "selector": "figure[data-spc-figure=\"triad-diagram\"]",
+      "domHash": "ab89e2eb6bf9e622",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-spc-figure-triad-diagram on \"Swing and Position Trading: Study Frameworks\".",
+        "keyElements": [
+          "FIG. 06 · THE STAGE, SETUP, AND PATTERN TRIAD",
+          "1. STAGE",
+          "Broad HTF context & DOL",
+          "2. SETUP",
+          "Selected PD Array region",
+          "3. PATTERN",
+          "Narrower MSS / FVG event"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:31:54.550Z"
+      }
+    },
+    {
+      "elementId": "data-spc-figure-models-10-12",
+      "route": "/learn/ict-charter-model-3-swing-trading-cot/",
+      "type": "svg",
+      "selector": "figure[data-spc-figure=\"models-10-12\"]",
+      "domHash": "2a707c7cc23faf7d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-spc-figure-models-10-12 on \"Swing and Position Trading: Study Frameworks\".",
+        "keyElements": [
+          "FIG. 07 · KEEP SHORTER-HORIZON MODELS 10, 11 & 12 SEPARATE",
+          "MODEL 10",
+          "50–75 pip swing · 4H partials",
+          "MODEL 11",
+          "30 pip day-trade · stop sequence",
+          "MODEL 12",
+          "20 pip plan · OB → Swing → FVG"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:33:29.320Z"
+      }
+    }
+  ]
+}

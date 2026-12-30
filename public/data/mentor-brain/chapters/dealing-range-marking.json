@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-16-dealing-range-marking",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/dealing-range-marking/",
+  "title": "Dealing Ranges: Marking the Range That Matters",
+  "contentHash": "048f303e008dd44b8abc6a5396a236dba243313c559dff11b278a44d8ab6004f",
+  "learnedAt": "2026-12-25T07:33:23.594Z",
+  "rawTextLength": 8207,
+  "headings": [
+    "Dealing Ranges: Marking the Range That Matters",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. Why Every Setup Depends on the Right Dealing Range",
+    "2. Anatomy of a Dealing Range: 0%, 25%, 50% EQ, 75%, 100%",
+    "3. Interactive 3D Dealing-Range Equilibrium Cube",
+    "4. Animated Sequence: Anchor → 50% Retrace → Target",
+    "5. Interactive Dealing-Range Quadrant & Equilibrium Calculator",
+    "6. External Dealing Range vs. Internal Sub-Range",
+    "7. Worked Blueprints: NQ 4H Range vs. EUR/USD Daily Range",
+    "8. Common Mistakes Marking Dealing Ranges",
+    "9. Pre-Replay Dealing Range 6-Gate Checklist",
+    "10. Frequently Asked Questions (Dealing Ranges)",
+    "How do you anchor a Dealing Range properly?+",
+    "What does 50% Equilibrium mean in a Dealing Range?+",
+    "When do you update a Dealing Range?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "dealing-range",
+      "term": "Dealing Range",
+      "summary": "An active price boundary anchored between a significant swing low and swing high-formed after a liquidity sweep and opposing displacement-divided at 50% Equilibrium into Discount and Premium.",
+      "rules": [
+        "Anchor a dealing range from the extreme of a liquidity sweep to the opposing extreme created by the displacement leg.",
+        "The 50% midpoint (Equilibrium) separates Discount (below 50%) from Premium (above 50%)."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/dealing-range-marking/",
+          "heading": "Quick Answer",
+          "quote": "A Dealing Range is the active price boundary anchored between a significant swing low and swing high-formed after a liquidity sweep and opposing displacement-divided at 50% Equilibrium into Discount (below) and Premium (above).",
+          "capturedAt": "2026-12-25T07:33:23.594Z"
+        }
+      ]
+    },
+    {
+      "id": "equilibrium",
+      "term": "50% Equilibrium",
+      "summary": "The midpoint fair-value dividing line of a dealing range that separates Discount below from Premium above.",
+      "rules": [
+        "Measure the range wick-to-wick from the swing origin to the opposing displacement extreme."
+      ],
+      "prerequisites": [
+        "Dealing Range"
+      ],
+      "citations": [
+        {
+          "url": "/learn/dealing-range-marking/",
+          "heading": "1. Why Every Setup Depends on the Right Dealing Range",
+          "quote": "50% Equilibrium = (Range High + Range Low) ÷ 2 · Below 50% = Discount · Above 50% = Premium",
+          "capturedAt": "2026-12-25T07:33:23.594Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-dr-figure-dr-comic-intro",
+      "route": "/learn/dealing-range-marking/",
+      "type": "svg",
+      "selector": "figure[data-dr-figure=\"dr-comic-intro\"]",
+      "domHash": "cb245892525daac7",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a three-part concept comic titled 'Stick-Figure Story: Anchoring the Right Ruler', illustrating the steps to anchor a dealing range from a liquidity sweep to a displacement high and divide it with a 50% equilibrium line.",
+        "keyElements": [
+          "1. Sweep Origin (0%): Anchor the range start at the completed liquidity sweep extreme (0% SSL).",
+          "2. Displacement High (100%): Anchor the opposite end at the confirmed swing created by displacement (100% BSL).",
+          "3. 50% Equilibrium Divider: 50% EQ cleanly splits Discount (<50%) from Premium (>50%)."
+        ],
+        "commonMistakes": [
+          "Anchoring ranges on minor 1-minute wicks instead of using 1H/4H/1D anchors.",
+          "Forgetting to shift anchors after a clean external breakout (stale range anchors).",
+          "Buying in Upper Premium when seeking Discount value."
+        ],
+        "verifiedAt": "2026-12-25T08:19:39.517Z"
+      }
+    },
+    {
+      "elementId": "data-dr-figure-dr-quadrant-map",
+      "route": "/learn/dealing-range-marking/",
+      "type": "svg",
+      "selector": "figure[data-dr-figure=\"dr-quadrant-map\"]",
+      "domHash": "1e0360c4394abb4d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Dealing Range Quadrant Map displaying the structural levels 0%, 25%, 50% Equilibrium (EQ), 75%, and 100%, dividing the range into Upper Premium (75%-100%) and Deep Discount (0%-25%).",
+        "keyElements": [
+          "100% Extreme Range High",
+          "75% Upper Quadrant",
+          "50% Midpoint Equilibrium (EQ)",
+          "25% Lower Quadrant",
+          "0% Extreme Range Low",
+          "Upper Premium (75%-100%)",
+          "Deep Discount (0%-25%)"
+        ],
+        "commonMistakes": [
+          "Using 1m wick anchors instead of higher timeframe swings",
+          "Failing to re-anchor after a candle body close",
+          "Buying in Upper Premium instead of waiting for Discount"
+        ],
+        "verifiedAt": "2026-12-25T08:19:46.875Z"
+      }
+    },
+    {
+      "elementId": "data-dr-figure-dr-3d-cube",
+      "route": "/learn/dealing-range-marking/",
+      "type": "interactive",
+      "selector": "figure[data-dr-figure=\"dr-3d-cube\"]",
+      "caption": "Price displaces from 0% SSL to 100% BSL, pulls back below 50% EQ, and expands. — Synthetic illustration — not live quotes.",
+      "domHash": "655f8f5d7a345d3f",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The provided screenshots depict the Dealing-Range Quadrant & Equilibrium Engine interactive tool, illustrating the formation and progression of an External Bullish Range. Across four sequential steps, the synthetic illustration shows price anchoring at a sweep low (0% SSL), displacing upward to a range high (100% BSL), pulling back below the 50% Equilibrium into Deep Discount (25% Disc), and finally expanding back toward the 100% BSL target.",
+        "keyElements": [
+          "External Bullish Range tab selected",
+          "0% SSL sweep low anchor",
+          "100% BSL displacement high",
+          "50% Equilibrium (EQ) divider",
+          "25% Deep Discount zone",
+          "Step indicators ranging from 1/4 to 4/4 showing the progression of price displacement, pullback, and expansion"
+        ],
+        "commonMistakes": [
+          "Using minor 1-minute wicks instead of proper higher-timeframe anchors",
+          "Failing to re-anchor the range after a clean candle body close beyond the old high or low",
+          "Buying in Upper Premium rather than waiting for price to enter Discount below the 50% EQ"
+        ],
+        "verifiedAt": "2026-12-25T08:19:51.072Z"
+      }
+    },
+    {
+      "elementId": "data-dr-figure-dr-sequence-sim",
+      "route": "/learn/dealing-range-marking/",
+      "type": "interactive",
+      "selector": "figure[data-dr-figure=\"dr-sequence-sim\"]",
+      "domHash": "98667f466a63cffe",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display an animated sequence illustrating how a dealing range forms, including anchoring a sweep low at 0%, a displacement rally to a 100% range high, and a pullback below the 50% equilibrium into the discount zone.",
+        "keyElements": [
+          "Step 1: Sweep low sets 0% anchor",
+          "Step 2: Displacement rallies to set 100% Range High",
+          "Step 3: Pullback dips below 50% Equilibrium into Discount",
+          "50% Equilibrium dividing line",
+          "Auto-Play, Next Step, and Reset controls"
+        ],
+        "commonMistakes": [
+          "Anchoring ranges on minor 1-minute wicks instead of using higher timeframes",
+          "Forgetting to shift anchors after a clean external breakout",
+          "Buying in Upper Premium when seeking Discount value"
+        ],
+        "verifiedAt": "2026-12-25T08:19:55.304Z"
+      }
+    },
+    {
+      "elementId": "data-dr-figure-dr-calculator",
+      "route": "/learn/dealing-range-marking/",
+      "type": "svg",
+      "selector": "figure[data-dr-figure=\"dr-calculator\"]",
+      "caption": "Price sits in Discount; bullish studies typically inspect PD arrays below 50% EQ. (EQ: 20100)",
+      "domHash": "2266ae8012d12f15",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Interactive Dealing-Range Quadrant & Equilibrium Calculator displaying values for Range Low (20000), Range High (20200), and Current Price (20070). It calculates the 50% Equilibrium at 20100 and the 25% / 75% quadrants at 20050 / 20150, showing a Zone Status of Discount.",
+        "keyElements": [
+          "Range Low (0%) input set to 20000",
+          "Range High (100%) input set to 20200",
+          "Current Price input set to 20070",
+          "Zone Status indicating Discount",
+          "50% Equilibrium calculated at 20100",
+          "25% / 75% Quadrants calculated at 20050 / 20150"
+        ],
+        "commonMistakes": [
+          "Anchoring ranges on minor 1-minute wicks instead of proper higher timeframe swings",
+          "Forgetting to shift anchors after a clean external breakout",
+          "Buying in Upper Premium when seeking Discount value"
+        ],
+        "verifiedAt": "2026-12-25T08:20:02.860Z"
+      }
+    },
+    {
+      "elementId": "data-dr-figure-dr-ext-vs-int",
+      "route": "/learn/dealing-range-marking/",
+      "type": "svg",
+      "selector": "figure[data-dr-figure=\"dr-ext-vs-int\"]",
+      "domHash": "4db719b4fa37abf8",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates the structural relationship between a higher-timeframe external dealing range and a lower-timeframe internal sub-range.",
+        "keyElements": [
+          "4H External Dealing Range",
+          "15m Internal Sub-Range"
+        ],
+        "commonMistakes": [
+          "Taking a 15-minute Discount long directly into a 4-hour Premium resistance wall without considering the higher timeframe range context"
+        ],
+        "verifiedAt": "2026-12-25T08:20:04.615Z"
+      }
+    },
+    {
+      "elementId": "data-dr-figure-dr-blueprints",
+      "route": "/learn/dealing-range-marking/",
+      "type": "svg",
+      "selector": "figure[data-dr-figure=\"dr-blueprints\"]",
+      "domHash": "a818a7b40174ab96",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Worked Blueprints section comparing NQ 4H versus EUR/USD Daily ranges, specifically highlighting the NQ 4H Discount blueprint with a green reaction line relative to a 50% Equilibrium dashed line.",
+        "keyElements": [
+          "Worked Blueprints: NQ 4H vs. EUR/USD Daily header",
+          "NQ 4H Discount active tab",
+          "EUR/USD Daily Premium inactive tab",
+          "NQ 4H Discount Reaction chart visual with a dashed equilibrium line and a green price action trace"
+        ],
+        "commonMistakes": [
+          "Anchoring ranges on minor 1-minute wicks instead of higher timeframes",
+          "Forgetting to shift anchors after a clean external breakout",
+          "Buying in Upper Premium when seeking Discount value"
+        ],
+        "verifiedAt": "2026-12-25T08:20:09.450Z"
+      }
+    },
+    {
+      "elementId": "data-dr-figure-dr-mistakes-comic",
+      "route": "/learn/dealing-range-marking/",
+      "type": "svg",
+      "selector": "figure[data-dr-figure=\"dr-mistakes-comic\"]",
+      "domHash": "4a1664753eec5e50",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "This diagram illustrates the three common mistakes made when marking dealing ranges in market structure analysis, showing incorrect anchoring and pricing assumptions.",
+        "keyElements": [
+          "Mistake 1: 1m Wick Anchors - Advising to use 1H/4H/1D anchors instead of minor 1-minute wicks.",
+          "Mistake 2: Stale Range Anchors - Re-anchoring once candle bodies close beyond the old Range High or Low.",
+          "Mistake 3: Buying Upper Premium - Waiting for price to enter Discount below 50 percent EQ for bullish continuation."
+        ],
+        "commonMistakes": [
+          "Anchoring ranges on minor 1-minute wicks.",
+          "Forgetting to shift anchors after a clean external breakout (stale range anchors).",
+          "Buying in Upper Premium instead of waiting for Discount value."
+        ],
+        "verifiedAt": "2026-12-25T08:20:15.649Z"
+      }
+    },
+    {
+      "elementId": "data-dr-figure-dr-checklist-meter",
+      "route": "/learn/dealing-range-marking/",
+      "type": "svg",
+      "selector": "figure[data-dr-figure=\"dr-checklist-meter\"]",
+      "caption": "Confirm all 6 gates before logging a dealing-range study.",
+      "domHash": "310898b598b54be6",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Pre-Replay Dealing Range 6-Gate Checklist element with 2 out of 6 gates completed (33% progress). It outlines the verification steps required before logging a dealing-range study.",
+        "keyElements": [
+          "Anchored 0% and 100% on confirmed sweep and displacement swings",
+          "Marked higher-timeframe (4H/Daily) dealing range before 15m/5m",
+          "Divided range cleanly at 50% Equilibrium (Discount vs. Premium)",
+          "Checked 25% and 75% quadrant alignment with nearby PD arrays",
+          "Verified price has not closed outside and invalidated the anchors",
+          "Logged target opposing extreme (BSL or SSL) prior to replay"
+        ],
+        "commonMistakes": [
+          "Failing to confirm all 6 gates before logging a dealing-range study",
+          "Incomplete verification of anchors and quadrant alignment"
+        ],
+        "verifiedAt": "2026-12-25T08:20:18.695Z"
+      }
+    }
+  ]
+}

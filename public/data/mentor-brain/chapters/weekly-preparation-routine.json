@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-89-weekly-preparation-routine",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/weekly-preparation-routine/",
+  "title": "Weekly Market Preparation Routine",
+  "contentHash": "2a69cc23a1ae1c56dff79ff11e643a8518348a109e487f2cbaff8af8e8642e66",
+  "learnedAt": "2026-12-25T07:53:42.436Z",
+  "rawTextLength": 12387,
+  "headings": [
+    "Weekly Market Preparation Routine",
+    "Key Takeaways",
+    "Why weekend preparation beats Monday morning scrambling",
+    "Stage 1: Macro calendar, holidays, and intermarket triage",
+    "Stage 2 & 3: Monthly, Weekly, and Daily context framing",
+    "Stage 4: Drafting two-sided If-Then scenarios on 4H and 1H",
+    "Clean three-chart workspace and watchlist capping",
+    "Timestamped Sunday snapshot and mid-week revision discipline",
+    "The 45-minute Sunday pre-market checklist",
+    "Frequently Asked Questions",
+    "How long should a weekly market preparation routine take?+",
+    "Should weekly preparation predict where price will close on Friday?+",
+    "How many pairs or instruments should be on a weekly watchlist?+",
+    "Which economic events must be marked during weekend prep?+",
+    "What should you do if Monday or Tuesday invalidates your Sunday Scenario A?+",
+    "Why separate context, session, and execution charts?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "weekly-market-preparation-routine",
+      "term": "Weekly Market Preparation Routine",
+      "summary": "A focused 45-minute weekend top-down workflow that audits the macro calendar, marks prior week and daily highs and lows, maps higher-timeframe liquidity and imbalance levels, drafts two-sided If-Then scenarios, and narrows attention to 2-4 high-conviction instruments before Monday opens.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/weekly-preparation-routine/",
+          "heading": "Weekly Market Preparation Routine",
+          "quote": "A weekly market preparation routine is a focused 45-minute weekend top-down workflow that audits the macro calendar, marks prior week and daily highs/lows, maps higher-timeframe liquidity and imbalance levels, drafts two-sided If-Then scenarios, and narrows attention to 2-4 high-conviction instruments before Monday opens. Its purpose is calm conditional readiness-not predicting every weekday candle.",
+          "capturedAt": "2026-12-25T07:53:42.436Z"
+        }
+      ]
+    },
+    {
+      "id": "two-sided-if-then-scenarios",
+      "term": "Two-Sided If-Then Scenarios",
+      "summary": "Conditional branches that map out bullish conditions, bearish conditions, and stand-aside chop scenarios to maintain objectivity regardless of market direction.",
+      "rules": [
+        "Scenario A (Bullish) triggers only if price sweeps PWL or taps Daily discount and shifts 1H structure upward",
+        "Scenario B (Bearish) triggers only if price fails below Daily support with displacement toward lower pools"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/weekly-preparation-routine/",
+          "heading": "Key Takeaways",
+          "quote": "Conditional If-Then branches tell you when bullish conditions apply, when bearish conditions apply, and when chop requires standing aside.",
+          "capturedAt": "2026-12-25T07:53:42.436Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-wpr-figure-hero",
+      "route": "/learn/weekly-preparation-routine/",
+      "type": "svg",
+      "selector": "figure[data-wpr-figure=\"hero\"]",
+      "caption": "Running the funnel in strict top-down sequence ensures news catalysts and HTF levels frame every intraday chart.",
+      "domHash": "d256ec216649c570",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Running the funnel in strict top-down sequence ensures news catalysts and HTF levels frame every intraday chart. on \"Weekly Market Preparation Routine\". Running the funnel in strict top-down sequence ensures news catalysts and HTF levels frame every intraday chart.",
+        "keyElements": [
+          "1. Calendar",
+          "News & Holidays",
+          "2. Monthly/Wk",
+          "PWH / PWL / 50%",
+          "3. Daily",
+          "PDH / PDL / FVG",
+          "4. 4H / 1H",
+          "If-Then Branches"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:58:49.382Z"
+      }
+    },
+    {
+      "elementId": "data-wpr-figure-calendar",
+      "route": "/learn/weekly-preparation-routine/",
+      "type": "svg",
+      "selector": "figure[data-wpr-figure=\"calendar\"]",
+      "caption": "Event triage prevents applying standard execution rules to holiday or news-spike sessions.",
+      "domHash": "32c57d1873f12f31",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Event triage prevents applying standard execution rules to holiday or news-spike sessions. on \"Weekly Market Preparation Routine\". Event triage prevents applying standard execution rules to holiday or news-spike sessions.",
+        "keyElements": [
+          "Red-Folder Days",
+          "CPI / FOMC / NFP",
+          "15m pre/post buffer",
+          "Holidays / Early Close",
+          "Thin / Erratic Volume",
+          "Mark stand-aside",
+          "Clean Normal Sessions",
+          "Full Participation"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:00:24.743Z"
+      }
+    },
+    {
+      "elementId": "data-wpr-figure-two-sided",
+      "route": "/learn/weekly-preparation-routine/",
+      "type": "svg",
+      "selector": "figure[data-wpr-figure=\"two-sided\"]",
+      "caption": "Mapping both branches keeps you objective regardless of which direction Monday’s opening liquidity takes.",
+      "domHash": "58cb1af4641e9418",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Mapping both branches keeps you objective regardless of which direction Monday’s opening liquidity takes. on \"Weekly Market Preparation Routine\". Mapping both branches keeps you objective regardless of which direction Monday’s opening liquidity takes.",
+        "keyElements": [
+          "Rigid Sunday Forecast (Trap)",
+          "\"Market MUST rally to PWH all week\"",
+          "Invalidated Monday morning -> forces counter-trend buys",
+          "Two-Sided Conditional Map",
+          "A: Sweep PWL + 1H Shift -> Target Midpoint",
+          "B: Break Support -> Stand Aside or Bearish Target"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:02:00.606Z"
+      }
+    },
+    {
+      "elementId": "data-wpr-figure-workspace",
+      "route": "/learn/weekly-preparation-routine/",
+      "type": "svg",
+      "selector": "figure[data-wpr-figure=\"workspace\"]",
+      "caption": "Separating context from execution keeps origin labels visible without burying price candles under twenty boxes.",
+      "domHash": "21bb084591ba4904",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Separating context from execution keeps origin labels visible without burying price candles under twenty boxes. on \"Weekly Market Preparation Routine\". Separating context from execution keeps origin labels visible without burying price candles under twenty boxes.",
+        "keyElements": [
+          "Chart 1: HTF Context",
+          "Weekly / Daily Levels",
+          "Dated PWH/PWL & pools",
+          "Chart 2: Session Ref",
+          "H1 / M15 Window",
+          "Midnight open & NY window",
+          "Chart 3: Execution",
+          "M5 / M1 Clean Feed"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:03:35.504Z"
+      }
+    },
+    {
+      "elementId": "data-wpr-figure-scene",
+      "route": "/learn/weekly-preparation-routine/",
+      "type": "interactive",
+      "selector": "figure[data-wpr-figure=\"scene\"]",
+      "caption": "Synthetic routine simulation: capping watchlists and writing two-sided scenarios keeps mid-week decisions objective.",
+      "domHash": "c1dcd6b424d39333",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic routine simulation: capping watchlists and writing two-sided scenarios keeps mid-week decisions objective. on \"Weekly Market Preparation Routine\". Synthetic routine simulation: capping watchlists and writing two-sided scenarios keeps mid-week decisions objective. Includes interactive step/playback controls.",
+        "keyElements": [
+          "0.0R",
+          "1. Sunday 45-Min Funnel",
+          "3 Pairs / 45m"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T20:05:12.281Z"
+      }
+    },
+    {
+      "elementId": "data-wpr-figure-calculator",
+      "route": "/learn/weekly-preparation-routine/",
+      "type": "svg",
+      "selector": "figure[data-wpr-figure=\"calculator\"]",
+      "domHash": "09a7138e41b27c25",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-wpr-figure-calculator on \"Weekly Market Preparation Routine\".",
+        "keyElements": [
+          "SVG element (figure[data-wpr-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:06:47.033Z"
+      }
+    },
+    {
+      "elementId": "data-wpr-figure-sequence",
+      "route": "/learn/weekly-preparation-routine/",
+      "type": "svg",
+      "selector": "figure[data-wpr-figure=\"sequence\"]",
+      "domHash": "1d1347e4835a53f6",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-wpr-figure-sequence on \"Weekly Market Preparation Routine\".",
+        "keyElements": [
+          "SVG element (figure[data-wpr-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:08:22.444Z"
+      }
+    },
+    {
+      "elementId": "data-wpr-figure-checklist",
+      "route": "/learn/weekly-preparation-routine/",
+      "type": "svg",
+      "selector": "figure[data-wpr-figure=\"checklist\"]",
+      "domHash": "a551b828cc2c1adc",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-wpr-figure-checklist on \"Weekly Market Preparation Routine\".",
+        "keyElements": [
+          "SVG element (figure[data-wpr-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:09:58.018Z"
+      }
+    }
+  ]
+}

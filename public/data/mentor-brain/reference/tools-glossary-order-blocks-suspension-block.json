@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-order-blocks-suspension-block",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/order-blocks/suspension-block/",
+  "title": "Suspension block",
+  "contentHash": "80d13b29e10ad4b0f8ca8c4fa950ac02060b12e814f8115c2d52f6b08cdfe552",
+  "learnedAt": "2026-12-25T08:05:48.137Z",
+  "rawTextLength": 7066,
+  "headings": [
+    "Suspension block",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Related masterclass",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "suspension-block",
+      "term": "Suspension block",
+      "summary": "A candle whose real body sits isolated between two adjacent body-to-body Volume Imbalances while outer wicks overlap.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/order-blocks/suspension-block/",
+          "quote": "A Suspension Block is a candle whose real body sits isolated between two adjacent body-to-body Volume Imbalances while outer wicks overlap: bullish bodyLow(C2) > bodyHigh(C1) and bodyLow(C3) > bodyHigh(C2). Body and wick intervals must be measured separately.",
+          "capturedAt": "2026-12-25T08:05:48.137Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-order-blocks-suspension-block-vis-1",
+      "route": "/tools/glossary/order-blocks/suspension-block/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: candle 1 body ends at 100, candle 2 body sits at 101–102, and candle 3 body begins at 103, while outer wicks overlap between 100 and 103. A dual body gap coexists with overlapping wicks.",
+      "domHash": "f619645037313808",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: candle 1 body ends at 100, candle 2 body sits at 101–102, and candle 3 body begins at 103, while outer wicks overlap between 100 and 103. A dual body gap coexists with overlapping wicks. on \"Suspension block\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: candle 1 body ends at 100, candle 2 body sits at 101–102, ",
+        "keyElements": [
+          "Candle 1",
+          "C2 (Suspension)",
+          "Candle 3",
+          "Lower Body VI (C1-C2)",
+          "Upper Body VI (C2-C3)",
+          "Wicks overlap (No FVG)",
+          "Isolated C2 Body"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T01:04:54.973Z"
+      }
+    }
+  ]
+}

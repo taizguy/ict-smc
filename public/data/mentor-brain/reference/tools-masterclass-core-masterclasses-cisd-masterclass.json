@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-core-masterclasses-cisd-masterclass",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/core-masterclasses/cisd-masterclass/",
+  "title": "ICT CISD: change in state of delivery explained",
+  "contentHash": "c7e22a99970ff83500601cd3bd8f378398f860488cb7b4a0d7d9bc482121bd05",
+  "learnedAt": "2026-12-25T07:57:02.146Z",
+  "rawTextLength": 4600,
+  "headings": [
+    "ICT CISD: change in state of delivery explained",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Delivery Tap",
+    "Anchor the Open Price",
+    "Confirm Body Close",
+    "Execute on Revisit",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Is CISD the same as a market structure shift?",
+    "What does Change In State of Delivery (C.I.S.D) Masterclass study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "cisd",
+      "term": "Change in State of Delivery (CISD)",
+      "summary": "An Order Block represents a Change in the State of Delivery, confirmed when price produces a definitive candle body close through the delivery candles that tapped a higher timeframe key level, using the open price of that candle series as a reference line.",
+      "rules": [
+        "A wick through does NOT count; only a solid candle body close confirms that delivery state has inverted.",
+        "If price closes back inside the delivering candle body, the CISD has failed.",
+        "Risk is strictly anchored beyond the HTF swing high/low that triggered the CISD."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/cisd-masterclass/",
+          "heading": "The core idea",
+          "quote": "An Order Block is not merely the last up/down candle; it represents a Change in the State of Delivery. A CISD is confirmed when price produces a definitive candle body close through the delivery candle(s) that tapped the HTF key level. The open price of that candle series becomes a sensitive reference line.",
+          "capturedAt": "2026-12-25T07:57:02.146Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-core-masterclasses-cisd-masterclass-vis-1",
+      "route": "/tools/masterclass/core-masterclasses/cisd-masterclass/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "Green candle tapping blue HTF resistance line; red candle body decisively closing below green candle body; retest of green candle open price.",
+      "domHash": "8d17c18e63ff29cc",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Green candle tapping blue HTF resistance line; red candle body decisively closing below green candle body; retest of green candle open price. on \"ICT CISD: change in state of delivery explained\". Green candle tapping blue HTF resistance line; red candle body decisively closing below green candle body; retest of green candle open price. Includes interactive step/playback controls.",
+        "keyElements": [
+          "HIGHER TIMEFRAME KEY LEVEL (HTF FVG / OLD HIGH)",
+          "C.I.S.D OPEN PRICE REF LEVEL",
+          "BODY CLOSE = CISD!",
+          "Tap +OB CISD Sensitive Level",
+          "Delivery to Relative Equal Lows (REQLs) ↓"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:09:10.899Z"
+      }
+    }
+  ]
+}

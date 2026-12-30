@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-pd-arrays-rejection-block",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/pd-arrays/rejection-block/",
+  "title": "ICT rejection block: wick extremes and body-close references",
+  "contentHash": "287ad6ca11ccd4a8bad1de33505f35009238667509c266fd75996b8ab0e0cc68",
+  "learnedAt": "2026-12-25T07:57:58.130Z",
+  "rawTextLength": 4253,
+  "headings": [
+    "ICT rejection block: wick extremes and body-close references",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Identify Long Wicks",
+    "Mark Body Close",
+    "Mark Wick Tip",
+    "Trade the Return",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Why mark the midpoint of a rejection wick?",
+    "What does ICT Rejection Block Masterclass study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "ict-rejection-block",
+      "term": "ICT Rejection Block",
+      "summary": "A Rejection Block is formed at swing highs or lows where long wicks reject a level. It acts as an algorithmic price delimiter and model-based deferred entry zone defined from the highest or lowest candle body close to the extreme tip of the wick.",
+      "rules": [
+        "Anchor lower boundary at the highest candle body close.",
+        "Anchor upper boundary at the highest wick price."
+      ],
+      "prerequisites": [
+        "Locate a swing high with prominent upper wicks."
+      ],
+      "citations": [
+        {
+          "url": "/tools/masterclass/pd-arrays/rejection-block/",
+          "heading": "The core idea",
+          "quote": "A Rejection Block is formed at swing highs/lows where long wicks reject a level. It is defined as the price corridor from the highest (or lowest) candle body close to the extreme tip of the wick.",
+          "capturedAt": "2026-12-25T07:57:58.130Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-pd-arrays-rejection-block-vis-1",
+      "route": "/tools/masterclass/pd-arrays/rejection-block/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "Candles at a peak with long wicks; a red highlighted corridor extending from the top body line to the highest wick wick tip.",
+      "domHash": "39ea6da73f882206",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Candles at a peak with long wicks; a red highlighted corridor extending from the top body line to the highest wick wick tip. on \"ICT rejection block: wick extremes and body-close references\". Candles at a peak with long wicks; a red highlighted corridor extending from the top body line to the highest wick wick tip. Includes interactive step/playback controls.",
+        "keyElements": [
+          "REJECTION BLOCK (Wick Extr. to Highest Body Close)",
+          "Highest Body Close Line",
+          "Algorithmic Delimiter Rejection ↓"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:24:08.640Z"
+      }
+    }
+  ]
+}

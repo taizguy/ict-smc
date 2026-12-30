@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-93-trader-abdullah-masood-masterclass",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/trader-abdullah-masood-masterclass/",
+  "title": "Gold Trading: Daily Bias and Sessions",
+  "contentHash": "2a48737ff7078052fdcc897aae03eb24539b9a499a5266f9c715df5c4f7b12a0",
+  "learnedAt": "2026-12-25T07:54:44.299Z",
+  "rawTextLength": 15321,
+  "headings": [
+    "Gold Trading: Daily Bias and Sessions",
+    "Key Takeaways",
+    "Independent Study Scope and Four Daily Bias Questions",
+    "XAUUSD CFD vs. COMEX Gold Futures (GC & MGC) Specifications",
+    "Gold Session Windows and Liquidity Rhythm (New York Time)",
+    "Inducement (IDM) vs. Deeper Structural Points of Interest",
+    "NASDAQ 09:30 Open, SMT Comparison & Midnight Open vs. Equilibrium",
+    "Synthetic Worked Gold Study & Interactive Session Motion",
+    "Managing Gold Volatility, News Slippage & Unfilled Limits",
+    "Pre-Session Gold Study Routine & Execution Checklist",
+    "Frequently Asked Questions",
+    "What is the best timeframe for gold (XAUUSD) daily bias?+",
+    "Is 1 pip on XAUUSD always equal to the same dollar move across brokers?+",
+    "Are the 00:00 NY Midnight Open and the 50% range midpoint the same concept?+",
+    "Does Inducement (IDM) mean the first order block always fails on gold?+",
+    "Why should beginners avoid holding open gold trades across 08:30 NY CPI or NFP?+",
+    "Which gold sessions offer the clearest liquidity sweeps?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "gold-trading-daily-bias",
+      "term": "Gold Trading Daily Bias",
+      "summary": "A provisional bullish, bearish, or neutral working thesis built from higher-timeframe liquidity draws, prior day high/low references, and an explicit invalidation level-never a fixed prediction of the next daily candle.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/trader-abdullah-masood-masterclass/",
+          "heading": "Independent Study Scope and Four Daily Bias Questions",
+          "quote": "A provisional bullish, bearish, or neutral working thesis built from higher-timeframe liquidity draws, prior day high/low references, and an explicit invalidation level-never a fixed prediction of the next daily candle.",
+          "capturedAt": "2026-12-25T07:54:44.299Z"
+        }
+      ]
+    },
+    {
+      "id": "asian-range",
+      "term": "Asian Range",
+      "summary": "The session window occurring between 20:00 and 02:00 New York time characterized by a narrower consolidation building dual-sided highs and lows.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/trader-abdullah-masood-masterclass/",
+          "heading": "Gold Session Windows and Liquidity Rhythm (New York Time)",
+          "quote": "Asian Session (20:00-02:00) Narrower consolidation building dual-sided highs/lows Mark Asian High & Asian Low without forcing entries Chasing tiny mid-range breakouts in thin liquidity",
+          "capturedAt": "2026-12-25T07:54:44.299Z"
+        }
+      ]
+    },
+    {
+      "id": "london-killzone",
+      "term": "London Killzone",
+      "summary": "The session window occurring between 02:00 and 05:00 New York time featuring sharp expansion often sweeping the Asian High, Asian Low, PDH, or PDL.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/trader-abdullah-masood-masterclass/",
+          "heading": "Gold Trading: Daily Bias and Sessions",
+          "quote": "London Killzone (02:00-05:00)",
+          "capturedAt": "2026-12-25T07:54:44.299Z"
+        },
+        {
+          "url": "/learn/trader-abdullah-masood-masterclass/",
+          "heading": "Gold Session Windows and Liquidity Rhythm (New York Time)",
+          "quote": "London Killzone (02:00-05:00) Sharp expansion often sweeping Asian High/Low or PDH/PDL Observe sweep + 5m/15m Market Structure Shift Fading the sweep before displacement confirms",
+          "capturedAt": "2026-12-25T07:54:44.299Z"
+        }
+      ]
+    },
+    {
+      "id": "new-york-killzone",
+      "term": "New York Killzone",
+      "summary": "The session window occurring between 07:00 and 10:00 New York time encompassing US macro releases and heavy COMEX overlap.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/trader-abdullah-masood-masterclass/",
+          "heading": "Gold Trading: Daily Bias and Sessions",
+          "quote": "New York Killzone (07:00-10:00)",
+          "capturedAt": "2026-12-25T07:54:44.299Z"
+        },
+        {
+          "url": "/learn/trader-abdullah-masood-masterclass/",
+          "heading": "Gold Session Windows and Liquidity Rhythm (New York Time)",
+          "quote": "New York Killzone (07:00-10:00) US macro releases (08:30) and heavy COMEX overlap Post-news FVG / OB alignment with higher-timeframe draw Holding open market orders directly across 08:30 CPI/NFP",
+          "capturedAt": "2026-12-25T07:54:44.299Z"
+        }
+      ]
+    },
+    {
+      "id": "inducement",
+      "term": "Inducement",
+      "summary": "An interpretation that a selected nearer swing could attract orders before price reaches another reference, treated as a testable study hypothesis rather than proof that the first order block must fail.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/trader-abdullah-masood-masterclass/",
+          "heading": "Key Takeaways",
+          "quote": "Inducement is an interpretive hypothesis; objective testing compares all four outcome branches without hindsight edits.",
+          "capturedAt": "2026-12-25T07:54:44.299Z"
+        },
+        {
+          "url": "/learn/trader-abdullah-masood-masterclass/",
+          "heading": "Inducement (IDM) vs. Deeper Structural Points of Interest",
+          "quote": "Inducement is an interpretation that a selected nearer swing could attract orders before price reaches another reference. Mark the nearer and farther references before the move; a chart does not reveal who placed orders or deliberately trapped another trader.",
+          "capturedAt": "2026-12-25T07:54:44.299Z"
+        }
+      ]
+    },
+    {
+      "id": "range-equilibrium",
+      "term": "Range Equilibrium",
+      "summary": "The midpoint of a named range calculated as Range Low plus 0.5 multiplied by the difference between Range High and Range Low, used to classify Premium or Discount.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/trader-abdullah-masood-masterclass/",
+          "heading": "NASDAQ 09:30 Open, SMT Comparison & Midnight Open vs. Equilibrium",
+          "quote": "Range Equilibrium = Range Low + 0.5 × (Range High − Range Low). Compare current price to this midpoint to classify Premium (> 50%) or Discount (< 50%), while keeping the 00:00 America/New_York Midnight Open recorded separately as a fixed time-price anchor.",
+          "capturedAt": "2026-12-25T07:54:44.299Z"
+        }
+      ]
+    },
+    {
+      "id": "smt-divergence",
+      "term": "SMT Divergence",
+      "summary": "A comparison of corresponding highs or lows in specified related markets over aligned times, where temporary divergences can appear and later disappear.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/trader-abdullah-masood-masterclass/",
+          "heading": "NASDAQ 09:30 Open, SMT Comparison & Midnight Open vs. Equilibrium",
+          "quote": "SMT compares corresponding highs or lows in specified related markets over aligned times. A divergence may be visible and later disappear; correlation varies and does not establish immediate institutional intent.",
+          "capturedAt": "2026-12-25T07:54:44.299Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-gt-figure-hero",
+      "route": "/learn/trader-abdullah-masood-masterclass/",
+      "type": "svg",
+      "selector": "figure[data-gt-figure=\"hero\"]",
+      "caption": "Treat the four pillars as falsifiable study questions rather than a guaranteed daily outcome machine.",
+      "domHash": "5a76b0f89875e83e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Treat the four pillars as falsifiable study questions rather than a guaranteed daily outcome machine. on \"Gold Trading: Daily Bias and Sessions\". Treat the four pillars as falsifiable study questions rather than a guaranteed daily outcome machine.",
+        "keyElements": [
+          "1. Hypothesis",
+          "HTF Draw & Invalidation",
+          "2. Liquidity Ref",
+          "PDH/PDL & Asian Bounds",
+          "3. Session Window",
+          "London 02–05 / NY 07–10",
+          "4. Product & Entry",
+          "Specs, Spread & Trigger"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:50:02.641Z"
+      }
+    },
+    {
+      "elementId": "data-gt-figure-specs",
+      "route": "/learn/trader-abdullah-masood-masterclass/",
+      "type": "svg",
+      "selector": "figure[data-gt-figure=\"specs\"]",
+      "caption": "Always verify exact symbol, quote increment, and dollar value per unit before transferring any stop distance across gold products.",
+      "domHash": "468cd394eba8d4db",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Always verify exact symbol, quote increment, and dollar value per unit before transferring any stop distance across gold products. on \"Gold Trading: Daily Bias and Sessions\". Always verify exact symbol, quote increment, and dollar value per unit before transferring any stop distance across gold products.",
+        "keyElements": [
+          "XAUUSD 1.00 Lot CFD",
+          "100 troy oz | $100 per $1 move",
+          "Broker pip: $0.01 or $0.10",
+          "COMEX GC Futures",
+          "100 troy oz | $10 per $0.10 tick",
+          "Exchange book + expiry date",
+          "COMEX MGC / 0.10 CFD",
+          "10 troy oz | $10 per $1 move"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:51:38.896Z"
+      }
+    },
+    {
+      "elementId": "data-gt-figure-sessions",
+      "route": "/learn/trader-abdullah-masood-masterclass/",
+      "type": "svg",
+      "selector": "figure[data-gt-figure=\"sessions\"]",
+      "caption": "Plot sessions in America/New_York time and keep the 00:00 Midnight Open distinct from a named dealing range midpoint.",
+      "domHash": "6710395842966679",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Plot sessions in America/New_York time and keep the 00:00 Midnight Open distinct from a named dealing range midpoint. on \"Gold Trading: Daily Bias and Sessions\". Plot sessions in America/New_York time and keep the 00:00 Midnight Open distinct from a named dealing range midpoint.",
+        "keyElements": [
+          "Asian 20:00–02:00",
+          "Range accumulation",
+          "London 02:00–05:00",
+          "Asian/PDL sweep test",
+          "NY 07:00–10:00",
+          "08:30 news + COMEX flow",
+          "00:00 vs 50% Mid",
+          "Distinct reference tools"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:53:13.913Z"
+      }
+    },
+    {
+      "elementId": "data-gt-figure-idm",
+      "route": "/learn/trader-abdullah-masood-masterclass/",
+      "type": "svg",
+      "selector": "figure[data-gt-figure=\"idm\"]",
+      "caption": "Pre-label nearer and farther zones before the pullback so first-zone reactions and full failures are recorded honestly.",
+      "domHash": "387ce343ade67f53",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Pre-label nearer and farther zones before the pullback so first-zone reactions and full failures are recorded honestly. on \"Gold Trading: Daily Bias and Sessions\". Pre-label nearer and farther zones before the pullback so first-zone reactions and full failures are recorded honestly.",
+        "keyElements": [
+          "Nearer Swing (IDM Candidate)",
+          "Farther POI (Deep FVG / OB)",
+          "Log All 4 Branches",
+          "1. First-POI direct continuation",
+          "2. Nearer sweep -> deeper bounce",
+          "3. Full invalidation through both",
+          "4. Sideways expiry (no fill)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:54:49.228Z"
+      }
+    },
+    {
+      "elementId": "data-gt-figure-scene",
+      "route": "/learn/trader-abdullah-masood-masterclass/",
+      "type": "interactive",
+      "selector": "figure[data-gt-figure=\"scene\"]",
+      "caption": "Synthetic teaching values ($2,637–$2,660): comparing deeper FVG sweeps, direct first-POI runs, and 08:30 news spread expansion.",
+      "domHash": "54d4da6a2d542060",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic teaching values ($2,637–$2,660): comparing deeper FVG sweeps, direct first-POI runs, and 08:30 news spread expansion. on \"Gold Trading: Daily Bias and Sessions\". Synthetic teaching values ($2,637–$2,660): comparing deeper FVG sweeps, direct first-POI runs, and 08:30 news spread expansion. Includes interactive step/playback controls.",
+        "keyElements": [
+          "PDH $2,660",
+          "Midnight Open $2,648",
+          "PDL $2,640",
+          "1. Asian Range & PDL Marked",
+          "MO $2,648"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T20:56:26.421Z"
+      }
+    },
+    {
+      "elementId": "data-gt-figure-calculator",
+      "route": "/learn/trader-abdullah-masood-masterclass/",
+      "type": "svg",
+      "selector": "figure[data-gt-figure=\"calculator\"]",
+      "domHash": "ad3f92d1d09134fc",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-gt-figure-calculator on \"Gold Trading: Daily Bias and Sessions\".",
+        "keyElements": [
+          "SVG element (figure[data-gt-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:58:00.860Z"
+      }
+    },
+    {
+      "elementId": "data-gt-figure-sequence",
+      "route": "/learn/trader-abdullah-masood-masterclass/",
+      "type": "svg",
+      "selector": "figure[data-gt-figure=\"sequence\"]",
+      "domHash": "163533cd84cf6eff",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-gt-figure-sequence on \"Gold Trading: Daily Bias and Sessions\".",
+        "keyElements": [
+          "SVG element (figure[data-gt-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:59:35.056Z"
+      }
+    },
+    {
+      "elementId": "data-gt-figure-checklist",
+      "route": "/learn/trader-abdullah-masood-masterclass/",
+      "type": "svg",
+      "selector": "figure[data-gt-figure=\"checklist\"]",
+      "domHash": "8db8165c8925ae6b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-gt-figure-checklist on \"Gold Trading: Daily Bias and Sessions\".",
+        "keyElements": [
+          "SVG element (figure[data-gt-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:01:11.099Z"
+      }
+    }
+  ]
+}

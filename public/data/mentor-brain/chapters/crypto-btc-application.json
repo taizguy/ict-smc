@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-96-crypto-btc-application",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/crypto-btc-application/",
+  "title": "Crypto: Applying These Ideas to Bitcoin",
+  "contentHash": "d59b99db03cc8e6acb692a6d4bdd40e4462624eb271e2940b2ec6d4beb790f58",
+  "learnedAt": "2026-12-25T07:55:30.810Z",
+  "rawTextLength": 14338,
+  "headings": [
+    "Crypto: Applying These Ideas to Bitcoin",
+    "Key Takeaways",
+    "What Transfers from Traditional Markets to 24/7 Bitcoin-and What Must Change",
+    "Session Liquidity Cycles Inside a 24/7 Bitcoin Market",
+    "Spot vs. Perpetual Futures, Funding Rates & Open Interest Context",
+    "Evolution of CME Bitcoin Gaps: Historical Context vs. 24/7 Reality",
+    "Synthetic Worked Bitcoin Position Sizing & Leverage Math",
+    "Choosing Leverage vs. Controlling Actual Dollar Risk",
+    "Weekend Thin Books, Exchange Outages & Fee/Funding Erosion",
+    "Pre-Session Bitcoin SMC Execution Checklist",
+    "Frequently Asked Questions",
+    "Do ICT and Smart Money Concepts work on Bitcoin?+",
+    "What are the best trading sessions for Bitcoin in a 24/7 market?+",
+    "Do CME Bitcoin gaps still always fill?+",
+    "Should you chart Bitcoin on a spot feed or a perpetual futures feed?+",
+    "Does high exchange leverage (such as 20x) automatically increase risk?+",
+    "Should BTC traders use 00:00 UTC or 00:00 America/New_York for daily opens?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "smc-on-bitcoin",
+      "term": "Smart Money Concepts on Bitcoin",
+      "summary": "Applying Smart Money Concepts to Bitcoin preserves core chart tools such as swing structure, equal-high/low liquidity sweeps, and Fair Value Gaps, while adapting to a continuous 24/7 market where institutional volume concentrates around specific sessions and feed discrepancies occur between spot and perpetual futures.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/crypto-btc-application/",
+          "quote": "Applying Smart Money Concepts to Bitcoin (BTC) preserves core chart tools-swing structure, equal-high/low liquidity sweeps, and Fair Value Gaps-while adapting to a 24/7 market where institutional volume concentrates around 00:00 UTC/NY opens, London sweeps, and the US equity/ETF open (09:30-11:30 NY), where spot vs perpetual funding feeds diverge, and where CME futures' move toward continuous trading replaces old weekend-gap assumptions.",
+          "capturedAt": "2026-12-25T07:55:30.810Z"
+        }
+      ]
+    },
+    {
+      "id": "bitcoin-position-sizing",
+      "term": "Bitcoin Position Sizing",
+      "summary": "Bitcoin position sizing is calculated by dividing the allowable dollar risk by the price stop distance, ensuring that sizing is driven by dollar risk rather than exchange leverage settings.",
+      "rules": [
+        "Size by risk, not by picking arbitrary 10x or 20x leverage sliders."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/crypto-btc-application/",
+          "quote": "BTC quantity equals dollar risk ($100) divided by price stop distance ($1,500), giving 0.0667 BTC before taker fees.",
+          "capturedAt": "2026-12-25T07:55:30.810Z"
+        }
+      ]
+    },
+    {
+      "id": "bitcoin-session-liquidity-cycles",
+      "term": "Bitcoin Session Liquidity Cycles",
+      "summary": "Bitcoin trading activity is influenced by global business clocks, featuring peak institutional overlap during US equity and ETF window hours, alongside thinner depth and choppy range sweeps during weekends.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/crypto-btc-application/",
+          "quote": "Institutional US equity and ETF order flows concentrate during the New York morning overlap, whereas weekends carry thinner depth.",
+          "capturedAt": "2026-12-25T07:55:30.810Z"
+        }
+      ]
+    },
+    {
+      "id": "perpetual-futures-liquidations",
+      "term": "Perpetual Futures Liquidations",
+      "summary": "Forced margin liquidations on perpetual futures can briefly overshoot spot price extremes before funding and arbitrage mechanisms pull prices back in line.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/crypto-btc-application/",
+          "quote": "Cascading perp liquidations can overshoot spot extremes briefly before funding and arbitrage pull prices back in line.",
+          "capturedAt": "2026-12-25T07:55:30.810Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-btc-figure-hero",
+      "route": "/learn/crypto-btc-application/",
+      "type": "svg",
+      "selector": "figure[data-btc-figure=\"hero\"]",
+      "caption": "Keep structural swing and imbalance tools while replacing stock-close assumptions and tight FX stops with crypto-scaled risk.",
+      "domHash": "1f69adc6e100cb77",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Keep structural swing and imbalance tools while replacing stock-close assumptions and tight FX stops with crypto-scaled risk. on \"Crypto: Applying These Ideas to Bitcoin\". Keep structural swing and imbalance tools while replacing stock-close assumptions and tight FX stops with crypto-scaled risk.",
+        "keyElements": [
+          "Transfers to BTC",
+          "BOS / MSS & FVG geometry",
+          "EQH/EQL sweep targets",
+          "Must Adapt",
+          "24/7 candle reset clock",
+          "1–3% structural stop widths",
+          "BTC Sizing Rule",
+          "Qty = Risk $ ÷ Stop $"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:28:28.880Z"
+      }
+    },
+    {
+      "elementId": "data-btc-figure-sessions",
+      "route": "/learn/crypto-btc-application/",
+      "type": "svg",
+      "selector": "figure[data-btc-figure=\"sessions\"]",
+      "caption": "Even in a continuous 24/7 market, institutional execution concentrates during US equity and ETF overlap hours.",
+      "domHash": "6f4aa653265d80f4",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Even in a continuous 24/7 market, institutional execution concentrates during US equity and ETF overlap hours. on \"Crypto: Applying These Ideas to Bitcoin\". Even in a continuous 24/7 market, institutional execution concentrates during US equity and ETF overlap hours.",
+        "keyElements": [
+          "00:00 UTC / NY",
+          "Pick one daily reset",
+          "London 02–05 NY",
+          "Sweeps Asia extremes",
+          "US ETF 09:30–11:30",
+          "Peak institutional flow",
+          "Sat–Sun Weekends",
+          "Thin depth & fake wicks"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:30:04.438Z"
+      }
+    },
+    {
+      "elementId": "data-btc-figure-feeds",
+      "route": "/learn/crypto-btc-application/",
+      "type": "svg",
+      "selector": "figure[data-btc-figure=\"feeds\"]",
+      "caption": "Anchor higher-timeframe levels on one liquid spot feed, then account for perp wicks, taker fees, and funding on execution.",
+      "domHash": "01eb40a46be4f9b2",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Anchor higher-timeframe levels on one liquid spot feed, then account for perp wicks, taker fees, and funding on execution. on \"Crypto: Applying These Ideas to Bitcoin\". Anchor higher-timeframe levels on one liquid spot feed, then account for perp wicks, taker fees, and funding on execution.",
+        "keyElements": [
+          "Spot BTC Feeds (Reference)",
+          "No forced margin liquidations",
+          "Cleaner HTF swing & FVG levels",
+          "Perpetual Futures (Execution)",
+          "8h funding + OI leverage clusters",
+          "Sharper cascade wicks during sweeps"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:31:39.225Z"
+      }
+    },
+    {
+      "elementId": "data-btc-figure-cmegap",
+      "route": "/learn/crypto-btc-application/",
+      "type": "svg",
+      "selector": "figure[data-btc-figure=\"cmegap\"]",
+      "caption": "Do not build strategies around mandatory CME gap fills—continuous trading shrinks weekend gaps and breakaway gaps can stay open.",
+      "domHash": "1d466adc7848f150",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Do not build strategies around mandatory CME gap fills—continuous trading shrinks weekend gaps and breakaway gaps can stay open. on \"Crypto: Applying These Ideas to Bitcoin\". Do not build strategies around mandatory CME gap fills—continuous trading shrinks weekend gaps and breakaway gaps can stay open.",
+        "keyElements": [
+          "Historical Friday–Sunday Gaps",
+          "16:00 Fri close -> 18:00 Sun reopen",
+          "Reference only—never guaranteed to fill",
+          "Modern 24/7 CME Structure",
+          "Continuous crypto futures + brief pause",
+          "Focus on session liquidity & structure"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:33:14.409Z"
+      }
+    },
+    {
+      "elementId": "data-btc-figure-scene",
+      "route": "/learn/crypto-btc-application/",
+      "type": "interactive",
+      "selector": "figure[data-btc-figure=\"scene\"]",
+      "caption": "Synthetic BTC prices ($89,400–$93,600): illustrating NY ETF overlap liquidity, weekend depth gaps, and perp liquidation cascades.",
+      "domHash": "5b82e1002bbb23db",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic BTC prices ($89,400–$93,600): illustrating NY ETF overlap liquidity, weekend depth gaps, and perp liquidation cascades. on \"Crypto: Applying These Ideas to Bitcoin\". Synthetic BTC prices ($89,400–$93,600): illustrating NY ETF overlap liquidity, weekend depth gaps, and perp liquidation cascades. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Target $93,600",
+          "EQL $90,000",
+          "1. Equal Lows Resting at $90,000"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T21:34:49.824Z"
+      }
+    },
+    {
+      "elementId": "data-btc-figure-calculator",
+      "route": "/learn/crypto-btc-application/",
+      "type": "svg",
+      "selector": "figure[data-btc-figure=\"calculator\"]",
+      "domHash": "f5838ec7d6d938ee",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-btc-figure-calculator on \"Crypto: Applying These Ideas to Bitcoin\".",
+        "keyElements": [
+          "SVG element (figure[data-btc-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:36:25.587Z"
+      }
+    },
+    {
+      "elementId": "data-btc-figure-sequence",
+      "route": "/learn/crypto-btc-application/",
+      "type": "interactive",
+      "selector": "figure[data-btc-figure=\"sequence\"]",
+      "domHash": "bfffd118d0191124",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Visual data-btc-figure-sequence on \"Crypto: Applying These Ideas to Bitcoin\". Includes interactive step/playback controls.",
+        "keyElements": [
+          "INTERACTIVE element (figure[data-btc-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T21:38:01.313Z"
+      }
+    },
+    {
+      "elementId": "data-btc-figure-checklist",
+      "route": "/learn/crypto-btc-application/",
+      "type": "svg",
+      "selector": "figure[data-btc-figure=\"checklist\"]",
+      "domHash": "cd069e2d2e2ca8f9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-btc-figure-checklist on \"Crypto: Applying These Ideas to Bitcoin\".",
+        "keyElements": [
+          "SVG element (figure[data-btc-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T21:39:37.514Z"
+      }
+    }
+  ]
+}

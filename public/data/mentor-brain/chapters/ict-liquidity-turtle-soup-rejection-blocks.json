@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-22-ict-liquidity-turtle-soup-rejection-blocks",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/ict-liquidity-turtle-soup-rejection-blocks/",
+  "title": "Turtle Soup: Failed Breakouts and Rejections",
+  "contentHash": "d45c42dd50e3ba52d33e84394710756979b7f2ebe4ee20136e115e88e7440135",
+  "learnedAt": "2026-12-25T07:34:48.187Z",
+  "rawTextLength": 15618,
+  "headings": [
+    "Turtle Soup: Failed Breakouts and Rejections",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. Why Breakout Traders Become \"Turtle Soup\" (Beginner Mental Model)",
+    "2. From Linda Raschke (1995) to ICT Liquidity Sweeps",
+    "3. Interactive 3D Trap Cage: Failed Breakout vs. Sustained Acceptance",
+    "4. Anatomy of a Rejection Block: Body Midpoint vs. Full-Wick Span",
+    "5. Animated Sequence: Aggressive Reclaim vs. Deferred Rejection-Block Entry",
+    "6. Interactive Rejection Block & Turtle Soup Arithmetic Calculator",
+    "7. Session Killzones & Reference Hygiene (ETH vs. RTH)",
+    "8. Resistance Paths (LRLR vs. HRLR) & The Gauntlet Context",
+    "9. Worked Blueprints: Bearish PDH & Bullish PDL Turtle Soup",
+    "10. Common Beginner & Intermediate Mistakes (Stick-Figure Comic)",
+    "11. Pre-Execution 6-Gate Turtle Soup Checklist (Interactive)",
+    "12. Frequently Asked Questions (Turtle Soup & Rejection Blocks)",
+    "What is Turtle Soup trading in ICT and SMC?+",
+    "Who originally invented the Turtle Soup trading strategy?+",
+    "What is an ICT Rejection Block?+",
+    "Why are the 110.5 body midpoint and 111.0 full-span midpoint not interchangeable?+",
+    "What is the difference between a deferred Rejection Block entry and selling blindly at the high?+",
+    "How do you tell a Turtle Soup sweep apart from a real breakout?+",
+    "Does every old-high break or return guarantee a full trend reversal?+",
+    "What happens if price sweeps and departs without returning to the Rejection Block?+",
+    "Why does ETH vs. RTH high/low labeling matter in futures Turtle Soup studies?+",
+    "What is the Gauntlet idea in ICT Turtle Soup lessons?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "turtle-soup-trading",
+      "term": "Turtle Soup Trading",
+      "summary": "Turtle Soup trading is a failed-breakout framework that studies an excursion beyond an obvious old high or low followed by sharp rejection back into the prior range.",
+      "rules": [
+        "Never guess a top or bottom before the break",
+        "Wait for the old extreme to be breached and visibly rejected back inside the range"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-liquidity-turtle-soup-rejection-blocks/",
+          "heading": "Quick Answer",
+          "quote": "Turtle Soup trading is a failed-breakout framework that studies an excursion beyond an obvious old high or low followed by sharp rejection back into the prior range.",
+          "capturedAt": "2026-12-25T07:34:48.187Z"
+        }
+      ]
+    },
+    {
+      "id": "ict-rejection-block",
+      "term": "ICT Rejection Block",
+      "summary": "An ICT Rejection Block isolates the opening/closing body boundary associated with a sweeping rejection wick.",
+      "rules": [
+        "Body midpoint and full-wick midpoint are not interchangeable mean references"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-liquidity-turtle-soup-rejection-blocks/",
+          "heading": "4. Anatomy of a Rejection Block: Body Midpoint vs. Full-Wick Span",
+          "quote": "An ICT Rejection Block isolates the opening/closing body boundary associated with a sweeping rejection wick.",
+          "capturedAt": "2026-12-25T07:34:48.187Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-ts-figure-ts-comic-intro",
+      "route": "/learn/ict-liquidity-turtle-soup-rejection-blocks/",
+      "type": "svg",
+      "selector": "figure[data-ts-figure=\"ts-comic-intro\"]",
+      "domHash": "53dcd313ab1e5d8a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a comparison between a trapped breakout buyer and a Turtle Soup reclaim setup relative to a 110.0 old high reference level. It contrasts a failed breakout where price sweeps to 112.0 with a Turtle Soup scenario where price sweeps the level, closes back below 110.0, and triggers a short entry on the reclaim.",
+        "keyElements": [
+          "110.0 Old High Reference line",
+          "Failed breakout box (red) illustrating a sweep at 112.0 and trapped breakout buyers",
+          "Turtle Soup reclaim box (green) illustrating price closing below 110.0 after being swept at 112.0 to trigger a short entry",
+          "Candlestick patterns showing price action moving up to test the resistance and rejecting back down"
+        ],
+        "commonMistakes": [
+          "Buying blindly into a break before a rejection occurs",
+          "Treating sustained price acceptance beyond the reference level as a failed breakout"
+        ],
+        "verifiedAt": "2026-12-25T08:25:16.152Z"
+      }
+    },
+    {
+      "elementId": "data-ts-figure-ts-origin-compare",
+      "route": "/learn/ict-liquidity-turtle-soup-rejection-blocks/",
+      "type": "svg",
+      "selector": "figure[data-ts-figure=\"ts-origin-compare\"]",
+      "domHash": "72ec49304e7e14f0",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram compares the classic 1995 Raschke and Connors Turtle Soup method with the modern ICT Liquidity and Rejection Block framework, highlighting differences in reference levels, entry triggers, and stop placement.",
+        "keyElements": [
+          "1995 Raschke & Connors Street Smarts framework featuring 20-day high/low channel reference, poke past channel, reclaim entry, and a stop 1 tick beyond excursion",
+          "Modern ICT Liquidity & Rejection Block framework using PDH/PDL, ETH/RTH, or 4H swing extremes, killzone sweep, departure plus LTF MSS, and a stop beyond the rejection block extreme wick"
+        ],
+        "commonMistakes": [
+          "Confusing the classic daily channel approach with modern intraday ICT killzone sweeps",
+          "Placing stops too close without accounting for the full wick extreme distance"
+        ],
+        "verifiedAt": "2026-12-25T08:25:18.880Z"
+      }
+    },
+    {
+      "elementId": "data-ts-figure-ts-3d-trap",
+      "route": "/learn/ict-liquidity-turtle-soup-rejection-blocks/",
+      "type": "interactive",
+      "selector": "figure[data-ts-figure=\"ts-3d-trap\"]",
+      "caption": "Price wicks below old SSL, closes back inside the range, and offers 4 sequential IPDA entry opportunities. — Synthetic illustration — not live quotes.",
+      "domHash": "9d5251c89ddcbea8",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates the Bullish Turtle Soup (SSL) framework showing price wicking below the 110.0 old Sell-Side Liquidity reference level, closing back inside the range, and providing four sequential IPDA entry opportunities accompanied by a validation flowchart.",
+        "keyElements": [
+          "110.0 Old SSL Reference level represented by a dashed red line",
+          "Bullish Turtle Soup (SSL) 4-entry IPDA sequence consisting of Turtle Soup, IFVG Flip, Order Block, and Breaker",
+          "Validation flowchart starting with liquidity pool sweep and check for closing back inside the range",
+          "Interactive control buttons including Play, Reset, and view tabs for Bullish Turtle Soup, Bearish Turtle Soup, and Invalid - Body Acceptance"
+        ],
+        "commonMistakes": [
+          "Front-running the level before the sweep occurs",
+          "Fading or fighting price expansion when candle bodies close and hold beyond the reference level",
+          "Forcing late or missed entries after the move has already progressed"
+        ],
+        "verifiedAt": "2026-12-25T08:25:23.723Z"
+      }
+    },
+    {
+      "elementId": "data-ts-figure-ts-rejection-anatomy",
+      "route": "/learn/ict-liquidity-turtle-soup-rejection-blocks/",
+      "type": "svg",
+      "selector": "figure[data-ts-figure=\"ts-rejection-anatomy\"]",
+      "caption": "Body Midpoint = 110.5: Average of 110.0 reference and 111.0 candle body boundary.",
+      "domHash": "a554a61349daa615",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The interactive screenshot displays the anatomy of a Rejection Block from the Turtle Soup trading framework, highlighting the difference between the body midpoint (110.5) and the full-wick midpoint (111.0).",
+        "keyElements": [
+          "Interactive Rejection Block Dissector interface with selector tabs for Body Midpoint (110.5), Full-Wick Midpoint (111.0), and Wick Stop (> 112.0)",
+          "Candlestick graphic showing a candle body spanning from 110.0 to 111.0 and a wick extending up to 112.0",
+          "Horizontal reference lines marking 110.0 Old High Reference, 110.5 Body Midpoint, 111.0 Full-Wick Midpoint, and 112.0 Wick High (Stop)",
+          "Caption text detailing that Body Midpoint equals 110.5, which is the average of the 110.0 reference and the 111.0 candle body boundary"
+        ],
+        "commonMistakes": [
+          "Mixing up body midpoint and full-wick midpoint measurements, which distorts entry and stop distances",
+          "Selling blindly at the 110.0 level before a confirmed rejection exists",
+          "Failing to place the protective stop beyond the extreme rejection wick at 112.0"
+        ],
+        "verifiedAt": "2026-12-25T08:25:26.795Z"
+      }
+    },
+    {
+      "elementId": "data-ts-figure-ts-sequence-sim",
+      "route": "/learn/ict-liquidity-turtle-soup-rejection-blocks/",
+      "type": "interactive",
+      "selector": "figure[data-ts-figure=\"ts-sequence-sim\"]",
+      "caption": "4. Return to 110.5: Price retests Rejection Block body midpoint (110.5) before expanding to 106.",
+      "domHash": "0134a178cee05c68",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The diagram displays Step 4 of the animated sequence illustrating a deferred return to the Rejection Block body midpoint at 110.5 after an initial price excursion, prior to price expanding down to 106.",
+        "keyElements": [
+          "Deferred Return (110.5) selected mode",
+          "Step 4 / 4 indicator",
+          "110.0 Reference / 110.5 Rejection Body Midpoint horizontal dashed line",
+          "Price path showing a retest at the 110.5 midpoint followed by expansion to a lower target at 106",
+          "Play and Reset interactive control buttons"
+        ],
+        "commonMistakes": [
+          "Front-running the level before the sweep occurs",
+          "Fighting sustained body acceptance above the reference level",
+          "Forcing a late, missed entry after the expansion has already occurred"
+        ],
+        "verifiedAt": "2026-12-25T08:25:30.688Z"
+      }
+    },
+    {
+      "elementId": "data-ts-figure-ts-calculator",
+      "route": "/learn/ict-liquidity-turtle-soup-rejection-blocks/",
+      "type": "svg",
+      "selector": "figure[data-ts-figure=\"ts-calculator\"]",
+      "domHash": "7685fddfb2c4bb91",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows an interactive Rejection Block Midpoint and R-Multiple Calculator UI component featuring the Teaching Example (110-112), NQ Futures PDH Soup, and EUR/USD Asian Low Soup options. It computes values such as Body Midpoint (Entry) at 110.50, Full-Wick Midpoint at 111.00, Stop Distance at 6 ticks, and a Reward / Risk of 3.00R (18 ticks).",
+        "keyElements": [
+          "Rejection Block Midpoint & R-Multiple Calculator header with 3.00R badge",
+          "Preset selector buttons: Teaching Example (110-112), NQ Futures PDH Soup, and EUR/USD Asian Low Soup",
+          "Input fields for Reference Extreme (110), Body Boundary (111), Wick Extreme Stop (112), and Opposing DOL Target (106)",
+          "Calculated metric boxes for Body Midpoint Entry (110.50), Full-Wick Midpoint (111.00), Stop Distance (6 ticks), and Reward / Risk (3.00R / 18 ticks)"
+        ],
+        "commonMistakes": [
+          "Mixing up body midpoint and full-wick midpoint measurements",
+          "Front-running the level before the sweep occurs",
+          "Forcing a deferred entry when price never returns"
+        ],
+        "verifiedAt": "2026-12-25T08:25:35.113Z"
+      }
+    },
+    {
+      "elementId": "data-ts-figure-ts-killzone-clock",
+      "route": "/learn/ict-liquidity-turtle-soup-rejection-blocks/",
+      "type": "svg",
+      "selector": "figure[data-ts-figure=\"ts-killzone-clock\"]",
+      "domHash": "9f1bc5d840dd9b6b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a 24-Hour New York Session Killzone & ETH/RTH Map diagram with four distinct trading session boxes indicating specific timeframes.",
+        "keyElements": [
+          "Asian ETH (20:00-00:00)",
+          "London (02:00-05:00)",
+          "NY AM RTH (08:30-11:00)",
+          "NY PM (13:30-16:00)"
+        ],
+        "commonMistakes": [
+          "Failing to label ETH overnight highs separately from RTH cash-session highs"
+        ],
+        "verifiedAt": "2026-12-25T08:25:38.569Z"
+      }
+    },
+    {
+      "elementId": "data-ts-figure-ts-lrlr-gauntlet",
+      "route": "/learn/ict-liquidity-turtle-soup-rejection-blocks/",
+      "type": "svg",
+      "selector": "figure[data-ts-figure=\"ts-lrlr-gauntlet\"]",
+      "domHash": "d577dea45b582fc8",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a comparison between an LRLR return path showing an unobstructed delivery straight to the opposing DOL and an HRLR / Gauntlet boundary requiring verification of the down-leg SIBI and body-gap before entering the Gauntlet.",
+        "keyElements": [
+          "LRLR return path (clean) showing an unobstructed delivery straight to opposing DOL",
+          "HRLR / Gauntlet boundary directing the verification of down-leg SIBI and body-gap before Gauntlet"
+        ],
+        "commonMistakes": [
+          "Failing to inspect the return path before targeting an opposing pool after a Turtle Soup sweep",
+          "Labelling any random FVG overlap instead of verifying the down-leg into the lower low and its SIBI/body-gap boundary"
+        ],
+        "verifiedAt": "2026-12-25T08:25:42.903Z"
+      }
+    },
+    {
+      "elementId": "data-ts-figure-ts-blueprints",
+      "route": "/learn/ict-liquidity-turtle-soup-rejection-blocks/",
+      "type": "svg",
+      "selector": "figure[data-ts-figure=\"ts-blueprints\"]",
+      "domHash": "094a2bbbc5169ec4",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows worked blueprints comparing Bearish PDH Turtle Soup and Bullish PDL Turtle Soup setups, illustrating how price interacts with reference levels through wicks and rejections.",
+        "keyElements": [
+          "Bearish PDH Turtle Soup blueprint showing a sweep above the reference line followed by a bearish candle return",
+          "Bullish PDL Turtle Soup blueprint showing a sweep below the reference line with a market structure shift upward",
+          "Dashed reference levels representing previous session highs or lows"
+        ],
+        "commonMistakes": [
+          "Front-running a level before the sweep occurs",
+          "Fading a breakout when candle bodies sustain acceptance beyond the reference line",
+          "Forcing a trade when price fails to return to the designated entry zone"
+        ],
+        "verifiedAt": "2026-12-25T08:25:47.408Z"
+      }
+    },
+    {
+      "elementId": "data-ts-figure-ts-mistakes-comic",
+      "route": "/learn/ict-liquidity-turtle-soup-rejection-blocks/",
+      "type": "svg",
+      "selector": "figure[data-ts-figure=\"ts-mistakes-comic\"]",
+      "domHash": "7fb67798bbc70b21",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image displays a comic-style educational diagram illustrating three common Turtle Soup traps and when not to trade.",
+        "keyElements": [
+          "1. Front-Running 110",
+          "2. Fighting Acceptance",
+          "3. Chasing Missed Return",
+          "WHEN NOT TO TRADE banner"
+        ],
+        "commonMistakes": [
+          "Shorting before the sweep occurs",
+          "Fading when bodies close above 110",
+          "Forcing late entry after 106 hits",
+          "Fading a breakout when full candle bodies close and hold beyond the reference level"
+        ],
+        "verifiedAt": "2026-12-25T08:25:51.802Z"
+      }
+    },
+    {
+      "elementId": "data-ts-figure-ts-checklist-meter",
+      "route": "/learn/ict-liquidity-turtle-soup-rejection-blocks/",
+      "type": "svg",
+      "selector": "figure[data-ts-figure=\"ts-checklist-meter\"]",
+      "domHash": "4827cea65895941d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Visual Gate Readiness Meter set at 0/6 (0%), featuring a progress bar component used in the pre-execution 6-gate Turtle Soup checklist on the educational page.",
+        "keyElements": [
+          "Visual Gate Readiness Meter heading",
+          "Progress ratio text showing 0/6 (0%)",
+          "Horizontal readiness progress bar with a teal fill indicator at the start"
+        ],
+        "commonMistakes": [
+          "Failing to confirm all pre-execution structural, session-label, rejection-proof, and invalidation gates",
+          "Proceeding with a trade before all checklist items are verified"
+        ],
+        "verifiedAt": "2026-12-25T08:25:55.180Z"
+      }
+    }
+  ]
+}

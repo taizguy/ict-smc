@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-75-ict-charter-model-2-weekly-range-expansion",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/ict-charter-model-2-weekly-range-expansion/",
+  "title": "Weekly Range: Expansion and Reversal Studies",
+  "contentHash": "5cd4d780921d64d071b05d3fdf729a1bf1337214781b6b5df2a94a0a05c4601c",
+  "learnedAt": "2026-12-25T07:49:44.848Z",
+  "rawTextLength": 9707,
+  "headings": [
+    "Weekly Range: Expansion and Reversal Studies",
+    "29.1 Model 2 Trade Plan & Weekly Horizon",
+    "29.2 The Tuesday High or Low of the Week Formation",
+    "29.3 Date-Aware Multi-Session Study",
+    "29.4 Amplified Lecture: Thursday Liquidation & Target Matrix",
+    "Frequently Asked Questions",
+    "Does Tuesday always form the High or Low of the Week?+",
+    "Why must every multi-session weekly study state its timezone?+",
+    "Does a Thursday or Friday label guarantee a weekly target will be reached?+",
+    "How should time-based weekly exits be tested?+",
+    "What should you do with unfilled weekly limit orders on Friday?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "weekly-range-expansion-and-reversal-studies",
+      "term": "Weekly Range: Expansion and Reversal Studies",
+      "summary": "Weekly range expansion and reversal studies map how institutional order flow distributes from Monday through Friday around pre-declared higher-timeframe reference levels.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-charter-model-2-weekly-range-expansion/",
+          "heading": "Weekly Range: Expansion and Reversal Studies",
+          "quote": "Weekly range expansion and reversal studies map how institutional order flow distributes from Monday through Friday around pre-declared higher-timeframe reference levels.",
+          "capturedAt": "2026-12-25T07:49:44.848Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-wre-figure-2x2-matrix",
+      "route": "/learn/ict-charter-model-2-weekly-range-expansion/",
+      "type": "svg",
+      "selector": "figure[data-wre-figure=\"2x2-matrix\"]",
+      "domHash": "5b6014d1546bb4ee",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-wre-figure-2x2-matrix on \"Weekly Range: Expansion and Reversal Studies\".",
+        "keyElements": [
+          "FIG. 01 · 2×2 WEEKLY RANGE EXPANSION & REVERSAL MATRIX",
+          "01 · CLASSIC EXPANSION",
+          "Mon range → Tue sweep → Thu target",
+          "02 · MIDWEEK REVERSAL",
+          "Mon–Wed run → Wed/Thu MSS turn",
+          "03 · CONSOLIDATION",
+          "Inside days → Wait for breakout",
+          "04 · SEEK & DESTROY"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:16:00.719Z"
+      }
+    },
+    {
+      "elementId": "data-wre-figure-overnight-risk",
+      "route": "/learn/ict-charter-model-2-weekly-range-expansion/",
+      "type": "svg",
+      "selector": "figure[data-wre-figure=\"overnight-risk\"]",
+      "domHash": "d015cbd7af3fd3f1",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-wre-figure-overnight-risk on \"Weekly Range: Expansion and Reversal Studies\".",
+        "keyElements": [
+          "FIG. 07 · OVERNIGHT EXPOSURE & WIDE TARGET REALITY",
+          "Wide weekly objectives (50–100+ pips) carry multi-session overnight gap and swap risk.",
+          "A stop-loss order cannot guarantee a fill at the exact stop price across an illiquid gap.",
+          "SIZE FOR GAP RISK: Never size a weekly hold as tightly as a 15-minute intraday scalp."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:17:34.554Z"
+      }
+    },
+    {
+      "elementId": "learn-ict-charter-model-2-weekly-range-expansion-vis-3",
+      "route": "/learn/ict-charter-model-2-weekly-range-expansion/",
+      "type": "interactive",
+      "selector": "svg.wre-svg-stage",
+      "caption": "Classic Tuesday Expansion",
+      "domHash": "fdb26da63b79f781",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Classic Tuesday Expansion on \"Weekly Range: Expansion and Reversal Studies\". Includes interactive step/playback controls.",
+        "keyElements": [
+          "TUESDAY LOW OF WEEK → THURSDAY EXPANSION",
+          "NEEDS FIRST: MONDAY CONSOLIDATION + TUESDAY SWEEP INTO HTF DISCOUNT",
+          "Mon–Fri Blueprint",
+          "MON",
+          "TUE",
+          "NEEDS FIRST: Tue sweep + MSS",
+          "Log timestamp & invalidation.",
+          "THEN: Expand Wed–Thu to DOL"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T17:19:09.587Z"
+      }
+    },
+    {
+      "elementId": "data-wre-figure-tuesday-scenario",
+      "route": "/learn/ict-charter-model-2-weekly-range-expansion/",
+      "type": "svg",
+      "selector": "figure[data-wre-figure=\"tuesday-scenario\"]",
+      "domHash": "c05abe1f5870d1ba",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-wre-figure-tuesday-scenario on \"Weekly Range: Expansion and Reversal Studies\".",
+        "keyElements": [
+          "FIG. 03 · TUESDAY SCENARIO VS. CONFIRMED WEEKLY EXTREME",
+          "OBSERVABLE ON TUESDAY",
+          "Sweep of Monday low + LTF MSS.",
+          "Remains a scenario until week ends.",
+          "CONTRADICTION RULE",
+          "Close below Tuesday pivot cancels",
+          "bullish expansion—do not relabel."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:20:45.090Z"
+      }
+    },
+    {
+      "elementId": "data-wre-figure-timezone-bridge",
+      "route": "/learn/ict-charter-model-2-weekly-range-expansion/",
+      "type": "svg",
+      "selector": "figure[data-wre-figure=\"timezone-bridge\"]",
+      "domHash": "350225f20db61ffa",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-wre-figure-timezone-bridge on \"Weekly Range: Expansion and Reversal Studies\".",
+        "keyElements": [
+          "FIG. 04 · DATE-AWARE MULTI-SESSION TIMEZONE DISCIPLINE",
+          "LONDON LOCAL CLOCK",
+          "09:00 BST ≠ 09:00 NY ET",
+          "DST shifts vary by region",
+          "AMERICA/NEW_YORK (ET)",
+          "Standard reference for all sessions",
+          "Freeze anchor before outcome"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:22:19.675Z"
+      }
+    },
+    {
+      "elementId": "data-wre-figure-cutoff-audit",
+      "route": "/learn/ict-charter-model-2-weekly-range-expansion/",
+      "type": "svg",
+      "selector": "figure[data-wre-figure=\"cutoff-audit\"]",
+      "domHash": "071af7987fdce01c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-wre-figure-cutoff-audit on \"Weekly Range: Expansion and Reversal Studies\".",
+        "keyElements": [
+          "FIG. 06 · THURSDAY / FRIDAY CUTOFF & COST AUDIT",
+          "1. Closed Targets 2. Stopped Positions 3. Unfilled Orders 4. Open at Cutoff",
+          "Apply the exact same time-based exit cutoff to losing and flat setups as to winners.",
+          "Deduct overnight swap/rollover, commissions, and gap slippage before net R."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T17:23:54.303Z"
+      }
+    }
+  ]
+}

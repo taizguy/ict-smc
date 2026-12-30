@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-intraday-macros-vs-killzones",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/intraday-macros-vs-killzones/",
+  "title": "Intraday Time Macros vs. Session Killzones",
+  "contentHash": "be1929fdfae88cdf060a66eb400ce1848e6b06d74cb278f0b6c58f4eb694ee04",
+  "learnedAt": "2026-12-25T08:02:22.221Z",
+  "rawTextLength": 4632,
+  "headings": [
+    "Intraday Time Macros vs. Session Killzones",
+    "Key Operational Distinction",
+    "Scrub NY-ET Session Clock & Forming AMD Candle",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "intraday-time-macros",
+      "term": "Intraday Time Macros",
+      "summary": "Intraday Time Macros are 20-minute micro-windows used to pinpoint micro-timing for repricing and entries.",
+      "rules": [
+        "Macro window closes with no displacement."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/intraday-macros-vs-killzones/",
+          "quote": "20-minute micro-windows (e.g. xx:50-xx:10 ET).",
+          "capturedAt": "2026-12-25T08:02:22.221Z"
+        }
+      ]
+    },
+    {
+      "id": "session-killzones",
+      "term": "Session Killzones",
+      "summary": "Session Killzones are multi-hour session windows that frame the broader move and session liquidity.",
+      "rules": [
+        "Killzone ends without reaching setup criteria."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/intraday-macros-vs-killzones/",
+          "quote": "Multi-hour session windows (London, NY AM, NY PM).",
+          "capturedAt": "2026-12-25T08:02:22.221Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/intraday-macros-vs-killzones/",
+      "type": "interactive",
+      "selector": "#microstructure-lab",
+      "caption": "Scrub NY-ET Session Clock & Forming AMD Candle",
+      "domHash": "9d42f1dd23234848",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Scrub NY-ET Session Clock & Forming AMD Candle on \"Intraday Time Macros vs. Session Killzones\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "keyElements": [
+          "ASIA",
+          "LONDON",
+          "NY AM",
+          "NY PM",
+          "DAILY AMD",
+          "PO3",
+          "00:00",
+          "05:00"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T23:49:37.087Z"
+      }
+    }
+  ]
+}

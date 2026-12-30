@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-liquidity-inducement-vs-external-liquidity",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/liquidity/inducement-vs-external-liquidity/",
+  "title": "Inducement & external liquidity",
+  "contentHash": "5eaa71ab298ad6d7803feea9d7c110b7cb583a21762f93c533109f276c0f6fde",
+  "learnedAt": "2026-12-25T08:04:39.881Z",
+  "rawTextLength": 5680,
+  "headings": [
+    "Inducement & external liquidity",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "inducement-external-liquidity",
+      "term": "Inducement & external liquidity",
+      "summary": "Inducement is an ICT/SMC interpretation of an intermediate reference before a larger price objective. A visible swing does not establish that anyone deliberately induced orders.",
+      "rules": [
+        "Freeze internal inducement (IDM) and external range (ERL) boundaries beforehand; sweeping IDM does not guarantee price reaches ERL."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/liquidity/inducement-vs-external-liquidity/",
+          "heading": "Inducement & external liquidity",
+          "quote": "Inducement is an ICT/SMC interpretation of an intermediate reference before a larger price objective. A visible swing does not establish that anyone deliberately induced orders.",
+          "capturedAt": "2026-12-25T08:04:39.881Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-liquidity-inducement-vs-external-liquidity-vis-1",
+      "route": "/tools/glossary/liquidity/inducement-vs-external-liquidity/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: range 90–110 contains an internal high at 103. Crossing 103 does not mean the external high at 110 must be reached.",
+      "domHash": "065d97c63f830631",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: range 90–110 contains an internal high at 103. Crossing 103 does not mean the external high at 110 must be reached. on \"Inducement & external liquidity\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: range 90–110 contains an internal high at 103. Crossing 103 does not mean the external high at 110 must be reached",
+        "keyElements": [
+          "ERL High (External Liquidity)",
+          "ERL Low / Invalidation",
+          "Internal IDM",
+          "IDM Swept",
+          "Move toward ERL"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:38:35.190Z"
+      }
+    }
+  ]
+}

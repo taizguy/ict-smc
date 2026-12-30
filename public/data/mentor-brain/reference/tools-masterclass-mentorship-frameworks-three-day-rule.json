@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-mentorship-frameworks-three-day-rule",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/mentorship-frameworks/three-day-rule/",
+  "title": "ICT 3-day rule: daily references, wicks and octants",
+  "contentHash": "5eeb742fc66f4d7513235e6e03432e1f05dd5198705f3c84484ae9d49c85d38b",
+  "learnedAt": "2026-12-25T07:58:31.391Z",
+  "rawTextLength": 3986,
+  "headings": [
+    "ICT 3-day rule: daily references, wicks and octants",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Day -2 Wick Grade",
+    "Day -1 Octants",
+    "Find Node Confluence",
+    "Anticipate LOD/HOD",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Does the three-day study window mean older price levels stop mattering?",
+    "What does The ICT 3-Day Rule Masterclass study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "ict-3-day-rule",
+      "term": "ICT 3-Day Rule",
+      "summary": "Michael J. Huddleston teaches that you do not need 6 months of historical data for intraday index trading. Your entire relevant universe of liquidity and inefficiencies can be summed up in the last 3 days: Day -2 (Wick Grade Reference), Day -1 (Previous Daily Range Octants), and Day 0 (Today's projected High or Low of Day).",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/mentorship-frameworks/three-day-rule/",
+          "heading": "The core idea",
+          "quote": "Your entire relevant universe of liquidity and inefficiencies can be summed up in the last 3 days: Day -2 (Wick Grade Reference), Day -1 (Previous Daily Range Octants), and Day 0 (Today's projected High or Low of Day).",
+          "capturedAt": "2026-12-25T07:58:31.391Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-mentorship-frameworks-three-day-rule-vis-1",
+      "route": "/tools/masterclass/mentorship-frameworks/three-day-rule/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "Three adjoining day panels contain distinct highs and lows inside a rolling review bracket. Illustrative reference geometry, not a historical chart or trade signal.",
+      "domHash": "a8309b33ea7c82c5",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Three adjoining day panels contain distinct highs and lows inside a rolling review bracket. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT 3-day rule: daily references, wicks and octants\". Three adjoining day panels contain distinct highs and lows inside a rolling review bracket. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Day −2",
+          "Day −1",
+          "Today",
+          "Rolling review window"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:34:05.516Z"
+      }
+    }
+  ]
+}

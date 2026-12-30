@@ -6,7 +6,7 @@
   "route": "/tools/compare/",
   "title": "ICT & Smart Money Concept Comparison Matrix",
   "contentHash": "374eafc259ff0ec65d5666b0a63ab4268d9fdf83b72472d1366c151eef3010c4",
-  "learnedAt": "2026-12-24T12:57:30.893Z",
+  "learnedAt": "2026-12-25T07:59:35.770Z",
   "rawTextLength": 5185,
   "headings": [
     "ICT & Smart Money Concept Comparison Matrix",
@@ -21,17 +21,32 @@
   ],
   "concepts": [
     {
-      "id": "ref-tools-compare-ict-smart-money-concept-comparison-matrix",
-      "term": "ICT & Smart Money Concept Comparison Matrix",
-      "summary": "Practice Lab · Microstructure Reference · 40 ICT Pairings\n\nICT & Smart Money Concept Comparison Matrix\n\nPinpoint the exact structural line between setups that look alike on the surface-body close vs. wick, sweep vs.",
+      "id": "fvg",
+      "term": "Fair Value Gap (FVG)",
+      "summary": "An FVG is an active imbalance respecting the original directional thesis, serving to support continuation in the direction of initial displacement.",
       "rules": [],
       "prerequisites": [],
       "citations": [
         {
           "url": "/tools/compare/",
-          "heading": "ICT & Smart Money Concept Comparison Matrix",
-          "quote": "Practice Lab · Microstructure Reference · 40 ICT Pairings\n\nICT & Smart Money Concept Comparison Matrix\n\nPinpoint the exact structural line between setups that look alike on the surface-body close vs. wick, sweep vs.",
-          "capturedAt": "2026-12-24T12:57:30.893Z"
+          "heading": "Fair Value Gap (FVG) vs. Inverse Fair Value Gap (IFVG)",
+          "quote": "An FVG is an active imbalance respecting the original directional thesis; an IFVG is a failed imbalance providing evidence that the directional thesis has reversed.",
+          "capturedAt": "2026-12-25T07:59:35.770Z"
+        }
+      ]
+    },
+    {
+      "id": "ifvg",
+      "term": "Inverse Fair Value Gap (IFVG)",
+      "summary": "An IFVG is a previously violated FVG whose support and resistance role has inverted, providing evidence that the directional thesis has reversed and offering retest entry in the opposite direction.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/",
+          "heading": "Structural Specification Matrix",
+          "quote": "Previously violated FVG whose support/resistance role has inverted.",
+          "capturedAt": "2026-12-25T07:59:35.770Z"
         }
       ]
     }
@@ -44,7 +59,23 @@
       "selector": "#microstructure-lab",
       "caption": "Test the Body-Close Threshold Live",
       "domHash": "23ebd95a592a0daf",
-      "hasStepControls": false
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Test the Body-Close Threshold Live on \"ICT & Smart Money Concept Comparison Matrix\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "IMBALANCE ZONE (FVG)",
+          "50% CE",
+          "C1",
+          "C2",
+          "C3",
+          "C4 (DRAG)",
+          "EXPANSION →"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T22:52:09.587Z"
+      }
     }
   ]
 }

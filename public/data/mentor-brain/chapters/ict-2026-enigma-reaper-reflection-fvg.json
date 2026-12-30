@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-72-ict-2026-enigma-reaper-reflection-fvg",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/ict-2026-enigma-reaper-reflection-fvg/",
+  "title": "Enigma, Reaper and Reflection FVG Studies",
+  "contentHash": "429a39dd76357ab373fcc4d7d6dcfd1aad106925cb9f6ff413f97a2c970a4471",
+  "learnedAt": "2026-12-25T07:49:04.332Z",
+  "rawTextLength": 14585,
+  "headings": [
+    "Enigma, Reaper and Reflection FVG Studies",
+    "How do the advanced ICT FVG variants differ?",
+    "How to study ICT advanced FVG variants step by step",
+    "ICT advanced FVG variants: a worked example",
+    "When the ICT advanced FVG variants interpretation fails",
+    "What the advanced names do not establish",
+    "Start with ordinary FVG geometry before a variant name",
+    "Reflection: chronological first versus contextual significance",
+    "Compare body-price separation with wick separation",
+    "Frequently Asked Questions",
+    "What is an Enigma FVG study?+",
+    "What is a Reflection FVG example?+",
+    "Is every failed IFVG a Reaper?+",
+    "Is a volume imbalance the same as an FVG?+",
+    "Does Hangman mean a doji candle?+",
+    "Why must you freeze the anchor before measuring an Enigma projection?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "enigma-fvg",
+      "term": "Enigma FVG",
+      "summary": "Enigma studies early-cycle displacement anchors and measured range multiples, comparing wick versus body-adjusted endpoints.",
+      "rules": [
+        "Freeze the anchor rule (wick-to-wick or body-open-to-body-close) before price reaches the objective."
+      ],
+      "prerequisites": [
+        "Ordinary 3-candle FVG geometry",
+        "Higher-timeframe context"
+      ],
+      "citations": [
+        {
+          "url": "/learn/ict-2026-enigma-reaper-reflection-fvg/",
+          "heading": "Enigma, Reaper and Reflection FVG Studies",
+          "quote": "Enigma measures projections from a declared displacement anchor (comparing wick vs. body-price boundaries)",
+          "capturedAt": "2026-12-25T07:49:04.332Z"
+        }
+      ]
+    },
+    {
+      "id": "reaper-fvg",
+      "term": "Reaper FVG",
+      "summary": "Reaper is an Inversion FVG nested inside a Breaker stop-hunt trap during a liquidity sweep.",
+      "rules": [
+        "A Reaper FVG is not just any failed inversion; it requires the surrounding breaker and nested reference structure."
+      ],
+      "prerequisites": [
+        "Inversion FVG",
+        "Breaker structure"
+      ],
+      "citations": [
+        {
+          "url": "/learn/ict-2026-enigma-reaper-reflection-fvg/",
+          "heading": "Enigma, Reaper and Reflection FVG Studies",
+          "quote": "Reaper is an Inversion FVG nested inside a Breaker stop-hunt trap",
+          "capturedAt": "2026-12-25T07:49:04.332Z"
+        }
+      ]
+    },
+    {
+      "id": "reflection-fvg",
+      "term": "Reflection FVG",
+      "summary": "Reflection tracks chronological presentation versus the first opposite-direction imbalance and the gap that carries displacement.",
+      "rules": [
+        "Distinguish the first presented FVG from the first one with displacement and the first opposite-direction imbalance."
+      ],
+      "prerequisites": [
+        "Basic 3-candle FVG recognition"
+      ],
+      "citations": [
+        {
+          "url": "/learn/ict-2026-enigma-reaper-reflection-fvg/",
+          "heading": "Enigma, Reaper and Reflection FVG Studies",
+          "quote": "Reflection tracks chronological presentation versus the first opposite-direction imbalance.",
+          "capturedAt": "2026-12-25T07:49:04.332Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-err-figure-geometry-gate",
+      "route": "/learn/ict-2026-enigma-reaper-reflection-fvg/",
+      "type": "svg",
+      "selector": "figure[data-err-figure=\"geometry-gate\"]",
+      "domHash": "c5135afe5a638314",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-err-figure-geometry-gate on \"Enigma, Reaper and Reflection FVG Studies\".",
+        "keyElements": [
+          "FIG. 01 · ORDINARY 3-CANDLE FVG VS. VOLUME IMBALANCE",
+          "Outer-wick separation defines an FVG; close-to-open body gap defines a Volume Imbalance.",
+          "VALID 3-CANDLE FVG (104–108)",
+          "CE 106",
+          "VOLUME IMBALANCE (WICK OVERLAP)",
+          "0.25 gap",
+          "Rule: Candle 1 High (104) < Candle 3 Low (108) = FVG. Overlapping wicks = no 3-candle FVG."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T16:47:19.497Z"
+      }
+    },
+    {
+      "elementId": "data-err-figure-variant-matrix",
+      "route": "/learn/ict-2026-enigma-reaper-reflection-fvg/",
+      "type": "svg",
+      "selector": "figure[data-err-figure=\"variant-matrix\"]",
+      "domHash": "eb9ef58cd22d4685",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-err-figure-variant-matrix on \"Enigma, Reaper and Reflection FVG Studies\".",
+        "keyElements": [
+          "FIG. 02 · THREE DISTINCT VARIANT QUESTIONS",
+          "Never merge separate source examples into one invented checklist.",
+          "01 / 03",
+          "ENIGMA FVG",
+          "Measures anchor-to-target",
+          "wick vs. body separation.",
+          "02 / 03",
+          "REAPER IFVG"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T16:48:54.456Z"
+      }
+    },
+    {
+      "elementId": "learn-ict-2026-enigma-reaper-reflection-fvg-vis-3",
+      "route": "/learn/ict-2026-enigma-reaper-reflection-fvg/",
+      "type": "interactive",
+      "selector": "svg.err-svg-stage",
+      "caption": "Enigma Anchor Projection",
+      "domHash": "cd672a7866c03013",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Enigma Anchor Projection on \"Enigma, Reaper and Reflection FVG Studies\". Includes interactive step/playback controls.",
+        "keyElements": [
+          "SAME IMPULSE · TWO ANCHORS",
+          "FREEZE WICK (108.00) OR BODY (107.75) BEFORE TARGET",
+          "Wick vs. Body Anchor",
+          "Bullish FVG 104–108",
+          "50% CE = 106.00",
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T16:50:30.036Z"
+      }
+    },
+    {
+      "elementId": "data-err-figure-reaper-trap",
+      "route": "/learn/ict-2026-enigma-reaper-reflection-fvg/",
+      "type": "svg",
+      "selector": "figure[data-err-figure=\"reaper-trap\"]",
+      "domHash": "0c453722379808d2",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-err-figure-reaper-trap on \"Enigma, Reaper and Reflection FVG Studies\".",
+        "keyElements": [
+          "FIG. 04 · REAPER IFVG NESTED INSIDE A BREAKER SWEEP",
+          "A standalone failed inversion is not a Reaper; context requires the Breaker sweep leg.",
+          "UNQUALIFIED LABEL",
+          "Random IFVG fails in mid-range chop.",
+          "No Breaker leg, no nested liquidity sweep.",
+          "QUALIFIED REAPER CONTEXT",
+          "IFVG sits inside a Breaker stop-hunt.",
+          "Wait for displacement before countering."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T16:52:05.082Z"
+      }
+    },
+    {
+      "elementId": "data-err-figure-hierarchy-stars",
+      "route": "/learn/ict-2026-enigma-reaper-reflection-fvg/",
+      "type": "svg",
+      "selector": "figure[data-err-figure=\"hierarchy-stars\"]",
+      "domHash": "cda700815872d97b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-err-figure-hierarchy-stars on \"Enigma, Reaper and Reflection FVG Studies\".",
+        "keyElements": [
+          "FIG. 05 · REVERSAL & HOLDING HIERARCHY (BPR > iFVG > FVG)",
+          "Overlapping opposing imbalances carry stronger structural weight than a single gap.",
+          "★★★",
+          "Balanced Price Range (BPR)",
+          "Overlapping bullish + bearish FVGs",
+          "★★☆",
+          "Inverse FVG (iFVG)",
+          "Breached FVG with body-close polarity flip"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T16:53:40.060Z"
+      }
+    },
+    {
+      "elementId": "data-err-figure-reflection-timeline",
+      "route": "/learn/ict-2026-enigma-reaper-reflection-fvg/",
+      "type": "svg",
+      "selector": "figure[data-err-figure=\"reflection-timeline\"]",
+      "domHash": "218773f1f05ad0ec",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-err-figure-reflection-timeline on \"Enigma, Reaper and Reflection FVG Studies\".",
+        "keyElements": [
+          "FIG. 06 · REFLECTION TIMELINE: KEEP ALL THREE IDENTITIES",
+          "09:32",
+          "1st Presented Gap",
+          "Chronological open",
+          "09:41",
+          "Displacement Gap",
+          "Breaks swing level",
+          "09:54"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T16:55:15.084Z"
+      }
+    }
+  ]
+}

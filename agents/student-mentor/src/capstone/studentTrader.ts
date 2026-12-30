@@ -1,4 +1,8 @@
 import crypto from 'node:crypto';
+import {
+  GEMINI_MODEL,
+  geminiFetchWithRetry,
+} from '../config.ts';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { normalizeForCitationMatch, verifyCitation } from '../citationVerifier.ts';
@@ -387,6 +391,11 @@ interface GeminiTradeDecision {
   citation?: { url?: string; quote?: string };
 }
 
+const geminiSetupDecisionCache = new Map<
+  string,
+  { approved: boolean; citation: { url: string; quote: string }; reason?: string }
+>();
+
 async function confirmSetupWithGemini(params: {
   cursor: BlindSessionCursor;
   setup: CandidateSetup;
@@ -395,13 +404,35 @@ async function confirmSetupWithGemini(params: {
   corpus?: CorpusStore;
   findings: AuditFinding[];
 }): Promise<{ approved: boolean; citation: { url: string; quote: string }; reason?: string }> {
-  const { cursor, setup, state, brain, corpus, findings } = params;
+  const { cursor, setup, brain, corpus, findings } = params;
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error('GEMINI_API_KEY is required when running capstone in --mode=gemini.');
   }
 
+  const barTime = cursor.getCurrentBar().time;
+  const cacheKey = `${brain.brainHash}|${barTime}|${setup.playbook}|${setup.direction}`;
+  const cached = geminiSetupDecisionCache.get(cacheKey);
+  if (cached) {
+    return cached;
+  }
+
   const blindSnapshot = cursor.toBlindPromptSnapshot(20);
+  const nyTimeEt = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+    timeZoneName: 'short',
+  }).format(new Date(barTime * 1000));
+  const sessionWindowMap: Record<string, string> = {
+    London: 'London Killzone',
+    'NY AM': 'NY AM Killzone',
+    'Silver Bullet': 'NY AM Silver Bullet',
+    PM: 'NY PM Session',
+    Outside: 'Outside Killzone',
+  };
+  const sessionWindow = sessionWindowMap[cursor.getCurrentKillzone()] ?? cursor.getCurrentKillzone();
   const topShards = brain.shards.slice(0, 4).map((s) => ({
     url: s.route,
     title: s.title,
@@ -412,24 +443,23 @@ async function confirmSetupWithGemini(params: {
     'You are a disciplined prop-firm student trader following LearnSMC rules strictly.',
     'Evaluate this BLIND intraday snapshot (no calendar dates or future bars) and return JSON:',
     '{"decision":"TAKE"|"SKIP","playbook":"string","reasoning":"string","citation":{"url":"string","quote":"exact verbatim quote from provided shards"}}',
-    `Prop Rulebook: ${state.rulebook.firm}, remaining DD $${state.remainingDrawdownUsd}, daily PnL $${state.dailyRealizedPnlUsd}/${-state.rulebook.maxDailyLossUsd}.`,
+    `New York Time (ET): ${nyTimeEt}`,
+    `Session Window: ${sessionWindow}`,
     `Candidate Setup: ${setup.direction} ${setup.playbook} entry=${setup.entryPrice} stop=${setup.stopPrice} target=${setup.targetPrice}.`,
     `Blind Market Snapshot: ${JSON.stringify(blindSnapshot)}`,
     `Available LearnSMC Brain Citations: ${JSON.stringify(topShards)}`,
   ].join('\n');
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
+  const res = await geminiFetchWithRetry(
+    {
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
       generationConfig: {
         temperature: 0.1,
         responseMimeType: 'application/json',
       },
-    }),
-  });
+    },
+    { apiKey, model: GEMINI_MODEL },
+  );
 
   if (!res.ok) {
     return {
@@ -447,19 +477,23 @@ async function confirmSetupWithGemini(params: {
   try {
     parsed = JSON.parse(text) as GeminiTradeDecision;
   } catch {
-    return {
+    const invalidRes = {
       approved: false,
       citation: setup.citation,
       reason: 'Invalid Gemini JSON response',
     };
+    geminiSetupDecisionCache.set(cacheKey, invalidRes);
+    return invalidRes;
   }
 
   if (parsed.decision !== 'TAKE') {
-    return {
+    const skipRes = {
       approved: false,
       citation: setup.citation,
       reason: parsed.reasoning || 'Gemini chose SKIP',
     };
+    geminiSetupDecisionCache.set(cacheKey, skipRes);
+    return skipRes;
   }
 
   const url = normalizeRoutePath(parsed.citation?.url ?? '');
@@ -473,11 +507,13 @@ async function confirmSetupWithGemini(params: {
       findings,
     );
     if (!check.valid) {
-      return {
+      const rejRes = {
         approved: false,
         citation: { url, quote },
         reason: `Citation failed corpus verification (${check.reason})`,
       };
+      geminiSetupDecisionCache.set(cacheKey, rejRes);
+      return rejRes;
     }
   } else {
     const normCorpus = brain.normalizedTextByRoute.get(url);
@@ -492,15 +528,19 @@ async function confirmSetupWithGemini(params: {
         details: { url, quote },
         timestamp: new Date().toISOString(),
       });
-      return {
+      const rejRes = {
         approved: false,
         citation: { url, quote },
         reason: 'Citation failed frozen mentor-brain verification',
       };
+      geminiSetupDecisionCache.set(cacheKey, rejRes);
+      return rejRes;
     }
   }
 
-  return { approved: true, citation: { url, quote } };
+  const approvedRes = { approved: true, citation: { url, quote } };
+  geminiSetupDecisionCache.set(cacheKey, approvedRes);
+  return approvedRes;
 }
 
 interface PendingLimitOrder {

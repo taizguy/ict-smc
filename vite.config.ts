@@ -276,12 +276,26 @@ function legacyRedirectsPlugin() {
     next();
   };
 
+  const mentorFallbackMiddleware = (req: any, res: any, next: any) => {
+    if (req.url && /^\/api\/mentor\/?(?:\?|$)/.test(req.url)) {
+      res.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+      });
+      res.end('{"fallback":true,"reason":"static_only"}');
+      return;
+    }
+    next();
+  };
+
   return {
     name: 'learnsmc-legacy-redirects',
     configureServer(server: any) {
+      server.middlewares.stack.unshift({ route: '', handle: mentorFallbackMiddleware });
       server.middlewares.use(middleware);
     },
     configurePreviewServer(server: any) {
+      server.middlewares.stack.unshift({ route: '', handle: mentorFallbackMiddleware });
       server.middlewares.use(middleware);
     }
   };

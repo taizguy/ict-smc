@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-58-market-alchemy-trading-all-time-highs-ath",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/market-alchemy-trading-all-time-highs-ath/",
+  "title": "Market Alchemy: Studying All-Time Highs",
+  "contentHash": "de93dbeb2a122998d3b4c7ededa020cc63a0a649166de13e92a5e8570c7a8454",
+  "learnedAt": "2026-12-25T07:44:39.261Z",
+  "rawTextLength": 18465,
+  "headings": [
+    "Market Alchemy: Studying All-Time Highs",
+    "Key Takeaways",
+    "How to study all-time highs without guessing the top",
+    "Which range does Market Alchemy measure?",
+    "How to draw ICT standard deviation projections in TradingView",
+    "When does an opening-gap projection become relevant?",
+    "Worked NQ example: the −8 overshoot and bearish response",
+    "Where are the exits? Nearer lows versus the deeper objective",
+    "Three outcomes: early touch, reaction or continued expansion",
+    "A real losing example: when expected expansion does not arrive",
+    "Try it yourself: reproduce the drawing before replaying price",
+    "Frequently Asked Questions",
+    "How do you trade at all-time highs without picking the top?+",
+    "Which range is used for ICT Market Alchemy projections?+",
+    "Are ICT standard deviation projections statistical standard deviations?+",
+    "Why is the −8 line 29,780 rather than 29,746.25?+",
+    "Does touching a projection confirm a short or guarantee an exit?+",
+    "What is the Event Horizon midpoint in the Market Alchemy NQ example?+",
+    "Why does the failed morning MNQ long example matter alongside the −8 lunch reversal?+",
+    "Practice & Quiz",
+    "Scope and limitations",
+    "Where judgment is involved",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ict-market-alchemy",
+      "term": "ICT Market Alchemy",
+      "summary": "ICT Market Alchemy examines all-time highs without guessing tops by projecting linear multiples of the RTH opening gap (16:14 prior close as Fib 0 to 09:30 open as Fib 1), filtering encounters inside a stated New York lunch window (11:30-13:30), separating location from an inverse FVG response, and mapping nearer Event Horizon exits against deeper liquidity objectives.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/market-alchemy-trading-all-time-highs-ath/",
+          "heading": "Market Alchemy: Studying All-Time Highs",
+          "quote": "ICT Market Alchemy examines all-time highs without guessing tops by projecting linear multiples of the RTH opening gap (16:14 prior close as Fib 0 to 09:30 open as Fib 1), filtering encounters inside a stated New York lunch window (11:30-13:30), separating location from an inverse FVG response, and mapping nearer Event Horizon exits against deeper liquidity objectives.",
+          "capturedAt": "2026-12-25T07:44:39.261Z"
+        }
+      ]
+    },
+    {
+      "id": "rth-opening-gap",
+      "term": "RTH Opening Gap",
+      "summary": "The RTH opening gap is measured using two session prices rather than the high and low of the first trading hour, specifically the close of the prior day's 16:14 one-minute bar as the upper reference and the current day's 09:30 opening price as the lower reference.",
+      "rules": [],
+      "prerequisites": [
+        "ict-market-alchemy"
+      ],
+      "citations": [
+        {
+          "url": "/learn/market-alchemy-trading-all-time-highs-ath/",
+          "heading": "Which range does Market Alchemy measure?",
+          "quote": "Use the RTH opening gap: two session prices, not the high and low of the first trading hour. In this example the upper reference is the close of the prior day's 16:14 one-minute bar, 29,510.00. The lower reference is the current day's 09:30 opening price, 29,476.25. Both times are New York local time. Their difference is 33.75 points.",
+          "capturedAt": "2026-12-25T07:44:39.261Z"
+        }
+      ]
+    },
+    {
+      "id": "event-horizon",
+      "term": "Event Horizon",
+      "summary": "The Event Horizon is the midpoint calculated between two nearer intraday lows (29,692.25 and 29,664.50), which evaluates to 29,678.375 and acts as a nearer exit reference compared to a deeper liquidity objective.",
+      "rules": [],
+      "prerequisites": [
+        "ict-market-alchemy"
+      ],
+      "citations": [
+        {
+          "url": "/learn/market-alchemy-trading-all-time-highs-ath/",
+          "heading": "Where are the exits? Nearer lows versus the deeper objective",
+          "quote": "The midpoint between the two nearer lows is (29,692.25 + 29,664.50) ÷ 2 = 29,678.375 (rounded on a quarter-tick ladder to 29,678.50). In this terminology, that midpoint acts as an \"event horizon.\"",
+          "capturedAt": "2026-12-25T07:44:39.261Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-ma-figure-hero",
+      "route": "/learn/market-alchemy-trading-all-time-highs-ath/",
+      "type": "svg",
+      "selector": "figure[data-ma-figure=\"hero\"]",
+      "caption": "Both anchors (16:14 close and 09:30 open) use America/New_York 1-minute OHLC bars rather than settlement or the first-hour range.",
+      "domHash": "10642869aae5dbb1",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Both anchors (16:14 close and 09:30 open) use America/New_York 1-minute OHLC bars rather than settlement or the first-hour range. on \"Market Alchemy: Studying All-Time Highs\". Both anchors (16:14 close and 09:30 open) use America/New_York 1-minute OHLC bars rather than settlement or the first-hour range.",
+        "keyElements": [
+          "0.0 (16:14 Close): 29,510.00",
+          "1.0 (09:30 Open): 29,476.25",
+          "Width: 33.75 pts",
+          "0.0 Prior Close: 29,510.00 (Gap CE: 29,493.125)",
+          "-6.5: 29,729.375 (Exceeded before 11:30)",
+          "-7.0: 29,746.25 (Also 29,476.25 + 8×33.75)",
+          "-7.5: 29,763.125 (Active Lunch Zone)",
+          "-8.0: 29,780.00 | High 29,782.00 (+2.00 Overshoot)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:37:07.298Z"
+      }
+    },
+    {
+      "elementId": "data-ma-figure-fib-setup",
+      "route": "/learn/market-alchemy-trading-all-time-highs-ath/",
+      "type": "svg",
+      "selector": "figure[data-ma-figure=\"fib-setup\"]",
+      "caption": "Verify the displayed 0 and 1 price labels in TradingView Coordinates—label positions, not click order, govern the projection math.",
+      "domHash": "4874b07d53615e4f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Verify the displayed 0 and 1 price labels in TradingView Coordinates—label positions, not click order, govern the projection math. on \"Market Alchemy: Studying All-Time Highs\". Verify the displayed 0 and 1 price labels in TradingView Coordinates—label positions, not click order, govern the projection math.",
+        "keyElements": [
+          "Correct Coordinates (Log OFF)",
+          "Fib 0 = 29,510.00 | Fib 1 = 29,476.25",
+          "29,510 - (-8 × 33.75) = 29,780.00",
+          "Matches target -8 line",
+          "Common Off-by-One Trap",
+          "Adding 8 × 33.75 to 09:30 Open",
+          "29,476.25 + 270.00 = 29,746.25",
+          "Silently drops 1 gap (lands on -7)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:38:42.906Z"
+      }
+    },
+    {
+      "elementId": "data-ma-figure-lunch-overshoot",
+      "route": "/learn/market-alchemy-trading-all-time-highs-ath/",
+      "type": "svg",
+      "selector": "figure[data-ma-figure=\"lunch-overshoot\"]",
+      "caption": "Freeze the chart at the -8 encounter before revealing the inverse FVG response—never annotate an entry onto the highest wick retroactively.",
+      "domHash": "a55a7904aa45396c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Freeze the chart at the -8 encounter before revealing the inverse FVG response—never annotate an entry onto the highest wick retroactively. on \"Market Alchemy: Studying All-Time Highs\". Freeze the chart at the -8 encounter before revealing the inverse FVG response—never annotate an entry onto the highest wick retroactively.",
+        "keyElements": [
+          "Before 11:30 NY",
+          "-6.5 & -7.0 exceeded",
+          "Outside lunch window",
+          "Excluded from event",
+          "11:30–12:30 Focus Window",
+          "-8.0 = 29,780.00",
+          "High = 29,782.00 (+2.00)",
+          "Location reached; touch ≠ signal"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:40:17.825Z"
+      }
+    },
+    {
+      "elementId": "data-ma-figure-exits",
+      "route": "/learn/market-alchemy-trading-all-time-highs-ath/",
+      "type": "svg",
+      "selector": "figure[data-ma-figure=\"exits\"]",
+      "caption": "Distinguish nearer partial benchmarks from deep targets that clear by a single tick, and keep failed MNQ runs in the same journal.",
+      "domHash": "9c436b2219b67506",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Distinguish nearer partial benchmarks from deep targets that clear by a single tick, and keep failed MNQ runs in the same journal. on \"Market Alchemy: Studying All-Time Highs\". Distinguish nearer partial benchmarks from deep targets that clear by a single tick, and keep failed MNQ runs in the same journal.",
+        "keyElements": [
+          "Nearer Event Horizon",
+          "29,692.25 & 29,664.50",
+          "Midpoint = 29,678.375",
+          "Chart display: 29,678.50",
+          "Deep Objective Fill Risk",
+          "Target Low: 29,595.50",
+          "13:26 Low: 29,595.25",
+          "1 tick below; contact ≠ fill"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:41:53.087Z"
+      }
+    },
+    {
+      "elementId": "data-ma-figure-scene",
+      "route": "/learn/market-alchemy-trading-all-time-highs-ath/",
+      "type": "interactive",
+      "selector": "figure[data-ma-figure=\"scene\"]",
+      "caption": "Keep the 33.75-point RTH opening gap anchors fixed while stepping through morning exclusion, -8.0 location encounters, and structural response checks.",
+      "domHash": "6a1ef0934f3730b2",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Keep the 33.75-point RTH opening gap anchors fixed while stepping through morning exclusion, -8.0 location encounters, and structural response checks. on \"Market Alchemy: Studying All-Time Highs\". Keep the 33.75-point RTH opening gap anchors fixed while stepping through morning exclusion, -8.0 location encounters, and structural response checks. Includes interactive step/playback controls.",
+        "keyElements": [
+          "11:30–13:30 NY Lunch Window",
+          "-8.0: 29780.00",
+          "-7.0: 29746.25",
+          "Event H.: 29678.38",
+          "Deep Low: 29595.50",
+          "0.0 Close: 29510.00",
+          "09:30",
+          "10:30"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T12:43:30.519Z"
+      }
+    },
+    {
+      "elementId": "data-ma-figure-sequence",
+      "route": "/learn/market-alchemy-trading-all-time-highs-ath/",
+      "type": "interactive",
+      "selector": "figure[data-ma-figure=\"sequence\"]",
+      "caption": "Separate what was known at the -8 encounter from the later outcome in two distinct journal entries.",
+      "domHash": "734ec366b6d8df2a",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Separate what was known at the -8 encounter from the later outcome in two distinct journal entries. on \"Market Alchemy: Studying All-Time Highs\". Separate what was known at the -8 encounter from the later outcome in two distinct journal entries. Includes interactive step/playback controls.",
+        "keyElements": [
+          "INTERACTIVE element (figure[data-ma-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T12:45:06.607Z"
+      }
+    },
+    {
+      "elementId": "data-ma-figure-calculator",
+      "route": "/learn/market-alchemy-trading-all-time-highs-ath/",
+      "type": "svg",
+      "selector": "figure[data-ma-figure=\"calculator\"]",
+      "caption": "Verify how placing zero at the prior close (29,510.00) yields -8 = 29,780.00, while starting eight gaps from the open lands at 29,746.25 (-7).",
+      "domHash": "3b13dae4600cd20d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Verify how placing zero at the prior close (29,510.00) yields -8 = 29,780.00, while starting eight gaps from the open lands at 29,746.25 (-7). on \"Market Alchemy: Studying All-Time Highs\". Verify how placing zero at the prior close (29,510.00) yields -8 = 29,780.00, while starting eight gaps from the open lands at 29,746.25 (-7).",
+        "keyElements": [
+          "SVG element (figure[data-ma-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:46:41.234Z"
+      }
+    },
+    {
+      "elementId": "data-ma-figure-checklist",
+      "route": "/learn/market-alchemy-trading-all-time-highs-ath/",
+      "type": "svg",
+      "selector": "figure[data-ma-figure=\"checklist\"]",
+      "caption": "Reproducibility requires another learner to reproduce the exact same anchors, window boundaries, and judgment calls.",
+      "domHash": "e102b37213e433d0",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Reproducibility requires another learner to reproduce the exact same anchors, window boundaries, and judgment calls. on \"Market Alchemy: Studying All-Time Highs\". Reproducibility requires another learner to reproduce the exact same anchors, window boundaries, and judgment calls.",
+        "keyElements": [
+          "SVG element (figure[data-ma-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T12:48:17.096Z"
+      }
+    }
+  ]
+}

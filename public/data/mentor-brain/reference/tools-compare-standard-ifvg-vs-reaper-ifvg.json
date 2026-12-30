@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-standard-ifvg-vs-reaper-ifvg",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/standard-ifvg-vs-reaper-ifvg/",
+  "title": "Standard IFVG & Reaper: Definition and Source Context",
+  "contentHash": "15d187c5e57a34b9893e012abb93170ff86356ce119065651cbb4c8d9cfa9767",
+  "learnedAt": "2026-12-25T07:59:56.262Z",
+  "rawTextLength": 6272,
+  "headings": [
+    "Standard IFVG & Reaper: Definition and Source Context",
+    "Key Operational Distinction",
+    "Test the Body-Close Threshold Live",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "ref-tools-compare-standard-ifvg-vs-reaper-ifvg-standard-inversio",
+      "term": "Standard Inversion FVG (IFVG)",
+      "summary": "A standard IFVG study focuses on a role change in a selected gap, examining whether a previously defined FVG alters its role after a specified price break.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/standard-ifvg-vs-reaper-ifvg/",
+          "quote": "A standard IFVG study concerns a role change in a selected gap.",
+          "capturedAt": "2026-12-25T07:59:56.262Z"
+        }
+      ]
+    },
+    {
+      "id": "ref-tools-compare-standard-ifvg-vs-reaper-ifvg-reaper-fvg",
+      "term": "Reaper FVG",
+      "summary": "The reviewed Reaper variant combines nested gap references with a breaker context and is distinct from every failed inversion.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/standard-ifvg-vs-reaper-ifvg/",
+          "quote": "The reviewed Reaper variant combines nested gap references with a breaker context; it is not every failed inversion.",
+          "capturedAt": "2026-12-25T07:59:56.262Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/standard-ifvg-vs-reaper-ifvg/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Test the Body-Close Threshold Live",
+      "domHash": "23ebd95a592a0daf",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Test the Body-Close Threshold Live on \"Standard IFVG & Reaper: Definition and Source Context\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "IMBALANCE ZONE (FVG)",
+          "50% CE",
+          "C1",
+          "C2",
+          "C3",
+          "C4 (DRAG)",
+          "EXPANSION →"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:00:17.285Z"
+      }
+    }
+  ]
+}

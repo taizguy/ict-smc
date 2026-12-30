@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-obsidian-vs-bread-and-butter",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/obsidian-vs-bread-and-butter/",
+  "title": "Obsidian Model vs. Bread-and-Butter Setups",
+  "contentHash": "313506e9ffeeb96ae91d880d2195c250cd193f4a66ac715a2218ecdb27f6be24",
+  "learnedAt": "2026-12-25T08:02:03.097Z",
+  "rawTextLength": 4758,
+  "headings": [
+    "Obsidian Model vs. Bread-and-Butter Setups",
+    "Key Operational Distinction",
+    "Test Structural Preconditions Live",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "obsidian-vs-bread-and-butter",
+      "term": "Obsidian Model vs. Bread-and-Butter Setups",
+      "summary": "Bread-and-Butter setups cover foundational daily killzone plays like sweep combined with OB/FVG, whereas the Obsidian Model applies stricter 2026 context and anchor filtering.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/obsidian-vs-bread-and-butter/",
+          "quote": "Bread-and-Butter setups cover foundational daily killzone plays (sweep + OB/FVG); the Obsidian Model applies stricter 2026 context and anchor filtering.",
+          "capturedAt": "2026-12-25T08:02:03.097Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/obsidian-vs-bread-and-butter/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Test Structural Preconditions Live",
+      "domHash": "ddde9d68134756b3",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Test Structural Preconditions Live on \"Obsidian Model vs. Bread-and-Butter Setups\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "PRIOR HIGH (SWEPT)",
+          "BREAKER ZONE",
+          "H1",
+          "OB",
+          "SWEEP",
+          "BREAK",
+          "RETEST"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:42:41.790Z"
+      }
+    }
+  ]
+}

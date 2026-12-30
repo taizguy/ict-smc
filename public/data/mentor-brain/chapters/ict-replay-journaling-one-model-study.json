@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-90-ict-replay-journaling-one-model-study",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/ict-replay-journaling-one-model-study/",
+  "title": "Trade Journaling: Replay and One-Model Review",
+  "contentHash": "fce22f9464d1fc5d5df215a937c74c8a6452a8109701f614e923373a9f35bbde",
+  "learnedAt": "2026-12-25T07:53:54.685Z",
+  "rawTextLength": 13229,
+  "headings": [
+    "Trade Journaling: Replay and One-Model Review",
+    "Key Takeaways",
+    "Turn the framework into a falsifiable study",
+    "Pause, predict privately, then reveal",
+    "Classify fills before calculating performance",
+    "Review costs, variations and source confidence",
+    "A minimum journal record another learner could audit",
+    "Hindsight bias, observation vs. inference, and replay math",
+    "Pre-replay audit gates and common journaling mistakes",
+    "Frequently Asked Questions",
+    "Why should a replay journal focus on one model variant at a time?+",
+    "How does Pause-Predict-Reveal defeat hindsight bias in chart replay?+",
+    "Should qualifying but unfilled limit ideas count as wins in a replay journal?+",
+    "What is the difference between an observed fact and an inference in a trade journal?+",
+    "Why should rule edits receive a new version number instead of overwriting old entries?+",
+    "What belongs in the minimum audit-ready replay journal row?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "replay-trade-journal",
+      "term": "Replay Trade Journal",
+      "summary": "A replay trade journal isolates one instrument, session, and written model, logs your expectation and invalidation screenshot before revealing future candles, classifies unfilled and ambiguous bars separately from completed fills, and deducts consistent execution costs.",
+      "rules": [
+        "Isolate one instrument, session, and written model",
+        "Log expectation and invalidation screenshot before revealing future candles",
+        "Classify unfilled and ambiguous bars separately from completed fills",
+        "Deduct consistent execution costs"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-replay-journaling-one-model-study/",
+          "quote": "A replay trade journal isolates one instrument, session, and written model, logs your expectation and invalidation screenshot before revealing future candles, classifies unfilled and ambiguous bars separately from completed fills, and deducts consistent execution costs.",
+          "capturedAt": "2026-12-25T07:53:54.685Z"
+        }
+      ]
+    },
+    {
+      "id": "pause-predict-reveal-loop",
+      "term": "Pause-Predict-Reveal Replay Loop",
+      "summary": "A loop designed to defeat hindsight bias by freezing charts, logging predictions before screenshots, revealing bars without editing prior notes, and categorizing fills into buckets.",
+      "rules": [
+        "Hide future candles",
+        "Save the chart at the moment the reference becomes available",
+        "Write expectations before revealing the next interval",
+        "Never edit prior notes to match outcomes"
+      ],
+      "prerequisites": [
+        "replay_trade_journal"
+      ],
+      "citations": [
+        {
+          "url": "/learn/ict-replay-journaling-one-model-study/",
+          "quote": "Never rewrite your pre-reveal prediction note after advancing replay bars; preserving wrong expectations is how a journal exposes subtle bias.",
+          "capturedAt": "2026-12-25T07:53:54.685Z"
+        }
+      ]
+    },
+    {
+      "id": "observation-vs-inference",
+      "term": "Observed Fact vs. Inference",
+      "summary": "Observed facts represent direct feed data such as tick prices and timestamps, whereas inferences cover subjective motives or liquidity intents.",
+      "rules": [
+        "Keep raw observations separate from market narratives to maintain objective audits"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/ict-replay-journaling-one-model-study/",
+          "quote": "Tick prices and timestamps on the feed are directly observed facts; motives or liquidity intent are inferences.",
+          "capturedAt": "2026-12-25T07:53:54.685Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-tj-figure-hero",
+      "route": "/learn/ict-replay-journaling-one-model-study/",
+      "type": "svg",
+      "selector": "figure[data-tj-figure=\"hero\"]",
+      "caption": "Locking the prediction screenshot before advancing bars stops hindsight memory from rewriting history.",
+      "domHash": "7c98f5e35da298b1",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Locking the prediction screenshot before advancing bars stops hindsight memory from rewriting history. on \"Trade Journaling: Replay and One-Model Review\". Locking the prediction screenshot before advancing bars stops hindsight memory from rewriting history.",
+        "keyElements": [
+          "1. Freeze Chart",
+          "Hide future candles",
+          "2. Log Prediction",
+          "Save before screenshot",
+          "3. Reveal Bars",
+          "Never edit prior note",
+          "4. Classify Bucket",
+          "Tag fill, miss & costs"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:11:37.724Z"
+      }
+    },
+    {
+      "elementId": "data-tj-figure-buckets",
+      "route": "/learn/ict-replay-journaling-one-model-study/",
+      "type": "svg",
+      "selector": "figure[data-tj-figure=\"buckets\"]",
+      "caption": "Only filled, resolved setups enter net R; unfilled limits never become bonus wins.",
+      "domHash": "f9f6a552e9439875",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Only filled, resolved setups enter net R; unfilled limits never become bonus wins. on \"Trade Journaling: Replay and One-Model Review\". Only filled, resolved setups enter net R; unfilled limits never become bonus wins.",
+        "keyElements": [
+          "Unfilled Ideas (4)",
+          "0.0R (Not Counted)",
+          "Completed Wins (3)",
+          "+6.0R Gross",
+          "Completed Losses (2)",
+          "-2.0R Gross",
+          "Ambiguous Case (1)",
+          "Unresolved / Separate"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:13:13.239Z"
+      }
+    },
+    {
+      "elementId": "data-tj-figure-evidence",
+      "route": "/learn/ict-replay-journaling-one-model-study/",
+      "type": "svg",
+      "selector": "figure[data-tj-figure=\"evidence\"]",
+      "caption": "Separating raw observations from market narratives keeps audits objective across reviewers.",
+      "domHash": "b555aa3c36e87d68",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Separating raw observations from market narratives keeps audits objective across reviewers. on \"Trade Journaling: Replay and One-Model Review\". Separating raw observations from market narratives keeps audits objective across reviewers.",
+        "keyElements": [
+          "Observed Feed Facts",
+          "Trade printed 3 ticks above prior high at 09:42",
+          "Inference & Evidence Type",
+          "Hypothesis (\"liquidity sweep\") + Source/Synthetic/Live tag"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:14:48.252Z"
+      }
+    },
+    {
+      "elementId": "data-tj-figure-schema",
+      "route": "/learn/ict-replay-journaling-one-model-study/",
+      "type": "svg",
+      "selector": "figure[data-tj-figure=\"schema\"]",
+      "caption": "A complete record lets another student verify every decision without asking what the chart looked like.",
+      "domHash": "51ddfb42e15312b6",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "A complete record lets another student verify every decision without asking what the chart looked like. on \"Trade Journaling: Replay and One-Model Review\". A complete record lets another student verify every decision without asking what the chart looked like.",
+        "keyElements": [
+          "Context & Feed",
+          "Symbol, TZ, Model v1",
+          "Trigger & Order",
+          "Entry, SL, TP, Expiry",
+          "Proof & Costs",
+          "Pre/Post Img + Cost R",
+          "Classification",
+          "Bucket + Inference Field"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:16:23.211Z"
+      }
+    },
+    {
+      "elementId": "data-tj-figure-sequence",
+      "route": "/learn/ict-replay-journaling-one-model-study/",
+      "type": "svg",
+      "selector": "figure[data-tj-figure=\"sequence\"]",
+      "domHash": "a10f3472eed4c0eb",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-tj-figure-sequence on \"Trade Journaling: Replay and One-Model Review\".",
+        "keyElements": [
+          "SVG element (figure[data-tj-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:17:58.063Z"
+      }
+    },
+    {
+      "elementId": "data-tj-figure-scene",
+      "route": "/learn/ict-replay-journaling-one-model-study/",
+      "type": "interactive",
+      "selector": "figure[data-tj-figure=\"scene\"]",
+      "caption": "Synthetic replay illustration: honest classification and pre-reveal screenshots expose inflated hindsight accounting.",
+      "domHash": "017f1d30074b1846",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic replay illustration: honest classification and pre-reveal screenshots expose inflated hindsight accounting. on \"Trade Journaling: Replay and One-Model Review\". Synthetic replay illustration: honest classification and pre-reveal screenshots expose inflated hindsight accounting. Includes interactive step/playback controls.",
+        "keyElements": [
+          "0.0R",
+          "4. Preserve Rejected & Ambiguous",
+          "Audit Clean"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T20:19:33.957Z"
+      }
+    },
+    {
+      "elementId": "data-tj-figure-calculator",
+      "route": "/learn/ict-replay-journaling-one-model-study/",
+      "type": "svg",
+      "selector": "figure[data-tj-figure=\"calculator\"]",
+      "domHash": "65a41dd29a4112a2",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-tj-figure-calculator on \"Trade Journaling: Replay and One-Model Review\".",
+        "keyElements": [
+          "SVG element (figure[data-tj-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:21:09.308Z"
+      }
+    },
+    {
+      "elementId": "data-tj-figure-checklist",
+      "route": "/learn/ict-replay-journaling-one-model-study/",
+      "type": "interactive",
+      "selector": "figure[data-tj-figure=\"checklist\"]",
+      "domHash": "49d977f4f9e26fb7",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Visual data-tj-figure-checklist on \"Trade Journaling: Replay and One-Model Review\". Includes interactive step/playback controls.",
+        "keyElements": [
+          "INTERACTIVE element (figure[data-tj-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T20:22:46.173Z"
+      }
+    }
+  ]
+}

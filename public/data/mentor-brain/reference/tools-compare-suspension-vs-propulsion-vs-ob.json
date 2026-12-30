@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-suspension-vs-propulsion-vs-ob",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/suspension-vs-propulsion-vs-ob/",
+  "title": "ICT Suspension Block vs. Propulsion Block vs. Standard Order Block",
+  "contentHash": "f4cdb6ab3765ece8a6be476a8d49bedd5bf48d3c72d1274ec44ec8320ec8ab67",
+  "learnedAt": "2026-12-25T08:00:01.085Z",
+  "rawTextLength": 6524,
+  "headings": [
+    "ICT Suspension Block vs. Propulsion Block vs. Standard Order Block",
+    "Key Operational Distinction",
+    "Test Structural Preconditions Live",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "suspension-block",
+      "term": "Suspension Block",
+      "summary": "Identifies body-price gaps and contract-specific context, examining separations between adjacent candle bodies while their wicks touch or overlap.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/suspension-vs-propulsion-vs-ob/",
+          "heading": "Key Operational Distinction",
+          "quote": "The reviewed Suspension Block example identifies body-price gaps and contract-specific context. A propulsion study refers to interaction with a selected prior order block.",
+          "capturedAt": "2026-12-25T08:00:01.085Z"
+        }
+      ]
+    },
+    {
+      "id": "propulsion-block",
+      "term": "Propulsion Block",
+      "summary": "Refers to the interaction with a selected prior order block, comparing a reaction with a previously selected order-block reference.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/suspension-vs-propulsion-vs-ob/",
+          "heading": "Key Operational Distinction",
+          "quote": "A propulsion study refers to interaction with a selected prior order block.",
+          "capturedAt": "2026-12-25T08:00:01.085Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/suspension-vs-propulsion-vs-ob/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Test Structural Preconditions Live",
+      "domHash": "641ab38f0a89b7f6",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Test Structural Preconditions Live on \"ICT Suspension Block vs. Propulsion Block vs. Standard Order Block\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "PRIOR HIGH (UNSWEPT)",
+          "MITIGATION ZONE",
+          "H1",
+          "OB",
+          "LH",
+          "BREAK",
+          "RETEST"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:01:56.376Z"
+      }
+    }
+  ]
+}

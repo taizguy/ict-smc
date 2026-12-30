@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-06-candlestick-basics-for-smc",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/candlestick-basics-for-smc/",
+  "title": "Candlestick Basics for SMC: OHLC, Wicks, Timeframes",
+  "contentHash": "dbcc443e6b1c9de582d73ccc3435e9cd151c95dc8b5fda914da6ad63eb115c45",
+  "learnedAt": "2026-12-25T07:30:56.381Z",
+  "rawTextLength": 8598,
+  "headings": [
+    "Candlestick Basics for SMC: OHLC, Wicks, Timeframes",
+    "Key Takeaways",
+    "1. OHLC Anatomy: What Open, High, Low, and Close Tell You",
+    "2. Wicks & Power of Three (OLHC / OHLC) in SMC",
+    "3. 3D Fractal Candle Unpacker (1D → 4H → 15m)",
+    "4. Timeframes & Multi-Timeframe Fractal Alignment",
+    "5. Animated Sequence: How a Daily Wick Becomes an Intraday Sweep",
+    "6. Interactive OHLC Body, Wick & Timeframe Ratio Lab",
+    "7. 6-Point SMC Candlestick Checklist",
+    "8. Frequently Asked Questions (FAQ)",
+    "What does OHLC stand for in candlestick charts?+",
+    "Why are candle wicks so important in SMC and ICT trading?+",
+    "What is the difference between OHLC and OLHC?+",
+    "How many 15-minute candles fit inside one 4-Hour candle?+",
+    "Can a single candlestick tell you which side of the candle traded first?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Candlestick Basics",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ohlc",
+      "term": "OHLC",
+      "summary": "OHLC stands for Open, High, Low, and Close, representing the four prices that summarize all transactions inside a chosen time interval.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/candlestick-basics-for-smc/",
+          "quote": "A candlestick condenses all transactions inside a chosen time interval into four prices-Open, High, Low, and Close (OHLC).",
+          "capturedAt": "2026-12-25T07:30:56.381Z"
+        }
+      ]
+    },
+    {
+      "id": "wicks",
+      "term": "Wicks",
+      "summary": "Wicks are thin vertical lines extending beyond the candle body that mark price extremes reached and rejected before the interval ended, representing liquidity sweeps or rejections in SMC and ICT analysis.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/candlestick-basics-for-smc/",
+          "quote": "In SMC and ICT analysis, wicks represent liquidity sweeps or rejections, bodies reflect directional commitment, and every Higher-Timeframe (HTF) candle unfolds as a full Lower-Timeframe (LTF) trend/AMD sequence.",
+          "capturedAt": "2026-12-25T07:30:56.381Z"
+        }
+      ]
+    },
+    {
+      "id": "power-of-three",
+      "term": "Power of Three (OLHC / OHLC)",
+      "summary": "An ideal bullish expansion candle traces an OLHC sequence of Open to Low to High to Close, whereas a bearish expansion candle traces Open to High to Low to Close.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/candlestick-basics-for-smc/",
+          "quote": "Bullish OLHC vs. Bearish OHLC: An ideal bullish expansion candle often traces Open → Low (judas dip/sweep below open) → High (expansion) → Close (near high).",
+          "capturedAt": "2026-12-25T07:30:56.381Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-cb-figure-hero",
+      "route": "/learn/candlestick-basics-for-smc/",
+      "type": "svg",
+      "selector": "figure[data-cb-figure=\"hero\"]",
+      "domHash": "ba0182cfc3b1d9cf",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a comparison of Bullish vs. Bearish OHLC candle anatomy, illustrating the specific positions of the Open, Close, High, and Low relative to the body and wicks for both candle types.",
+        "keyElements": [
+          "Bullish Candle (Close > Open) showing Open at the bottom of the body, Close at the top of the body, High at the upper wick peak, and Low at the lower wick sweep.",
+          "Bearish Candle (Close < Open) showing Open at the top of the body, Close at the bottom of the body, High at the upper wick sweep, and Low at the lower wick extreme."
+        ],
+        "commonMistakes": [
+          "Assuming candle wicks have no structural meaning without checking context.",
+          "Trading unclosed candles before the final Open, High, Low, and Close coordinates are confirmed."
+        ],
+        "verifiedAt": "2026-12-25T08:11:31.150Z"
+      }
+    },
+    {
+      "elementId": "data-cb-figure-olhc",
+      "route": "/learn/candlestick-basics-for-smc/",
+      "type": "svg",
+      "selector": "figure[data-cb-figure=\"olhc\"]",
+      "domHash": "598b46fd081e9939",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image illustrates the Power of Three concepts showing Bullish OLHC (Open to Low to High to Close) and Bearish OLHC (Open to High to Low to Close) sequences alongside their corresponding candlestick formations.",
+        "keyElements": [
+          "Bullish OLHC showing a manipulation dip below the open followed by an expansion to the high and a close",
+          "Bearish OLHC showing a manipulation spike above the open followed by a drop to the low and a close",
+          "Comparison diagrams between bullish green candles and bearish red candles with specific price path lines"
+        ],
+        "commonMistakes": [
+          "Reading candlesticks in isolation without checking context",
+          "Assuming the high or low printed first on a candle without lower-timeframe inspection",
+          "Trading unclosed candles before the final rejection wick forms"
+        ],
+        "verifiedAt": "2026-12-25T08:11:34.487Z"
+      }
+    },
+    {
+      "elementId": "data-cb-figure-scene",
+      "route": "/learn/candlestick-basics-for-smc/",
+      "type": "interactive",
+      "selector": "figure[data-cb-figure=\"scene\"]",
+      "caption": "Switch between 1D, 4H, and LTF views to see how a single Daily manipulation wick is actually a full lower-timeframe sweep-and-shift sequence.",
+      "domHash": "69cdcabd0190099a",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The Fractal Candle Unpacker tool demonstrates how a single higher-timeframe Daily candle breaks down into a 6 x 4H intraday sequence, revealing the lower-timeframe sweep-and-shift sequence corresponding to the daily candle's manipulation wick and expansion body.",
+        "keyElements": [
+          "Parent 1D Candle showing OLHC Summary with High, Close, Open, and Low",
+          "6 x 4H Intraday Sequence displaying sequential 4-hour candles across different session intervals",
+          "00:00 Midnight Open reference line",
+          "Judas Wick Zone highlighting the lower timeframe manipulation dip below the open",
+          "Interactive controls including Pause, Play, Prev, Step, and Reset buttons",
+          "Tab selection for 1D Single Candle, 6 x 4H Breakdown, and LTF Entry Wave views"
+        ],
+        "commonMistakes": [
+          "Reading daily wicks in isolation without checking the lower-timeframe 4H or 15m sequence",
+          "Assuming the high or low printed first on a daily candle without inspecting sub-timeframe bars",
+          "Trading unclosed candles before they complete their intraday expansion or snapback"
+        ],
+        "verifiedAt": "2026-12-25T08:11:40.532Z"
+      }
+    },
+    {
+      "elementId": "data-cb-figure-fractal",
+      "route": "/learn/candlestick-basics-for-smc/",
+      "type": "svg",
+      "selector": "figure[data-cb-figure=\"fractal\"]",
+      "domHash": "3418ddf15ff69b4c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Multi-Timeframe Fractal Nesting Table from the Candlestick Basics for SMC lesson, displaying how different timeframes break down into lower-timeframe intervals.",
+        "keyElements": [
+          "1W = 5 x 1D",
+          "1D = 6 x 4H",
+          "4H = 16 x 15m",
+          "1H = 12 x 5m",
+          "Cards illustrating breakdown ratios for Weekly, Daily, 4H, and 1H candles"
+        ],
+        "commonMistakes": [
+          "Assuming higher timeframes and lower timeframes operate independently without fractal nesting",
+          "Failing to recognize sub-candle ratios when analyzing lower-timeframe execution entries"
+        ],
+        "verifiedAt": "2026-12-25T08:11:46.161Z"
+      }
+    },
+    {
+      "elementId": "data-cb-figure-comics",
+      "route": "/learn/candlestick-basics-for-smc/",
+      "type": "svg",
+      "selector": "figure[data-cb-figure=\"comics\"]",
+      "domHash": "2058ad201919f615",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image illustrates three common beginner candlestick traps in SMC trading, including buying a hammer in mid-air without liquidity context, guessing price sequence on a Daily doji without checking lower timeframes, and trading unclosed candles that snap back into rejection wicks.",
+        "keyElements": [
+          "Hammer in Mid-Air showing a hammer candle in the mid-range with an untapped SSL level below",
+          "Assuming High Came First showing a 1D doji alongside a 15m sequence line chart",
+          "Trading Unclosed Candles showing an open candle snapping back into a long rejection wick before closing"
+        ],
+        "commonMistakes": [
+          "Buying a random 5m hammer without checking if it swept a Higher-Timeframe SSL level or tapped a Discount PD array",
+          "Guessing whether the High or Low printed first on a Daily doji instead of inspecting the 1H/15m chart",
+          "Calling a breakout before the candle closes and watching it snap back into a long rejection wick"
+        ],
+        "verifiedAt": "2026-12-25T08:11:49.506Z"
+      }
+    },
+    {
+      "elementId": "data-cb-figure-animated",
+      "route": "/learn/candlestick-basics-for-smc/",
+      "type": "interactive",
+      "selector": "figure[data-cb-figure=\"animated\"]",
+      "domHash": "fec237342e192d22",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The provided screenshots illustrate an interactive animation titled 'How a Daily Wick Forms Across Sessions', detailing how a single Daily candlestick develops through different phases across trading sessions such as the London Sweep and NY AM Expansion.",
+        "keyElements": [
+          "Phase controls including Play, Pause, Step, Reset, and buttons for Phase 1 through Phase 4",
+          "A session timeline showing the 00:00 Open, London Sweep zone, and NY AM Expansion zone",
+          "A side panel displaying the 'Resulting 1D Candle' as it transitions from an open line to a fully formed candlestick with wicks and bodies",
+          "Explanatory text cards describing each phase, such as the Judas Manipulation Wick and NY Expansion Body"
+        ],
+        "commonMistakes": [
+          "Reading candlestick wicks and patterns in isolation without session or liquidity context",
+          "Assuming the high or low of a daily candle printed first without verifying lower-timeframe intraday sequences",
+          "Trading unclosed candles before the final body acceptance and closing price are established"
+        ],
+        "verifiedAt": "2026-12-25T08:11:53.477Z"
+      }
+    },
+    {
+      "elementId": "data-cb-figure-calculator",
+      "route": "/learn/candlestick-basics-for-smc/",
+      "type": "svg",
+      "selector": "figure[data-cb-figure=\"calculator\"]",
+      "domHash": "4e204a1b4a29253f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the OHLC Body & Wick Proportion Lab from the candlestick basics page, displaying input values for Open, High, Low, and Close, along with a visual range composition bar and breakdown metrics including bias, body percentage, and wick percentages.",
+        "keyElements": [
+          "Open value set to 100",
+          "High value set to 112",
+          "Low value set to 96",
+          "Close value set to 110",
+          "Range Composition visual bar with color-coded sections",
+          "Bias indicator showing Bullish",
+          "Body percentage showing 63%",
+          "Upper wick percentage showing 13%",
+          "Lower wick percentage showing 25%"
+        ],
+        "commonMistakes": [
+          "Reading candlestick proportions without waiting for the candle interval to close",
+          "Confusing the order of high and low prices without lower-timeframe inspection",
+          "Trading isolated candle patterns without considering overall liquidity context"
+        ],
+        "verifiedAt": "2026-12-25T08:11:58.699Z"
+      }
+    },
+    {
+      "elementId": "data-cb-figure-checklist",
+      "route": "/learn/candlestick-basics-for-smc/",
+      "type": "svg",
+      "selector": "figure[data-cb-figure=\"checklist\"]",
+      "domHash": "7de83b13e93821be",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the 6-Gate SMC Candlestick Checklist interface element from a trading education page, which lists six critical steps or checks to confirm before interpreting candlestick wicks, bodies, or sequencing.",
+        "keyElements": [
+          "Wait for the candle interval to close before classifying body acceptance.",
+          "Check Higher-Timeframe (1D/4H) bias before reading Lower-Timeframe wicks.",
+          "Distinguish a liquidity sweep wick from a decisive body close.",
+          "Verify intrabar sequence on a lower timeframe if order of High/Low matters.",
+          "Anchor Daily OLHC/OHLC bias to 00:00 New York Midnight Open.",
+          "Never trade isolated retail candle names without PD array & liquidity context."
+        ],
+        "commonMistakes": [
+          "Trading unclosed candles and calling breakouts prematurely.",
+          "Trading isolated retail candle names without PD array or liquidity context.",
+          "Guessing the order of High/Low without checking lower timeframes."
+        ],
+        "verifiedAt": "2026-12-25T08:12:01.758Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-quarterly-theory-vs-po3",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/quarterly-theory-vs-po3/",
+  "title": "Quarterly Theory vs. Power of 3 (AMD)",
+  "contentHash": "09b6131308e1f20bfe22c6a28f435e12797a99b8aac892ed718c4ee143e940ff",
+  "learnedAt": "2026-12-25T08:02:18.062Z",
+  "rawTextLength": 4709,
+  "headings": [
+    "Quarterly Theory vs. Power of 3 (AMD)",
+    "Key Operational Distinction",
+    "Scrub NY-ET Session Clock & Forming AMD Candle",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "power-of-3",
+      "term": "Power of 3 (AMD)",
+      "summary": "Power of 3 describes the 3-phase OHLC candle cycle consisting of Accumulation, Manipulation, and Distribution.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/quarterly-theory-vs-po3/",
+          "heading": "Key Operational Distinction",
+          "quote": "Power of 3 describes the 3-phase OHLC candle cycle (Accumulation, Manipulation, Distribution)",
+          "capturedAt": "2026-12-25T08:02:18.062Z"
+        }
+      ]
+    },
+    {
+      "id": "quarterly-theory",
+      "term": "Quarterly Theory",
+      "summary": "Quarterly Theory maps the 3-phase OHLC candle cycle phases onto 4 equal time quarters from Q1 to Q4.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/quarterly-theory-vs-po3/",
+          "heading": "Key Operational Distinction",
+          "quote": "Quarterly Theory maps those phases onto 4 equal time quarters (Q1-Q4).",
+          "capturedAt": "2026-12-25T08:02:18.062Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/quarterly-theory-vs-po3/",
+      "type": "interactive",
+      "selector": "#microstructure-lab",
+      "caption": "Scrub NY-ET Session Clock & Forming AMD Candle",
+      "domHash": "9d42f1dd23234848",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Scrub NY-ET Session Clock & Forming AMD Candle on \"Quarterly Theory vs. Power of 3 (AMD)\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "keyElements": [
+          "ASIA",
+          "LONDON",
+          "NY AM",
+          "NY PM",
+          "DAILY AMD",
+          "PO3",
+          "00:00",
+          "05:00"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T23:48:00.558Z"
+      }
+    }
+  ]
+}

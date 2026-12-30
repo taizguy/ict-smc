@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-judas-swing-vs-turtle-soup",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/judas-swing-vs-turtle-soup/",
+  "title": "Judas Swing vs. Turtle Soup",
+  "contentHash": "381a11831fb4936c327c2f5db3564577cf7897a8821023e49a43290c468f2c27",
+  "learnedAt": "2026-12-25T08:01:55.200Z",
+  "rawTextLength": 4727,
+  "headings": [
+    "Judas Swing vs. Turtle Soup",
+    "Key Operational Distinction",
+    "Step Bar-by-Bar: Sweep vs. Acceptance",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "judas-swing",
+      "term": "Judas Swing",
+      "summary": "A Judas Swing is a time-anchored opening manipulation opposite to the daily bias.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/judas-swing-vs-turtle-soup/",
+          "heading": "Key Operational Distinction",
+          "quote": "A Judas Swing is a time-anchored opening manipulation opposite to the daily bias; Turtle Soup is a structural failed-breakout pattern that can occur at any swing extreme.",
+          "capturedAt": "2026-12-25T08:01:55.200Z"
+        }
+      ]
+    },
+    {
+      "id": "turtle-soup",
+      "term": "Turtle Soup",
+      "summary": "Turtle Soup is a structural failed-breakout pattern that can occur at any swing extreme.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/judas-swing-vs-turtle-soup/",
+          "heading": "Key Operational Distinction",
+          "quote": "A Judas Swing is a time-anchored opening manipulation opposite to the daily bias; Turtle Soup is a structural failed-breakout pattern that can occur at any swing extreme.",
+          "capturedAt": "2026-12-25T08:01:55.200Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/judas-swing-vs-turtle-soup/",
+      "type": "interactive",
+      "selector": "#microstructure-lab",
+      "caption": "Step Bar-by-Bar: Sweep vs. Acceptance",
+      "domHash": "0c640ba0cdce941e",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Step Bar-by-Bar: Sweep vs. Acceptance on \"Judas Swing vs. Turtle Soup\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "keyElements": [
+          "SWEEP RECLAIM LEVEL",
+          "ACCEPTANCE BREAK LEVEL",
+          "HL1",
+          "HH1",
+          "HL2",
+          "SWEEP",
+          "CISD"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T23:39:27.450Z"
+      }
+    }
+  ]
+}

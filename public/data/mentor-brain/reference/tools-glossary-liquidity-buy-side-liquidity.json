@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-liquidity-buy-side-liquidity",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/liquidity/buy-side-liquidity/",
+  "title": "Buy-side liquidity",
+  "contentHash": "bddc379120cbd760cb3212983cb62b1db2395d92039f7f1881a61d36f6270a05",
+  "learnedAt": "2026-12-25T08:03:23.360Z",
+  "rawTextLength": 5464,
+  "headings": [
+    "Buy-side liquidity",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "buy-side-liquidity",
+      "term": "Buy-side liquidity",
+      "summary": "In ICT terminology, highs are potential references for buy stops, but their actual size and presence cannot be established from the high alone.",
+      "rules": [
+        "Choose a previous high before the test.",
+        "Record whether price merely touches it, trades above it, or closes and remains above it."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/liquidity/buy-side-liquidity/",
+          "heading": "Definition and scope",
+          "quote": "In ICT terminology, highs are potential references for buy stops. Their actual size and presence cannot be established from the high alone.",
+          "capturedAt": "2026-12-25T08:03:23.360Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-liquidity-buy-side-liquidity-vis-1",
+      "route": "/tools/glossary/liquidity/buy-side-liquidity/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: price crosses a marked high at 105 to reach 106. A close back at 104 differs from a close at 107 followed by continued buying.",
+      "domHash": "5fa85463eccd39c0",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: price crosses a marked high at 105 to reach 106. A close back at 104 differs from a close at 107 followed by continued buying. on \"Buy-side liquidity\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: price crosses a marked high at 105 to reach 106. A close back at 104 differs from a close at 107 followed by continu",
+        "keyElements": [
+          "Previous High / Equal Highs (BSL)",
+          "Sweep",
+          "Bearish MSS",
+          "Bearish FVG",
+          "Delivery toward SSL"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:12:17.971Z"
+      }
+    }
+  ]
+}

@@ -6,7 +6,7 @@
   "route": "/tools/glossary/structure/",
   "title": "Market structure",
   "contentHash": "c80c2a50cc811a6dbb778f20fb0dd5d5784fa8b4609fce2aab3a011b745318c9",
-  "learnedAt": "2026-12-24T12:57:36.928Z",
+  "learnedAt": "2026-12-25T08:02:54.996Z",
   "rawTextLength": 1953,
   "headings": [
     "Market structure",
@@ -55,17 +55,47 @@
   ],
   "concepts": [
     {
-      "id": "ref-tools-glossary-structure-find-your-next-concept",
-      "term": "Market structure",
-      "summary": "Find your next concept\n\n3 concepts\n\nGrid\nList\nAll concepts\n41\nMarket Foundations & Microstructure\n2\nLiquidity Pools & Stop Runs\n6\nMarket Structure & Delivery Shift\n3\nImbalances & Fair Value Gaps\n8\nOrder Blocks & Mitigation Breakers\n5\nTime, Macros & Session Killzones\n5\nInstitutional Trade Models & Setups\n12\nBOS, MSS & CHoCH\n\nBOS confirms trend continuation with the active trend, CHoCH marks the first counter-trend warning break, and MSS marks a counter-trend shift commonly paired with a prior liquidity sweep, displacement, and an FVG. No label alone confirms a lasting reversal.",
+      "id": "bos-mss-choch",
+      "term": "BOS, MSS & CHoCH",
+      "summary": "BOS confirms trend continuation with the active trend, CHoCH marks the first counter-trend warning break, and MSS marks a counter-trend shift commonly paired with a prior liquidity sweep, displacement, and an FVG. No label alone confirms a lasting reversal.",
       "rules": [],
       "prerequisites": [],
       "citations": [
         {
           "url": "/tools/glossary/structure/",
-          "heading": "Find your next concept",
-          "quote": "Find your next concept\n\n3 concepts\n\nGrid\nList\nAll concepts\n41\nMarket Foundations & Microstructure\n2\nLiquidity Pools & Stop Runs\n6\nMarket Structure & Delivery Shift\n3\nImbalances & Fair Value Gaps\n8\nOrder Blocks & Mitigation Breakers\n5\nTime, Macros & Session Killzones\n5\nInstitutional Trade Models & Setups\n12\nBOS, MSS & CHoCH\n\nBOS confirms trend continuation with the active trend, CHoCH marks the first counter-trend warning break, and MSS marks a counter-trend shift commonly paired with a prior liquidity sweep, displacement, and an FVG. No label alone confirms a lasting reversal.",
-          "capturedAt": "2026-12-24T12:57:36.928Z"
+          "heading": "BOS, MSS & CHoCH",
+          "quote": "BOS confirms trend continuation with the active trend, CHoCH marks the first counter-trend warning break, and MSS marks a counter-trend shift commonly paired with a prior liquidity sweep, displacement, and an FVG. No label alone confirms a lasting reversal.",
+          "capturedAt": "2026-12-25T08:02:54.996Z"
+        }
+      ]
+    },
+    {
+      "id": "changing-state-of-delivery",
+      "term": "Changing state of delivery",
+      "summary": "CSoD and related delivery labels describe a change around a selected candle-body reference. A body-reference break is not identical to a swing-based structure break.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/structure/",
+          "heading": "Changing state of delivery",
+          "quote": "CSoD and related delivery labels describe a change around a selected candle-body reference. A body-reference break is not identical to a swing-based structure break.",
+          "capturedAt": "2026-12-25T08:02:54.996Z"
+        }
+      ]
+    },
+    {
+      "id": "cisd-vs-mss",
+      "term": "CISD vs MSS",
+      "summary": "CISD uses a selected delivery-run opening reference; MSS uses a selected structural swing. They can occur at different times and neither alone confirms a lasting reversal.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/structure/",
+          "heading": "CISD vs MSS",
+          "quote": "CISD uses a selected delivery-run opening reference; MSS uses a selected structural swing. They can occur at different times and neither alone confirms a lasting reversal.",
+          "capturedAt": "2026-12-25T08:02:54.996Z"
         }
       ]
     }
@@ -78,7 +108,20 @@
       "selector": "figure.gr-hero-figure.gr-hero-index",
       "caption": "One term, its meaning, its boundaries—and the ideas connected to it.",
       "domHash": "8b6767c91c107a36",
-      "hasStepControls": false
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "One term, its meaning, its boundaries—and the ideas connected to it. on \"Market structure\". One term, its meaning, its boundaries—and the ideas connected to it.",
+        "keyElements": [
+          "Liquidity",
+          "Structure",
+          "A—Z",
+          "ICT / SMC"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:02:34.068Z"
+      }
     }
   ]
 }

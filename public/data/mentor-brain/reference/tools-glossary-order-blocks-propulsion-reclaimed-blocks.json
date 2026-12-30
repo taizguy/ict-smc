@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-order-blocks-propulsion-reclaimed-blocks",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/order-blocks/propulsion-reclaimed-blocks/",
+  "title": "Propulsion & reclaimed blocks",
+  "contentHash": "82e1de5350e92ea458185fbf1e98840be29c14b33790865cfe28c56659e72a09",
+  "learnedAt": "2026-12-25T08:04:47.514Z",
+  "rawTextLength": 7402,
+  "headings": [
+    "Propulsion & reclaimed blocks",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Related masterclass",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "propulsion-block",
+      "term": "Propulsion Block",
+      "summary": "A secondary opposing candle that dips into an existing parent Order Block and launches continuation, respecting its 50% Mean Threshold.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/order-blocks/propulsion-reclaimed-blocks/",
+          "quote": "In the order-block taxonomy, a Propulsion Block is a secondary opposing candle that dips into an existing parent Order Block and launches continuation",
+          "capturedAt": "2026-12-25T08:04:47.514Z"
+        }
+      ]
+    },
+    {
+      "id": "reclaimed-order-block",
+      "term": "Reclaimed Order Block",
+      "summary": "A previously broken block regained via a qualifying close back through its body and opening price.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/order-blocks/propulsion-reclaimed-blocks/",
+          "quote": "whereas a Reclaimed Order Block is a previously broken block regained via a qualifying close back through its body and opening price.",
+          "capturedAt": "2026-12-25T08:04:47.514Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-order-blocks-propulsion-reclaimed-blocks-vis-1",
+      "route": "/tools/glossary/order-blocks/propulsion-reclaimed-blocks/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a parent bullish OB spans 98–101; a secondary down-candle dips to 100 and closes higher with 50% Mean Threshold at 100.5 as a Propulsion candidate. A close below 100.5 or 98 tests whether the convention fails.",
+      "domHash": "22bc450eaac02b41",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a parent bullish OB spans 98–101; a secondary down-candle dips to 100 and closes higher with 50% Mean Threshold at 100.5 as a Propulsion candidate. A close below 100.5 or 98 tests whether the convention fails. on \"Propulsion & reclaimed blocks\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a parent bullish OB sp",
+        "keyElements": [
+          "1. Propulsion Block",
+          "Parent OB",
+          "50% Mean Threshold",
+          "2. Reclaimed OB",
+          "Broken Below",
+          "Reclaim Close"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:41:52.274Z"
+      }
+    }
+  ]
+}

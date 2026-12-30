@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-liquidity-low-resistance-liquidity-runs",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/liquidity/low-resistance-liquidity-runs/",
+  "title": "Low & high resistance runs",
+  "contentHash": "3469e5bb6c0c044103cdaa24515c931e4f1276db91f42a882bd941ec0db10f3e",
+  "learnedAt": "2026-12-25T08:05:00.425Z",
+  "rawTextLength": 5909,
+  "headings": [
+    "Low & high resistance runs",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "low-high-resistance-runs",
+      "term": "Low & high resistance runs",
+      "summary": "LRLR and HRLR compare the obstacles between price and a selected liquidity reference. Low resistance is a relative chart interpretation, not a measured probability.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/liquidity/low-resistance-liquidity-runs/",
+          "heading": "Low & high resistance runs",
+          "quote": "LRLR and HRLR compare the obstacles between price and a selected liquidity reference. Low resistance is a relative chart interpretation, not a measured probability.",
+          "capturedAt": "2026-12-25T08:05:00.425Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-liquidity-low-resistance-liquidity-runs-vis-1",
+      "route": "/tools/glossary/liquidity/low-resistance-liquidity-runs/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a path from 100 to 110 contains one marked obstacle at 105; another contains obstacles at 102, 104 and 107. Either path can still fail to reach 110.",
+      "domHash": "e105aa643cec8459",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a path from 100 to 110 contains one marked obstacle at 105; another contains obstacles at 102, 104 and 107. Either path can still fail to reach 110. on \"Low & high resistance runs\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a path from 100 to 110 contains one marked obstacle at 105; another contains obstacles",
+        "keyElements": [
+          "LRLR (Clean Path)",
+          "Liquidity Target",
+          "Few obstacles, open FVGs",
+          "HRLR (Stacked Obstacles)",
+          "Overlapping swings stall price"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:46:49.886Z"
+      }
+    }
+  ]
+}

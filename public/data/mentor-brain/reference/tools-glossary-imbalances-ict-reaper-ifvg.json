@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-imbalances-ict-reaper-ifvg",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/imbalances/ict-reaper-ifvg/",
+  "title": "Reaper FVG",
+  "contentHash": "a4a33bb7f0ab94481321ac927df9b215e100b01dea589510f9e35b65240ef87f",
+  "learnedAt": "2026-12-25T08:05:44.540Z",
+  "rawTextLength": 7143,
+  "headings": [
+    "Reaper FVG",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Related masterclass",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "reaper-fvg",
+      "term": "Reaper FVG",
+      "summary": "A nested Breaker-context setup pairing a validated Inverse FVG with an overlapping opposing active FVG inside a swept swing.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/imbalances/ict-reaper-ifvg/",
+          "heading": "Definition and scope",
+          "quote": "A Reaper FVG is a nested Breaker-context setup pairing a validated Inverse FVG with an overlapping opposing active FVG inside a swept swing. It is not every failed IFVG and must be distinguished from a standard single-gap IFVG.",
+          "capturedAt": "2026-12-25T08:05:44.540Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-imbalances-ict-reaper-ifvg-vis-1",
+      "route": "/tools/glossary/imbalances/ict-reaper-ifvg/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: an invalidated FVG at 100–105 overlaps an opposing active FVG at 102–104 inside a swept Breaker range. Crossing 102 differs from closing beyond the outer boundary at 100.",
+      "domHash": "69bca6abf1408efe",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: an invalidated FVG at 100–105 overlaps an opposing active FVG at 102–104 inside a swept Breaker range. Crossing 102 differs from closing beyond the outer boundary at 100. on \"Reaper FVG\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: an invalidated FVG at 100–105 overlaps an opposing active FVG at 102–104 inside ",
+        "keyElements": [
+          "Flipped IFVG",
+          "Swept High",
+          "Active FVG 2",
+          "Reaper Overlap",
+          "Close > Outer IFVG invalidates"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T01:03:15.203Z"
+      }
+    }
+  ]
+}

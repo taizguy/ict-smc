@@ -6,7 +6,7 @@
   "route": "/tools/compare/scalping-vs-swing-position/",
   "title": "Intraday Scalping vs. Swing & Position Trading",
   "contentHash": "a708c70f4538d22cf2ffa0a9db4cfa33373489c80b7b541e87a091723cbbf242",
-  "learnedAt": "2026-12-24T12:57:31.950Z",
+  "learnedAt": "2026-12-25T07:59:41.008Z",
   "rawTextLength": 4557,
   "headings": [
     "Intraday Scalping vs. Swing & Position Trading",
@@ -21,17 +21,32 @@
   ],
   "concepts": [
     {
-      "id": "ref-tools-compare-scalping-vs-swing-position-intraday-scalping-v",
-      "term": "Intraday Scalping vs. Swing & Position Trading",
-      "summary": "Practice Lab · Microstructure Reference · 40 ICT Pairings\n\nIntraday Scalping vs. Swing & Position Trading\n\nPinpoint the exact structural line between setups that look alike on the surface-body close vs.",
+      "id": "intraday-scalping",
+      "term": "Intraday Scalping",
+      "summary": "Intraday Scalping involves trading single-session legs and closing positions flat before the session ends, using execution timeframes like 1m, 3m, 5m, and 15m with high sensitivity to spreads and commissions.",
       "rules": [],
       "prerequisites": [],
       "citations": [
         {
           "url": "/tools/compare/scalping-vs-swing-position/",
-          "heading": "Intraday Scalping vs. Swing & Position Trading",
-          "quote": "Practice Lab · Microstructure Reference · 40 ICT Pairings\n\nIntraday Scalping vs. Swing & Position Trading\n\nPinpoint the exact structural line between setups that look alike on the surface-body close vs.",
-          "capturedAt": "2026-12-24T12:57:31.950Z"
+          "heading": "Key Operational Distinction",
+          "quote": "Intraday Scalping trades single-session legs flat by close; Swing & Position Trading holds across multiple days/weeks for macro external liquidity.",
+          "capturedAt": "2026-12-25T07:59:41.008Z"
+        }
+      ]
+    },
+    {
+      "id": "swing-and-position-trading",
+      "term": "Swing & Position Trading",
+      "summary": "Swing & Position Trading holds trades across multiple days or weeks for macro external liquidity, utilizing higher timeframes such as 1H, 4H, Daily, and Weekly.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/scalping-vs-swing-position/",
+          "heading": "Key Operational Distinction",
+          "quote": "Intraday Scalping trades single-session legs flat by close; Swing & Position Trading holds across multiple days/weeks for macro external liquidity.",
+          "capturedAt": "2026-12-25T07:59:41.008Z"
         }
       ]
     }
@@ -44,7 +59,21 @@
       "selector": "#microstructure-lab",
       "caption": "Step 4-Stage IRL ↔ ERL Liquidity Loop",
       "domHash": "1b7e6ef0890b286a",
-      "hasStepControls": false
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Step 4-Stage IRL ↔ ERL Liquidity Loop on \"Intraday Scalping vs. Swing & Position Trading\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "ERL · BUYSIDE (BSL)",
+          "HTF DISCOUNT / SSL",
+          "ERL",
+          "IRL",
+          "EXEC"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T22:53:47.512Z"
+      }
     }
   ]
 }

@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-imbalances",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/imbalances/",
+  "title": "Imbalances and FVGs",
+  "contentHash": "46a9bb88e3a52dae16e3bd5395ea10889d35b2aa722e389561deca049e945263",
+  "learnedAt": "2026-12-25T08:03:02.021Z",
+  "rawTextLength": 3110,
+  "headings": [
+    "Imbalances and FVGs",
+    "Find your next concept",
+    "Order book & liquidity",
+    "Buy-side liquidity",
+    "Sell-side liquidity",
+    "BOS, MSS & CHoCH",
+    "Displacement",
+    "Fair value gap",
+    "Consequent encroachment",
+    "Order block",
+    "Breaker block",
+    "Inverse fair value gap",
+    "ICT 2022 model",
+    "Silver Bullet",
+    "Power of Three",
+    "Sessions & killzones",
+    "SMT divergence",
+    "Daily bias",
+    "Gold Legacy model",
+    "Inducement & external liquidity",
+    "ICT opening range (09:30-10:00)",
+    "Propulsion & reclaimed blocks",
+    "Interest rate triad",
+    "IPDA lookbacks & quarterly shifts",
+    "Low & high resistance runs",
+    "Pricing Levels (00, 20, 50, 80)",
+    "Multi-asset trade framework",
+    "Vision to execution",
+    "Market Alchemy & ATH",
+    "NDOG & NWOG",
+    "Changing state of delivery",
+    "Intraday macro windows",
+    "Event calendars & resistance",
+    "Venom model",
+    "Reaper FVG",
+    "Suspension block",
+    "RDRB",
+    "Candle range theory",
+    "Sick Sister",
+    "Double purge",
+    "Hangman PD array",
+    "Enigma FVG",
+    "CISD vs MSS"
+  ],
+  "concepts": [
+    {
+      "id": "ref-tools-glossary-imbalances-displacement",
+      "term": "Displacement",
+      "summary": "Displacement describes a comparatively rapid directional price expansion.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/imbalances/",
+          "heading": "Displacement",
+          "quote": "Displacement describes a comparatively rapid directional price expansion.",
+          "capturedAt": "2026-12-25T08:03:02.021Z"
+        }
+      ]
+    },
+    {
+      "id": "ref-tools-glossary-imbalances-fair-value-gap",
+      "term": "Fair value gap",
+      "summary": "A wick-based FVG is a three-candle price-range relationship after candle 3 closes.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/imbalances/",
+          "heading": "Fair value gap",
+          "quote": "A wick-based FVG is a three-candle price-range relationship after candle 3 closes.",
+          "capturedAt": "2026-12-25T08:03:02.021Z"
+        }
+      ]
+    },
+    {
+      "id": "ref-tools-glossary-imbalances-consequent-encroachment",
+      "term": "Consequent encroachment",
+      "summary": "CE is the arithmetic midpoint of a chosen imbalance interval.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/imbalances/",
+          "heading": "Consequent encroachment",
+          "quote": "CE is the arithmetic midpoint of a chosen imbalance interval.",
+          "capturedAt": "2026-12-25T08:03:02.021Z"
+        }
+      ]
+    },
+    {
+      "id": "ref-tools-glossary-imbalances-inverse-fair-value-gap",
+      "term": "Inverse fair value gap",
+      "summary": "An IFVG studies a previously formed FVG after an opposing close through its far boundary, with a possible opposite-role retest.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/imbalances/",
+          "heading": "Inverse fair value gap",
+          "quote": "An IFVG studies a previously formed FVG after an opposing close through its far boundary, with a possible opposite-role retest.",
+          "capturedAt": "2026-12-25T08:03:02.021Z"
+        }
+      ]
+    },
+    {
+      "id": "ref-tools-glossary-imbalances-ndog-nwog",
+      "term": "NDOG & NWOG",
+      "summary": "NDOG and NWOG measure the price span between selected session close and reopen references.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/imbalances/",
+          "heading": "NDOG & NWOG",
+          "quote": "NDOG (New Day Opening Gap), NWOG (New Week Opening Gap), and RTH opening gaps measure the price span between selected session close and reopen references.",
+          "capturedAt": "2026-12-25T08:03:02.021Z"
+        }
+      ]
+    },
+    {
+      "id": "ref-tools-glossary-imbalances-reaper-fvg",
+      "term": "Reaper FVG",
+      "summary": "A Reaper FVG is a nested Breaker-context setup pairing a validated Inverse FVG with an overlapping opposing active FVG inside a swept swing.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/imbalances/",
+          "heading": "Reaper FVG",
+          "quote": "A Reaper FVG is a nested Breaker-context setup pairing a validated Inverse FVG with an overlapping opposing active FVG inside a swept swing.",
+          "capturedAt": "2026-12-25T08:03:02.021Z"
+        }
+      ]
+    },
+    {
+      "id": "ref-tools-glossary-imbalances-rdrb",
+      "term": "RDRB",
+      "summary": "RDRB describes a second revisit to a Balanced Price Range after an initial separation.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/imbalances/",
+          "heading": "RDRB",
+          "quote": "RDRB describes a second revisit to a Balanced Price Range (BPR)-the overlapping band where two opposing three-candle FVGs intersect-after an initial separation.",
+          "capturedAt": "2026-12-25T08:03:02.021Z"
+        }
+      ]
+    },
+    {
+      "id": "ref-tools-glossary-imbalances-enigma-fvg",
+      "term": "Enigma FVG",
+      "summary": "Enigma FVG distinguishes wick-based and body-based measurements of a three-candle FVG and projects range widths into an untraded zone.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/imbalances/",
+          "heading": "Enigma FVG",
+          "quote": "Enigma FVG distinguishes wick-based and body-based measurements of a three-candle FVG and projects range widths into an untraded zone.",
+          "capturedAt": "2026-12-25T08:03:02.021Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-imbalances-vis-1",
+      "route": "/tools/glossary/imbalances/",
+      "type": "svg",
+      "selector": "figure.gr-hero-figure.gr-hero-index",
+      "caption": "One term, its meaning, its boundaries—and the ideas connected to it.",
+      "domHash": "8b6767c91c107a36",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "One term, its meaning, its boundaries—and the ideas connected to it. on \"Imbalances and FVGs\". One term, its meaning, its boundaries—and the ideas connected to it.",
+        "keyElements": [
+          "Liquidity",
+          "Structure",
+          "A—Z",
+          "ICT / SMC"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:04:09.917Z"
+      }
+    }
+  ]
+}

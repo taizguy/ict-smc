@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-68-ict-charter-models-6-and-7-universal-models",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/ict-charter-models-6-and-7-universal-models/",
+  "title": "Market Maker Models: MMBM and MMSM",
+  "contentHash": "4c10b92cbce49502b60464c93aae8d722ad39bfaab82c542ccc7c1b1cf3d65ec",
+  "learnedAt": "2026-12-25T07:47:16.910Z",
+  "rawTextLength": 39467,
+  "headings": [
+    "Market Maker Models: MMBM and MMSM",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. Why Charts Form U-Shapes: The Plain-English Story",
+    "2. What Is a Market Maker Model? (MMBM vs. MMSM Defined)",
+    "3. Universal Curve Models & Short-Term Execution Explained",
+    "4. Anatomy of the Market Maker Buy Model (MMBM): 6 Core Stages",
+    "5. Anatomy of the Market Maker Sell Model (MMSM): Mirror Curve",
+    "6. The 50% Equilibrium Rule & 50% SMR Symmetry Check",
+    "7. External vs. Internal Liquidity & LRLR vs. HRLR",
+    "8. Step-by-Step: How to Mark an MMBM on a Blank Chart",
+    "9. Execution Triggers at SMR: Sweep, Displacement, CISD vs. MSS",
+    "10. Re-Accumulation & Left-to-Right PD Array Role Flips",
+    "11. Advanced Nuances: SMT Divergence, Propulsion Blocks, Time Distortion & Midweek Reversals",
+    "12. Worked MMBM Case Study: Synthetic EUR/USD 1.0800 Curve",
+    "13. Worked MMSM Case Study: Synthetic NQ-Style Index 20,160 Curve",
+    "14. When Market Maker Models Fail: Invalidations & Counter-Examples",
+    "15. Comparison: MMBM vs. Power of Three (AMD), 2022 Model, Silver Bullet & Judas Swing",
+    "16. Multi-Timeframe Pairing Matrix",
+    "17. Risk Arithmetic, Partial Exits & Invalidation Discipline",
+    "18. Eight Mistakes Beginners & Intermediates Make with MMBM",
+    "19. Pre-Execution MMBM / MMSM Verification Routine",
+    "20. Complete Glossary of Market Maker Model Terms (20 Terms)",
+    "21. Frequently Asked Questions (MMBM & MMSM)",
+    "What is a Market Maker Buy Model (MMBM) in simple terms?+",
+    "What is the main difference between MMBM and MMSM?+",
+    "What is Original Consolidation and why does price return to it?+",
+    "How do you confirm a Smart Money Reversal without guessing the bottom?+",
+    "What is the 50% Equilibrium rule in a Market Maker Model?+",
+    "What is the difference between a Low-Risk Buy and Re-Accumulation Stage 1?+",
+    "How do LRLR and HRLR affect a Market Maker Model?+",
+    "What is the difference between CISD and MSS at the SMR?+",
+    "Can you trade a Market Maker Model on 1-minute or Daily charts?+",
+    "When does a Market Maker Buy Model fail or invalidate?+",
+    "22. Technical Market References & Next Practice",
+    "Short-Term Swing Execution & Midweek Reversal Summary",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "mmbm",
+      "term": "Market Maker Buy Model (MMBM)",
+      "summary": "A structured ICT price-curve framework that maps a complete two-sided market cycle: price consolidates at an initial range, sells down in controlled steps to build sell-side liquidity, sweeps into a Higher Timeframe Discount PD Array to trigger a Smart Money Reversal, and then climbs symmetrically up a Buy-Side Delivery Curve toward the original consolidation high.",
+      "rules": [
+        "Do not initiate new buys above Equilibrium (Premium)",
+        "Must have a Higher Timeframe PD Array tag and liquidity sweep before SMR"
+      ],
+      "prerequisites": [
+        "Dealing Range Equilibrium",
+        "HTF Discount PD Array"
+      ],
+      "citations": [
+        {
+          "url": "/learn/ict-charter-models-6-and-7-universal-models/",
+          "heading": "Quick Answer",
+          "quote": "A Market Maker Buy Model (MMBM) is a structured ICT price-curve framework that maps a complete two-sided market cycle: price consolidates at an initial range (Original Consolidation), sells down in controlled steps to build sell-side liquidity, sweeps into a Higher Timeframe Discount PD Array to trigger a Smart Money Reversal (SMR), and then climbs symmetrically up a Buy-Side Delivery Curve toward the original consolidation high (Terminus).",
+          "capturedAt": "2026-12-25T07:47:16.910Z"
+        }
+      ]
+    },
+    {
+      "id": "mmsm",
+      "term": "Market Maker Sell Model (MMSM)",
+      "summary": "The exact vertical mirror of an MMBM (inverted-U curve) where price starts in an Original Consolidation near lower prices, climbs along a Buy-Side Delivery Curve to engineer buy-side stops, taps a Higher Timeframe Premium PD Array at the Smart Money Reversal, and unwinds lower along a Sell-Side Delivery Curve back into the original lows.",
+      "rules": [
+        "Prohibits new shorts below Equilibrium (Discount)"
+      ],
+      "prerequisites": [
+        "Dealing Range Equilibrium",
+        "HTF Premium PD Array"
+      ],
+      "citations": [
+        {
+          "url": "/learn/ict-charter-models-6-and-7-universal-models/",
+          "heading": "2. What Is a Market Maker Model? (MMBM vs. MMSM Defined)",
+          "quote": "A Market Maker Sell Model (MMSM) is the exact vertical mirror (an inverted-U curve): price starts in an Original Consolidation near lower prices, climbs along a Buy-Side Delivery Curve to engineer buy-side stops, taps a Higher Timeframe Premium PD Array at the Smart Money Reversal, and unwinds lower along a Sell-Side Delivery Curve back into the original lows.",
+          "capturedAt": "2026-12-25T07:47:16.910Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-market-maker-figure-mmbm-comic-intro",
+      "route": "/learn/ict-charter-models-6-and-7-universal-models/",
+      "type": "svg",
+      "selector": "figure[data-market-maker-figure=\"mmbm-comic-intro\"]",
+      "caption": "Stage 1: Sideways Original Consolidation sits quietly before any breakout chase begins.",
+      "domHash": "ff0d86e3849c0a14",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Stage 1: Sideways Original Consolidation sits quietly before any breakout chase begins. on \"Market Maker Models: MMBM and MMSM\". Stage 1: Sideways Original Consolidation sits quietly before any breakout chase begins.",
+        "keyElements": [
+          "Orig. Consol.",
+          "HTF Discount",
+          "Chaser: Selling every dip!",
+          "Planner: Waiting at Discount..."
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:20:50.748Z"
+      }
+    },
+    {
+      "elementId": "data-market-maker-figure-animated-mmbm-lifecycle",
+      "route": "/learn/ict-charter-models-6-and-7-universal-models/",
+      "type": "interactive",
+      "selector": "figure[data-market-maker-figure=\"animated-mmbm-lifecycle\"]",
+      "caption": "Viewing Stage: 3. Smart Money Reversal at 1.0800",
+      "domHash": "40f7f8574474eb49",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Viewing Stage: 3. Smart Money Reversal at 1.0800 on \"Market Maker Models: MMBM and MMSM\". Viewing Stage: 3. Smart Money Reversal at 1.0800 Includes interactive step/playback controls.",
+        "keyElements": [
+          "Orig. Consol.",
+          "Terminus 1.0920",
+          "50% Gate 1.0860",
+          "SMR 1.0800 · HTF Discount",
+          "SS-1 Shelf",
+          "SS-2 Shelf"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T15:22:26.263Z"
+      }
+    },
+    {
+      "elementId": "data-market-maker-figure-mmbm-mmsm-symmetry",
+      "route": "/learn/ict-charter-models-6-and-7-universal-models/",
+      "type": "svg",
+      "selector": "figure[data-market-maker-figure=\"mmbm-mmsm-symmetry\"]",
+      "domHash": "162318d0c7e6f031",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-market-maker-figure-mmbm-mmsm-symmetry on \"Market Maker Models: MMBM and MMSM\".",
+        "keyElements": [
+          "Symmetry Axis",
+          "Original Consol. (BSL Target)",
+          "Left: Sell-Side Curve",
+          "Right: Buy-Side Curve",
+          "HTF Discount SMR",
+          "LRB",
+          "Re-Accumulation Flip"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:24:01.210Z"
+      }
+    },
+    {
+      "elementId": "data-market-maker-figure-model6-equilibrium-gauge",
+      "route": "/learn/ict-charter-models-6-and-7-universal-models/",
+      "type": "svg",
+      "selector": "figure[data-market-maker-figure=\"model6-equilibrium-gauge\"]",
+      "domHash": "42abf7e5ee0f7591",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-market-maker-figure-model6-equilibrium-gauge on \"Market Maker Models: MMBM and MMSM\".",
+        "keyElements": [
+          "PREMIUM — Avoid Discount Longs",
+          "DISCOUNT — Longs Permitted",
+          "50% Eq / SMR Gate: 1.0860",
+          "OTE 70.5%: 1.0835",
+          "1.0835 (29.2%)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:25:37.399Z"
+      }
+    },
+    {
+      "elementId": "data-market-maker-figure-lrlr-vs-hrlr-characters",
+      "route": "/learn/ict-charter-models-6-and-7-universal-models/",
+      "type": "svg",
+      "selector": "figure[data-market-maker-figure=\"lrlr-vs-hrlr-characters\"]",
+      "domHash": "8a2fd77f1a42f149",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-market-maker-figure-lrlr-vs-hrlr-characters on \"Market Maker Models: MMBM and MMSM\".",
+        "keyElements": [
+          "Open Liquidity Corridor — Fast Delivery",
+          "Smooth EQH Target"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:27:12.609Z"
+      }
+    },
+    {
+      "elementId": "data-market-maker-figure-cisd-vs-smr-detector",
+      "route": "/learn/ict-charter-models-6-and-7-universal-models/",
+      "type": "svg",
+      "selector": "figure[data-market-maker-figure=\"cisd-vs-smr-detector\"]",
+      "domHash": "0ef588b4705bcbf2",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-market-maker-figure-cisd-vs-smr-detector on \"Market Maker Models: MMBM and MMSM\".",
+        "keyElements": [
+          "SVG element (figure[data-market-maker-figure=\"cisd-vs-smr-detector\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:28:48.045Z"
+      }
+    },
+    {
+      "elementId": "data-market-maker-figure-left-to-right-flip",
+      "route": "/learn/ict-charter-models-6-and-7-universal-models/",
+      "type": "svg",
+      "selector": "figure[data-market-maker-figure=\"left-to-right-flip\"]",
+      "domHash": "81ebcb9e9699b3bc",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-market-maker-figure-left-to-right-flip on \"Market Maker Models: MMBM and MMSM\".",
+        "keyElements": [
+          "Left Bearish FVG / OB",
+          "Right Body Break Through Shelf",
+          "Flipped Bullish IFVG / Breaker · Re-Accumulation Entry",
+          "To Terminus"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:30:23.308Z"
+      }
+    },
+    {
+      "elementId": "data-market-maker-figure-mtf-alignment-matrix",
+      "route": "/learn/ict-charter-models-6-and-7-universal-models/",
+      "type": "svg",
+      "selector": "figure[data-market-maker-figure=\"mtf-alignment-matrix\"]",
+      "caption": "Key Filter: Pair 20-day IPDA lookback with Tuesday/Wednesday Midweek Reversal windows.",
+      "domHash": "d7a7773492778d2c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Key Filter: Pair 20-day IPDA lookback with Tuesday/Wednesday Midweek Reversal windows. on \"Market Maker Models: MMBM and MMSM\". Key Filter: Pair 20-day IPDA lookback with Tuesday/Wednesday Midweek Reversal windows.",
+        "keyElements": [
+          "SVG element (figure[data-market-maker-figure=\"mtf-alignment-matrix\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T15:31:58.094Z"
+      }
+    }
+  ]
+}

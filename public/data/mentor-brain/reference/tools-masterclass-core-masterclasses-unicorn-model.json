@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-core-masterclasses-unicorn-model",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/core-masterclasses/unicorn-model/",
+  "title": "ICT Unicorn model: breaker block and FVG overlap",
+  "contentHash": "2e9f43efeb2ea043a0d23d3f0b807a03ae28399bc4dbc9536fa529182155d3b2",
+  "learnedAt": "2026-12-25T07:57:32.323Z",
+  "rawTextLength": 4762,
+  "headings": [
+    "ICT Unicorn model: breaker block and FVG overlap",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Liquidity Purge",
+    "Breaker + FVG Creation",
+    "Convergence Retest",
+    "Explosive Selloff",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Does a Unicorn setup require a session high or low to be swept?",
+    "What does The ICT Unicorn Model (Breaker and FVG Confluence) study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "ict-unicorn-model",
+      "term": "ICT Unicorn Model",
+      "summary": "The ICT Unicorn Model combines a breaker block and a fair value gap in an overlapping price area after a liquidity excursion.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/unicorn-model/",
+          "heading": "The core idea",
+          "quote": "In ICT teaching, the Unicorn Model combines a breaker block and a fair value gap in an overlapping price area after a liquidity excursion.",
+          "capturedAt": "2026-12-25T07:57:32.323Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-core-masterclasses-unicorn-model-vis-1",
+      "route": "/tools/masterclass/core-masterclasses/unicorn-model/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "Purple Breaker Block corridor overlapping yellow Fair Value Gap corridor, with an entry pin right at the intersection and target at clean equal lows.",
+      "domHash": "358d4c60fd397f5f",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Purple Breaker Block corridor overlapping yellow Fair Value Gap corridor, with an entry pin right at the intersection and target at clean equal lows. on \"ICT Unicorn model: breaker block and FVG overlap\". Purple Breaker Block corridor overlapping yellow Fair Value Gap corridor, with an entry pin right at the intersection and target at clean equal lows. Includes interactive step/playback controls.",
+        "keyElements": [
+          "PREVIOUS DAILY HIGH (PDH / BSL POOL)",
+          "1. Swing Low (Future Breaker)",
+          "2. STOP RAID (PDH)",
+          "-BREAKER BLOCK",
+          "DISPLACEMENT FVG",
+          "🦄 UNICORN ZONE (OVERLAP)",
+          "3. EXECUTE SHORT ENTRY",
+          "Stop above Breaker & FVG High"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:14:10.406Z"
+      }
+    }
+  ]
+}

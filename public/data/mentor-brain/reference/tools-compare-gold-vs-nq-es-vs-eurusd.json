@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-gold-vs-nq-es-vs-eurusd",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/gold-vs-nq-es-vs-eurusd/",
+  "title": "Gold (XAUUSD) vs. NQ/ES vs. EUR/USD Execution Profiles",
+  "contentHash": "a6f086216a239db31f1be3440322448e2721943591027cd5587439a85eca0ec7",
+  "learnedAt": "2026-12-25T08:02:33.955Z",
+  "rawTextLength": 4911,
+  "headings": [
+    "Gold (XAUUSD) vs. NQ/ES vs. EUR/USD Execution Profiles",
+    "Key Operational Distinction",
+    "Compare Execution Profiles Across Trading Sessions",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "gold-nq-es-eurusd-execution-profiles",
+      "term": "Gold (XAUUSD) vs. NQ/ES vs. EUR/USD Execution Profiles",
+      "summary": "Gold and Nasdaq (NQ) exhibit high volatility with rapid multi-tier sweeps and deep wicks, demanding wider volatility buffers and patience for post-spike confirmation. In contrast, EUR/USD and S&P 500 (ES) offer smoother, tighter-spread delivery with lower spread and slippage on normal sessions.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/gold-vs-nq-es-vs-eurusd/",
+          "heading": "Key Operational Distinction",
+          "quote": "Gold and NQ demand wider volatility buffers and patience for post-spike confirmation; EUR/USD and ES offer smoother, tighter-spread delivery.",
+          "capturedAt": "2026-12-25T08:02:33.955Z"
+        },
+        {
+          "url": "/tools/compare/gold-vs-nq-es-vs-eurusd/",
+          "heading": "Structural Specification Matrix",
+          "quote": "High; rapid multi-tier sweeps and deep wicks.",
+          "capturedAt": "2026-12-25T08:02:33.955Z"
+        },
+        {
+          "url": "/tools/compare/gold-vs-nq-es-vs-eurusd/",
+          "heading": "Structural Specification Matrix",
+          "quote": "Moderate/measured; smoother technical delivery.",
+          "capturedAt": "2026-12-25T08:02:33.955Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/gold-vs-nq-es-vs-eurusd/",
+      "type": "interactive",
+      "selector": "#microstructure-lab",
+      "caption": "Compare Execution Profiles Across Trading Sessions",
+      "domHash": "23aaadbdab9c770b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Compare Execution Profiles Across Trading Sessions on \"Gold (XAUUSD) vs. NQ/ES vs. EUR/USD Execution Profiles\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "Compare Execution Profiles Across Trading Sessions",
+          "NQ & Gold Print Deepest Sweep Wicks"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:54:31.094Z"
+      }
+    }
+  ]
+}

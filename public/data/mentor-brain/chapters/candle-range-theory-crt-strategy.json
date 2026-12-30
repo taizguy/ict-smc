@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-62-candle-range-theory-crt-strategy",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/candle-range-theory-crt-strategy/",
+  "title": "Candle Range Theory: Boundaries and Tests",
+  "contentHash": "e51abc001b2dc3d438ec2ad7e021e0ee12e13df732a4a13b7c52ce6151ea8f4f",
+  "learnedAt": "2026-12-25T07:45:38.803Z",
+  "rawTextLength": 12074,
+  "headings": [
+    "Candle Range Theory: Boundaries and Tests",
+    "Key Takeaways",
+    "Reference Candles: A Descriptive Study",
+    "Sweep-and-Return vs. Outside-Close Continuation",
+    "Multi-Session Stacking and Equilibrium Targets",
+    "An Original Range-Replay Exercise",
+    "Live CRT Reference Candle & Midpoint Replay Calculator",
+    "Four-Step Blind Candle-Range Audit",
+    "Three CRT Hindsight Traps & Verification Checklist",
+    "Frequently Asked Questions",
+    "What does Candle Range Theory (CRT) mean?+",
+    "Is Candle Range Theory a verified original ICT lecture system?+",
+    "What separates a valid CRT sweep from a trend continuation breakout?+",
+    "Is the 50% midpoint of a CRT candle also a Fair Value Gap?+",
+    "Why should Asian, London, and Venom ranges never be mixed carelessly?+",
+    "Does a swept reference candle guarantee price will reach the opposite extreme?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "crt-definition",
+      "term": "Candle Range Theory (CRT)",
+      "summary": "Candle Range Theory treats a single completed higher-timeframe candlestick as a self-contained dealing range with defined high, low, and 50 percent midpoint boundaries.",
+      "rules": [
+        "Only a closed reference bar supplies non-retroactive High, Low, and Equilibrium boundaries.",
+        "Return-inside CRT branches require Candle 2 to close back inside the reference range; sustained closes outside indicate expansion."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/candle-range-theory-crt-strategy/",
+          "heading": "Candle Range Theory: Boundaries and Tests",
+          "quote": "Candle Range Theory (CRT) treats a single completed higher-timeframe candlestick-such as an H4 or Daily bar-as a self-contained dealing range with defined high, low, and 50% midpoint boundaries.",
+          "capturedAt": "2026-12-25T07:45:38.803Z"
+        }
+      ]
+    },
+    {
+      "id": "equilibrium-midpoint",
+      "term": "50% Equilibrium Midpoint",
+      "summary": "The midpoint is the arithmetic average of the saved high and low of a reference candle, acting as a neutral benchmark rather than a compulsory rejection or FVG source.",
+      "rules": [
+        "Midpoint arithmetic and three-candle imbalance geometry are completely separate chart measurements.",
+        "It is not a compulsory rejection, partial-exit level or source of a new FVG."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/candle-range-theory-crt-strategy/",
+          "heading": "Multi-Session Stacking and Equilibrium Targets",
+          "quote": "Equilibrium = (C1_High + C1_Low) / 2; Normalized Location (%) = ((Price − C1_Low) / (C1_High − C1_Low)) × 100.",
+          "capturedAt": "2026-12-25T07:45:38.803Z"
+        }
+      ]
+    },
+    {
+      "id": "sweep-and-return",
+      "term": "Sweep-and-Return vs. Outside-Close Continuation",
+      "summary": "CRT templates distinguish between Candle 2 probing beyond a reference extreme before closing back inside versus closing strongly outside the range.",
+      "rules": [
+        "C2 body close relative to C1 extremes distinguishes inside-close CRT candidates from trend-expansion closes outside.",
+        "Fading as a trap contradicts close evidence; retain trend breakouts honestly in study log."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/candle-range-theory-crt-strategy/",
+          "heading": "Sweep-and-Return vs. Outside-Close Continuation",
+          "quote": "In popular three-candle CRT templates, Candle 1 sets the reference range, Candle 2 briefly probes beyond Candle 1's high or low before closing back inside, and Candle 3 tests whether price delivers toward equilibrium or the opposing boundary.",
+          "capturedAt": "2026-12-25T07:45:38.803Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-crt-figure-hero",
+      "route": "/learn/candle-range-theory-crt-strategy/",
+      "type": "svg",
+      "selector": "figure[data-crt-figure=\"hero\"]",
+      "caption": "Choose one completed candle, lock its timeframe and session cutoff, and treat extremes as testable boundaries rather than promises.",
+      "domHash": "53efa90be07eb2d6",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Choose one completed candle, lock its timeframe and session cutoff, and treat extremes as testable boundaries rather than promises. on \"Candle Range Theory: Boundaries and Tests\". Choose one completed candle, lock its timeframe and session cutoff, and treat extremes as testable boundaries rather than promises.",
+        "keyElements": [
+          "C1 Bar",
+          "Upper 50%–100% Premium Zone (Reference High)",
+          "Look for failed high breakouts closing <= C1 High",
+          "50% Mid = (H + L) / 2",
+          "Lower 0%–50% Discount Zone (Reference Low)",
+          "Look for failed low sweeps closing >= C1 Low"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:28:26.115Z"
+      }
+    },
+    {
+      "elementId": "data-crt-figure-sequence3",
+      "route": "/learn/candle-range-theory-crt-strategy/",
+      "type": "svg",
+      "selector": "figure[data-crt-figure=\"sequence3\"]",
+      "caption": "Separate inside-close rejections from expansion closes outside the container before applying lower-timeframe entries.",
+      "domHash": "6fca015ea4849b09",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Separate inside-close rejections from expansion closes outside the container before applying lower-timeframe entries. on \"Candle Range Theory: Boundaries and Tests\". Separate inside-close rejections from expansion closes outside the container before applying lower-timeframe entries.",
+        "keyElements": [
+          "Branch A: Wick Sweep + Inside Close",
+          "C1 sets bounds -> C2 pierces extreme by wick",
+          "C2 closes back inside -> evaluate LTF shift",
+          "Opposing range border stays conditional target",
+          "Branch B: Body Closes Outside Range",
+          "C2 closes strongly beyond C1 High or Low",
+          "Fading as a trap contradicts close evidence",
+          "Retain trend breakouts honestly in study log"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:30:01.562Z"
+      }
+    },
+    {
+      "elementId": "data-crt-figure-stacking",
+      "route": "/learn/candle-range-theory-crt-strategy/",
+      "type": "svg",
+      "selector": "figure[data-crt-figure=\"stacking\"]",
+      "caption": "Each session reference demands consistent start and end boundaries—never blend incomplete London highs with fixed Venom anchors.",
+      "domHash": "25bc5b8edbe42445",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Each session reference demands consistent start and end boundaries—never blend incomplete London highs with fixed Venom anchors. on \"Candle Range Theory: Boundaries and Tests\". Each session reference demands consistent start and end boundaries—never blend incomplete London highs with fixed Venom anchors.",
+        "keyElements": [
+          "1. Asian Range Container",
+          "Separate overnight clock bounds",
+          "Log fixed H/L before 02:00 ET",
+          "2. London Window Integrity",
+          "Do not freeze at 08:30 ET",
+          "If end time is later, await close",
+          "3. Distinct Venom Reference",
+          "Dedicated opening-range rule"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:31:36.764Z"
+      }
+    },
+    {
+      "elementId": "data-crt-figure-equilibrium",
+      "route": "/learn/candle-range-theory-crt-strategy/",
+      "type": "svg",
+      "selector": "figure[data-crt-figure=\"equilibrium\"]",
+      "caption": "Respect the difference between arithmetic range midpoints and three-candle imbalance formations.",
+      "domHash": "2692bcc413cb2c40",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Respect the difference between arithmetic range midpoints and three-candle imbalance formations. on \"Candle Range Theory: Boundaries and Tests\". Respect the difference between arithmetic range midpoints and three-candle imbalance formations.",
+        "keyElements": [
+          "Observable Arithmetic Fact",
+          "Exact Midpoint = (C1 High + C1 Low) / 2",
+          "Splits saved candle cleanly into 2 halves",
+          "Useful neutral benchmark in blind replay",
+          "Not Automatic Rules",
+          "Not a compulsory rejection or partial exit",
+          "Does not generate a new Fair Value Gap",
+          "Separate FVGs require 3-candle geometry"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:33:12.155Z"
+      }
+    },
+    {
+      "elementId": "data-crt-figure-scene",
+      "route": "/learn/candle-range-theory-crt-strategy/",
+      "type": "interactive",
+      "selector": "figure[data-crt-figure=\"scene\"]",
+      "caption": "Candle 2 body close relative to C1 extremes distinguishes inside-close CRT candidates from trend-expansion closes outside.",
+      "domHash": "347ebfb015052d29",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Candle 2 body close relative to C1 extremes distinguishes inside-close CRT candidates from trend-expansion closes outside. on \"Candle Range Theory: Boundaries and Tests\". Candle 2 body close relative to C1 extremes distinguishes inside-close CRT candidates from trend-expansion closes outside. Includes interactive step/playback controls.",
+        "keyElements": [
+          "C1 High (120)",
+          "50% Mid (110)",
+          "C1 Low (100)",
+          "C1",
+          "1. C1 Range Locked (100–120)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T13:34:48.845Z"
+      }
+    },
+    {
+      "elementId": "data-crt-figure-calculator",
+      "route": "/learn/candle-range-theory-crt-strategy/",
+      "type": "svg",
+      "selector": "figure[data-crt-figure=\"calculator\"]",
+      "domHash": "18b4d822790eb66b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-crt-figure-calculator on \"Candle Range Theory: Boundaries and Tests\".",
+        "keyElements": [
+          "SVG element (figure[data-crt-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:36:23.519Z"
+      }
+    },
+    {
+      "elementId": "data-crt-figure-replay",
+      "route": "/learn/candle-range-theory-crt-strategy/",
+      "type": "svg",
+      "selector": "figure[data-crt-figure=\"replay\"]",
+      "domHash": "4973a6a2751672fa",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-crt-figure-replay on \"Candle Range Theory: Boundaries and Tests\".",
+        "keyElements": [
+          "SVG element (figure[data-crt-figure=\"replay\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:37:58.102Z"
+      }
+    },
+    {
+      "elementId": "data-crt-figure-checklist",
+      "route": "/learn/candle-range-theory-crt-strategy/",
+      "type": "svg",
+      "selector": "figure[data-crt-figure=\"checklist\"]",
+      "domHash": "5421457b6e371a89",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-crt-figure-checklist on \"Candle Range Theory: Boundaries and Tests\".",
+        "keyElements": [
+          "SVG element (figure[data-crt-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T13:39:33.132Z"
+      }
+    }
+  ]
+}

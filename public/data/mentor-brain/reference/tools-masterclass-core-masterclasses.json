@@ -6,7 +6,7 @@
   "route": "/tools/masterclass/core-masterclasses/",
   "title": "Core ICT Concepts: Visual Masterclasses",
   "contentHash": "3e628949150247033cf40e36cc28b65fc01df7e5f1e87965b81b616c97390bc4",
-  "learnedAt": "2026-12-24T12:57:28.078Z",
+  "learnedAt": "2026-12-25T07:56:10.574Z",
   "rawTextLength": 3516,
   "headings": [
     "Core ICT Concepts: Visual Masterclasses",
@@ -28,17 +28,197 @@
   ],
   "concepts": [
     {
-      "id": "ref-tools-masterclass-core-masterclasses-core-ict-concepts-visua",
-      "term": "Core ICT Concepts: Visual Masterclasses",
-      "summary": "Core ICT Concepts: Visual Masterclasses\n\nThe frameworks behind the setup. Begin here when you can read candles and identify swing structure.",
+      "id": "weekly-move",
+      "term": "How Smart Money Engineers a Weekly Move",
+      "summary": "Study the weekly opening reference, expansion and Friday retracement framework.",
       "rules": [],
       "prerequisites": [],
       "citations": [
         {
           "url": "/tools/masterclass/core-masterclasses/",
-          "heading": "Core ICT Concepts: Visual Masterclasses",
-          "quote": "Core ICT Concepts: Visual Masterclasses\n\nThe frameworks behind the setup. Begin here when you can read candles and identify swing structure.",
-          "capturedAt": "2026-12-24T12:57:28.078Z"
+          "heading": "How Smart Money Engineers a Weekly Move",
+          "quote": "How Smart Money Engineers a Weekly Move",
+          "capturedAt": "2026-12-25T07:56:10.574Z"
+        }
+      ]
+    },
+    {
+      "id": "dol-masterclass",
+      "term": "The Draw on Liquidity (DOL) Masterclass",
+      "summary": "Compare reference highs and lows when defining a draw on liquidity.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/",
+          "heading": "The Draw on Liquidity (DOL) Masterclass",
+          "quote": "The Draw on Liquidity (DOL) Masterclass",
+          "capturedAt": "2026-12-25T07:56:10.574Z"
+        }
+      ]
+    },
+    {
+      "id": "ict-2022-model",
+      "term": "ICT 2022 Mentorship Model Framework",
+      "summary": "Follow the sweep, displacement and FVG-return sequence in the 2022 model.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/",
+          "heading": "ICT 2022 Mentorship Model Framework",
+          "quote": "ICT 2022 Mentorship Model Framework",
+          "capturedAt": "2026-12-25T07:56:10.574Z"
+        }
+      ]
+    },
+    {
+      "id": "cisd-masterclass",
+      "term": "Change In State of Delivery (C.I.S.D) Masterclass",
+      "summary": "Examine the candle-close reference used for a change in state of delivery.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/",
+          "heading": "Change In State of Delivery (C.I.S.D) Masterclass",
+          "quote": "Change In State of Delivery (C.I.S.D) Masterclass",
+          "capturedAt": "2026-12-25T07:56:10.574Z"
+        }
+      ]
+    },
+    {
+      "id": "ifvg-masterclass",
+      "term": "Inversion Fair Value Gap (I.F.V.G) Masterclass",
+      "summary": "Compare a gap's original use with its later inversion and retest.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/",
+          "heading": "Inversion Fair Value Gap (I.F.V.G) Masterclass",
+          "quote": "Inversion Fair Value Gap (I.F.V.G) Masterclass",
+          "capturedAt": "2026-12-25T07:56:10.574Z"
+        }
+      ]
+    },
+    {
+      "id": "silver-bullet",
+      "term": "ICT Silver Bullet Model Masterclass",
+      "summary": "Study the Silver Bullet time windows alongside displacement and FVG conditions.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/",
+          "heading": "ICT Silver Bullet Model Masterclass",
+          "quote": "ICT Silver Bullet Model Masterclass",
+          "capturedAt": "2026-12-25T07:56:10.574Z"
+        }
+      ]
+    },
+    {
+      "id": "unicorn-model",
+      "term": "The ICT Unicorn Model (Breaker and FVG Confluence)",
+      "summary": "Inspect the overlap between a breaker reference and a fair value gap.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/",
+          "heading": "The ICT Unicorn Model (Breaker and FVG Confluence)",
+          "quote": "The ICT Unicorn Model (Breaker and FVG Confluence)",
+          "capturedAt": "2026-12-25T07:56:10.574Z"
+        }
+      ]
+    },
+    {
+      "id": "org-octant-grid",
+      "term": "The Opening Range Gap (ORG) & Octant Grid",
+      "summary": "Divide the selected opening gap into octants while preserving its anchors.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/",
+          "heading": "The Opening Range Gap (ORG) & Octant Grid",
+          "quote": "The Opening Range Gap (ORG) & Octant Grid",
+          "capturedAt": "2026-12-25T07:56:10.574Z"
+        }
+      ]
+    },
+    {
+      "id": "mmxm-distribution",
+      "term": "MMXM Second Stage Distribution / Reaccumulation",
+      "summary": "Examine the second-stage distribution or reaccumulation framework.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/",
+          "heading": "MMXM Second Stage Distribution / Reaccumulation",
+          "quote": "MMXM Second Stage Distribution / Reaccumulation",
+          "capturedAt": "2026-12-25T07:56:10.574Z"
+        }
+      ]
+    },
+    {
+      "id": "standard-deviations",
+      "term": "ICT Standard Deviations for Algorithmic Projections",
+      "summary": "Project multiples of a selected range without treating them as probabilities.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/",
+          "heading": "ICT Standard Deviations for Algorithmic Projections",
+          "quote": "ICT Standard Deviations for Algorithmic Projections",
+          "capturedAt": "2026-12-25T07:56:10.574Z"
+        }
+      ]
+    },
+    {
+      "id": "ny-session-framework",
+      "term": "The New York Session: Continuation vs Reversal Framework",
+      "summary": "Compare New York continuation and reversal hypotheses in their London context.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/",
+          "heading": "The New York Session: Continuation vs Reversal Framework",
+          "quote": "The New York Session: Continuation vs Reversal Framework",
+          "capturedAt": "2026-12-25T07:56:10.574Z"
+        }
+      ]
+    },
+    {
+      "id": "smt-masterclass",
+      "term": "Smart Money Technique (SMT) Masterclass",
+      "summary": "Compare aligned market swings and note where their highs or lows diverge.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/",
+          "heading": "Smart Money Technique (SMT) Masterclass",
+          "quote": "Smart Money Technique (SMT) Masterclass",
+          "capturedAt": "2026-12-25T07:56:10.574Z"
+        }
+      ]
+    },
+    {
+      "id": "crt-masterclass",
+      "term": "Candle Range Theory (CRT) Strategy Masterclass",
+      "summary": "Study a reference candle's range, an excursion and the subsequent close.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/",
+          "heading": "Candle Range Theory (CRT) Strategy Masterclass",
+          "quote": "Candle Range Theory (CRT) Strategy Masterclass",
+          "capturedAt": "2026-12-25T07:56:10.574Z"
         }
       ]
     }
@@ -51,7 +231,25 @@
       "selector": "figure.mc-stage-front",
       "caption": "How Smart Money Engineers a Weekly MoveIllustrative concept animation",
       "domHash": "801a6ec8322809a6",
-      "hasStepControls": true
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "How Smart Money Engineers a Weekly MoveIllustrative concept animation on \"Core ICT Concepts: Visual Masterclasses\". How Smart Money Engineers a Weekly Move Illustrative concept animation Includes interactive step/playback controls.",
+        "keyElements": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Weekly opening reference",
+          "Excursion",
+          "How Smart Money Engineers a Weekly Move"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T21:55:52.871Z"
+      }
     }
   ]
 }

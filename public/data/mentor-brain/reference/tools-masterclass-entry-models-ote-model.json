@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-entry-models-ote-model",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/entry-models/ote-model/",
+  "title": "ICT optimal trade entry: OTE Fibonacci setup",
+  "contentHash": "d1a3bfac45ed498cce416ac516538fe31fd7f8c9a6040d6fd5c0640659c4e182",
+  "learnedAt": "2026-12-25T07:58:25.743Z",
+  "rawTextLength": 4367,
+  "headings": [
+    "ICT optimal trade entry: OTE Fibonacci setup",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Impulse Leg Identification",
+    "Apply Fib Tool",
+    "Highlight 70.5% Confluence",
+    "Target Extensions",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Which Fibonacci anchors should I use for OTE?",
+    "What does ICT Optimal Trade Entry (OTE) Model study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "optimal-trade-entry",
+      "term": "Optimal Trade Entry (OTE)",
+      "summary": "Optimal Trade Entry (OTE) measures a clean displacement impulse from Swing Low to Swing High, with the entry zone sitting between the 62% and 79% Fibonacci retracement levels and 70.5% as the institutional sweet spot.",
+      "rules": [
+        "Risk 1% per setup; target minimum 1:3 risk-to-reward using the -0.62 extension."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/entry-models/ote-model/",
+          "quote": "Optimal Trade Entry (OTE) measures a clean displacement impulse from Swing Low to Swing High. The model-based institutional entry zone sits between the 62% and 79% Fibonacci retracement levels, with 70.5% being the institutional sweet spot, aligned with an overlapping FVG or Order Block.",
+          "capturedAt": "2026-12-25T07:58:25.743Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-entry-models-ote-model-vis-1",
+      "route": "/tools/masterclass/entry-models/ote-model/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "Impulse swing with shaded green OTE zone between 62% and 79%, with a bold red line at 70.5% sweet spot and target at -0.62 extension.",
+      "domHash": "7e0b1555a610b9ef",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Impulse swing with shaded green OTE zone between 62% and 79%, with a bold red line at 70.5% sweet spot and target at -0.62 extension. on \"ICT optimal trade entry: OTE Fibonacci setup\". Impulse swing with shaded green OTE zone between 62% and 79%, with a bold red line at 70.5% sweet spot and target at -0.62 extension. Includes interactive step/playback controls.",
+        "keyElements": [
+          "0.0 (Swing Low)",
+          "1.0 (Swing High)",
+          "0.50 Equilibrium",
+          "0.62 Level",
+          "★ 0.705 SWEET SPOT",
+          "0.79 Level",
+          "Optimal Trade Entry (Aligned with SIBI/BISI)",
+          "Terminus Target (-0.27 / -0.62) ↑"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:32:27.633Z"
+      }
+    }
+  ]
+}

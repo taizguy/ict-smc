@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-51-the-complete-ict-top-down-model-and-execution-blueprint",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/the-complete-ict-top-down-model-and-execution-blueprint/",
+  "title": "Top-Down Analysis: Context to Execution",
+  "contentHash": "4ffedd2a1257a8db1390edd8d136fe3c09dd906c69af3c8b258bda053b18ffd1",
+  "learnedAt": "2026-12-25T07:42:55.364Z",
+  "rawTextLength": 16046,
+  "headings": [
+    "Top-Down Analysis: Context to Execution",
+    "Key Takeaways",
+    "1. What Top-Down Analysis Solves for Beginners",
+    "2. The Interbank Multi-Timeframe Hierarchy",
+    "3. ERL ↔ IRL Delivery Loop & Timeframe Pairings",
+    "4. Worked Synthetic NQ Top-Down Example (and Failure Branch)",
+    "5. 3D Timeframe Stack & Interactive Top-Down Planner",
+    "6. A Research Checklist, Not a Universal Trade Prescription",
+    "7. Multi-Asset Nuances & Common Top-Down Traps",
+    "8. Pre-Session Gate & Top-Down Analysis FAQs",
+    "What is ICT top-down analysis?+",
+    "Do I have to analyze every single timeframe from Monthly down to 1-Minute?+",
+    "Does a price reaching Discount automatically mean I should buy?+",
+    "Can I take a lower-timeframe trade against the higher-timeframe trend?+",
+    "What is the difference between ERL and IRL in top-down analysis?+",
+    "Why must retracement entries and stop-break entries be tracked separately?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Top-Down Analysis",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ict-top-down-analysis",
+      "term": "ICT top-down analysis",
+      "summary": "ICT top-down analysis connects higher-timeframe context (where price is relative to a dealing range and which liquidity pool is next) to lower-timeframe execution triggers (liquidity sweep, displacement, and entry array). Higher timeframes frame the narrative and risk boundaries, while lower timeframes define the exact invalidation, fill variant, and session timing.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-complete-ict-top-down-model-and-execution-blueprint/",
+          "quote": "ICT top-down analysis connects higher-timeframe context (where price is relative to a dealing range and which liquidity pool is next) to lower-timeframe execution triggers (liquidity sweep, displacement, and entry array). Higher timeframes frame the narrative and risk boundaries, while lower timeframes define the exact invalidation, fill variant, and session timing.",
+          "capturedAt": "2026-12-25T07:42:55.364Z"
+        }
+      ]
+    },
+    {
+      "id": "premium-and-discount",
+      "term": "Premium and Discount",
+      "summary": "Premium and discount describe location relative to selected boundaries. They do not measure fundamental value or force a reversal. A strong trending market can remain in a premium and go higher, or remain in a discount and go lower.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-complete-ict-top-down-model-and-execution-blueprint/",
+          "quote": "Premium and discount describe location relative to selected boundaries. They do not measure fundamental value or force a reversal. A strong trending market can remain in a premium and go higher, or remain in a discount and go lower.",
+          "capturedAt": "2026-12-25T07:42:55.364Z"
+        }
+      ]
+    },
+    {
+      "id": "equilibrium",
+      "term": "Equilibrium",
+      "summary": "Equilibrium (50%) = Range Low + 0.50 × (Range High − Range Low). Prices above 50% sit in Premium; prices below 50% sit in Discount relative to that chosen boundary pair.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-complete-ict-top-down-model-and-execution-blueprint/",
+          "quote": "Equilibrium (50%) = Range Low + 0.50 × (Range High − Range Low). Prices above 50% sit in Premium; prices below 50% sit in Discount relative to that chosen boundary pair.",
+          "capturedAt": "2026-12-25T07:42:55.364Z"
+        }
+      ]
+    },
+    {
+      "id": "erl-irl-delivery-loop",
+      "term": "ERL and IRL Delivery Loop",
+      "summary": "Across timeframes, price studies frequently pair External Range Liquidity (ERL-old swing highs and lows outside the range) with Internal Range Liquidity (IRL-Fair Value Gaps and Order Blocks resting inside the range). A classic top-down sequence tracks price sweeping an HTF IRL array (or raiding an ERL pool) and then rotating toward the opposite pole.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/the-complete-ict-top-down-model-and-execution-blueprint/",
+          "quote": "Across timeframes, price studies frequently pair External Range Liquidity (ERL-old swing highs and lows outside the range) with Internal Range Liquidity (IRL-Fair Value Gaps and Order Blocks resting inside the range). A classic top-down sequence tracks price sweeping an HTF IRL array (or raiding an ERL pool) and then rotating toward the opposite pole.",
+          "capturedAt": "2026-12-25T07:42:55.364Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-tda-figure-hero",
+      "route": "/learn/the-complete-ict-top-down-model-and-execution-blueprint/",
+      "type": "svg",
+      "selector": "figure[data-tda-figure=\"hero\"]",
+      "caption": "Each tier answers a different question: higher charts establish range location and targets, while lower charts verify trigger timing and stop placement.",
+      "domHash": "c1bfdddd1df154f5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Each tier answers a different question: higher charts establish range location and targets, while lower charts verify trigger timing and stop placement. on \"Top-Down Analysis: Context to Execution\". Each tier answers a different question: higher charts establish range location and targets, while lower charts verify trigger timing and stop placement.",
+        "keyElements": [
+          "1. Macro Context (MN / W1 / D1)",
+          "Dealing range high/low, Premium vs. Discount, major Buy-Side / Sell-Side Draw on Liquidity",
+          "2. Intermediate Bridge (4H / 1H)",
+          "Session swing structure, intermediate Fair Value Gaps, Order Blocks, and SMT checks",
+          "3. Session & Event Filter (Kill Zones)",
+          "Date-aware America/New_York window (London / NY AM) + scheduled CPI/FOMC check",
+          "4. LTF Trigger (15m / 5m / 1m): Sweep + MSS + Defined Variant & Stop"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:07:28.236Z"
+      }
+    },
+    {
+      "elementId": "data-tda-figure-erl-irl",
+      "route": "/learn/the-complete-ict-top-down-model-and-execution-blueprint/",
+      "type": "svg",
+      "selector": "figure[data-tda-figure=\"erl-irl\"]",
+      "caption": "Premium and Discount measure relative range position only. Always wait for local structural confirmation rather than buying blindly below 50%.",
+      "domHash": "3a1243cb98b969af",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Premium and Discount measure relative range position only. Always wait for local structural confirmation rather than buying blindly below 50%. on \"Top-Down Analysis: Context to Execution\". Premium and Discount measure relative range position only. Always wait for local structural confirmation rather than buying blindly below 50%.",
+        "keyElements": [
+          "Case A: Discount Sweep + Reversal",
+          "ERL High (BSL Target)",
+          "50% EQ",
+          "HTF IRL (FVG)",
+          "LTF MSS confirms Discount bounce toward ERL.",
+          "Case B: Remains in Discount (Continuation)",
+          "Range High",
+          "Broken IRL"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:09:04.185Z"
+      }
+    },
+    {
+      "elementId": "data-tda-figure-worked",
+      "route": "/learn/the-complete-ict-top-down-model-and-execution-blueprint/",
+      "type": "svg",
+      "selector": "figure[data-tda-figure=\"worked\"]",
+      "caption": "All synthetic NQ prices are invented for geometry study: 53.00 points risk vs. 195.00 points gross target (3.68R before spread, commission, and slippage).",
+      "domHash": "e98289403e24f4b9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "All synthetic NQ prices are invented for geometry study: 53.00 points risk vs. 195.00 points gross target (3.68R before spread, commission, and slippage). on \"Top-Down Analysis: Context to Execution\". All synthetic NQ prices are invented for geometry study: 53.00 points risk vs. 195.00 points gross target (3.68R before spread, commission, and slippage).",
+        "keyElements": [
+          "20,320.00 ERL Target (BSL)",
+          "20,200.00 (50% EQ)",
+          "20,140.00 MSS Break",
+          "5m FVG 20,115–20,128 (Entry 20,125)",
+          "20,072.00 Invalidation (Below 20,080 Sweep Low)",
+          "20,080 Sweep"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:10:40.351Z"
+      }
+    },
+    {
+      "elementId": "data-tda-figure-scene",
+      "route": "/learn/the-complete-ict-top-down-model-and-execution-blueprint/",
+      "type": "canvas",
+      "selector": "figure[data-tda-figure=\"scene\"]",
+      "caption": "Synthetic 3D geometry comparing an aligned Discount-to-ERL rotation, a failed Discount continuation model, and a bounded counter-HTF retracement.",
+      "domHash": "7d46304e705ab550",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic 3D geometry comparing an aligned Discount-to-ERL rotation, a failed Discount continuation model, and a bounded counter-HTF retracement. on \"Top-Down Analysis: Context to Execution\". Synthetic 3D geometry comparing an aligned Discount-to-ERL rotation, a failed Discount continuation model, and a bounded counter-HTF retracement. Includes interactive step/playback controls.",
+        "keyElements": [
+          "CANVAS element (figure[data-tda-figure=\"scene\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T11:12:15.873Z"
+      }
+    },
+    {
+      "elementId": "data-tda-figure-sequence",
+      "route": "/learn/the-complete-ict-top-down-model-and-execution-blueprint/",
+      "type": "svg",
+      "selector": "figure[data-tda-figure=\"sequence\"]",
+      "caption": "Step sequentially from higher-timeframe preparation to objective execution or stand-aside logging.",
+      "domHash": "51de4c51d50cc5ca",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Step sequentially from higher-timeframe preparation to objective execution or stand-aside logging. on \"Top-Down Analysis: Context to Execution\". Step sequentially from higher-timeframe preparation to objective execution or stand-aside logging.",
+        "keyElements": [
+          "SVG element (figure[data-tda-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:13:51.235Z"
+      }
+    },
+    {
+      "elementId": "data-tda-figure-calculator",
+      "route": "/learn/the-complete-ict-top-down-model-and-execution-blueprint/",
+      "type": "svg",
+      "selector": "figure[data-tda-figure=\"calculator\"]",
+      "caption": "Algebraic cost-adjusted break-even check; actual fills, partial exits, and unfilled orders alter realized outcomes.",
+      "domHash": "e8fc8d3702aa805c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Algebraic cost-adjusted break-even check; actual fills, partial exits, and unfilled orders alter realized outcomes. on \"Top-Down Analysis: Context to Execution\". Algebraic cost-adjusted break-even check; actual fills, partial exits, and unfilled orders alter realized outcomes.",
+        "keyElements": [
+          "SVG element (figure[data-tda-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:15:27.391Z"
+      }
+    },
+    {
+      "elementId": "data-tda-figure-pairing",
+      "route": "/learn/the-complete-ict-top-down-model-and-execution-blueprint/",
+      "type": "svg",
+      "selector": "figure[data-tda-figure=\"pairing\"]",
+      "caption": "Keep retracement limit rules and stop-break rules strictly separated when evaluating expectancy and net R:R.",
+      "domHash": "0e887e88d8e5f7b6",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Keep retracement limit rules and stop-break rules strictly separated when evaluating expectancy and net R:R. on \"Top-Down Analysis: Context to Execution\". Keep retracement limit rules and stop-break rules strictly separated when evaluating expectancy and net R:R.",
+        "keyElements": [
+          "Variant A: FVG Retracement Limit",
+          "• Tighter fill price & higher nominal R:R",
+          "• Risk: unfilled orders when impulse runs away",
+          "• Requires pre-set limit expiry time",
+          "Rule: Log missed fills in sample stats",
+          "Variant B: Stop-Break Execution",
+          "• Higher fill frequency on fast breakouts",
+          "• Risk: wider stop distance & entry slippage"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:17:03.607Z"
+      }
+    },
+    {
+      "elementId": "data-tda-figure-checklist",
+      "route": "/learn/the-complete-ict-top-down-model-and-execution-blueprint/",
+      "type": "svg",
+      "selector": "figure[data-tda-figure=\"checklist\"]",
+      "caption": "Completing every pre-replay gate structures disciplined chart study; it never guarantees a profitable trade.",
+      "domHash": "a15e2798e0a0715f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Completing every pre-replay gate structures disciplined chart study; it never guarantees a profitable trade. on \"Top-Down Analysis: Context to Execution\". Completing every pre-replay gate structures disciplined chart study; it never guarantees a profitable trade.",
+        "keyElements": [
+          "SVG element (figure[data-tda-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T11:18:38.929Z"
+      }
+    }
+  ]
+}

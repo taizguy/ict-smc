@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-order-blocks-order-block",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/order-blocks/order-block/",
+  "title": "Order block",
+  "contentHash": "aa6fa5164ca860f93105a26dd0f7849d87b23f0755e675d5556d0674f80f3ed6",
+  "learnedAt": "2026-12-25T08:03:55.771Z",
+  "rawTextLength": 7365,
+  "headings": [
+    "Order block",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "order-block",
+      "term": "Order block",
+      "summary": "An Order Block (OB) is a selected opposing candle or consecutive same-direction candle run immediately preceding a forceful directional departure that breaks a structural reference.",
+      "rules": [
+        "Before any return, freeze the opposing candle run and record its Opening Price, Body Range, Full Wick Range, and 50% Mean Threshold (midpoint of the selected range).",
+        "Keep the same boundary convention throughout the study."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/order-blocks/order-block/",
+          "heading": "Order block",
+          "quote": "An Order Block (OB) is a selected opposing candle or consecutive same-direction candle run immediately preceding a forceful directional departure that breaks a structural reference (often evaluated alongside a CISD). Its presence does not reveal a bank's inventory or prove unfilled institutional orders.",
+          "capturedAt": "2026-12-25T08:03:55.771Z"
+        }
+      ]
+    },
+    {
+      "id": "breaker-block",
+      "term": "Breaker block",
+      "summary": "A Breaker Block is a failed Order Block whose polarity flips after price sweeps an opposing liquidity extreme and closes decisively through the origin swing.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/order-blocks/order-block/",
+          "heading": "Order block",
+          "quote": "A Breaker Block is a failed Order Block whose polarity flips after price sweeps an opposing liquidity extreme (A-B-C) and closes decisively through the origin swing (B-D).",
+          "capturedAt": "2026-12-25T08:03:55.771Z"
+        }
+      ]
+    },
+    {
+      "id": "propulsion-block",
+      "term": "Propulsion Block",
+      "summary": "A secondary opposing candle that dips into an existing parent Order Block and launches continuation.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/order-blocks/order-block/",
+          "heading": "Order block",
+          "quote": "In the order-block taxonomy, a Propulsion Block is a secondary opposing candle that dips into an existing parent Order Block and launches continuation",
+          "capturedAt": "2026-12-25T08:03:55.771Z"
+        }
+      ]
+    },
+    {
+      "id": "reclaimed-order-block",
+      "term": "Reclaimed Order Block",
+      "summary": "A previously broken block regained via a qualifying close back through its body and opening price.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/order-blocks/order-block/",
+          "heading": "Order block",
+          "quote": "a Reclaimed Order Block is a previously broken block regained via a qualifying close back through its body and opening price.",
+          "capturedAt": "2026-12-25T08:03:55.771Z"
+        }
+      ]
+    },
+    {
+      "id": "suspension-block",
+      "term": "Suspension block",
+      "summary": "A candle whose real body sits isolated between two adjacent body-to-body Volume Imbalances while outer wicks overlap.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/order-blocks/order-block/",
+          "heading": "Order block",
+          "quote": "A Suspension Block is a candle whose real body sits isolated between two adjacent body-to-body Volume Imbalances while outer wicks overlap: bullish bodyLow(C2) > bodyHigh(C1) and bodyLow(C3) > bodyHigh(C2).",
+          "capturedAt": "2026-12-25T08:03:55.771Z"
+        }
+      ]
+    },
+    {
+      "id": "hangman-pd-array",
+      "term": "Hangman PD array",
+      "summary": "Hangman describes a small wick excursion and rejection after candle bodies suggested continuation.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/order-blocks/order-block/",
+          "heading": "Order block",
+          "quote": "Hangman describes a small wick excursion and rejection after candle bodies suggested continuation-distinct from a mechanical doji rule and related to standard Rejection Block wick studies.",
+          "capturedAt": "2026-12-25T08:03:55.771Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-order-blocks-order-block-vis-1",
+      "route": "/tools/glossary/order-blocks/order-block/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a selected down-close run has body range 99–101, full wick range 98–101, and 50% Mean Threshold at 100 (or 99.5 on full range). A mitigation retest holding 100 differs from a close below 98 invalidating the zone.",
+      "domHash": "99c0362ebaea0fe9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a selected down-close run has body range 99–101, full wick range 98–101, and 50% Mean Threshold at 100 (or 99.5 on full range). A mitigation retest holding 100 differs from a close below 98 invalidating the zone. on \"Order block\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a selected down-close run has body ra",
+        "keyElements": [
+          "Prior Swing",
+          "Bullish OB (Full Range)",
+          "50% Mean Threshold",
+          "Invalidation (Close < OB Low)",
+          "BOS Confirmed",
+          "Mitigation Test",
+          "Expansion"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:22:09.266Z"
+      }
+    }
+  ]
+}

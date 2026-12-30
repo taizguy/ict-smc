@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-92-2026-onboarding-from-vision-to-execution",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/2026-onboarding-from-vision-to-execution/",
+  "title": "Beginner Study Plan: A Trading Roadmap",
+  "contentHash": "50f0a66edb0d4690030092e1be468e95e50b210f4a84832220e08fff068682aa",
+  "learnedAt": "2026-12-25T07:54:31.238Z",
+  "rawTextLength": 13155,
+  "headings": [
+    "Beginner Study Plan: A Trading Roadmap",
+    "Key Takeaways",
+    "How should a beginner start the ICT 2026 mentorship?",
+    "How to study ICT 2026 preparation step by step",
+    "ICT 2026 preparation: a worked example",
+    "When the ICT 2026 preparation interpretation fails",
+    "Build a weekly preparation routine without predicting every day",
+    "A clean workspace: three charts, three jobs",
+    "Turn an observation into a useful daily log",
+    "A practice session with a clear finish",
+    "Frequently Asked Questions",
+    "Where should a beginner start ICT 2026?+",
+    "Does a macro give a trading direction?+",
+    "Must I trade every study day?+",
+    "Which timezone should I use?+",
+    "Does completing the course prove an edge?+",
+    "How long does a beginner trading study plan take before live readiness?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "beginner-trading-study-plan",
+      "term": "Beginner Trading Study Plan",
+      "summary": "A structured study path that starts with OHLC candle mechanics, market structure, liquidity pools, and risk limits before studying named entry models.",
+      "rules": [
+        "Master foundations before chasing entry models."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/2026-onboarding-from-vision-to-execution/",
+          "heading": "Beginner Study Plan: A Trading Roadmap",
+          "quote": "A structured beginner trading study plan starts with OHLC candle mechanics, market structure, liquidity pools, and risk limits before studying named entry models.",
+          "capturedAt": "2026-12-25T07:54:31.238Z"
+        }
+      ]
+    },
+    {
+      "id": "three-chart-workspace-architecture",
+      "term": "Three-Chart Workspace Architecture",
+      "summary": "An organizational structure using three distinct charts to maintain clear references without cluttering decision views: a context chart for dated daily and weekly references, a session chart for the morning interval, and a replay chart for the decision itself.",
+      "rules": [
+        "Keep level origin labels intact when copied between charts."
+      ],
+      "prerequisites": [
+        "Beginner Trading Study Plan"
+      ],
+      "citations": [
+        {
+          "url": "/learn/2026-onboarding-from-vision-to-execution/",
+          "heading": "A clean workspace: three charts, three jobs",
+          "quote": "Keep a context chart for dated daily and weekly references, a session chart for the chosen morning interval and a replay chart for the decision itself.",
+          "capturedAt": "2026-12-25T07:54:31.238Z"
+        }
+      ]
+    },
+    {
+      "id": "five-field-daily-observation-log",
+      "term": "Five-Field Daily Observation Log",
+      "summary": "A small record tracking sessions to separate a correct description of a sweep from a successful directional forecast.",
+      "rules": [
+        "Add the screenshot before filling the last field."
+      ],
+      "prerequisites": [
+        "Three-Chart Workspace Architecture"
+      ],
+      "citations": [
+        {
+          "url": "/learn/2026-onboarding-from-vision-to-execution/",
+          "heading": "Turn an observation into a useful daily log",
+          "quote": "Use a small record with five fields: date and instrument; the reference known before the session; the event observed; the interpretation written at that moment; and the later result.",
+          "capturedAt": "2026-12-25T07:54:31.238Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-bsp-figure-hero",
+      "route": "/learn/2026-onboarding-from-vision-to-execution/",
+      "type": "svg",
+      "selector": "figure[data-bsp-figure=\"hero\"]",
+      "caption": "Mastering foundations before chasing entry models eliminates random chart hopping.",
+      "domHash": "e39a68b0a8496d39",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Mastering foundations before chasing entry models eliminates random chart hopping. on \"Beginner Study Plan: A Trading Roadmap\". Mastering foundations before chasing entry models eliminates random chart hopping.",
+        "keyElements": [
+          "1. OHLC & Plumbing",
+          "Candles, Feeds & Sessions",
+          "2. Structure & Pools",
+          "Swings, BOS & Liquidity",
+          "3. Risk & Plan",
+          "1% Cap & Written Rules",
+          "4. One-Model Replay",
+          "5-Field Logs & Audit"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:37:12.487Z"
+      }
+    },
+    {
+      "elementId": "data-bsp-figure-worked100",
+      "route": "/learn/2026-onboarding-from-vision-to-execution/",
+      "type": "svg",
+      "selector": "figure[data-bsp-figure=\"worked100\"]",
+      "caption": "Save the chart at 09:35 when only the 99 sweep and 103 reclaim are observed—never pre-label 120 as a completed reversal.",
+      "domHash": "32d8d8156674e9f0",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Save the chart at 09:35 when only the 99 sweep and 103 reclaim are observed—never pre-label 120 as a completed reversal. on \"Beginner Study Plan: A Trading Roadmap\". Save the chart at 09:35 when only the 99 sweep and 103 reclaim are observed—never pre-label 120 as a completed reversal.",
+        "keyElements": [
+          "Conditional Target = 120",
+          "Yesterday Low = 100",
+          "Open 108 -> 99 -> 103 (Observed)",
+          "120 remains in future at 09:35"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:38:48.337Z"
+      }
+    },
+    {
+      "elementId": "data-bsp-figure-threecharts",
+      "route": "/learn/2026-onboarding-from-vision-to-execution/",
+      "type": "svg",
+      "selector": "figure[data-bsp-figure=\"threecharts\"]",
+      "caption": "Keeping three distinct chart jobs prevents burying decision bars under conflicting historical rectangles.",
+      "domHash": "ee1e482142c54dd6",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Keeping three distinct chart jobs prevents burying decision bars under conflicting historical rectangles. on \"Beginner Study Plan: A Trading Roadmap\". Keeping three distinct chart jobs prevents burying decision bars under conflicting historical rectangles.",
+        "keyElements": [
+          "Context Chart",
+          "Dated Daily & Weekly",
+          "Keep level origin labels",
+          "Session Chart",
+          "NY Window Interval",
+          "Macro timing focus only",
+          "Replay Chart",
+          "Clean Execution View"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:40:23.272Z"
+      }
+    },
+    {
+      "elementId": "data-bsp-figure-fivelog",
+      "route": "/learn/2026-onboarding-from-vision-to-execution/",
+      "type": "svg",
+      "selector": "figure[data-bsp-figure=\"fivelog\"]",
+      "caption": "Consistent five-field logging converts messy chart browsing into structured, auditable beginner practice.",
+      "domHash": "6f94a7c5926f8e16",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Consistent five-field logging converts messy chart browsing into structured, auditable beginner practice. on \"Beginner Study Plan: A Trading Roadmap\". Consistent five-field logging converts messy chart browsing into structured, auditable beginner practice.",
+        "keyElements": [
+          "5-Field Daily Observation Record",
+          "1. Date & Symbol | 2. Known Ref (100) | 3. Observed (99->103)",
+          "4. Moment Thesis + Pre-Img | 5. Later Result (Pending)",
+          "3 End-of-Session Audit Questions",
+          "1. Any future info used? 2. Was reference altered?",
+          "3. Could another learner reproduce my note?"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:41:59.445Z"
+      }
+    },
+    {
+      "elementId": "data-bsp-figure-scene",
+      "route": "/learn/2026-onboarding-from-vision-to-execution/",
+      "type": "interactive",
+      "selector": "figure[data-bsp-figure=\"scene\"]",
+      "caption": "Synthetic beginner study simulation: preserving real-time uncertainty and no-trade days builds genuine pattern recognition.",
+      "domHash": "c994d6fec56f0288",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic beginner study simulation: preserving real-time uncertainty and no-trade days builds genuine pattern recognition. on \"Beginner Study Plan: A Trading Roadmap\". Synthetic beginner study simulation: preserving real-time uncertainty and no-trade days builds genuine pattern recognition. Includes interactive step/playback controls.",
+        "keyElements": [
+          "120 High",
+          "100 Low",
+          "1. Pre-Session Refs (100 & 120)",
+          "Open 108"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T20:43:36.056Z"
+      }
+    },
+    {
+      "elementId": "data-bsp-figure-calculator",
+      "route": "/learn/2026-onboarding-from-vision-to-execution/",
+      "type": "svg",
+      "selector": "figure[data-bsp-figure=\"calculator\"]",
+      "domHash": "a7b053684c5adb69",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-bsp-figure-calculator on \"Beginner Study Plan: A Trading Roadmap\".",
+        "keyElements": [
+          "SVG element (figure[data-bsp-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:45:10.754Z"
+      }
+    },
+    {
+      "elementId": "data-bsp-figure-sequence",
+      "route": "/learn/2026-onboarding-from-vision-to-execution/",
+      "type": "svg",
+      "selector": "figure[data-bsp-figure=\"sequence\"]",
+      "domHash": "c2279a28aed2aaa9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-bsp-figure-sequence on \"Beginner Study Plan: A Trading Roadmap\".",
+        "keyElements": [
+          "SVG element (figure[data-bsp-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T20:46:47.048Z"
+      }
+    },
+    {
+      "elementId": "data-bsp-figure-checklist",
+      "route": "/learn/2026-onboarding-from-vision-to-execution/",
+      "type": "interactive",
+      "selector": "figure[data-bsp-figure=\"checklist\"]",
+      "domHash": "d12bbf27c518834a",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Visual data-bsp-figure-checklist on \"Beginner Study Plan: A Trading Roadmap\". Includes interactive step/playback controls.",
+        "keyElements": [
+          "INTERACTIVE element (figure[data-bsp-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T20:48:23.396Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-trade-models-ict-2022-model",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/trade-models/ict-2022-model/",
+  "title": "ICT 2022 model",
+  "contentHash": "423909686aa3fe2c151a248726ca69de9fd219eeaa0d8a381b6a2dfef6614f8e",
+  "learnedAt": "2026-12-25T08:04:05.901Z",
+  "rawTextLength": 7790,
+  "headings": [
+    "ICT 2022 model",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Related masterclass",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "ict-2022-model",
+      "term": "ICT 2022 model",
+      "summary": "The ICT 2022 model combines a selected liquidity reference, displacement, a structural break and an FVG return. The sequence is a conditional study framework, not a standalone signal.",
+      "rules": [
+        "The ICT 2022 sequence links a NY time window, liquidity sweep, displacement MSS, and FVG/OTE return; breaking the origin ends the study."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/ict-2022-model/",
+          "heading": "ICT 2022 model",
+          "quote": "The ICT 2022 model combines a selected liquidity reference, displacement, a structural break and an FVG return. The sequence is a conditional study framework, not a standalone signal.",
+          "capturedAt": "2026-12-25T08:04:05.901Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-trade-models-ict-2022-model-vis-1",
+      "route": "/tools/glossary/trade-models/ict-2022-model/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a low at 100 is breached to 99, price closes above swing 103 and leaves an FVG at 101–102. No return means no fill under a return-only rule.",
+      "domHash": "e0a22f4794cece33",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a low at 100 is breached to 99, price closes above swing 103 and leaves an FVG at 101–102. No return means no fill under a return-only rule. on \"ICT 2022 model\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a low at 100 is breached to 99, price closes above swing 103 and leaves an FVG at 101–102. No return means",
+        "keyElements": [
+          "NY Session Window (Context -> Entry)",
+          "Prior SSL",
+          "1. Sweep",
+          "2. Displacement MSS",
+          "3. FVG / OTE Return",
+          "4. Opposing BSL",
+          "Origin break invalidates"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:27:06.346Z"
+      }
+    }
+  ]
+}

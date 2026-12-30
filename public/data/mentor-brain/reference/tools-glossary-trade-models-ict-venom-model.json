@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-trade-models-ict-venom-model",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/trade-models/ict-venom-model/",
+  "title": "Venom model",
+  "contentHash": "49cdf4fb15b981328922d612fcfbd463666963665644beea5a7f145fe9af2e83",
+  "learnedAt": "2026-12-25T08:05:42.281Z",
+  "rawTextLength": 9094,
+  "headings": [
+    "Venom model",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Related masterclass",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "venom-model",
+      "term": "Venom model",
+      "summary": "The ICT Venom Model is a New York opening-session framework built on three events: freezing the 08:00-09:30 New York extended-hours range, a post-09:30 close beyond one boundary with an inefficient sweep leg (Fang 1), and an opposing inefficient displacement back inside the range (Fang 2).",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/ict-venom-model/",
+          "quote": "The ICT Venom Model is a New York opening-session framework built on three events: freezing the 08:00-09:30 New York extended-hours range, a post-09:30 close beyond one boundary with an inefficient sweep leg (Fang 1), and an opposing inefficient displacement back inside the range (Fang 2). Where both legs overlap, they can form a BPR or a deferred candle-open reference.",
+          "capturedAt": "2026-12-25T08:05:42.281Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-trade-models-ict-venom-model-vis-1",
+      "route": "/tools/glossary/trade-models/ict-venom-model/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: an 08:00–09:30 range spans 100–106. After 09:30, Fang 1 closes above 106 to 108 and Fang 2 displaces back inside below 106, overlapping into a 104–106 BPR; a later close back above 108 invalidates the bearish thesis.",
+      "domHash": "eea36ca5a24184ff",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: an 08:00–09:30 range spans 100–106. After 09:30, Fang 1 closes above 106 to 108 and Fang 2 displaces back inside below 106, overlapping into a 104–106 BPR; a later close back above 108 invalidates the bearish thesis. on \"Venom model\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: an 08:00–09:30 range spans 100–10",
+        "keyElements": [
+          "08:00–09:30 NY Range",
+          "Fang 1 (Post-09:30)",
+          "Close > Fang 1 High invalidates",
+          "Fang 2 Displacement",
+          "BPR / Deferred Entry"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T01:01:36.321Z"
+      }
+    }
+  ]
+}

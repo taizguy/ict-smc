@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-13-change-of-character-choch-the-first-warning",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/change-of-character-choch-the-first-warning/",
+  "title": "Change of Character (CHoCH): The First Warning",
+  "contentHash": "76bef078c24992e4203ab1126120703043c3bc1ed6afc5029f46e40a9956604e",
+  "learnedAt": "2026-12-25T07:32:38.620Z",
+  "rawTextLength": 20803,
+  "headings": [
+    "Change of Character (CHoCH): The First Warning",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. What does change of character mean in trading?",
+    "2. Bullish CHoCH vs bearish CHoCH",
+    "3. How to select the swing that matters",
+    "4. How to identify a CHoCH, step by step",
+    "5. Wick, close and displacement: state the variant",
+    "6. Worked example: the warning develops lower",
+    "7. Failed warning: price reclaims the broken low",
+    "8. A third outcome: the warning becomes a range",
+    "9. CHoCH vs BOS, MSS and CISD",
+    "10. From warning to a complete study plan",
+    "11. How to practise CHoCH without hindsight",
+    "12. Common CHoCH mistakes and corrections",
+    "13. A CHoCH decision record",
+    "14. CHoCH glossary",
+    "15. Frequently Asked Questions",
+    "What does change of character mean in trading?+",
+    "What is the difference between CHoCH and MSS?+",
+    "What happens after a CHoCH?+",
+    "How do you identify a valid CHoCH?+",
+    "Can CHoCH happen without a liquidity sweep or FVG?+",
+    "Can a CHoCH fail on a higher timeframe?+",
+    "16. A warning earns attention, not certainty",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "choch",
+      "term": "Change of Character (CHoCH)",
+      "summary": "A change of character (CHoCH) is the first qualifying break of a selected opposing swing against the sequence you were tracking, warning that the local pattern changed without guaranteeing a lasting reversal or revealing institutional activity.",
+      "rules": [
+        "The direction before the break determines the label",
+        "Choose the opposing swing before the break",
+        "Completed close beyond the selected opposing swing"
+      ],
+      "prerequisites": [
+        "A selected existing sequence",
+        "A confirmed opposing swing selected before the event"
+      ],
+      "citations": [
+        {
+          "url": "/learn/change-of-character-choch-the-first-warning/",
+          "heading": "Quick Answer",
+          "quote": "A change of character (CHoCH) is the first qualifying break of a selected opposing swing against the sequence you were tracking.",
+          "capturedAt": "2026-12-25T07:32:38.620Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-break-figure-overview",
+      "route": "/learn/change-of-character-choch-the-first-warning/",
+      "type": "interactive",
+      "selector": "figure[data-break-figure=\"overview\"]",
+      "caption": "One warning, three possible paths. Compare the fixed 108.00 reference with each later close; the initial warning is the same in all three paths.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "153bcd1a570ba695",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays an overview of three potential paths that can follow a single market warning, represented by a qualifying close at 106.00 below the fixed 108.00 reference level. The three paths branch out into lower continuation (102.00), a reclaim (113.00), and a range (106.50), illustrating that the initial warning is identical across all outcomes.",
+        "keyElements": [
+          "Qualifying close box showing 106.00 < 108.00",
+          "Three distinct branches labeled Lower continuation (102.00), Reclaim (113.00), and Range (106.50)",
+          "Caption explaining that the three branches share the same warning using invented prices on five-minute bars"
+        ],
+        "commonMistakes": [
+          "Assuming every warning automatically leads to a lasting reversal",
+          "Treating the later invented outcomes as estimated probabilities rather than separate paths",
+          "Deleting or altering the initial warning label after observing the final outcome"
+        ],
+        "verifiedAt": "2026-12-25T08:16:52.716Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-pivot",
+      "route": "/learn/change-of-character-choch-the-first-warning/",
+      "type": "svg",
+      "selector": "figure[data-break-figure=\"pivot\"]",
+      "caption": "The pivot has a recognition time. A strict three-bar pivot needs its right-hand bar. Its middle bar is not the time at which the pivot became known.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "d82f16e2398e2352",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a chart illustrating that a strict three-bar pivot needs its right-hand bar to be recognized, meaning its middle bar is not the time at which the pivot became known.",
+        "keyElements": [
+          "Three-bar pivot visualization with labeled price points 110.00, 108.00, and 111.00",
+          "A dashed blue arrow indicating the progression toward recognition",
+          "Price levels on the vertical axis including 106, 109, 112, and 114"
+        ],
+        "commonMistakes": [
+          "Treating the middle bar as the exact time at which the pivot became known",
+          "Failing to wait for the right-hand bar in a strict three-bar pivot"
+        ],
+        "verifiedAt": "2026-12-25T08:16:55.294Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-map",
+      "route": "/learn/change-of-character-choch-the-first-warning/",
+      "type": "svg",
+      "selector": "figure[data-break-figure=\"map\"]",
+      "caption": "Start with the existing sequence. Follow the four numbered anchors in order before choosing a break label.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "8109a0daebb796e4",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates how to start with an existing market sequence by following four numbered anchors in order before choosing a break label. It displays a sequence on five-minute bars using an illustrative index and invented prices.",
+        "keyElements": [
+          "Anchor 1 at 100.00",
+          "Anchor 2 at 110.00",
+          "Anchor 3 at 108.00",
+          "Anchor 4 at 120.00",
+          "Numbered sequence following four anchors in order"
+        ],
+        "commonMistakes": [
+          "Choosing a break label before following the four numbered anchors in order",
+          "Ignoring the existing sequence when mapping structure"
+        ],
+        "verifiedAt": "2026-12-25T08:16:59.593Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-reference",
+      "route": "/learn/change-of-character-choch-the-first-warning/",
+      "type": "svg",
+      "selector": "figure[data-break-figure=\"reference\"]",
+      "caption": "Freeze the reference before the event. The selected horizontal line stays fixed when later bars appear.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "43e67a6e36dfd879",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The chart illustrates how to freeze an opposing swing reference before a market event occurs. A dashed blue horizontal line is anchored at the 108.00 level, staying fixed across the numbered sequence of anchors representing an upward map.",
+        "keyElements": [
+          "Fixed horizontal line representing the 108.00 reference level",
+          "Numbered sequence of four anchors: 100.00 low, 110.00 high, 108.00 higher low, and 120.00 higher high",
+          "Chart labels including 13 / REFERENCE and illustrative index five-minute bars in America/New_York"
+        ],
+        "commonMistakes": [
+          "Moving or adjusting the horizontal reference line after later bars appear",
+          "Failing to freeze the opposing swing level before the event takes place"
+        ],
+        "verifiedAt": "2026-12-25T08:17:03.814Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-test",
+      "route": "/learn/change-of-character-choch-the-first-warning/",
+      "type": "svg",
+      "selector": "figure[data-break-figure=\"test\"]",
+      "caption": "A test is a written inequality. A touch is not a strict break. A completed close beyond the line passes this lesson’s test.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "c9e3cba92444894d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows an educational chart diagram titled 'A test is a written inequality' from a trading education lesson on Change of Character (CHoCH). It illustrates three selectable filter states—Wick only, Touch, and Close beyond—with 'Wick only' currently active. The chart displays a fixed horizontal reference line at 108.00 alongside a vertical price bar and a close value of 109.00, demonstrating that a wick excursion or close above the level does not pass the close-based bearish break test.",
+        "keyElements": [
+          "Interactive tabs for 'Wick only', 'Touch', and 'Close beyond'",
+          "A chart area displaying a fixed reference line at 108.00",
+          "A price bar showing a close value of 109.00",
+          "Text stating 'Fixed reference: 108.00 · Close: 109.00' and 'The close-based test does not pass.'",
+          "Inequality breakdowns for Wick only (109.00 >= 108.00), Touch (108.00 >= 108.00), and Close beyond (106.00 < 108.00)",
+          "Footer notes indicating illustrative index, five-minute bars, America/New_York timezone, and invented prices"
+        ],
+        "commonMistakes": [
+          "Treating a wick-only excursion or touch as a strict structural break",
+          "Confusing an intrabar crossing or wick breach with a completed candle close beyond the reference level"
+        ],
+        "verifiedAt": "2026-12-25T08:17:07.349Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-clock",
+      "route": "/learn/change-of-character-choch-the-first-warning/",
+      "type": "interactive",
+      "selector": "figure[data-break-figure=\"clock\"]",
+      "caption": "Bar open is not bar completion. Completion comes five minutes after the opening time shown, in America/New_York.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "5954e78708627a13",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates the difference between bar opening time and bar completion time for a five-minute interval in the America/New_York timezone, emphasizing that bar open is not bar completion.",
+        "keyElements": [
+          "Bar opens at 10:05",
+          "Bar closes at 10:10",
+          "Timezone: America/New_York",
+          "Interval: 5 min",
+          "Illustrative index with invented prices and no historical trading date"
+        ],
+        "commonMistakes": [
+          "Giving the close-based warning a 10:05 decision time instead of waiting for completion at 10:10",
+          "Treating bar open as bar completion"
+        ],
+        "verifiedAt": "2026-12-25T08:17:10.864Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-record",
+      "route": "/learn/change-of-character-choch-the-first-warning/",
+      "type": "interactive",
+      "selector": "figure[data-break-figure=\"record\"]",
+      "caption": "Keep event and outcome separate. Record the reference, the qualifying close and the later path in separate fields.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "3a3051611abb0413",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a diagram layout illustrating how to keep event and outcome separate in trading analysis, specifically dividing data into three distinct fields: fixed reference, qualifying close, and later outcome.",
+        "keyElements": [
+          "Fixed reference field showing a value of 108.00",
+          "Qualifying close field showing a value of 106.00",
+          "Later outcome field instructing to record separately",
+          "Numbered heading showing 13 / RECORD",
+          "Caption explaining to keep event and outcome separate across separate fields"
+        ],
+        "commonMistakes": [
+          "Combining the warning event and the later price outcome into a single label",
+          "Erasing or modifying the original warning when a later reclaim happens",
+          "Failing to record the fixed reference and qualifying close independently"
+        ],
+        "verifiedAt": "2026-12-25T08:17:15.257Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-wick",
+      "route": "/learn/change-of-character-choch-the-first-warning/",
+      "type": "svg",
+      "selector": "figure[data-break-figure=\"wick\"]",
+      "caption": "Inspect the close, not only the wick. Compare a wick-only excursion, a close exactly on the reference and a completed close beyond it.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "dc360fb2a53c972b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An illustrative chart diagram demonstrating how to inspect the close rather than only the wick when testing a fixed reference level of 108.00. The interface shows interactive options for Wick only, Touch, and Close beyond, currently highlighting the Wick only condition with a close at 109.00.",
+        "keyElements": [
+          "Fixed reference level at 108.00 displayed as a dashed horizontal line",
+          "Candlestick chart representation showing a price wick crossing the reference line with a close at 109.00",
+          "Interactive buttons for Wick only, Touch, and Close beyond",
+          "Written inequalities testing the conditions: 109.00 >= 108.00 for Wick only, 108.00 >= 108.00 for Touch, and 106.00 < 108.00 for Close beyond",
+          "Status text stating that the close-based test does not pass for the selected wick-only excursion"
+        ],
+        "commonMistakes": [
+          "Treating a wick-only excursion or touch as a confirmed strict close-based break",
+          "Failing to inspect the candle's close in addition to its wick when evaluating market structure breaks",
+          "Assuming every touch or intrabar crossing automatically validates a change of character warning"
+        ],
+        "verifiedAt": "2026-12-25T08:17:19.336Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-worked",
+      "route": "/learn/change-of-character-choch-the-first-warning/",
+      "type": "interactive",
+      "selector": "figure[data-break-figure=\"worked\"]",
+      "caption": "Reveal the evidence before the outcome. The first bar is only a wick attempt; the second completes the event. Later bars show one invented follow-through path.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "9f356f513ec4379c",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display an interactive worked example titled 'Reveal the evidence before the outcome' illustrating a Change of Character (CHoCH) on five-minute bars with a fixed reference line at 108.00. The interactive tool allows stepping through candles to show how the first bar creates only a wick attempt (109.00), the second bar completes the qualifying close event below the reference (106.00), and subsequent bars demonstrate invented follow-through paths such as lower continuation.",
+        "keyElements": [
+          "Fixed reference line at 108.00",
+          "Interactive buttons for Lower continuation, Reclaim, Range, Play, Step, Previous candle, Reveal next candle, and Reset",
+          "Five-minute OHLC candlestick representations with timestamps in America/New_York",
+          "Completed bars counter progressing from 1/5 through 3/5",
+          "Explanatory text panels tracking the state of each bar such as wick-only attempts and event qualifications"
+        ],
+        "commonMistakes": [
+          "Treating a wick-only excursion as a completed qualifying close",
+          "Assuming the warning guarantees an immediate and enduring reversal rather than keeping open multiple possible paths like a reclaim or range",
+          "Deleting or altering the initial CHoCH label after seeing a later outcome or failure"
+        ],
+        "verifiedAt": "2026-12-25T08:17:23.984Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-failed",
+      "route": "/learn/change-of-character-choch-the-first-warning/",
+      "type": "interactive",
+      "selector": "figure[data-break-figure=\"failed\"]",
+      "caption": "Same event, different later path. The first two bars are unchanged. The later reclaim defeats the local hold expectation without erasing the earlier event.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "4c4ef2d77deefe2b",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display an interactive chart demonstrating a failed CHoCH warning where price eventually reclaims the broken low level. A fixed horizontal reference line at 108.00 is tested by five-minute candles, showing an initial wick excursion, a qualifying breakout close, and a subsequent bullish reclaim candle that crosses back above the reference.",
+        "keyElements": [
+          "Fixed reference line at 108.00",
+          "Interactive controls including Play, Step, Previous candle, Reveal next candle, and Reset",
+          "Five-minute candles showing wick-only test, qualifying close, and later reclaim",
+          "Descriptive status captions explaining the candle behavior and America/New_York timestamps"
+        ],
+        "commonMistakes": [
+          "Deleting the CHoCH label after seeing the recovery to hide a failed idea",
+          "Treating the warning as a guaranteed reversal rather than tracking separate fields for the warning, reclaim, and later structure",
+          "Confusing a wick-only excursion with a completed close-based break"
+        ],
+        "verifiedAt": "2026-12-25T08:17:27.692Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-ranging",
+      "route": "/learn/change-of-character-choch-the-first-warning/",
+      "type": "interactive",
+      "selector": "figure[data-break-figure=\"ranging\"]",
+      "caption": "A warning can stay unresolved. Overlapping closes at 107.00, 105.50 and 106.50 follow the same 106.00 warning. They do not establish a clean new directional sequence.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "b5aad4052dc5fb29",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The chart illustrates that a Change of Character warning can stay unresolved, with overlapping closes following a warning that do not establish a clean new directional sequence.",
+        "keyElements": [
+          "Fixed reference line at 108.00",
+          "Five-minute OHLC bars spanning from 10:00 to 10:20",
+          "Overlapping later bars showing an unresolved outcome",
+          "Interactive controls including Play, Step, Previous candle, Reveal next candle, and Reset"
+        ],
+        "commonMistakes": [
+          "Assuming every warning automatically leads to an immediate reversal or an instant failure",
+          "Forcing unresolved overlapping price action into a clean directional sequence"
+        ],
+        "verifiedAt": "2026-12-25T08:17:31.883Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-labels",
+      "route": "/learn/change-of-character-choch-the-first-warning/",
+      "type": "interactive",
+      "selector": "figure[data-break-figure=\"labels\"]",
+      "caption": "Compare the references, not only the acronyms. BOS follows the selected sequence; CHoCH opposes it; MSS has source-specific conditions.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "e1a2f0a724583784",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The figure illustrates the distinctions between three market structure labels: BOS follows the selected sequence, CHoCH opposes it, and MSS has source-specific conditions.",
+        "keyElements": [
+          "BOS: With the selected sequence",
+          "CHoCH: Against the selected sequence",
+          "MSS: Check the named model's conditions",
+          "Illustrative index with five-minute bars in America/New_York using invented prices and no historical trading date"
+        ],
+        "commonMistakes": [
+          "Treating BOS, CHoCH, and MSS as universal synonyms or guaranteed stages of one sequence",
+          "Comparing acronyms instead of references and rules"
+        ],
+        "verifiedAt": "2026-12-25T08:17:36.404Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-risk",
+      "route": "/learn/change-of-character-choch-the-first-warning/",
+      "type": "interactive",
+      "selector": "figure[data-break-figure=\"risk\"]",
+      "caption": "Price risk and execution are different. A planned 3.00-point risk and 6.00-point reward equal 2R before costs only if the planned entry actually fills.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "7c60c99f8bea1961",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a risk and reward calculation with three boxes illustrating price risk, planned reward, and the resulting risk-to-reward ratio before costs, emphasizing that execution and fills are required.",
+        "keyElements": [
+          "110.00 - 107.00 = 3.00 Price risk",
+          "107.00 - 101.00 = 6.00 Planned reward",
+          "6.00 / 3.00 = 2R Before costs; fill required",
+          "13 / RISK label in the top right"
+        ],
+        "commonMistakes": [
+          "Assuming planned risk and reward automatically guarantee actual performance without considering execution fills",
+          "Ignoring transaction costs in the final risk-to-reward calculation"
+        ],
+        "verifiedAt": "2026-12-25T08:17:39.152Z"
+      }
+    }
+  ]
+}

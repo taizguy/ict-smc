@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-86-trading-psychology",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/trading-psychology/",
+  "title": "Trading Psychology: Fear, Greed and FOMO",
+  "contentHash": "9770c3ca4ed88639bdf905beb70d3786e59fedfecd0d730d6892d738e758b6ef",
+  "learnedAt": "2026-12-25T07:53:00.997Z",
+  "rawTextLength": 15084,
+  "headings": [
+    "Trading Psychology: Fear, Greed and FOMO",
+    "Key Takeaways",
+    "What trading psychology actually governs",
+    "The five emotional traps: fear, greed, FOMO, tilt, and revenge",
+    "Cognitive biases: loss aversion, recency, and outcome bias",
+    "The mathematics of emotional expectancy drag",
+    "Mechanical guardrails that protect the nervous system",
+    "Probabilistic thinking and post-trade process grading",
+    "Daily mental readiness and post-session reset protocol",
+    "Frequently Asked Questions",
+    "Why do beginners struggle with trading psychology even after learning chart patterns?+",
+    "How do you stop revenge trading immediately after a stop-loss?+",
+    "What causes FOMO in trading and how do you fix it?+",
+    "Why is a rule-breaking profitable trade dangerous for trading discipline?+",
+    "What position risk percentage helps keep trading emotions calm?+",
+    "Can you eliminate emotions completely when trading?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "trading-psychology",
+      "term": "Trading Psychology",
+      "summary": "Trading psychology is the practical discipline of executing written rules under uncertainty without letting fear, greed, FOMO, or tilt distort position size, entry timing, or exits.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/trading-psychology/",
+          "heading": "Trading Psychology: Fear, Greed and FOMO",
+          "quote": "Trading psychology is the practical discipline of executing written rules under uncertainty without letting fear, greed, FOMO, or tilt distort position size, entry timing, or exits.",
+          "capturedAt": "2026-12-25T07:53:00.997Z"
+        }
+      ]
+    },
+    {
+      "id": "loss-aversion",
+      "term": "Loss Aversion",
+      "summary": "Loss aversion is a bias where losses hurt roughly twice as intensely as equal gains feel rewarding, causing traders to seek relief by locking small profits early while hoping losing positions return to breakeven.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/trading-psychology/",
+          "heading": "Key Takeaways",
+          "quote": "Loss aversion makes traders seek relief by locking small profits early while hoping losing positions return to breakeven.",
+          "capturedAt": "2026-12-25T07:53:00.997Z"
+        },
+        {
+          "url": "/learn/trading-psychology/",
+          "heading": "Cognitive biases: loss aversion, recency, and outcome bias",
+          "quote": "Behavioral economics shows that losses hurt roughly twice as intensely as equal gains feel rewarding-a bias known as loss aversion.",
+          "capturedAt": "2026-12-25T07:53:00.997Z"
+        }
+      ]
+    },
+    {
+      "id": "outcome-bias",
+      "term": "Outcome Bias",
+      "summary": "Outcome bias mistakes a lucky profit for a good process, which encourages future chasing and dangerous bad habits when reversal risk is highest.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/trading-psychology/",
+          "heading": "Key Takeaways",
+          "quote": "Outcome bias mistakes lucky profit for good process, encouraging future chasing when reversal risk is highest.",
+          "capturedAt": "2026-12-25T07:53:00.997Z"
+        },
+        {
+          "url": "/learn/trading-psychology/",
+          "heading": "Cognitive biases: loss aversion, recency, and outcome bias",
+          "quote": "Outcome bias: judging a broken-rule chase that accidentally made money as a smart decision instead of a dangerous bad habit.",
+          "capturedAt": "2026-12-25T07:53:00.997Z"
+        }
+      ]
+    },
+    {
+      "id": "recency-bias",
+      "term": "Recency Bias",
+      "summary": "Recency bias is the tendency to overweight the last two or three trades, leading traders to become either overconfident after three wins or frozen after three normal stops.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/trading-psychology/",
+          "heading": "Cognitive biases: loss aversion, recency, and outcome bias",
+          "quote": "Recency bias: overweighting the last two or three trades-either becoming overconfident after three wins or freezing after three normal stops.",
+          "capturedAt": "2026-12-25T07:53:00.997Z"
+        }
+      ]
+    },
+    {
+      "id": "mechanical-guardrails",
+      "term": "Mechanical Guardrails",
+      "summary": "Mechanical guardrails are environment constraints designed to remove discretion and protect the nervous system during volatile sessions when cortisol and adrenaline rise.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/trading-psychology/",
+          "heading": "Mechanical guardrails that protect the nervous system",
+          "quote": "Professional desks do not rely on heroic self-control during volatile sessions. Instead, they engineer environment constraints that remove discretion at the exact moment cortisol and adrenaline rise.",
+          "capturedAt": "2026-12-25T07:53:00.997Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-tp-figure-hero",
+      "route": "/learn/trading-psychology/",
+      "type": "svg",
+      "selector": "figure[data-tp-figure=\"hero\"]",
+      "caption": "Every psychological label corresponds to an observable order-ticket distortion that can be measured and blocked mechanically.",
+      "domHash": "164a4c01759ac946",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Every psychological label corresponds to an observable order-ticket distortion that can be measured and blocked mechanically. on \"Trading Psychology: Fear, Greed and FOMO\". Every psychological label corresponds to an observable order-ticket distortion that can be measured and blocked mechanically.",
+        "keyElements": [
+          "1. Fear",
+          "Early Exit / Hesitation",
+          "2. Greed",
+          "Deleted Target / Hope",
+          "3. FOMO",
+          "Late Candle Chase",
+          "4. Tilt",
+          "Cognitive Fog / Drift"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:20:28.855Z"
+      }
+    },
+    {
+      "elementId": "data-tp-figure-cycle",
+      "route": "/learn/trading-psychology/",
+      "type": "svg",
+      "selector": "figure[data-tp-figure=\"cycle\"]",
+      "caption": "Inserting a timed pause between an emotional trigger and the next order click breaks the automatic stimulus-response chain.",
+      "domHash": "d353ef7a02d687e2",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Inserting a timed pause between an emotional trigger and the next order click breaks the automatic stimulus-response chain. on \"Trading Psychology: Fear, Greed and FOMO\". Inserting a timed pause between an emotional trigger and the next order click breaks the automatic stimulus-response chain.",
+        "keyElements": [
+          "Unguarded Tilt Spiral",
+          "Stop-Out -> Frustration -> Larger Lot -> Deeper Loss",
+          "No pause between orders amplifies emotional cortisol",
+          "Circuit Breaker Cooldown",
+          "Stop-Out -> 30-Min Break -> Daily Cap Check -> Calm Pass",
+          "Mandatory time friction restores cold-state reasoning"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:22:04.199Z"
+      }
+    },
+    {
+      "elementId": "data-tp-figure-biases",
+      "route": "/learn/trading-psychology/",
+      "type": "svg",
+      "selector": "figure[data-tp-figure=\"biases\"]",
+      "caption": "A lucky C-grade profit reinforces reckless sizing, whereas a disciplined -1R loss proves your stop guardrail functioned properly.",
+      "domHash": "152deaccde208db5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "A lucky C-grade profit reinforces reckless sizing, whereas a disciplined -1R loss proves your stop guardrail functioned properly. on \"Trading Psychology: Fear, Greed and FOMO\". A lucky C-grade profit reinforces reckless sizing, whereas a disciplined -1R loss proves your stop guardrail functioned properly.",
+        "keyElements": [
+          "Good Process + Win",
+          "Deserved Edge (+R)",
+          "Good Process + Loss",
+          "Normal Variance (-1R)",
+          "Bad Process + Win",
+          "Dangerous Trap (Luck)",
+          "Bad Process + Loss",
+          "Self-Inflicted Leak"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:23:39.600Z"
+      }
+    },
+    {
+      "elementId": "data-tp-figure-scene",
+      "route": "/learn/trading-psychology/",
+      "type": "interactive",
+      "selector": "figure[data-tp-figure=\"scene\"]",
+      "caption": "Synthetic behavioral simulation: mechanical cooldowns and daily caps isolate normal variance from account-damaging revenge spirals.",
+      "domHash": "db71cd4db09905f5",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic behavioral simulation: mechanical cooldowns and daily caps isolate normal variance from account-damaging revenge spirals. on \"Trading Psychology: Fear, Greed and FOMO\". Synthetic behavioral simulation: mechanical cooldowns and daily caps isolate normal variance from account-damaging revenge spirals. Includes interactive step/playback controls.",
+        "keyElements": [
+          "0.0R",
+          "-3.0R",
+          "1. Baseline (+0.0R)",
+          "Calm Ready"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T19:25:15.871Z"
+      }
+    },
+    {
+      "elementId": "data-tp-figure-calculator",
+      "route": "/learn/trading-psychology/",
+      "type": "svg",
+      "selector": "figure[data-tp-figure=\"calculator\"]",
+      "domHash": "9c7fd907daadaf45",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-tp-figure-calculator on \"Trading Psychology: Fear, Greed and FOMO\".",
+        "keyElements": [
+          "SVG element (figure[data-tp-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:26:50.564Z"
+      }
+    },
+    {
+      "elementId": "data-tp-figure-guardrails",
+      "route": "/learn/trading-psychology/",
+      "type": "svg",
+      "selector": "figure[data-tp-figure=\"guardrails\"]",
+      "caption": "Structuring order tickets and alerts before price moves removes the need to rely on live emotional willpower.",
+      "domHash": "b3b2b3b3466fb877",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Structuring order tickets and alerts before price moves removes the need to rely on live emotional willpower. on \"Trading Psychology: Fear, Greed and FOMO\". Structuring order tickets and alerts before price moves removes the need to rely on live emotional willpower.",
+        "keyElements": [
+          "1. 0.5%–1.0% Risk",
+          "Keeps streaks tolerable",
+          "2. Bracket Orders",
+          "Locks SL & TP at fill",
+          "3. Daily -2R/-3R Lock",
+          "Halts revenge clicks",
+          "4. Price Alerts",
+          "Prevents boredom chop"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:28:24.992Z"
+      }
+    },
+    {
+      "elementId": "data-tp-figure-sequence",
+      "route": "/learn/trading-psychology/",
+      "type": "interactive",
+      "selector": "figure[data-tp-figure=\"sequence\"]",
+      "domHash": "343fc8bb50c819bd",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Visual data-tp-figure-sequence on \"Trading Psychology: Fear, Greed and FOMO\". Includes interactive step/playback controls.",
+        "keyElements": [
+          "INTERACTIVE element (figure[data-tp-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T19:29:59.685Z"
+      }
+    },
+    {
+      "elementId": "data-tp-figure-checklist",
+      "route": "/learn/trading-psychology/",
+      "type": "svg",
+      "selector": "figure[data-tp-figure=\"checklist\"]",
+      "domHash": "f0139854394ec097",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-tp-figure-checklist on \"Trading Psychology: Fear, Greed and FOMO\".",
+        "keyElements": [
+          "SVG element (figure[data-tp-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T19:31:35.604Z"
+      }
+    }
+  ]
+}

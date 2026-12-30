@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-structure-cisd-vs-mss",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/structure/cisd-vs-mss/",
+  "title": "CISD vs MSS",
+  "contentHash": "718c8c691a6f844dbe5d9eac6347233a885b25527b4b14989ef27faac8baa242",
+  "learnedAt": "2026-12-25T08:06:17.080Z",
+  "rawTextLength": 5533,
+  "headings": [
+    "CISD vs MSS",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Related masterclass",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "cisd",
+      "term": "CISD",
+      "summary": "CISD uses a selected delivery-run opening reference and can occur at a different time than MSS. Neither alone confirms a lasting reversal.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/structure/cisd-vs-mss/",
+          "heading": "Definition and scope",
+          "quote": "CISD uses a selected delivery-run opening reference; MSS uses a selected structural swing. They can occur at different times and neither alone confirms a lasting reversal.",
+          "capturedAt": "2026-12-25T08:06:17.080Z"
+        }
+      ]
+    },
+    {
+      "id": "mss",
+      "term": "MSS",
+      "summary": "MSS uses a selected structural swing and can occur at a different time than CISD. Neither alone confirms a lasting reversal.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/structure/cisd-vs-mss/",
+          "heading": "Definition and scope",
+          "quote": "CISD uses a selected delivery-run opening reference; MSS uses a selected structural swing. They can occur at different times and neither alone confirms a lasting reversal.",
+          "capturedAt": "2026-12-25T08:06:17.080Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-structure-cisd-vs-mss-vis-1",
+      "route": "/tools/glossary/structure/cisd-vs-mss/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a close below the opening reference 105 occurs while swing low 102 still holds. CISD under that convention precedes MSS; a later close at 101 can satisfy the swing condition.",
+      "domHash": "9cb772fee0d68f01",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a close below the opening reference 105 occurs while swing low 102 still holds. CISD under that convention precedes MSS; a later close at 101 can satisfy the swing condition. on \"CISD vs MSS\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a close below the opening reference 105 occurs while swing low 102 still ho",
+        "keyElements": [
+          "Structural Swing Low (MSS Level)",
+          "Delivery Run Open (CISD Level)",
+          "1. CISD First",
+          "2. MSS Later",
+          "FVG"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T01:16:25.112Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-core-masterclasses-mmxm-stage2",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/core-masterclasses/mmxm-stage2/",
+  "title": "ICT MMXM: second-stage distribution and reaccumulation",
+  "contentHash": "84518a92ee794119519e99b7ed482997f1b66a2e10cddead3fc767c63ddacd99",
+  "learnedAt": "2026-12-25T07:57:44.339Z",
+  "rawTextLength": 4257,
+  "headings": [
+    "ICT MMXM: second-stage distribution and reaccumulation",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Original Consolidation",
+    "Smart Money Reversal",
+    "50% Rule Validation",
+    "Stage-2 Entry",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "How does the 2022 model fit inside an MMXM?",
+    "What does MMXM Second Stage Distribution / Reaccumulation study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "original-consolidation",
+      "term": "Original Consolidation",
+      "summary": "Marking the high and low of the initial Asian or multi-day range where institutional positions were initially built.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/mmxm-stage2/",
+          "heading": "Step-by-step breakdown",
+          "quote": "Mark high and low of the initial Asian or multi-day range.",
+          "capturedAt": "2026-12-25T07:57:44.339Z"
+        }
+      ]
+    },
+    {
+      "id": "smart-money-reversal",
+      "term": "Smart Money Reversal",
+      "summary": "Price sweeps higher timeframe liquidity and prints a CISD or Market Structure Shift.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/mmxm-stage2/",
+          "heading": "Step-by-step breakdown",
+          "quote": "Price sweeps HTF liquidity and prints CISD/MSS.",
+          "capturedAt": "2026-12-25T07:57:44.339Z"
+        }
+      ]
+    },
+    {
+      "id": "50-rule-validation",
+      "term": "50% Rule Validation",
+      "summary": "Confirmation that the impulse leg has cleared at least half the distance back to the original range.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/mmxm-stage2/",
+          "heading": "After this lesson you can",
+          "quote": "Confirm the impulse leg has cleared half the distance back to the original range.",
+          "capturedAt": "2026-12-25T07:57:44.339Z"
+        }
+      ]
+    },
+    {
+      "id": "stage-2-entry",
+      "term": "Stage-2 Entry",
+      "summary": "Buying or selling the retracement into the Stage-2 PD Array for the explosive terminal run.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/mmxm-stage2/",
+          "heading": "Step-by-step breakdown",
+          "quote": "Buy/Sell the retracement into the Stage-2 PD Array for the explosive terminal run.",
+          "capturedAt": "2026-12-25T07:57:44.339Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-core-masterclasses-mmxm-stage2-vis-1",
+      "route": "/tools/masterclass/core-masterclasses/mmxm-stage2/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "Two price phases sit on a stepped diagram, with a midpoint guide before the second expansion. Illustrative reference geometry, not a historical chart or trade signal.",
+      "domHash": "e2473078580c0969",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Two price phases sit on a stepped diagram, with a midpoint guide before the second expansion. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT MMXM: second-stage distribution and reaccumulation\". Two price phases sit on a stepped diagram, with a midpoint guide before the second expansion. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Stage one",
+          "Stage two",
+          "Midpoint review"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:17:29.346Z"
+      }
+    }
+  ]
+}

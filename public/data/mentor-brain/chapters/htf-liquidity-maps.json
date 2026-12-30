@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-24-htf-liquidity-maps",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/htf-liquidity-maps/",
+  "title": "Higher-Timeframe Liquidity Maps",
+  "contentHash": "371c01c5beb541c2b437dce90fd8d75615b7d45a522a4caa3b273c12efaa41c4",
+  "learnedAt": "2026-12-25T07:35:21.035Z",
+  "rawTextLength": 22178,
+  "headings": [
+    "Higher-Timeframe Liquidity Maps",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. Why 1-Minute Traders Fail Without an HTF Liquidity Map",
+    "2. What Are HTF Liquidity Targets? (BSL & SSL Mechanics)",
+    "3. Interactive 3D Atlas: Topographic Multi-Timeframe Liquidity Map",
+    "4. The 6-Tier Hierarchy of HTF Liquidity Targets",
+    "5. Interactive HTF Liquidity Hierarchy & Weight Explorer",
+    "6. Decoding Calendar Anchors: PMH/PML, PWH/PWL, and PDH/PDL",
+    "7. Equal Highs (EQH) & Equal Lows (EQL): Retail Patterns as Fuel",
+    "8. Internal vs. External Range Liquidity (IRL ↔ ERL Cycle)",
+    "9. Interactive IRL ↔ ERL & Premium/Discount Dealing Range Mapper",
+    "10. Liquidity Sweep vs. Breakout vs. Low-Resistance Liquidity Run (LRLR)",
+    "11. Animated Sequence Simulator: Sweep Reversal vs. LRLR vs. HRLR",
+    "12. Stacked Liquidity Confluence: When Timeframes Align",
+    "13. Interactive HTF Target, Equilibrium & Tick/Pip Distance Calculator",
+    "14. Session Killzones & Time-of-Day Filtering (America/New_York)",
+    "15. Worked Bullish Blueprint: NQ Futures PDL Sweep to PWH",
+    "16. Worked Bearish Blueprint: EUR/USD PWH Sweep to PDL + EQL",
+    "17. Advanced Context: SMT Divergence & Contract Feed Calibration",
+    "18. Invalidation Rules, News Volatility & Risk Discipline",
+    "19. Common Beginner & Intermediate Mistakes (Stick-Figure Comic)",
+    "20. Color-Coding & Chart Hygiene: Keeping Your Map Readable",
+    "21. High-Probability vs. Low-Probability HTF Map Conditions",
+    "22. Pre-Session HTF Liquidity Mapping Checklist (Interactive)",
+    "23. Frequently Asked Questions (HTF Liquidity Maps)",
+    "What is an HTF liquidity target in trading?+",
+    "Which higher timeframes are best for building a liquidity map?+",
+    "What is the difference between PDH/PDL, PWH/PWL, and PMH/PML?+",
+    "How do Internal Range Liquidity (IRL) and External Range Liquidity (ERL) work together?+",
+    "What makes Equal Highs (EQH) and Equal Lows (EQL) strong liquidity magnets?+",
+    "How do you tell a liquidity sweep apart from a true breakout?+",
+    "What is a Low-Resistance Liquidity Run (LRLR)?+",
+    "What is Stacked Liquidity confluence?+",
+    "Does an HTF liquidity target guarantee a reversal when price touches it?+",
+    "Should I trade directly inside the 50% Equilibrium of an HTF dealing range?+",
+    "Why do continuous futures charts (NQ1!) sometimes show different PDH/PWH levels than the front-month contract?+",
+    "How many HTF levels should I keep on my chart at once?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "htf-liquidity-map",
+      "term": "Higher-Timeframe Liquidity Map",
+      "summary": "A structured top-down chart overlay of Monthly, Weekly, Daily, and 4-Hour highs, lows, and equal-level clusters where resting stop orders and breakout entries concentrate.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/htf-liquidity-maps/",
+          "quote": "A Higher-Timeframe (HTF) Liquidity Map is a structured top-down chart overlay of Monthly, Weekly, Daily, and 4-Hour highs, lows, and equal-level clusters where resting stop orders and breakout entries concentrate.",
+          "capturedAt": "2026-12-25T07:35:21.035Z"
+        }
+      ]
+    },
+    {
+      "id": "bsl",
+      "term": "Buy-Side Liquidity (BSL)",
+      "summary": "Buy-stop orders resting above Previous Month Highs (PMH), Previous Week Highs (PWH), Previous Day Highs (PDH), 4H swing highs, and Equal Highs (EQH).",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/htf-liquidity-maps/",
+          "quote": "Buy-Side Liquidity (BSL): Buy-stop orders resting above Previous Month Highs (PMH), Previous Week Highs (PWH), Previous Day Highs (PDH), 4H swing highs, and Equal Highs (EQH).",
+          "capturedAt": "2026-12-25T07:35:21.035Z"
+        }
+      ]
+    },
+    {
+      "id": "ssl",
+      "term": "Sell-Side Liquidity (SSL)",
+      "summary": "Sell-stop orders resting below Previous Month Lows (PML), Previous Week Lows (PWL), Previous Day Lows (PDL), 4H swing lows, and Equal Lows (EQL).",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/htf-liquidity-maps/",
+          "quote": "Sell-Side Liquidity (SSL): Sell-stop orders resting below Previous Month Lows (PML), Previous Week Lows (PWL), Previous Day Lows (PDL), 4H swing lows, and Equal Lows (EQL).",
+          "capturedAt": "2026-12-25T07:35:21.035Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-hlm-figure-hlm-comic-intro",
+      "route": "/learn/htf-liquidity-maps/",
+      "type": "svg",
+      "selector": "figure[data-hlm-figure=\"hlm-comic-intro\"]",
+      "domHash": "0216829b14ef3563",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram compares an unmapped 1-minute trader who suffers from tunnel vision against an HTF-anchored liquidity cartographer. It illustrates how buying blind support right above an unmapped PDL leads to a sweep, whereas waiting for a PDL sweep combined with a 5-minute Market Structure Shift (MSS) enables targeting the PWH.",
+        "keyElements": [
+          "Unmapped 1M Trader box showing a trade entering right above unmapped PDL (SSL Pool) resulting in a sweep",
+          "HTF Map box showing a structured approach targeting PWH (BSL) after PDL is swept",
+          "Route A Discipline label and navigation elements"
+        ],
+        "commonMistakes": [
+          "Trading on a 1-minute chart without checking higher-timeframe range positioning",
+          "Placing orders directly inside an unmapped HTF liquidity target",
+          "Mistaking minor intraday levels for impenetrable support or resistance walls"
+        ],
+        "verifiedAt": "2026-12-25T08:26:37.451Z"
+      }
+    },
+    {
+      "elementId": "data-hlm-figure-hlm-3d-atlas",
+      "route": "/learn/htf-liquidity-maps/",
+      "type": "interactive",
+      "selector": "figure[data-hlm-figure=\"hlm-3d-atlas\"]",
+      "caption": "Daily candle wicks below PDL to sweep sell-stops, while M15 unpacks that single wick into Sweep -> CISD -> FVG. — Synthetic illustration — not live quotes.",
+      "domHash": "5d4cdefcf848b3ef",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The chart illustrates a 2-pane Higher-Timeframe and Lower-Timeframe liquidity sync map, showing how a daily candle wick below the Previous Day Low (PDL) sweeps sell-stops while the M15 timeframe unpacks that single wick into a sequence of Sweep, Change in State of Delivery (CISD), and Fair Value Gap (FVG).",
+        "keyElements": [
+          "HTF Daily pane displaying candles and a Daily Sellside Pool at the PDL level with opposing Buy-Side Liquidity at the PDH level.",
+          "LTF M15 Delivery pane showing the breakdown into Sweep, CISD, and LTF FVG Entry Zone.",
+          "Interactive control buttons including Play, Reset, and view selections like Daily Sweep -> M15 Shift.",
+          "Synthetic illustration caption explaining the multi-timeframe alignment of price delivery."
+        ],
+        "commonMistakes": [
+          "Entering trades on a 1-minute or 5-minute chart without checking Higher-Timeframe liquidity targets.",
+          "Treating HTF liquidity levels as guaranteed reversal or entry points instead of chart references.",
+          "Placing protective stops directly inside unmapped liquidity zones."
+        ],
+        "verifiedAt": "2026-12-25T08:26:41.460Z"
+      }
+    },
+    {
+      "elementId": "data-hlm-figure-hlm-hierarchy-atlas",
+      "route": "/learn/htf-liquidity-maps/",
+      "type": "svg",
+      "selector": "figure[data-hlm-figure=\"hlm-hierarchy-atlas\"]",
+      "domHash": "398966a9e613a790",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows an interactive 5-Tier HTF Liquidity Hierarchy Atlas, specifically highlighting Tier 2: PWH / PWL (Weekly) with details on resting participants and invalidation rules.",
+        "keyElements": [
+          "Tier selection tabs at the top including PMH, PWH, PDH, H4, and EQH",
+          "A vertical list of the five tiers ranging from Monthly down to EQH/EQL Clusters",
+          "Detailed information panel for Tier 2 displaying resting participants and invalidation rules"
+        ],
+        "commonMistakes": [
+          "Treating HTF liquidity levels as exact brick walls rather than zones of interest",
+          "Failing to check higher timeframes before entering trades based solely on low timeframes"
+        ],
+        "verifiedAt": "2026-12-25T08:26:48.727Z"
+      }
+    },
+    {
+      "elementId": "data-hlm-figure-hlm-irl-erl-cycle",
+      "route": "/learn/htf-liquidity-maps/",
+      "type": "svg",
+      "selector": "figure[data-hlm-figure=\"hlm-irl-erl-cycle\"]",
+      "domHash": "395750c5f86a6e2d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the interactive HTF IRL to ERL delivery cycle diagram illustrating a bullish cycle starting from a PDL swept origin, pulling back into an internal range liquidity launchpad at a 4H or Daily FVG, and targeting an external target at PWH.",
+        "keyElements": [
+          "Bullish Cycle (PDL -> FVG -> PWH) selected button",
+          "PWH External Target (ERL) dashed line at the top",
+          "4H / Daily FVG (IRL Launchpad) boxed zone",
+          "PDL Swept Origin (ERL) dashed line at the bottom",
+          "Green price trajectory line showing movement from the sweep through the internal launchpad to the external target"
+        ],
+        "commonMistakes": [
+          "Treating HTF liquidity levels as exact single-tick walls instead of zones",
+          "Failing to recognize whether price is in the ERL to IRL or IRL to ERL phase of the cycle",
+          "Placing counter-trend trades without confirming the higher timeframe draw on liquidity"
+        ],
+        "verifiedAt": "2026-12-25T08:26:52.625Z"
+      }
+    },
+    {
+      "elementId": "data-hlm-figure-hlm-sequence-simulator",
+      "route": "/learn/htf-liquidity-maps/",
+      "type": "interactive",
+      "selector": "figure[data-hlm-figure=\"hlm-sequence-simulator\"]",
+      "caption": "4. PWH Reached: Expansion delivers cleanly into Weekly BSL.",
+      "domHash": "57cf1a360df10d5c",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The image shows the fourth step of the HTF-to-LTF Liquidity Delivery Simulator, labeled as 'PDL Sweep -> PWH'. The chart illustrates price expansion delivering cleanly into Weekly Buy-Side Liquidity (BSL) after reaching the Previous Week High (PWH).",
+        "keyElements": [
+          "Step 4 / 4 indicator",
+          "Active simulator mode: PDL Sweep -> PWH",
+          "Interactive controls including Play and Reset buttons",
+          "A chart graphic showing price moving upward from a lower level to reach the upper boundary representing PWH",
+          "Caption text stating: 4. PWH Reached: Expansion delivers cleanly into Weekly BSL."
+        ],
+        "commonMistakes": [
+          "Treating the HTF liquidity level as a guaranteed reversal point rather than recognizing a continuation or clean run",
+          "Entering trades without checking multi-timeframe alignment relative to the BSL pool"
+        ],
+        "verifiedAt": "2026-12-25T08:26:54.947Z"
+      }
+    },
+    {
+      "elementId": "data-hlm-figure-hlm-target-calculator",
+      "route": "/learn/htf-liquidity-maps/",
+      "type": "svg",
+      "selector": "figure[data-hlm-figure=\"hlm-target-calculator\"]",
+      "domHash": "084a0bbb9ccba884",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An HTF Dealing Range & External DOL Calculator interface displaying input values and calculated outputs for NQ Futures, including HTF High, HTF Low, Current Entry Price, Close Invalidation, Zone Position, 50% Equilibrium, Primary DOL Target, and Reward-to-Risk ratio.",
+        "keyElements": [
+          "HTF Dealing Range & External DOL Calculator title with a 2.67R badge",
+          "Asset/Scenario selector tabs: NQ Futures — PDL Sweep to PWH, EUR/USD — PWH Sweep to PDL, XAU/USD — 4H Discount to PMH",
+          "HTF High (BSL) input field showing 21480",
+          "HTF Low (SSL) input field showing 21160",
+          "Current / Entry Price input field showing 21240",
+          "Close Invalidation input field showing 21150",
+          "Zone Position display box showing Discount (25.0%)",
+          "50% Equilibrium display box showing 21320.00",
+          "Primary DOL Target display box showing 21480.00",
+          "Reward / Risk display box showing 2.67R"
+        ],
+        "commonMistakes": [
+          "Placing trades without verifying the current zone position relative to the 50% equilibrium",
+          "Ignoring close-based invalidation levels when executing trades based on external DOL targets",
+          "Treating HTF liquidity levels as exact brick walls rather than zones of interest"
+        ],
+        "verifiedAt": "2026-12-25T08:27:00.896Z"
+      }
+    },
+    {
+      "elementId": "data-hlm-figure-hlm-mistakes-comic",
+      "route": "/learn/htf-liquidity-maps/",
+      "type": "svg",
+      "selector": "figure[data-hlm-figure=\"hlm-mistakes-comic\"]",
+      "domHash": "530369940a066d20",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays three primary HTF mapping traps along with their corresponding fixes, emphasizing conditions for when not to trade.",
+        "keyElements": [
+          "1. Ignoring Weekly / Daily",
+          "2. Mid-Range Entries",
+          "3. Mixing Route A & B",
+          "WHEN NOT TO TRADE: Skip LTF setups that fight an active Daily/Weekly expansion leg."
+        ],
+        "commonMistakes": [
+          "Trading 1m swings blind to PWH/PDL",
+          "Entering at 50% Equilibrium chop",
+          "Taking LTF clock entries vs. HTF draw"
+        ],
+        "verifiedAt": "2026-12-25T08:27:03.262Z"
+      }
+    }
+  ]
+}

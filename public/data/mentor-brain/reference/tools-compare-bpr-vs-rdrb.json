@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-bpr-vs-rdrb",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/bpr-vs-rdrb/",
+  "title": "Balanced Price Range (BPR) vs. ICT RDRB (Redelivered BPR)",
+  "contentHash": "6e9bccb98fd71856402258e0b30fee79b5a58e1b4e3d9948ccf0016801eb1b52",
+  "learnedAt": "2026-12-25T08:00:08.061Z",
+  "rawTextLength": 6114,
+  "headings": [
+    "Balanced Price Range (BPR) vs. ICT RDRB (Redelivered BPR)",
+    "Key Operational Distinction",
+    "Test Balanced Price Range Overlap & Revisit",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "bpr",
+      "term": "Balanced Price Range (BPR)",
+      "summary": "For this exercise, a BPR is the overlap of explicitly selected opposing FVG intervals. Save the interval boundaries before counting revisits.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/bpr-vs-rdrb/",
+          "heading": "Structural Specification Matrix",
+          "quote": "For this exercise, a BPR is the overlap of explicitly selected opposing FVG intervals. Save the interval boundaries before counting revisits.",
+          "capturedAt": "2026-12-25T08:00:08.061Z"
+        }
+      ]
+    },
+    {
+      "id": "rdrb",
+      "term": "ICT RDRB (Redelivered BPR)",
+      "summary": "These notes use RDRB descriptively for a later revisit to a selected balanced-price reference.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/bpr-vs-rdrb/",
+          "heading": "Structural Specification Matrix",
+          "quote": "These notes use RDRB descriptively for a later revisit to a selected balanced-price reference.",
+          "capturedAt": "2026-12-25T08:00:08.061Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/bpr-vs-rdrb/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Test Balanced Price Range Overlap & Revisit",
+      "domHash": "dae51f524a7bf4f0",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Test Balanced Price Range Overlap & Revisit on \"Balanced Price Range (BPR) vs. ICT RDRB (Redelivered BPR)\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "BPR OVERLAP BAND",
+          "50% BPR",
+          "C1",
+          "C2",
+          "C3",
+          "C4 (DRAG)",
+          "EXPANSION →"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:03:33.932Z"
+      }
+    }
+  ]
+}

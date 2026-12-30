@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-time-and-sessions-sessions-killzones",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/time-and-sessions/sessions-killzones/",
+  "title": "Sessions & killzones",
+  "contentHash": "a8b2ffe26f2af5f5d47a5c077bff2fd986e8b50d5e7f1c37d19c66fd11f3116b",
+  "learnedAt": "2026-12-25T08:04:22.520Z",
+  "rawTextLength": 5707,
+  "headings": [
+    "Sessions & killzones",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "power-of-three",
+      "term": "Power of Three",
+      "summary": "AMD describes accumulation, manipulation and distribution as an ICT reading of a price path. Not every candle or session follows those three phases.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/time-and-sessions/sessions-killzones/",
+          "quote": "AMD describes accumulation, manipulation and distribution as an ICT reading of a price path. Not every candle or session follows those three phases.",
+          "capturedAt": "2026-12-25T08:04:22.520Z"
+        }
+      ]
+    },
+    {
+      "id": "sessions-and-killzones",
+      "term": "Sessions & killzones",
+      "summary": "Killzones are named ICT observation windows around trading sessions. Liquidity and volatility vary by instrument, venue, holidays and news.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/time-and-sessions/sessions-killzones/",
+          "quote": "Killzones are named ICT observation windows around trading sessions. Liquidity and volatility vary by instrument, venue, holidays and news.",
+          "capturedAt": "2026-12-25T08:04:22.520Z"
+        }
+      ]
+    },
+    {
+      "id": "daily-bias",
+      "term": "Daily bias",
+      "summary": "Daily bias is a conditional directional hypothesis-evaluating whether price is likelier to reach toward overhead Buy-Side Liquidity or underlying Sell-Side Liquidity during a session.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/time-and-sessions/sessions-killzones/",
+          "quote": "Daily bias is a conditional directional hypothesis-evaluating whether price is likelier to reach toward overhead Buy-Side Liquidity (such as PDH) or underlying Sell-Side Liquidity (such as PDL) during a session.",
+          "capturedAt": "2026-12-25T08:04:22.520Z"
+        }
+      ]
+    },
+    {
+      "id": "ipda-lookbacks-and-quarterly-shifts",
+      "term": "IPDA lookbacks & quarterly shifts",
+      "summary": "IPDA lookbacks measure 20, 40, and 60 completed trading days on the Daily chart to define nested short-term, intermediate, and quarterly dealing ranges.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/time-and-sessions/sessions-killzones/",
+          "quote": "IPDA lookbacks measure 20, 40, and 60 completed trading days on the Daily chart to define nested short-term (~1 month), intermediate (~2 months), and quarterly (~3 months) dealing ranges.",
+          "capturedAt": "2026-12-25T08:04:22.520Z"
+        }
+      ]
+    },
+    {
+      "id": "intraday-macro-windows",
+      "term": "Intraday macro windows",
+      "summary": "Intraday macros are named observation intervals in ICT teaching that focus attention on time.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/time-and-sessions/sessions-killzones/",
+          "quote": "Intraday macros are named observation intervals in ICT teaching. They focus attention on time; they do not compel price expansion or identify an algorithm from candles.",
+          "capturedAt": "2026-12-25T08:04:22.520Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-time-and-sessions-sessions-killzones-vis-1",
+      "route": "/tools/glossary/time-and-sessions/sessions-killzones/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: 09:30 New York is 13:30 UTC during US daylight time and 14:30 UTC during US standard time. A broker chart may use another display clock.",
+      "domHash": "88919e9594e04218",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: 09:30 New York is 13:30 UTC during US daylight time and 14:30 UTC during US standard time. A broker chart may use another display clock. on \"Sessions & killzones\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: 09:30 New York is 13:30 UTC during US daylight time and 14:30 UTC during US standard time. A broker char",
+        "keyElements": [
+          "SVG element (figure:nth-of-type(1))"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:32:01.621Z"
+      }
+    }
+  ]
+}

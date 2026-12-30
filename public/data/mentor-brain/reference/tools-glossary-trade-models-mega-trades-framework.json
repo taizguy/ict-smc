@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-glossary-trade-models-mega-trades-framework",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/glossary/trade-models/mega-trades-framework/",
+  "title": "Multi-asset trade framework",
+  "contentHash": "926cfc1c4fa7ba43f7fbe2863c7cc7849d8d03519e15052d4c6f8bf867593e32",
+  "learnedAt": "2026-12-25T08:05:06.999Z",
+  "rawTextLength": 7877,
+  "headings": [
+    "Multi-asset trade framework",
+    "Concept index",
+    "Mechanism & Logic",
+    "Definition and scope",
+    "How it forms",
+    "Anatomy & Diagram",
+    "What to mark",
+    "5-Level Ladder",
+    "How to read this reference",
+    "Traps & Counters",
+    "Common interpretation trap",
+    "Observation versus inference",
+    "Rules & Matrix",
+    "Observation checklist",
+    "Trade Scenarios",
+    "Scenario and contrasting outcome",
+    "Masterclass Blueprint",
+    "Curriculum chapter",
+    "Financial education and risk notice",
+    "Related terms",
+    "Continue studying"
+  ],
+  "concepts": [
+    {
+      "id": "multi-asset-trade-framework",
+      "term": "Multi-asset trade framework",
+      "summary": "The Mega-Trades label organises higher-timeframe context and comparisons across assets as a framework for investigation.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/glossary/trade-models/mega-trades-framework/",
+          "heading": "Definition and scope",
+          "quote": "The Mega-Trades label organises higher-timeframe context and comparisons across assets. It is a framework for investigation, not a promise of unusually large returns.",
+          "capturedAt": "2026-12-25T08:05:06.999Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-glossary-trade-models-mega-trades-framework-vis-1",
+      "route": "/tools/glossary/trade-models/mega-trades-framework/",
+      "type": "svg",
+      "selector": "figure:nth-of-type(1)",
+      "caption": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: equity index A rises while bond reference B falls during the same interval. That relationship can change before a planned entry becomes available.",
+      "domHash": "4e79c96f2b853c5b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: equity index A rises while bond reference B falls during the same interval. That relationship can change before a planned entry becomes available. on \"Multi-asset trade framework\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: equity index A rises while bond reference B falls during the same interval. That relati",
+        "keyElements": [
+          "SVG element (figure:nth-of-type(1))"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-26T00:50:05.672Z"
+      }
+    }
+  ]
+}

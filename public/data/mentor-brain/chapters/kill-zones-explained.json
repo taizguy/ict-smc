@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-38-kill-zones-explained",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/kill-zones-explained/",
+  "title": "Kill Zones: London, New York and Asia Windows",
+  "contentHash": "490b48615cdc874b5cb8e4a67110b21a108dbfad3d4d598ab2f0b642724696e6",
+  "learnedAt": "2026-12-25T07:39:33.757Z",
+  "rawTextLength": 24100,
+  "headings": [
+    "Kill Zones: London, New York and Asia Windows",
+    "Key Takeaways",
+    "1. What Are ICT Kill Zones? Plain-English Timing Without 24-Hour Screen Fatigue",
+    "2. The Four Primary ICT Kill Zones (Plus NY PM Context) in New York Time",
+    "3. Silver Bullet 1-Hour Precision Windows Inside the Broader Kill Zones",
+    "4. Forex vs. Index Futures: Why EUR/USD and NQ Peak on Different Clocks",
+    "5. Sequential AMD / Power-of-3 Narrative Across the 24-Hour Clock",
+    "6. Interactive Daily Kill Zone Sequence Simulator (Asia -> London -> NY -> Close)",
+    "7. Platform Discipline: America/New_York DST Alignment, UTC & Pakistan PKT (UTC+5)",
+    "8. Explicit Failure Modes & Common Kill Zone Traps",
+    "9. Pre-Session Kill Zone Checklist & Frequently Asked Questions",
+    "What are ICT Kill Zones in plain English?+",
+    "What are the exact ICT Kill Zone times in New York (ET) time?+",
+    "Do ICT Kill Zones provide an assured setup or prove an institutional algorithm?+",
+    "What is the difference between a Kill Zone and an ICT Silver Bullet window?+",
+    "Why are New York Kill Zone hours different for Forex and Index Futures?+",
+    "How should I set TradingView timezone settings for Daylight Saving Time (DST)?+",
+    "What are ICT Kill Zone times in Pakistan Standard Time (PKT UTC+5)?+",
+    "What is the Judas Swing inside the London Kill Zone?+",
+    "Why should beginners avoid trading New York Lunch (12:00-13:30 ET)?+",
+    "What happens if Asia moves too far before London opens?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Time & Kill Zones",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "ict-kill-zones",
+      "term": "ICT Kill Zones",
+      "summary": "ICT Kill Zones are focused multi-hour observation windows anchored to America/New_York local time when overlapping banking desks, cash equity bells, and scheduled macroeconomic releases concentrate market volume and intraday volatility.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/kill-zones-explained/",
+          "quote": "ICT Kill Zones are focused multi-hour observation windows-anchored to America/New_York local time-when overlapping banking desks, cash equity bells, and scheduled macroeconomic releases concentrate market volume and intraday volatility.",
+          "capturedAt": "2026-12-25T07:39:33.757Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-kz-figure-hero",
+      "route": "/learn/kill-zones-explained/",
+      "type": "svg",
+      "selector": "figure[data-kz-figure=\"hero\"]",
+      "caption": "The 24-hour trading day compresses into four primary Kill Zones and three 1-hour Silver Bullet strips, separated by lower-volume transitions and the 12:00–13:30 ET lunch lull.",
+      "domHash": "4c9238932f9ec390",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The figure illustrates the 24-hour trading day compressed into four primary Kill Zones and three 1-hour Silver Bullet strips, anchored to America/New_York local time, along with lower-volume transition periods and the 12:00-13:30 ET lunch lull.",
+        "keyElements": [
+          "Primary Kill Zones (Asia 20:00-00:00, London 02:00-05:00, NY FX 07:00-10:00, NY Idx 08:30-11:00, London Close 10:00-12:00, and NY PM 13:30-16:00 ET)",
+          "Lunch lull spanning 12:00-13:30 ET",
+          "1-Hour Silver Bullet Windows (03:00-04:00, 10:00-11:00, and 14:00-15:00 ET)",
+          "Timeline axis ranging from 18:00 to 18:00 ET reflecting America/New_York local time"
+        ],
+        "commonMistakes": [
+          "Treating Kill Zones as guaranteed setups rather than probabilistic observation windows",
+          "Lumping spot Forex pairs and U.S. equity index futures onto a single universal clock",
+          "Confusing broader multi-hour Kill Zones with strict 1-hour Silver Bullet execution windows"
+        ],
+        "verifiedAt": "2026-12-25T08:42:46.749Z"
+      }
+    },
+    {
+      "elementId": "data-kz-figure-silver-bullet",
+      "route": "/learn/kill-zones-explained/",
+      "type": "svg",
+      "selector": "figure[data-kz-figure=\"silver-bullet\"]",
+      "caption": "Every Silver Bullet sits inside or adjacent to a Kill Zone, but narrows execution to one 60-minute window requiring Sweep, Displacement, and an FVG retest.",
+      "domHash": "fcc5395e675b5b84",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram compares the characteristics of a broader Kill Zone (2.5 to 3 hours) versus a strict 1-hour Silver Bullet window. It illustrates how broader Kill Zones map higher-timeframe sweeps, order blocks, breakers, or trend legs with flexible array selection, while 1-hour Silver Bullet windows strictly require three steps: clearing a swing pool (Sweep), creating a fresh Fair Value Gap (Displace), and targeting the next pool (Retest) within fixed hours (03-04, 10-11, or 14-15 ET).",
+        "keyElements": [
+          "Broader Kill Zone box (2.5-3 hours) covering 02:00-05:00 London or 08:30-11:00 NY, focusing on session liquidity and directional narrative.",
+          "1-Hour Silver Bullet box (strict 60 min) for fixed hours: 03-04, 10-11, or 14-15 ET only.",
+          "Three sequential execution steps inside the Silver Bullet window: 1. Sweep (Clear swing pool), 2. Displace (Create fresh FVG), and 3. Retest (Target next pool)."
+        ],
+        "commonMistakes": [
+          "Confusing a multi-hour Kill Zone with the strict 60-minute ICT Silver Bullet Model execution requirements.",
+          "Treating Silver Bullet setups as guaranteed outcomes rather than strict time-boxed discipline windows.",
+          "Failing to recognize that every Silver Bullet sits inside or adjacent to a Kill Zone but narrows execution down to a specific sequence of Sweep, Displacement, and FVG retest."
+        ],
+        "verifiedAt": "2026-12-25T08:42:58.974Z"
+      }
+    },
+    {
+      "elementId": "data-kz-figure-fx-vs-indices",
+      "route": "/learn/kill-zones-explained/",
+      "type": "svg",
+      "selector": "figure[data-kz-figure=\"fx-vs-indices\"]",
+      "caption": "Never merge EUR/USD and NQ onto one identical clock: Spot FX ignites at London Open (02:00–05:00 ET), while index futures reserve peak volume for 08:30 macro releases, the 09:30 NYSE bell, and 10:00–11:00 ET.",
+      "domHash": "51c872d19c4efde5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a dual-track behavior comparison between Spot Forex and U.S. Index Futures, illustrating that EUR/USD and NQ operate on different timelines. Track A for Spot Forex outlines the Asia Range (20-00), London Open (02-05) for Judas sweep and trend start, NY FX Overlap (07-10) for 08:30 USD data and continuation, and LDN Close (10-12) for rebalancing. Track B for U.S. Index Futures highlights Overnight/London Pre-Market Pools, 08:30 Macro + 09:30 Bell for Opening Range sweep, 10:00-11:00 NY AM Leg as the primary index Silver Bullet, and 13:30-16:00 PM Equities.",
+        "keyElements": [
+          "Track A - Spot Forex (EUR/USD, GBP/USD)",
+          "Asia Range 20-00",
+          "London Open 02-05 with Judas sweep & trend start",
+          "NY FX Overlap 07-10 with 08:30 USD data + continuation",
+          "LDN Close 10-12 Rebalance",
+          "Track B - U.S. Index Futures (NQ, ES, YM)",
+          "Overnight / London Pre-Market Pools",
+          "08:30 Macro + 09:30 Bell with Opening Range sweep",
+          "10:00-11:00 NY AM Leg primary index Silver Bullet",
+          "13:30-16:00 PM Equities"
+        ],
+        "commonMistakes": [
+          "Merging EUR/USD and NQ onto one identical clock"
+        ],
+        "verifiedAt": "2026-12-25T08:43:12.568Z"
+      }
+    },
+    {
+      "elementId": "data-kz-figure-scene",
+      "route": "/learn/kill-zones-explained/",
+      "type": "canvas",
+      "selector": "figure[data-kz-figure=\"scene\"]",
+      "caption": "Synthetic 3D session study: compare how an overnight Asia slab (Cyan) sets reference boundaries for a London Judas sweep, a NY 09:30 cash-open expansion, or a London Close rebalancing leg.",
+      "domHash": "0fb65bf04b564620",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The figure presents a synthetic 3D session study comparing how an overnight Asia slab in cyan establishes reference boundaries for a London Judas sweep, a New York 09:30 cash-open expansion, or a London Close rebalancing leg.",
+        "keyElements": [
+          "Overnight Asia slab shown in cyan",
+          "Interactive buttons for London Sweep, NY 09:30 Expansion, London Close Reversal, Pause, and Reset",
+          "3D motion study grid displaying candlestick formations and structural boundaries"
+        ],
+        "commonMistakes": [
+          "Treating multi-hour Kill Zones as assured setups rather than probabilistic timing windows",
+          "Merging spot Forex clocks with U.S. index futures clocks incorrectly",
+          "Confusing broad Kill Zone windows with strict 1-hour Silver Bullet execution windows"
+        ],
+        "verifiedAt": "2026-12-25T08:43:14.857Z"
+      }
+    },
+    {
+      "elementId": "data-kz-figure-amd-flow",
+      "route": "/learn/kill-zones-explained/",
+      "type": "svg",
+      "selector": "figure[data-kz-figure=\"amd-flow\"]",
+      "caption": "Discipline comes from sitting out low-volume dead zones and waiting for a Kill Zone liquidity sweep plus Market Structure Shift—while accepting that valid setups can still fail.",
+      "domHash": "802e187f6ebe05b9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays a 3-panel study comic illustrating the difference between trading in low-volume lunch chop versus waiting for a Kill Zone liquidity sweep and Market Structure Shift.",
+        "keyElements": [
+          "Panel 1: Trapped in Lunch Chop (12:30 ET thin volume whipsaws)",
+          "Panel 2: Wait for Kill Zone Sweep (02:30-03:30 ET Asia High swept, observe patiently, wait for MSS)",
+          "Panel 3: Post-MSS Structure Entry (Clean FVG retest + defined stop, failures still happen, manage risk)"
+        ],
+        "commonMistakes": [
+          "Treating thin volume midday hours (like 12:30 ET lunch chop) as an entry excuse",
+          "Failing to observe patiently and wait for a proper Kill Zone liquidity sweep and Market Structure Shift"
+        ],
+        "verifiedAt": "2026-12-25T08:43:21.388Z"
+      }
+    },
+    {
+      "elementId": "data-kz-figure-sequence",
+      "route": "/learn/kill-zones-explained/",
+      "type": "svg",
+      "selector": "figure[data-kz-figure=\"sequence\"]",
+      "caption": "Step through all four daily session blocks to see how overnight range mapping hands off liquidity references into London, New York AM, and London Close.",
+      "domHash": "54469a7102b0784b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The figure sequence displays an Interactive 4-Stage Daily Kill Zone Progression Simulator widget with four stage buttons labeled Stage 1 through Stage 4. Currently, Stage 1 is selected, illustrating the Asia Range (20:00-00:00 ET) in the Accumulation phase, which involves marking overnight highs and lows around the midnight open.",
+        "keyElements": [
+          "Interactive 4-Stage Daily Kill Zone Progression Simulator header",
+          "Four selector buttons labeled Stage 1, Stage 2, Stage 3, and Stage 4 with Stage 1 active",
+          "Asia Range (20:00-00:00 ET) timing designation",
+          "Phase label indicating Accumulation",
+          "Instruction to mark overnight highs and lows around the midnight open",
+          "Explanatory text detailing Tokyo and Sydney desk activity and recording Asian High and Low liquidity pools"
+        ],
+        "commonMistakes": [
+          "Forcing premature breakouts during the Asian accumulation phase",
+          "Merging spot forex clocks with US index futures clocks",
+          "Treating Kill Zones as guaranteed setups rather than probabilistic observation windows"
+        ],
+        "verifiedAt": "2026-12-25T08:43:25.990Z"
+      }
+    },
+    {
+      "elementId": "data-kz-figure-calculator",
+      "route": "/learn/kill-zones-explained/",
+      "type": "svg",
+      "selector": "figure[data-kz-figure=\"calculator\"]",
+      "caption": "World-clock converter for educational timing alignment only; remember UK and US DST switch dates differ by 1–3 weeks each spring and autumn.",
+      "domHash": "51d6c17581649bab",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The screenshot shows an interactive educational tool titled Kill Zone, Silver Bullet & World Clock Classifier set to NY Macro 09:45 for U.S. Index Futures during the EDT season, displaying New York time at 09:45 ET, UTC Reference 13:45 UTC, London Local 14:45 BST, and Pakistan 18:45 PKT, along with active kill zone status and execution filter notes.",
+        "keyElements": [
+          "Kill Zone, Silver Bullet & World Clock Classifier interface",
+          "Selected test buttons including London Open 03:15, NY Macro 09:45, NY AM SB 10:20, NY Lunch Chop 12:30, and Asia Range 21:30",
+          "Input fields for New York Hour (9), Minute (45), DST Season (EDT), and Asset Class (U.S. Index Futures)",
+          "World clock conversions showing 09:45 ET, 13:45 UTC, 14:45 BST, and 18:45 PKT",
+          "Status box displaying Active Kill Zone as New York AM Kill Zone — Indices (08:30–11:00 ET)",
+          "Silver Bullet status indicating none and 20-minute macro check details",
+          "Spread & volume profile and execution filter note about requiring liquidity sweeps and structural shifts"
+        ],
+        "commonMistakes": [
+          "Treating observation windows and clock converters as guaranteed setups rather than timing filters",
+          "Merging spot forex clocks with U.S. index futures without accounting for differences in daily volume peaks"
+        ],
+        "verifiedAt": "2026-12-25T08:43:29.318Z"
+      }
+    },
+    {
+      "elementId": "data-kz-figure-checklist",
+      "route": "/learn/kill-zones-explained/",
+      "type": "svg",
+      "selector": "figure[data-kz-figure=\"checklist\"]",
+      "domHash": "2908e4b7f6f43ab0",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image displays a checklist titled '3 Kill-Zone Failure Branches & 6-Gate Pre-Session Checklist' from an ICT trading education page. It details three failure branches—Oversized Asia Range, Dual-Side News Spike, and Lunch Chop / Clock Impulse—alongside a six-gate pre-session verification list for traders.",
+        "keyElements": [
+          "Branch A: Oversized Asia Range (Asia consumed most of daily range)",
+          "Branch B: Dual-Side News Spike (08:30 CPI/NFP or 14:00 FOMC clears both highs and lows)",
+          "Branch C: Lunch Chop / Clock Impulse (forcing trades in 12:00-13:30 ET chop)",
+          "Confirm TradingView clock is pinned to America/New_York",
+          "Verify today's high-impact macro calendar",
+          "Match the active Kill Zone to your instrument",
+          "Check Asian Range size relative to recent daily range",
+          "Wait for an external liquidity sweep plus Market Structure Shift (MSS) and FVG",
+          "Avoid new entries during 12:00-13:30 ET lunch chop and 17:00-18:00 ET rollover/maintenance"
+        ],
+        "commonMistakes": [
+          "Trading when Asia has already consumed most of the daily range",
+          "Entering positions during dual-side news spikes that cause slippage",
+          "Forcing trades during 12:00-13:30 ET lunch chop or purely because a session hour began",
+          "Trading the clock alone without waiting for external liquidity sweeps, MSS, and FVG"
+        ],
+        "verifiedAt": "2026-12-25T08:43:32.625Z"
+      }
+    }
+  ]
+}

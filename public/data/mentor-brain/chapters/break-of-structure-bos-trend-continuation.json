@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-12-break-of-structure-bos-trend-continuation",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/break-of-structure-bos-trend-continuation/",
+  "title": "Break of Structure (BOS): Rules and Limits",
+  "contentHash": "40684a534f7d1a2cab9467c28de90b699855f84573a3629e3977e23983b18a36",
+  "learnedAt": "2026-12-25T07:32:22.995Z",
+  "rawTextLength": 19964,
+  "headings": [
+    "Break of Structure (BOS): Rules and Limits",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. What is a break of structure in trading?",
+    "2. Bullish BOS vs bearish BOS",
+    "3. Which swing should you use?",
+    "4. How to identify a BOS, step by step",
+    "5. Does a BOS require a wick or a candle close?",
+    "6. Worked example: a break followed by a hold",
+    "7. Contrasting example: a confirmed break that fails",
+    "8. Internal BOS, external BOS and timeframe conflict",
+    "9. BOS vs CHoCH vs MSS",
+    "10. Does BOS need displacement, an FVG or a retest?",
+    "11. How to mark BOS on a chart without hindsight",
+    "12. Common BOS mistakes and corrections",
+    "13. A practical BOS review checklist",
+    "14. BOS glossary",
+    "15. Frequently Asked Questions",
+    "What is a break of structure (BOS) in trading?+",
+    "How do you use break of structure in trading?+",
+    "Does a BOS need a candle close?+",
+    "What is the difference between BOS and CHoCH?+",
+    "Does price always retest a BOS?+",
+    "Which timeframe is best for BOS?+",
+    "16. The useful limit of a BOS label",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "break-of-structure",
+      "term": "Break of Structure (BOS)",
+      "summary": "A break of structure (BOS) is a qualifying break of a selected swing in the direction of an established swing sequence. A bullish BOS clears a prior high in an upward sequence, and a bearish BOS clears a prior low in a downward sequence.",
+      "rules": [
+        "A completed close strictly beyond the level is required under the default convention.",
+        "A wick-only touch does not qualify as a strict break."
+      ],
+      "prerequisites": [
+        "Swing Highs and Lows",
+        "Internal vs External Market Structure"
+      ],
+      "citations": [
+        {
+          "url": "/learn/break-of-structure-bos-trend-continuation/",
+          "heading": "Quick Answer",
+          "quote": "A break of structure (BOS) is a qualifying break of a selected swing in the direction of an established swing sequence.",
+          "capturedAt": "2026-12-25T07:32:22.995Z"
+        },
+        {
+          "url": "/learn/break-of-structure-bos-trend-continuation/",
+          "heading": "Quick Answer",
+          "quote": "A bullish BOS clears a prior high in an upward sequence; a bearish BOS clears a prior low in a downward sequence.",
+          "capturedAt": "2026-12-25T07:32:22.995Z"
+        }
+      ]
+    },
+    {
+      "id": "change-of-character",
+      "term": "Change of Character (CHoCH)",
+      "summary": "Change of Character (CHoCH) tests the opposing reference against an established sequence, acting as a warning that can become a pullback, a range, or a wider reversal.",
+      "rules": [
+        "CHoCH opposes the selected sequence rather than continuing it."
+      ],
+      "prerequisites": [
+        "Break of Structure (BOS)"
+      ],
+      "citations": [
+        {
+          "url": "/learn/break-of-structure-bos-trend-continuation/",
+          "heading": "1. What is a break of structure in trading?",
+          "quote": "BOS tests continuation of the selected sequence; CHoCH tests its opposing reference.",
+          "capturedAt": "2026-12-25T07:32:22.995Z"
+        },
+        {
+          "url": "/learn/break-of-structure-bos-trend-continuation/",
+          "heading": "9. BOS vs CHoCH vs MSS",
+          "quote": "Did the selected opposing swing break against that sequence?",
+          "capturedAt": "2026-12-25T07:32:22.995Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-break-figure-overview",
+      "route": "/learn/break-of-structure-bos-trend-continuation/",
+      "type": "svg",
+      "selector": "figure[data-break-figure=\"overview\"]",
+      "caption": "One map, two different questions. BOS tests continuation of the selected sequence; CHoCH tests its opposing reference. Neither names a future outcome.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "0f64d382f08e10c9",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The chart illustrates an overview map with four numbered points demonstrating an upward sequence of prices at 100, 110, 108, and 120, along with a horizontal reference line and a dashed upward projection line.",
+        "keyElements": [
+          "Numbered points 1 through 4 marking price coordinates (100.00, 110.00, 108.00, 120.00)",
+          "A horizontal dashed line representing a fixed reference level across the map",
+          "A dashed upward extension line projecting past the final point",
+          "Y-axis price levels showing 100, 108, 116, and 124"
+        ],
+        "commonMistakes": [
+          "Treating the structural break or sequence continuation as a guarantee of future outcomes",
+          "Confusing BOS continuation testing with CHoCH opposing reference testing",
+          "Assuming historical trading dates or real market data are present"
+        ],
+        "verifiedAt": "2026-12-25T08:15:51.034Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-pivot",
+      "route": "/learn/break-of-structure-bos-trend-continuation/",
+      "type": "svg",
+      "selector": "figure[data-break-figure=\"pivot\"]",
+      "caption": "The pivot has a recognition time. A strict three-bar pivot needs its right-hand bar. Its middle bar is not the time at which the pivot became known.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "50b4eee95bc7be88",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The chart illustrates a strict three-bar pivot and its recognition time on an illustrative five-minute index chart. It demonstrates that a pivot becomes known only after the right-hand bar closes, meaning the middle bar (120.00) is not the time at which the pivot is confirmed.",
+        "keyElements": [
+          "Three-bar high configuration with price values 118.00, 120.00, and 117.00",
+          "A dashed horizontal arrow indicating that the reference is drawn forward from the recognition time after the third bar closes",
+          "Price levels marked on the vertical axis including 112, 115, 117, and 120",
+          "Illustrative index metadata indicating five-minute bars in the America/New_York timezone with invented prices"
+        ],
+        "commonMistakes": [
+          "Assuming the middle bar is the exact time at which the pivot becomes known",
+          "Letting an indicator place a marker on bar 2 and assuming you could trade it while bar 2 was forming"
+        ],
+        "verifiedAt": "2026-12-25T08:15:55.134Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-map",
+      "route": "/learn/break-of-structure-bos-trend-continuation/",
+      "type": "svg",
+      "selector": "figure[data-break-figure=\"map\"]",
+      "caption": "Start with the existing sequence. Follow the four numbered anchors in order before choosing a break label.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "f931f8dbd1a1cb1a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays an illustrative price map with four numbered anchors to demonstrate how to follow an existing upward swing sequence before choosing a break label.",
+        "keyElements": [
+          "Anchor 1 at 100.00",
+          "Anchor 2 at 110.00",
+          "Anchor 3 at 108.00",
+          "Anchor 4 at 120.00",
+          "Five-minute bars index context"
+        ],
+        "commonMistakes": [
+          "Inferring a trend from a single candle",
+          "Choosing a break label before following the four numbered anchors in order"
+        ],
+        "verifiedAt": "2026-12-25T08:15:58.565Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-reference",
+      "route": "/learn/break-of-structure-bos-trend-continuation/",
+      "type": "svg",
+      "selector": "figure[data-break-figure=\"reference\"]",
+      "caption": "Freeze the reference before the event. The selected horizontal line stays fixed when later bars appear.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "f2dc431a94e346d3",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The chart illustrates how to freeze a reference horizontal line before an event occurs on an illustrative index chart using five-minute bars.",
+        "keyElements": [
+          "Fixed horizontal line at the 120.00 level",
+          "Numbered structural sequence points: 1 (100.00), 2 (110.00), 3 (108.00), and 4 (120.00)",
+          "Blue markers indicating swing points on an upward trend"
+        ],
+        "commonMistakes": [
+          "Moving the original reference line after later bars appear to rescue a failed trade idea",
+          "Failing to keep the event and outcome separate in documentation"
+        ],
+        "verifiedAt": "2026-12-25T08:16:03.218Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-test",
+      "route": "/learn/break-of-structure-bos-trend-continuation/",
+      "type": "svg",
+      "selector": "figure[data-break-figure=\"test\"]",
+      "caption": "A test is a written inequality. A touch is not a strict break. A completed close beyond the line passes this lesson’s test.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "9084b168850ef87b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The figure illustrates the concept of a close-based test for a Break of Structure (BOS) using interactive buttons for Wick only, Touch, and Close beyond. It highlights a fixed reference level at 120.00 where a candle closing at 119.00 results in a failed test, showing that a wick excursion alone or a touch is insufficient for a strict break.",
+        "keyElements": [
+          "Fixed reference level at 120.00",
+          "Close value of 119.00 failing the test",
+          "Inequality options representing Wick only, Touch, and Close beyond",
+          "Interactive buttons for selecting test criteria"
+        ],
+        "commonMistakes": [
+          "Treating a wick-only excursion or touch as a strict break of structure",
+          "Confusing bar completion and candle close with mere price movement"
+        ],
+        "verifiedAt": "2026-12-25T08:16:07.493Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-clock",
+      "route": "/learn/break-of-structure-bos-trend-continuation/",
+      "type": "interactive",
+      "selector": "figure[data-break-figure=\"clock\"]",
+      "caption": "Bar open is not bar completion. Completion comes five minutes after the opening time shown, in America/New_York.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "a0ab6b44b69d5a18",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The screenshot illustrates the timing difference between a bar opening and its completion for a five-minute bar in the America/New_York time zone, showing an opening time of 10:10 and a closing time of 10:15.",
+        "keyElements": [
+          "Bar opens at 10:10",
+          "Bar closes at 10:15",
+          "5 min timeframe",
+          "America/New_York timezone indicator",
+          "Label '12 / CLOCK'"
+        ],
+        "commonMistakes": [
+          "Treating bar open as bar completion",
+          "Making decisions before the five-minute candle successfully closes"
+        ],
+        "verifiedAt": "2026-12-25T08:16:10.371Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-record",
+      "route": "/learn/break-of-structure-bos-trend-continuation/",
+      "type": "interactive",
+      "selector": "figure[data-break-figure=\"record\"]",
+      "caption": "Keep event and outcome separate. Record the reference, the qualifying close and the later path in separate fields.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "c00f581529d3735c",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An educational trading diagram illustrating how to separate market structure events from later outcomes by recording the fixed reference, qualifying close, and later path in independent fields.",
+        "keyElements": [
+          "Fixed reference showing 120.00",
+          "Qualifying close showing 122.00",
+          "Later outcome showing record separately"
+        ],
+        "commonMistakes": [
+          "Moving the original reference to rescue a failed trade idea",
+          "Conflating the initial break event with the subsequent price path"
+        ],
+        "verifiedAt": "2026-12-25T08:16:15.048Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-wick",
+      "route": "/learn/break-of-structure-bos-trend-continuation/",
+      "type": "svg",
+      "selector": "figure[data-break-figure=\"wick\"]",
+      "caption": "Inspect the close, not only the wick. Compare a wick-only excursion, a close exactly on the reference and a completed close beyond it.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "6178fd063bd796b8",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays an interactive module illustrating a wick-only excursion relative to a fixed reference level of 120.00. The selected candle has a wick crossing above the reference line, but its body closes at 119.00, meaning the close-based test does not pass.",
+        "keyElements": [
+          "Fixed reference line at 120.00",
+          "Candle showing a wick excursion above the reference and a close at 119.00",
+          "Interactive buttons for Wick only, Touch, and Close beyond",
+          "Inequality tests displayed: 119.00 <= 120.00 for Wick only, 120.00 <= 120.00 for Touch, and 122.00 > 120.00 for Close beyond"
+        ],
+        "commonMistakes": [
+          "Treating a wick-only excursion as a valid breakout without checking the candle close",
+          "Assuming price action guarantees future continuation based solely on a temporary spike"
+        ],
+        "verifiedAt": "2026-12-25T08:16:20.208Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-worked",
+      "route": "/learn/break-of-structure-bos-trend-continuation/",
+      "type": "interactive",
+      "selector": "figure[data-break-figure=\"worked\"]",
+      "caption": "Reveal the evidence before the outcome. The first bar is only a wick attempt; the second completes the event. Later bars show one invented follow-through path.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "8a4eb394233b2eee",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The provided charts and text illustrate a worked example of a Break of Structure (BOS) using a fixed reference line at 120.00 across five-minute bars. It demonstrates how the first bar shows a wick attempt without a qualifying close, the second bar completes a valid close-based BOS event, and subsequent bars show follow-through paths.",
+        "keyElements": [
+          "Fixed reference line at 120.00",
+          "Five-minute bars with America/New_York timezone",
+          "Step-by-step interactive controls including Play, Step, Previous candle, Reveal next candle, and Reset",
+          "First bar (10:05 / 10:10) demonstrating a wick-only attempt with no qualifying close",
+          "Second bar completing the event with a qualifying close",
+          "Subsequent bars demonstrating follow-through paths such as a pullback holding above the reference"
+        ],
+        "commonMistakes": [
+          "Treating a wick-only excursion or touch as a completed close-based BOS event",
+          "Assuming a confirmed BOS guarantees future continuation or trend persistence",
+          "Failing to separate the structural event from the later outcome in the trading journal"
+        ],
+        "verifiedAt": "2026-12-25T08:16:24.399Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-failed",
+      "route": "/learn/break-of-structure-bos-trend-continuation/",
+      "type": "interactive",
+      "selector": "figure[data-break-figure=\"failed\"]",
+      "caption": "Same event, different later path. The first two bars are unchanged. The later reclaim defeats the local hold expectation without erasing the earlier event.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "3efdd50212571a2e",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots illustrate a breakout trading concept on a 5-minute index chart where a fixed reference level at 120.00 is tested and breached by a bullish candle close (122.00 at 10:15), followed by a later failure path where price reclaims below the reference level (closing at 118.00 at 10:20), demonstrating that a valid structural break event and its subsequent trade outcome should be recorded separately.",
+        "keyElements": [
+          "Fixed reference line at 120.00",
+          "Initial candle at 10:05 showing a wick excursion without a qualifying close",
+          "Qualifying bullish close at 122.00 at 10:15",
+          "Subsequent failure bar at 10:20 closing back below the reference at 118.00",
+          "Interactive buttons including Play, Step, Previous candle, Reveal next candle, and Reset"
+        ],
+        "commonMistakes": [
+          "Redrawing the reference level to 118.00 after failure to pretend the earlier break was flawless",
+          "Erasing or failing to record the initial valid BOS event simply because the subsequent trade failed",
+          "Treating a local reclaim as a complete external structural reversal without checking larger timeframes"
+        ],
+        "verifiedAt": "2026-12-25T08:16:29.382Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-scale",
+      "route": "/learn/break-of-structure-bos-trend-continuation/",
+      "type": "svg",
+      "selector": "figure[data-break-figure=\"scale\"]",
+      "caption": "The larger map can stay intact. A small opposing break does not necessarily break the larger reference. Name the scale beside the label.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "63028186776e184d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The chart illustrates market structure scaling with an illustrative index using five-minute bars in the America/New_York timezone with invented prices. It depicts how a smaller upward price sequence can occur while a larger timeframe downward reference (bounded between 140.00 and 100.00) remains entirely intact, demonstrating that a small opposing or internal break does not automatically invalidate a larger structural reference.",
+        "keyElements": [
+          "A larger downward reference line spanning from 140.00 down to 100.00",
+          "An internal/smaller rising price sequence showing highs and lows moving upward",
+          "Y-axis price scale markers at 100, 108, 116, and 124",
+          "Metadata indicating illustrative index, five-minute bars, and America/New_York timezone"
+        ],
+        "commonMistakes": [
+          "Promoting a small internal break into a higher-timeframe reversal simply because the smaller drawing looks clean",
+          "Failing to name the larger scale and context beside the label",
+          "Assuming a small opposing or local break necessarily breaks the larger reference"
+        ],
+        "verifiedAt": "2026-12-25T08:16:33.571Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-labels",
+      "route": "/learn/break-of-structure-bos-trend-continuation/",
+      "type": "interactive",
+      "selector": "figure[data-break-figure=\"labels\"]",
+      "caption": "Compare the references, not only the acronyms. BOS follows the selected sequence; CHoCH opposes it; MSS has source-specific conditions.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "d4f14cb39f781efc",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The figure illustrates a comparison of structural acronyms, showing that BOS follows the selected sequence, CHoCH opposes it, and MSS has source-specific conditions.",
+        "keyElements": [
+          "BOS: With the selected sequence",
+          "CHoCH: Against the selected sequence",
+          "MSS: Check the named model's conditions"
+        ],
+        "commonMistakes": [
+          "Confusing the references and only looking at the acronyms",
+          "Assuming BOS promises a future trend continuation",
+          "Treating MSS without checking source-specific conditions"
+        ],
+        "verifiedAt": "2026-12-25T08:16:36.296Z"
+      }
+    },
+    {
+      "elementId": "data-break-figure-risk",
+      "route": "/learn/break-of-structure-bos-trend-continuation/",
+      "type": "interactive",
+      "selector": "figure[data-break-figure=\"risk\"]",
+      "caption": "Price risk and execution are different. A planned 3.00-point risk and 6.00-point reward equal 2R before costs only if the planned entry actually fills.Illustrative index · five-minute bars · America/New_York · invented prices; no historical trading date.",
+      "domHash": "5b5da9d6104b98d6",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The screenshot illustrates the difference between price risk and trade execution within a trading framework, demonstrating how a 3.00-point risk and a 6.00-point reward result in a 2R ratio before costs, provided the planned entry actually fills.",
+        "keyElements": [
+          "120.50 - 117.50 = 3.00 representing price risk",
+          "126.50 - 120.50 = 6.00 representing planned reward",
+          "6.00 / 3.00 = 2R before costs with a fill required"
+        ],
+        "commonMistakes": [
+          "Assuming a planned risk-to-reward ratio is guaranteed without actual order fills",
+          "Confusing price risk calculations with guaranteed execution prices"
+        ],
+        "verifiedAt": "2026-12-25T08:16:39.895Z"
+      }
+    }
+  ]
+}

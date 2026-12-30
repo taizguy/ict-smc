@@ -228,16 +228,22 @@ async function exerciseSafeChapterInteractions(
   }
 
   // 2. Click up to 6 safe non-navigation buttons inside main .rr-chapter-body
-  // Strictly exclude a[href], .mentorship-read-action, .rr-scenes, .rr-notes, and header share/bookmark buttons
+  // Strictly exclude a[href], .mentorship-read-action, .rr-scenes, .rr-notes, header share/bookmark buttons, and Mentor UI triggers
   try {
     const safeButtons = page.locator(
-      'main .rr-chapter-body button:not([disabled]):not(.mentorship-read-action button):not(.rr-scenes button):not(.rr-notes button):not(.rr-byline button):not(:has(a[href]))',
+      'main .rr-chapter-body button:not([disabled]):not(.mentorship-read-action button):not(.rr-scenes button):not(.rr-notes button):not(.rr-byline button):not(.mentor-vis-btn):not(.mentor-launcher):not(:has(a[href]))',
     );
     const btnCount = Math.min(await safeButtons.count(), 6);
     for (let i = 0; i < btnCount; i++) {
       const btn = safeButtons.nth(i);
       const isExcluded = await btn
-        .evaluate((el) => Boolean(el.closest('a[href], .mentorship-read-action, .rr-scenes, .rr-notes, .rr-byline')))
+        .evaluate((el) =>
+          Boolean(
+            el.closest(
+              'a[href], .mentorship-read-action, .rr-scenes, .rr-notes, .rr-byline, .mentor-vis-btn, .mentor-launcher, .mentor-drawer-root',
+            ),
+          ),
+        )
         .catch(() => true);
       if (isExcluded) continue;
       if (!(await btn.isVisible().catch(() => false))) continue;
@@ -321,6 +327,11 @@ async function markChapterReadAndVerify(
   const alreadyDisabled = await readButton.first().isDisabled();
   if (alreadyDisabled) {
     return beforeIds.length;
+  }
+
+  if (await page.locator('.mentor-backdrop').isVisible().catch(() => false)) {
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('.mentor-backdrop', { state: 'hidden', timeout: 1500 }).catch(() => undefined);
   }
 
   await readButton.first().click({ timeout: 5000 });

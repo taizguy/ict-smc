@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-core-masterclasses-standard-deviations",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/core-masterclasses/standard-deviations/",
+  "title": "ICT standard deviation projections: settings and anchors",
+  "contentHash": "21760d9c2598cb9646e4100585e290ef8f242bdc5cdffa313a842bf205c26ffc",
+  "learnedAt": "2026-12-25T07:58:12.016Z",
+  "rawTextLength": 5183,
+  "headings": [
+    "ICT standard deviation projections: settings and anchors",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Anchor the Range",
+    "Calculate Extensions",
+    "Align with Liquidity",
+    "Extract Profits Mechanically",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "How do I choose the swing for an ICT standard deviation projection?",
+    "How do you use STDV in trading?",
+    "What is the 95% rule for standard deviation?",
+    "What Fib settings are used for ICT standard deviation projections?",
+    "How do I check the projection direction in TradingView?",
+    "Does price have to reverse at −2 or −2.5?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "standard-deviations",
+      "term": "Standard Deviations",
+      "summary": "Standard Deviations (STDV) are anchored across the manipulation swing or dealing range from 0.0 to -1.0 to target algorithmic extension levels with mathematical precision.",
+      "rules": [
+        "Anchor to the manipulation range (0.0 to -1.0)."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/core-masterclasses/standard-deviations/",
+          "heading": "The core idea",
+          "quote": "Standard Deviations (STDV) are anchored across the manipulation swing or dealing range (0.0 to -1.0). The algorithm targets extension levels with mathematical precision: -1.5 (first reaction), -2.0 to -2.5 (model-based session high/low target), and -4.0 (macro trend terminus).",
+          "capturedAt": "2026-12-25T07:58:12.016Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-core-masterclasses-standard-deviations-vis-1",
+      "route": "/tools/masterclass/core-masterclasses/standard-deviations/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "Horizontal projection lines extending downward from anchor 0.0 down to -4.0 SD with price hitting each milestone.",
+      "domHash": "eda56cf7ec6a5563",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Horizontal projection lines extending downward from anchor 0.0 down to -4.0 SD with price hitting each milestone. on \"ICT standard deviation projections: settings and anchors\". Horizontal projection lines extending downward from anchor 0.0 down to -4.0 SD with price hitting each milestone. Includes interactive step/playback controls.",
+        "keyElements": [
+          "0.0 (Manipulation Anchor High)",
+          "-1.0 Dealing Range Anchor Low",
+          "-1.5 SD (First Extension Zone)",
+          "-2.0 SD (model-based Target / Previous Daily Low)",
+          "-2.5 SD (Extended Expansion)",
+          "-4.0 SD (Macro Terminus Target)"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:27:26.883Z"
+      }
+    }
+  ]
+}

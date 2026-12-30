@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-07-forex-futures-cfd-chart-differences",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/forex-futures-cfd-chart-differences/",
+  "title": "Forex, Futures and CFDs: Why the Same Chart Differs",
+  "contentHash": "41d71e3e5a1514f646c4aaf57653f996784d105e6f4f847b215bddfb4565159d",
+  "learnedAt": "2026-12-25T07:31:09.220Z",
+  "rawTextLength": 9442,
+  "headings": [
+    "Forex, Futures and CFDs: Why the Same Chart Differs",
+    "Key Takeaways",
+    "1. Centralized Exchange Futures vs. OTC Forex & CFDs",
+    "2. Basis, Spreads, Rollover Gaps, and Continuous 1! Charts",
+    "3. 3D Three-Feed Comparison Tower (Futures vs. Spot vs. CFD)",
+    "4. Why Wicks & Candle Closes Differ Between Brokers",
+    "5. Animated Sequence: How Futures Basis & Spread Shift a Sweep",
+    "6. Interactive Futures vs. CFD Basis & Cost Calculator",
+    "7. 6-Point Data Feed Verification Checklist",
+    "8. Frequently Asked Questions (FAQ)",
+    "Why is NQ1! futures price different from NAS100 CFD price?+",
+    "Which chart is better for ICT and SMC analysis: Futures or CFDs?+",
+    "Why do two Forex brokers show slightly different candle wicks?+",
+    "Is TradingView volume on Forex or CFD charts real global volume?+",
+    "What does '1!' mean on TradingView futures tickers like ES1!?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Data Feeds",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "centralized-exchange-futures-vs-otc",
+      "term": "Centralized Exchange Futures vs. OTC Forex & CFDs",
+      "summary": "Futures trade on centralized exchanges like CME with unified order-book volume and fixed quarterly expiries, while Spot Forex and CFDs are decentralized Over-The-Counter dealer quotes featuring variable spreads and broker-specific server clocks.",
+      "rules": [
+        "Never treat OTC broker tick volume as consolidated exchange volume."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/forex-futures-cfd-chart-differences/",
+          "heading": "1. Centralized Exchange Futures vs. OTC Forex & CFDs",
+          "quote": "Futures trade on centralized exchanges (like CME) with unified order-book volume, fixed quarterly expiries, and basis offsets, whereas Spot Forex and CFDs are decentralized Over-The-Counter (OTC) broker quotes with variable spreads, overnight swaps, and broker-specific server clocks-explaining why two charts of the 'same' market never match tick-for-tick.",
+          "capturedAt": "2026-12-25T07:31:09.220Z"
+        }
+      ]
+    },
+    {
+      "id": "futures-basis",
+      "term": "Futures Basis",
+      "summary": "Futures contracts price in the time value of money, which includes interest rates minus dividends until expiration, creating a basis offset that causes instruments like NQ1! to trade differently than cash NAS100.",
+      "rules": [
+        "If charting Futures and executing CFDs, calculate the live basis offset."
+      ],
+      "prerequisites": [
+        "Centralized Exchange Futures vs. OTC Forex & CFDs"
+      ],
+      "citations": [
+        {
+          "url": "/learn/forex-futures-cfd-chart-differences/",
+          "heading": "2. Basis, Spreads, Rollover Gaps, and Continuous 1! Charts",
+          "quote": "Futures contracts price in the time value of money (interest rates minus dividends) until expiration-known as the futures basis. That is why NQ1! can trade 100+ points above cash NAS100 even at the exact same second.",
+          "capturedAt": "2026-12-25T07:31:09.220Z"
+        }
+      ]
+    },
+    {
+      "id": "continuous-1-charts",
+      "term": "Continuous 1! Charts",
+      "summary": "Continuous tickers like ES1! or NQ1! stitch quarterly contracts together on platforms like TradingView, introducing artificial price gaps or shifted historical prices depending on back-adjustment settings.",
+      "rules": [
+        "Check whether Back-Adjustment (B-Adj) is enabled on TradingView 1! charts."
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/forex-futures-cfd-chart-differences/",
+          "heading": "2. Basis, Spreads, Rollover Gaps, and Continuous 1! Charts",
+          "quote": "On TradingView, continuous tickers like ES1! or NQ1! stitch quarterly contracts together. Without back-adjustment, quarterly rollovers create artificial price gaps; with back-adjustment, historical prices shift by the rollover spread.",
+          "capturedAt": "2026-12-25T07:31:09.220Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-fd-figure-hero",
+      "route": "/learn/forex-futures-cfd-chart-differences/",
+      "type": "svg",
+      "selector": "figure[data-fd-figure=\"hero\"]",
+      "domHash": "0732fff10c6b0d94",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The figure illustrates the structural differences between Centralized Exchange CLOB feeds (CME/ICE Futures) and Decentralized OTC Broker Feeds (Spot FX & OTC CFDs).",
+        "keyElements": [
+          "CME / ICE Futures (Centralized) features one shared order book and tape worldwide, real traded contract volume, and quarterly expiry (H, M, U, Z) resulting in identical OHLC across all platforms.",
+          "Spot FX & OTC CFDs (Dealer Feeds) feature individual broker quotes with LP and markup (Broker A + LP Feed, Broker B + Markup), broker tick volume only, no expiry with overnight swap financing, and wicks and spreads that vary by dealer."
+        ],
+        "commonMistakes": [
+          "Assuming that decentralized OTC broker feeds share the exact same global order-book depth and identical wicks as centralized exchange futures."
+        ],
+        "verifiedAt": "2026-12-25T08:12:11.310Z"
+      }
+    },
+    {
+      "elementId": "data-fd-figure-basis",
+      "route": "/learn/forex-futures-cfd-chart-differences/",
+      "type": "svg",
+      "selector": "figure[data-fd-figure=\"basis\"]",
+      "domHash": "4b5b3f702312b19e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram illustrates the concept of Futures Basis and Continuous 1! Rollover Offset, showing how an NQ1! futures price diverges from a NAS100 cash CFD price due to the cost of carry up to the quarterly expiry.",
+        "keyElements": [
+          "NQ1! Futures Price at 21,120.00",
+          "NAS100 Cash CFD at 21,000.00",
+          "Basis offset of +120 points representing the cost of carry",
+          "Quarterly Expiry (H/M/U/Z) marker indicated by a vertical dashed line"
+        ],
+        "commonMistakes": [
+          "Copying NQ1! prices directly onto a NAS100 CFD order without subtracting the 120-point basis",
+          "Failing to account for continuous chart rollovers and basis offsets when executing multi-month levels"
+        ],
+        "verifiedAt": "2026-12-25T08:12:15.805Z"
+      }
+    },
+    {
+      "elementId": "data-fd-figure-scene",
+      "route": "/learn/forex-futures-cfd-chart-differences/",
+      "type": "interactive",
+      "selector": "figure[data-fd-figure=\"scene\"]",
+      "caption": "Blue: Centralized Futures (includes basis). Emerald: Spot FX. Orange: OTC CFD with variable spread band (crimson) on top.",
+      "domHash": "b307a13be56d3946",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display the Three-Feed Price & Spread Telemetry Board, which compares Centralized Futures, Spot FX, and OTC CFDs across three panels to illustrate market structure differences like basis offset, spread widening, and rollover events.",
+        "keyElements": [
+          "CME Futures (NQ1!) panel showing a centralized CLOB line chart with price 21,120.00",
+          "Spot FX (OTC) panel showing an emerald dealer/ECN feed line with 'Tick Volume Only'",
+          "OTC CFD (NAS100) panel showing an orange line at 21,000.00 (-120) with a variable crimson spread band and a dashed red Short Stop Level",
+          "Interactive control buttons including Basis Offset, Spread Spike, Quarterly Rollover, Pause/Play, Prev, Step, and Reset",
+          "Descriptive captions at the bottom detailing the color coding for Centralized Futures, Spot FX, and OTC CFDs"
+        ],
+        "commonMistakes": [
+          "Copying NQ1! prices directly onto a NAS100 CFD order without subtracting the basis offset",
+          "Assuming broker tick volume represents global institutional order flow",
+          "Ignoring the effect of variable spread bands and ask triggers when placing stop-losses"
+        ],
+        "verifiedAt": "2026-12-25T08:12:19.875Z"
+      }
+    },
+    {
+      "elementId": "data-fd-figure-wicks",
+      "route": "/learn/forex-futures-cfd-chart-differences/",
+      "type": "svg",
+      "selector": "figure[data-fd-figure=\"wicks\"]",
+      "domHash": "f9cdc6dc890734b7",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a diagram titled Bid-Only Chart vs. Ask Execution, illustrating why stop-losses can trigger differently based on bid versus ask prices. It depicts orange candlestick charts relative to a dashed Short Stop-Loss Level line, noting how bid wicks can stop below the line while the ask quote crosses the stop to fill. Below the chart are three information boxes covering Long Entry / Short Stop filling on Ask Price, Short Entry / Long Stop filling on Bid Price, and 17:00 NY Rollover where spreads often widen.",
+        "keyElements": [
+          "Bid-Only Chart vs. Ask Execution title",
+          "Dashed horizontal line representing Short Stop-Loss Level (Executes on Ask)",
+          "Orange candlesticks showing Bid Wick Stops Below Line",
+          "Highlighted area showing Ask Quote Crosses Stop -> Filled",
+          "Box for Long Entry / Short Stop filling on Ask Price",
+          "Box for Short Entry / Long Stop filling on Bid Price",
+          "Box noting 17:00 NY Rollover and widening spreads"
+        ],
+        "commonMistakes": [
+          "Assuming a bid-only chart wick accurately reflects the exact ask price execution level",
+          "Failing to account for spread width differences when placing stop-losses",
+          "Not factoring in spread widening during the 17:00 NY rollover"
+        ],
+        "verifiedAt": "2026-12-25T08:12:23.678Z"
+      }
+    },
+    {
+      "elementId": "data-fd-figure-comics",
+      "route": "/learn/forex-futures-cfd-chart-differences/",
+      "type": "svg",
+      "selector": "figure[data-fd-figure=\"comics\"]",
+      "domHash": "0aaf5cff1d8e4c3f",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The diagram displays three common multi-feed charting mistakes made by traders when comparing centralized futures and decentralized OTC CFD markets.",
+        "keyElements": [
+          "Copying NQ1! prices directly to NAS100 without adjusting for the 120-point basis",
+          "Assuming broker tick counts represent global institutional order flow depth",
+          "Comparing mismatched daily close timezones such as 17:00 NY versus 00:00 GMT"
+        ],
+        "commonMistakes": [
+          "Pasting NQ1! Fair Value Gap levels directly onto NAS100 CFD orders without subtracting the basis",
+          "Treating CFD broker tick volume as global exchange volume",
+          "Confusing different 4H and 1D candle splits caused by differing broker server timezones"
+        ],
+        "verifiedAt": "2026-12-25T08:12:26.762Z"
+      }
+    },
+    {
+      "elementId": "data-fd-figure-animated",
+      "route": "/learn/forex-futures-cfd-chart-differences/",
+      "type": "interactive",
+      "selector": "figure[data-fd-figure=\"animated\"]",
+      "domHash": "caf399e2ffffd0f6",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The screenshots display an animated interactive widget titled Feed Divergence Scenarios, which illustrates how NQ1! Futures and NAS100 CFD price feeds diverge during specific market events such as a calm session, a CPI spread spike, and a quarterly contract roll.",
+        "keyElements": [
+          "NQ1! Futures line in blue showing centralized exchange data",
+          "NAS100 CFD line in orange representing over-the-counter broker feeds",
+          "Interactive buttons for Play, Pause, Step, Reset, Event 1, Event 2, and Event 3",
+          "Explanatory text boxes detailing market behaviors like tight 1-2 tick spreads, CPI Ask spread spikes with red highlight bands, and H to M quarterly contract rolls"
+        ],
+        "commonMistakes": [
+          "Treating OTC broker tick volume as consolidated global exchange volume",
+          "Copying NQ1! prices directly to a NAS100 CFD order without accounting for the futures basis offset",
+          "Failing to account for temporary spread widening around news events and rollovers"
+        ],
+        "verifiedAt": "2026-12-25T08:12:31.894Z"
+      }
+    },
+    {
+      "elementId": "data-fd-figure-calculator",
+      "route": "/learn/forex-futures-cfd-chart-differences/",
+      "type": "svg",
+      "selector": "figure[data-fd-figure=\"calculator\"]",
+      "domHash": "7d00878565feec05",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Futures Basis & Spread Impact Calculator interactive tool, displaying input fields for Futures Price, Cash CFD Mid, CFD Spread, and Stop Distance alongside calculated outputs like Futures Basis Offset, CFD Bid / Ask prices, and Spread % of Stop.",
+        "keyElements": [
+          "Futures Price input set to 21120",
+          "Cash CFD Mid input set to 21000",
+          "CFD Spread (pts) input set to 2.5",
+          "Stop Distance (pts) input set to 25",
+          "Spread Drag vs. Stop Distance progress bar showing 10%",
+          "Futures Basis Offset calculated as 120 pts",
+          "CFD Bid / Ask calculated as 20998.75 / 21001.25",
+          "Spread % of Stop calculated as 10%"
+        ],
+        "commonMistakes": [
+          "Copying NQ1! prices directly to a NAS100 CFD order without subtracting the basis offset",
+          "Treating OTC broker tick volume as consolidated exchange volume",
+          "Using mismatched daily close times when comparing feeds"
+        ],
+        "verifiedAt": "2026-12-25T08:12:35.716Z"
+      }
+    },
+    {
+      "elementId": "data-fd-figure-checklist",
+      "route": "/learn/forex-futures-cfd-chart-differences/",
+      "type": "svg",
+      "selector": "figure[data-fd-figure=\"checklist\"]",
+      "domHash": "08d964a1c7d62c2e",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the 6-Gate Feed & Execution Checklist from a trading education page, detailing six verification steps required before analyzing charts or executing trades.",
+        "keyElements": [
+          "Confirm whether your analysis chart is centralized Futures or OTC CFD/Spot.",
+          "If charting Futures and executing CFDs, calculate the live basis offset.",
+          "Check whether Back-Adjustment (B-Adj) is enabled on TradingView 1! charts.",
+          "Verify whether your broker chart plots Bid, Mid, or Last-Trade prices.",
+          "Account for spread widening around 17:00 NY rollover and news releases.",
+          "Never treat OTC broker tick volume as consolidated exchange volume."
+        ],
+        "commonMistakes": [
+          "Treating OTC broker tick volume as consolidated exchange volume",
+          "Failing to account for spread widening around 17:00 NY rollover and news releases",
+          "Ignoring live basis offsets when charting Futures and executing CFDs"
+        ],
+        "verifiedAt": "2026-12-25T08:12:39.606Z"
+      }
+    }
+  ]
+}

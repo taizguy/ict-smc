@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-pd-arrays-reaper-ifvg",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/pd-arrays/reaper-ifvg/",
+  "title": "ICT Reaper FVG: nested gaps in a breaker context",
+  "contentHash": "b431d25ecc37e8810facc08f1d89308be7f7114fd5e1c3b369fb7265ea9438a0",
+  "learnedAt": "2026-12-25T07:58:50.073Z",
+  "rawTextLength": 6984,
+  "headings": [
+    "ICT Reaper FVG: nested gaps in a breaker context",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "Identify the sourced nested-gap variation",
+    "Separate management from the model definition",
+    "Record a failed inversion without relabelling it",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Is a Reaper FVG just an inversion that fails again?",
+    "What does Reaper FVG: A Sourced Nested-Gap Variant study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "ict-reaper-fvg",
+      "term": "ICT Reaper FVG",
+      "summary": "A Reaper variant with two nested gaps in a breaker context where a previously bullish gap is validated as an inversion after a close below it, while a bearish FVG supplies a first-utilization reference.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/pd-arrays/reaper-ifvg/",
+          "heading": "ICT Reaper FVG: nested gaps in a breaker context",
+          "quote": "In the 9 June 2026 review, ICT explicitly describes a Reaper variant with two nested gaps in a breaker context. In the bearish example, a previously bullish gap is validated as an inversion after a close below it, while a bearish FVG supplies a first-utilization reference.",
+          "capturedAt": "2026-12-25T07:58:50.073Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-pd-arrays-reaper-ifvg-vis-1",
+      "route": "/tools/masterclass/pd-arrays/reaper-ifvg/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "A nested pair of gap references is enlarged beside a close-below and first-return sequence. Illustrative reference geometry, not a historical chart or trade signal.",
+      "domHash": "4a7d8d51420bef21",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "A nested pair of gap references is enlarged beside a close-below and first-return sequence. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT Reaper FVG: nested gaps in a breaker context\". A nested pair of gap references is enlarged beside a close-below and first-return sequence. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Nested references",
+          "Context",
+          "Close below",
+          "First return"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:39:03.845Z"
+      }
+    }
+  ]
+}

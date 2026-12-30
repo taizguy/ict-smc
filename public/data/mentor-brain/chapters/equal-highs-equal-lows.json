@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-18-equal-highs-equal-lows",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/equal-highs-equal-lows/",
+  "title": "Equal Highs and Lows: Reading Liquidity Pools",
+  "contentHash": "3a268e7e0f38354274f63bb3dce918b70dc96daac8ec0315c09e9a79c95694db",
+  "learnedAt": "2026-12-25T07:33:51.679Z",
+  "rawTextLength": 11128,
+  "headings": [
+    "Equal Highs and Lows: Reading Liquidity Pools",
+    "Quick Answer",
+    "Key Takeaways",
+    "1. Double Top vs. Liquidity Pool: Why Equal Levels Fail So Often",
+    "2. Exact vs. Relative EQH/EQL & Setting Predefined Tolerance",
+    "3. Interactive 3D Equal-Level Liquidity Shelf",
+    "4. How to Mark EQH and EQL Step by Step on a Blank Chart",
+    "5. Animated Sequence: EQH Build → Sweep → Reclaim",
+    "6. Interactive EQH / EQL Tolerance & Cluster Priority Calculator",
+    "7. EQH/EQL Pools vs. Single Swing Highs & Trendlines",
+    "8. When EQH/EQL Pools Form During the Trading Day",
+    "9. Worked Blueprints: NQ 15m EQH Sweep vs. XAU/USD 1H EQL Raid",
+    "10. Common Mistakes When Trading Equal Highs & Lows",
+    "11. Pre-Replay EQH / EQL 6-Gate Checklist (Interactive)",
+    "12. Frequently Asked Questions (Equal Highs & Equal Lows)",
+    "What are Equal Highs (EQH) and Equal Lows (EQL) in trading?+",
+    "Do Equal Highs have to match to the exact tick?+",
+    "Why do double tops and double bottoms often get swept?+",
+    "What confirms an EQH sweep versus a real breakout?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Continue Studying",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "eqh-eql-definition",
+      "term": "Equal Highs and Equal Lows",
+      "summary": "Equal Highs (EQH) and Equal Lows (EQL) are two or more swing highs or swing lows aligned within a predefined price tolerance, creating visible reference shelves where stop-losses and breakout orders frequently cluster.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/equal-highs-equal-lows/",
+          "heading": "Quick Answer",
+          "quote": "Equal Highs (EQH) and Equal Lows (EQL) are two or more swing highs or swing lows aligned within a predefined price tolerance, creating visible reference shelves where stop-losses and breakout orders frequently cluster.",
+          "capturedAt": "2026-12-25T07:33:51.679Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-eq-figure-eq-comic-intro",
+      "route": "/learn/equal-highs-equal-lows/",
+      "type": "svg",
+      "selector": "figure[data-eq-figure=\"eq-comic-intro\"]",
+      "domHash": "85b575a849ea6989",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a study card titled 'Equal Highs, Relative Highs & Equal Lows' illustrating why retail double tops and bottoms act as institutional magnets using three pool archetypes: Exact EQH, Relative EQH (reH), and Equal Lows (EQL).",
+        "keyElements": [
+          "Exact EQH illustrating a flat double or triple top with identical highs packing short stops",
+          "Relative EQH (reH) illustrating a near-equal tolerance band where highs within ticks trap retail stops",
+          "Equal Lows (EQL) illustrating a stacked sell-stop floor inviting longs with stop-losses below",
+          "Cyan candles marking the pool and dashed tolerance bands where retail stops stack"
+        ],
+        "commonMistakes": [
+          "Ignoring near-equal highs",
+          "Forcing 1m equal highs",
+          "Entering before the sweep"
+        ],
+        "verifiedAt": "2026-12-25T08:21:18.086Z"
+      }
+    },
+    {
+      "elementId": "data-eq-figure-eq-tolerance-band",
+      "route": "/learn/equal-highs-equal-lows/",
+      "type": "svg",
+      "selector": "figure[data-eq-figure=\"eq-tolerance-band\"]",
+      "domHash": "0684d600638eeb93",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the Tolerance Band Lab component detailing Exact EQH versus Relative EQH and EQL levels, featuring a candlestick chart highlighting a 0-2 ticks spread tolerance band, interactive mode selection buttons, tolerance rules, and a pro tip.",
+        "keyElements": [
+          "Tolerance Band Lab: Exact vs. Relative Equal Levels header",
+          "Interactive buttons for Exact EQH, Relative EQH (reH), Relative EQL (reL), and a reH/reL toggle",
+          "Candlestick chart area illustrating an Exact EQH with a 0-2 ticks spread and a dashed tolerance band",
+          "Tolerance Rules panel outlining textbook flat resistance and stop density",
+          "Pro Tip box advising to always measure band width in ticks"
+        ],
+        "commonMistakes": [
+          "Skipping a pool because Swing 2 misses Swing 1 by a few ticks instead of using a tolerance band",
+          "Treating random micro-noise double tops as primary targets without defining a fixed tick or pip tolerance"
+        ],
+        "verifiedAt": "2026-12-25T08:21:21.813Z"
+      }
+    },
+    {
+      "elementId": "data-eq-figure-eq-3d-shelf",
+      "route": "/learn/equal-highs-equal-lows/",
+      "type": "interactive",
+      "selector": "figure[data-eq-figure=\"eq-3d-shelf\"]",
+      "caption": "Identical swing highs concentrate retail resistance stops in one thin band before a sharp sweep. — Synthetic illustration — not live quotes.",
+      "domHash": "3ae4191bbdb7a23d",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The provided interactive educational illustrations show an Exact Equal Highs (EQH) liquidity pool setup, demonstrating how identical swing highs concentrate retail resistance stops in a thin band before experiencing a sharp sweep and subsequent price rejection.",
+        "keyElements": [
+          "Exact Equal Highs (EQH) Buy-Stop Pool highlighted within a dashed tolerance band",
+          "Cyan candles representing swing pools and sweep candles, with slate candles representing background delivery",
+          "Key points panel noting that multiple highs touch the exact same overhead price ceiling where retail resistance stops stack directly above",
+          "Interactive controls including Play, Reset, and step-through navigation across multiple stages"
+        ],
+        "commonMistakes": [
+          "Entering short prematurely at the EQH line before overhead stops are actually cleared",
+          "Forcing random micro-timeframe double tops as primary higher-timeframe targets",
+          "Ignoring near-equal highs by skipping pools that miss exact alignment by only a couple of ticks"
+        ],
+        "verifiedAt": "2026-12-25T08:21:27.260Z"
+      }
+    },
+    {
+      "elementId": "data-eq-figure-eq-marking-steps",
+      "route": "/learn/equal-highs-equal-lows/",
+      "type": "svg",
+      "selector": "figure[data-eq-figure=\"eq-marking-steps\"]",
+      "domHash": "d5d5f6cd5cd12eae",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image illustrates the 3-Step EQH / EQL Marking Protocol, which guides traders through identifying and trading liquidity pools using higher timeframes, tolerance bands, and sweep confirmations.",
+        "keyElements": [
+          "Step 01: Start on 15m-4H to filter out 1m wicks and mark clear higher-timeframe swing pairs.",
+          "Step 02: Box the Band by connecting Swing A and Swing B with a fixed tick tolerance corridor.",
+          "Step 03: Wait for Sweep, requiring an excursion beyond the shelf plus a candle close back inside."
+        ],
+        "commonMistakes": [
+          "Treating random 1m double tops as primary HTF targets instead of starting on 15m-4H.",
+          "Entering counter-trend or shorting right at the EQH line before overhead stops clear.",
+          "Stretching tolerance rules in hindsight instead of defining a fixed tick or pip tolerance beforehand."
+        ],
+        "verifiedAt": "2026-12-25T08:21:30.432Z"
+      }
+    },
+    {
+      "elementId": "data-eq-figure-eq-sequence-sim",
+      "route": "/learn/equal-highs-equal-lows/",
+      "type": "interactive",
+      "selector": "figure[data-eq-figure=\"eq-sequence-sim\"]",
+      "domHash": "b669f05d6b9a5e8c",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "The provided diagrams illustrate a four-step progressive sequence of an Equal Highs (EQH) sweep, demonstrating how an initial resistance high forms, an EQH pool builds as a second swing matches the ceiling, a wick sweeps buy-stops cleared above, and price reclaims and shifts with displacement breaking lower.",
+        "keyElements": [
+          "01. Swing 1 Forms: Initial resistance high set",
+          "02. EQH Pool Builds: Second swing matches ceiling",
+          "03. Wick Sweep: Buy-stops cleared above",
+          "04. Reclaim & Shift: Displacement breaks lower"
+        ],
+        "commonMistakes": [
+          "Ignoring Near-Equal Highs by skipping a pool due to minor tick misses",
+          "Forcing 1m Equal Highs by treating random micro double tops as primary targets",
+          "Entering before the sweep by shorting right at the EQH line before overhead stops clear"
+        ],
+        "verifiedAt": "2026-12-25T08:21:35.922Z"
+      }
+    },
+    {
+      "elementId": "data-eq-figure-eq-calculator",
+      "route": "/learn/equal-highs-equal-lows/",
+      "type": "svg",
+      "selector": "figure[data-eq-figure=\"eq-calculator\"]",
+      "caption": "Spread 1.25 is inside your 3 tolerance (Relative Equal Cluster). Wait for sweep + close check before framing a bias.",
+      "domHash": "30137d6e61e27f08",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows the EQH / EQL Tolerance & Cluster Priority Calculator interface, indicating a measured spread of 1.25 with a max tolerance of 3, resulting in a Relative Equal Cluster classification and a priority score of 58 out of 100.",
+        "keyElements": [
+          "Swing A value set to 20150",
+          "Swing B value set to 20148.75",
+          "Max Tolerance set to 3",
+          "Touches set to 2",
+          "Timeframe set to 1H",
+          "Measured Spread of 1.25",
+          "Classification showing Relative Equal Cluster",
+          "Priority Score of 58 / 100"
+        ],
+        "commonMistakes": [
+          "Stretching tolerance rules in hindsight",
+          "Entering counter-trend before the sweep actually closes back inside",
+          "Forgetting that strong HTF trends can slice straight through EQH without reversing"
+        ],
+        "verifiedAt": "2026-12-25T08:21:39.105Z"
+      }
+    },
+    {
+      "elementId": "data-eq-figure-eq-shelf-vs-swing",
+      "route": "/learn/equal-highs-equal-lows/",
+      "type": "svg",
+      "selector": "figure[data-eq-figure=\"eq-shelf-vs-swing\"]",
+      "domHash": "bfaff4007ba083d5",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image illustrates a pool comparison diagram showing three different liquidity structures: EQH / EQL Shelf with high density, Single Isolated Swing with standard pool, and Diagonal Trendline acting as cascade fuel.",
+        "keyElements": [
+          "EQH / EQL Shelf with high density rating and two or more equal touches",
+          "Single Isolated Swing with standard pool rating holding moderate stops",
+          "Diagonal Trendline with cascade fuel rating where trailing stops step behind each touch"
+        ],
+        "commonMistakes": [
+          "Ignoring near-equal highs",
+          "Forcing 1m equal highs",
+          "Entering before the sweep"
+        ],
+        "verifiedAt": "2026-12-25T08:21:41.881Z"
+      }
+    },
+    {
+      "elementId": "data-eq-figure-eq-session-windows",
+      "route": "/learn/equal-highs-equal-lows/",
+      "type": "svg",
+      "selector": "figure[data-eq-figure=\"eq-session-windows\"]",
+      "domHash": "4c5d3aa6f7ce9791",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image illustrates NY-Time session windows for Equal Highs and Equal Lows sweeps, showing three distinct panels for the Asia build, London raid, and NY AM sweep.",
+        "keyElements": [
+          "20:00-00:00 ET Asia Build panel showing tight range forming clean Asia EQH/EQL",
+          "02:00-05:00 ET London Raid panel showing London spiking Asia EQH before shifting",
+          "08:30-11:00 ET NY AM Sweep panel showing NY Open clearing London EQH/EQL"
+        ],
+        "commonMistakes": [
+          "Ignoring near-equal highs",
+          "Forcing 1-minute equal highs",
+          "Entering before the sweep"
+        ],
+        "verifiedAt": "2026-12-25T08:21:46.078Z"
+      }
+    },
+    {
+      "elementId": "data-eq-figure-eq-blueprints",
+      "route": "/learn/equal-highs-equal-lows/",
+      "type": "svg",
+      "selector": "figure[data-eq-figure=\"eq-blueprints\"]",
+      "domHash": "3d65cdfc258e007b",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "The image shows a case study graphic titled 'NQ 15m EQH vs. XAU/USD 1H EQL' with an active tab for 'NQ 15m · EQH Sweep'. It features a model inset line chart on the left and a detailed candlestick chart on the right displaying the NQ 15m EQH Shelf ($$$) with a tolerance band, a sweep candle labeled '1', and a subsequent downward move labeled '2'.",
+        "keyElements": [
+          "Case Study: NQ 15m EQH vs. XAU/USD 1H EQL header",
+          "NQ 15m · EQH Sweep active button and XAU/USD 1H · EQL Sweep inactive button",
+          "Model inset line chart showing a double top structure",
+          "Candlestick chart area representing the NQ 15m EQH Shelf ($$$)",
+          "Highlighted cyan tolerance band enclosing the swing peaks",
+          "Numbered markers '1' (pointing to the sweep candle) and '2' (pointing to the subsequent drop)"
+        ],
+        "commonMistakes": [
+          "Ignoring Near-Equal Highs",
+          "Forcing 1m Equal Highs",
+          "Entering Before the Sweep"
+        ],
+        "verifiedAt": "2026-12-25T08:21:50.597Z"
+      }
+    },
+    {
+      "elementId": "data-eq-figure-eq-mistakes-comic",
+      "route": "/learn/equal-highs-equal-lows/",
+      "type": "svg",
+      "selector": "figure[data-eq-figure=\"eq-mistakes-comic\"]",
+      "domHash": "d9227504e6594554",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An educational card highlighting three common mistakes or traps when trading Equal Highs and Lows, paired with corresponding fixes and a rule on when not to trade.",
+        "keyElements": [
+          "1. Ignoring Near-Equal Highs",
+          "2. Forcing 1m Equal Highs",
+          "3. Entering Before the Sweep",
+          "WHEN NOT TO TRADE: Never short an EQH shelf before the stops above it are actually swept."
+        ],
+        "commonMistakes": [
+          "Skipping a pool because Swing 2 misses Swing 1 by 2 ticks",
+          "Treating random 1m double tops as primary HTF targets",
+          "Shorting right at the EQH line before overhead stops clear"
+        ],
+        "verifiedAt": "2026-12-25T08:21:55.874Z"
+      }
+    },
+    {
+      "elementId": "data-eq-figure-eq-checklist-meter",
+      "route": "/learn/equal-highs-equal-lows/",
+      "type": "svg",
+      "selector": "figure[data-eq-figure=\"eq-checklist-meter\"]",
+      "caption": "Check all six gates before counting an EQH or EQL study.",
+      "domHash": "a0117ef784fcdc6d",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "An interactive checklist showing the Pre-Replay EQH / EQL 6-Gate Checklist, currently displaying 2 out of 6 gates checked (33% completion) with a green progress bar at the bottom.",
+        "keyElements": [
+          "Pre-Replay EQH / EQL 6-Gate Checklist header",
+          "2 / 6 (33%) progress indicator badge",
+          "Checked gate 1: Define fixed tick/pip tolerance before inspecting chart outcomes",
+          "Checked gate 2: Anchor the pool on 15m-4H structure rather than 1m micro-noise",
+          "Unchecked gate 3: Verify two or more distinct swings separated by a clear pullback",
+          "Unchecked gate 4: Wait for a real excursion beyond the EQH/EQL shelf",
+          "Unchecked gate 5: Check candle-body close (reclaim inside vs. acceptance beyond)",
+          "Unchecked gate 6: Log both sweep reversals and trend breakouts without bias",
+          "Green progress bar showing completion status",
+          "Caption: Check all six gates before counting an EQH or EQL study."
+        ],
+        "commonMistakes": [
+          "Skipping predefined tick or pip tolerances before inspecting chart outcomes",
+          "Failing to anchor pools on 15m-4H higher-timeframe structures",
+          "Counting an EQH or EQL study before confirming all six required gates"
+        ],
+        "verifiedAt": "2026-12-25T08:21:58.200Z"
+      }
+    }
+  ]
+}

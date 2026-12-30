@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-83-trade-management",
+  "kind": "chapter",
+  "locale": "en",
+  "route": "/learn/trade-management/",
+  "title": "Trade Management: Partials, Break-Even, Trailing",
+  "contentHash": "80887b88ffc9a05add58efb2117b7a2ea4dc8be880a5f9e1c062ca1922fec33f",
+  "learnedAt": "2026-12-25T07:52:16.972Z",
+  "rawTextLength": 12582,
+  "headings": [
+    "Trade Management: Partials, Break-Even, Trailing",
+    "Key Takeaways",
+    "What Active Trade Management Solves (And What It Costs)",
+    "Partial Profits: Scaling Out Math vs. Full-Target Holding",
+    "Break-Even Timing: Avoiding the Premature Choke",
+    "Trailing Stops: Structural Swing Pivots vs. ATR & Session Exits",
+    "Interactive Partial Exit & Break-Even Expectancy Simulator",
+    "Writing One Cohesive Pre-Entry Management Plan",
+    "Three Active-Management Traps & Six Discipline Gates",
+    "Frequently Asked Questions",
+    "Should I always take partial profits at 1:1 risk-to-reward?+",
+    "When is the right time to move my stop-loss to break-even?+",
+    "What is the difference between a structural trailing stop and an ATR trailing stop?+",
+    "Can moving to break-even ever lose money?+",
+    "How should I manage open intraday trades ahead of high-impact news or weekend close?+",
+    "Is scaling out 70%-80% early a good habit for beginners?+",
+    "Practice & Quiz",
+    "Sources and interpretation",
+    "Where judgment is involved",
+    "Official specifications and reference documentation",
+    "Continue Studying Related Chapters",
+    "Financial education and risk notice"
+  ],
+  "concepts": [
+    {
+      "id": "trade-management",
+      "term": "Trade Management",
+      "summary": "Trade management governs everything you do between entry and final exit: taking partial profits, moving your stop-loss to break-even, trailing stops behind confirmed structure or volatility, and honoring session cutoffs.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/learn/trade-management/",
+          "quote": "Trade management governs everything you do between entry and final exit: taking partial profits, moving your stop-loss to break-even, trailing stops behind confirmed structure or volatility, and honoring session cutoffs.",
+          "capturedAt": "2026-12-25T07:52:16.972Z"
+        }
+      ]
+    },
+    {
+      "id": "partial-profits",
+      "term": "Partial Profits",
+      "summary": "Scaling out by taking partial profits at an intermediate target such as +1R or +1.5R while leaving a runner for +3R or +4R locks in realized cash and lowers psychological tension.",
+      "rules": [],
+      "prerequisites": [
+        "Trade Management"
+      ],
+      "citations": [
+        {
+          "url": "/learn/trade-management/",
+          "quote": "Scaling out-taking partial profits at an intermediate target such as +1R or +1.5R while leaving a runner for +3R or +4R-is popular because it locks in realized cash and lowers psychological tension.",
+          "capturedAt": "2026-12-25T07:52:16.972Z"
+        }
+      ]
+    },
+    {
+      "id": "break-even-stop",
+      "term": "Break-Even Stop",
+      "summary": "Moving your stop to your exact entry price creates a break-even trade, which feels emotionally comforting by removing principal loss risk, though moving to break-even too soon can cause premature exits.",
+      "rules": [],
+      "prerequisites": [
+        "Trade Management"
+      ],
+      "citations": [
+        {
+          "url": "/learn/trade-management/",
+          "quote": "Moving your stop to your exact entry price-creating a 'break-even' (BE) trade-feels emotionally comforting because it removes principal loss risk (before slippage and commissions). Yet moving to BE too soon is one of the highest-cost habits in intraday trading.",
+          "capturedAt": "2026-12-25T07:52:16.972Z"
+        }
+      ]
+    },
+    {
+      "id": "trailing-stops",
+      "term": "Trailing Stops",
+      "summary": "Trailing stops help protect gains once a runner moves deep into profit beyond +2R, using objective trailing mechanisms such as structural swing pivots, ATR volatility trails, or time and session-close exits.",
+      "rules": [],
+      "prerequisites": [
+        "Trade Management"
+      ],
+      "citations": [
+        {
+          "url": "/learn/trade-management/",
+          "quote": "Once a runner moves deep into profit beyond +2R, trailing stops help protect gains while leaving room for extended delivery. Choose one objective trailing mechanism rather than shifting stops by eye:",
+          "capturedAt": "2026-12-25T07:52:16.972Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "data-tm-figure-hero",
+      "route": "/learn/trade-management/",
+      "type": "svg",
+      "selector": "figure[data-tm-figure=\"hero\"]",
+      "caption": "Every active management step should trigger off predefined structural milestones rather than short-term emotional discomfort.",
+      "domHash": "7b90c83d06341143",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Every active management step should trigger off predefined structural milestones rather than short-term emotional discomfort. on \"Trade Management: Partials, Break-Even, Trailing\". Every active management step should trigger off predefined structural milestones rather than short-term emotional discomfort.",
+        "keyElements": [
+          "1. Initial Entry (1R)",
+          "Hard Structural Stop",
+          "Plan frozen before fill",
+          "2. Milestone Partial",
+          "Trim 30%–50% at Pool",
+          "Cuts open variance",
+          "3. Structural BE",
+          "Move After BOS Clears"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:42:07.290Z"
+      }
+    },
+    {
+      "elementId": "data-tm-figure-partials",
+      "route": "/learn/trade-management/",
+      "type": "svg",
+      "selector": "figure[data-tm-figure=\"partials\"]",
+      "caption": "Partial profits lower emotional strain and smooth short-term cash flow, but heavy early trims compress top-end R payoff sharply.",
+      "domHash": "db4aea1910dbfc19",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Partial profits lower emotional strain and smooth short-term cash flow, but heavy early trims compress top-end R payoff sharply. on \"Trade Management: Partials, Break-Even, Trailing\". Partial profits lower emotional strain and smooth short-term cash flow, but heavy early trims compress top-end R payoff sharply.",
+        "keyElements": [
+          "100% Hold -> 3R",
+          "+3.00R",
+          "50% @ 2R + 50% @ 3R",
+          "+2.50R",
+          "50% @ 1R + 50% @ 3R",
+          "+2.00R",
+          "70% @ 1R + 30% @ 3R",
+          "+1.60R"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:43:42.091Z"
+      }
+    },
+    {
+      "elementId": "data-tm-figure-be",
+      "route": "/learn/trade-management/",
+      "type": "svg",
+      "selector": "figure[data-tm-figure=\"be\"]",
+      "caption": "Give trades structural breathing room inside the entry zone; advance stops to entry only after a real swing break confirms.",
+      "domHash": "20ec508bd9b36241",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Give trades structural breathing room inside the entry zone; advance stops to entry only after a real swing break confirms. on \"Trade Management: Partials, Break-Even, Trailing\". Give trades structural breathing room inside the entry zone; advance stops to entry only after a real swing break confirms.",
+        "keyElements": [
+          "Premature BE (+0.5R Move)",
+          "Stop dragged to entry before BOS",
+          "Routine FVG retest tags 0R exit",
+          "Winner converts into scratch trade",
+          "Confirmed Structural BE",
+          "Wait for intermediate swing BOS / +1.5R",
+          "Entry zone protected during expansion",
+          "Runner rides cleanly to liquidity target"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:45:18.121Z"
+      }
+    },
+    {
+      "elementId": "data-tm-figure-trail",
+      "route": "/learn/trade-management/",
+      "type": "svg",
+      "selector": "figure[data-tm-figure=\"trail\"]",
+      "caption": "Select one objective trailing convention upfront so exit adjustments stay systematic across winning streaks.",
+      "domHash": "2aa23d74b30d3011",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Select one objective trailing convention upfront so exit adjustments stay systematic across winning streaks. on \"Trade Management: Partials, Break-Even, Trailing\". Select one objective trailing convention upfront so exit adjustments stay systematic across winning streaks.",
+        "keyElements": [
+          "1. Swing Pivot Trail",
+          "Behind confirmed HL / LH",
+          "Best for clean trending legs",
+          "2. ATR Volatility Trail",
+          "1.5×–2.0× ATR buffer",
+          "Adapts to volatility swings",
+          "3. Session / News Exit",
+          "16:00–17:00 NY or Pre-News"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:46:52.821Z"
+      }
+    },
+    {
+      "elementId": "data-tm-figure-scene",
+      "route": "/learn/trade-management/",
+      "type": "interactive",
+      "selector": "figure[data-tm-figure=\"scene\"]",
+      "caption": "Synthetic management walkthrough: wait for structural confirmation before moving to break-even, and size partial splits around true expectancy.",
+      "domHash": "0cc295ec96932f7a",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "Synthetic management walkthrough: wait for structural confirmation before moving to break-even, and size partial splits around true expectancy. on \"Trade Management: Partials, Break-Even, Trailing\". Synthetic management walkthrough: wait for structural confirmation before moving to break-even, and size partial splits around true expectancy. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Entry Price (0R)",
+          "Active Stop Level",
+          "Stop: -1.0R",
+          "0.0R Banked",
+          "1. Entry Armed With 1R Stop"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T18:48:28.723Z"
+      }
+    },
+    {
+      "elementId": "data-tm-figure-calculator",
+      "route": "/learn/trade-management/",
+      "type": "svg",
+      "selector": "figure[data-tm-figure=\"calculator\"]",
+      "domHash": "2596a7e522650030",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-tm-figure-calculator on \"Trade Management: Partials, Break-Even, Trailing\".",
+        "keyElements": [
+          "SVG element (figure[data-tm-figure=\"calculator\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:50:03.720Z"
+      }
+    },
+    {
+      "elementId": "data-tm-figure-sequence",
+      "route": "/learn/trade-management/",
+      "type": "svg",
+      "selector": "figure[data-tm-figure=\"sequence\"]",
+      "domHash": "5078901118f00703",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-tm-figure-sequence on \"Trade Management: Partials, Break-Even, Trailing\".",
+        "keyElements": [
+          "SVG element (figure[data-tm-figure=\"sequence\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:51:38.742Z"
+      }
+    },
+    {
+      "elementId": "data-tm-figure-checklist",
+      "route": "/learn/trade-management/",
+      "type": "svg",
+      "selector": "figure[data-tm-figure=\"checklist\"]",
+      "domHash": "da21cde75ee68c48",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Visual data-tm-figure-checklist on \"Trade Management: Partials, Break-Even, Trailing\".",
+        "keyElements": [
+          "SVG element (figure[data-tm-figure=\"checklist\"])"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T18:53:14.543Z"
+      }
+    }
+  ]
+}

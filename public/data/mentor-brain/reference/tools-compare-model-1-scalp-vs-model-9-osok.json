@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-compare-model-1-scalp-vs-model-9-osok",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/compare/model-1-scalp-vs-model-9-osok/",
+  "title": "ICT Charter Model 1 (Intraday Scalp) vs. Charter Model 9 (One Shot One Kill)",
+  "contentHash": "1f5aa4e8e8e4a3b69383be1fdb9d6411d7dab44a81a00532bb647c2a9976635d",
+  "learnedAt": "2026-12-25T08:01:16.949Z",
+  "rawTextLength": 5832,
+  "headings": [
+    "ICT Charter Model 1 (Intraday Scalp) vs. Charter Model 9 (One Shot One Kill)",
+    "Key Operational Distinction",
+    "Step 4-Stage IRL ↔ ERL Liquidity Loop",
+    "Structural Specification Matrix",
+    "Confirmation & Entry Protocol",
+    "Misread & Premature Invalidation",
+    "Verify Your Structural Read",
+    "Financial education and risk notice",
+    "Jump to Comparison Pairing (40)"
+  ],
+  "concepts": [
+    {
+      "id": "model-1-scalp",
+      "term": "Charter Model 1: Intraday Scalp",
+      "summary": "High-velocity 10-30 pip capture strategy targeting immediate intraday imbalances and liquidity sweeps within the 20-day IPDA lookback range, executed primarily on 1m-5m timeframes.",
+      "rules": [
+        "Executed primarily on 1m-5m timeframes within the London or New York Killzone"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/model-1-scalp-vs-model-9-osok/",
+          "heading": "Key Operational Distinction",
+          "quote": "Model 1 prioritizes turnover, speed, and intraday precision for 10-30 pips; Model 9 prioritizes patience, low trade frequency, and capturing the complete weekly candle range.",
+          "capturedAt": "2026-12-25T08:01:16.949Z"
+        }
+      ]
+    },
+    {
+      "id": "model-9-osok",
+      "term": "Charter Model 9: One Shot One Kill (OSOK)",
+      "summary": "Patience-driven weekly swing execution targeting the complete expansion from Internal Range Liquidity to External Range Liquidity, taking at most 1 or 2 high-conviction trades per week.",
+      "rules": [
+        "Takes at most 1 or 2 high-conviction trades per trading week"
+      ],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/compare/model-1-scalp-vs-model-9-osok/",
+          "heading": "Structural Specification Matrix",
+          "quote": "Patience-driven weekly swing execution targeting the complete expansion from Internal Range Liquidity to External Range Liquidity.",
+          "capturedAt": "2026-12-25T08:01:16.949Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "microstructure-lab",
+      "route": "/tools/compare/model-1-scalp-vs-model-9-osok/",
+      "type": "svg",
+      "selector": "#microstructure-lab",
+      "caption": "Step 4-Stage IRL ↔ ERL Liquidity Loop",
+      "domHash": "1b7e6ef0890b286a",
+      "hasStepControls": false,
+      "wave2Explanation": {
+        "summary": "Step 4-Stage IRL ↔ ERL Liquidity Loop on \"ICT Charter Model 1 (Intraday Scalp) vs. Charter Model 9 (One Shot One Kill)\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "keyElements": [
+          "ERL · BUYSIDE (BSL)",
+          "HTF DISCOUNT / SSL",
+          "ERL",
+          "IRL",
+          "EXEC"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations."
+        ],
+        "verifiedAt": "2026-12-25T23:28:03.940Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "ref-tools-masterclass-pd-arrays-rdrb-balanced-price-range",
+  "kind": "reference",
+  "locale": "en",
+  "route": "/tools/masterclass/pd-arrays/rdrb-balanced-price-range/",
+  "title": "RDRB: studying a later balanced price range revisit",
+  "contentHash": "3821e0b8b8a7afaea713469aaa90626c6d33aa947026b43b34b19d3e31097e5d",
+  "learnedAt": "2026-12-25T07:58:58.586Z",
+  "rawTextLength": 6257,
+  "headings": [
+    "RDRB: studying a later balanced price range revisit",
+    "After this lesson you can",
+    "The core idea",
+    "Visual blueprint",
+    "Step-by-step breakdown",
+    "State the source limitation",
+    "Define and count the visits",
+    "Compare outcomes with unchanged rules",
+    "Order of operations",
+    "Common mistakes",
+    "Invalidation checklist",
+    "Risk rules",
+    "Frequently asked questions",
+    "Is the second visit to a balanced price range automatically stronger?",
+    "What does RDRB: A Later Balanced-Range Visit study?",
+    "Where does the sequence start?",
+    "What invalidates the idea?",
+    "Which mistakes should I watch for?",
+    "Sources and editorial notes",
+    "Related"
+  ],
+  "concepts": [
+    {
+      "id": "rdrb",
+      "term": "RDRB",
+      "summary": "RDRB is used descriptively for a later revisit to a selected balanced-price reference.",
+      "rules": [],
+      "prerequisites": [],
+      "citations": [
+        {
+          "url": "/tools/masterclass/pd-arrays/rdrb-balanced-price-range/",
+          "heading": "RDRB: studying a later balanced price range revisit",
+          "quote": "These notes use RDRB descriptively for a later revisit to a selected balanced-price reference.",
+          "capturedAt": "2026-12-25T07:58:58.586Z"
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "elementId": "tools-masterclass-pd-arrays-rdrb-balanced-price-range-vis-1",
+      "route": "/tools/masterclass/pd-arrays/rdrb-balanced-price-range/",
+      "type": "interactive",
+      "selector": "figure.mj-lesson-art",
+      "caption": "A balanced reference band is visited twice, with the later visit marked separately. Illustrative reference geometry, not a historical chart or trade signal.",
+      "domHash": "6be1a6f163913d7f",
+      "hasStepControls": true,
+      "wave2Explanation": {
+        "summary": "A balanced reference band is visited twice, with the later visit marked separately. Illustrative reference geometry, not a historical chart or trade signal. on \"RDRB: studying a later balanced price range revisit\". A balanced reference band is visited twice, with the later visit marked separately. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "keyElements": [
+          "Selected balanced reference",
+          "Earlier visit",
+          "Later revisit"
+        ],
+        "commonMistakes": [
+          "Treating schematic examples as live market signals rather than structural illustrations.",
+          "Evaluating the final step without stepping through the preceding sequence states."
+        ],
+        "verifiedAt": "2026-12-25T22:42:20.282Z"
+      }
+    }
+  ]
+}

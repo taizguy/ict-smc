@@ -120,21 +120,20 @@
       "domHash": "e796cbae0ef8a674",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Small accounts succeed through granular position sizing and strict drawdown ceilings—not high leverage or weekly doubling targets. on \"Small Accounts: Risk Math and Growth Limits\". Small accounts succeed through granular position sizing and strict drawdown ceilings—not high leverage or weekly doubling targets.",
+        "summary": "The diagram outlines the constraint funnel for small trading accounts, emphasizing granular position sizing and strict drawdown ceilings over high leverage or weekly doubling targets.",
         "keyElements": [
-          "1. Small Equity",
-          "Example: $500–$2,000",
-          "High cost sensitivity",
-          "2. Min Increment",
-          "0.01 Lot / 1 MES / Share",
-          "Check smallest unit risk",
-          "3. Budget Fit Check",
-          "Reject Oversized Units"
+          "1. Small Equity: Example of $500-$2,000 with high cost sensitivity.",
+          "2. Min Increment: 0.01 Lot / 1 MES / Share checking smallest unit risk.",
+          "3. Budget Fit Check: Rejecting oversized units and never forcing 10% bets.",
+          "4. Step-Down Rule: Halving risk on streaks and maintaining an anti-FOMO session cap."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Relying on high leverage or weekly doubling targets",
+          "Forcing 10% bets or using oversized units",
+          "Ignoring granular position sizing and strict drawdown ceilings"
         ],
-        "verifiedAt": "2026-12-25T18:54:53.379Z"
+        "verifiedAt": "2026-12-30T12:22:07.829Z",
+        "source": "gemini"
       }
     },
     {
@@ -146,17 +145,19 @@
       "domHash": "0162e9350973a2c1",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Compare flat and compounded sizing across the exact same recorded sequence instead of projecting smooth exponential curves. on \"Small Accounts: Risk Math and Growth Limits\". Compare flat and compounded sizing across the exact same recorded sequence instead of projecting smooth exponential curves.",
+        "summary": "The image compares a smooth exponential spreadsheet curve against a jagged recorded reality distribution, illustrating the difference between the smooth doubling myth and actual trading sequences with drawdowns.",
         "keyElements": [
-          "Spreadsheet Myth (Smooth Curve)",
-          "Ignores losing streaks, spreads & costs",
-          "Recorded Reality (Jagged Distribution)",
-          "Flat vs. compounded tested on same log"
+          "Smooth Doubling Myth vs. Real Sequence With Drawdowns",
+          "Spreadsheet Myth (Smooth Curve) which ignores losing streaks, spreads and costs",
+          "Recorded Reality (Jagged Distribution) tested with flat vs. compounded sizing on the same log",
+          "Caption comparing flat and compounded sizing across the exact same recorded sequence instead of projecting smooth exponential curves"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Relying on smooth exponential curves that ignore losing streaks, spreads, and trading costs",
+          "Failing to account for real-world drawdowns and jagged distributions in small accounts"
         ],
-        "verifiedAt": "2026-12-25T18:56:28.812Z"
+        "verifiedAt": "2026-12-30T12:22:18.871Z",
+        "source": "gemini"
       }
     },
     {
@@ -168,21 +169,19 @@
       "domHash": "16bbc7d095285b7e",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Checking the minimum tradable unit against your percentage risk budget prevents hidden over-leveraging on small accounts. on \"Small Accounts: Risk Math and Growth Limits\". Checking the minimum tradable unit against your percentage risk budget prevents hidden over-leveraging on small accounts.",
+        "summary": "The diagram compares the minimum contract floor across different scenarios for a $500 account to highlight how checking the minimum tradable unit against the percentage risk budget prevents hidden over-leveraging on small accounts.",
         "keyElements": [
-          "$500 Account + 1 MES (10-Pt Stop)",
-          "Min Risk = $50.00 (10.0% of Balance!)",
-          "Exceeds 1% ($5) ceiling by 10×",
-          "Arithmetic forbids trading this contract",
-          "$500 Account + 0.01 Micro FX (25-Pip)",
-          "Min Risk = $2.50 (0.5% of Balance)",
-          "Fits cleanly inside 1% ($5) cap",
-          "Preserves 20+ losses of survival room"
+          "Minimum Contract Floor Across $500 vs. $5,000 Balances heading",
+          "Red box showing a $500 Account + 1 MES (10-Pt Stop) resulting in Min Risk of $50.00 or 10.0% of balance, exceeding the 1% ceiling by 10x",
+          "Green box showing a $500 Account + 0.01 Micro FX (25-Pip) resulting in Min Risk of $2.50 or 0.5% of balance, fitting inside the 1% cap",
+          "Caption stating that checking the minimum tradable unit against your percentage risk budget prevents hidden over-leveraging on small accounts"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Trading a contract where the minimum risk significantly exceeds the 1% balance ceiling",
+          "Failing to check the minimum tradable unit against the percentage risk budget on small accounts"
         ],
-        "verifiedAt": "2026-12-25T18:58:04.314Z"
+        "verifiedAt": "2026-12-30T12:22:23.376Z",
+        "source": "gemini"
       }
     },
     {
@@ -194,21 +193,19 @@
       "domHash": "347f52cb2239dcac",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Reducing risk after consecutive losses protects scarce small-account equity until execution clarity returns. on \"Small Accounts: Risk Math and Growth Limits\". Reducing risk after consecutive losses protects scarce small-account equity until execution clarity returns.",
+        "summary": "The image shows an illustrative drawdown step-down ladder designed to guide risk reduction after consecutive losses in order to protect small-account equity.",
         "keyElements": [
-          "Baseline (Normal Form)",
-          "0.5%–1.0% Planned Risk",
-          "Requires verified unit fit",
-          "3-Loss Sequence",
-          "Halve Planned Risk (0.5×)",
-          "Slows equity slide immediately",
-          "5+ Losses / Tilt Trigger",
-          "Pause Live -> Paper / Replay"
+          "Baseline (Normal Form): 0.5% to 1.0% planned risk, requires verified unit fit.",
+          "3-Loss Sequence: Halve planned risk (0.5x), slows equity slide immediately.",
+          "5+ Losses / Tilt Trigger: Pause live trading, switch to paper or replay, audit journal before resuming."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to reduce risk after consecutive losses",
+          "Continuing live trading after hitting a tilt trigger of 5+ losses",
+          "Not auditing the trading journal before resuming live execution"
         ],
-        "verifiedAt": "2026-12-25T18:59:39.875Z"
+        "verifiedAt": "2026-12-30T12:22:27.916Z",
+        "source": "gemini"
       }
     },
     {
@@ -220,17 +217,19 @@
       "domHash": "1c5071d93fa75823",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic small-account exercise: matching minimum contract increments to balance and stepping risk down during drawdowns protects small equity. on \"Small Accounts: Risk Math and Growth Limits\". Synthetic small-account exercise: matching minimum contract increments to balance and stepping risk down during drawdowns protects small equity. Includes interactive step/playback controls.",
+        "summary": "The images show a motion study component titled Small-Account Survival vs. Contract-Floor Over-Leverage used in trading education for small accounts, illustrating fractional sizing, compounding, and loss step-down survival rules.",
         "keyElements": [
-          "Eq: $1,000",
-          "1.0% ($10)",
-          "1. $1,000 Base + 0.01 FX Lots"
+          "Disciplined 1% Micro Sizing mode showing gradual compounding over 40+ trades up to an equity of $1,120",
+          "Loss Step-Down Survival mode demonstrating a $1,000 starting budget with a strict 1.0% budget and written 3-loss step-down rule",
+          "Interactive controls including play, pause, step, and reset functions",
+          "Stage descriptions outlining equity progression and risk management practices"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Over-leveraging small account balances without matching minimum contract increments",
+          "Failing to step risk down during drawdowns which can deplete small equity"
         ],
-        "verifiedAt": "2026-12-25T19:01:15.073Z"
+        "verifiedAt": "2026-12-30T12:22:31.722Z",
+        "source": "gemini"
       }
     },
     {
@@ -241,14 +240,24 @@
       "domHash": "e15ca491655566a6",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-sa-figure-calculator on \"Small Accounts: Risk Math and Growth Limits\".",
+        "summary": "The image shows the Live Minimum-Increment Fit & Drawdown Step-Down Lab calculator from the small accounts risk math and growth limits page. It features input fields for account balance, target risk percentage, stop distance, smallest unit vehicle, and consecutive losses, alongside output boxes for planned budget versus minimum unit, minimum unit actual account risk, step-down adjusted risk, and a vehicle verdict.",
         "keyElements": [
-          "SVG element (figure[data-sa-figure=\"calculator\"])"
+          "Account Balance ($) set to 1000",
+          "Target Risk (%) set to 1",
+          "Stop Distance (Pips / Pts) set to 20",
+          "Smallest Unit Vehicle set to 0.01 Micro FX Lot",
+          "Consecutive Losses set to 0",
+          "1% Planned Budget vs. Min Unit showing $10.00 vs. $2.00",
+          "Min Unit Actual Account Risk showing 0.20%",
+          "Step-Down Adjusted Risk showing 1.00%",
+          "Vehicle Verdict stating Minimum Increment Fits Inside Planned Risk Budget"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Using leverage spikes instead of keeping flat or fractional planned sizing consistent across normal execution",
+          "Failing to account for the minimum increment fit relative to the planned risk budget"
         ],
-        "verifiedAt": "2026-12-25T19:02:50.853Z"
+        "verifiedAt": "2026-12-30T12:22:42.865Z",
+        "source": "gemini"
       }
     },
     {
@@ -259,15 +268,19 @@
       "domHash": "ca4e89ce8cf9ef01",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Visual data-sa-figure-sequence on \"Small Accounts: Risk Math and Growth Limits\". Includes interactive step/playback controls.",
+        "summary": "The provided images illustrate the 'Four-Step Small-Account Readiness Workflow', which guides traders on risk math, exposure limits, and procedural steps for managing small trading accounts.",
         "keyElements": [
-          "INTERACTIVE element (figure[data-sa-figure=\"sequence\"])"
+          "1. Audit Minimum Contract Fit",
+          "2. Lock Session & Exposure Caps",
+          "3. Separate Study & Live Logs",
+          "4. Step Down on Cold Runs"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to confirm that minimum sizing stays within the 1% risk cap",
+          "Failing to step down planned risk or switch to paper practice after consecutive losses or post-win overconfidence"
         ],
-        "verifiedAt": "2026-12-25T19:04:25.868Z"
+        "verifiedAt": "2026-12-30T12:22:46.980Z",
+        "source": "gemini"
       }
     },
     {
@@ -278,15 +291,25 @@
       "domHash": "5eeafc73ef5a22f8",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Visual data-sa-figure-checklist on \"Small Accounts: Risk Math and Growth Limits\". Includes interactive step/playback controls.",
+        "summary": "The provided images display an educational interface detailing three small-account traps and six anti-FOMO gates for risk management and growth limits in trading.",
         "keyElements": [
-          "INTERACTIVE element (figure[data-sa-figure=\"checklist\"])"
+          "Weekly Doubling Promises",
+          "Oversized Minimum Contracts",
+          "Post-Win Euphoria Trades",
+          "Smallest tradable lot or contract increment verified to fit inside planned % risk cap",
+          "Daily session trade count limit and maximum loss cutoff written prior to open",
+          "Step-down risk reduction rule defined for 3+ consecutive losses",
+          "Post-win and missed-move anti-FOMO cool-down rule committed",
+          "Retrospective study screenshots kept separate from actual live execution journal",
+          "Profitable rule violations tagged honestly as violations rather than validated habits"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Treating compounding spreadsheets as income schedules forcing reckless leverage",
+          "Trading 1 MES on a $300 balance risking 15%-20% per setup",
+          "Jumping straight back into live risk after a big win or missed move"
         ],
-        "verifiedAt": "2026-12-25T19:06:02.255Z"
+        "verifiedAt": "2026-12-30T12:22:50.980Z",
+        "source": "gemini"
       }
     }
   ]

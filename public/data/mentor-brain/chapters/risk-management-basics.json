@@ -95,21 +95,20 @@
       "domHash": "fb14fad90d0f5537",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Fixing dollar risk first and dividing by structural stop distance keeps exposure uniform whether a setup needs an 8-pip or 35-pip invalidation. on \"Risk Management: Risk per Trade, Size and Drawdown\". Fixing dollar risk first and dividing by structural stop distance keeps exposure uniform whether a setup needs an 8-pip or 35-pip invalidation.",
+        "summary": "The diagram illustrates the Capital Preservation Funnel showing the sizing sequence from Account Equity to Exact Size, progressing through four sequential steps: Account Equity, Risk Budget (1R), Structural Stop, and Exact Size.",
         "keyElements": [
-          "1. Account Equity",
-          "Current Live Balance",
-          "Example: $10,000",
-          "2. Risk Budget (1R)",
-          "0.5% to 1.0% Ceiling",
-          "1% = $100 Max Plan",
-          "3. Structural Stop",
-          "Beyond Invalidation"
+          "1. Account Equity: Current Live Balance with an example of $10,000",
+          "2. Risk Budget (1R): 0.5% to 1.0% Ceiling, with 1% equaling a $100 Max Plan",
+          "3. Structural Stop: Beyond Invalidation, showing 25 Pips multiplied by $10/lot",
+          "4. Exact Size: Divide & Round Down, resulting in 0.40 Standard Lots",
+          "Caption explaining that fixing dollar risk first and dividing by structural stop distance keeps exposure uniform whether a setup needs an 8-pip or 35-pip invalidation"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to fix the dollar risk first before dividing by the structural stop distance",
+          "Not following the sequential sizing steps from equity to exact size"
         ],
-        "verifiedAt": "2026-12-25T18:03:48.402Z"
+        "verifiedAt": "2026-12-30T12:55:55.369Z",
+        "source": "gemini"
       }
     },
     {
@@ -121,21 +120,20 @@
       "domHash": "6716051e04f649af",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Because every loss shrinks the remaining capital base, recovery climbs non-linearly—making drawdown prevention far easier than drawdown recovery. on \"Risk Management: Risk per Trade, Size and Drawdown\". Because every loss shrinks the remaining capital base, recovery climbs non-linearly—making drawdown prevention far easier than drawdown recovery.",
+        "summary": "The chart illustrates drawdown recovery asymmetry, demonstrating the non-linear relationship between an account drawdown percentage and the required gain to recover the prior peak.",
         "keyElements": [
-          "Account Drawdown",
-          "Gain Required to Recover Prior Peak",
-          "-10%",
-          "+11.1%",
-          "-25%",
-          "+33.3%",
-          "-50%",
-          "+100%"
+          "Account Drawdown of -10% requires a +11.1% gain",
+          "Account Drawdown of -25% requires a +33.3% gain",
+          "Account Drawdown of -50% requires a +100% gain",
+          "Account Drawdown of -75% requires a +300% gain",
+          "Account Drawdown of -90% requires a +900% gain"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming recovery gains scale linearly with loss percentages",
+          "Failing to prevent large drawdowns under the assumption that recovery is easy"
         ],
-        "verifiedAt": "2026-12-25T18:05:23.066Z"
+        "verifiedAt": "2026-12-30T12:56:06.275Z",
+        "source": "gemini"
       }
     },
     {
@@ -147,21 +145,18 @@
       "domHash": "1011ef6f94de8d95",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Always measure risk at the macro-driver level so correlated currency pairs or equity index contracts do not multiply your single-idea loss. on \"Risk Management: Risk per Trade, Size and Drawdown\". Always measure risk at the macro-driver level so correlated currency pairs or equity index contracts do not multiply your single-idea loss.",
+        "summary": "The diagram compares hidden risk stacking from correlated pairs against true 1 percent isolation, showing how taking multiple trades on the same macro driver multiplies risk unless capped.",
         "keyElements": [
-          "Stacked USD Exposure (3% Hidden Risk)",
-          "Long EUR/USD (1%) + Long GBP/USD (1%)",
-          "+ Short USD/CHF (1%) = 3.0% Short USD",
-          "One DXY spike stops all three trades together",
-          "Theme-Capped Budget (1% Isolated)",
-          "Pick the cleanest single USD setup (1.0%)",
-          "Or split 0.5% + 0.5% across two pairs",
-          "Aggregate driver loss stays capped at 1R"
+          "Stacked USD Exposure showing 3 percent hidden risk with Long EUR/USD, Long GBP/USD, and Short USD/CHF",
+          "Theme-Capped Budget showing 1 percent isolated risk by picking the cleanest setup or splitting the percentage",
+          "Caption advising to measure risk at the macro-driver level to avoid multiplying single-idea losses"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to account for correlation across multiple currency pairs",
+          "Allowing a single market spike to stop out multiple trades and multiply total portfolio risk"
         ],
-        "verifiedAt": "2026-12-25T18:06:58.151Z"
+        "verifiedAt": "2026-12-30T12:56:15.007Z",
+        "source": "gemini"
       }
     },
     {
@@ -173,20 +168,22 @@
       "domHash": "444bf3188c928008",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic equity simulation: keeping per-trade risk at 1% or stepping down during cold streaks prevents losing streaks from requiring triple-digit recovery gains. on \"Risk Management: Risk per Trade, Size and Drawdown\". Synthetic equity simulation: keeping per-trade risk at 1% or stepping down during cold streaks prevents losing streaks from requiring triple-digit recovery gains. Includes interactive step/playback controls.",
+        "summary": "The screenshots display a motion study simulation comparing equity curves under different risk strategies such as 1% Fractional Sizing, Over-Leveraged 8% Streak, and Circuit-Breaker Step-Down. It demonstrates how keeping per-trade risk at 1% or using a step-down approach during cold streaks prevents losing streaks from requiring massive recovery gains.",
         "keyElements": [
-          "$10,000",
-          "$7,500",
-          "1.0% / trade",
-          "DD: -0.0%",
-          "Need: +0.0%",
-          "1. Baseline ($10,000 Equity)"
+          "Motion Study: Equity Curves Under 1% Sizing vs. Over-Leveraged Streaks",
+          "1% Fractional Sizing mode",
+          "Over-Leveraged 8% Streak mode",
+          "Circuit-Breaker Step-Down mode",
+          "Stage descriptions and equity curve visualization starting at $10,000 baseline",
+          "Interactive playback controls including Play, Step, Switch Mode, Pause, and restart"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to control position sizing during losing streaks",
+          "Using excessive leverage like an 8% streak without protective circuit breakers",
+          "Allowing drawdowns to grow to levels that require triple-digit recovery gains"
         ],
-        "verifiedAt": "2026-12-25T18:08:34.190Z"
+        "verifiedAt": "2026-12-30T12:56:18.921Z",
+        "source": "gemini"
       }
     },
     {
@@ -197,14 +194,23 @@
       "domHash": "e5aeceaeec40b41e",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-rm-figure-calculator on \"Risk Management: Risk per Trade, Size and Drawdown\".",
+        "summary": "The image displays a Live Position Size & 10-Loss Drawdown Calculator tool showing input fields for Account Balance, Risk per Trade, Stop Distance, and Instrument Class, along with calculated outputs for 1R Dollar Budget, Rounded Position Size, 10-Loss Drawdown & Recovery, and Risk Posture.",
         "keyElements": [
-          "SVG element (figure[data-rm-figure=\"calculator\"])"
+          "Live Position Size & 10-Loss Drawdown Calculator interface",
+          "Account Balance input set to 10000",
+          "Risk per Trade set to 1 percent",
+          "Stop Distance set to 25",
+          "Instrument Class set to Forex (USD-quoted",
+          "1R Dollar Budget output showing $100.00",
+          "Rounded Position Size output showing 0.40 lots",
+          "10-Loss Drawdown & Recovery output showing -9.56% / +10.57%",
+          "Risk Posture indicating Conservative Capital Preservation (0.5%-1.0% Band)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Stacking multiple 1 percent bets onto the same USD or index driver when correlated open positions do not stack"
         ],
-        "verifiedAt": "2026-12-25T18:10:10.438Z"
+        "verifiedAt": "2026-12-30T12:56:26.902Z",
+        "source": "gemini"
       }
     },
     {
@@ -216,21 +222,18 @@
       "domHash": "c0b8a6f3b5684f6e",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Pre-committed circuit breakers remove tilt decisions in the heat of a drawdown by specifying exact actions before losses occur. on \"Risk Management: Risk per Trade, Size and Drawdown\". Pre-committed circuit breakers remove tilt decisions in the heat of a drawdown by specifying exact actions before losses occur.",
+        "summary": "The diagram displays a Three-Tier Drawdown Circuit Breaker Ladder designed for account protection. It breaks down risk management into three distinct tiers with specific loss thresholds and pre-committed actions to remove tilt decisions during drawdowns.",
         "keyElements": [
-          "Tier 1: Daily Cap",
-          "-2R to -3R Session Loss",
-          "Lock platform until next session",
-          "Tier 2: Weekly Throttle",
-          "-4R to -5R Weekly Drop",
-          "Halve risk per trade (1% -> 0.5%)",
-          "Tier 3: Equity Halt",
-          "-8% to -10% Peak Drop"
+          "Tier 1: Daily Cap at -2R to -3R Session Loss, requiring locking the platform until the next session.",
+          "Tier 2: Weekly Throttle at -4R to -5R Weekly Drop, requiring halving risk per trade from 1% to 0.5%.",
+          "Tier 3: Equity Halt at -8% to -10% Peak Drop, requiring pausing live orders and auditing replays."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to pre-commit to circuit breakers, leading to tilt decisions in the heat of a drawdown.",
+          "Continuing to trade normally after hitting session or weekly loss caps."
         ],
-        "verifiedAt": "2026-12-25T18:11:45.298Z"
+        "verifiedAt": "2026-12-30T12:56:34.198Z",
+        "source": "gemini"
       }
     },
     {
@@ -241,14 +244,21 @@
       "domHash": "061c268a909f8a47",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-rm-figure-sequence on \"Risk Management: Risk per Trade, Size and Drawdown\".",
+        "summary": "The image shows a four-step pre-order risk sizing protocol diagram outlining the workflow for managing trading risks, focusing on the first step of verifying equity and theme cap.",
         "keyElements": [
-          "SVG element (figure[data-rm-figure=\"sequence\"])"
+          "Four-Step Pre-Order Risk Sizing Protocol title",
+          "Step 1: Verify Equity & Theme Cap",
+          "Step 2: Lock Structural Stop First",
+          "Step 3: Divide & Round Down",
+          "Step 4: Submit Hard Stop Order",
+          "Description text for Step 1 explaining how to read current live balance and confirm open correlated trades leave room inside session risk limits"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to verify equity and theme caps before placing an order",
+          "Not checking open correlated trades for room inside session risk limits"
         ],
-        "verifiedAt": "2026-12-25T18:13:20.802Z"
+        "verifiedAt": "2026-12-30T12:56:41.853Z",
+        "source": "gemini"
       }
     },
     {
@@ -259,14 +269,22 @@
       "domHash": "740b7013eb4abdc5",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-rm-figure-checklist on \"Risk Management: Risk per Trade, Size and Drawdown\".",
+        "summary": "The image outlines Three Capital Traps and Six Pre-Trade Risk Gates as part of a risk management checklist for trading.",
         "keyElements": [
-          "SVG element (figure[data-rm-figure=\"checklist\"])"
+          "Per-trade risk budget set at <= 1.0% of current equity.",
+          "Structural stop distance measured first before calculating lot or contract count.",
+          "Calculated position units rounded DOWN to available broker increment.",
+          "Correlated open positions counted toward shared macro theme exposure cap.",
+          "Daily and weekly drawdown circuit breakers remain unbroken prior to entry.",
+          "Scheduled high-impact news and rollover spread windows checked."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Fixed Lot Habit: Trading 1.00 lot on both a 10-pip stop and a 45-pip stop causes random 4.5x swings in dollar risk.",
+          "Correlated Triple-Betting: Stacking 1% each on EUR/USD, GBP/USD, and AUD/USD creates 3% exposure to one USD spike.",
+          "Revenge Doubling: Increasing risk after losses turns manageable drawdowns into asymmetric -50% holes."
         ],
-        "verifiedAt": "2026-12-25T18:14:56.408Z"
+        "verifiedAt": "2026-12-30T12:56:44.180Z",
+        "source": "gemini"
       }
     }
   ]

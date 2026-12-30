@@ -84,20 +84,18 @@
       "domHash": "7964af53b5198a84",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-pos-figure-objective-vs-forecast on \"Precision Entries and One Shot One Kill\".",
+        "summary": "The diagram displays Fig. 01 illustrating planning objectives versus compounding forecasts, comparing Model 8 and Model 9 strategies.",
         "keyElements": [
-          "FIG. 01 · PLANNING OBJECTIVE ≠ COMPOUNDING FORECAST",
-          "MODEL 8 · 25-PIP GOAL",
-          "Lock in +25 pips vs. taking all profit.",
-          "Costs, losses & skips alter compounding.",
-          "MODEL 9 · OSOK 50–75P",
-          "High-selectivity weekly objective.",
-          "Do not expect a setup every week."
+          "FIG. 01 · PLANNING OBJECTIVE != COMPOUNDING FORECAST",
+          "MODEL 8 · 25-PIP GOAL: Lock in +25 pips vs. taking all profit, and noting that costs, losses & skips alter compounding.",
+          "MODEL 9 · OSOK 50-75P: High-selectivity weekly objective noting not to expect a setup every week."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Expecting a setup every week for Model 9",
+          "Assuming planning objectives equal compounding forecasts"
         ],
-        "verifiedAt": "2026-12-25T17:35:06.978Z"
+        "verifiedAt": "2026-12-30T12:43:05.191Z",
+        "source": "gemini"
       }
     },
     {
@@ -108,20 +106,17 @@
       "domHash": "dc59ee8ca4fcf0ca",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-pos-figure-entry-vs-management on \"Precision Entries and One Shot One Kill\".",
+        "summary": "The figure illustrates the concept of FIG. 02 - IDENTICAL ENTRY, DIFFERENT MANAGEMENT, breaking it down into two main components: the Entry Trigger and the Management Plan.",
         "keyElements": [
-          "FIG. 02 · IDENTICAL ENTRY, DIFFERENT MANAGEMENT",
-          "1. ENTRY TRIGGER",
-          "Where position opens & initial stop.",
-          "Declared before candle replay starts.",
-          "2. MANAGEMENT PLAN",
-          "When stop moves, partials & expiry.",
-          "Not a blanket \"close at +25\" rule."
+          "FIG. 02 - IDENTICAL ENTRY, DIFFERENT MANAGEMENT",
+          "1. Entry Trigger: Where position opens & initial stop, declared before candle replay starts.",
+          "2. Management Plan: When stop moves, partials & expiry, noted as not a blanket \"close at +25\" rule."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Using a blanket \"close at +25\" rule instead of a proper management plan."
         ],
-        "verifiedAt": "2026-12-25T17:36:41.383Z"
+        "verifiedAt": "2026-12-30T12:43:08.554Z",
+        "source": "gemini"
       }
     },
     {
@@ -133,22 +128,22 @@
       "domHash": "1da1646ef1cd12f8",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "OSOK Mon–Wed Sweep → OTE on \"Precision Entries and One Shot One Kill\". Includes interactive step/playback controls.",
+        "summary": "The image shows a 5-panel progressive OSOK sequence for Model 9, detailing the progression from HTF DOL and Monday-Wednesday sweep to LTF MSS, OTE/FVG entry, and the final expansion or stop outcome.",
         "keyElements": [
-          "5-PANEL PROGRESSIVE OSOK SEQUENCE",
-          "HTF DOL → MON–WED SWEEP → LTF MSS → OTE / FVG → EXPANSION OR STOP",
-          "Model 9 Sequence",
-          "01",
-          "HTF DOL",
-          "Weekly range",
-          "bias declared",
-          "02"
+          "HTF DOL: Weekly range bias declared",
+          "SWEEP: Mon-Wed raid of prior pool",
+          "MSS: Displacement breaks swing",
+          "OTE / FVG: 62-79 percent entry tight stop set",
+          "OUTCOME: 50-75p goal or logged loss"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to declare the weekly range bias before looking for a sweep",
+          "Entering without waiting for the Monday to Wednesday raid of a prior pool",
+          "Ignoring displacement when identifying the market structure shift (MSS)",
+          "Using incorrect entry parameters outside the 62-79 percent OTE zone"
         ],
-        "verifiedAt": "2026-12-25T17:38:16.211Z"
+        "verifiedAt": "2026-12-30T12:43:19.737Z",
+        "source": "gemini"
       }
     },
     {
@@ -159,17 +154,20 @@
       "domHash": "f98c2c639c310b9d",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-pos-figure-weekly-discipline on \"Precision Entries and One Shot One Kill\".",
+        "summary": "The figure illustrates the definition of 'One Shot One Kill' by outlining what it does mean and what it does not mean, emphasizing selective weekly theses and acceptance of losing or skipped weeks.",
         "keyElements": [
-          "FIG. 05 · WHAT \"ONE SHOT ONE KILL\" DOES & DOES NOT MEAN",
-          "DOES MEAN: Selective weekly thesis, pre-defined stop, and standing down to avoid overtrading.",
-          "DOES NOT MEAN: Guaranteed weekly setup, fixed Tuesday timing, or only one order allowed ever.",
-          "Expect losing weeks and skipped weeks as normal parts of the distribution."
+          "Selective weekly thesis",
+          "Pre-defined stop",
+          "Standing down to avoid overtrading",
+          "Expect losing weeks and skipped weeks as normal parts of the distribution"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Expecting a guaranteed weekly setup",
+          "Expecting fixed Tuesday timing",
+          "Assuming only one order is allowed ever"
         ],
-        "verifiedAt": "2026-12-25T17:39:51.221Z"
+        "verifiedAt": "2026-12-30T12:43:21.959Z",
+        "source": "gemini"
       }
     },
     {
@@ -180,17 +178,20 @@
       "domHash": "9d657c1f3ec79f6f",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-pos-figure-replay-audit on \"Precision Entries and One Shot One Kill\".",
+        "summary": "The image shows FIG. 06, a replay record detailing parameters for separate no-entry, no-fill, and loss events, emphasizing proper preservation of observable data before entry.",
         "keyElements": [
           "FIG. 06 · REPLAY RECORD: SEPARATE NO-ENTRY, NO-FILL & LOSS",
-          "Model · Range · Entry Trigger · Risk Budget · Stop Changes · Partials · Net Outcome",
-          "Never hide weeks with no qualifying setup or turn missed limits into paper winners.",
-          "Preserve what was observable BEFORE entry—never annotate hindsight targets."
+          "Model, Range, Entry Trigger, Risk Budget, Stop Changes, Partials, Net Outcome",
+          "Never hide weeks with no qualifying setup or turn missed limits into paper winners",
+          "Preserve what was observable BEFORE entry-never annotate hindsight targets."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Hiding weeks with no qualifying setup",
+          "Turning missed limits into paper winners",
+          "Annotating hindsight targets instead of preserving what was observable before entry"
         ],
-        "verifiedAt": "2026-12-25T17:41:26.517Z"
+        "verifiedAt": "2026-12-30T12:43:30.412Z",
+        "source": "gemini"
       }
     },
     {
@@ -201,18 +202,18 @@
       "domHash": "196f4e1da2e044a9",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-pos-figure-out-of-sample on \"Precision Entries and One Shot One Kill\".",
+        "summary": "The image shows Fig. 07, which compares the in-sample discovery period to the out-of-sample validation period in trading models. The in-sample period is used to learn and select rules, while the out-of-sample period uses unseen weeks to test the true edge.",
         "keyElements": [
-          "FIG. 07 · IN-SAMPLE DISCOVERY VS. OUT-OF-SAMPLE VALIDATION",
-          "IN-SAMPLE PERIOD",
-          "Used to learn & select rules.",
-          "OUT-OF-SAMPLE PERIOD",
-          "Unseen weeks test true edge."
+          "Fig. 07 - In-Sample Discovery vs. Out-Of-Sample Validation",
+          "In-Sample Period: Used to learn and select rules",
+          "Out-Of-Sample Period: Unseen weeks test true edge"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing the in-sample period rule learning phase with the out-of-sample validation phase",
+          "Testing trading edges using in-sample data instead of unseen out-of-sample weeks"
         ],
-        "verifiedAt": "2026-12-25T17:43:01.282Z"
+        "verifiedAt": "2026-12-30T12:43:32.701Z",
+        "source": "gemini"
       }
     }
   ]

@@ -104,17 +104,20 @@
       "domHash": "ff0d86e3849c0a14",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Stage 1: Sideways Original Consolidation sits quietly before any breakout chase begins. on \"Market Maker Models: MMBM and MMSM\". Stage 1: Sideways Original Consolidation sits quietly before any breakout chase begins.",
+        "summary": "Stage 1 of the stick-figure story illustrates a Sideways Original Consolidation sitting quietly before any breakout chase begins, featuring an Upper Box step with a red Chaser and a green Planner waiting at discount.",
         "keyElements": [
+          "Upper Box step",
           "Orig. Consol.",
-          "HTF Discount",
           "Chaser: Selling every dip!",
-          "Planner: Waiting at Discount..."
+          "Planner: Waiting at Discount...",
+          "HTF D"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Chasing the breakout too early",
+          "Selling every dip without waiting for proper higher timeframe levels"
         ],
-        "verifiedAt": "2026-12-25T15:20:50.748Z"
+        "verifiedAt": "2026-12-30T12:41:54.569Z",
+        "source": "gemini"
       }
     },
     {
@@ -126,20 +129,24 @@
       "domHash": "40f7f8574474eb49",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Viewing Stage: 3. Smart Money Reversal at 1.0800 on \"Market Maker Models: MMBM and MMSM\". Viewing Stage: 3. Smart Money Reversal at 1.0800 Includes interactive step/playback controls.",
+        "summary": "The images show sequential stages of the Animated 6-Stage Market Maker Buy Model (MMBM) widget with a synthetic EUR/USD-style curve, illustrating price progression through Smart Money Reversal, Low-Risk Buy Retest, and Re-Accumulation Flip & 50% Gate stages.",
         "keyElements": [
-          "Orig. Consol.",
-          "Terminus 1.0920",
-          "50% Gate 1.0860",
-          "SMR 1.0800 · HTF Discount",
-          "SS-1 Shelf",
-          "SS-2 Shelf"
+          "Animated 6-Stage Market Maker Buy Model (MMBM)",
+          "Original Consolidation (Orig. Consol.)",
+          "SS-1 Shelf and SS-2 Shelf",
+          "Smart Money Reversal (SMR) at 1.0800 HTF Discount",
+          "Low-Risk Buy Retest (LRB Entry at 1.0835)",
+          "50% Gate at 1.0860",
+          "Terminus at 1.0920",
+          "Re-Accumulation Flip & 50% Gate (Re-Acc 1, Re-Acc 2)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to recognize the difference between the valid curve and the failure branch",
+          "Misidentifying the specific price levels for the SMR, LRB entry, and 50% gate",
+          "Confusing the progression sequence of the MMBM lifecycle stages"
         ],
-        "verifiedAt": "2026-12-25T15:22:26.263Z"
+        "verifiedAt": "2026-12-30T12:42:02.907Z",
+        "source": "gemini"
       }
     },
     {
@@ -150,20 +157,22 @@
       "domHash": "162318d0c7e6f031",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-market-maker-figure-mmbm-mmsm-symmetry on \"Market Maker Models: MMBM and MMSM\".",
+        "summary": "The image displays an interactive diagram showing symmetry between MMBM (Buy Model, U-Curve) and MMSM (Sell Model) with selectable buttons, a U-shaped price curve, and a central Symmetry Axis.",
         "keyElements": [
-          "Symmetry Axis",
+          "Interactive buttons for MMBM (Buy Model) and MMSM (Sell Model)",
           "Original Consol. (BSL Target)",
           "Left: Sell-Side Curve",
-          "Right: Buy-Side Curve",
-          "HTF Discount SMR",
-          "LRB",
-          "Re-Accumulation Flip"
+          "HTF Discount SMR at the bottom center",
+          "Symmetry Axis dividing the left and right sides",
+          "LRB and Re-Accumulation Flip on the right side",
+          "Right: Buy-Side Curve"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to switch directions to compare left-to-right mirror roles",
+          "Confusing the Sell-Side Curve on the left with the Buy-Side Curve on the right"
         ],
-        "verifiedAt": "2026-12-25T15:24:01.210Z"
+        "verifiedAt": "2026-12-30T12:42:10.535Z",
+        "source": "gemini"
       }
     },
     {
@@ -174,18 +183,26 @@
       "domHash": "42abf7e5ee0f7591",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-market-maker-figure-model6-equilibrium-gauge on \"Market Maker Models: MMBM and MMSM\".",
+        "summary": "The image shows an interactive dealing range equilibrium and 50% SMR symmetry sandbox widget allowing the user to slide a synthetic price to test discount eligibility across 1.0800 to 1.0920.",
         "keyElements": [
-          "PREMIUM — Avoid Discount Longs",
-          "DISCOUNT — Longs Permitted",
-          "50% Eq / SMR Gate: 1.0860",
-          "OTE 70.5%: 1.0835",
-          "1.0835 (29.2%)"
+          "Dealing Range Equilibrium & 50% SMR Symmetry Sandbox title",
+          "Synthetic Price slider set to 1.0835",
+          "PREMIUM zone marked as Avoid Discount Longs",
+          "DISCOUNT zone marked as Longs Permitted",
+          "50% Eq / SMR Gate at 1.0860",
+          "OTE 70.5% at 1.0835",
+          "Range Position metric of 29.2%",
+          "Market Zone metric of Discount (< 50%)",
+          "Discount Buy Rule metric of Permitted (Below Equilibrium)",
+          "50% SMR Symmetry metric of Not Yet Reclaimed"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to check discount eligibility before taking long positions",
+          "Attempting to buy longs in the Premium zone",
+          "Ignoring the 50% Eq / SMR gate level"
         ],
-        "verifiedAt": "2026-12-25T15:25:37.399Z"
+        "verifiedAt": "2026-12-30T12:42:26.371Z",
+        "source": "gemini"
       }
     },
     {
@@ -196,15 +213,20 @@
       "domHash": "8a2fd77f1a42f149",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-market-maker-figure-lrlr-vs-hrlr-characters on \"Market Maker Models: MMBM and MMSM\".",
+        "summary": "The image shows the Path Friction Lab interface for comparing Sprinter (LRLR) versus Hurdler (HRLR) with an animated stick-figure runner, featuring an Open Liquidity Corridor for fast delivery and a Smooth EQH Target.",
         "keyElements": [
+          "Path Friction Lab title",
+          "LRLR (Clean Track) and HRLR (Hurdle Track) buttons",
+          "Animated stick-figure runner",
           "Open Liquidity Corridor — Fast Delivery",
           "Smooth EQH Target"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing LRLR clean track with HRLR hurdle track conditions",
+          "Misidentifying the Open Liquidity Corridor as a standard price zone"
         ],
-        "verifiedAt": "2026-12-25T15:27:12.609Z"
+        "verifiedAt": "2026-12-30T12:42:28.509Z",
+        "source": "gemini"
       }
     },
     {
@@ -215,14 +237,21 @@
       "domHash": "0ef588b4705bcbf2",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-market-maker-figure-cisd-vs-smr-detector on \"Market Maker Models: MMBM and MMSM\".",
+        "summary": "The image shows an SMR Trigger Inspector interface for evaluating Smart Money Reversals with a sequence involving Sweep, CISD, MSS, and FVG.",
         "keyElements": [
-          "SVG element (figure[data-market-maker-figure=\"cisd-vs-smr-detector\"])"
+          "SMR Trigger Inspector: Sweep -> CISD -> MSS + FVG title",
+          "Checkbox 1: Swept Prior Low into HTF Discount (checked)",
+          "Checkbox 2: CISD Body Closed Above Run Open (checked)",
+          "Checkbox 3: MSS Body Closed Above Opposing Swing (unchecked)",
+          "Checkbox 4: Clean 3-Candle FVG Formed (unchecked)",
+          "Grade: Early CISD Watch (No Complete MSS/FVG)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Calling a Smart Money Reversal before completing all candle checks",
+          "Ignoring the instruction to toggle completed candle checks"
         ],
-        "verifiedAt": "2026-12-25T15:28:48.045Z"
+        "verifiedAt": "2026-12-30T12:42:38.610Z",
+        "source": "gemini"
       }
     },
     {
@@ -233,17 +262,22 @@
       "domHash": "81ebcb9e9699b3bc",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-market-maker-figure-left-to-right-flip on \"Market Maker Models: MMBM and MMSM\".",
+        "summary": "The diagram illustrates left-to-right symmetry in market maker models, specifically showing how a sell-side shelf flips to support during Stage-2 Re-Accumulation, turning left-side resistance into right-side launchpads.",
         "keyElements": [
+          "Left Drop Shelf",
+          "Flipped Breaker / IFVG",
           "Left Bearish FVG / OB",
           "Right Body Break Through Shelf",
-          "Flipped Bullish IFVG / Breaker · Re-Accumulation Entry",
+          "Flipped Bullish IFVG / Breaker Re-Accumulation Entry",
           "To Terminus"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to recognize the transition of left-side resistance into right-side support",
+          "Misidentifying the flipped bullish IFVG and breaker re-accumulation entry point",
+          "Confusing the drop shelf stage with the terminus"
         ],
-        "verifiedAt": "2026-12-25T15:30:23.308Z"
+        "verifiedAt": "2026-12-30T12:42:46.675Z",
+        "source": "gemini"
       }
     },
     {
@@ -255,14 +289,22 @@
       "domHash": "d7a7773492778d2c",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Key Filter: Pair 20-day IPDA lookback with Tuesday/Wednesday Midweek Reversal windows. on \"Market Maker Models: MMBM and MMSM\". Key Filter: Pair 20-day IPDA lookback with Tuesday/Wednesday Midweek Reversal windows.",
+        "summary": "The image shows a Three-Timeframe Hierarchy Selector interface focusing on the Short-Term Swing Profile, displaying the HTF Anchor, Curve Chart, Entry Trigger, Typical Hold, and a key filter for pairing a 20-day IPDA lookback with Tuesday/Wednesday Midweek Reversal windows.",
         "keyElements": [
-          "SVG element (figure[data-market-maker-figure=\"mtf-alignment-matrix\"])"
+          "Three-Timeframe Hierarchy Selector interface",
+          "Selected Short-Term Swing Profile",
+          "HTF Anchor: Weekly / Daily PD Array",
+          "Curve Chart: 4-Hour / 1-Hour MMBM / MMSM Curve",
+          "Entry Trigger: 15-Minute / 5-Minute SMR & Breaker",
+          "Typical Hold: 1 to 3 trading days",
+          "Key Filter: Pair 20-day IPDA lookback with Tuesday/Wednesday Midweek Reversal windows"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to match the higher-timeframe anchor, curve chart, and execution trigger correctly",
+          "Ignoring the key filter of pairing the 20-day IPDA lookback with Tuesday/Wednesday Midweek Reversal windows"
         ],
-        "verifiedAt": "2026-12-25T15:31:58.094Z"
+        "verifiedAt": "2026-12-30T12:42:56.335Z",
+        "source": "gemini"
       }
     }
   ]

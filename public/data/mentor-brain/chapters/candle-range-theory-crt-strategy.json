@@ -98,19 +98,19 @@
       "domHash": "53efa90be07eb2d6",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Choose one completed candle, lock its timeframe and session cutoff, and treat extremes as testable boundaries rather than promises. on \"Candle Range Theory: Boundaries and Tests\". Choose one completed candle, lock its timeframe and session cutoff, and treat extremes as testable boundaries rather than promises.",
+        "summary": "The diagram illustrates how a completed reference candle acts as a self-contained dealing range, divided into an upper premium zone and a lower discount zone separated by a 50 percent midpoint.",
         "keyElements": [
-          "C1 Bar",
-          "Upper 50%–100% Premium Zone (Reference High)",
-          "Look for failed high breakouts closing <= C1 High",
-          "50% Mid = (H + L) / 2",
-          "Lower 0%–50% Discount Zone (Reference Low)",
-          "Look for failed low sweeps closing >= C1 Low"
+          "C1 Bar showing a completed reference candle with its extremes",
+          "Upper 50%-100% Premium Zone with Reference High",
+          "50% Mid = (H + L) / 2 dividing line",
+          "Lower 0%-50% Discount Zone with Reference Low"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating candle extremes as absolute promises rather than testable boundaries",
+          "Failing to lock the timeframe and session cutoff of the chosen reference candle"
         ],
-        "verifiedAt": "2026-12-25T13:28:26.115Z"
+        "verifiedAt": "2026-12-30T12:19:31.492Z",
+        "source": "gemini"
       }
     },
     {
@@ -122,21 +122,18 @@
       "domHash": "6fca015ea4849b09",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Separate inside-close rejections from expansion closes outside the container before applying lower-timeframe entries. on \"Candle Range Theory: Boundaries and Tests\". Separate inside-close rejections from expansion closes outside the container before applying lower-timeframe entries.",
+        "summary": "The diagram compares the Three-Candle CRT Pattern against Outside-Close Continuation, divided into Branch A (Wick Sweep + Inside Close) and Branch B (Body Closes Outside Range) to help separate inside-close rejections from expansion closes outside the container before applying lower-timeframe entries.",
         "keyElements": [
-          "Branch A: Wick Sweep + Inside Close",
-          "C1 sets bounds -> C2 pierces extreme by wick",
-          "C2 closes back inside -> evaluate LTF shift",
-          "Opposing range border stays conditional target",
-          "Branch B: Body Closes Outside Range",
-          "C2 closes strongly beyond C1 High or Low",
-          "Fading as a trap contradicts close evidence",
-          "Retain trend breakouts honestly in study log"
+          "Branch A: Wick Sweep + Inside Close, where C1 sets bounds, C2 pierces the extreme by wick, C2 closes back inside to evaluate LTF shift, and the opposing range border stays a conditional target",
+          "Branch B: Body Closes Outside Range, where C2 closes strongly beyond C1 High or Low, fading as a trap contradicts close evidence, and trend breakouts are retained honestly in the study log",
+          "Caption instruction: Separate inside-close rejections from expansion closes outside the container before applying lower-timeframe entries"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Fading an expansion close as a trap when it contradicts close evidence",
+          "Failing to separate inside-close rejections from expansion closes outside the container before applying lower-timeframe entries"
         ],
-        "verifiedAt": "2026-12-25T13:30:01.562Z"
+        "verifiedAt": "2026-12-30T12:19:34.732Z",
+        "source": "gemini"
       }
     },
     {
@@ -148,21 +145,18 @@
       "domHash": "25bc5b8edbe42445",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Each session reference demands consistent start and end boundaries—never blend incomplete London highs with fixed Venom anchors. on \"Candle Range Theory: Boundaries and Tests\". Each session reference demands consistent start and end boundaries—never blend incomplete London highs with fixed Venom anchors.",
+        "summary": "The figure illustrates Multi-Session Boundary Isolation under Candle Range Theory, emphasizing the need to never mix active clocks and to maintain consistent start and end boundaries across different trading sessions.",
         "keyElements": [
-          "1. Asian Range Container",
-          "Separate overnight clock bounds",
-          "Log fixed H/L before 02:00 ET",
-          "2. London Window Integrity",
-          "Do not freeze at 08:30 ET",
-          "If end time is later, await close",
-          "3. Distinct Venom Reference",
-          "Dedicated opening-range rule"
+          "1. Asian Range Container: Separate overnight clock bounds, log fixed H/L before 02:00 ET",
+          "2. London Window Integrity: Do not freeze at 08:30 ET, if end time is later await close",
+          "3. Distinct Venom Reference: Dedicated opening-range rule, never swap with Asian/London"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Blending incomplete London highs with fixed Venom anchors",
+          "Mixing active clocks"
         ],
-        "verifiedAt": "2026-12-25T13:31:36.764Z"
+        "verifiedAt": "2026-12-30T12:19:46.879Z",
+        "source": "gemini"
       }
     },
     {
@@ -174,21 +168,22 @@
       "domHash": "2692bcc413cb2c40",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Respect the difference between arithmetic range midpoints and three-candle imbalance formations. on \"Candle Range Theory: Boundaries and Tests\". Respect the difference between arithmetic range midpoints and three-candle imbalance formations.",
+        "summary": "The figure illustrates the distinction between an observable arithmetic fact and not automatic rules regarding the 50% midpoint in Candle Range Theory, highlighting that arithmetic range midpoints differ from three-candle imbalance formations.",
         "keyElements": [
-          "Observable Arithmetic Fact",
-          "Exact Midpoint = (C1 High + C1 Low) / 2",
+          "Observable Arithmetic Fact section showing Exact Midpoint = (C1 High + C1 Low) / 2",
           "Splits saved candle cleanly into 2 halves",
           "Useful neutral benchmark in blind replay",
-          "Not Automatic Rules",
-          "Not a compulsory rejection or partial exit",
+          "Not Automatic Rules section stating it is not a compulsory rejection or partial exit",
           "Does not generate a new Fair Value Gap",
           "Separate FVGs require 3-candle geometry"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating the arithmetic range midpoint as a compulsory rejection or partial exit",
+          "Assuming the midpoint generates a new Fair Value Gap automatically",
+          "Confusing arithmetic range midpoints with three-candle imbalance formations"
         ],
-        "verifiedAt": "2026-12-25T13:33:12.155Z"
+        "verifiedAt": "2026-12-30T12:19:51.150Z",
+        "source": "gemini"
       }
     },
     {
@@ -200,19 +195,18 @@
       "domHash": "347ebfb015052d29",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Candle 2 body close relative to C1 extremes distinguishes inside-close CRT candidates from trend-expansion closes outside. on \"Candle Range Theory: Boundaries and Tests\". Candle 2 body close relative to C1 extremes distinguishes inside-close CRT candidates from trend-expansion closes outside. Includes interactive step/playback controls.",
+        "summary": "The motion study breaks down Candle Range Theory (CRT) by demonstrating reference candle sweeps versus outside closes, specifically through a bullish low sweep where Candle 2 probes below the reference candle range and closes back inside.",
         "keyElements": [
-          "C1 High (120)",
-          "50% Mid (110)",
-          "C1 Low (100)",
-          "C1",
-          "1. C1 Range Locked (100–120)"
+          "C1 Range Locked (100-120) with High at 120, 50% Mid at 110, and Low at 100",
+          "C2 Probes Below 100, sweeping below the C1 Low to 96 before buyers reclaim the lower boundary",
+          "C2 Closes Back Inside at 108, validating a lower-TF bullish MSS audit"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Confusing inside-close CRT candidates with trend-expansion closes outside",
+          "Failing to wait for Candle 2 to close back inside the C1 range before validating the setup"
         ],
-        "verifiedAt": "2026-12-25T13:34:48.845Z"
+        "verifiedAt": "2026-12-30T12:19:57.800Z",
+        "source": "gemini"
       }
     },
     {
@@ -223,14 +217,25 @@
       "domHash": "18b4d822790eb66b",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-crt-figure-calculator on \"Candle Range Theory: Boundaries and Tests\".",
+        "summary": "The image shows the Live CRT Reference Candle & 50% Midpoint Calculator tool, which calculates values such as C1 50% Equilibrium, C1 Range Width, and Test Price Location based on input parameters for C1 High, C1 Low, C2 High, C2 Low, C2 Body Close, and Current Test Price.",
         "keyElements": [
-          "SVG element (figure[data-crt-figure=\"calculator\"])"
+          "C1 High input value of 120",
+          "C1 Low input value of 100",
+          "C2 High input value of 118",
+          "C2 Low input value of 96",
+          "C2 Body Close input value of 108",
+          "Current Test Price input value of 109",
+          "C1 50% Equilibrium output value of 110",
+          "C1 Range Width output value of 20",
+          "Test Price Location output value of 45%",
+          "CRT Classification displaying Low-Sweep & Inside-Close CRT (Bullish Candidate) with a midpoint checkpoint of 110 and a guardrail regarding the stop placement."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Miscalculating the 50% equilibrium or range width manually without using the calculator tool.",
+          "Ignoring the guardrail instruction to set the stop beyond the C2 low wick."
         ],
-        "verifiedAt": "2026-12-25T13:36:23.519Z"
+        "verifiedAt": "2026-12-30T12:20:00.300Z",
+        "source": "gemini"
       }
     },
     {
@@ -241,14 +246,21 @@
       "domHash": "4973a6a2751672fa",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-crt-figure-replay on \"Candle Range Theory: Boundaries and Tests\".",
+        "summary": "The image displays a four-step interactive sequence for the Candle Range Theory (CRT) blind replay protocol, specifically highlighting the first step of selecting a closed C1 bar.",
         "keyElements": [
-          "SVG element (figure[data-crt-figure=\"replay\"])"
+          "Four-Step Original CRT Blind Replay Sequence title",
+          "Step 1: Select Closed C1 (currently selected and highlighted)",
+          "Step 2: Advance One Bar (C2)",
+          "Step 3: Check Separate LTF Entry",
+          "Step 4: Log Expiry & Costs",
+          "Descriptive text for Step 1 explaining to pick one completed bar, fix its timeframe and session cutoff, and log exact High, Low, and 50% Midpoint."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to fix the timeframe and session cutoff for the selected completed bar",
+          "Omitting the exact logging of the High, Low, and 50% Midpoint"
         ],
-        "verifiedAt": "2026-12-25T13:37:58.102Z"
+        "verifiedAt": "2026-12-30T12:20:13.280Z",
+        "source": "gemini"
       }
     },
     {
@@ -259,14 +271,22 @@
       "domHash": "5421457b6e371a89",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-crt-figure-checklist on \"Candle Range Theory: Boundaries and Tests\".",
+        "summary": "The image illustrates a checklist and warning system for Candle Range Theory (CRT) consisting of three lookahead traps and six replay verification gates to ensure disciplined journaling and execution.",
         "keyElements": [
-          "SVG element (figure[data-crt-figure=\"checklist\"])"
+          "Reference candle timeframe, feed, and session close time declared upfront.",
+          "Exact C1 High, C1 Low, and (H + L) / 2 Midpoint recorded before bar 2.",
+          "Inside-close return vs. outside-close continuation rules separated cleanly.",
+          "Any later FVG validated by its own 3-candle geometry, not assumed at 50%.",
+          "Separate lower-timeframe entry trigger and stop beyond sweep wick required.",
+          "Expiry timestamp, trading costs, and no-entry cases preserved in full."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Session Boundary Mixing",
+          "Intrabar Sequence Guessing",
+          "Erasing Outside Closes"
         ],
-        "verifiedAt": "2026-12-25T13:39:33.132Z"
+        "verifiedAt": "2026-12-30T12:20:15.108Z",
+        "source": "gemini"
       }
     }
   ]

@@ -72,21 +72,20 @@
       "domHash": "599f8701586ab0f9",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Expectancy measures average R-multiple gained or lost per trade only after combining payoff asymmetry, sample hit rate, and transaction costs. on \"Risk-to-Reward and Expectancy: The Math of a Setup\". Expectancy measures average R-multiple gained or lost per trade only after combining payoff asymmetry, sample hit rate, and transaction costs.",
+        "summary": "The diagram illustrates the R-Multiple Engine process, breaking down trading expectancy into four sequential steps: defining the 1R unit, establishing the payoff ratio (R:R), factoring in friction and sample size, and calculating net expectancy.",
         "keyElements": [
-          "1. Define 1R Unit",
-          "Initial Stop Risk = 1R",
-          "Example: $100 = 1R",
-          "2. Payoff Ratio (R:R)",
-          "Realized Avg Win / Loss",
-          "Target 1:2.5 -> +2.5R",
-          "3. Friction & Sample",
-          "50+ Trades After Spreads"
+          "1. Define 1R Unit: Initial Stop Risk = 1R (Example: $100 = 1R)",
+          "2. Payoff Ratio (R:R): Realized Avg Win / Loss, Target 1:2.5 -> +2.5R",
+          "3. Friction & Sample: 50+ Trades After Spreads, Deduct ~0.05R Cost",
+          "4. Net Expectancy: Average Gain Per 1R, Sample +0.35R / Trade"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Ignoring transaction costs and spreads when calculating net expectancy",
+          "Failing to define a clear 1R unit before entering trades",
+          "Evaluating expectancy based on insufficient trade samples"
         ],
-        "verifiedAt": "2026-12-25T18:16:35.012Z"
+        "verifiedAt": "2026-12-30T12:56:54.099Z",
+        "source": "gemini"
       }
     },
     {
@@ -98,21 +97,20 @@
       "domHash": "ae4b91a91bfcdc8a",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Higher R:R ratios lower the algebraic break-even floor before costs, but wider targets face lower hit rates and higher spread sensitivity. on \"Risk-to-Reward and Expectancy: The Math of a Setup\". Higher R:R ratios lower the algebraic break-even floor before costs, but wider targets face lower hit rates and higher spread sensitivity.",
+        "summary": "The chart illustrates the Break-Even Accuracy Curve and Cost Shift across different payoff ratios, showing how higher risk-to-reward ratios reduce the algebraic break-even floor before costs while shifting net requirements higher due to friction.",
         "keyElements": [
-          "Payoff Ratio",
-          "Break-Even Threshold (Before Costs vs. With 0.08R Friction)",
-          "1:1",
-          "50.0% -> 52.0% (net)",
-          "1:1.5",
-          "40.0% -> 42.0% (net)",
-          "1:2",
-          "33.3% -> 35.1% (net)"
+          "Payoff Ratio column showing 1:1, 1:1.5, 1:2, 1:3, and 1:4 ratios",
+          "Break-Even Threshold column displaying percentages before costs and net percentages with 0.08R friction",
+          "Horizontal bar visualization representing the break-even accuracy curve for each payoff ratio",
+          "Formula reference: 1 divided by (1 + R) & Cost Shift",
+          "Caption explaining that higher R:R ratios lower the algebraic break-even floor before costs, but wider targets face lower hit rates and higher spread sensitivity"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Ignoring trading costs and friction when calculating required break-even win rates",
+          "Assuming higher risk-to-reward ratios guarantee higher profitability without accounting for lower hit rates"
         ],
-        "verifiedAt": "2026-12-25T18:18:09.566Z"
+        "verifiedAt": "2026-12-30T12:57:04.943Z",
+        "source": "gemini"
       }
     },
     {
@@ -124,21 +122,19 @@
       "domHash": "67f16a773b7af59c",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Cutting winners early out of fear while letting losing trades hit full -1R stops silently converts positive chart edge into negative expectancy. on \"Risk-to-Reward and Expectancy: The Math of a Setup\". Cutting winners early out of fear while letting losing trades hit full -1R stops silently converts positive chart edge into negative expectancy.",
+        "summary": "The figure illustrates the concept of execution drift by comparing a disciplined plan hold with a fearful early exit, showing how cutting winners short transforms a positive net expectancy into a negative one.",
         "keyElements": [
-          "Disciplined Plan Hold (3.0R Target)",
-          "Assumed 38% Hit | +3.0R Win | -1.0R Loss",
-          "Net Expectancy: +0.47R / Trade",
-          "Winners pay for normal losing clusters",
-          "Fearful Early Exit (1.4R Realized)",
-          "Assumed 38% Hit | +1.4R Win | -1.0R Loss",
-          "Net Expectancy: -0.14R / Trade",
-          "Same chart pattern loses money over time"
+          "Planned 1:3 Setup vs. Realized 1.4R Execution Drift",
+          "Disciplined Plan Hold with a 3.0R Target yielding a net expectancy of +0.47R per trade",
+          "Fearful Early Exit with 1.4R Realized yielding a net expectancy of -0.14R per trade",
+          "Assumed 38 percent hit rate and -1.0R loss for both scenarios"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Cutting winners early out of fear",
+          "Letting losing trades hit full -1.0R stops"
         ],
-        "verifiedAt": "2026-12-25T18:19:45.269Z"
+        "verifiedAt": "2026-12-30T12:57:09.515Z",
+        "source": "gemini"
       }
     },
     {
@@ -150,18 +146,20 @@
       "domHash": "bcc60788d9442561",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic R-multiple exercise: identical entry patterns yield opposite expectancy depending on whether winners complete planned targets or get cut early. on \"Risk-to-Reward and Expectancy: The Math of a Setup\". Synthetic R-multiple exercise: identical entry patterns yield opposite expectancy depending on whether winners complete planned targets or get cut early. Includes interactive step/playback controls.",
+        "summary": "The screenshots display a motion study comparing a disciplined 1:3 plan against early-exit drift and variance, illustrating how identical entry patterns yield different expectancies based on whether winners hit planned targets or are cut early.",
         "keyElements": [
-          "0.0R",
-          "Net: -3.0R",
-          "Target 3.0R",
-          "1. Initial Three Losses (-3R)"
+          "Motion Study: Planned 3R Hold vs. Early-Exit Drift & Variance",
+          "Disciplined 1:3 Plan, Early-Exit Drift (1.3R), and 6-Loss Variance Cluster controls",
+          "Interactive playback controls including Play, Pause, Step, and Reset",
+          "Progressive stages from initial losses to final net positive expansion"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Cutting winning trades short before reaching planned targets",
+          "Failing to maintain discipline during initial drawdown variance clusters",
+          "Assuming identical entry patterns automatically guarantee positive expectancy without proper execution"
         ],
-        "verifiedAt": "2026-12-25T18:21:20.779Z"
+        "verifiedAt": "2026-12-30T12:57:14.292Z",
+        "source": "gemini"
       }
     },
     {
@@ -172,14 +170,25 @@
       "domHash": "e14047a33862c1f1",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-rre-figure-calculator on \"Risk-to-Reward and Expectancy: The Math of a Setup\".",
+        "summary": "The image shows an interactive 'Live Expectancy, Cost Drag & 50-Trade Simulator' calculator used to calculate risk-to-reward and expectancy metrics based on input fields like Assumed Sample Accuracy, Realized Avg Win, Realized Avg Loss, Cost Drag per Trade, and 1R Dollar Risk.",
         "keyElements": [
-          "SVG element (figure[data-rre-figure=\"calculator\"])"
+          "Assumed Sample Accuracy (%) input set to 40",
+          "Realized Avg Win (R) input set to 2.5",
+          "Realized Avg Loss (R) input set to 1",
+          "Cost Drag per Trade (R) input set to 0.05",
+          "1R Dollar Risk ($) input set to 100",
+          "Break-Even (Gross / Net) output displaying 28.6% / 30%",
+          "Net Expectancy per Trade output displaying +0.35R",
+          "Hypothetical 50-Trade Net output displaying +17.5R ($1750)",
+          "Sample Assessment section showing a positive cost-adjusted expectancy warning"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to account for cost drag per trade in expectancy calculations",
+          "Sizing up before verifying performance across 50 to 100 logged trades",
+          "Ignoring potential multi-loss streaks despite a positive hypothetical expectancy"
         ],
-        "verifiedAt": "2026-12-25T18:22:56.102Z"
+        "verifiedAt": "2026-12-30T12:57:17.364Z",
+        "source": "gemini"
       }
     },
     {
@@ -191,21 +200,18 @@
       "domHash": "cd8efe6268326abf",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Expectancy only manifests across large rule-compliant sample sizes; small samples distort both winning streaks and cold runs. on \"Risk-to-Reward and Expectancy: The Math of a Setup\". Expectancy only manifests across large rule-compliant sample sizes; small samples distort both winning streaks and cold runs.",
+        "summary": "The diagram illustrates sample-size variance and streak clustering across 100 trades, breaking down the progression from a 10-trade noisy sample to a 50-trade checkpoint and a 100+ trade distribution.",
         "keyElements": [
-          "10-Trade Sample (Noise)",
-          "5–6 losses in a row look fatal",
-          "Never judge edge on < 30 trades",
-          "50-Trade Checkpoint",
-          "Realized R:R & costs surface",
-          "Separates plan error vs. variance",
-          "100+ Trade Distribution",
-          "Positive expectancy compounds"
+          "10-Trade Sample (Noise): 5-6 losses in a row look fatal, never judge edge on < 30 trades",
+          "50-Trade Checkpoint: Realized R:R & costs surface, separates plan error vs. variance",
+          "100+ Trade Distribution: Positive expectancy compounds, includes 7-8 loss streaks safely"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Judging trading edge on a small sample size of under 30 trades",
+          "Mistaking normal variance and cold runs in small samples for fatal plan errors"
         ],
-        "verifiedAt": "2026-12-25T18:24:30.594Z"
+        "verifiedAt": "2026-12-30T12:57:22.426Z",
+        "source": "gemini"
       }
     },
     {
@@ -216,14 +222,21 @@
       "domHash": "7cf0732c6dbf1e60",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-rre-figure-sequence on \"Risk-to-Reward and Expectancy: The Math of a Setup\".",
+        "summary": "The image shows the Four-Step Setup Expectancy Audit Workflow with the first step highlighted.",
         "keyElements": [
-          "SVG element (figure[data-rre-figure=\"sequence\"])"
+          "Four-Step Setup Expectancy Audit Workflow",
+          "1. Standardize Every Trade in 1R",
+          "2. Compute Cost-Adjusted Floor",
+          "3. Audit Planned vs. Realized R:R",
+          "4. Evaluate 50-100+ Trade Blocks",
+          "Record exact initial dollar risk before entry so every win and loss normalizes into R-multiples."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to standardize trades in 1R",
+          "Not recording exact initial dollar risk before entry"
         ],
-        "verifiedAt": "2026-12-25T18:26:05.581Z"
+        "verifiedAt": "2026-12-30T12:57:26.424Z",
+        "source": "gemini"
       }
     },
     {
@@ -234,14 +247,22 @@
       "domHash": "901d1e74ec31fde9",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-rre-figure-checklist on \"Risk-to-Reward and Expectancy: The Math of a Setup\".",
+        "summary": "The image displays a checklist and educational guide titled Three Expectancy Traps & Six Statistical Hygiene Gates, focusing on trading expectancy, traps to avoid, and rules for statistical hygiene.",
         "keyElements": [
-          "SVG element (figure[data-rre-figure=\"checklist\"])"
+          "Every trade logged in standardized R-multiples rather than raw dollars or pips.",
+          "Both Planned R:R and Realized R:R recorded separately to spot exit drift.",
+          "Spreads, commissions, and rollover/slippage costs included in expectancy calculation.",
+          "Sample size includes at least 50 to 100 rule-compliant setups with failed entries kept.",
+          "Rule violations tagged separately from compliant losses during variance drawdowns.",
+          "Position risk per trade stays capped at <= 1% so 6-to-8-loss streaks remain survivable."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "1:5 Screenshot Illusion: Advertising rare 1:5 runners while omitting the four failed -1R entries required to catch one.",
+          "Zero-Friction Backtests: Ignoring spread widening, commissions, and slippage making thin 1:1.2 scalps appear profitable on paper.",
+          "Early-Exit Drift: Cutting winners at +1.2R while letting losers hit -1.0R turns positive expectancy negative."
         ],
-        "verifiedAt": "2026-12-25T18:27:41.188Z"
+        "verifiedAt": "2026-12-30T12:57:32.014Z",
+        "source": "gemini"
       }
     }
   ]

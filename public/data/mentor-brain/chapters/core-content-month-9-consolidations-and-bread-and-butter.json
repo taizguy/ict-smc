@@ -128,20 +128,24 @@
       "domHash": "448df5505dcf5862",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The Daily Bakery Routine vs. The Mid-Range Chaser on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "summary": "The figure illustrates a visual analogy contrasting the calm Bread-and-Butter routine with impulsive mid-range clicking, featuring a disciplined baker alongside a chart diagram demonstrating a pre-open box, a sweep, an FVG limit fill, a 50% midpoint, and a modest target.",
         "keyElements": [
-          "Prep -> Wait -> Execute",
-          "1 Clean Setup · Modest Target",
-          "Pre-Open Box",
-          "50% Midpoint",
+          "Figure 1 Visual Analogy Stick-Figure Contrast",
+          "The Daily Bakery Routine vs. The Mid-Range Chaser",
+          "Disciplined Baker (Bread-and-Butter) and Mid-Range Chaser (Impulsive) toggle buttons",
+          "Prep -> Wait -> Execute workflow",
+          "Pre-Open Box containing price action and a 50% midpoint",
           "1. Sweep",
           "2. FVG Limit Fill",
           "3. Modest Target"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Impulsive mid-range clicking instead of following a calm routine",
+          "Failing to mark the box early",
+          "Not waiting for a sweep and retest"
         ],
-        "verifiedAt": "2026-12-25T15:46:30.251Z"
+        "verifiedAt": "2026-12-30T12:26:59.798Z",
+        "source": "gemini"
       }
     },
     {
@@ -153,21 +157,23 @@
       "domHash": "f0aac41cf905a423",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Consolidation Box Anatomy & Quartile Zones on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "summary": "The figure illustrates the anatomy and quartile zones of a consolidation box using a synthetic EUR/USD example, showing percentage levels, liquidity zones, and quartile ranges from 0% to 100%.",
         "keyElements": [
-          "External Buy-Side Liquidity (Resting Buy Stops Above High)",
-          "Upper Quartile (75%–100%) · Premium",
-          "Equilibrium Chop Core (Avoid New Entries)",
-          "Lower Quartile (0%–25%) · Discount",
-          "External Sell-Side Liquidity (Resting Sell Stops Below Low)",
-          "100% · 1.0830",
-          "75% · 1.0823",
-          "50% · 1.0815"
+          "Figure 2 Interactive Box Lab Synthetic EUR/USD Example",
+          "Consolidation Box Anatomy & Quartile Zones",
+          "Consolidation Low at 1.0800 and Box Width at 30 pips",
+          "External Buy-Side Liquidity (Resting Buy Stops Above High) at 100% 1.0830",
+          "Upper Quartile (75%-100%) Premium at 75% 1.0823",
+          "Equilibrium Chop Zone (Avoid New Entries) at 50% 1.0815",
+          "Lower Quartile (0%-25%) Discount at 25% 1.0808",
+          "External Sell-Side Liquidity (Resting Sell Stops Below Low) at 0% 1.0800"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Taking new entries inside the Equilibrium Chop Zone",
+          "Misidentifying quartile zones and premium/discount levels"
         ],
-        "verifiedAt": "2026-12-25T15:48:05.670Z"
+        "verifiedAt": "2026-12-30T12:27:03.452Z",
+        "source": "gemini"
       }
     },
     {
@@ -179,20 +185,19 @@
       "domHash": "def9d8e6793712a7",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Consolidation -> Expansion -> Retracement -> Reversal on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "summary": "The image shows Figure 3, a Four-State Descriptive Cycle synthetic model detailing the progression of market phases from Consolidation to Expansion, Retracement, and Reversal/Target, with step-by-step interactive tabs.",
         "keyElements": [
-          "1. Consolidation",
-          "2. Expansion",
-          "FVG",
-          "3. Retracement",
-          "Entry Zone",
-          "4. Reversal / Target",
-          "Opposing Liquidity Draw"
+          "Figure 3. Four-State Descriptive Cycle - Synthetic Model",
+          "Interactive stepper buttons for 1. Consolidation, 2. Expansion, 3. Retracement, and 4. Reversal / Target",
+          "Visual diagram showing price movement passing through the four phases with markers for FVG, Entry Zone, and Opposing Liquidity Draw",
+          "Descriptive text box explaining that candles compress horizontally around 50% equilibrium and orders build outside the ceiling and floor"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to stay patient and mark boundaries during consolidation",
+          "Misidentifying the FVG or entry zone during the expansion and retracement phases"
         ],
-        "verifiedAt": "2026-12-25T15:49:41.272Z"
+        "verifiedAt": "2026-12-30T12:27:07.232Z",
+        "source": "gemini"
       }
     },
     {
@@ -204,20 +209,22 @@
       "domHash": "a410612eaa061215",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "How One Daily Candle Maps Onto Accumulation, Manipulation & Distribution on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "summary": "The figure illustrates how a single daily candle maps onto the Power of 3 (AMD) concepts of Accumulation, Manipulation, and Distribution, specifically showing a Bullish AMD Day with a sweep low and expansion up.",
         "keyElements": [
-          "1 Daily Candle",
-          "Open",
-          "Wick = Manipulation",
-          "00:00 NY Midnight Open",
-          "A: Accumulation",
-          "M: Judas Sweep",
-          "D: Distribution Leg"
+          "Figure 4: Power of 3 (AMD) - Daily Bar vs. 15m Structure",
+          "Bullish AMD Day (Sweep Low -> Expand Up) tab selected",
+          "1 Daily Candle showing Open and Wick = Manipulation",
+          "A: Accumulation range",
+          "M: Judas Sweep below the opening price",
+          "D: Distribution Leg expanding upward",
+          "00:00 NY Midnight Open dashed line"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing the lower wick manipulation with the final distribution direction",
+          "Misinterpreting the accumulation phase timing relative to the NY Midnight Open"
         ],
-        "verifiedAt": "2026-12-25T15:51:16.683Z"
+        "verifiedAt": "2026-12-30T12:27:11.178Z",
+        "source": "gemini"
       }
     },
     {
@@ -229,18 +236,17 @@
       "domHash": "3e46a94990ad05df",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Variant A: Offset Sweep-Reclaim vs. Variant B: Re-Accumulation Continuation on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "summary": "The image shows a diagram titled 'Figure 5 - Bullish Architecture - Two Valid Buy Variations' detailing Variant A: Sweep & Reclaim. It displays an Asian Consolidation Box followed by a Sell-Side Liquidity (SSL) sweep below the box, a Fair Value Gap (FVG) or Order Block (OB) limit fill, and an objective targeting Buy-Side Liquidity (BSL).",
         "keyElements": [
           "Asian Consolidation Box",
           "1. SSL Sweep Below Box",
           "2. FVG / OB Limit Fill",
-          "Stop Below Sweep Low",
-          "3. Opposing BSL Objective"
+          "3. Opposing BSL Objective",
+          "Stop Below Sweep Low"
         ],
-        "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
-        ],
-        "verifiedAt": "2026-12-25T15:52:52.280Z"
+        "commonMistakes": [],
+        "verifiedAt": "2026-12-30T12:27:21.481Z",
+        "source": "gemini"
       }
     },
     {
@@ -252,21 +258,20 @@
       "domHash": "0afc0abd0b7a66d0",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Vertical Mirror: Bread-and-Butter Buy vs. Bearish Sell on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "summary": "The diagram displays a vertical mirror comparison between a Bullish Buy Setup (Discount Sweep) and a Bearish Sell Setup (Premium Sweep) under Figure 6, Symmetry Blueprint, illustrating static 2D comparison for bread-and-butter ranges and consolidations.",
         "keyElements": [
-          "Bullish Buy Setup (Discount Sweep)",
-          "Sweep SSL",
-          "Buy FVG",
-          "BSL Target",
-          "Bearish Sell Setup (Premium Sweep)",
-          "Sweep BSL",
-          "Sell FVG",
-          "SSL Target"
+          "Figure 6 Symmetry Blueprint Static 2D Comparison",
+          "Vertical Mirror Bread-and-Butter Buy vs. Bearish Sell",
+          "Bullish Buy Setup (Discount Sweep) featuring Sweep SSL, Buy FVG, and BSL Target",
+          "Bearish Sell Setup (Premium Sweep) featuring Sweep BSL, Sell FVG, and SSL Target"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing the discount sweep setup with the premium sweep setup",
+          "Misidentifying the BSL and SSL targets relative to the sweep points",
+          "Mixing up Buy FVG and Sell FVG locations"
         ],
-        "verifiedAt": "2026-12-25T15:54:27.508Z"
+        "verifiedAt": "2026-12-30T12:27:25.847Z",
+        "source": "gemini"
       }
     },
     {
@@ -278,14 +283,19 @@
       "domHash": "ce6e9c5363ddf502",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "How to Read All Four Ways a Consolidation Can Resolve on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "summary": "The image shows Figure 7, a resolution decision filter detailing four possible outcomes for how a consolidation can resolve, specifically highlighting the first outcome titled Sweep & Reclaim with an actionable description.",
         "keyElements": [
-          "Actionable · Sweep & Reclaim"
+          "Figure 7: Resolution Decision Filter with 4 Possible Outcomes",
+          "Four interactive tabs: 1. Sweep & Reclaim, 2. Breakout & Retest, 3. Unfilled Runaway, 4. Seek & Destroy Chop",
+          "A chart visualization demonstrating the 'Sweep & Reclaim' pattern with a highlighted actionable label",
+          "Instructional text: Wait for bullish displacement back inside the box and rest limit in the FVG/OB pocket."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to wait for bullish displacement back inside the consolidation box",
+          "Entering a trade before the sweep and reclaim pattern is fully formed"
         ],
-        "verifiedAt": "2026-12-25T15:56:02.397Z"
+        "verifiedAt": "2026-12-30T12:27:30.784Z",
+        "source": "gemini"
       }
     },
     {
@@ -297,22 +307,24 @@
       "domHash": "4f30ff7b0ae746b7",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "3D Consolidation Sweep Sequence Across Three Authored Outcomes on \"Bread-and-Butter Setups: Ranges & Consolidations\". Includes interactive step/playback controls.",
+        "summary": "The educational diagrams illustrate a 3D consolidation sweep sequence with three authored outcomes and four structural stages, showing a consolidation box between 100.0 and 130.0 with a 115.0 midpoint.",
         "keyElements": [
-          "86",
-          "100",
-          "115",
-          "130",
-          "136",
-          "01:00",
-          "01:30",
-          "02:00"
+          "Box High 130.0 (BSL)",
+          "Midpoint 115.0 (50%)",
+          "Box Low 100.0 (SSL)",
+          "Objective 136.0",
+          "FVG Limit 106.0",
+          "Stop Loss 86.0",
+          "Branch A: Completed Fill (106 -> 136)",
+          "Branch B: Unfilled Runaway (Straight to 136)",
+          "Branch C: Breakdown Failure (< 86)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Treating synthetic teaching candles as live market prices or intrabar tick playback",
+          "Confusing the structural stages of the consolidation sweep sequence"
         ],
-        "verifiedAt": "2026-12-25T15:57:39.880Z"
+        "verifiedAt": "2026-12-30T12:27:37.074Z",
+        "source": "gemini"
       }
     },
     {
@@ -324,19 +336,21 @@
       "domHash": "140de92703e1d9bb",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Institutional Figure Levels (.00, .20, .50, .80) Around Range Boundaries on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "summary": "The diagram illustrates institutional figure levels (.00, .20, .50, .80) around range boundaries, highlighting a valid context of sweep and displacement confirmation versus a blind forecast trap.",
         "keyElements": [
-          "1.0900 · Big Figure (.00)",
-          "1.0880 · Institutional (.80)",
-          "1.0850 · Mid-Figure (.50)",
-          "1.0820 · Institutional (.20)",
-          "1.0800 · Big Figure (.00)",
-          "Sweep below 1.0800 + Confirmed Reclaim"
+          "Figure 9 - Quarter-Point Ruler - Reference vs. Forecast",
+          "Institutional Figure Levels (.00, .20, .50, .80) Around Range Boundaries",
+          "Valid Context: Sweep + Displacement Confirmation",
+          "Blind Forecast Trap: Auto-Fading .00 / 85% Sentiment",
+          "Price levels showing 1.0900 Big Figure (.00), 1.0880 Institutional (.80), 1.0850 Mid-Figure (.50), 1.0820 Institutional (.20), and 1.0800 Big Figure (.00)",
+          "Sweep below 1.0800 + Confirmed Reclaim annotation"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Falling for the blind forecast trap by auto-fading .00 levels or 85% sentiment",
+          "Failing to wait for a sweep and displacement confirmation"
         ],
-        "verifiedAt": "2026-12-25T15:59:15.666Z"
+        "verifiedAt": "2026-12-30T12:27:40.440Z",
+        "source": "gemini"
       }
     },
     {
@@ -348,14 +362,20 @@
       "domHash": "d5a7dceaf561ccd1",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Pre-Cost vs. After-Cost Net R Across Forex, Futures & Gold on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "summary": "The image shows an interactive risk and cost lab calculator comparing pre-cost and after-cost net R across forex, futures, and gold, specifically displaying EUR/USD pips configuration.",
         "keyElements": [
-          "Pre-Cost vs. After-Cost Net R Across Forex, Futures & Gold"
+          "Figure 10 Interactive Risk and Cost Lab Cross-Asset Scaling title",
+          "Pre-Cost vs After-Cost Net R Across Forex, Futures and Gold heading",
+          "Asset selector buttons for EUR/USD (pips), MNQ (pts), MES (pts), and XAU/USD ($)",
+          "Sliders for Stop Risk (pips) set to 20, Gross Objective (pips) set to 30, and Round-Trip Spread + Fees set to 1.00",
+          "Output metric cards displaying Gross R (Before Costs) as 1.50R, Net R (After Costs) as 1.38R, Net Break-Even Hit Freq. as 42.0%, and Share of Typical ADR as 35.3% (85 pips)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Ignoring trading costs such as round-trip spread and fees when calculating net returns",
+          "Failing to evaluate net break-even hit frequency alongside gross R objectives"
         ],
-        "verifiedAt": "2026-12-25T16:00:50.662Z"
+        "verifiedAt": "2026-12-30T12:27:44.472Z",
+        "source": "gemini"
       }
     },
     {
@@ -367,21 +387,24 @@
       "domHash": "a677593902fd0a72",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Killzone Timeline & Asian Range Consumption of 5-Day ADR on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "summary": "The figure illustrates the Session Clock & ADR Fuel Gauge for America/New_York, showing the Killzone Timeline & Asian Range Consumption of 5-Day ADR. It includes the Asian Consolidation Width, session timings, and the 5-Day ADR Capacity Used Before London Open.",
         "keyElements": [
-          "Asian Box",
-          "20:00–00:00 NY",
-          "London Killzone",
-          "02:00–05:00 NY",
-          "New York Killzone",
-          "07:00–10:00 NY",
-          "London Close",
-          "10:00–12:00 NY"
+          "Figure 11 · Session Clock & ADR Fuel Gauge · America/New_York",
+          "Killzone Timeline & Asian Range Consumption of 5-Day ADR",
+          "Asian Consolidation Width (vs. 80-pip 5-day ADR): 24 pips (30% ADR)",
+          "Asian Box (20:00-00:00 NY)",
+          "London Killzone (02:00-05:00 NY)",
+          "New York Killzone (07:00-10:00 NY)",
+          "London Close (10:00-12:00 NY)",
+          "5-Day ADR Capacity Used Before London Open",
+          "Ideal Tight Box · Strong Expansion Room Remaining"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Misinterpreting the Asian consolidation width percentage relative to the 5-day ADR",
+          "Ignoring the remaining expansion room before the London open"
         ],
-        "verifiedAt": "2026-12-25T16:02:26.665Z"
+        "verifiedAt": "2026-12-30T12:27:50.765Z",
+        "source": "gemini"
       }
     },
     {
@@ -393,17 +416,22 @@
       "domHash": "d3349ccb4549942b",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Why Identical 5-Minute Sweeps Behave Differently Across Daily Locations on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "summary": "The figure illustrates multi-timeframe context comparing a Daily Draw versus a 5-minute box, explaining why identical 5-minute sweeps behave differently across daily locations. It displays an aligned setup showing a discount launch with open air above.",
         "keyElements": [
+          "Figure 12: Multi-Timeframe Context: Daily Draw vs. 5m Box",
+          "Aligned: Discount Launch With Open Air Above",
+          "Trap: Buying Directly Beneath Daily Resistance",
           "Daily Buy-Side High (HTF Obstacle)",
+          "Clean Room to Expand Into Daily High",
           "Daily 50% Midpoint",
-          "Daily Discount Support / Order Block",
-          "Clean Room to Expand Into Daily High"
+          "Daily Discount Support / Order Block"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Buying directly beneath daily resistance",
+          "Ignoring multi-timeframe context and daily locations"
         ],
-        "verifiedAt": "2026-12-25T16:04:03.269Z"
+        "verifiedAt": "2026-12-30T12:28:14.012Z",
+        "source": "gemini"
       }
     },
     {
@@ -415,14 +443,23 @@
       "domHash": "f6ee560f72577d85",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Interactive Five-Model Blueprint Comparator on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "summary": "The image shows Figure 13, an Interactive Five-Model Blueprint Comparator titled Model Selector - Keep Playbook Boundaries Clean. It presents selectable buttons for five models including Bread-and-Butter (Ch. 70), ICT Silver Bullet (Ch. 64), ICT 2022 Model (Ch. 63), ICT Venom Model (Ch. 67), and Classic ORB, displaying specific details for the selected Bread-and-Butter model.",
         "keyElements": [
-          "Interactive Five-Model Blueprint Comparator"
+          "Figure 13 Model Selector Keep Playbook Boundaries Clean",
+          "Interactive Five-Model Blueprint Comparator header",
+          "Selectable model buttons: Bread-and-Butter (Ch. 70), ICT Silver Bullet (Ch. 64), ICT 2022 Model (Ch. 63), ICT Venom Model (Ch. 67), and Classic ORB",
+          "Range / Liquidity Anchor card showing Asian or pre-open horizontal box",
+          "Entry Trigger card showing Sweep + displacement or breakout retest into FVG/OB/OTE",
+          "Clock Window card showing London (02-05 NY) or NY (07-10 NY)",
+          "Best Fit card showing Learners wanting one repeatable modest intraday routine across FX & futures"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to keep playbook boundaries clean by mixing different models",
+          "Misidentifying the correct clock window for the selected setup",
+          "Confusing the range or liquidity anchor parameters with other models"
         ],
-        "verifiedAt": "2026-12-25T16:05:38.137Z"
+        "verifiedAt": "2026-12-30T12:28:21.242Z",
+        "source": "gemini"
       }
     },
     {
@@ -434,14 +471,24 @@
       "domHash": "cbafcf15e9d86020",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Six-Gate Bread-and-Butter Setup Grader on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "summary": "The image shows Figure 14, a Pre-Trade Decision Engine with a binary pass/fail grading system called the Six-Gate Bread-and-Butter Setup Grader. It lists six specific gates with checkmarks, resulting in a score of 6/6 and a final execution decision of Grade A (6/6) Qualified Bread-and-Butter Execution.",
         "keyElements": [
-          "Six-Gate Bread-and-Butter Setup Grader"
+          "Gate 1: Pre-breakout box high, low, and 50% midpoint locked before killzone open",
+          "Gate 2: Pre-open box width is under 40% of the instrument 5-day ADR",
+          "Gate 3: Daily/4H directional liquidity draw aligns with clear room to target",
+          "Gate 4: Active London or NY killzone with no imminent high-impact macro release",
+          "Gate 5: Clear sweep + displacement (or clean breakout retest) leaving an FVG/OB",
+          "Gate 6: Stop tier, limit price, spread/commission cost, and Net R calculated pre-entry",
+          "Binary score of 6/6 with Grade A Qualified Bread-and-Butter Execution decision"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to lock pre-breakout box levels before the killzone open",
+          "Taking trades when the pre-open box width exceeds 40% of the instrument 5-day ADR",
+          "Ignoring high-impact macro releases during active killzones",
+          "Entering without calculating stop tiers, limit prices, costs, and Net R pre-entry"
         ],
-        "verifiedAt": "2026-12-25T16:07:14.668Z"
+        "verifiedAt": "2026-12-30T12:28:26.345Z",
+        "source": "gemini"
       }
     },
     {
@@ -453,18 +500,21 @@
       "domHash": "e4b5ba49922387a9",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Step-by-Step London Bullish Range Sweep (1.0806 -> 1.0836) on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "summary": "The image shows a step-by-step worked example of a London Bullish Range Sweep on a synthetic EUR/USD 5m replay chart, detailing five specific steps from the Asian Box to Target Delivery.",
         "keyElements": [
-          "Target 1.0836",
-          "Box High 1.0830",
-          "Limit 1.0806",
-          "Box Low 1.0800",
-          "Stop 1.0786"
+          "1. Asian Box (1.0800-1.0830)",
+          "2. London Sweep (1.0792)",
+          "3. Displacement + FVG",
+          "4. Limit Fill (1.0806)",
+          "5. Target Delivery (1.0836)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to wait for the displacement and FVG formation before placing limit orders",
+          "Incorrectly identifying the Asian Box range levels",
+          "Setting the target or stop loss outside the specified price parameters"
         ],
-        "verifiedAt": "2026-12-25T16:08:50.749Z"
+        "verifiedAt": "2026-12-30T12:28:37.228Z",
+        "source": "gemini"
       }
     },
     {
@@ -476,19 +526,22 @@
       "domHash": "72f8a3416bdd7655",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Comparing a Filled Retest (+1.47 Net R) vs. an Unfilled Runaway (0R) on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "summary": "Figure 16 Worked Example 2 presents a synthetic GBP/USD 5m bearish sell scenario, comparing a Filled Retest yielding +1.47 Net R against an Unfilled Runaway yielding 0R.",
         "keyElements": [
-          "Filled Short Limit (1.2704)",
-          "Stop 1.2722",
-          "Box High 1.2710",
-          "Short Limit 1.2704",
-          "Box Low 1.2680",
-          "Target 1.2674"
+          "Scenario A: Filled Retest at 1.2704 (+1.47 Net R)",
+          "Scenario B: Unfilled Runaway Drop (0R Scratch)",
+          "Stop at 1.2722",
+          "Box High at 1.2710",
+          "Short Limit at 1.2704",
+          "Box Low at 1.2680",
+          "Target at 1.2674"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing a filled retest with an unfilled runaway drop",
+          "Misidentifying the box high, box low, and short limit price levels"
         ],
-        "verifiedAt": "2026-12-25T16:10:26.452Z"
+        "verifiedAt": "2026-12-30T12:28:42.684Z",
+        "source": "gemini"
       }
     },
     {
@@ -500,14 +553,21 @@
       "domHash": "fdc066c63888870a",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Honest Chronological Sample vs. Cherry-Picked Highlight Reel on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "summary": "The image shows Figure 17, a whole-sample simulator ledger titled 'Honest Chronological Sample vs. Cherry-Picked Highlight Reel' with a 10-session synthetic study. It displays columns for Session, Outcome, After-Cost Net R, and Journal Context, comparing an honest whole sample against a distorted cherry-picked view.",
         "keyElements": [
-          "Honest Chronological Sample vs. Cherry-Picked Highlight Reel"
+          "Figure 17 Whole-Sample Simulator Synthetic 10-Session Study title",
+          "Honest 10-Session Whole Sample tab selected",
+          "Cherry-Picked Highlights Only (Distorted) tab",
+          "Table containing 10 sessions (S01 to S10) with outcomes such as Win, No-Trade, Loss, Unfilled, and Partial",
+          "After-Cost Net R values corresponding to each session",
+          "Journal Context notes explaining each session event"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Cherry-picking highlight reels instead of viewing honest chronological samples",
+          "Ignoring non-trade or loss sessions in performance evaluation"
         ],
-        "verifiedAt": "2026-12-25T16:12:02.198Z"
+        "verifiedAt": "2026-12-30T12:28:49.088Z",
+        "source": "gemini"
       }
     },
     {
@@ -519,15 +579,20 @@
       "domHash": "bdb0680b70c8883a",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Catching Five Common Consolidation Mistakes Before Clicking on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "summary": "The figure illustrates a behavioral clinic with 5 stick-figure cases titled Catching Five Common Consolidation Mistakes Before Clicking, focusing on mid-range equilibrium traps and their respective fixes.",
         "keyElements": [
-          "Common Trap",
-          "Bread-and-Butter Fix"
+          "Figure 18 Behavioral Clinic 5 Stick-Figure Cases",
+          "1. Mid-Range Equilibrium selected tab",
+          "2. Fading True Breakout",
+          "3. Daily Quota Forcing",
+          "4. Chasing Runaways",
+          "5. Unscaled Cross-Asset Pips"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Clicking right on the 50% line inside quiet chop."
         ],
-        "verifiedAt": "2026-12-25T16:13:37.265Z"
+        "verifiedAt": "2026-12-30T12:28:51.481Z",
+        "source": "gemini"
       }
     },
     {
@@ -539,14 +604,22 @@
       "domHash": "7ca5d78196c3a12d",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The Selective Day-Trade Routine Chronometer on \"Bread-and-Butter Setups: Ranges & Consolidations\".",
+        "summary": "The image shows Figure 19 depicting a process routine with 4 daily checkpoints called 'The Selective Day-Trade Routine Chronometer'. It highlights step 1, Pre-Session Prep, featuring an active checkpoint at 01:45 NY and specific instructions for preparation.",
         "keyElements": [
-          "The Selective Day-Trade Routine Chronometer"
+          "Figure 19 - Process Routine - 4 Daily Checkpoints",
+          "The Selective Day-Trade Routine Chronometer title",
+          "Four routine steps: 1. Pre-Session Prep, 2. Killzone Watch, 3. Bracket Order Only, 4. Close & Log Sample",
+          "Active Checkpoint showing 01:45 NY",
+          "Routine Discipline showing 1. Pre-Session Prep",
+          "Instruction box explaining to check high-impact macro releases, measure 5-day ADR, note Daily draw, and freeze the Asian box before London opens"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Skipping the pre-session preparation before London opens",
+          "Failing to check high-impact macro releases",
+          "Not noting the Daily draw or freezing the Asian box"
         ],
-        "verifiedAt": "2026-12-25T16:15:12.532Z"
+        "verifiedAt": "2026-12-30T12:28:55.406Z",
+        "source": "gemini"
       }
     }
   ]

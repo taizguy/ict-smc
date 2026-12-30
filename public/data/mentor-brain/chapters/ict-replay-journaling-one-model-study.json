@@ -100,21 +100,21 @@
       "domHash": "7c98f5e35da298b1",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Locking the prediction screenshot before advancing bars stops hindsight memory from rewriting history. on \"Trade Journaling: Replay and One-Model Review\". Locking the prediction screenshot before advancing bars stops hindsight memory from rewriting history.",
+        "summary": "The image shows a four-step process titled The Pause-Predict-Reveal Replay Loop, designed to prevent hindsight bias during trade journaling by locking predictions before advancing bars.",
         "keyElements": [
-          "1. Freeze Chart",
-          "Hide future candles",
-          "2. Log Prediction",
-          "Save before screenshot",
-          "3. Reveal Bars",
-          "Never edit prior note",
-          "4. Classify Bucket",
-          "Tag fill, miss & costs"
+          "1. Freeze Chart: Hide future candles",
+          "2. Log Prediction: Save before screenshot",
+          "3. Reveal Bars: Never edit prior note",
+          "4. Classify Bucket: Tag fill, miss & costs",
+          "Anti-Hindsight label in the top right corner"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Editing prior notes after revealing future bars",
+          "Failing to save the prediction screenshot before advancing bars",
+          "Allowing hindsight memory to rewrite history"
         ],
-        "verifiedAt": "2026-12-25T20:11:37.724Z"
+        "verifiedAt": "2026-12-30T12:45:49.278Z",
+        "source": "gemini"
       }
     },
     {
@@ -126,21 +126,21 @@
       "domHash": "f9f6a552e9439875",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Only filled, resolved setups enter net R; unfilled limits never become bonus wins. on \"Trade Journaling: Replay and One-Model Review\". Only filled, resolved setups enter net R; unfilled limits never become bonus wins.",
+        "summary": "The diagram displays a Five-Bucket Replay Accounting system categorizing 10 ideas into 5 resolved trades, showing how unfilled ideas, completed wins, completed losses, and ambiguous cases are accounted for.",
         "keyElements": [
-          "Unfilled Ideas (4)",
-          "0.0R (Not Counted)",
-          "Completed Wins (3)",
-          "+6.0R Gross",
-          "Completed Losses (2)",
-          "-2.0R Gross",
-          "Ambiguous Case (1)",
-          "Unresolved / Separate"
+          "Five-Bucket Replay Accounting (10 Ideas -> 5 Resolved Trades)",
+          "Unfilled Ideas (4): 0.0R (Not Counted)",
+          "Completed Wins (3): +6.0R Gross",
+          "Completed Losses (2): -2.0R Gross",
+          "Ambiguous Case (1): Unresolved / Separate",
+          "Caption: Only filled, resolved setups enter net R; unfilled limits never become bonus wins."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Including unfilled limits or ideas into the net R calculations",
+          "Treating ambiguous or unresolved cases as completed wins or losses"
         ],
-        "verifiedAt": "2026-12-25T20:13:13.239Z"
+        "verifiedAt": "2026-12-30T12:46:01.523Z",
+        "source": "gemini"
       }
     },
     {
@@ -152,17 +152,20 @@
       "domHash": "b555aa3c36e87d68",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Separating raw observations from market narratives keeps audits objective across reviewers. on \"Trade Journaling: Replay and One-Model Review\". Separating raw observations from market narratives keeps audits objective across reviewers.",
+        "summary": "The image shows an Observation vs. Inference & Evidence-Type Matrix from a trade journaling lesson. It contrasts raw, observed feed facts against inferences and evidence types, emphasizing that separating raw observations from market narratives keeps audits objective across reviewers.",
         "keyElements": [
-          "Observed Feed Facts",
-          "Trade printed 3 ticks above prior high at 09:42",
-          "Inference & Evidence Type",
-          "Hypothesis (\"liquidity sweep\") + Source/Synthetic/Live tag"
+          "Observation vs. Inference & Evidence-Type Matrix header",
+          "Observed Feed Facts box containing the text 'Trade printed 3 ticks above prior high at 09:42'",
+          "Inference & Evidence Type box containing the text 'Hypothesis (\"liquidity sweep\") + Source/Synthetic/Live tag'",
+          "Evidence Discipline tag at the top right",
+          "Caption stating: 'Separating raw observations from market narratives keeps audits objective across reviewers.'"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Conflating raw market observations with subjective interpretations or narratives",
+          "Failing to separate hypotheses from verifiable feed facts during trade audits"
         ],
-        "verifiedAt": "2026-12-25T20:14:48.252Z"
+        "verifiedAt": "2026-12-30T12:46:04.584Z",
+        "source": "gemini"
       }
     },
     {
@@ -174,21 +177,19 @@
       "domHash": "51ddfb42e15312b6",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "A complete record lets another student verify every decision without asking what the chart looked like. on \"Trade Journaling: Replay and One-Model Review\". A complete record lets another student verify every decision without asking what the chart looked like.",
+        "summary": "The image shows a diagram detailing the Audit-Grade Replay Journal Fields schema consisting of 14 fields divided into four categories: Context & Feed, Trigger & Order, Proof & Costs, and Classification.",
         "keyElements": [
-          "Context & Feed",
-          "Symbol, TZ, Model v1",
-          "Trigger & Order",
-          "Entry, SL, TP, Expiry",
-          "Proof & Costs",
-          "Pre/Post Img + Cost R",
-          "Classification",
-          "Bucket + Inference Field"
+          "Context & Feed containing Symbol, TZ, and Model v1",
+          "Trigger & Order containing Entry, SL, TP, and Expiry",
+          "Proof & Costs containing Pre/Post Img and Cost R",
+          "Classification containing Bucket and Inference Field",
+          "A 14-Field Schema badge and a caption stating that a complete record allows another student to verify every decision"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to record complete replay journal fields which prevents proper verification of trading decisions"
         ],
-        "verifiedAt": "2026-12-25T20:16:23.211Z"
+        "verifiedAt": "2026-12-30T12:46:08.728Z",
+        "source": "gemini"
       }
     },
     {
@@ -199,14 +200,20 @@
       "domHash": "a10f3472eed4c0eb",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-tj-figure-sequence on \"Trade Journaling: Replay and One-Model Review\".",
+        "summary": "The image illustrates the Four-Step Replay and Journal Protocol for trade journaling, featuring four distinct steps with the first step highlighted.",
         "keyElements": [
-          "SVG element (figure[data-tj-figure=\"sequence\"])"
+          "Four-Step Replay & Journal Protocol header",
+          "1. Declare Model v1",
+          "2. Setup & Save Before",
+          "3. Reveal & Save After",
+          "4. Classify & Deduct Costs",
+          "Explanation text for step 1: Fix one instrument, session, entry trigger, stop invalidation, expiry, and cost assumption before replay."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to fix the instrument, session, entry trigger, stop invalidation, expiry, and cost assumptions before starting the replay"
         ],
-        "verifiedAt": "2026-12-25T20:17:58.063Z"
+        "verifiedAt": "2026-12-30T12:46:24.192Z",
+        "source": "gemini"
       }
     },
     {
@@ -218,17 +225,20 @@
       "domHash": "017f1d30074b1846",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic replay illustration: honest classification and pre-reveal screenshots expose inflated hindsight accounting. on \"Trade Journaling: Replay and One-Model Review\". Synthetic replay illustration: honest classification and pre-reveal screenshots expose inflated hindsight accounting. Includes interactive step/playback controls.",
+        "summary": "The screenshots display a motion study interface titled 'Motion Study: Honest Pre-Reveal Log vs. Hindsight & Unfilled Traps' which illustrates trade journaling through replay and one-model review. It breaks down the process into stages such as freezing replay and saving screenshots, deducting declared costs, and preserving rejected or ambiguous trades to expose inflated hindsight accounting.",
         "keyElements": [
-          "0.0R",
-          "4. Preserve Rejected & Ambiguous",
-          "Audit Clean"
+          "Motion Study interactive control panel with options for Honest Pre-Reveal Log, Hindsight Bias Rewrite, and Unfilled Limit Inflation",
+          "Playback controls including Play, Pause, Step, and Reset buttons",
+          "Stage-by-stage progression highlighting actions like freezing replay at 09:35, deducting consistent execution costs, and archiving audit-ready logs finishing at +0.8R",
+          "Synthetic replay illustration emphasizing honest classification and pre-reveal screenshots"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Using inflated hindsight accounting instead of maintaining honest pre-reveal logs",
+          "Failing to preserve rejected and ambiguous trade setups",
+          "Neglecting to deduct consistent execution costs per filled trade"
         ],
-        "verifiedAt": "2026-12-25T20:19:33.957Z"
+        "verifiedAt": "2026-12-30T12:46:36.367Z",
+        "source": "gemini"
       }
     },
     {
@@ -239,14 +249,19 @@
       "domHash": "65a41dd29a4112a2",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-tj-figure-calculator on \"Trade Journaling: Replay and One-Model Review\".",
+        "summary": "The image shows an interactive Live Replay Sample Accounting and Cost-Drag Calculator used to track trading performance metrics such as completed wins, losses, win multiples, unfilled limit ideas, ambiguous bars, and cost per filled trade, alongside calculated outputs like gross R, cost-adjusted net R, and inflated error.",
         "keyElements": [
-          "SVG element (figure[data-tj-figure=\"calculator\"])"
+          "Live Replay Sample Accounting & Cost-Drag Calculator title",
+          "Input fields for Completed Wins (3), Completed Losses (-1R) (2), Average Win Multiple (R) (2), Unfilled Limit Ideas (4), Ambiguous / Unresolved Bars (1), and Cost per Filled Trade (R) (0.08)",
+          "Output fields for Resolved Trades / Gross R (5 / +4.00R), Cost-Adjusted Net R (+3.60R (+0.72R)), and Inflated Error (+12.00R)",
+          "Sample Audit description warning that counting missed fills inflates net R artificially"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Counting unfilled limit orders and ambiguous bars inside resolved PnL",
+          "Allowing missed fills to artificially inflate net R"
         ],
-        "verifiedAt": "2026-12-25T20:21:09.308Z"
+        "verifiedAt": "2026-12-30T12:46:50.222Z",
+        "source": "gemini"
       }
     },
     {
@@ -257,15 +272,22 @@
       "domHash": "49d977f4f9e26fb7",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Visual data-tj-figure-checklist on \"Trade Journaling: Replay and One-Model Review\". Includes interactive step/playback controls.",
+        "summary": "The figure illustrates three common journaling traps and six audit-ready journal gates for trading replay and one-model reviews.",
         "keyElements": [
-          "INTERACTIVE element (figure[data-tj-figure=\"checklist\"])"
+          "One instrument, session, timezone, and frozen model version declared before replay",
+          "Pre-reveal screenshot and written expectation saved before advancing hidden candles",
+          "Five outcome buckets separated (no setup, unfilled, win, loss, unresolved)",
+          "Consistent spread, commission, and slippage cost model deducted from filled trades",
+          "Observed price facts logged separately from interpretation or narrative inferences",
+          "Rejected days preserved and rule edits tagged as a new version for untouched review"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Counting Missed Limits",
+          "Post-Outcome Note Editing",
+          "Mixing Multiple Models"
         ],
-        "verifiedAt": "2026-12-25T20:22:46.173Z"
+        "verifiedAt": "2026-12-30T12:46:59.016Z",
+        "source": "gemini"
       }
     }
   ]

@@ -60,21 +60,21 @@
       "domHash": "58a0790fe9740d93",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Killzones frame the overall trading session; intraday macros focus attention on specific 20-minute intervals around hourly and cash-open transitions. on \"Intraday Macros: Short Time Windows Inside Sessions\". Killzones frame the overall trading session; intraday macros focus attention on specific 20-minute intervals around hourly and cash-open transitions.",
+        "summary": "The image compares broad session killzones lasting 2 to 3 hours with specific 20 to 30 minute intraday macro windows during the New York AM session, highlighting transitional time intervals like premarket transition, data and open turn, and late AM delivery.",
         "keyElements": [
-          "Session Killzone (e.g., NY AM 08:30–11:15 ET — ~3 Hours)",
-          "Defines high-volume session hours when liquidity, news catalysts, and directional runs occur",
-          "08:50–09:10 ET",
-          "Premarket Transition",
-          "09:50–10:10 ET",
-          "10:00 Data & Open Turn",
-          "10:50–11:10 ET",
-          "Late AM Delivery"
+          "Broad Killzones (2-3 Hours) vs. Intraday Macros (20-30 Min) title",
+          "Session Killzone (e.g., NY AM 08:30-11:15 ET - ~3 Hours) defining high-volume session hours",
+          "08:50-09:10 ET Premarket Transition window",
+          "09:50-10:10 ET 10:00 Data & Open Turn window",
+          "10:50-11:10 ET Late AM Delivery window",
+          "Precision Lens button and help icon"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating intraday macros as multi-hour sessions instead of specific 20-minute intervals",
+          "Confusing broad killzones with the tighter intraday macro windows"
         ],
-        "verifiedAt": "2026-12-25T10:54:37.939Z"
+        "verifiedAt": "2026-12-30T12:49:20.204Z",
+        "source": "gemini"
       }
     },
     {
@@ -86,21 +86,24 @@
       "domHash": "f647901c27e680f3",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Nine recurring macro windows span London through New York MOC settlement; select only the windows matching your asset and session. on \"Intraday Macros: Short Time Windows Inside Sessions\". Nine recurring macro windows span London through New York MOC settlement; select only the windows matching your asset and session.",
+        "summary": "The figure illustrates the Full America/New York Daily Macro Map from 02:33 to 15:45 ET, showing nine recurring intraday macro windows spanning from London through New York MOC settlement in DST-aware America/New York local time.",
         "keyElements": [
-          "02:33",
-          "LDN 1",
-          "04:03",
-          "LDN 2",
-          "08:50",
-          "Pre",
-          "09:50",
-          "AM 1"
+          "02:33 LDN 1",
+          "04:03 LDN 2",
+          "08:50 Pre",
+          "09:50 AM 1",
+          "10:50 AM 2",
+          "11:50 Lunch",
+          "13:10 PM 1",
+          "14:50 PM 2",
+          "15:15 MOC"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to select only the windows matching your specific asset and session",
+          "Ignoring DST-aware America/New York local time references"
         ],
-        "verifiedAt": "2026-12-25T10:56:13.526Z"
+        "verifiedAt": "2026-12-30T12:49:23.087Z",
+        "source": "gemini"
       }
     },
     {
@@ -112,18 +115,22 @@
       "domHash": "f963ed6d1f49f554",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "When aligned with higher-timeframe flow, :50–:10 sweeps a nearby pool first before displacing cleanly across the top of the hour. on \"Intraday Macros: Short Time Windows Inside Sessions\". When aligned with higher-timeframe flow, :50–:10 sweeps a nearby pool first before displacing cleanly across the top of the hour.",
+        "summary": "The diagram illustrates the anatomy of the XX:50 to XX:10 twenty-minute window, showing how price sweeps pre-macro sell-side liquidity before displacing across the top of the hour when aligned with higher-timeframe flow.",
         "keyElements": [
-          "XX:50 -------- Top of Hour (:00) -------- XX:10",
-          "Pre-Macro Sell-Side Liquidity",
-          "1. Sweep (:52)",
-          "2. FVG (:58)",
-          "3. Target (:10)"
+          "Anatomy of the XX:50-XX:10 20-Minute Window header",
+          "Sweep + Displacement tag",
+          "Pre-Macro Sell-Side Liquidity level",
+          "1. Sweep (:52) marked with a red dot",
+          "2. FVG (:58) indicating fair value gap creation",
+          "3. Target (:10) marking the final price objective"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to align the XX:50-:10 window with higher-timeframe flow",
+          "Entering a trade before the nearby liquidity pool is swept",
+          "Misidentifying the displacement and FVG formation across the top of the hour"
         ],
-        "verifiedAt": "2026-12-25T10:57:49.211Z"
+        "verifiedAt": "2026-12-30T12:49:27.600Z",
+        "source": "gemini"
       }
     },
     {
@@ -135,21 +142,19 @@
       "domHash": "4b7150ddc5d1bcb1",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic macro execution study: require a sweep or PD-array tap plus displacement rather than trading blindly at the start minute. on \"Intraday Macros: Short Time Windows Inside Sessions\". Synthetic macro execution study: require a sweep or PD-array tap plus displacement rather than trading blindly at the start minute. Includes interactive step/playback controls.",
+        "summary": "The screenshots display a motion study of an inside 20-minute intraday macro window (09:50-10:10 Sweep & Expansion) breaking down key stages from a pre-macro pool to a sweep below 108, FVG displacement, and final delivery toward 120.",
         "keyElements": [
-          "Active 20-Min Macro Window",
+          "Active 20-Min Macro Window (09:50-10:10)",
           "Pre-Macro Sell-Side Pool (108)",
-          "09:45",
-          "09:50",
-          "09:55",
-          "10:00",
-          "10:10"
+          "Stage 2: 09:50 Sweep < 108",
+          "Stage 3: 09:55 FVG Displacement",
+          "Stage 4: 10:10 Delivery -> 120"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Trading blindly at the start minute without a sweep or PD-array tap plus displacement"
         ],
-        "verifiedAt": "2026-12-25T10:59:25.872Z"
+        "verifiedAt": "2026-12-30T12:49:32.714Z",
+        "source": "gemini"
       }
     },
     {
@@ -160,14 +165,22 @@
       "domHash": "cbbd4daa3a42dc67",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-imw-figure-calculator on \"Intraday Macros: Short Time Windows Inside Sessions\".",
+        "summary": "The image displays a screenshot of an interactive Live New York Macro Window Finder & Countdown calculator showing the current status at 09:55 ET inside an active NY AM Macro window.",
         "keyElements": [
-          "SVG element (figure[data-imw-figure=\"calculator\"])"
+          "New York Time input set to 09:55 ET",
+          "Session Filter set to All Sessions",
+          "Clock Status showing Inside Active NY AM Macro",
+          "Active / Next Macro showing NY AM Macro 1 (09:50-10:10 ET)",
+          "Countdown / Remaining showing 15 min remaining until window close",
+          "Primary Window Focus showing 10:00 AM macro data & equity open rotation"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Misinterpreting the active time window for the macro session",
+          "Ignoring the countdown timer for the window close",
+          "Confusing the primary window focus details"
         ],
-        "verifiedAt": "2026-12-25T11:01:01.335Z"
+        "verifiedAt": "2026-12-30T12:49:35.175Z",
+        "source": "gemini"
       }
     },
     {
@@ -179,19 +192,18 @@
       "domHash": "092d8b47f0c5ea40",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Expecting every 20-minute macro to trend ignores consolidation macros—waiting out quiet windows preserves expectancy. on \"Intraday Macros: Short Time Windows Inside Sessions\". Expecting every 20-minute macro to trend ignores consolidation macros—waiting out quiet windows preserves expectancy.",
+        "summary": "The figure illustrates the three distinct macro outcome modes during short intraday time windows, showing expansion, retrace or reversal, and consolidation behaviors along with corresponding guidance.",
         "keyElements": [
-          "1. Expansion Macro",
-          "Strong displacement -> ride FVG",
-          "2. Retrace / Reversal",
-          "Taps HTF array -> shifts back",
-          "3. Consolidation",
-          "Overlapping range -> stand aside"
+          "1. Expansion Macro: Strong displacement -> ride FVG",
+          "2. Retrace / Reversal: Taps HTF array -> shifts back",
+          "3. Consolidation: Overlapping range -> stand aside"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Expecting every 20-minute macro to trend",
+          "Ignoring consolidation macros and failing to wait out quiet windows"
         ],
-        "verifiedAt": "2026-12-25T11:02:37.169Z"
+        "verifiedAt": "2026-12-30T12:49:39.287Z",
+        "source": "gemini"
       }
     },
     {
@@ -202,14 +214,19 @@
       "domHash": "aec3187f97473076",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-imw-figure-sequence on \"Intraday Macros: Short Time Windows Inside Sessions\".",
+        "summary": "The image outlines the Four-Step Pre-Macro Execution and Logging Protocol, emphasizing the first step to confirm higher-timeframe bias and draw.",
         "keyElements": [
-          "SVG element (figure[data-imw-figure=\"sequence\"])"
+          "1. Confirm HTF Bias & Draw",
+          "2. Mark Scheduled Macro News",
+          "3. Watch Sweep + Displacement",
+          "4. Log Quiet Windows Too",
+          "Identify the higher-timeframe dealing range and nearest buy-side or sell-side pool before any macro minute arrives."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to identify the higher-timeframe dealing range before macro minutes arrive."
         ],
-        "verifiedAt": "2026-12-25T11:04:11.946Z"
+        "verifiedAt": "2026-12-30T12:49:43.397Z",
+        "source": "gemini"
       }
     },
     {
@@ -220,14 +237,22 @@
       "domHash": "5503e92365a9a4ba",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-imw-figure-checklist on \"Intraday Macros: Short Time Windows Inside Sessions\".",
+        "summary": "The image displays a checklist and trap guide titled Three Macro-Clock Traps and Six Verification Gates, outlining three main traps to avoid and six verification criteria for trading intraday macro windows.",
         "keyElements": [
-          "SVG element (figure[data-imw-figure=\"checklist\"])"
+          "Chart timezone locked to DST-aware America/New_York across all sessions.",
+          "Higher-timeframe bias and nearest BSL/SSL objective written before :50 opens.",
+          "Scheduled 08:30, 10:00, and 14:00 ET news events flagged against macro windows.",
+          "Sweep or PD array touch plus lower-timeframe FVG displacement required before entry.",
+          "Consolidation macros recognized as valid stand-aside windows without forced trades.",
+          "At least 20 consecutive sessions logged across both active and flat windows."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Blind Clock Entries: Clicking buy or sell right at :50 solely because a macro window opened, without bias or structure shift.",
+          "Ignoring FOMC / 10:00 News: Treating a 20-minute macro box as stronger than an upcoming Fed announcement or ISM release.",
+          "Cherry-Picked Highlights: Saving only winning 09:50 screenshots while forgetting quiet 11:50 lunch chop or failed sweeps."
         ],
-        "verifiedAt": "2026-12-25T11:05:47.663Z"
+        "verifiedAt": "2026-12-30T12:49:49.789Z",
+        "source": "gemini"
       }
     }
   ]

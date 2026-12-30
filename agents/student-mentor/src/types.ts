@@ -36,6 +36,7 @@ export interface VisualInventoryItem {
     keyElements: string[];
     commonMistakes: string[];
     verifiedAt: string;
+    source?: AgentMode;
   };
 }
 

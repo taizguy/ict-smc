@@ -130,19 +130,20 @@
       "domHash": "cde5733cccaa7137",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Read the clock and completed evidence before revealing the ending. The gap is unavailable until 10:07; a later target touch is not a profit without an entry.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". Read the clock and completed evidence before revealing the ending. The gap is unavailable until 10:07; a later target touch is not a profit without an entry. Invented teaching prices · not a real tr",
+        "summary": "This educational diagram series demonstrates an ICT Silver Bullet time-windowed Fair Value Gap (FVG) entry model using a candle replay interface from 10:04 to 10:06 NY time, emphasizing that the gap is unavailable until 10:07 and future candles remain concealed.",
         "keyElements": [
-          "NY",
-          "10:04",
-          "FVG",
-          "C1 → C2 → C3",
-          "10:03 NY"
+          "NY bar close clock timestamps at 10:04, 10:05, and 10:06",
+          "Interactive replay controls including slider, previous/next candle, and reveal ending",
+          "Visual indicators for prior reference, confirmed FVG, and entry",
+          "Explicit caption noting that the gap is unavailable until 10:07 and invented teaching prices are used"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Assuming a profit without an entry when a later target touch occurs",
+          "Assuming the three-candle gap is confirmed before the required time window",
+          "Failing to read the clock and completed evidence before revealing the ending"
         ],
-        "verifiedAt": "2026-12-25T13:54:05.527Z"
+        "verifiedAt": "2026-12-30T13:01:08.356Z",
+        "source": "gemini"
       }
     },
     {
@@ -154,14 +155,19 @@
       "domHash": "50592a7d40f4be38",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The end date matters: Karachi can cross into the next day. Local conversions are computed with IANA time zones.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". The end date matters: Karachi can cross into the next day. Local conversions are computed with IANA time zones. Invented teaching prices · not a real trade",
+        "summary": "The diagram titled 'One New York hour, three clocks' demonstrates how specific New York hours (03:00-04:00 NY, 10:00-11:00 NY, and 14:00-15:00 NY) convert across different time zones including America/New_York, UTC, and Asia/Karachi for a given New York calendar date of 01/12/2026.",
         "keyElements": [
-          "INTERACTIVE element (figure[data-silver-figure=\"clock\"])"
+          "New York calendar date input set to 01/12/2026",
+          "Three time-window rows corresponding to 03:00-04:00 NY, 10:00-11:00 NY, and 14:00-15:00 NY",
+          "Time zone conversions for America/New_York, UTC, and Asia/Karachi",
+          "Demonstration that local conversions can cross into the next day, such as Asia/Karachi shifting to 13 Jan for the 14:00-15:00 NY window"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to account for local date changes when converting time zones, such as Karachi crossing into the next day",
+          "Assuming all time zones share the exact same calendar date without verifying IANA time zone conversions"
         ],
-        "verifiedAt": "2026-12-25T13:55:41.689Z"
+        "verifiedAt": "2026-12-30T13:01:11.324Z",
+        "source": "gemini"
       }
     },
     {
@@ -173,20 +179,21 @@
       "domHash": "6489c93c547bdad5",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The selected low is 19,996 and the objective is 20,022. The M1 cutout shows only the local event; no extra higher-timeframe history is invented.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". The selected low is 19,996 and the objective is 20,022. The M1 cutout shows only the local event; no extra higher-timeframe history is invented. Invented teaching prices · not a real trade",
+        "summary": "The image shows a trading figure demonstrating context above and execution below, with a prior reference level of 19,996 and an objective of 20,022. It includes a chart showing candlestick price movement from 10:03 NY to 10:06 NY around a CE level of 20,005.",
         "keyElements": [
-          "Prior reference",
-          "19,996",
-          "CE 20,005",
-          "10:03 NY",
-          "10:06 NY",
-          "Objective",
-          "20,022"
+          "Prior reference value of 19,996",
+          "Objective value of 20,022",
+          "CE level at 20,005",
+          "Time stamps from 10:03 NY to 10:06 NY",
+          "Candlestick chart cutout showing local event price action",
+          "Note stating invented teaching prices and not a real trade"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Inventing extra higher-timeframe history",
+          "Treating teaching prices as a real trade"
         ],
-        "verifiedAt": "2026-12-25T13:57:17.269Z"
+        "verifiedAt": "2026-12-30T13:01:15.559Z",
+        "source": "gemini"
       }
     },
     {
@@ -198,17 +205,19 @@
       "domHash": "c50b1c3d740fa451",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Context above; execution belowInvented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". Context above; execution below Invented teaching prices · not a real trade",
+        "summary": "The diagram illustrates the ICT Silver Bullet model demonstrating context above and execution below, referencing a prior price level of 19,996 with an M1 execution timeframe chart.",
         "keyElements": [
-          "Context above; execution below",
-          "Prior reference",
-          "19,996",
-          "M1"
+          "Context above; execution below banner",
+          "Prior reference value of 19,996",
+          "M1 chart timeframe representation",
+          "Invented teaching prices - not a real trade disclaimer"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating invented teaching prices as real trades",
+          "Confusing the context level above with the execution timeframe below"
         ],
-        "verifiedAt": "2026-12-25T13:58:51.906Z"
+        "verifiedAt": "2026-12-30T13:01:22.789Z",
+        "source": "gemini"
       }
     },
     {
@@ -220,18 +229,21 @@
       "domHash": "cefe3269bd0568da",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "One New York hour, three clocksInvented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". One New York hour, three clocks Invented teaching prices · not a real trade",
+        "summary": "The image displays a time-windowed graphic showing NY time 10:00 to 11:00 with a 1h duration indicator and UTC / Asia / Karachi timezone reference, accompanied by the caption One New York hour, three clocks and a note about invented teaching prices.",
         "keyElements": [
-          "NY",
-          "10:00",
-          "11:00",
-          "1h",
-          "UTC / Asia/Karachi"
+          "NY 10:00 11:00",
+          "1h duration indicator",
+          "UTC / Asia / Karachi timezone",
+          "Question mark icon",
+          "Caption: One New York hour, three clocks",
+          "Disclaimer: Invented teaching prices - not a real trade"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating the invented teaching prices as real market trades",
+          "Confusing the displayed New York time window with local time zones without proper conversion"
         ],
-        "verifiedAt": "2026-12-25T14:00:26.527Z"
+        "verifiedAt": "2026-12-30T13:01:28.966Z",
+        "source": "gemini"
       }
     },
     {
@@ -243,15 +255,20 @@
       "domHash": "3e0572d30d2671b5",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Prior referenceInvented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". Prior reference Invented teaching prices · not a real trade",
+        "summary": "The image shows a step in the ICT Silver Bullet model titled Prior reference with a price of 19,996 and a line chart indicating invented teaching prices.",
         "keyElements": [
-          "Prior reference",
-          "19,996"
+          "Prior reference 19,996",
+          "Line chart with an orange highlighted zone",
+          "Numbered box 1 labeled Prior reference",
+          "Question mark icon",
+          "Disclaimer stating Invented teaching prices - not a real trade"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating invented teaching prices as real trade data",
+          "Ignoring the explicit disclaimer on the diagram"
         ],
-        "verifiedAt": "2026-12-25T14:02:01.937Z"
+        "verifiedAt": "2026-12-30T13:01:42.186Z",
+        "source": "gemini"
       }
     },
     {
@@ -263,20 +280,19 @@
       "domHash": "5b9f3554d24eadff",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Known at closeInvented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". Known at close Invented teaching prices · not a real trade",
+        "summary": "The image and page text illustrate a step-by-step sequence labeled 'Known at close' with invented teaching prices that are not a real trade, specifically displaying C3 at 10:07 NY along with a breakdown of C1, C2, and C3 time stamps.",
         "keyElements": [
-          "C3",
-          "10:07",
-          "NY",
-          "Known at close",
-          "C1 / 10:05",
-          "C2 / 10:06",
-          "C3 / 10:07"
+          "C3 / 10:07 NY highlighted in a blue box",
+          "Known at close label",
+          "List of steps: C1 at 10:05, C2 at 10:06, and C3 at 10:07",
+          "Caption stating invented teaching prices and not a real trade"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating the invented teaching prices as real trades",
+          "Misinterpreting the sequence timestamps"
         ],
-        "verifiedAt": "2026-12-25T14:03:37.063Z"
+        "verifiedAt": "2026-12-30T13:01:44.982Z",
+        "source": "gemini"
       }
     },
     {
@@ -288,21 +304,20 @@
       "domHash": "769f51471aa3c08d",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The gap must survive the closeInvented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". The gap must survive the close Invented teaching prices · not a real trade",
+        "summary": "This diagram illustrates step 5 of the ICT Silver Bullet model focusing on the condition that the gap must survive the close. It shows three candles (C1, C2, C3) forming a Fair Value Gap of 2 points between 20,006 and 20,004, with a CE of 20,005.",
         "keyElements": [
-          "20,006 > 20,004",
-          "Points",
-          "FVG",
-          "20,006",
-          "> 20,004",
-          "C1",
-          "C2",
-          "C3"
+          "20,006 > 20,004 condition",
+          "2 Points FVG",
+          "Candles C1, C2, and C3",
+          "CE at 20,005",
+          "The gap must survive the close"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Ignoring whether the gap survives the close",
+          "Treating invented teaching prices as real trades"
         ],
-        "verifiedAt": "2026-12-25T14:05:11.358Z"
+        "verifiedAt": "2026-12-30T13:02:39.716Z",
+        "source": "gemini"
       }
     },
     {
@@ -314,21 +329,21 @@
       "domHash": "d9407aed1b5f4b6f",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "One distance. Four contract values.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". One distance. Four contract values. Invented teaching prices · not a real trade",
+        "summary": "The image and page text illustrate a teaching example titled 'One distance. Four contract values.' showing an objective price of 20,022, an entry price of 20,005, a stop trigger of 19,993.75, and a total distance of 45 ticks, explicitly noted as invented teaching prices rather than a real trade.",
         "keyElements": [
           "One distance. Four contract values.",
-          "45",
-          "Ticks",
-          "Objective",
-          "20,022",
-          "Entry",
-          "20,005",
-          "Stop trigger"
+          "45 Ticks",
+          "Objective: 20,022",
+          "Entry: 20,005",
+          "Stop trigger: 19,993.75",
+          "Invented teaching prices - not a real trade"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating invented teaching prices as a real live trade",
+          "Misinterpreting the tick distance or contract values"
         ],
-        "verifiedAt": "2026-12-25T14:06:46.096Z"
+        "verifiedAt": "2026-12-30T13:02:43.906Z",
+        "source": "gemini"
       }
     },
     {
@@ -340,21 +355,21 @@
       "domHash": "cf1c45b1390624fc",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Keep every outcome in the recordInvented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". Keep every outcome in the record Invented teaching prices · not a real trade",
+        "summary": "The image illustrates a four-step record-keeping guide for tracking trading outcomes, specifically highlighting that every outcome should be kept in the record.",
         "keyElements": [
-          "Keep every outcome in the record",
-          "01",
-          "Modeled target",
-          "02",
-          "Modeled loss",
-          "03",
-          "No return / no fill",
-          "04"
+          "01 Modeled target",
+          "02 Modeled loss",
+          "03 No return / no fill",
+          "04 Order expired",
+          "Caption: Keep every outcome in the record",
+          "Disclaimer: Invented teaching prices - not a real trade"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to record all trade outcomes or skipping non-fill scenarios",
+          "Ignoring losses or unfulfilled orders when analyzing data"
         ],
-        "verifiedAt": "2026-12-25T14:08:21.095Z"
+        "verifiedAt": "2026-12-30T13:02:47.237Z",
+        "source": "gemini"
       }
     },
     {
@@ -366,20 +381,19 @@
       "domHash": "24e3c52f573c382c",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "C1 high 20,004 versus C3 low 20,006 gives a 2-point gap and CE 20,005. If C3 low extends to 20,003, the outer ranges overlap and no bullish FVG completes.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". C1 high 20,004 versus C3 low 20,006 gives a 2-point gap and CE 20,005. If C3 low extends to 20,003, the outer ranges overlap and no bullish FVG completes. Invented teaching prices · not a real trade",
+        "summary": "The diagram illustrates how a completed bullish FVG requires a gap between C1 high and C3 low. Specifically, C1 high at 20,004 versus C3 low at 20,006 yields a 2-point gap with a CE of 20,005.",
         "keyElements": [
-          "Points",
-          "FVG",
-          "20,006",
-          "> 20,004",
-          "C1",
-          "C2",
-          "C3"
+          "C1 high of 20,004",
+          "C3 low of 20,006",
+          "A 2-point gap and CE of 20,005",
+          "Completed gap and overlapping contrast buttons",
+          "Visual chart showing candles C1, C2, and C3 with an orange highlighted FVG zone"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Allowing C3 low to extend to 20,003, which causes the outer ranges to overlap and prevents the bullish FVG from completing"
         ],
-        "verifiedAt": "2026-12-25T14:09:56.763Z"
+        "verifiedAt": "2026-12-30T13:02:51.743Z",
+        "source": "gemini"
       }
     },
     {
@@ -391,21 +405,23 @@
       "domHash": "fbe18917bc2ff953",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "10:58 formation → 11:02 return: expired in our fill-inside-hour rule. A 10:59 filled position can be held later if its separate management rule permits.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". 10:58 formation → 11:02 return: expired in our fill-inside-hour rule. A 10:59 filled position can be held later if its separate management rule permits. Invented teaching prices · not a real trade",
+        "summary": "The diagram illustrates the ICT Silver Bullet time-windowed FVG entries, specifically demonstrating deadlines involving a 10:58 formation, a 10:59 entry, and an 11:02 return which expires based on the fill-inside-hour rule.",
         "keyElements": [
-          "11:00",
-          "NY",
+          "Formation is not fill; fill is not exit",
+          "11:00 NY",
           "Order expired",
-          "Confirmed FVG",
-          "10:58",
-          "11:02",
-          "Entry",
-          "10:59"
+          "Confirmed FVG at 10:58",
+          "Entry at 10:59",
+          "10:58 to 11:02 timeline",
+          "10:58 formation to 11:02 return expired in our fill-inside-hour rule"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing formation time with fill time",
+          "Failing to recognize order expiration based on the fill-inside-hour rule",
+          "Treating invented teaching prices as real trades"
         ],
-        "verifiedAt": "2026-12-25T14:11:31.938Z"
+        "verifiedAt": "2026-12-30T13:02:57.243Z",
+        "source": "gemini"
       }
     },
     {
@@ -417,17 +433,21 @@
       "domHash": "255dc02d878f7d68",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Read the clock and completed evidence before revealing the ending. The gap is unavailable until 10:07; a later target touch is not a profit without an entry.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". Read the clock and completed evidence before revealing the ending. The gap is unavailable until 10:07; a later target touch is not a profit without an entry. Invented teaching prices · not a real tr",
+        "summary": "The screenshots display an interactive chart replay for the ICT Silver Bullet model focusing on time-windowed FVG entries on NQ M1. The progression from 10:04 to 10:06 NY time shows the sequential revelation of candles, with notes instructing the user to observe that the three-candle gap is not confirmed yet and that the gap remains unavailable until 10:07.",
         "keyElements": [
-          "20022",
-          "19993.75",
-          "10:03 NY"
+          "NY bar close clock timestamps at 10:04, 10:05, and 10:06",
+          "Interactive replay controls including slider, previous candle, next candle, and reveal ending",
+          "Candlestick progression showing initial red candle, followed by blue and green candles",
+          "Instructional text stating that the three-candle gap is not confirmed yet and the gap is unavailable until 10:07",
+          "Disclaimer noting that these are invented teaching prices and not a real trade"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Assuming profit without a proper entry or before the setup is fully formed",
+          "Failing to read the clock and completed evidence before revealing the ending",
+          "Treating invented teaching prices as real trades or actual exchange fills"
         ],
-        "verifiedAt": "2026-12-25T14:13:09.178Z"
+        "verifiedAt": "2026-12-30T13:03:15.369Z",
+        "source": "gemini"
       }
     },
     {
@@ -439,17 +459,22 @@
       "domHash": "306a3dfb05cdb9fe",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Invented ES-style M1, 12 January 2026, New York EST. FVG 6,004–6,006 is known at 10:18. CE 6,005; stop trigger 6,010.25; objective 5,994. Independent path, not historical execution.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". Invented ES-style M1, 12 January 2026, New York EST. FVG 6,004–6,006 is known at 10:18. CE 6,005; stop trigger 6,010.25; objective 5,994. Independent path, not historical exe",
+        "summary": "The screenshots display an interactive trading education interface for the ICT Silver Bullet model using an invented ES-style M1 chart from January 12, 2026, in New York EST. The interface provides a replay feature allowing users to step through candle reveals from 1/8 to 3/8, while noting that the three-candle gap or FVG (6,004–6,006) is not yet confirmed in the initial steps.",
         "keyElements": [
-          "5994",
-          "6010.25",
-          "10:14 NY"
+          "Invented ES-style M1 chart for 12 January 2026, New York EST",
+          "Interactive replay controls (Reset replay, Previous candle, Play replay, Next candle, Reveal ending, Replay speed)",
+          "Closed candles progression slider tracking revealed candles out of 8",
+          "Price indicators such as stop trigger 6,010.25 and objective 5,994",
+          "Notes on FVG 6,004–6,006 being known at 10:18 with a CE of 6,005",
+          "Curriculum navigation tabs including Curriculum, Glossary, Practice Lab, Articles, and Study Paths"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Assuming the three-candle gap is confirmed prematurely before the 10:18 timestamp",
+          "Treating the invented teaching prices and independent path as historical market execution",
+          "Failing to use the replay slider or controls properly to observe concealed future candles"
         ],
-        "verifiedAt": "2026-12-25T14:14:46.228Z"
+        "verifiedAt": "2026-12-30T13:03:21.296Z",
+        "source": "gemini"
       }
     },
     {
@@ -461,17 +486,20 @@
       "domHash": "519d12eba8da15c0",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "The stop trigger is crossed after the assumed entry. Qualifying evidence did not guarantee a favorable ending.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". The stop trigger is crossed after the assumed entry. Qualifying evidence did not guarantee a favorable ending. Invented teaching prices · not a real trade Includes interactive step/playback controls.",
+        "summary": "The chart and accompanying replay controls demonstrate an ICT Silver Bullet time-windowed FVG entry model, showing candle progression where the stop trigger is crossed after the assumed entry, indicating that qualifying evidence does not guarantee a favorable outcome.",
         "keyElements": [
-          "20022",
-          "19993.75",
-          "10:03 NY"
+          "NY bar close time display",
+          "Prior reference, Confirmed FVG, and Entry markers",
+          "Replay controls including Reset replay, Previous/Next candle, Play replay, and Reveal ending",
+          "Closed candles revealed status bar and slider",
+          "Warning text noting that invented teaching prices are used and the stop trigger is crossed after the assumed entry"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Assuming that qualifying evidence guarantees a favorable ending",
+          "Failing to observe that future candles stay concealed during replay unless advanced"
         ],
-        "verifiedAt": "2026-12-25T14:16:50.475Z"
+        "verifiedAt": "2026-12-30T13:03:37.947Z",
+        "source": "gemini"
       }
     },
     {
@@ -483,20 +511,18 @@
       "domHash": "757bcf40726059ba",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "These are classification examples, not a historical sample or a win-rate calculation. An unfilled order and a correct skip are not wins or losses.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". These are classification examples, not a historical sample or a win-rate calculation. An unfilled order and a correct skip are not wins or losses. Invented teaching prices · not a real trade",
+        "summary": "The diagram illustrates classification examples for no-trade entries under the ICT Silver Bullet model, emphasizing that unfilled orders and correct skips are neither wins nor losses.",
         "keyElements": [
-          "Entry",
-          "01",
-          "No return / no fill",
-          "02",
-          "Order expired",
-          "03",
-          "No qualifying setup"
+          "Keep every outcome in the record",
+          "Entry branching into three categories: 01 No return / no fill, 02 Order expired, and 03 No qualifying setup",
+          "Caption explaining these are classification examples using invented teaching prices rather than historical samples or win-rate calculations"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating unfilled orders or correct skips as wins or losses",
+          "Assuming the diagram represents a real historical trade or win-rate calculation"
         ],
-        "verifiedAt": "2026-12-25T14:18:23.246Z"
+        "verifiedAt": "2026-12-30T13:03:45.935Z",
+        "source": "gemini"
       }
     },
     {
@@ -508,17 +534,19 @@
       "domHash": "fb05bbd4fe0fecfb",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Assume an entry at the open, 20,005. Both schematic paths share O 20,005 / H 20,022 / L 19,992 / C 20,007. One hits the objective first; the other hits the stop first. OHLC alone cannot choose between them. These are possible paths, not observed ticks.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". Assume an entry at the open, 20,005. Both schematic paths share O 20,005 / H 20,022 / L 19,992 / C 20,0",
+        "summary": "The diagram illustrates how identical OHLC values can result in two completely different event orders and paths, demonstrating that OHLC data alone cannot determine whether an objective or a stop trigger is hit first.",
         "keyElements": [
-          "O 20,005 / H 20,022 / L 19,992 / C 20,007",
-          "Objective",
-          "Stop trigger",
-          "Same OHLC. Different event order."
+          "Open 20,005 / High 20,022 / Low 19,992 / Close 20,007",
+          "Objective path showing a different event order from the Stop trigger path",
+          "Assumption of an entry at the open of 20,005",
+          "Schematic paths representing possible movements rather than observed ticks"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Relying solely on OHLC data to choose between different trade outcomes",
+          "Treating schematic educational paths as real observed market ticks or actual trades"
         ],
-        "verifiedAt": "2026-12-25T14:19:58.255Z"
+        "verifiedAt": "2026-12-30T13:03:54.674Z",
+        "source": "gemini"
       }
     },
     {
@@ -530,21 +558,21 @@
       "domHash": "aef848f55976f233",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "An 8-point price distance is 32 quarter-point ticks. Change the contract to inspect its dollar exposure before costs. This is arithmetic, not an acceptable-risk recommendation.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". An 8-point price distance is 32 quarter-point ticks. Change the contract to inspect its dollar exposure before costs. This is arithmetic, not an acceptable-risk recommendation. In",
+        "summary": "The image illustrates the calculation of dollar exposure for a specific price distance across different contract values, specifically showing MNQ with an 8-point price distance equating to 32 ticks and a value of $16.",
         "keyElements": [
-          "MNQ",
-          "$2 / Points",
-          "Points",
-          "32",
-          "Ticks",
-          "$16",
-          "8 ÷ 0.25 = 32",
-          "32 × $0.5 = $16"
+          "One distance. Four contract values header",
+          "Contract selection buttons for NQ, MNQ, ES, and MES",
+          "MNQ contract display showing $2 / Points",
+          "8 Points, 32 Ticks, and $16 MNQ exposure metrics",
+          "Mathematical formulas: 8 divided by 0.25 equals 32, and 32 multiplied by $0.5 equals $16",
+          "Caption text stating that an 8-point price distance is 32 quarter-point ticks and represents arithmetic rather than an acceptable-risk recommendation"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing this arithmetic calculation with a real trade recommendation",
+          "Failing to account for costs when inspecting dollar exposure"
         ],
-        "verifiedAt": "2026-12-25T14:21:34.153Z"
+        "verifiedAt": "2026-12-30T13:03:59.077Z",
+        "source": "gemini"
       }
     },
     {
@@ -556,21 +584,21 @@
       "domHash": "4298ce7d3d006bc9",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "These are classification examples, not a historical sample or a win-rate calculation. An unfilled order and a correct skip are not wins or losses.Invented teaching prices · not a real trade on \"ICT Silver Bullet: Time-Windowed FVG Entries\". These are classification examples, not a historical sample or a win-rate calculation. An unfilled order and a correct skip are not wins or losses. Invented teaching prices · not a real trade",
+        "summary": "The figure illustrates outcome classification categories for journaling trading setups using the ICT Silver Bullet model, emphasizing that every outcome should be recorded without counting non-fills or skips as wins or losses.",
         "keyElements": [
-          "05",
-          "01—05",
-          "01",
-          "Modeled target",
-          "02",
-          "Modeled loss",
-          "03",
-          "No return / no fill"
+          "Keep every outcome in the record",
+          "01 Modeled target",
+          "02 Modeled loss",
+          "03 No return / no fill",
+          "04 Order expired",
+          "05 No qualifying setup"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating unfilled orders or correct skips as wins or losses",
+          "Treating classification examples as a historical sample or win-rate calculation"
         ],
-        "verifiedAt": "2026-12-25T14:23:09.900Z"
+        "verifiedAt": "2026-12-30T13:04:03.640Z",
+        "source": "gemini"
       }
     }
   ]

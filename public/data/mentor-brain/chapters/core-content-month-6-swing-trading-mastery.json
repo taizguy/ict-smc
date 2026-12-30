@@ -87,21 +87,20 @@
       "domHash": "13a812bdbef862cd",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "In historical backtests, use only the COT report publicly available at your decision timestamp—never apply Tuesday positions before Friday 15:30 ET. on \"COT Reports: Open Interest and Seasonality\". In historical backtests, use only the COT report publicly available at your decision timestamp—never apply Tuesday positions before Friday 15:30 ET.",
+        "summary": "The diagram illustrates the CFTC COT Weekly Lag timeline from Tuesday Close to Friday 15:30 ET alongside the participant split, highlighting the necessary public release timing for historical backtests.",
         "keyElements": [
-          "Tuesday Close",
-          "Open positions snapshot",
-          "Wed – Fri Afternoon",
-          "3-day blind lag in real time",
-          "Friday 15:30 ET",
-          "Public release (holiday shifts)",
-          "Commercials (Hedgers)",
-          "Business/hedging; net extreme ≠ instant turn"
+          "Tuesday Close: Open positions snapshot",
+          "Wed - Fri Afternoon: 3-day blind lag in real time",
+          "Friday 15:30 ET: Public release (holiday shifts)",
+          "Commercials (Hedgers): Business/hedging; net extreme equals not instant turn",
+          "Non-Commercials & Non-Reportable: Funds plus smaller accounts; not all small retail"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Applying Tuesday positions before Friday 15:30 ET in historical backtests",
+          "Failing to use only the COT report publicly available at the exact decision timestamp"
         ],
-        "verifiedAt": "2026-12-25T13:02:48.296Z"
+        "verifiedAt": "2026-12-30T12:25:54.216Z",
+        "source": "gemini"
       }
     },
     {
@@ -113,21 +112,20 @@
       "domHash": "05269096fe76a927",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Always record which report type and Futures-Only vs. Combined basis you logged; mixing formats breaks historical comparisons. on \"COT Reports: Open Interest and Seasonality\". Always record which report type and Futures-Only vs. Combined basis you logged; mixing formats breaks historical comparisons.",
+        "summary": "The diagram illustrates the CFTC Classification Rule with three distinct report types: Legacy (Futures-Only/Comb.), Disaggregated, and TFF (Financial Futures), noting that they are not interchangeable.",
         "keyElements": [
-          "Legacy (Futures-Only/Comb.)",
-          "Commercial + Non-Commercial",
-          "+ Non-Reportable",
-          "CFTC futures report choice",
-          "Disaggregated",
-          "Producers vs. Swap Dealers",
-          "+ Managed Money + Other",
-          "Physical commodities"
+          "Legacy (Futures-Only/Comb.) with Commercial, Non-Commercial, and Non-Reportable categories",
+          "Disaggregated with Producers vs. Swap Dealers, Managed Money, and Other categories for Physical commodities",
+          "TFF (Financial Futures) with Dealers, Asset Managers, Leveraged Funds, and Other categories for FX, Indices, and Rates",
+          "A note indicating that the classifications are not interchangeable"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Mixing formats between report types and Futures-Only vs. Combined basis",
+          "Failing to record the specific report type and basis being logged",
+          "Breaking historical comparisons by inconsistently tracking data formats"
         ],
-        "verifiedAt": "2026-12-25T13:04:25.013Z"
+        "verifiedAt": "2026-12-30T12:25:58.311Z",
+        "source": "gemini"
       }
     },
     {
@@ -139,21 +137,21 @@
       "domHash": "a8e9e579cf7694e0",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Never read rising Open Interest as automatic commercial accumulation, and never mix an expiring contract OI series with continuous prices. on \"COT Reports: Open Interest and Seasonality\". Never read rising Open Interest as automatic commercial accumulation, and never mix an expiring contract OI series with continuous prices.",
+        "summary": "The diagram displays Open Interest principles divided into two categories: Direct Measurement Facts and Study Interpretation & Roll Trap. It emphasizes that rising Open Interest indicates more open contracts rather than automatic commercial accumulation, and warns against mixing expiring contract OI series with continuous prices.",
         "keyElements": [
-          "Direct Measurement Fact",
-          "Rising OI = More open contracts",
+          "Direct Measurement Fact: Rising OI means more open contracts",
           "Every contract has 1 Long & 1 Short",
           "Does NOT show who initiated",
-          "Study Interpretation & Roll Trap",
-          "Price ↑ + OI ↓ often read as covering",
+          "Study Interpretation & Roll Trap: Price rising + OI falling often read as covering",
           "Roll & expiry shift OI across months",
           "Match contract maturity basis"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Reading rising Open Interest as automatic commercial accumulation",
+          "Mixing an expiring contract OI series with continuous prices"
         ],
-        "verifiedAt": "2026-12-25T13:05:59.731Z"
+        "verifiedAt": "2026-12-30T12:26:02.789Z",
+        "source": "gemini"
       }
     },
     {
@@ -165,22 +163,20 @@
       "domHash": "f530d6cf3eaedcdd",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Upper pane tracks weekly price closes; lower pane tracks contract Open Interest—showing why falling OI or quarterly rolls never confirm trader intent alone. on \"COT Reports: Open Interest and Seasonality\". Upper pane tracks weekly price closes; lower pane tracks contract Open Interest—showing why falling OI or quarterly rolls never confirm trader intent alone. Includes interactive step/playback controls.",
+        "summary": "The screenshots display an interactive educational widget for analyzing Commitment of Traders (COT) reports, specifically focusing on weekly price action and Open Interest (OI). Across multiple stages, the widget demonstrates how rising prices align with expanding aggregate Open Interest contracts from W1 through W6, illustrating the relationship between market participation and price movement.",
         "keyElements": [
-          "Price",
-          "OI",
-          "42k",
-          "W1",
-          "56k",
-          "W2",
-          "72k",
-          "W3"
+          "Upper pane tracking weekly price closes with green candles stepping higher",
+          "Lower pane tracking contract Open Interest (OI) showing growth from 42k to 104k contracts",
+          "Interactive stage navigation including '1. Tue Snapshot Lag', '2. Expanding Contracts', '3. Fact vs. Motive', and '4. Context Only'",
+          "COT data release delay indicator showing 'Tue Data to Fri 15:30 ET'"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Assuming falling OI or quarterly rolls confirm trader intent alone",
+          "Using COT data alone as an entry without higher-timeframe structure and invalidation stops",
+          "Believing rising OI can prove which specific category initiated the trades"
         ],
-        "verifiedAt": "2026-12-25T13:07:36.865Z"
+        "verifiedAt": "2026-12-30T12:26:10.293Z",
+        "source": "gemini"
       }
     },
     {
@@ -192,21 +188,20 @@
       "domHash": "0261996e99659150",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Treat COT and seasonal tendencies as optional context; fixed pip targets, 3–10 day rules, and 50/25/25 exits are not universal rules. on \"COT Reports: Open Interest and Seasonality\". Treat COT and seasonal tendencies as optional context; fixed pip targets, 3–10 day rules, and 50/25/25 exits are not universal rules.",
+        "summary": "The image outlines an optional filter stack for swing trading consisting of four steps: HTF Map, Optional COT, Seasonal Check, and Swing Journal, referencing sections 42.1 and 42.4.",
         "keyElements": [
-          "1. HTF Map",
-          "W/D/4H PD Arrays",
-          "2. Optional COT",
-          "Friday 15:30 ET data",
-          "3. Seasonal Check",
-          "Non-trigger context",
-          "4. Swing Journal",
-          "Stop, costs & no-trade"
+          "1. HTF Map utilizing W/D/4H PD Arrays",
+          "2. Optional COT using Friday 15:30 ET data",
+          "3. Seasonal Check providing non-trigger context",
+          "4. Swing Journal tracking stop, costs, and no-trade",
+          "Optional Filter Stack: HTF Structure -> Optional COT/Seasonal -> Falsifiable Journal"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating COT and seasonal tendencies as universal rules rather than optional context",
+          "Assuming fixed pip targets, 3-10 day rules, and 50/25/25 exits are universal rules"
         ],
-        "verifiedAt": "2026-12-25T13:09:11.745Z"
+        "verifiedAt": "2026-12-30T12:26:20.011Z",
+        "source": "gemini"
       }
     },
     {
@@ -218,14 +213,27 @@
       "domHash": "ed0089c376be3409",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Recall from Section 42.2 that net positioning alone is insufficient without historical range context, release delay, and price structure. on \"COT Reports: Open Interest and Seasonality\". Recall from Section 42.2 that net positioning alone is insufficient without historical range context, release delay, and price structure.",
+        "summary": "The image shows an Interactive COT Net Position & Open Interest Analyzer calculator interface displaying synthetic data inputs for commercial longs and shorts, non-commercial longs and shorts, price trend, and open interest. It computes the commercial net, non-commercial net, and commercial skew, accompanied by measured facts and traditional readings regarding short covering or position liquidation.",
         "keyElements": [
-          "SVG element (figure[data-cot-figure=\"calculator\"])"
+          "Interactive COT Net Position & Open Interest Analyzer (Synthetic)",
+          "Commercial Longs: 98000",
+          "Commercial Shorts: 72000",
+          "Non-Commercial Longs: 64000",
+          "Non-Commercial Shorts: 86000",
+          "Price Trend: Rising",
+          "Open Interest: Falling",
+          "Commercial Net: +26,000",
+          "Non-Commercial Net: -22,000",
+          "Commercial Skew: Net-Long Commercial Skew",
+          "Measured Fact: Total outstanding contracts decreased",
+          "Traditional reading: rising price with falling OI is frequently studied as short covering / position liquidation"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Relying on net positioning alone without considering historical range context, release delay, and price structure",
+          "Confusing COT and open interest aggregate futures positioning with spot-FX order books or immediate entry timing"
         ],
-        "verifiedAt": "2026-12-25T13:10:46.829Z"
+        "verifiedAt": "2026-12-30T12:26:31.563Z",
+        "source": "gemini"
       }
     },
     {
@@ -237,15 +245,21 @@
       "domHash": "818d91b1845709be",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Enforce release-date and contract-basis discipline before interpreting net positioning extremes. on \"COT Reports: Open Interest and Seasonality\". Enforce release-date and contract-basis discipline before interpreting net positioning extremes. Includes interactive step/playback controls.",
+        "summary": "The interactive educational figure displays an Interactive 4-Step COT & Open Interest Audit Sequence, focusing on Step 1: Verify Release Timestamp (Avoid Tuesday Look-Ahead) by confirming historical decision time is after Friday 15:30 ET.",
         "keyElements": [
-          "INTERACTIVE element (figure[data-cot-figure=\"sequence\"])"
+          "Interactive 4-Step COT & Open Interest Audit Sequence",
+          "Step 1 button selected",
+          "Step 1 — Verify Release Timestamp (Avoid Tuesday Look-Ahead)",
+          "Confirmation instruction: after Friday 15:30 ET (or holiday-adjusted release)",
+          "Enforce release-date and contract-basis discipline caption"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Reading Tuesday positioning without avoiding Tuesday look-ahead",
+          "Failing to confirm historical decision time is after Friday 15:30 ET",
+          "Neglecting release-date and contract-basis discipline before interpreting net positioning extremes"
         ],
-        "verifiedAt": "2026-12-25T13:12:22.687Z"
+        "verifiedAt": "2026-12-30T12:26:37.301Z",
+        "source": "gemini"
       }
     },
     {
@@ -257,14 +271,22 @@
       "domHash": "3dea3fc4cd30d0c9",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Lower screen frequency does not make swing trading automatically safer—document gaps, financing, and stop-execution limits honestly. on \"COT Reports: Open Interest and Seasonality\". Lower screen frequency does not make swing trading automatically safer—document gaps, financing, and stop-execution limits honestly.",
+        "summary": "The image shows a 6-Gate Falsifiable Swing Journal Checklist from a swing trading mastery course, detailing six specific verification and logging steps related to COT reports, contract rolls, commercial extremes, and invalidation horizons.",
         "keyElements": [
-          "SVG element (figure[data-cot-figure=\"checklist\"])"
+          "Verified report was already published (Friday 15:30 ET) at my decision timestamp.",
+          "Recorded exact CFTC type (Legacy, Disaggregated, or TFF) and Futures-Only vs. Combined.",
+          "Checked quarterly contract roll dates before interpreting Open Interest changes.",
+          "Treated Commercial extremes and seasonal tendencies as optional filters, not entry signals.",
+          "Logged instrument, selected range, invalidation, horizon, and overnight/slippage costs.",
+          "Explicitly allowed a no-trade outcome when higher-timeframe structure did not confirm."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming lower screen frequency makes swing trading automatically safer without documenting gaps, financing, and stop-execution limits honestly.",
+          "Treating Commercial extremes and seasonal tendencies as entry signals rather than optional filters.",
+          "Failing to check quarterly contract roll dates before interpreting Open Interest changes."
         ],
-        "verifiedAt": "2026-12-25T13:13:59.060Z"
+        "verifiedAt": "2026-12-30T12:26:46.545Z",
+        "source": "gemini"
       }
     }
   ]

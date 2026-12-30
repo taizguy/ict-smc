@@ -59,21 +59,19 @@
       "domHash": "4addbf233d951272",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Separating rule discovery from out-of-sample evaluation prevents mistaking historical noise for durable edge. on \"Backtesting: Samples, Hindsight and Management\". Separating rule discovery from out-of-sample evaluation prevents mistaking historical noise for durable edge.",
+        "summary": "The diagram displays the Five-Stage Backtest Integrity Pipeline, which separates rule discovery from out-of-sample evaluation to prevent mistaking historical noise for durable edge.",
         "keyElements": [
-          "1. Fixed Spec",
-          "Entry, SL, TP, Expiry",
-          "2. In-Sample (70%)",
-          "Build & Refine",
-          "3. Cost Model",
-          "Spread + Slippage",
-          "4. Holdout (30%)",
-          "Untouched Dates"
+          "1. Fixed Spec (Entry, SL, TP, Expiry)",
+          "2. In-Sample (70%) (Build & Refine)",
+          "3. Cost Model (Spread + Slippage)",
+          "4. Holdout (30%) (Untouched Dates)",
+          "5. Forward Test (Real-Time Demo)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Mistaking historical noise for durable edge by failing to separate rule discovery from out-of-sample evaluation"
         ],
-        "verifiedAt": "2026-12-25T20:24:25.270Z"
+        "verifiedAt": "2026-12-30T12:35:17.943Z",
+        "source": "gemini"
       }
     },
     {
@@ -85,17 +83,20 @@
       "domHash": "a5087f15cb6413ef",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Never re-optimize rules repeatedly on the same 30% holdout set or it loses out-of-sample independence. on \"Backtesting: Samples, Hindsight and Management\". Never re-optimize rules repeatedly on the same 30% holdout set or it loses out-of-sample independence.",
+        "summary": "The diagram illustrates the concept of In-Sample Tuning (70%) versus Out-of-Sample Evaluation (30%) for anti-overfitting in backtesting. It divides data into a 70% In-Sample Training Window where rule inspection and version freezing are allowed, and a 30% Out-of-Sample Holdout where zero rule edits are permitted and the frozen version is tested once.",
         "keyElements": [
-          "70% In-Sample Training Window",
-          "Allowed to inspect setups & freeze v1.0",
-          "30% Out-of-Sample Holdout",
-          "Zero rule edits — test frozen v1.0 once"
+          "In-Sample Tuning (70%) vs. Out-of-Sample Evaluation (30%) header",
+          "Anti-Overfitting badge",
+          "70% In-Sample Training Window box allowing setup inspection and freezing v1.0",
+          "30% Out-of-Sample Holdout box requiring zero rule edits and testing frozen v1.0 once",
+          "Caption warning against repeatedly re-optimizing rules on the same 30% holdout set"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Re-optimizing rules repeatedly on the same 30% holdout set",
+          "Losing out-of-sample independence by modifying rules during the evaluation phase"
         ],
-        "verifiedAt": "2026-12-25T20:26:00.404Z"
+        "verifiedAt": "2026-12-30T12:35:26.111Z",
+        "source": "gemini"
       }
     },
     {
@@ -107,21 +108,19 @@
       "domHash": "d88b4fd9f5150471",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Separating adherence from profit stops lucky chases and near-miss limits from corrupting sample statistics. on \"Backtesting: Samples, Hindsight and Management\". Separating adherence from profit stops lucky chases and near-miss limits from corrupting sample statistics.",
+        "summary": "The image shows a Process Adherence vs. Realised Outcome Matrix containing three distinct categories: Missed Limit (102.25) with no fill recorded and excluded from R, Clean Loss (97.75) showing a -1.06R slippage cost and valid process, and Rule-Break Profit caused by chasing an extended bar, flagged as a process fail.",
         "keyElements": [
-          "Missed Limit (102.25)",
-          "No Fill Recorded",
-          "Excluded from R",
-          "Clean Loss (97.75)",
-          "-1.06R Slippage Cost",
-          "Valid Process",
-          "Rule-Break Profit",
-          "Chased Extended Bar"
+          "Process Adherence vs. Realised Outcome Matrix title",
+          "Missed Limit (102.25) card indicating No Fill Recorded and Excluded from R",
+          "Clean Loss (97.75) card indicating -1.06R Slippage Cost and Valid Process",
+          "Rule-Break Profit card indicating Chased Extended Bar and Flagged Process Fail"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Allowing lucky chases and near-miss limits to corrupt sample statistics",
+          "Failing to separate process adherence from realized profit"
         ],
-        "verifiedAt": "2026-12-25T20:27:35.059Z"
+        "verifiedAt": "2026-12-30T12:35:50.715Z",
+        "source": "gemini"
       }
     },
     {
@@ -133,19 +132,20 @@
       "domHash": "99f11e3e8e68823f",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Remainder exit at entry (102) yields +0.5R total rather than 0R; never confuse remainder BE with full-position BE. on \"Backtesting: Samples, Hindsight and Management\". Remainder exit at entry (102) yields +0.5R total rather than 0R; never confuse remainder BE with full-position BE.",
+        "summary": "The figure illustrates a Partial-Exit Weighted R Comparison for an entry at 102 with a stop at 98, defining 1R as 4 points. It compares three scenarios: Full Target (110) yielding +2.0R, 50% at 106 + 50% at 110 yielding +1.5R, and 50% at 106 + 50% at 102 (BE) yielding +0.5R. The accompanying caption highlights that a remainder exit at the entry price of 102 yields +0.5R total rather than 0R, noting not to confuse remainder break-even with full-position break-even.",
         "keyElements": [
-          "Full Target (110)",
-          "+2.0R (+8 pts)",
-          "50% @106 + 50% @110",
-          "+1.5R (+6 pts)",
-          "50% @106 + 50% @102 (BE)",
-          "+0.5R (+2 pts)"
+          "Partial-Exit Weighted R Comparison title with Entry 102, Stop 98 = 4 pts = 1R",
+          "Full Target (110) result showing +2.0R (+8 pts)",
+          "50% @ 106 + 50% @ 110 result showing +1.5R (+6 pts)",
+          "50% @ 106 + 50% @ 102 (BE) result showing +0.5R (+2 pts)",
+          "Caption explaining that a remainder exit at entry (102) yields +0.5R total rather than 0R"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing remainder break-even with full-position break-even",
+          "Assuming a remainder exit at entry yields 0R instead of calculating the actual +0.5R total"
         ],
-        "verifiedAt": "2026-12-25T20:29:10.007Z"
+        "verifiedAt": "2026-12-30T12:35:54.764Z",
+        "source": "gemini"
       }
     },
     {
@@ -157,20 +157,20 @@
       "domHash": "4126b667ae8a40a4",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic backtest simulation: exact fill rules, slippage, and partial weights determine real sample arithmetic. on \"Backtesting: Samples, Hindsight and Management\". Synthetic backtest simulation: exact fill rules, slippage, and partial weights determine real sample arithmetic. Includes interactive step/playback controls.",
+        "summary": "The images show a synthetic backtest simulation widget titled Motion Study: Worked 102 Long, Missed 102.25 Limit & Partial Management, illustrating different stages of a trade plan, order fill, and management strategy with exact arithmetic.",
         "keyElements": [
-          "110 (+2R)",
-          "106 (+1R)",
-          "102 Entry",
-          "98 Stop",
-          "4. Final Half @110 = +1.5R Gross",
-          "+1.5R Weighted"
+          "Interactive motion study controls including Play, Pause, Step, and Reset buttons",
+          "Trade parameters displaying entry at 102, stop at 98, first scale at 106 (50%), and final target at 110 (50%)",
+          "Visual chart graph showing price paths and level lines for Entry (102), Stop (98), +1R (106), and +2R (110)",
+          "Stage descriptions detailing trade progression from plan declaration to final half execution (+1.5R weighted)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to account for exact fill rules, slippage, and partial weights in sample arithmetic",
+          "Neglecting to declare plans and parameters before bars reveal in backtesting",
+          "Miscalculating risk-to-reward ratios and combined weighted rewards"
         ],
-        "verifiedAt": "2026-12-25T20:30:47.086Z"
+        "verifiedAt": "2026-12-30T12:35:59.241Z",
+        "source": "gemini"
       }
     },
     {
@@ -181,14 +181,25 @@
       "domHash": "9bd28ce7d115bff3",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-bt-figure-calculator on \"Backtesting: Samples, Hindsight and Management\".",
+        "summary": "The image shows a Live Partial-Exit Weighted R & Cost-Adjusted Arithmetic Calculator displaying sample trade management values such as entry price, initial stop price, partial targets, and expectancy calculations.",
         "keyElements": [
-          "SVG element (figure[data-bt-figure=\"calculator\"])"
+          "Entry Price set to 102",
+          "Initial Stop Price set to 98",
+          "Partial Target 1 set to 106",
+          "Final Target 2 set to 110",
+          "First Partial Exit set to 50 percent",
+          "Assumed Winner Share set to 40 percent",
+          "Avg Cost per Trade set to 0.1 R",
+          "1R Risk / Weighted Reward showing 4 pts / +1.50R",
+          "If Remainder Exits at Entry showing +0.50R",
+          "Net Arithmetic Expectancy showing -0.10R"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to account for trading costs when calculating net arithmetic expectancy",
+          "Neglecting how partial exits affect full-target upside and trade management"
         ],
-        "verifiedAt": "2026-12-25T20:32:22.412Z"
+        "verifiedAt": "2026-12-30T12:36:04.699Z",
+        "source": "gemini"
       }
     },
     {
@@ -199,14 +210,22 @@
       "domHash": "634efcc2df216458",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-bt-figure-sequence on \"Backtesting: Samples, Hindsight and Management\".",
+        "summary": "The image shows the first step of the Four-Step Backtesting Integrity Protocol titled Freeze Rules & Split, detailing how to declare entry, stop, management, and cost assumptions while holding back 30% untouched dates.",
         "keyElements": [
-          "SVG element (figure[data-bt-figure=\"sequence\"])"
+          "Four-Step Backtesting Integrity Protocol",
+          "1. Freeze Rules & Split",
+          "2. Log All Outcomes",
+          "3. Weight Partials & Costs",
+          "4. Test Holdout Once",
+          "Declare entry, stop, management, and cost assumptions; hold back 30% untouched dates."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to freeze rules and split data properly",
+          "Not holding back the 30% untouched dates",
+          "Omitting entry, stop, management, and cost assumptions"
         ],
-        "verifiedAt": "2026-12-25T20:33:58.862Z"
+        "verifiedAt": "2026-12-30T12:36:07.701Z",
+        "source": "gemini"
       }
     },
     {
@@ -217,15 +236,22 @@
       "domHash": "c71a612df9ac9d44",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Visual data-bt-figure-checklist on \"Backtesting: Samples, Hindsight and Management\". Includes interactive step/playback controls.",
+        "summary": "The image outlines three backtesting traps and six statistical integrity gates for backtesting, journaling, and trade management.",
         "keyElements": [
-          "INTERACTIVE element (figure[data-bt-figure=\"checklist\"])"
+          "Context, entry, stop, management, and expiry declared prior to replay",
+          "Training dates separated cleanly from untouched out-of-sample holdout dates",
+          "Missed limits logged as no-fill rows rather than phantom winners",
+          "Spreads, commissions, and stop slippage deducted consistently across trades",
+          "Partial exits calculated using exact position-weighted R arithmetic",
+          "Process adherence graded separately from profit so lucky chases stay excluded"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Curve-Fitting In-Sample",
+          "Free-Trade Labeling Error",
+          "Zero-Cost Backtests"
         ],
-        "verifiedAt": "2026-12-25T20:35:34.441Z"
+        "verifiedAt": "2026-12-30T12:36:13.032Z",
+        "source": "gemini"
       }
     }
   ]

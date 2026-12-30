@@ -88,21 +88,20 @@
       "domHash": "3cbf7e2031fc0be5",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Order matters: pre-dated Daily reference first, intraday CE reaction second, local Fair Value Gap and nearer waypoint third. on \"Chain of Custody: Daily to Intraday Price\". Order matters: pre-dated Daily reference first, intraday CE reaction second, local Fair Value Gap and nearer waypoint third.",
+        "summary": "The figure illustrates the 4-Link Chain of Custody Trail from Daily to Intraday price action, showing the ordered sequence from a pre-dated Daily reference to an intraday CE reaction, followed by local Fair Value Gaps and a nearer waypoint.",
         "keyElements": [
-          "1. Dated D1 Array",
-          "Tag date, edges & CE",
-          "112 – 120 (CE 116)",
-          "Selected Pre-Session",
-          "2. LTF Touch",
-          "Exact same prices",
-          "1m reaches 118",
-          "No Box Sliding"
+          "1. Dated D1 Array: Tag date, edges & CE 112 - 120 (CE 116), Selected Pre-Session",
+          "2. LTF Touch: Exact same prices, 1m reaches 118, No Box Sliding",
+          "3. Close vs. CE: Confirm or reject, Close 115 < 116 CE, Falsifiable Rule",
+          "4. Local FVG + Next: Follow-on gap 113-114 -> Waypoint 112, Staged Route"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to prioritize the pre-dated Daily reference first",
+          "Ignoring the correct intraday CE reaction sequence",
+          "Sliding boxes or using inaccurate pricing between steps"
         ],
-        "verifiedAt": "2026-12-25T11:58:41.946Z"
+        "verifiedAt": "2026-12-30T12:37:46.613Z",
+        "source": "gemini"
       }
     },
     {
@@ -114,21 +113,19 @@
       "domHash": "d83f1bf1f1a80af1",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Invented numerical study: carrying exact 112 / 116 / 120 coordinates from Daily to 1m keeps every observation directly traceable. on \"Chain of Custody: Daily to Intraday Price\". Invented numerical study: carrying exact 112 / 116 / 120 coordinates from Daily to 1m keeps every observation directly traceable.",
+        "summary": "The figure illustrates a synthetic example of a worked Daily wick with coordinates 112, 116, and 120 carried over to a 1-minute chart, demonstrating how exact coordinates maintain direct traceability from the Daily timeframe to intraday intervals.",
         "keyElements": [
-          "Daily Chart",
-          "120",
-          "116 CE",
-          "112",
-          "1-Minute Chart (Exact Same Interval)",
-          "120.00",
-          "116.00 Daily-Wick Midpoint",
-          "112.00 Body Edge"
+          "Worked Daily Wick (112-120, CE 116) Carried to 1m Chart",
+          "Daily Chart showing a wick ranging from 120 to 112 with a midpoint (CE) at 116",
+          "1-Minute Chart displaying price action reaching 118, a Daily-Wick Midpoint at 116.00, a Close at 115, a 1m FVG at 113-114, and a Body Edge at 112.00",
+          "Caption indicating an invented numerical study showing that carrying exact 112 / 116 / 120 coordinates keeps every observation directly traceable"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to maintain exact coordinate traceability between higher and lower timeframes",
+          "Confusing the Daily-Wick Midpoint (CE) with the body edge coordinates"
         ],
-        "verifiedAt": "2026-12-25T12:00:17.176Z"
+        "verifiedAt": "2026-12-30T12:37:56.535Z",
+        "source": "gemini"
       }
     },
     {
@@ -140,18 +137,16 @@
       "domHash": "0a1abb1a63590f4a",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "A valid framework explains both why an idea qualified and why an invalid close must be discarded without adding extra hindsight boxes. on \"Chain of Custody: Daily to Intraday Price\". A valid framework explains both why an idea qualified and why an invalid close must be discarded without adding extra hindsight boxes.",
+        "summary": "The figure illustrates the comparison between a qualifying close and a failed confirmation based on price action relative to the 116 CE level.",
         "keyElements": [
-          "Qualifies: Close at 115 (< 116 CE)",
-          "116 CE",
-          "Statement 2 holds → study 113–114 bearish FVG.",
-          "Fails: Touch 116, Close at 118 (> 116 CE)",
-          "Close below CE absent → reject bearish claim."
+          "Qualifying Close (115): Close at 115 (< 116 CE) where statement 2 holds and indicates to study 113-114 bearish FVG.",
+          "Failed Confirmation (118): Touch 116, Close at 118 (> 116 CE) where close below CE is absent, leading to rejecting the bearish claim."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Adding extra hindsight boxes instead of using a valid framework that explains both why an idea qualified and why an invalid close must be discarded."
         ],
-        "verifiedAt": "2026-12-25T12:01:52.508Z"
+        "verifiedAt": "2026-12-30T12:37:59.501Z",
+        "source": "gemini"
       }
     },
     {
@@ -163,21 +158,17 @@
       "domHash": "5b3e109b12f95f0e",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Test one completed waypoint at a time across intervening swings rather than treating the distant destination as inevitable. on \"Chain of Custody: Daily to Intraday Price\". Test one completed waypoint at a time across intervening swings rather than treating the distant destination as inevitable.",
+        "summary": "The diagram illustrates the process of separating a nearer waypoint (112) from a wider objective (108) by testing one completed waypoint at a time across intervening swings rather than assuming a distant destination is inevitable.",
         "keyElements": [
-          "116 CE",
-          "Intraday Close < 116",
-          "113–114 FVG Entry",
-          "Waypoint: 112",
-          "Check reaction here first",
-          "Does NOT guarantee 108",
-          "Distant Idea: 108",
-          "Evaluated only if 112"
+          "116 CE with Intraday Close < 116 and 113-114 FVG Entry",
+          "Waypoint: 112 with instructions to check reaction here first and noting it does not guarantee 108",
+          "Distant Idea: 108 evaluated only if 112 gives way cleanly"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating the distant destination as inevitable instead of testing one completed waypoint at a time across intervening swings"
         ],
-        "verifiedAt": "2026-12-25T12:03:28.755Z"
+        "verifiedAt": "2026-12-30T12:38:05.783Z",
+        "source": "gemini"
       }
     },
     {
@@ -189,15 +180,20 @@
       "domHash": "f3ac31f2ac41fc21",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic 3D geometry showing how a pre-selected Daily upper wick (112–120, CE 116) hands off to intraday closes below CE (115), rejects unconfirmed closes above CE (118), and tests nearer waypoint 112. on \"Chain of Custody: Daily to Intraday Price\". Synthetic 3D geometry showing how a pre-selected Daily upper wick (112–120, CE 116) hands off to intraday closes below CE (115), rejects unconfirmed closes above CE (118), and tests nearer waypoint 1",
+        "summary": "The screenshots display an interactive 3D geometry model titled '3D Daily Wick Slab -> Intraday Handoff (Synthetic)' used to visualize how a pre-selected Daily upper wick hands off to intraday price action, tracking qualifying closes, failed closes, and tests at specific waypoints.",
         "keyElements": [
-          "CANVAS element (figure[data-coc-figure=\"scene\"])"
+          "Synthetic 3D geometry representing a Daily upper wick with a range of 112–120 and a Consequent Encroachment (CE) at 116.",
+          "Interactive buttons to navigate different scenarios: Qualifying Close (115 < 116 CE), Failed Close (118 > 116 CE), and Staged Test at Waypoint 112.",
+          "Visual representation of intraday candles interacting with the CE level and testing waypoints.",
+          "Motion study controls including Pause, Play, and Step options."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Confusing qualifying closes below the Consequent Encroachment with unconfirmed closes above it.",
+          "Misinterpreting the scale or range of the Daily upper wick (112–120) and its midpoint CE (116).",
+          "Ignoring waypoint testing mechanics during intraday price handoffs."
         ],
-        "verifiedAt": "2026-12-25T12:05:05.137Z"
+        "verifiedAt": "2026-12-30T12:38:11.685Z",
+        "source": "gemini"
       }
     },
     {
@@ -209,14 +205,23 @@
       "domHash": "e929088ba6cd648d",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Every link in the chain can be checked objectively on timestamped bars. on \"Chain of Custody: Daily to Intraday Price\". Every link in the chain can be checked objectively on timestamped bars.",
+        "summary": "The image shows a 4-Stage Chain of Custody Audit Replay interface, highlighting Stage 1 which is Tag Daily Array Pre-Session, with explanatory text and step buttons.",
         "keyElements": [
-          "SVG element (figure[data-coc-figure=\"sequence\"])"
+          "4-Stage Chain of Custody Audit Replay title",
+          "Button 1: Tag Daily Array Pre-Session (currently selected)",
+          "Button 2: Carry Exact Numbers to Intraday",
+          "Button 3: Verify Close Past CE",
+          "Button 4: Track Local FVG & Near Waypoint",
+          "Stage description box explaining how to record date, array type, exact edges, and 50% CE midpoint",
+          "Caption stating that every link in the chain can be checked objectively on timestamped bars"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to record exact lower and upper edges",
+          "Ignoring the 50% CE midpoint calculation",
+          "Not checking links objectively on timestamped bars"
         ],
-        "verifiedAt": "2026-12-25T12:06:40.509Z"
+        "verifiedAt": "2026-12-30T12:38:16.434Z",
+        "source": "gemini"
       }
     },
     {
@@ -228,14 +233,19 @@
       "domHash": "c58eb16d23cf3cde",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Try changing the close from 115 to 118 to see how the second statement updates automatically without hiding the failed case. on \"Chain of Custody: Daily to Intraday Price\". Try changing the close from 115 to 118 to see how the second statement updates automatically without hiding the failed case.",
+        "summary": "The image displays an Interactive CE Midpoint & Three-Line Note Generator calculator used to compute price relationships for a daily to intraday chain of custody. It includes input fields for study rules, array edges, intraday touch extreme, candle close, local FVG low/high, and a daily date tag, along with calculated outputs and an auto-generated three-line note.",
         "keyElements": [
-          "SVG element (figure[data-coc-figure=\"calculator\"])"
+          "Interactive CE Midpoint & Three-Line Note Generator interface",
+          "Input fields for Study Rule, Array Low Edge, Array High Edge, Intraday Touch Extreme, Intraday Candle Close, Local FVG Low / High, and Daily Date Tag",
+          "Output blocks for Daily Interval, 50% CE Midpoint, Touched Interval?, and Handoff Status",
+          "Auto-Generated Three-Line Chain-of-Custody Note section with numbered statements"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to update both the intraday candle close and extreme values when testing different scenarios",
+          "Misinterpreting the Handoff Status when the candle close is changed relative to the CE midpoint"
         ],
-        "verifiedAt": "2026-12-25T12:08:16.318Z"
+        "verifiedAt": "2026-12-30T12:38:21.916Z",
+        "source": "gemini"
       }
     },
     {
@@ -247,14 +257,22 @@
       "domHash": "b7309e3246ad71c8",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Traceable records replace hindsight arrows with verifiable multi-timeframe observations. on \"Chain of Custody: Daily to Intraday Price\". Traceable records replace hindsight arrows with verifiable multi-timeframe observations.",
+        "summary": "The image shows the 6-Gate Anti-Hindsight Chain-of-Custody Checklist used to track daily to intraday price observations, replacing hindsight arrows with verifiable multi-timeframe records.",
         "keyElements": [
-          "SVG element (figure[data-coc-figure=\"checklist\"])"
+          "Tagged Daily array date, type (wick/OB/FVG/SB), exact edges, and 50% CE pre-session",
+          "Transferred identical price boundaries to intraday charts without sliding boxes",
+          "Kept overlapping opening-gap/session levels distinct from independent evidence",
+          "Applied pre-defined body-close rule past CE rather than counting raw touches",
+          "Marked nearer intervening waypoint separately from any wider destination",
+          "Logged the study as a falsifiable three-line note (including failed sequences)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Using sliding boxes when transferring price boundaries to intraday charts",
+          "Counting raw touches instead of applying a pre-defined body-close rule past CE",
+          "Failing to log studies as falsifiable three-line notes including failed sequences"
         ],
-        "verifiedAt": "2026-12-25T12:09:51.037Z"
+        "verifiedAt": "2026-12-30T12:38:27.753Z",
+        "source": "gemini"
       }
     }
   ]

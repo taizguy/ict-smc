@@ -57,21 +57,18 @@
       "domHash": "f7d83d61c4245bb0",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "A complete daily bias plan combines higher-timeframe context, PDH/PDL reaction, a clear liquidity target, and an explicit invalidation rule. on \"Daily Bias: Building a Directional Plan\". A complete daily bias plan combines higher-timeframe context, PDH/PDL reaction, a clear liquidity target, and an explicit invalidation rule.",
+        "summary": "The image illustrates a 4-Pillar Daily Bias Architecture, showing how to build a directional trading plan using higher-timeframe context, PDH/PDL state, draw on liquidity, and an invalidation line.",
         "keyElements": [
-          "1. HTF Structure",
-          "Daily & 4H Swings",
-          "BOS vs. CHoCH",
-          "Premium / Discount",
-          "Frames Context",
-          "2. PDH / PDL State",
-          "Sweep vs. Close",
-          "Rejection = Reversal"
+          "1. HTF Structure: Daily & 4H Swings, BOS vs. CHoCH, Premium / Discount, Frames Context",
+          "2. PDH / PDL State: Sweep vs. Close, Rejection = Reversal, Acceptance = Trend, Tests Reaction",
+          "3. Draw on Liquidity: Nearest Clean Magnet, BSL / EQH / PWH, SSL / EQL / Daily FVG, Names Objective",
+          "4. Invalidation Line: Pre-Session Cutoff, Separates Judas Wick From Thesis Failure, Or Stand Aside"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing bias with trigger"
         ],
-        "verifiedAt": "2026-12-25T11:20:18.986Z"
+        "verifiedAt": "2026-12-30T12:31:26.609Z",
+        "source": "gemini"
       }
     },
     {
@@ -83,21 +80,20 @@
       "domHash": "01793ddbd1b7dd03",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "In an illustrative bullish week, early-week dips frequently form the Low of the Week before Wednesday–Thursday expand toward weekly Buy-Side Liquidity. on \"Daily Bias: Building a Directional Plan\". In an illustrative bullish week, early-week dips frequently form the Low of the Week before Wednesday–Thursday expand toward weekly Buy-Side Liquidity.",
+        "summary": "The diagram illustrates a weekly profile context and draw on liquidity from Monday to Friday during a bullish week, showing early-week dips forming a low before expanding toward weekly buy-side liquidity.",
         "keyElements": [
-          "Mon",
-          "Range / Probe",
-          "Tue",
-          "LOW Sweep",
-          "Wed",
-          "Expansion",
-          "Thu",
-          "DOL Reach"
+          "Monday: Range / Probe",
+          "Tuesday: LOW Sweep marked with an orange point",
+          "Wednesday: Expansion",
+          "Thursday: DOL Reach marked with a green point",
+          "Friday: Partial / Chop"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Expecting the low of the week to hold on Monday rather than allowing for early-week dips",
+          "Failing to recognize Wednesday-Thursday expansion toward weekly buy-side liquidity"
         ],
-        "verifiedAt": "2026-12-25T11:21:53.911Z"
+        "verifiedAt": "2026-12-30T12:31:32.296Z",
+        "source": "gemini"
       }
     },
     {
@@ -109,21 +105,18 @@
       "domHash": "28b72e1fdcf28a64",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Separate rejection back inside PDH/PDL from sustained body-close acceptance outside—and recognize inside-day chop early. on \"Daily Bias: Building a Directional Plan\". Separate rejection back inside PDH/PDL from sustained body-close acceptance outside—and recognize inside-day chop early.",
+        "summary": "The figure illustrates the PDH / PDL Reaction Matrix, categorized into three distinct regimes: PDL Sweep & Reclaim, Body Close Above PDH, and Inside-Range Chop.",
         "keyElements": [
-          "1. PDL Sweep & Reclaim",
-          "PDH",
-          "PDL",
-          "Bullish reversal toward PDH",
-          "2. Body Close Above PDH",
-          "Continuation toward PWH",
-          "3. Inside-Range Chop",
-          "Neutral — Stand Aside"
+          "PDL Sweep & Reclaim showing a bullish reversal toward PDH",
+          "Body Close Above PDH showing continuation toward PWH",
+          "Inside-Range Chop showing a neutral stance where one should stand aside"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to separate rejection back inside PDH/PDL from sustained body-close acceptance outside",
+          "Not recognizing inside-day chop early"
         ],
-        "verifiedAt": "2026-12-25T11:23:29.400Z"
+        "verifiedAt": "2026-12-30T12:31:34.313Z",
+        "source": "gemini"
       }
     },
     {
@@ -135,18 +128,21 @@
       "domHash": "89eff8cc827f737f",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Invented EUR/USD study figures: distinguishing a shallow raid below PDL from a structural close below 1.0825 protects you from both early shakeouts and stubborn losing holds. on \"Daily Bias: Building a Directional Plan\". Invented EUR/USD study figures: distinguishing a shallow raid below PDL from a structural close below 1.0825 protects you from both early shakeouts and stubborn losing holds.",
+        "summary": "The chart illustrates a synthetic EUR/USD study figure differentiating a Judas Sweep at 1.0834 from a true bullish bias invalidation at 1.0825, showing how distinguishing a shallow raid below the Previous Day Low (PDL) from a structural close protects against early shakeouts and stubborn losing holds.",
         "keyElements": [
+          "Worked Synthetic EUR/USD: Judas Sweep (1.0834) vs. Invalidation (1.0825)",
           "1.0920 PDH / 1.0965 PWH Objective",
           "1.0840 Previous Day Low (PDL)",
+          "03:00 ET Sweep 1.0834 -> Reclaim",
           "1.0825 True Bullish Bias Invalidation (1H/4H Close Below)",
-          "03:00 ET Sweep 1.0834 → Reclaim",
           "1.0818 Close = Cancel Bias"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Falling for early shakeouts by confusing a shallow raid below the PDL with invalidation",
+          "Maintaining stubborn losing holds when a structural close below 1.0825 occurs"
         ],
-        "verifiedAt": "2026-12-25T11:25:04.633Z"
+        "verifiedAt": "2026-12-30T12:31:42.752Z",
+        "source": "gemini"
       }
     },
     {
@@ -158,15 +154,20 @@
       "domHash": "2054449716d404dc",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic 3D geometry showing how Yesterday’s Daily range (PDH top rail, PDL bottom rail) frames a Judas sweep reversal, body-close acceptance, or neutral stand-aside inside day. on \"Daily Bias: Building a Directional Plan\". Synthetic 3D geometry showing how Yesterday’s Daily range (PDH top rail, PDL bottom rail) frames a Judas sweep reversal, body-close acceptance, or neutral stand-aside inside day. Includes interactive step/playback controls.",
+        "summary": "The screenshot displays a synthetic 3D geometry visualization for daily bias training, demonstrating how yesterday's daily range frames a Judas sweep reversal, body-close acceptance, or a neutral inside day.",
         "keyElements": [
-          "CANVAS element (figure[data-db-figure=\"scene\"])"
+          "PDH top rail",
+          "PDL bottom rail",
+          "Synthetic 3D daily candles",
+          "Interactive motion study controls such as PDL Sweep to PDH Target, Bearish PDL Acceptance, Neutral Inside Chop, Pause/Play, Step, and Reset"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Treating sweep reversals as body-close acceptances",
+          "Failing to account for yesterday's daily range boundaries during directional planning",
+          "Confusing neutral inside day chop with breakout momentum"
         ],
-        "verifiedAt": "2026-12-25T11:26:41.274Z"
+        "verifiedAt": "2026-12-30T12:31:46.602Z",
+        "source": "gemini"
       }
     },
     {
@@ -178,14 +179,21 @@
       "domHash": "5c25f54761e40b00",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Always separate pre-session directional bias from intraday execution confirmation. on \"Daily Bias: Building a Directional Plan\". Always separate pre-session directional bias from intraday execution confirmation.",
+        "summary": "The image shows a 4-Stage Pre-Session Daily Bias Routine interface, highlighting Stage 1 which instructs traders to mark Previous Day High/Low and Previous Week High/Low before the London opens.",
         "keyElements": [
-          "SVG element (figure[data-db-figure=\"sequence\"])"
+          "4-Stage Pre-Session Daily Bias Routine",
+          "Stage 1: Mark PDH, PDL & PWH/PWL",
+          "2. Identify Nearest Draw on Liquidity",
+          "3. Watch London / NY Raid vs. Acceptance",
+          "4. Trigger or Trigger Invalidation",
+          "Caption: Always separate pre-session directional bias from intraday execution confirmation."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to separate pre-session directional bias from intraday execution confirmation",
+          "Not marking Previous Day High/Low and Previous Week High/Low before the London session opens"
         ],
-        "verifiedAt": "2026-12-25T11:28:16.800Z"
+        "verifiedAt": "2026-12-30T12:31:50.121Z",
+        "source": "gemini"
       }
     },
     {
@@ -197,14 +205,26 @@
       "domHash": "a2f32db05715c18f",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Alignment scores summarize chart-filter agreement for study notes; high scores never guarantee directional accuracy. on \"Daily Bias: Building a Directional Plan\". Alignment scores summarize chart-filter agreement for study notes; high scores never guarantee directional accuracy.",
+        "summary": "The image displays an Interactive Daily Bias & Invalidation Matrix featuring dropdowns for D1 / 4H Structure, PDH / PDL State, Nearest Draw on Liquidity, and Weekly Profile Day. It calculates a Conditional Bias of Bullish Conditional Bias, an Alignment Score of 95 out of 100, and a Primary Objective targeting the Previous Day High (PDH) / overhead Daily Buy-Side Liquidity. It also outlines Invalidation & Session Guidance.",
         "keyElements": [
-          "SVG element (figure[data-db-figure=\"calculator\"])"
+          "Interactive Daily Bias & Invalidation Matrix",
+          "D1 / 4H Structure dropdown set to Bullish BOS / Discol",
+          "PDH / PDL State dropdown set to Swept PDL & Reclai",
+          "Nearest Draw on Liquidity dropdown set to BSL / Daily FVG Abo",
+          "Weekly Profile Day dropdown set to Monday-Tuesday",
+          "Conditional Bias showing Bullish Conditional Bias",
+          "Alignment Score showing 95 / 100",
+          "Primary Objective indicating Previous Day High (PDH) / overhead Daily Buy-Side Liquidity",
+          "Invalidation & Session Guidance section detailing invalidation rules and early-week window guidance",
+          "Caption stating alignment scores summarize chart-filter agreement for study notes and high scores never guarantee directional accuracy"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming high alignment scores guarantee directional accuracy",
+          "Failing to watch for London or NY AM manipulation sweeps against the larger weekly objective",
+          "Ignoring invalidation conditions where price closes decisively below the sweep low or breaks the intraday MSS low with bearish displacement"
         ],
-        "verifiedAt": "2026-12-25T11:29:53.188Z"
+        "verifiedAt": "2026-12-30T12:31:54.025Z",
+        "source": "gemini"
       }
     },
     {
@@ -216,14 +236,21 @@
       "domHash": "5a554f01d6bc0afb",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Consistent pre-session checks replace emotional guessing with falsifiable directional notes. on \"Daily Bias: Building a Directional Plan\". Consistent pre-session checks replace emotional guessing with falsifiable directional notes.",
+        "summary": "The image shows a 6-Gate Pre-Session Daily Bias Checklist designed to help traders replace emotional guessing with falsifiable directional notes through consistent pre-session checks.",
         "keyElements": [
-          "SVG element (figure[data-db-figure=\"checklist\"])"
+          "Marked PDH, PDL, PWH, and PWL on the instrument's standardized session feed",
+          "Identified Daily/4H structure direction and Premium/Discount location",
+          "Named one clean Draw on Liquidity objective (or tagged Neutral / Stand Aside)",
+          "Checked high-impact calendar events (CPI, NFP, FOMC) for NY session",
+          "Written an exact price close that invalidates today's conditional bias",
+          "Separated directional bias from the lower-timeframe Kill Zone entry trigger"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Relying on emotional guessing instead of consistent pre-session checks",
+          "Failing to establish falsifiable directional notes"
         ],
-        "verifiedAt": "2026-12-25T11:31:27.802Z"
+        "verifiedAt": "2026-12-30T12:31:58.313Z",
+        "source": "gemini"
       }
     }
   ]

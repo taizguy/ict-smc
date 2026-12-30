@@ -91,19 +91,20 @@
       "domHash": "42966c049ffdb3e5",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Select one 3-chart stack matched to your holding period and never widen a lower-timeframe stop to a higher-timeframe level mid-trade. on \"Timeframe Selection: Higher-Timeframe Context\". Select one 3-chart stack matched to your holding period and never widen a lower-timeframe stop to a higher-timeframe level mid-trade.",
+        "summary": "The diagram displays a 3-Horizon Timeframe Pairing Matrix that categorizes trading strategies into three distinct stacks: Swing / Position Stack, Intraday Day-Trade Stack, and Session Scalp Stack, mapping the Context, Bridge, and Trigger timeframes for each.",
         "keyElements": [
-          "Swing / Position Stack",
-          "Weekly / Daily (Context) → 4H (Bridge) → 1H (Execution Trigger)",
-          "Intraday Day-Trade Stack",
-          "Daily / 4H (Context) → 1H (Bridge) → 15m / 5m (Execution Trigger)",
-          "Session Scalp Stack",
-          "4H / 1H (Context) → 15m (Bridge) → 5m / 1m (Kill Zone Trigger)"
+          "Swing / Position Stack with Weekly / Daily (Context) to 4H (Bridge) to 1H (Execution Trigger)",
+          "Intraday Day-Trade Stack with Daily / 4H (Context) to 1H (Bridge) to 15m / 5m (Execution Trigger)",
+          "Session Scalp Stack with 4H / 1H (Context) to 15m (Bridge) to 5m / 1m (Kill Zone Trigger)",
+          "Instruction to select one 3-chart stack matched to your holding period",
+          "Rule to never widen a lower-timeframe stop to a higher-timeframe level mid-trade"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Widening a lower-timeframe stop to a higher-timeframe level mid-trade",
+          "Failing to match the 3-chart stack to your specific holding period"
         ],
-        "verifiedAt": "2026-12-25T11:33:08.451Z"
+        "verifiedAt": "2026-12-30T12:23:02.613Z",
+        "source": "gemini"
       }
     },
     {
@@ -115,18 +116,20 @@
       "domHash": "1482ed035988bad3",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Define displacement numerically against a prior candle sample instead of projecting unverified participant narratives onto individual bars. on \"Timeframe Selection: Higher-Timeframe Context\". Define displacement numerically against a prior candle sample instead of projecting unverified participant narratives onto individual bars.",
+        "summary": "The diagram compares measured displacement with overlapping chop, illustrating that geometry is measurable while bank identity is not visible, and low expansion alone never proves institutions are absent.",
         "keyElements": [
-          "Measured Displacement (≥1.8x Avg Body)",
-          "3-Bar FVG",
-          "Geometry is measurable; bank identity is NOT visible.",
-          "Overlapping Chop (<1.2x Avg Body)",
-          "Low expansion only—never proves institutions are absent."
+          "Sample-Relative Displacement vs. Overlapping Chop header",
+          "Measured Displacement (>=1.8x Avg Body) containing a 3-Bar FVG and a green candle",
+          "Overlapping Chop (<1.2x Avg Body) containing alternating grey and orange bars",
+          "Note stating that geometry is measurable; bank identity is NOT visible",
+          "Note stating that low expansion only—never proves institutions are absent"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Projecting unverified participant narratives onto individual bars",
+          "Failing to define displacement numerically against a prior candle sample"
         ],
-        "verifiedAt": "2026-12-25T11:34:43.181Z"
+        "verifiedAt": "2026-12-30T12:23:14.366Z",
+        "source": "gemini"
       }
     },
     {
@@ -138,21 +141,22 @@
       "domHash": "6f46c3af6337740a",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Select pivots and wick-vs.-close breach criteria before price hits the trendline, then track reversals, continuations, and failures evenly. on \"Timeframe Selection: Higher-Timeframe Context\". Select pivots and wick-vs.-close breach criteria before price hits the trendline, then track reversals, continuations, and failures evenly.",
+        "summary": "The diagram illustrates the concept of Trendline Phantom, focusing on pre-committed pivots versus post-hoc redrawing by showing logged pivots, wick-vs-close breach criteria, and instructing users to log outcomes such as reversals, continuations, and failures without moving pivots afterward.",
         "keyElements": [
+          "Trendline Phantom: Pre-Committed Pivots vs. Post-Hoc Redrawing",
           "Pivot 1 (Logged)",
           "Pivot 2 (Logged)",
-          "Wick Breach vs. Close Rule",
-          "Log All 3 Outcomes:",
-          "1. Reversal after breach",
-          "2. Clean continuation break",
-          "3. Dull chop / no follow-through",
+          "Wick Breach vs. Close",
+          "Log All 3 Outcomes: Reversal after breach, Clean continuation break, Dull chop / no follow-through",
           "Never move pivots afterward"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Post-hoc redrawing of trendlines",
+          "Moving pivots backward or afterward",
+          "Failing to log all three outcomes evenly"
         ],
-        "verifiedAt": "2026-12-25T11:36:18.516Z"
+        "verifiedAt": "2026-12-30T12:23:17.089Z",
+        "source": "gemini"
       }
     },
     {
@@ -164,17 +168,20 @@
       "domHash": "b37b02640b91ede8",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Invented ES study levels: checking the 4H chart before executing a 5m breakout prevents buying directly beneath an unmitigated higher-timeframe FVG. on \"Timeframe Selection: Higher-Timeframe Context\". Invented ES study levels: checking the 4H chart before executing a 5m breakout prevents buying directly beneath an unmitigated higher-timeframe FVG.",
+        "summary": "The diagram illustrates a synthetic ES conflict showing a 5m bullish neckline entering into a 4H bearish FVG, demonstrating how checking the 4H chart prevents buying directly beneath an unmitigated higher-timeframe FVG during a 5m breakout.",
         "keyElements": [
-          "4H Bearish FVG Ceiling: 5,840.00 – 5,855.00",
+          "Synthetic ES Conflict: 5m Bullish Neckline Into 4H Bearish FVG (5,840-5,855)",
+          "4H Bearish FVG Ceiling: 5,840.00 - 5,855.00",
           "5m Retail Neckline (5,836.00)",
           "5m Buyers Enter Below 4H Ceiling",
           "HTF Resistance Rejects"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Executing a 5m breakout without checking the 4H chart",
+          "Buying directly beneath an unmitigated higher-timeframe FVG"
         ],
-        "verifiedAt": "2026-12-25T11:37:54.578Z"
+        "verifiedAt": "2026-12-30T12:23:28.446Z",
+        "source": "gemini"
       }
     },
     {
@@ -186,15 +193,21 @@
       "domHash": "b272b5c4af22a118",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic 3D demonstration contrasting aligned HTF/LTF displacement against a 5m retail breakout trap crashing directly into an opposing 4H FVG ceiling. on \"Timeframe Selection: Higher-Timeframe Context\". Synthetic 3D demonstration contrasting aligned HTF/LTF displacement against a 5m retail breakout trap crashing directly into an opposing 4H FVG ceiling. Includes interactive step/playback controls.",
+        "summary": "The screenshots display a synthetic 3D demonstration called '3D Timeframe Lenses & Trap Geometry' contrasting aligned HTF/LTF displacement against a 5m retail breakout trap crashing into an opposing 4H FVG ceiling.",
         "keyElements": [
-          "CANVAS element (figure[data-tfs-figure=\"scene\"])"
+          "Aligned Displacement button",
+          "5m Trap Into 4H Ceiling button",
+          "Pre-Committed Trendline Breach button",
+          "Synthetic 3D candle models interacting with a horizontal level block",
+          "Motion study controls including Play, Pause, Step, and Reset buttons"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Ignoring higher-timeframe context when analyzing lower-timeframe breakouts",
+          "Treating 5m breakout setups as valid without checking for opposing 4H FVG ceilings",
+          "Failing to align HTF and LTF displacement properly"
         ],
-        "verifiedAt": "2026-12-25T11:39:30.927Z"
+        "verifiedAt": "2026-12-30T12:23:44.970Z",
+        "source": "gemini"
       }
     },
     {
@@ -206,14 +219,20 @@
       "domHash": "02d762e154f99143",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Follow one consistent scale ladder instead of switching timeframes to justify a directional preference. on \"Timeframe Selection: Higher-Timeframe Context\". Follow one consistent scale ladder instead of switching timeframes to justify a directional preference.",
+        "summary": "The figure illustrates Stage 1 of the 4-Stage Timeframe Alignment and Trap Filter, focusing on fixing a 3-chart stack by choosing a consistent timeframe ladder before looking for patterns.",
         "keyElements": [
-          "SVG element (figure[data-tfs-figure=\"sequence\"])"
+          "4-Stage Timeframe Alignment and Trap Filter title with Stage 1 selected",
+          "Four numbered stage buttons: 1. Fix Your 3-Chart Stack, 2. Map Opposing HTF Obstacles, 3. Measure Displacement Ratio, 4. Filter Traps and Log Equally",
+          "Detailed instruction for Stage 1 to pick Swing, Day Trade, or Scalp timeframe stacks",
+          "Specific timeframe ladder options: Swing (W1/D1 to 4H to 1H), Day Trade (D1/4H to 1H to 15m/5m), or Scalp (4H/1H to 15m to 5m/1m)",
+          "Caption advising to follow one consistent scale ladder instead of switching timeframes to justify a directional preference"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Switching timeframes arbitrarily to justify a directional preference",
+          "Failing to follow one consistent scale ladder before looking for patterns"
         ],
-        "verifiedAt": "2026-12-25T11:41:05.849Z"
+        "verifiedAt": "2026-12-30T12:23:49.464Z",
+        "source": "gemini"
       }
     },
     {
@@ -225,14 +244,21 @@
       "domHash": "ba47cea7812ceb60",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Sample-relative displacement compares candle size against prior bars; it never verifies institutional order identities. on \"Timeframe Selection: Higher-Timeframe Context\". Sample-relative displacement compares candle size against prior bars; it never verifies institutional order identities.",
+        "summary": "The image shows an Interactive Timeframe Stack & Trap Risk Evaluator tool illustrating an intraday day trade setup where a bullish lower-timeframe signal contrasts with a bearish higher-timeframe context, resulting in a High Trap Risk assessment.",
         "keyElements": [
-          "SVG element (figure[data-tfs-figure=\"calculator\"])"
+          "Interactive Timeframe Stack & Trap Risk Evaluator interface",
+          "Input fields for Trading Horizon, HTF Context Bias, LTF Setup Direction, Signal Candle Body, Prior Sample Avg Body, and Retail Neckline/Trendline status",
+          "Output metrics displaying Recommended Stack, Scale Ratio, Displacement Ratio, and Trap Assessment",
+          "Alignment Guidance section describing lower-timeframe signals opposing higher-timeframe context",
+          "Caption text noting that sample-relative displacement compares candle size against prior bars and never verifies institutional order identities"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming that a strong displacement ratio automatically verifies institutional order identities",
+          "Ignoring the higher-timeframe context bias when evaluating lower-timeframe setup directions",
+          "Failing to treat conflicting timeframe alignments as potential liquidity sweeps or counter-trend retracements"
         ],
-        "verifiedAt": "2026-12-25T11:42:40.801Z"
+        "verifiedAt": "2026-12-30T12:24:15.219Z",
+        "source": "gemini"
       }
     },
     {
@@ -244,14 +270,21 @@
       "domHash": "d4165edb4798d92c",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Consistent scale discipline keeps higher-timeframe context honest without turning into confirmation bias. on \"Timeframe Selection: Higher-Timeframe Context\". Consistent scale discipline keeps higher-timeframe context honest without turning into confirmation bias.",
+        "summary": "The image shows a 6-Gate Anti-Timeframe-Hopping Checklist used to maintain consistent scale discipline and keep higher-timeframe context honest without leading to confirmation bias.",
         "keyElements": [
-          "SVG element (figure[data-tfs-figure=\"checklist\"])"
+          "Locked one 2-3 timeframe stack matched to the intended holding period",
+          "Recorded what higher-timeframe evidence would contradict the initial bias",
+          "Verified that no opposing HTF FVG or Order Block sits directly ahead of entry",
+          "Measured displacement relative to a prior candle sample",
+          "Logged trendline or neckline pivots and wick-vs.-close rule before breach",
+          "Kept LTF invalidation fixed without widening stops to an HTF swing after entry"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Allowing higher-timeframe context to turn into confirmation bias",
+          "Timeframe hopping without a structured checklist or scale discipline"
         ],
-        "verifiedAt": "2026-12-25T11:44:15.503Z"
+        "verifiedAt": "2026-12-30T12:24:19.624Z",
+        "source": "gemini"
       }
     }
   ]

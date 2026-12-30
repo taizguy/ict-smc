@@ -109,21 +109,21 @@
       "domHash": "71f10aabda04968b",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Synthetic session atlas: each New York window sets an observation boundary rather than an automatic reversal or entry signal. on \"New York Open, Lunch and Afternoon Models\". Synthetic session atlas: each New York window sets an observation boundary rather than an automatic reversal or entry signal.",
+        "summary": "The image shows the New York Intraday Atlas detailing specific time windows, sessions, macros, and cutoffs from 09:30 to 17:00, with a caption emphasizing that each New York window sets an observation boundary rather than an automatic reversal or entry signal.",
         "keyElements": [
-          "09:30–12:00",
-          "Morning Session",
-          "09:30–10:30 1st Hour",
-          "Post-10:00 Swing",
-          "12:00–13:30",
-          "NY Lunch",
-          "11:50–12:10 Macro",
-          "Balance / Retrace"
+          "09:30-12:00 Morning Session (09:30-10:30 1st Hour, Post-10:00 Swing)",
+          "12:00-13:30 NY Lunch (11:50-12:10 Macro, Balance / Retrace)",
+          "13:30-14:00 PM Opening (13:10-13:30 Macro, 1st PM FVG Study)",
+          "14:50-16:00 Final Cash Hour (14:50-15:10 Macro, 15:50 MOC Cutoff)",
+          "16:00-17:00 Post-Cash (Equities Closed, 17:00 Globex Break)",
+          "Note to carry frozen morning levels forward: 15:45-16:00 is an ICT study window; NYSE/Nasdaq MOC cutoff is 15:50 ET."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating New York session windows as automatic reversal signals",
+          "Treating session windows as automatic entry signals instead of observation boundaries"
         ],
-        "verifiedAt": "2026-12-25T08:46:27.714Z"
+        "verifiedAt": "2026-12-30T12:43:43.563Z",
+        "source": "gemini"
       }
     },
     {
@@ -135,21 +135,19 @@
       "domHash": "e7d0909b2af7e46f",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Left: a 10:12 high at 104 becomes an objective only after right-side confirmation and 100 holding. Right: breaking 100 invalidates the lunch-retracement story. on \"New York Open, Lunch and Afternoon Models\". Left: a 10:12 high at 104 becomes an objective only after right-side confirmation and 100 holding. Right: breaking 100 invalidates the lunch-retracement story.",
+        "summary": "The diagram compares post-10:00 swing confirmation versus fresh low continuation using price levels 110, 100, and 104. Case A shows that the 104 target becomes an objective only after right-side confirmation and when the 100 low holds. Case B shows that price breaking the 100 level invalidates the lunch-retracement story and indicates trend continuation.",
         "keyElements": [
-          "Case A: 100 Holds → 104 Retracement Study",
-          "110",
-          "104 Target (10:12 High)",
-          "100 Low Holds",
-          "Right-side confirms 104",
-          "104 is NOT usable at 10:12; wait for confirmation + response",
-          "Case B: Price Breaks 100 → Trend Continues",
-          "104"
+          "Post-10:00 Swing Confirmation vs. Fresh Low Continuation (110 -> 100 -> 104)",
+          "Case A: 100 Holds -> 104 Retracement Study where 104 is not usable at 10:12 without waiting for confirmation and response",
+          "Case B: Price Breaks 100 -> Trend Continues where clock alone cannot override a fresh low below 100",
+          "Caption explaining that a 10:12 high at 104 becomes an objective only after right-side confirmation and 100 holding, and breaking 100 invalidates the lunch-retracement story"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating the 104 high as usable immediately at 10:12 without waiting for right-side confirmation and level holding",
+          "Assuming the lunch-retracement story remains valid even after price breaks below the 100 level"
         ],
-        "verifiedAt": "2026-12-25T08:48:02.966Z"
+        "verifiedAt": "2026-12-30T12:44:11.549Z",
+        "source": "gemini"
       }
     },
     {
@@ -161,15 +159,20 @@
       "domHash": "cda7edfb778de0f5",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Blue: Completed morning expansion. Amber: 116–119 midday balance slab. Emerald/Crimson: 13:30 afternoon close-and-hold vs. failed wick fakeout and 15:50 MOC sweep. on \"New York Open, Lunch and Afternoon Models\". Blue: Completed morning expansion. Amber: 116–119 midday balance slab. Emerald/Crimson: 13:30 afternoon close-and-hold vs. failed wick fakeout and 15:50 MOC sweep. Includes interactive step/playback controls.",
+        "summary": "The images show the 3D Motion Study 02 illustrating the NY Morning-to-Afternoon Session Handoff Stage, detailing different session models like Lunch Breakout Continuation, 120 Wick Fakeout Reversal, and 15:50 MOC Volatility Sweep.",
         "keyElements": [
-          "CANVAS element (figure[data-ny-figure=\"scene\"])"
+          "Blue: Completed morning expansion",
+          "Amber: 116–119 midday balance slab",
+          "Emerald/Crimson: 13:30 afternoon close-and-hold vs. failed wick fakeout and 15:50 MOC sweep",
+          "Interactive buttons for Lunch Breakout Continuation, 120 Wick Fakeout Reversal, and 15:50 MOC Volatility Sweep"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Confusing morning expansion with midday balance slabs",
+          "Misinterpreting the 13:30 afternoon close-and-hold as a failed wick fakeout",
+          "Ignoring the MOC volatility sweep timing at 15:50"
         ],
-        "verifiedAt": "2026-12-25T08:49:38.867Z"
+        "verifiedAt": "2026-12-30T12:44:20.641Z",
+        "source": "gemini"
       }
     },
     {
@@ -181,14 +184,20 @@
       "domHash": "0afe557e7ce82d5b",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Walk through all four handoff stages sequentially without jumping ahead to afternoon fills before morning references are frozen. on \"New York Open, Lunch and Afternoon Models\". Walk through all four handoff stages sequentially without jumping ahead to afternoon fills before morning references are frozen.",
+        "summary": "The image shows an Interactive 4-Stage AM-to-PM Session Simulator interface with Stage 1 selected, detailing the first handoff stage for freezing the morning range and objective between 09:30 and 12:00 ET.",
         "keyElements": [
-          "SVG element (figure[data-ny-figure=\"sequence\"])"
+          "Stage 1: 09:30-12:00 ET - Freeze Morning Range & Objective",
+          "Stage 2: 11:50-13:30 ET - Map Lunch 116-119 & Macro",
+          "Stage 3: 13:30-14:00 ET - Evaluate 1330-14:00 Break & Hold",
+          "Stage 4: 14:50-16:00 ET - Apply 15:50 MOC & Expiry Rule",
+          "Context Frozen box detailing the instruction to lock the 09:30-10:30 first-hour range, full 09:30-12:00 extremes, and pre-open daily objective status."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Jumping ahead to afternoon fills before morning references are frozen",
+          "Failing to walk through all four handoff stages sequentially"
         ],
-        "verifiedAt": "2026-12-25T08:51:14.326Z"
+        "verifiedAt": "2026-12-30T12:44:23.665Z",
+        "source": "gemini"
       }
     },
     {
@@ -200,21 +209,19 @@
       "domHash": "5053281a52dd4e64",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Write the required close and retest rules before afternoon candles print: balance inside 116–119 never tells you which edge breaks first. on \"New York Open, Lunch and Afternoon Models\". Write the required close and retest rules before afternoon candles print: balance inside 116–119 never tells you which edge breaks first.",
+        "summary": "The diagram illustrates three afternoon paths around the 116-119 lunch box: Path A (Close 120 + Hold 119), Path B (Wick 120 / Break 116), and Path C (Balance Until Expiry). It highlights that balancing inside 116-119 never indicates which edge breaks first.",
         "keyElements": [
-          "Path A: Close 120 + Hold 119",
-          "119 High",
-          "116 Low",
-          "Continuation if 119 fills;",
-          "120→124 direct = No Fill",
-          "Path B: Wick 120 / Break 116",
-          "Wicks 120, closes 118,",
-          "then breaks 116 downward"
+          "Three Afternoon Paths Around the 116-119 Lunch Box",
+          "Path A: Close 120 + Hold 119 with continuation if 119 fills",
+          "Path B: Wick 120 / Break 116 with wicks 120, closes 118, then breaks 116 downward",
+          "Path C: Balance Until Expiry with no confirmed breakout and time expiry closing study flat"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming balance inside 116-119 tells you which edge breaks first",
+          "Trading without writing the required close and retest rules before afternoon candles print"
         ],
-        "verifiedAt": "2026-12-25T08:52:49.655Z"
+        "verifiedAt": "2026-12-30T12:44:27.027Z",
+        "source": "gemini"
       }
     },
     {
@@ -226,14 +233,23 @@
       "domHash": "7b354583b50ad91c",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Complete all six pre-afternoon gates before logging a lunch or afternoon replay observation. on \"New York Open, Lunch and Afternoon Models\". Complete all six pre-afternoon gates before logging a lunch or afternoon replay observation.",
+        "summary": "The figure illustrates a checklist for the Three Afternoon Failure Branches and a 6-Gate Pre-PM Checklist used before logging a lunch or afternoon replay observation.",
         "keyElements": [
-          "SVG element (figure[data-ny-figure=\"checklist\"])"
+          "Three Afternoon Failure Branches: Hindsight Anchor Shift, Imaginary Fill on Direct Run, and Silent Overnight Conversion",
+          "Gate 1: Froze the 09:30-10:30 first-hour range and 09:30-12:00 morning range with exact timestamps",
+          "Gate 2: Checked whether the pre-open daily objective was already reached during the morning",
+          "Gate 3: Confirmed any post-10:00 prominent swing with completed right-side candles",
+          "Gate 4: Defined close and retest rules around lunch boundaries before revealing afternoon bars",
+          "Gate 5: Verified exchange holiday, early-close, and 15:50 ET MOC/LOC rules for the actual product",
+          "Gate 6: Recorded a strict intraday expiry time and refused to convert an unresolved close into an overnight hold"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Replacing the first confirmed post-10:00 swing with a deeper midday extreme after seeing the afternoon bounce",
+          "Logging a win at 119 or 118 when price moved straight from 120 to 124 without returning to your planned entry",
+          "Extending a 15:55 intraday idea past cash close into an overnight hold instead of respecting the predeclared expiry"
         ],
-        "verifiedAt": "2026-12-25T08:54:25.378Z"
+        "verifiedAt": "2026-12-30T12:44:38.901Z",
+        "source": "gemini"
       }
     },
     {
@@ -245,20 +261,17 @@
       "domHash": "15e46b6f87d2a362",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Identical three-candle geometry answers two different afternoon questions depending on whether the morning already reached 120. on \"New York Open, Lunch and Afternoon Models\". Identical three-candle geometry answers two different afternoon questions depending on whether the morning already reached 120.",
+        "summary": "The image compares identical 117-118 FVG geometry under two different morning contexts: one where the 120 objective is already reached, and one where the 120 objective is still open.",
         "keyElements": [
-          "Morning 100 → 120: Objective Already Reached",
-          "120 Daily Objective Tagged",
-          "117–118 FVG",
-          "Destination already met; guard against treating 117–118 as fresh continuation",
-          "Morning 100 → 108: 120 Objective Still Open",
-          "120 Target Open (+12 pts)",
-          "Same 3-candle gap geometry; destination remains open above afternoon price"
+          "Identical 117-118 FVG Geometry Under Two Morning Contexts",
+          "Morning 100 to 120: Objective Already Reached with 120 Daily Objective Tagged",
+          "Morning 100 to 108: 120 Objective Still Open with 120 Target Open (+12 pts)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating 117-118 as a fresh continuation when the destination has already been met"
         ],
-        "verifiedAt": "2026-12-25T08:56:00.164Z"
+        "verifiedAt": "2026-12-30T12:44:48.252Z",
+        "source": "gemini"
       }
     },
     {
@@ -270,14 +283,23 @@
       "domHash": "723213e55690ac4e",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Illustrative synthetic numbers: verify remaining morning target distance and remaining cash-session minutes before classifying an afternoon setup. on \"New York Open, Lunch and Afternoon Models\". Illustrative synthetic numbers: verify remaining morning target distance and remaining cash-session minutes before classifying an afternoon setup.",
+        "summary": "The image shows an AM-to-PM Carryover, Lunch Breakout & Cash-Expiry Calculator tool displaying synthetic trading metrics, such as Morning Low, Pre-Open Objective, Lunch Low/High, NY Clock, Morning Objective Progress, Active NY Sub-Window, Lunch Midpoint/Width, and Time Left Before 16:00 Cash Close.",
         "keyElements": [
-          "SVG element (figure[data-ny-figure=\"calculator\"])"
+          "AM-to-PM Carryover, Lunch Breakout & Cash-Expiry Calculator interface",
+          "Input fields including Morning Low (100), Pre-Open Objective (120), AM Level Reached (108), and Lunch Low / High (116 / 119)",
+          "NY Clock set to 13:45 ET with PM Test Close Price at 120",
+          "Morning Objective Progress showing 40% (12 pts left)",
+          "Active NY Sub-Window indicating Afternoon Opening Range (13:30-14:00 ET)",
+          "Time Left Before 16:00 Cash Close showing 135 min",
+          "Above-Lunch Close (Continuation Observation) and Expiry & Horizon Check description boxes"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to verify remaining morning target distance before classifying an afternoon setup",
+          "Ignoring the remaining cash-session minutes prior to trade execution",
+          "Misinterpreting the active NY sub-window timing and lunch midpoint boundaries"
         ],
-        "verifiedAt": "2026-12-25T08:57:35.872Z"
+        "verifiedAt": "2026-12-30T12:44:54.793Z",
+        "source": "gemini"
       }
     }
   ]

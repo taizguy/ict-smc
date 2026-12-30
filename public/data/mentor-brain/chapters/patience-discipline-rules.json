@@ -86,21 +86,19 @@
       "domHash": "90f7942597f6ce4f",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Written checklists force impulsive live decisions through calm pre-market rules. on \"Patience, Discipline and Written Rules\". Written checklists force impulsive live decisions through calm pre-market rules.",
+        "summary": "The figure illustrates the contrast between Cold-State Rules and Hot-State Impulses, emphasizing how written checklists force impulsive live decisions through calm pre-market rules.",
         "keyElements": [
-          "Cold-State Design (Pre-Market)",
-          "1. Written Scope & Window",
-          "2. Binary Pre-Trade Gate",
-          "3. Fixed 1R & Daily Lock",
-          "Hot-State Traps (Live Ticks)",
+          "Cold-State Design (Pre-Market) box featuring Written Scope & Window, Binary Pre-Trade Gate, and Fixed 1R & Daily Lock",
+          "Hot-State Traps (Live Ticks) box featuring Boredom Overtrading, Rule Bending & Chasing, and Unplanned Size Creep",
+          "Caption text stating that written checklists force impulsive live decisions through calm pre-market rules"
+        ],
+        "commonMistakes": [
           "Boredom Overtrading",
           "Rule Bending & Chasing",
           "Unplanned Size Creep"
         ],
-        "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
-        ],
-        "verifiedAt": "2026-12-25T19:33:14.106Z"
+        "verifiedAt": "2026-12-30T12:54:15.707Z",
+        "source": "gemini"
       }
     },
     {
@@ -112,19 +110,22 @@
       "domHash": "9dbe9bb41aacd33e",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Binary criteria remove mid-candle rationalization. on \"Patience, Discipline and Written Rules\". Binary criteria remove mid-candle rationalization.",
+        "summary": "The figure illustrates a comparison titled 'Vague Intuition vs. Auditable Binary Rule Rewrites', contrasting subjective trading ideas with clear, binary criteria that remove mid-candle rationalization.",
         "keyElements": [
-          "Vague: \"Trade bullish momentum\"",
-          "Binary: \"M5 close above swing + FVG\"",
-          "Vague: \"Buy near support\"",
-          "Binary: \"Prior day low sweep + reclaim\"",
-          "Vague: \"Stop when frustrated\"",
-          "Binary: \"Lock terminal at -2R daily\""
+          "Vague Intuition: 'Trade bullish momentum'",
+          "Binary: 'M5 close above swing + FVG'",
+          "Vague Intuition: 'Buy near support'",
+          "Binary: 'Prior day low sweep + reclaim'",
+          "Vague Intuition: 'Stop when frustrated'",
+          "Binary: 'Lock terminal at -2R daily'"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Using vague intuition rules like trading bullish momentum or buying near support",
+          "Relying on subjective feelings such as stopping when frustrated",
+          "Engaging in mid-candle rationalization due to lack of binary criteria"
         ],
-        "verifiedAt": "2026-12-25T19:34:49.980Z"
+        "verifiedAt": "2026-12-30T12:54:27.347Z",
+        "source": "gemini"
       }
     },
     {
@@ -136,21 +137,21 @@
       "domHash": "97327e2a7333b441",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Replacing continuous screen watching with alerts and daily caps turns patience into an effortless system. on \"Patience, Discipline and Written Rules\". Replacing continuous screen watching with alerts and daily caps turns patience into an effortless system.",
+        "summary": "The diagram displays an Active Patience Architecture model consisting of four components: Price Alerts, Session Window, Daily Trade Cap, and Loss Lockout, designed to replace continuous screen watching with structured rules.",
         "keyElements": [
-          "Price Alerts",
-          "Notify at POI only",
-          "Session Window",
-          "2–3 hr focus block",
-          "Daily Trade Cap",
-          "Max 1–2 tickets/day",
-          "Loss Lockout",
-          "Halt at -2R limit"
+          "Price Alerts (Notify at POI only)",
+          "Session Window (2-3 hr focus block)",
+          "Daily Trade Cap (Max 1-2 tickets/day)",
+          "Loss Lockout (Halt at -2R limit)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Continuous screen watching instead of using alerts",
+          "Trading outside of the designated session window",
+          "Exceeding the maximum daily trade cap",
+          "Failing to halt trading upon reaching the loss lockout limit"
         ],
-        "verifiedAt": "2026-12-25T19:36:25.970Z"
+        "verifiedAt": "2026-12-30T12:54:34.050Z",
+        "source": "gemini"
       }
     },
     {
@@ -161,14 +162,21 @@
       "domHash": "0f0d1d2e1fe5d5f7",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-pd-figure-sequence on \"Patience, Discipline and Written Rules\".",
+        "summary": "The diagram displays a Four-Step Binary Pre-Trade Gate focusing on patience, discipline, and written rules, with the first step highlighted.",
         "keyElements": [
-          "SVG element (figure[data-pd-figure=\"sequence\"])"
+          "1. Window & News Check",
+          "2. Context & POI Check",
+          "3. Exact Trigger Closed",
+          "4. 1R Bracket & Cap Check",
+          "Confirm the designated session window is active and no red-folder release falls inside your entry buffer."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Skipping the window and news check step",
+          "Failing to confirm the designated session window is active",
+          "Ignoring red-folder news releases in the entry buffer"
         ],
-        "verifiedAt": "2026-12-25T19:38:00.792Z"
+        "verifiedAt": "2026-12-30T12:54:36.298Z",
+        "source": "gemini"
       }
     },
     {
@@ -180,21 +188,20 @@
       "domHash": "31ad292ca37982dc",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Grading rule adherence independently from profit stops lucky C-grade wins from corrupting your habits. on \"Patience, Discipline and Written Rules\". Grading rule adherence independently from profit stops lucky C-grade wins from corrupting your habits.",
+        "summary": "The Post-Trade A/B/C Adherence Grading Matrix outlines three levels of trade execution based on rule adherence: A-Grade Execution with a 100 percent checklist pass counted in the edge sample, B-Grade Minor Drift involving a valid setup with an early trim, and C-Grade Rule Breach representing an unplanned trade with no gate where wins are excluded.",
         "keyElements": [
-          "A-Grade Execution",
-          "100% checklist pass",
-          "Count in edge sample",
-          "B-Grade Minor Drift",
-          "Valid setup + early trim",
-          "Log trigger & refine",
-          "C-Grade Rule Breach",
-          "Unplanned / no gate"
+          "Post-Trade A/B/C Adherence Grading Matrix",
+          "A-Grade Execution: 100 percent checklist pass and count in edge sample",
+          "B-Grade Minor Drift: Valid setup and early trim, log trigger and refine",
+          "C-Grade Rule Breach: Unplanned or no gate, tagged red with wins excluded"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Allowing lucky C-grade wins to corrupt trading habits by failing to grade rule adherence independently from profit",
+          "Failing to exclude wins from C-grade rule breaches",
+          "Not logging triggers and refining B-grade minor drifts"
         ],
-        "verifiedAt": "2026-12-25T19:39:35.138Z"
+        "verifiedAt": "2026-12-30T12:54:42.252Z",
+        "source": "gemini"
       }
     },
     {
@@ -206,17 +213,21 @@
       "domHash": "3bd550ebb6c7db7f",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic process simulation: structured patience reserves capital and mental energy exclusively for fully qualified setups. on \"Patience, Discipline and Written Rules\". Synthetic process simulation: structured patience reserves capital and mental energy exclusively for fully qualified setups. Includes interactive step/playback controls.",
+        "summary": "The screenshots display a motion study comparing patient window execution versus boredom overtrading, demonstrating how structured patience reserves capital and mental energy exclusively for fully qualified setups across progressive trading stages.",
         "keyElements": [
-          "0.0R",
-          "4. Target & Daily Done (+2.2R)",
-          "100% A-Grade"
+          "Motion Study: Patient Window Execution vs. Boredom Overtrading",
+          "Interactive controls including Play, Step, Switch Mode, Pause, and Reset",
+          "Categorized tabs: Patient Window Wait, Boredom Overtrading, and A-Grade Pass on Missing Gate",
+          "Progressive stages showing pre-market alerts, binary triggers, and target fills up to +2.2R with 100% rule adherence",
+          "Synthetic process simulation text detailing rule-based patience and capital preservation"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Engaging in boredom overtrading without waiting for qualified setups",
+          "Placing orders during the slow pre-open range instead of waiting for alerts",
+          "Failing to adhere strictly to rules and missing A-grade pass gates"
         ],
-        "verifiedAt": "2026-12-25T19:41:10.800Z"
+        "verifiedAt": "2026-12-30T12:54:49.938Z",
+        "source": "gemini"
       }
     },
     {
@@ -227,14 +238,24 @@
       "domHash": "8e54bfdc0e517d78",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-pd-figure-calculator on \"Patience, Discipline and Written Rules\".",
+        "summary": "The image shows an interactive Live Rule Adherence & Impulse-Leak Calculator used to evaluate trading discipline based on trade grades, adherence rates, and gross versus net R returns.",
         "keyElements": [
-          "SVG element (figure[data-pd-figure=\"calculator\"])"
+          "A-Grade Compliant Trades input field set to 16",
+          "B-Grade Minor-Drift Trades input field set to 3",
+          "C-Grade Impulse Trades input field set to 4",
+          "A-Grade Base Expectancy (R) input field set to 0.35",
+          "Rule Adherence Rate calculated as 69.57% (16/23)",
+          "A/B-Grade Gross R calculated as +6.02R",
+          "C-Grade Leak & Net R calculated as -3.00R / +3.02R",
+          "Discipline Audit message stating Moderate Drift (65%-84% A-Grade) with advice to eliminate C-grade boredom or impulse trades"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Taking C-grade impulse or boredom trades instead of waiting for compliant setups",
+          "Failing to track rule adherence rates and trade grades accurately",
+          "Adjusting technical indicators before eliminating impulse trades and enforcing a hard daily trade cap"
         ],
-        "verifiedAt": "2026-12-25T19:42:45.987Z"
+        "verifiedAt": "2026-12-30T12:54:54.600Z",
+        "source": "gemini"
       }
     },
     {
@@ -245,14 +266,25 @@
       "domHash": "a7a3cb0f6613fb6d",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-pd-figure-checklist on \"Patience, Discipline and Written Rules\".",
+        "summary": "The image outlines three discipline traps and six binary pre-order checklist gates designed to help traders maintain patience, discipline, and adherence to written rules.",
         "keyElements": [
-          "SVG element (figure[data-pd-figure=\"checklist\"])"
+          "Screen Staring Fatigue",
+          "Fuzzy Rule Language",
+          "Celebrating C-Grade Wins",
+          "Active session window currently open inside written trading hours.",
+          "No scheduled high-impact news release inside entry buffer.",
+          "Higher-timeframe context and key Point of Interest pre-marked.",
+          "Binary entry trigger candle closed cleanly without guessing.",
+          "Position size calculated from stop distance and rounded DOWN <= 1%.",
+          "Daily trade count and -2R session loss cap remain unbroken."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Watching every low-timeframe tick which creates false urgency and turns quiet ranges into forced trades",
+          "Using vague words like strong or nice zone to justify almost any candle",
+          "Treating a lucky rule break as skill which reinforces indiscipline"
         ],
-        "verifiedAt": "2026-12-25T19:44:21.804Z"
+        "verifiedAt": "2026-12-30T12:54:57.440Z",
+        "source": "gemini"
       }
     }
   ]

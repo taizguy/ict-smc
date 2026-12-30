@@ -100,21 +100,19 @@
       "domHash": "e39a68b0a8496d39",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Mastering foundations before chasing entry models eliminates random chart hopping. on \"Beginner Study Plan: A Trading Roadmap\". Mastering foundations before chasing entry models eliminates random chart hopping.",
+        "summary": "The image illustrates a Four-Stage Beginner Study Progression roadmap for trading, emphasizing that mastering foundations before chasing entry models eliminates random chart hopping.",
         "keyElements": [
-          "1. OHLC & Plumbing",
-          "Candles, Feeds & Sessions",
-          "2. Structure & Pools",
-          "Swings, BOS & Liquidity",
-          "3. Risk & Plan",
-          "1% Cap & Written Rules",
-          "4. One-Model Replay",
-          "5-Field Logs & Audit"
+          "Stage 1: OHLC & Plumbing covering Candles, Feeds & Sessions",
+          "Stage 2: Structure & Pools covering Swings, BOS & Liquidity",
+          "Stage 3: Risk & Plan covering 1% Cap & Written Rules",
+          "Stage 4: One-Model Replay covering 5-Field Logs & Audit"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Chasing entry models before mastering foundations",
+          "Random chart hopping"
         ],
-        "verifiedAt": "2026-12-25T20:37:12.487Z"
+        "verifiedAt": "2026-12-30T12:16:45.918Z",
+        "source": "gemini"
       }
     },
     {
@@ -126,17 +124,19 @@
       "domHash": "32d8d8156674e9f0",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Save the chart at 09:35 when only the 99 sweep and 103 reclaim are observed—never pre-label 120 as a completed reversal. on \"Beginner Study Plan: A Trading Roadmap\". Save the chart at 09:35 when only the 99 sweep and 103 reclaim are observed—never pre-label 120 as a completed reversal.",
+        "summary": "The chart illustrates a Worked 100 / 120 Observation Split at 09:35 America/New_York, showing the price path through Open 108, a 99 sweep, and a 103 reclaim, with a conditional target at 120 remaining in the future.",
         "keyElements": [
-          "Conditional Target = 120",
-          "Yesterday Low = 100",
+          "Worked 100 / 120 Observation Split (09:35 America/New_York)",
           "Open 108 -> 99 -> 103 (Observed)",
+          "Yesterday Low = 100",
+          "Conditional Target = 120",
           "120 remains in future at 09:35"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Pre-labeling 120 as a completed reversal when only the 99 sweep and 103 reclaim are observed at 09:35"
         ],
-        "verifiedAt": "2026-12-25T20:38:48.337Z"
+        "verifiedAt": "2026-12-30T12:16:50.124Z",
+        "source": "gemini"
       }
     },
     {
@@ -148,21 +148,17 @@
       "domHash": "ee1e482142c54dd6",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Keeping three distinct chart jobs prevents burying decision bars under conflicting historical rectangles. on \"Beginner Study Plan: A Trading Roadmap\". Keeping three distinct chart jobs prevents burying decision bars under conflicting historical rectangles.",
+        "summary": "The diagram illustrates the Three-Chart Clean Workspace Architecture, dividing chart roles into three distinct jobs: Context Chart, Session Chart, and Replay Chart.",
         "keyElements": [
-          "Context Chart",
-          "Dated Daily & Weekly",
-          "Keep level origin labels",
-          "Session Chart",
-          "NY Window Interval",
-          "Macro timing focus only",
-          "Replay Chart",
-          "Clean Execution View"
+          "Context Chart (Dated Daily & Weekly, Keep level origin labels)",
+          "Session Chart (NY Window Interval, Macro timing focus only)",
+          "Replay Chart (Clean Execution View, Only relevant triggers)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Burying decision bars under conflicting historical rectangles"
         ],
-        "verifiedAt": "2026-12-25T20:40:23.272Z"
+        "verifiedAt": "2026-12-30T12:17:01.974Z",
+        "source": "gemini"
       }
     },
     {
@@ -174,19 +170,19 @@
       "domHash": "6f94a7c5926f8e16",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Consistent five-field logging converts messy chart browsing into structured, auditable beginner practice. on \"Beginner Study Plan: A Trading Roadmap\". Consistent five-field logging converts messy chart browsing into structured, auditable beginner practice.",
+        "summary": "The image shows a diagram titled 'Five-Field Daily Observation Log & Three Audit Questions' detailing a 5-Field Daily Observation Record and 3 End-of-Session Audit Questions to convert messy chart browsing into structured, auditable beginner practice.",
         "keyElements": [
-          "5-Field Daily Observation Record",
-          "1. Date & Symbol | 2. Known Ref (100) | 3. Observed (99->103)",
-          "4. Moment Thesis + Pre-Img | 5. Later Result (Pending)",
-          "3 End-of-Session Audit Questions",
-          "1. Any future info used? 2. Was reference altered?",
-          "3. Could another learner reproduce my note?"
+          "5-Field Daily Observation Record with fields: 1. Date & Symbol, 2. Known Ref (100), 3. Observed (99->103), 4. Moment Thesis + Pre-Img, 5. Later Result (Pending)",
+          "3 End-of-Session Audit Questions containing: 1. Any future info used?, 2. Was reference altered?, 3. Could another learner reproduce my note?",
+          "Caption explaining that consistent five-field logging converts messy chart browsing into structured, auditable beginner practice"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Using future information",
+          "Altering the reference",
+          "Creating notes that other learners cannot reproduce"
         ],
-        "verifiedAt": "2026-12-25T20:41:59.445Z"
+        "verifiedAt": "2026-12-30T12:17:07.571Z",
+        "source": "gemini"
       }
     },
     {
@@ -198,18 +194,21 @@
       "domHash": "c994d6fec56f0288",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic beginner study simulation: preserving real-time uncertainty and no-trade days builds genuine pattern recognition. on \"Beginner Study Plan: A Trading Roadmap\". Synthetic beginner study simulation: preserving real-time uncertainty and no-trade days builds genuine pattern recognition. Includes interactive step/playback controls.",
+        "summary": "A three-stage synthetic beginner study simulation demonstrating clean observation, price sweep and reclaim, and a conditional path toward a target of 120 without breaking 99.",
         "keyElements": [
-          "120 High",
-          "100 Low",
-          "1. Pre-Session Refs (100 & 120)",
-          "Open 108"
+          "Motion Study: 09:35 Observation vs. Look-Ahead Bias & Chop Session",
+          "Stage 1: Before 09:30 open, mark known yesterday low (100) and high (120)",
+          "Stage 2: 09:35 Sweep 99 & Reclaim 103",
+          "Stage 3: Conditional Path Toward 120 reaching the target",
+          "Synthetic beginner study simulation caption preserving real-time uncertainty"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Falling for look-ahead bias and chop sessions",
+          "Failing to mark pre-session references like 100 Low and 120 High",
+          "Not saving screenshots and stating expectations before seeing subsequent price action"
         ],
-        "verifiedAt": "2026-12-25T20:43:36.056Z"
+        "verifiedAt": "2026-12-30T12:17:11.932Z",
+        "source": "gemini"
       }
     },
     {
@@ -220,14 +219,24 @@
       "domHash": "a7b053684c5adb69",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-bsp-figure-calculator on \"Beginner Study Plan: A Trading Roadmap\".",
+        "summary": "The image shows an interactive Live Beginner Study Milestone & Replay Pace Planner containing input fields for weekly study hours, clean replay sessions logged, look-ahead or ref-edit leaks, and rule adherence rate, along with calculated outputs for weekly 90-minute replay blocks, current roadmap stage, milestone audit status, and study guidance.",
         "keyElements": [
-          "SVG element (figure[data-bsp-figure=\"calculator\"])"
+          "Weekly Study Hours set to 6",
+          "Clean Replay Sessions Logged set to 25",
+          "Look-Ahead / Ref-Edit Leaks set to 0",
+          "Rule Adherence Rate (%) set to 85",
+          "Weekly 90m Replay Blocks showing 4 / wk (~7.5 wks)",
+          "Current Roadmap Stage showing Phase 3: Daily Observation Log & Single-Window Replay",
+          "Milestone Audit Status showing In Progress - Continue Logging Observation & Replay Cases",
+          "Study Guidance instructing to keep logging five-field daily observations until completing at least 30 clean replay sessions"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to account for look-ahead or ref-edit leaks in the study planner",
+          "Stopping replay sessions before reaching the required 30 clean sessions",
+          "Neglecting to log no-trade chop days as part of the daily observations"
         ],
-        "verifiedAt": "2026-12-25T20:45:10.754Z"
+        "verifiedAt": "2026-12-30T12:17:22.117Z",
+        "source": "gemini"
       }
     },
     {
@@ -238,14 +247,21 @@
       "domHash": "c2279a28aed2aaa9",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-bsp-figure-sequence on \"Beginner Study Plan: A Trading Roadmap\".",
+        "summary": "The image shows a beginner study plan outlining a four-step daily replay practice routine, with the first step currently selected to set the clock and check news.",
         "keyElements": [
-          "SVG element (figure[data-bsp-figure=\"sequence\"])"
+          "Four-Step Daily Replay Practice Routine title",
+          "Step 1: Set Clock & News",
+          "Step 2: Mark Known Refs Only",
+          "Step 3: Freeze, Log & Continue",
+          "Step 4: Audit Three Questions",
+          "Description text for Step 1 explaining to set chart timezone to America/New_York and verify scheduled releases"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to set the correct chart timezone",
+          "Ignoring scheduled news releases before opening the trading session"
         ],
-        "verifiedAt": "2026-12-25T20:46:47.048Z"
+        "verifiedAt": "2026-12-30T12:17:26.709Z",
+        "source": "gemini"
       }
     },
     {
@@ -256,15 +272,22 @@
       "domHash": "d12bbf27c518834a",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Visual data-bsp-figure-checklist on \"Beginner Study Plan: A Trading Roadmap\". Includes interactive step/playback controls.",
+        "summary": "The image outlines three beginner roadmap traps and six practice session gates for a trading roadmap study plan.",
         "keyElements": [
-          "INTERACTIVE element (figure[data-bsp-figure=\"checklist\"])"
+          "Chart clock set to America/New_York with DST shifts checked",
+          "Context, Session, and Replay charts separated with origin labels intact",
+          "Only prior printed highs, lows, and arrays marked before advancing replay",
+          "Five-field observation note and pre-reveal screenshot saved at first event",
+          "Observation-only and rejected days logged alongside simulated trades",
+          "End-of-session three-question reproducibility audit answered clearly"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Skipping Foundations: Jumping into named entry models before reading OHLC bars, swings, and liquidity produces confusion",
+          "Fixed-Day Readiness Myth: Assuming 30 or 90 days of study automatically qualifies an account for live leverage ignores skill variance",
+          "Hiding No-Trade Days: Skipping quiet sessions in your replay log trains impatience and hides real setup frequency"
         ],
-        "verifiedAt": "2026-12-25T20:48:23.396Z"
+        "verifiedAt": "2026-12-30T12:17:30.498Z",
+        "source": "gemini"
       }
     }
   ]

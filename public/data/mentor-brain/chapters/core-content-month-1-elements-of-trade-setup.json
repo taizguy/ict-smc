@@ -128,21 +128,21 @@
       "domHash": "668cd9438b53137b",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Each market condition carries its own structural role and its own specific mistake—knowing when to wait is part of execution edge. on \"Market Conditions: When Not to Trade\". Each market condition carries its own structural role and its own specific mistake—knowing when to wait is part of execution edge.",
+        "summary": "The diagram illustrates The 4 Market Conditions & Stand-Aside Decision Funnel, detailing the structural roles and specific execution advice for consolidation, expansion, retracement, and reversal.",
         "keyElements": [
-          "1. Consolidation",
-          "Range-Bound Overlap",
-          "Skip mid-range chop",
-          "2. Expansion",
-          "Directional Departure",
-          "Never chase mid-leg",
-          "3. Retracement",
-          "Orderly Counter-Pull"
+          "1. Consolidation: Range-Bound Overlap",
+          "2. Expansion: Directional Departure",
+          "3. Retracement: Orderly Counter-Pull",
+          "4. Reversal: Sweep + Confirmed MSS"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Skip mid-range chop",
+          "Never chase mid-leg",
+          "Study FVG / OB zone",
+          "Skip blind knife catches"
         ],
-        "verifiedAt": "2026-12-25T19:07:41.333Z"
+        "verifiedAt": "2026-12-30T12:20:27.401Z",
+        "source": "gemini"
       }
     },
     {
@@ -154,18 +154,19 @@
       "domHash": "91794a967e8832ba",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Market-condition categories depend on your chosen timeframe and bounds—always specify scale before calling a move a trend or chop. on \"Market Conditions: When Not to Trade\". Market-condition categories depend on your chosen timeframe and bounds—always specify scale before calling a move a trend or chop.",
+        "summary": "The diagram illustrates scale relativity by comparing daily consolidation on a higher timeframe with intraday expansion on a lower timeframe, emphasizing that market-condition categories depend on the chosen timeframe and bounds.",
         "keyElements": [
-          "Higher Timeframe (Daily Bounds)",
-          "Consolidation inside prior week range",
-          "Define HTF boundaries before judging trend",
-          "Lower Timeframe (M15 Inside Range)",
-          "Same path shows expansion & retracement"
+          "Higher Timeframe (Daily Bounds) showing consolidation inside the prior week range",
+          "Lower Timeframe (M15 Inside Range) showing expansion and retracement",
+          "Instruction to define higher timeframe boundaries before judging trend",
+          "Caption stating that market-condition categories depend on your chosen timeframe and bounds"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Calling a move a trend or chop without specifying scale",
+          "Failing to define higher timeframe boundaries before judging trend"
         ],
-        "verifiedAt": "2026-12-25T19:09:16.543Z"
+        "verifiedAt": "2026-12-30T12:20:38.735Z",
+        "source": "gemini"
       }
     },
     {
@@ -177,18 +178,22 @@
       "domHash": "83c0015df22d4942",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Equilibrium midpoint = (High + Low) / 2 measures relative price position inside a chosen range—not intrinsic economic value. on \"Market Conditions: When Not to Trade\". Equilibrium midpoint = (High + Low) / 2 measures relative price position inside a chosen range—not intrinsic economic value.",
+        "summary": "The diagram illustrates Dealing Range Equilibrium, showing the distinction between a Relative Premium Zone (>50%) and a Relative Discount Zone (<50%) based on a designated range high and range low, separated by an equilibrium midpoint.",
         "keyElements": [
+          "Dealing Range Equilibrium: Premium (>50%) vs. Discount (<50%) title",
           "Relative Premium Zone (>50%: 110 to 120)",
-          "Equilibrium = 110",
           "Relative Discount Zone (<50%: 100 to 110)",
+          "Equilibrium = 110",
           "Range High = 120",
-          "Range Low = 100"
+          "Range Low = 100",
+          "Equilibrium midpoint formula: (High + Low) / 2 measures relative price position inside a chosen range—not intrinsic economic value"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating the equilibrium midpoint as measuring intrinsic economic value instead of relative price position inside a chosen range",
+          "Confusing the Relative Premium Zone with the Relative Discount Zone"
         ],
-        "verifiedAt": "2026-12-25T19:10:51.754Z"
+        "verifiedAt": "2026-12-30T12:20:43.483Z",
+        "source": "gemini"
       }
     },
     {
@@ -200,21 +205,21 @@
       "domHash": "385f521f6fb8be07",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Refusing unreadable conditions preserves both financial capital and mental clarity for genuinely asymmetric sessions. on \"Market Conditions: When Not to Trade\". Refusing unreadable conditions preserves both financial capital and mental clarity for genuinely asymmetric sessions.",
+        "summary": "The image outlines six objective stand-aside filters designed to protect equity from market noise, focusing on market conditions when not to trade. It displays three specific categories: Overlapping Chop / 50%, Late Expansion / Knives, and News / Holiday / 2-Stop, emphasizing that refusing unreadable conditions preserves financial capital and mental clarity.",
         "keyElements": [
-          "Overlapping Chop / 50%",
-          "Long two-way wicks inside range",
-          "Wait for clear break outside bounds",
-          "Late Expansion / Knives",
-          "Chasing 80% moved candles",
-          "Wait for pullback or confirmed MSS",
-          "News / Holiday / 2-Stop",
-          "Pre-CPI freeze & double whipsaw"
+          "Six Objective Stand-Aside Filters: Protecting Equity From Noise",
+          "Overlapping Chop / 50% with long two-way wicks inside range and wait for clear break outside bounds",
+          "Late Expansion / Knives with chasing 80% moved candles and wait for pullback or confirmed MSS",
+          "News / Holiday / 2-Stop with pre-CPI freeze and double whipsaw and not trading is an active position",
+          "Refusing unreadable conditions preserves both financial capital and mental clarity for genuinely asymmetric sessions"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Trading during unreadable market conditions or overlapping chop",
+          "Chasing 80% moved candles during late expansion",
+          "Failing to treat not trading as an active position during news, holidays, or double whipsaws"
         ],
-        "verifiedAt": "2026-12-25T19:12:27.001Z"
+        "verifiedAt": "2026-12-30T12:20:45.971Z",
+        "source": "gemini"
       }
     },
     {
@@ -226,18 +231,21 @@
       "domHash": "1b18634a821537dc",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic market-condition drill: standing aside during mid-range chop or unconfirmed falling knives protects capital for clean retracements. on \"Market Conditions: When Not to Trade\". Synthetic market-condition drill: standing aside during mid-range chop or unconfirmed falling knives protects capital for clean retracements. Includes interactive step/playback controls.",
+        "summary": "The images show a motion study drill demonstrating valid expansion retracement versus chop and falling knives. It breaks down the process into three distinct stages: Consolidation Origin, Strong Expansion Leg, and Orderly Retracement Into Discount, guiding traders on when to wait, when not to chase, and when a setup becomes eligible.",
         "keyElements": [
-          "50% Equilibrium Midpoint",
-          "Consolidation",
-          "Wait for Break",
-          "1. Consolidation Origin"
+          "Consolidation Origin where price coils tightly inside a defined dealing range",
+          "Strong Expansion Leg showing impulsive displacement breaking upward",
+          "Orderly Retracement Into Discount where price pulls back below the 50% equilibrium midpoint",
+          "50% Equilibrium Midpoint line across the chart",
+          "Interactive controls including Play, Pause, Step, and Reset buttons"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Trading during mid-range chop instead of standing aside",
+          "Catching unconfirmed falling knives",
+          "Chasing mid-candle during impulsive displacement"
         ],
-        "verifiedAt": "2026-12-25T19:14:03.317Z"
+        "verifiedAt": "2026-12-30T12:20:52.424Z",
+        "source": "gemini"
       }
     },
     {
@@ -248,14 +256,26 @@
       "domHash": "d68ef0a2bd1e021d",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-mc-figure-calculator on \"Market Conditions: When Not to Trade\".",
+        "summary": "The image shows an interactive tool titled Live Dealing-Range Equilibrium & Stand-Aside Evaluator, displaying inputs for Dealing Range High, Dealing Range Low, Current Price, Observed Market State, and HTF & Structure Confirmed status, along with calculated outputs for Equilibrium Midpoint, Range Location, Zone Classification, and a final Condition Verdict indicating to stand aside.",
         "keyElements": [
-          "SVG element (figure[data-mc-figure=\"calculator\"])"
+          "Live Dealing-Range Equilibrium & Stand-Aside Evaluator title",
+          "Input field for Dealing Range High set to 1.092",
+          "Input field for Dealing Range Low set to 1.082",
+          "Input field for Current Price set to 1.087",
+          "Observed Market State selector set to Overlapping Consolidation",
+          "HTF & Structure Confirmed? dropdown set to No - Unconfirmed",
+          "Equilibrium Midpoint displayed as 1.0870",
+          "Range Location (%) calculated as 50.0%",
+          "Zone Classification shown as Near Equilibrium (~50% Midpoint)",
+          "Condition Verdict displaying STAND ASIDE - No-Trade Market Condition"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Trading during consolidation chop and overlapping wicks",
+          "Failing to wait for higher timeframe and structure confirmation",
+          "Entering trades when price is near equilibrium instead of waiting for a clear setup"
         ],
-        "verifiedAt": "2026-12-25T19:15:38.571Z"
+        "verifiedAt": "2026-12-30T12:20:55.154Z",
+        "source": "gemini"
       }
     },
     {
@@ -266,14 +286,21 @@
       "domHash": "fea12062feb90cd7",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-mc-figure-sequence on \"Market Conditions: When Not to Trade\".",
+        "summary": "The image displays a four-step workflow titled 'Four-Step Market Condition & Stand-Aside Filter' focusing on market conditions and when not to trade. Step 1 is currently highlighted and instructs the trader to classify whether the higher timeframe is in Consolidation, Expansion, Retracement, or Reversal.",
         "keyElements": [
-          "SVG element (figure[data-mc-figure=\"sequence\"])"
+          "Four-Step Market Condition & Stand-Aside Filter title",
+          "Step 1: Classify Current Condition (highlighted)",
+          "Step 2: Lock Dealing Range Bounds",
+          "Step 3: Screen All 6 No-Trade Filters",
+          "Step 4: Demand Sweep + Structural Shift",
+          "Description label for Step 1: Label whether your higher timeframe is in Consolidation, Expansion, Retracement, or Reversal"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to classify the current market condition on the higher timeframe before trading",
+          "Skipping steps in the four-step workflow"
         ],
-        "verifiedAt": "2026-12-25T19:17:14.001Z"
+        "verifiedAt": "2026-12-30T12:21:46.852Z",
+        "source": "gemini"
       }
     },
     {
@@ -284,14 +311,25 @@
       "domHash": "492a9367c25fb11a",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-mc-figure-checklist on \"Market Conditions: When Not to Trade\".",
+        "summary": "The image outlines Three Market-Condition Traps and Six Stand-Aside Gates to help traders identify when not to trade.",
         "keyElements": [
-          "SVG element (figure[data-mc-figure=\"checklist\"])"
+          "Trading Mid-Range Chop",
+          "Chasing Late Expansion",
+          "Redrawing Failed Ranges",
+          "Timeframe scale and dealing-range High/Low boundaries defined before session start",
+          "Current price verified away from messy overlapping consolidation chop",
+          "Not chasing an overextended expansion candle without waiting for retracement",
+          "No imminent high-impact CPI, NFP, or central-bank news freeze within the entry window",
+          "No two-whipsaw stop-out streak active on the same range during this session",
+          "Original dealing ranges and failed liquidity runs preserved intact in the review log"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Taking breakouts inside tight overlapping equilibrium",
+          "Buying after a huge candle already ran 80 percent of the daily range",
+          "Shifting dealing-range lines after a stop-out to hide market failure"
         ],
-        "verifiedAt": "2026-12-25T19:18:49.644Z"
+        "verifiedAt": "2026-12-30T12:21:51.158Z",
+        "source": "gemini"
       }
     }
   ]

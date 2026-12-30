@@ -126,21 +126,19 @@
       "domHash": "ecfbf550e9035476",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Place stops strictly where market structure proves the setup wrong, pad for spread/volatility, and adjust position size rather than shrinking stops arbitrarily. on \"Stop Placement and Trade Invalidation\". Place stops strictly where market structure proves the setup wrong, pad for spread/volatility, and adjust position size rather than shrinking stops arbitrarily.",
+        "summary": "The figure illustrates a four-step stop hierarchy for proper stop placement and trade invalidation, covering pool traps, structural anchors, spread pads, and position size adjustments.",
         "keyElements": [
-          "1. Spot Pool Trap",
-          "Avoid Flush Equal Lows",
-          "Where crowd stops cluster",
-          "2. Structural Anchor",
-          "Sweep Wick / OB Edge",
-          "Where thesis is disproven",
-          "3. Spread + ATR Pad",
-          "Ask/Bid Noise Buffer"
+          "1. Spot Pool Trap: Avoid flush equal lows where crowd stops cluster",
+          "2. Structural Anchor: Sweep wick / OB edge where thesis is disproven",
+          "3. Spread + ATR Pad: Ask/Bid noise buffer that prevents 1-tick spread tags",
+          "4. Adjust Size to 1R: Scale lots to distance and never widen stop mid-trade"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Shrinking stops arbitrarily",
+          "Widening stops mid-trade"
         ],
-        "verifiedAt": "2026-12-25T18:29:20.534Z"
+        "verifiedAt": "2026-12-30T13:06:04.263Z",
+        "source": "gemini"
       }
     },
     {
@@ -152,17 +150,18 @@
       "domHash": "bdc88c2990b583f6",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Waiting for the sweep and displacement before placing your stop beyond the sweep extreme aligns invalidation with objective structural failure. on \"Stop Placement and Trade Invalidation\". Waiting for the sweep and displacement before placing your stop beyond the sweep extreme aligns invalidation with objective structural failure.",
+        "summary": "The diagram contrasts a retail pool stop setup with a beyond-sweep invalidation stop. It shows that parking a stop directly on equal lows leads to being stopped out by a wick sweep before a rally, whereas placing the stop beyond the sweep wick plus a buffer aligns invalidation with structural failure.",
         "keyElements": [
-          "Wrong: Stop Parked on Equal Lows",
-          "Wick sweeps 1.0840 pool, stops you, then rallies",
-          "Right: Stop Beyond Sweep Wick + Buffer",
-          "Enter after reclaim; invalidation sits past sweep"
+          "Retail Pool Stop (Swept) vs. Beyond-Sweep Invalidation Stop comparison",
+          "Wrong scenario: Stop Parked on Equal Lows with wick sweeps 1.0840 pool",
+          "Right scenario: Stop Beyond Sweep Wick + Buffer with entry after reclaim"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Parking stops directly on equal lows where they get swept and triggered before the price rallies",
+          "Failing to wait for the sweep and displacement before placing the stop beyond the sweep extreme"
         ],
-        "verifiedAt": "2026-12-25T18:30:55.792Z"
+        "verifiedAt": "2026-12-30T13:06:12.468Z",
+        "source": "gemini"
       }
     },
     {
@@ -174,21 +173,20 @@
       "domHash": "68ea344dabcd0bed",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Tighter internal FVG stops raise nominal R:R ratios on paper while wider swing-extreme stops reduce wick stop-out frequency. on \"Stop Placement and Trade Invalidation\". Tighter internal FVG stops raise nominal R:R ratios on paper while wider swing-extreme stops reduce wick stop-out frequency.",
+        "summary": "The diagram titled 'Invalidation Anchors: Sweep Wick vs. Order Block vs. FVG Edge' compares three different stop placement models: Sweep + MSS Anchor, Order Block Anchor, and Fair Value Gap Anchor, noting their structural traits and trade-offs.",
         "keyElements": [
-          "1. Sweep + MSS Anchor",
-          "Beyond Sweep Extreme + Buffer",
-          "Highest structural survival",
-          "2. Order Block Anchor",
-          "Beyond Opposite OB Extreme",
-          "50% mid-OB close is aggressive",
-          "3. Fair Value Gap Anchor",
-          "Beyond Candle 1 Extreme"
+          "1. Sweep + MSS Anchor: Beyond Sweep Extreme + Buffer, Highest structural survival",
+          "2. Order Block Anchor: Beyond Opposite OB Extreme, 50 percent mid-OB close is aggressive",
+          "3. Fair Value Gap Anchor: Beyond Candle 1 Extreme, Tighter far-wick stops get clipped more",
+          "Caption: Tighter internal FVG stops raise nominal R:R ratios on paper while wider swing-extreme stops reduce wick stop-out frequency."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Using tighter internal FVG stops without considering higher wick stop-out frequency",
+          "Treating 50 percent mid-OB close as conservative when it is aggressive",
+          "Failing to account for structural survival differences between sweep anchors and FVG anchors"
         ],
-        "verifiedAt": "2026-12-25T18:32:31.404Z"
+        "verifiedAt": "2026-12-30T13:06:15.061Z",
+        "source": "gemini"
       }
     },
     {
@@ -200,19 +198,17 @@
       "domHash": "6c361594d3bea76a",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Because short buy-to-cover orders fill at the Ask price, failing to pad above swing highs exposes shorts to spread-widening stop tags. on \"Stop Placement and Trade Invalidation\". Because short buy-to-cover orders fill at the Ask price, failing to pad above swing highs exposes shorts to spread-widening stop tags.",
+        "summary": "The diagram illustrates Bid vs. Ask Spread Mechanics on Long and Short Stops, explaining how long and short protective stops trigger differently and highlighting the importance of padding above swing highs for short positions to avoid spread-widening stop tags.",
         "keyElements": [
-          "Long Position Protective Stop",
-          "Triggers on Bid Price (Matches Chart Low)",
-          "Add 0.15x–0.25x ATR noise pad below low",
-          "Short Position Protective Stop",
-          "Triggers on Ask Price (Bid + Spread)",
-          "Must pad Swing High + Spread + Buffer"
+          "Long Position Protective Stop triggering on Bid Price and suggesting a 0.15x-0.25x ATR noise pad below low",
+          "Short Position Protective Stop triggering on Ask Price and requiring a pad of Swing High + Spread + Buffer",
+          "Caption explaining that short buy-to-cover orders fill at the Ask price and lack of padding exposes shorts to spread-widening stop tags"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to pad above swing highs for short positions, exposing them to spread-widening stop tags"
         ],
-        "verifiedAt": "2026-12-25T18:34:06.606Z"
+        "verifiedAt": "2026-12-30T13:06:19.067Z",
+        "source": "gemini"
       }
     },
     {
@@ -224,19 +220,19 @@
       "domHash": "0bfca6ad6158f4ae",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic invalidation exercise: place stops beyond confirmed sweep extremes plus spread buffer, and honor hard exits without widening. on \"Stop Placement and Trade Invalidation\". Synthetic invalidation exercise: place stops beyond confirmed sweep extremes plus spread buffer, and honor hard exits without widening. Includes interactive step/playback controls.",
+        "summary": "This interactive trading education module demonstrates motion studies comparing protected beyond-sweep stops versus retail pool bait across multiple sequential stages. It illustrates how proper stop placement beyond confirmed sweep extremes and spread buffers avoids market noise and allows clean price expansion.",
         "keyElements": [
-          "Equal Low Liquidity Pool",
-          "Protective Stop Line",
-          "Pool: 1.0840",
-          "Waiting for Sweep",
-          "1. Prior Swing Low Pool"
+          "Motion Study: Protected Beyond-Sweep Stop vs. Retail Pool Bait interface",
+          "Stage descriptions detailing prior swing low pools, retests into entry FVG, and expansion toward liquidity",
+          "Visualized candlestick charts displaying Equal Low Liquidity Pool and Protective Stop Line",
+          "Controls for stepping through the synthetic invalidation exercise"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Placing stops inside market noise or directly beneath old equal lows where retail liquidity clusters",
+          "Widening hard exits instead of honoring original stop placements"
         ],
-        "verifiedAt": "2026-12-25T18:35:42.505Z"
+        "verifiedAt": "2026-12-30T13:06:23.171Z",
+        "source": "gemini"
       }
     },
     {
@@ -247,14 +243,26 @@
       "domHash": "32d7d7768ba3f6bf",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-spi-figure-calculator on \"Stop Placement and Trade Invalidation\".",
+        "summary": "The image shows the Live Structural Stop, Spread Buffer & Effective R:R Lab calculator, which computes buffered stop price, total stop in pips, effective risk-to-reward ratio, budget per pip, and stop geometry based on input values such as Direction, Entry Price, Structural Anchor, Target Price, Spread + Buffer, and 1R Risk Budget.",
         "keyElements": [
-          "SVG element (figure[data-spi-figure=\"calculator\"])"
+          "Direction input set to Long (Buy)",
+          "Entry Price input set to 1.085",
+          "Structural Anchor input set to 1.0835",
+          "Target Price input set to 1.0895",
+          "Spread + Buffer (Pips) input set to 3",
+          "1R Risk Budget ($) input set to 100",
+          "Buffered Stop Price output showing 1.0832",
+          "Total Stop / Effective R:R output showing 18 pips / 1:2.50",
+          "Budget Per Pip ($/Pip) output showing $5.56",
+          "Stop Geometry text stating Clean Structural Invalidation With >= 1:2.0 Effective R:R"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to account for the spread and buffer when determining the final stop price",
+          "Not locking the dollar risk at 1R when position size adjusts downward",
+          "Ignoring the effective risk-to-reward ratio calculation relative to the structural anchor"
         ],
-        "verifiedAt": "2026-12-25T18:37:17.544Z"
+        "verifiedAt": "2026-12-30T13:06:32.936Z",
+        "source": "gemini"
       }
     },
     {
@@ -265,14 +273,22 @@
       "domHash": "48b5005efb2217c8",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-spi-figure-sequence on \"Stop Placement and Trade Invalidation\".",
+        "summary": "The image shows the first step of a four-step structural stop and invalidation protocol, titled 'Four-Step Structural Stop & Invalidation Protocol'. Step 1 highlights 'Map Obvious Liquidity Pools' and provides instructions to mark equal highs, equal lows, and session boundaries first to avoid parking stops inside retail bait.",
         "keyElements": [
-          "SVG element (figure[data-spi-figure=\"sequence\"])"
+          "Four-Step Structural Stop & Invalidation Protocol heading",
+          "4-Step Workflow label",
+          "Step 1: Map Obvious Liquidity Pools (highlighted)",
+          "Step 2: Define Thesis Break Price",
+          "Step 3: Add Spread + ATR Padding",
+          "Step 4: Size Lots & Lock Hard Stop",
+          "Instruction text: Mark equal highs, equal lows, and session boundaries first so you never park your stop inside retail bait."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Parking a stop inside retail bait",
+          "Failing to mark equal highs, equal lows, and session boundaries first"
         ],
-        "verifiedAt": "2026-12-25T18:38:53.211Z"
+        "verifiedAt": "2026-12-30T13:06:38.142Z",
+        "source": "gemini"
       }
     },
     {
@@ -283,14 +299,22 @@
       "domHash": "6bbd58eb3f32c491",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-spi-figure-checklist on \"Stop Placement and Trade Invalidation\".",
+        "summary": "The figure illustrates a checklist detailing three stop-placement traps and six invalidation gates for risk management in trading.",
         "keyElements": [
-          "SVG element (figure[data-spi-figure=\"checklist\"])"
+          "Stop placed beyond confirmed sweep extreme, OB edge, or swing invalidation",
+          "Spread padding and Ask-price mechanics accounted for on short entries",
+          "Position size calculated AFTER measuring buffered stop distance so 1R dollar risk is unchanged",
+          "Hard protective stop order attached directly on the broker/exchange platform",
+          "Time-based invalidation rule written for dead midday chop or pre-news stagnation",
+          "Explicit pre-commitment never to widen the stop-loss once live"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Arbitrary 10-Pip Stops",
+          "Parking Inside Equal Lows",
+          "Widening Under Pressure"
         ],
-        "verifiedAt": "2026-12-25T18:40:28.219Z"
+        "verifiedAt": "2026-12-30T13:06:41.584Z",
+        "source": "gemini"
       }
     }
   ]

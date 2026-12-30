@@ -118,17 +118,19 @@
       "domHash": "93e5a6a9aae4e5ad",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Each quarter contains four nested sub-quarters; Q2 repeatedly marks the True Open anchor across yearly, weekly, daily, and 90-minute scales. on \"Quarterly Theory and Seasonal Tendencies\". Each quarter contains four nested sub-quarters; Q2 repeatedly marks the True Open anchor across yearly, weekly, daily, and 90-minute scales.",
+        "summary": "The diagram displays a Fractal Four-Quarter Time Ladder illustrating nested sub-quarters from yearly down to 22.5-minute micro-quarters, highlighting Q2 as the True Open anchor.",
         "keyElements": [
-          "Yearly (12M): Q1 Jan–Mar | Q2 Apr–Jun (True Open) | Q3 Jul–Sep | Q4 Oct–Dec",
-          "Daily 6h Sessions (ET): Q1 18:00 Asia | Q2 00:00 London (True Open) | Q3 06:00 NY AM | Q4 12:00 NY PM",
-          "90-Min NY AM Quarters: Q1 06:00 | Q2 07:30 (True Open) | Q3 09:00 | Q4 10:30–12:00",
-          "22.5-Min Micro-Quarters: 4 x 22.5m Execution Windows Inside Each 90m Block"
+          "Yearly (12M) with Q1 to Q4 quarters, noting Q2 Apr-Jun as True Open",
+          "Daily 6h Sessions (ET) spanning Asia, London, and NY sessions with Q2 marking True Open at 00:00",
+          "90-Min NY AM Quarters showing Q2 at 07:30 as True Open",
+          "22.5-Min Micro-Quarters indicating 4 x 22.5m execution windows inside each 90m block"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing the True Open anchor quarter with other quarters in the time ladder",
+          "Misinterpreting the time scales from yearly down to micro-quarters"
         ],
-        "verifiedAt": "2026-12-25T10:41:49.153Z"
+        "verifiedAt": "2026-12-30T12:55:07.227Z",
+        "source": "gemini"
       }
     },
     {
@@ -140,21 +142,19 @@
       "domHash": "60bb32af05e96bc4",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Notice how the 08:30 macro release lands inside Q2 (07:30–09:00) and the 09:30 cash open lands inside Q3 (09:00–10:30) under AMDX. on \"Quarterly Theory and Seasonal Tendencies\". Notice how the 08:30 macro release lands inside Q2 (07:30–09:00) and the 09:30 cash open lands inside Q3 (09:00–10:30) under AMDX.",
+        "summary": "The diagram illustrates the NY AM 6-Hour Block (06:00-12:00 ET) broken down into four 90-minute quarters (Q1, Q2, Q3, and Q4), showing how major market events like the 08:30 macro release and the 09:30 cash open align with specific quarters under AMDX.",
         "keyElements": [
-          "Q1 (06:00–07:30)",
-          "Pre-NY accumulation",
-          "Sets initial NY AM range",
-          "Q2 (07:30–09:00)",
-          "07:30 True Open",
-          "08:30 news / sweep zone",
-          "Q3 (09:00–10:30)",
-          "09:30 Cash Open"
+          "Q1 (06:00-07:30): Pre-NY accumulation, sets initial NY AM range",
+          "Q2 (07:30-09:00): 07:30 True Open, 08:30 news / sweep zone",
+          "Q3 (09:00-10:30): 09:30 Cash Open, Primary delivery leg",
+          "Q4 (10:30-12:00): Silver Bullet / Rebalance, Continuation or pre-lunch"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Misidentifying the timing of the 07:30 True Open as part of Q1 instead of Q2",
+          "Confusing the 09:30 Cash Open quarter with the 08:30 news release quarter"
         ],
-        "verifiedAt": "2026-12-25T10:43:23.988Z"
+        "verifiedAt": "2026-12-30T12:55:10.848Z",
+        "source": "gemini"
       }
     },
     {
@@ -166,21 +166,18 @@
       "domHash": "f86b319ac8d71fcf",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Recognize when Q1 already delivered an early X move so you wait through Q2 balance instead of prematurely fading Q2. on \"Quarterly Theory and Seasonal Tendencies\". Recognize when Q1 already delivered an early X move so you wait through Q2 balance instead of prematurely fading Q2.",
+        "summary": "The figure illustrates a comparison between two core templates of Quarterly Theory: the AMDX Standard Cycle and the XAMD Shifted Cycle, detailing how quarters map to market phases like accumulation, sweep, run, and distribution.",
         "keyElements": [
-          "AMDX (Standard Sequence)",
-          "Q1 -> A : Accumulation / Balance",
-          "Q2 -> M : Sweep vs. True Open",
-          "Q3 -> D : Main Directional Run",
-          "Q4 -> X : Continue or Rebalance",
-          "Most textbook setups anchor on Q2 -> Q3",
-          "XAMD (Shifted Sequence)",
-          "Q1 -> X : Early Spillover / Turn"
+          "AMDX (Standard Sequence) showing Q1 as Accumulation/Balance, Q2 as Sweep vs. True Open, Q3 as Main Directional Run, and Q4 as Continue or Rebalance.",
+          "XAMD (Shifted Sequence) showing Q1 as Early Spillover/Turn, Q2 as Consolidation Range, Q3 as Sweep Around Q2 Range, and Q4 as Late-Cycle Distribution.",
+          "Text noting that most textbook setups anchor on Q2 to Q3, and XAMD prevents forcing Q2 reversals during X1."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Prematurely fading Q2 when Q1 has already delivered an early X move.",
+          "Forcing Q2 reversals during the X1 cycle."
         ],
-        "verifiedAt": "2026-12-25T10:44:59.798Z"
+        "verifiedAt": "2026-12-30T12:55:15.160Z",
+        "source": "gemini"
       }
     },
     {
@@ -192,19 +189,22 @@
       "domHash": "447e9216f7f6e33b",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic four-quarter study: distinguish standard AMDX timing from shifted XAMD sequences and range-bound cycles. on \"Quarterly Theory and Seasonal Tendencies\". Synthetic four-quarter study: distinguish standard AMDX timing from shifted XAMD sequences and range-bound cycles. Includes interactive step/playback controls.",
+        "summary": "The screenshots display a motion study interactive widget illustrating the Standard AMDX Bull Cycle across four quarters (Q1 Accumulation, Q2 Manipulation, Q3 Distribution, and Q4 X-Wrap), along with control buttons and stage explanations.",
         "keyElements": [
-          "Q2 True Open (110)",
-          "Q1",
-          "Q2",
-          "Q3",
-          "Q4"
+          "Motion Study: 4-Quarter Cycle Branches (AMDX, XAMD & Balanced Cycle)",
+          "Standard AMDX Bull Cycle, Shifted XAMD Cycle, and Failed / Range-Bound Cycle selection buttons",
+          "Interactive playback controls including Pause, Prev, Step, and Reset",
+          "Quarter stages: 1. Q1 Accumulation, 2. Q2 Manipulation < True Open, 3. Q3 Distribution, and 4. Q4 X-Wrap",
+          "Visual candlesticks representing Q1 to Q4 relative to the Q2 True Open (110) level",
+          "Descriptive text boxes outlining price movements for each stage"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Confusing standard AMDX timing with shifted XAMD sequences or range-bound cycles",
+          "Misinterpreting the Q2 True Open level (110) and subsequent liquidity purges",
+          "Overlooking the specific stage-by-stage progression from accumulation to wrap-up"
         ],
-        "verifiedAt": "2026-12-25T10:46:37.116Z"
+        "verifiedAt": "2026-12-30T12:55:30.168Z",
+        "source": "gemini"
       }
     },
     {
@@ -215,14 +215,21 @@
       "domHash": "3e642524fc2d376c",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-qt-figure-calculator on \"Quarterly Theory and Seasonal Tendencies\".",
+        "summary": "The image displays the Live New York Quarterly Clock & True Open Lookup calculator tool, set to New York Time 09:30 ET with an Active Cycle Sequence of AMDX (Standard). It breaks down the time into a 6-Hour Session Quarter (Q3 - New York AM, Distribution), a 90-Minute Intraday Quarter (Q3, Distribution), and a 22.5-Minute Micro-Quarter (Q2, Manipulation), along with True Open Anchor details.",
         "keyElements": [
-          "SVG element (figure[data-qt-figure=\"calculator\"])"
+          "Live New York Quarterly Clock & True Open Lookup title with an Interactive badge",
+          "New York Time input set to 09:30 ET",
+          "Active Cycle Sequence dropdown set to AMDX (Standard)",
+          "6-Hour Session Quarter box showing Q3 - New York AM (06:00-12:00 ET) - Distribution (D)",
+          "90-Minute Intraday Quarter box showing Q3 (09:00-10:30 ET) - Distribution (D)",
+          "22.5-Minute Micro-Quarter box showing Q2 (22.5-45m) - Manipulation (M)",
+          "True Open Anchor information panel at the bottom providing anchor times and execution advice"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Initiating blind entries solely because a clock quarter changed without using quarterly roles to time liquidity sweeps and displacement checks"
         ],
-        "verifiedAt": "2026-12-25T10:48:12.443Z"
+        "verifiedAt": "2026-12-30T12:55:33.801Z",
+        "source": "gemini"
       }
     },
     {
@@ -234,19 +241,19 @@
       "domHash": "a45b47deb6492816",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Historical seasonal tendencies show what occurred on average across prior years—always require live market structure confirmation before acting. on \"Quarterly Theory and Seasonal Tendencies\". Historical seasonal tendencies show what occurred on average across prior years—always require live market structure confirmation before acting.",
+        "summary": "The chart illustrates the concept of multi-year seasonal average versus individual year divergence across quarters Q1 through Q4, demonstrating how a single live year can invert the historical average due to macro shocks.",
         "keyElements": [
-          "Solid Cyan: 15-Year Seasonal Average (Background Context)",
-          "Dashed Crimson: Single Live Year Inverting Average (Macro Shock)",
-          "Q1",
-          "Q2",
-          "Q3",
-          "Q4"
+          "Solid Cyan line representing the 15-Year Seasonal Average as background context",
+          "Dashed Crimson line representing a Single Live Year Inverting Average due to Macro Shock",
+          "Quarterly breakdown spanning Q1, Q2, Q3, and Q4",
+          "Badge indicating Priors Not Guarantees"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Acting solely on historical seasonal tendencies without requiring live market structure confirmation",
+          "Treating priors as absolute guarantees rather than background context"
         ],
-        "verifiedAt": "2026-12-25T10:49:47.849Z"
+        "verifiedAt": "2026-12-30T12:55:36.652Z",
+        "source": "gemini"
       }
     },
     {
@@ -257,14 +264,20 @@
       "domHash": "a76593a949f5617d",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-qt-figure-sequence on \"Quarterly Theory and Seasonal Tendencies\".",
+        "summary": "The image shows a four-step workflow chart titled Four-Step Quarterly Alignment & SMT Workflow under the topic Quarterly Theory and Seasonal Tendencies. Step 1 is highlighted, focusing on checking yearly and monthly context.",
         "keyElements": [
-          "SVG element (figure[data-qt-figure=\"sequence\"])"
+          "Four-Step Quarterly Alignment & SMT Workflow title",
+          "Step 1: Check Yearly / Monthly Context (highlighted)",
+          "Step 2: Mark the True Open Anchor",
+          "Step 3: Scan for Q2/Q3 Quarterly SMT",
+          "Step 4: Confirm With 22.5m Displacement",
+          "Instruction box stating to note the current yearly and monthly quarter plus any multi-year seasonal bias as broad background rather than a standalone entry"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating the yearly and monthly quarter or seasonal bias as a standalone entry instead of broad background context"
         ],
-        "verifiedAt": "2026-12-25T10:51:23.548Z"
+        "verifiedAt": "2026-12-30T12:55:40.117Z",
+        "source": "gemini"
       }
     },
     {
@@ -275,14 +288,20 @@
       "domHash": "0371b54b0ed60f28",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-qt-figure-checklist on \"Quarterly Theory and Seasonal Tendencies\".",
+        "summary": "The image displays a checklist component titled Three Quarterly Rings and Six Verification Gates, outlining three trading traps and a checklist of six verification gates related to Quarterly Theory and Seasonal Tendencies.",
         "keyElements": [
-          "SVG element (figure[data-qt-figure=\"checklist\"])"
+          "Scale-Hopping Hindsight trap",
+          "Blind Seasonal Trading trap",
+          "Ignoring XAMD Shifts trap",
+          "Six verification gates covering clock verification, cycle scale locking, open anchor plotting, classification, seasonal tendency, and trade execution gating"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Switching timeframes after a move until a turning point lands inside a Q2 box",
+          "Buying or selling solely based on seasonal averages while current structure is broken",
+          "Forcing a Q2 manipulation fade when Q1 already delivered an aggressive spillover expansion"
         ],
-        "verifiedAt": "2026-12-25T10:52:59.297Z"
+        "verifiedAt": "2026-12-30T12:55:45.180Z",
+        "source": "gemini"
       }
     }
   ]

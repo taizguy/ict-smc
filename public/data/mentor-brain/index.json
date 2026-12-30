@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T05:02:52.376Z",
+  "generatedAt": "2026-12-30T13:12:14.554Z",
   "brainHash": "e4fd1f3548bf605efb00c8c35cad6eadb8b9cf9ca8f191eb204c359413e9e2f0",
   "targetUrl": "http://localhost:4173",
   "totalChapters": 97,
-  "masteredChapters": 97,
+  "masteredChapters": 0,
   "shards": [
     {
       "id": "chapter-41-0930-am-opening-range-theory",

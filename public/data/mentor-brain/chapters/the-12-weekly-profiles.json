@@ -58,21 +58,20 @@
       "domHash": "c8ea2eb432795142",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Every bullish weekly profile has an exact bearish mirror; at Monday open, every one of the twelve paths stays provisional until Tuesday–Wednesday evidence confirms acceptance or rejection. on \"Weekly Profiles: Scenarios and Limits\". Every bullish weekly profile has an exact bearish mirror; at Monday open, every one of the twelve paths stays provisional until Tuesday–Wednesday evidence confirms acceptance or rejection.",
+        "summary": "The figure illustrates 6 Bullish Scenario Templates and 6 Bearish Mirror Templates, demonstrating that every bullish weekly profile has an exact bearish mirror and remains provisional at Monday open until Tuesday-Wednesday evidence confirms acceptance or rejection.",
         "keyElements": [
           "6 Bullish Scenario Templates",
-          "1. Classic Tue Low Expansion",
-          "3. Extended Wed Low Expansion",
-          "5. Wed Midweek Bullish Reversal",
-          "7. Consolidation Thu Bull Reversal",
-          "9. Consolidation Midweek Rally",
-          "11. Seek & Destroy (Bull Bias / Sit Out)",
-          "6 Bearish Mirror Templates"
+          "6 Bearish Mirror Templates",
+          "6 Mirror Scenario Pairs",
+          "Scenarios Not Scripts label",
+          "Caption explaining that paths stay provisional at Monday open until Tuesday-Wednesday evidence confirms acceptance or rejection"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating weekly profiles as rigid scripts instead of provisional scenarios",
+          "Failing to wait for Tuesday-Wednesday evidence before confirming acceptance or rejection"
         ],
-        "verifiedAt": "2026-12-25T10:03:24.805Z"
+        "verifiedAt": "2026-12-30T13:06:52.930Z",
+        "source": "gemini"
       }
     },
     {
@@ -98,7 +97,8 @@
         "commonMistakes": [
           "Treating schematic examples as live market signals rather than structural illustrations."
         ],
-        "verifiedAt": "2026-12-25T10:05:00.752Z"
+        "verifiedAt": "2026-12-30T13:08:23.993Z",
+        "source": "deterministic"
       }
     },
     {
@@ -110,21 +110,19 @@
       "domHash": "e97da60b3e5d5514",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Synthetic 100–120 study: record the exact time each scenario becomes plausible and the observation that cancels it rather than treating Tuesday as an inevitable extreme. on \"Weekly Profiles: Scenarios and Limits\". Synthetic 100–120 study: record the exact time each scenario becomes plausible and the observation that cancels it rather than treating Tuesday as an inevitable extreme.",
+        "summary": "The figure illustrates a decision tree titled Worked 100-120 Decision Tree: Same Tuesday, Two Opposite Wednesdays. It starts with fixed early facts showing Prior 100-120, Open 116, Mon 114-119, and Tue > 120, then branches into two opposite scenarios for Wednesday.",
         "keyElements": [
-          "Fixed Early Facts",
-          "Prior: 100–120 | Open: 116",
-          "Mon: 114–119 | Tue: > 120",
-          "Branch A: Wednesday Accepts Back Below 120",
-          "Bearish reversal thesis toward lower references (116 / 110 / 100) becomes testable.",
-          "Invalidation logged above Tuesday sweep extreme.",
-          "Branch B: Wednesday Holds > 120 and Runs to 124",
-          "Bullish continuation confirmed; calling Tuesday the weekly high was hindsight error."
+          "Fixed Early Facts box showing Prior: 100-120, Open: 116, Mon: 114-119, Tue: > 120",
+          "Branch A: Wednesday Accepts Back Below 120, indicating a bearish reversal thesis toward lower references (116 / 110 / 100)",
+          "Branch B: Wednesday Holds > 120 and Runs to 124, indicating bullish continuation confirmed",
+          "Caption detailing the synthetic 100-120 study to record the exact time each scenario becomes plausible and the observation that cancels it rather than treating Tuesday as an inevitable extreme"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating Tuesday as an inevitable extreme instead of recording exact times and observation cancellations",
+          "Fighting price discovery when Branch B confirms bullish continuation"
         ],
-        "verifiedAt": "2026-12-25T10:06:36.972Z"
+        "verifiedAt": "2026-12-30T13:08:39.233Z",
+        "source": "gemini"
       }
     },
     {
@@ -136,22 +134,21 @@
       "domHash": "3bac1f225b4b0052",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic 100–120 illustration: identical Monday–Tuesday bars can resolve into either Wednesday acceptance below 120, continuation to 124, or two-sided Seek & Destroy. on \"Weekly Profiles: Scenarios and Limits\". Synthetic 100–120 illustration: identical Monday–Tuesday bars can resolve into either Wednesday acceptance below 120, continuation to 124, or two-sided Seek & Destroy. Includes interactive step/playback controls.",
+        "summary": "This educational chart illustrates a motion study of worked 100-120 scenario branches using synthetic examples of weekly profiles from Monday to Friday. It demonstrates how identical early-week bars can resolve into different scenario paths such as a Tuesday sweep followed by a Wednesday reversal.",
         "keyElements": [
-          "Prior Week High: 120",
-          "Weekly Open: 116",
-          "Mon",
-          "119",
-          "Tue",
-          "122",
-          "Wed",
-          "121.5"
+          "Motion Study: Worked 100-120 Scenario Branches (Synthetic Example)",
+          "Scenario branch options: Tue Sweep > 120 -> Wed Reversal, Wed Holds > 120 -> 124 Run, and Seek & Destroy (Two-Sided)",
+          "Playback controls including Play, Pause, Prev, Step, and Reset",
+          "Stage progression steps from Open 116 / Mon 114-119 through Thu-Fri -> 103",
+          "Visual candlesticks representing price action for Monday through Friday with reference lines for Prior Week High: 120 and Weekly Open"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Assuming identical Monday-Tuesday price action will always result in the same weekly profile outcome",
+          "Failing to observe the distinction between continuation paths and reversal scenarios like Wednesday acceptance below 120",
+          "Confusing the two-sided Seek & Destroy profile with directional continuation runs"
         ],
-        "verifiedAt": "2026-12-25T10:08:14.290Z"
+        "verifiedAt": "2026-12-30T13:08:43.651Z",
+        "source": "gemini"
       }
     },
     {
@@ -162,14 +159,21 @@
       "domHash": "78bf2d2326d4fbc6",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-wp12-figure-calculator on \"Weekly Profiles: Scenarios and Limits\".",
+        "summary": "The image shows an interactive calculator interface titled Live Weekly Scenario & Invalidation Evaluator (Synthetic Units). It displays input fields for Prior Week High, Prior Week Low, Weekly Open, Tue Extreme, Current Wed Price, and Wednesday Evidence, alongside calculated metrics such as Prior 50% Midpoint, Invalidation Reference, Next Weekly Reference, and an Active Scenario description.",
         "keyElements": [
-          "SVG element (figure[data-wp12-figure=\"calculator\"])"
+          "Live Weekly Scenario & Invalidation Evaluator (Synthetic Units) header with an Interactive button",
+          "Input fields for Prior Week High (120), Prior Week Low (100), Weekly Open (116), and Tue Extreme (122)",
+          "Input fields for Current Wed Price (114) and Wednesday Evidence dropdown set to Accepts Back Below",
+          "Output blocks for Prior 50% Midpoint (110), Invalidation Reference (122), and Next Weekly Reference (116 (Weekly Open) -> 110 -> 100)",
+          "Active Scenario panel detailing Midview Reversal Thesis (Sweep Above Prior High + Wed Acceptance Inside) with a Risk Note"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Misinterpreting synthetic units as real asset pricing values",
+          "Ignoring the Wednesday Evidence dropdown and current price inputs when evaluating scenario invalidation",
+          "Confusing the Next Weekly Reference path with primary entry triggers"
         ],
-        "verifiedAt": "2026-12-25T10:09:49.223Z"
+        "verifiedAt": "2026-12-30T13:09:06.293Z",
+        "source": "gemini"
       }
     },
     {
@@ -194,7 +198,8 @@
         "commonMistakes": [
           "Treating schematic examples as live market signals rather than structural illustrations."
         ],
-        "verifiedAt": "2026-12-25T10:11:24.355Z"
+        "verifiedAt": "2026-12-30T13:10:40.251Z",
+        "source": "deterministic"
       }
     },
     {

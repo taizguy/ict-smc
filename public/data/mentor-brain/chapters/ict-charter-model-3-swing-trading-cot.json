@@ -76,20 +76,16 @@
       "domHash": "31b5e05d1e1379e7",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-spc-figure-horizon-grid on \"Swing and Position Trading: Study Frameworks\".",
+        "summary": "The diagram displays Fig. 01, comparing swing and macro position horizons between Model 3 (Swing) and Model 4 (Position) within a study framework.",
         "keyElements": [
-          "FIG. 01 · LAB LOG: SWING VS. MACRO POSITION HORIZONS",
-          "MODEL 3 · SWING",
-          "40/60-day IPDA + 4H entry refinement",
-          "Wider scale ≠ safer trade",
-          "MODEL 4 · POSITION",
-          "Monthly/Weekly + Quarterly Seasonality",
-          "Includes swap, gap & leverage risk"
+          "Model 3 . Swing: 40/60-day IPDA + 4H entry refinement with the note that wider scale does not equal safer trade",
+          "Model 4 . Position: Monthly/Weekly + Quarterly Seasonality including swap, gap, and leverage risk"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming that a wider scale means a safer trade"
         ],
-        "verifiedAt": "2026-12-25T17:25:33.463Z"
+        "verifiedAt": "2026-12-30T12:41:00.463Z",
+        "source": "gemini"
       }
     },
     {
@@ -100,20 +96,16 @@
       "domHash": "8857839562324ffc",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-spc-figure-cot-lag-log on \"Swing and Position Trading: Study Frameworks\".",
+        "summary": "The image shows Figure 02, illustrating the CFTC COT Report timeline differences between the Tuesday snapshot date and the Friday publication time.",
         "keyElements": [
-          "FIG. 02 · CFTC COT REPORT: SNAPSHOT DATE VS. PUBLICATION TIME",
-          "TUESDAY SNAPSHOT",
-          "Positions measured, NOT yet public.",
-          "Do not use in Wed/Thu replay.",
-          "FRIDAY PUBLICATION",
-          "Release available for weekend prep.",
-          "Pair net figures with open interest."
+          "Tuesday snapshot indicating positions are measured but not yet public, with a warning not to use it in Wednesday or Thursday replay",
+          "Friday publication indicating the release is available for weekend prep, suggesting pairing net figures with open interest"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Using the Tuesday snapshot data during Wednesday or Thursday replay before it becomes publicly available"
         ],
-        "verifiedAt": "2026-12-25T17:27:08.089Z"
+        "verifiedAt": "2026-12-30T12:41:03.431Z",
+        "source": "gemini"
       }
     },
     {
@@ -125,20 +117,22 @@
       "domHash": "f7223e682887362c",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "HTF Weekly/COT → 4H Entry on \"Swing and Position Trading: Study Frameworks\". Includes interactive step/playback controls.",
+        "summary": "The diagram illustrates a trading study framework showing daily and weekly context refined by a 4-hour timeframe, connecting higher timeframe analysis with lower timeframe entry refinement.",
         "keyElements": [
-          "DAILY / WEEKLY CONTEXT ↔ 4-HOUR REFINEMENT",
-          "COT PUBLICATION LAG RESPECTED · 4H OTE/FVG REFINES ENTRY WITHOUT ELIMINATING GAP RISK",
-          "40/60-Day IPDA",
-          "HTF (DAILY / WEEKLY)",
-          "LTF (4H REFINEMENT)",
-          "Dashed projection links HTF discount reference to 4H MSS + FVG return."
+          "Daily / Weekly Context and 4-Hour Refinement",
+          "HTF (Daily / Weekly) block with candlestick representations",
+          "LTF (4H Refinement) block with candlestick representations",
+          "40/60-Day IPDA indicator",
+          "COT publication lag respected note",
+          "Dashed projection linking HTF discount reference to 4H MSS + FVG return"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to respect COT publication lag",
+          "Eliminating gap risk entirely during 4H OTE/FVG refinement",
+          "Ignoring the connection between HTF discount reference and LTF entry triggers"
         ],
-        "verifiedAt": "2026-12-25T17:28:43.610Z"
+        "verifiedAt": "2026-12-30T12:41:07.772Z",
+        "source": "gemini"
       }
     },
     {
@@ -149,20 +143,18 @@
       "domHash": "4a73ebc0a55e23a4",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-spc-figure-quarters-vs-rolling on \"Swing and Position Trading: Study Frameworks\".",
+        "summary": "The figure compares calendar quarters with 60-trading-day rolling windows, illustrating their structural differences for swing and position trading study frameworks.",
         "keyElements": [
-          "FIG. 05 · CALENDAR QUARTERS VS. 60-TRADING-DAY ROLLING WINDOWS",
-          "CALENDAR QUARTERS",
-          "Q1–Q4 (Mar / Jun / Sep / Dec)",
-          "Fixed calendar boundaries",
-          "ROLLING 60-DAY WINDOW",
-          "Shifts daily across ~3 months",
-          "Declare window before checking turns"
+          "Fig. 05 title: Calendar Quarters vs. 60-Trading-Day Rolling Windows",
+          "Calendar Quarters box showing Q1-Q4 (Mar / Jun / Sep / Dec) and fixed calendar boundaries",
+          "Rolling 60-Day Window box showing shifts daily across ~3 months and the rule to declare window before checking turns"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to declare the rolling window before checking turns",
+          "Confusing fixed calendar boundaries with daily shifting windows"
         ],
-        "verifiedAt": "2026-12-25T17:30:19.056Z"
+        "verifiedAt": "2026-12-30T12:41:13.766Z",
+        "source": "gemini"
       }
     },
     {
@@ -173,20 +165,19 @@
       "domHash": "ab89e2eb6bf9e622",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-spc-figure-triad-diagram on \"Swing and Position Trading: Study Frameworks\".",
+        "summary": "The image displays a diagram titled 'FIG. 06 - THE STAGE, SETUP, AND PATTERN TRIAD', outlining a three-step framework for swing and position trading study.",
         "keyElements": [
-          "FIG. 06 · THE STAGE, SETUP, AND PATTERN TRIAD",
-          "1. STAGE",
-          "Broad HTF context & DOL",
-          "2. SETUP",
-          "Selected PD Array region",
-          "3. PATTERN",
-          "Narrower MSS / FVG event"
+          "1. STAGE: Broad HTF context & DOL",
+          "2. SETUP: Selected PD Array region",
+          "3. PATTERN: Narrower MSS / FVG event"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Skipping the higher time frame context during the stage phase",
+          "Misidentifying the selected PD Array region in the setup phase",
+          "Ignoring the narrower market structure shift or fair value gap event in the pattern phase"
         ],
-        "verifiedAt": "2026-12-25T17:31:54.550Z"
+        "verifiedAt": "2026-12-30T12:41:37.497Z",
+        "source": "gemini"
       }
     },
     {
@@ -197,20 +188,18 @@
       "domHash": "2a707c7cc23faf7d",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-spc-figure-models-10-12 on \"Swing and Position Trading: Study Frameworks\".",
+        "summary": "The image shows Fig. 07, which instructs traders to keep shorter-horizon models 10, 11, and 12 separate. It outlines three distinct models with specific parameters.",
         "keyElements": [
-          "FIG. 07 · KEEP SHORTER-HORIZON MODELS 10, 11 & 12 SEPARATE",
-          "MODEL 10",
-          "50–75 pip swing · 4H partials",
-          "MODEL 11",
-          "30 pip day-trade · stop sequence",
-          "MODEL 12",
-          "20 pip plan · OB → Swing → FVG"
+          "Model 10 features a 50-75 pip swing with 4H partials.",
+          "Model 11 features a 30 pip day-trade with a stop sequence.",
+          "Model 12 features a 20 pip plan involving OB to Swing to FVG."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to keep shorter-horizon models separate as instructed by Fig. 07.",
+          "Mixing up parameters between Model 10, Model 11, and Model 12."
         ],
-        "verifiedAt": "2026-12-25T17:33:29.320Z"
+        "verifiedAt": "2026-12-30T12:41:42.059Z",
+        "source": "gemini"
       }
     }
   ]

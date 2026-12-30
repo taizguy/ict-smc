@@ -140,21 +140,19 @@
       "domHash": "2f86161bd26effad",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Rates and DXY supply higher-timeframe directional context, while local structure and PD array rules govern execution and risk. on \"Intermarket Analysis: Yields, Rates and Dollar\". Rates and DXY supply higher-timeframe directional context, while local structure and PD array rules govern execution and risk.",
+        "summary": "The diagram illustrates a top-down macro-to-micro flow for intermarket analysis, moving sequentially from Sovereign Bonds to Yield Spreads, the US Dollar (DXY), and finally to FX PD Arrays.",
         "keyElements": [
-          "1. Sovereign Bonds",
-          "Price & Yield Move Inversely",
-          "US10Y / US30Y / Bunds",
-          "2. Yield Spreads",
-          "Relative Rate Attractiveness",
-          "Aligned Dates & Maturities",
-          "3. US Dollar (DXY)",
-          "Dollar Basket Structure"
+          "1. Sovereign Bonds (Price & Yield Move Inversely, US10Y / US30Y / Bunds)",
+          "2. Yield Spreads (Relative Rate Attractiveness, Aligned Dates & Maturities)",
+          "3. US Dollar (DXY) (Dollar Basket Structure, SMT Divergence Check)",
+          "4. FX PD Arrays (Breaker / OB / FVG Zone, Session Trigger + Stop)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Ignoring higher-timeframe directional context supplied by rates and DXY",
+          "Failing to follow local structure and PD array rules for execution and risk"
         ],
-        "verifiedAt": "2026-12-25T13:15:39.334Z"
+        "verifiedAt": "2026-12-30T12:24:29.757Z",
+        "source": "gemini"
       }
     },
     {
@@ -166,21 +164,19 @@
       "domHash": "161c5eee932a6403",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Distinguishing fixed-income bond futures price from yield percentages prevents reading macro rate flow completely backward. on \"Intermarket Analysis: Yields, Rates and Dollar\". Distinguishing fixed-income bond futures price from yield percentages prevents reading macro rate flow completely backward.",
+        "summary": "The diagram displays a comparison titled Bond Price vs. Treasury Yield Seesaw & Spread Comparison, divided into two distinct panels focusing on bond price versus yield and sovereign spread context.",
         "keyElements": [
-          "Bond Price vs. Yield (Never Mix)",
-          "Bond Futures Fall -> Treasury Yield Rises",
-          "Bond Futures Rise -> Treasury Yield Falls",
-          "Verify ticker units before marking yield charts",
-          "Sovereign Spread Context (10Y)",
-          "US10Y (4.30%) − DE10Y (2.40%) = +190 bps",
-          "Widening Spread Supports Stronger USD Context",
-          "Not an automatic signal; check risk-off flights"
+          "Bond Price vs. Yield (Never Mix) section highlighting that Bond Futures Fall means Treasury Yield Rises, and Bond Futures Rise means Treasury Yield Falls",
+          "Instruction to verify ticker units before marking yield charts",
+          "Sovereign Spread Context (10Y) section showing an example formula US10Y (4.30%) minus DE10Y (2.40%) equals plus 190 bps",
+          "Note that widening spread supports stronger USD context and is not an automatic signal while advising to check risk-off flights"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Mixing up bond price and yield by reading macro rate flow completely backward",
+          "Treating the widening sovereign spread as an automatic signal without checking risk-off flights"
         ],
-        "verifiedAt": "2026-12-25T13:17:14.654Z"
+        "verifiedAt": "2026-12-30T12:24:33.044Z",
+        "source": "gemini"
       }
     },
     {
@@ -192,19 +188,19 @@
       "domHash": "227aa3cf246a9a8a",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Define each array strictly from its swing geometry and candle bounds while logging failed retests without inventory guesswork. on \"Intermarket Analysis: Yields, Rates and Dollar\". Define each array strictly from its swing geometry and candle bounds while logging failed retests without inventory guesswork.",
+        "summary": "The diagram illustrates advanced order block variants including Bearish Breaker, Mitigation Block, and Propulsion & Reclaimed OB, highlighting their specific swing geometries and definitions.",
         "keyElements": [
-          "Bearish Breaker (H-L-HH-Break)",
-          "Sweeps prior high before cracking low",
-          "Mitigation Block (Failed High)",
-          "Lower high fails to sweep prior top",
-          "Propulsion & Reclaimed OB",
-          "Secondary reaction candle at prior OB"
+          "Bearish Breaker (H-L-HH-Break) involving sweeps prior high before cracking low",
+          "Mitigation Block (Failed High) where a lower high fails to sweep prior top",
+          "Propulsion & Reclaimed OB showing a secondary reaction candle at prior OB",
+          "Guidance to define each array strictly from its swing geometry and candle bounds while logging failed retests without inventory guesswork"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Defining arrays without checking swing geometry or candle bounds",
+          "Engaging in inventory guesswork during failed retests"
         ],
-        "verifiedAt": "2026-12-25T13:18:49.787Z"
+        "verifiedAt": "2026-12-30T12:24:37.582Z",
+        "source": "gemini"
       }
     },
     {
@@ -216,21 +212,19 @@
       "domHash": "b7e8802762f6f1d7",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Chart feeds and session templates alter gap visibility; neither a session gap nor a rapid Liquidity Void requires an eventual 100% fill. on \"Intermarket Analysis: Yields, Rates and Dollar\". Chart feeds and session templates alter gap visibility; neither a session gap nor a rapid Liquidity Void requires an eventual 100% fill.",
+        "summary": "The diagram compares three different gap types: Vacuum Block / Session Gap, Fair Value Gap (FVG), and Liquidity Void (Rapid Run), detailing their specific characteristics and rules regarding fills.",
         "keyElements": [
-          "Vacuum Block / Session Gap",
-          "True discontinuity between 2 bars",
-          "Zero traded prints inside gap",
-          "News shock or RTH open break",
-          "Fair Value Gap (FVG)",
-          "3-candle wick non-overlap",
-          "Center candle trades through zone",
-          "One-sided delivery inefficiency"
+          "Vacuum Block / Session Gap: True discontinuity between 2 bars, zero traded prints inside gap, news shock or RTH open break",
+          "Fair Value Gap (FVG): 3-candle wick non-overlap, center candle trades through zone, one-sided delivery inefficiency",
+          "Liquidity Void (Rapid Run): Multi-bar fast directional leg, minimal two-sided overlap, full fill is conditional never forced",
+          "Caption: Chart feeds and session templates alter gap visibility; neither a session gap nor a rapid Liquidity Void requires an eventual 100% fill."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming every session gap or rapid Liquidity Void requires an eventual 100% fill",
+          "Confusing the characteristics of a Vacuum Block with a Fair Value Gap or Liquidity Void"
         ],
-        "verifiedAt": "2026-12-25T13:20:23.988Z"
+        "verifiedAt": "2026-12-30T12:24:40.225Z",
+        "source": "gemini"
       }
     },
     {
@@ -242,19 +236,21 @@
       "domHash": "f7ea43bb0f658139",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic intermarket exercise: yield spreads and DXY frame directional context while local PD array boundaries govern entry and invalidation. on \"Intermarket Analysis: Yields, Rates and Dollar\". Synthetic intermarket exercise: yield spreads and DXY frame directional context while local PD array boundaries govern entry and invalidation. Includes interactive step/playback controls.",
+        "summary": "The screenshots display a motion study on intermarket yields, DXY, and PD array delivery across three progressive stages. Stage 1 shows a bond selloff and yields lift with US Treasury prices dipping and US10Y rising. Stage 2 illustrates DXY sweeping equal highs while the rising spread supports DXY push and EUR/USD tests a Premium Rejection Block. Stage 3 demonstrates a EUR/USD structural shift where price displaces downward through a prior order block, leaving a bearish breaker and FVG.",
         "keyElements": [
-          "Saved PD Reference",
-          "US10Y: 4.31%",
-          "DXY: 104.20",
-          "EUR/USD: 1.0840",
-          "1. Bond Selloff / Yields Lift"
+          "Motion Study: Intermarket Yields, DXY & PD Array Delivery interface",
+          "Yields + DXY Flow, Propulsion Reaction, and Flight-to-Safety Break tabs",
+          "Metric displays tracking US10Y, DXY, and EUR/USD values across stages",
+          "Candlestick progression showing Saved PD Reference and structural changes",
+          "Stage-specific descriptions detailing bond selloffs, DXY sweeps, and EUR/USD structural shifts"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Ignoring intermarket yield spreads when determining directional bias for DXY and currency pairs",
+          "Confusing the role of PD array boundaries for entry and invalidation",
+          "Misinterpreting structural shifts and displacement through prior order blocks as simple trend continuations"
         ],
-        "verifiedAt": "2026-12-25T13:22:00.231Z"
+        "verifiedAt": "2026-12-30T12:24:45.665Z",
+        "source": "gemini"
       }
     },
     {
@@ -265,14 +261,24 @@
       "domHash": "6329a44ed9f65257",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-iy-figure-calculator on \"Intermarket Analysis: Yields, Rates and Dollar\".",
+        "summary": "The image shows the Live Sovereign Spread & Intermarket Context Evaluator tool displaying various macroeconomic metrics including US yields, German bunds, spreads, curves, and market implications.",
         "keyElements": [
-          "SVG element (figure[data-iy-figure=\"calculator\"])"
+          "US 10Y Yield set to 4.32",
+          "US 30Y Yield set to 4.54",
+          "German 10Y Bund set to 2.38",
+          "US10Y Change set to 6 bps",
+          "DXY Intraday Structure showing Rising / Holding Higher Low",
+          "Macro Risk Regime set to Normal Rate / Growth Carry",
+          "US10Y - DE10Y Spread calculated as +194 bps",
+          "US30Y - US10Y Curve calculated as +22 bps",
+          "Bond Futures Implication showing Falling Bond Prices (Yields Up)",
+          "Context Readout stating Positive US Spread + Rising Yields Confirming Rising DXY"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating contextual alignment as a market order without requiring an authorized session sweep and defined invalidation"
         ],
-        "verifiedAt": "2026-12-25T13:23:35.302Z"
+        "verifiedAt": "2026-12-30T12:24:48.780Z",
+        "source": "gemini"
       }
     },
     {
@@ -283,14 +289,21 @@
       "domHash": "9d21765bfedbe10b",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-iy-figure-sequence on \"Intermarket Analysis: Yields, Rates and Dollar\".",
+        "summary": "The image illustrates the Four-Step Intermarket to PD Array Verification Protocol, focusing on step 1: Confirm Bond vs. Yield, with instructions to verify the ticker scale to avoid misreading inverse bond drops as falling rates.",
         "keyElements": [
-          "SVG element (figure[data-iy-figure=\"sequence\"])"
+          "Four-Step Intermarket to PD Array Verification Protocol header",
+          "Step 1: Confirm Bond vs. Yield highlighted in purple",
+          "Step 2: Compare 10Y Spread + DXY",
+          "Step 3: Select Aligned FX Array",
+          "Step 4: Audit Bounds & Failures",
+          "Descriptive text instructing to verify ticker scale (yield percent versus futures price)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Misreading an inverse bond drop as falling rates",
+          "Failing to verify the ticker scale between yield percentage and futures price"
         ],
-        "verifiedAt": "2026-12-25T13:25:10.018Z"
+        "verifiedAt": "2026-12-30T12:24:53.047Z",
+        "source": "gemini"
       }
     },
     {
@@ -301,14 +314,25 @@
       "domHash": "2f44e31f22ce396b",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-iy-figure-checklist on \"Intermarket Analysis: Yields, Rates and Dollar\".",
+        "summary": "The image outlines Three Intermarket Traps and Six Research Verification Gates related to intermarket analysis of yields, rates, and the dollar.",
         "keyElements": [
-          "SVG element (figure[data-iy-figure=\"checklist\"])"
+          "Bond vs. Yield Inversion trap",
+          "Mechanical Correlation Myth trap",
+          "Gap & Void Confusion trap",
+          "Bond futures ticker vs. sovereign yield % ticker explicitly verified check",
+          "Maturities, dates, and scheduled macro releases aligned check",
+          "Order Block, Breaker, Mitigation, Propulsion, and Rejection bounds defined",
+          "Adjacent-bar Vacuum/Session gaps distinguished from 3-candle FVGs",
+          "Local liquidity sweep and structural shift required before execution",
+          "Failed array reactions and adverse spreads retained in review log"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Reading falling Treasury futures prices as falling yields instead of rising rates",
+          "Shorting EUR/USD blindly on any +3 bps yield uptick while ignoring flight-to-safety regime breaks",
+          "Treating every fast candle run or weekend session gap as bound to close automatically"
         ],
-        "verifiedAt": "2026-12-25T13:26:47.107Z"
+        "verifiedAt": "2026-12-30T12:25:01.280Z",
+        "source": "gemini"
       }
     }
   ]

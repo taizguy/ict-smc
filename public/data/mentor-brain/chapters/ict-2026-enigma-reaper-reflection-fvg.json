@@ -102,20 +102,17 @@
       "domHash": "c5135afe5a638314",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-err-figure-geometry-gate on \"Enigma, Reaper and Reflection FVG Studies\".",
+        "summary": "The figure illustrates the difference between an ordinary 3-candle Fair Value Gap (FVG) and a Volume Imbalance, demonstrating how outer-wick separation defines an FVG while a close-to-open body gap defines a Volume Imbalance.",
         "keyElements": [
-          "FIG. 01 · ORDINARY 3-CANDLE FVG VS. VOLUME IMBALANCE",
-          "Outer-wick separation defines an FVG; close-to-open body gap defines a Volume Imbalance.",
-          "VALID 3-CANDLE FVG (104–108)",
-          "CE 106",
-          "VOLUME IMBALANCE (WICK OVERLAP)",
-          "0.25 gap",
-          "Rule: Candle 1 High (104) < Candle 3 Low (108) = FVG. Overlapping wicks = no 3-candle FVG."
+          "Valid 3-candle FVG (104-108) showing outer-wick separation and CE 106",
+          "Volume Imbalance (Wick Overlap) showing a 0.25 gap between close and open body",
+          "Rule stating that Candle 1 High (104) < Candle 3 Low (108) equals an FVG, whereas overlapping wicks mean no 3-candle FVG"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing a Volume Imbalance with an ordinary 3-candle FVG when wicks overlap"
         ],
-        "verifiedAt": "2026-12-25T16:47:19.497Z"
+        "verifiedAt": "2026-12-30T12:36:25.342Z",
+        "source": "gemini"
       }
     },
     {
@@ -126,21 +123,18 @@
       "domHash": "eb9ef58cd22d4685",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-err-figure-variant-matrix on \"Enigma, Reaper and Reflection FVG Studies\".",
+        "summary": "The diagram displays Fig. 02 titled 'Three Distinct Variant Questions', outlining three separate variant studies: Enigma Fvg, Reaper Ifvg, and Reflection. It emphasizes validating ordinary Fvg and Htf Draw on Liquidity before labeling any variant.",
         "keyElements": [
-          "FIG. 02 · THREE DISTINCT VARIANT QUESTIONS",
-          "Never merge separate source examples into one invented checklist.",
-          "01 / 03",
-          "ENIGMA FVG",
-          "Measures anchor-to-target",
-          "wick vs. body separation.",
-          "02 / 03",
-          "REAPER IFVG"
+          "01 / 03 Enigma Fvg measuring anchor-to-target wick vs. body separation",
+          "02 / 03 Reaper Ifvg featuring inversion nested inside a Breaker liquidity sweep",
+          "03 / 03 Reflection comparing first chronological gap vs. first opposite imbalance",
+          "Requirement to validate ordinary Fvg + Htf Draw on Liquidity before labeling any variant"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Merging separate source examples into one invented checklist"
         ],
-        "verifiedAt": "2026-12-25T16:48:54.456Z"
+        "verifiedAt": "2026-12-30T12:36:27.698Z",
+        "source": "gemini"
       }
     },
     {
@@ -152,22 +146,21 @@
       "domHash": "cd672a7866c03013",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Enigma Anchor Projection on \"Enigma, Reaper and Reflection FVG Studies\". Includes interactive step/playback controls.",
+        "summary": "The diagram displays an Enigma Anchor Projection study illustrating the difference between Wick Anchor and Body Anchor setups based on the same impulse with three candles (C1, C2, C3) forming a Bullish FVG 104-108 with a 50% CE of 106.00.",
         "keyElements": [
-          "SAME IMPULSE · TWO ANCHORS",
-          "FREEZE WICK (108.00) OR BODY (107.75) BEFORE TARGET",
-          "Wick vs. Body Anchor",
-          "Bullish FVG 104–108",
-          "50% CE = 106.00",
-          "C1",
-          "C2",
-          "C3"
+          "Candles C1, C2, and C3 forming a bullish impulse structure",
+          "Bullish FVG spanning 104 to 108 with a 50% CE at 106.00",
+          "Wick Anchor calculation using range 8.00 multiplied by 1.25 equals 110.00",
+          "Body Anchor calculation using range 7.75 multiplied by 1.25 equals 109.69",
+          "Freeze rule parameters for wick (108.00) or body (107.75) before target"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Confusing wick anchor bounds with body anchor bounds",
+          "Failing to apply the correct freeze rule before reaching the target",
+          "Incorrectly calculating the range and multiplier for projections"
         ],
-        "verifiedAt": "2026-12-25T16:50:30.036Z"
+        "verifiedAt": "2026-12-30T12:36:38.840Z",
+        "source": "gemini"
       }
     },
     {
@@ -178,21 +171,18 @@
       "domHash": "0c453722379808d2",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-err-figure-reaper-trap on \"Enigma, Reaper and Reflection FVG Studies\".",
+        "summary": "The figure illustrates the concept of a Reaper IFVG nested inside a breaker sweep, comparing an unqualified label against a qualified reaper context, and highlighting that a standalone failed inversion is not a Reaper without the Breaker sweep leg.",
         "keyElements": [
-          "FIG. 04 · REAPER IFVG NESTED INSIDE A BREAKER SWEEP",
-          "A standalone failed inversion is not a Reaper; context requires the Breaker sweep leg.",
-          "UNQUALIFIED LABEL",
-          "Random IFVG fails in mid-range chop.",
-          "No Breaker leg, no nested liquidity sweep.",
-          "QUALIFIED REAPER CONTEXT",
-          "IFVG sits inside a Breaker stop-hunt.",
-          "Wait for displacement before countering."
+          "Fig. 04: Reaper IFVG nested inside a breaker sweep",
+          "Unqualified Label: Random IFVG fails in mid-range chop with no Breaker leg or nested liquidity sweep",
+          "Qualified Reaper Context: IFVG sits inside a Breaker stop-hunt, requiring displacement before countering"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming a standalone failed inversion is a Reaper",
+          "Placing blind limit orders on every IFVG flip without Breaker structure"
         ],
-        "verifiedAt": "2026-12-25T16:52:05.082Z"
+        "verifiedAt": "2026-12-30T12:36:46.489Z",
+        "source": "gemini"
       }
     },
     {
@@ -203,21 +193,18 @@
       "domHash": "cda700815872d97b",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-err-figure-hierarchy-stars on \"Enigma, Reaper and Reflection FVG Studies\".",
+        "summary": "The image shows FIG. 05 detailing the Reversal & Holding Hierarchy (BPR > iFVG > FVG), illustrating that overlapping opposing imbalances carry stronger structural weight than a single gap.",
         "keyElements": [
-          "FIG. 05 · REVERSAL & HOLDING HIERARCHY (BPR > iFVG > FVG)",
-          "Overlapping opposing imbalances carry stronger structural weight than a single gap.",
-          "★★★",
-          "Balanced Price Range (BPR)",
-          "Overlapping bullish + bearish FVGs",
-          "★★☆",
-          "Inverse FVG (iFVG)",
-          "Breached FVG with body-close polarity flip"
+          "Balanced Price Range (BPR) with 3 stars, described as overlapping bullish and bearish FVGs",
+          "Inverse FVG (iFVG) with 3 stars, described as a breached FVG with body-close polarity flip",
+          "Single FVG with 2 stars, described as a baseline 3-candle imbalance"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating a single FVG with the same structural weight as a BPR or iFVG",
+          "Ignoring the hierarchy order where BPR is greater than iFVG and FVG"
         ],
-        "verifiedAt": "2026-12-25T16:53:40.060Z"
+        "verifiedAt": "2026-12-30T12:36:50.690Z",
+        "source": "gemini"
       }
     },
     {
@@ -228,21 +215,19 @@
       "domHash": "218773f1f05ad0ec",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-err-figure-reflection-timeline on \"Enigma, Reaper and Reflection FVG Studies\".",
+        "summary": "The image shows FIG. 06, a reflection timeline diagram illustrating the progression of three distinct gap identities with specific chronological markers and rules.",
         "keyElements": [
-          "FIG. 06 · REFLECTION TIMELINE: KEEP ALL THREE IDENTITIES",
-          "09:32",
-          "1st Presented Gap",
-          "Chronological open",
-          "09:41",
-          "Displacement Gap",
-          "Breaks swing level",
-          "09:54"
+          "09:32 - 1st Presented Gap with chronological open",
+          "09:41 - Displacement Gap that breaks swing level",
+          "09:54 - 1st Opposite Gap acting as reflection reference",
+          "Instruction to log recognition time, direction, and failure rule for each gap separately"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to keep all three identities",
+          "Not logging recognition time, direction, and failure rule for each gap separately"
         ],
-        "verifiedAt": "2026-12-25T16:55:15.084Z"
+        "verifiedAt": "2026-12-30T12:36:52.553Z",
+        "source": "gemini"
       }
     }
   ]

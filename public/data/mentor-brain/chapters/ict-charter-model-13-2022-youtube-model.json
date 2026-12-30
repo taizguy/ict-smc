@@ -86,18 +86,20 @@
       "domHash": "1fef94bd0b500d28",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Stage 1: At 09:30 AM NY Open, price consolidates inside a tight morning box while the Planner marks resting SSL below. on \"ICT 2022 Model: A Time-Based Entry Framework\". Stage 1: At 09:30 AM NY Open, price consolidates inside a tight morning box while the Planner marks resting SSL below.",
+        "summary": "At 09:30 AM NY Open, price consolidates inside a tight morning box while the Planner marks resting SSL below.",
         "keyElements": [
-          "Morning Range (09:30)",
-          "Sell-Side Liquidity (SSL)",
-          "BSL Objective",
-          "Chaser: Watching every bar!",
-          "Planner: Awaiting 09:30 sweep"
+          "Morning Range (09:30) box with price consolidating",
+          "Sell-Side Liquidity (SSL) marked below the morning range",
+          "BSL Objective marked at the top",
+          "Chaser character watching every bar",
+          "Planner character awaiting the 09:30 sweep"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Entering trades during the initial consolidation without waiting for a sweep",
+          "Ignoring resting liquidity levels below the morning range"
         ],
-        "verifiedAt": "2026-12-25T15:33:40.211Z"
+        "verifiedAt": "2026-12-30T12:39:21.508Z",
+        "source": "gemini"
       }
     },
     {
@@ -109,22 +111,21 @@
       "domHash": "b0be66404805670b",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Active Step: 4. Calm Retracement fills limit entry inside FVG / 21,022 CE on \"ICT 2022 Model: A Time-Based Entry Framework\". Active Step: 4. Calm Retracement fills limit entry inside FVG / 21,022 CE Includes interactive step/playback controls.",
+        "summary": "The screenshots display an animated 5-stage ICT 2022 Model Lifecycle and Failure Branch using synthetic NQ-style 5m candles. The steps demonstrate the progression from HTF context and Asian Sell-Side Liquidity pool marking to the final price delivery reaching the opposing Buy-Side Liquidity target.",
         "keyElements": [
-          "Target BSL 21,085",
-          "MSS Level 21,020",
-          "Prior SSL 21,000",
-          "Sweep 20,986",
-          "FVG 21,012–21,032 (50% CE)",
-          "09:20",
-          "09:25",
-          "09:30"
+          "Animated 5-Stage ICT 2022 Model Lifecycle & Failure Branch controls (Play, Step, Reset, Valid 2022 Setup, Failure Branch)",
+          "HTF Context & Asian SSL Pool marked at 21,000",
+          "Market Structure Shift (MSS) Level at 21,020",
+          "Fair Value Gap (FVG) ranging between 21,012-21,032 with 50% CE",
+          "Target Buy-Side Liquidity (BSL) at 21,085"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Entering trades without waiting for a calm retracement to fill the limit entry inside the FVG / CE",
+          "Ignoring the HTF context and Asian SSL pool location before identifying the setup",
+          "Misidentifying the MSS level or failing to target opposing BSL accurately"
         ],
-        "verifiedAt": "2026-12-25T15:35:15.768Z"
+        "verifiedAt": "2026-12-30T12:39:32.574Z",
+        "source": "gemini"
       }
     },
     {
@@ -136,21 +137,21 @@
       "domHash": "c1d0d6b60474985c",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "2022 Model Role: Core index volatility window: 09:30 frequently sweeps 08:30 or London extremes before 5m/1m MSS. on \"ICT 2022 Model: A Time-Based Entry Framework\". 2022 Model Role: Core index volatility window: 09:30 frequently sweeps 08:30 or London extremes before 5m/1m MSS.",
+        "summary": "The figure illustrates the NY Local Time Window Explorer for the 2022 Model, specifically highlighting the 09:30 Equities Open killzone on a timeline along with its NY local window, UTC/Karachi equivalents, and primary markets.",
         "keyElements": [
-          "00:00",
-          "03:30",
-          "07:00",
-          "09:30",
-          "12:00",
-          "14:30",
-          "17:00",
-          "Lunch Chop"
+          "NY Local Window: 09:30-11:00 NY Local",
+          "UTC (EST/EDT): 14:30-16:00 / 13:30-15:00",
+          "Karachi (EST/EDT): 19:30-21:00 / 18:30-20:00",
+          "Primary Markets: NQ, ES, YM Index Futures",
+          "Core index volatility window where 09:30 frequently sweeps 08:30 or London extremes before 5m/1m MSS"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Ignoring the time-based entry framework and session windows",
+          "Failing to account for DST-aware killzones across different time zones",
+          "Mistaking lunch chop periods for active volatility windows"
         ],
-        "verifiedAt": "2026-12-25T15:36:50.624Z"
+        "verifiedAt": "2026-12-30T12:39:36.956Z",
+        "source": "gemini"
       }
     },
     {
@@ -161,14 +162,22 @@
       "domHash": "c27a34ea83358543",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-model-2022-figure-displacement-mss-inspector on \"ICT 2022 Model: A Time-Based Entry Framework\".",
+        "summary": "The image shows the 2022 Model Gate Inspector tool which evaluates chronological confirmation conditions for time, sweep, MSS, and FVG, currently displaying a grade of Unconfirmed Sweep due to missing MSS and FVG confirmations.",
         "keyElements": [
-          "SVG element (figure[data-model-2022-figure=\"displacement-mss-inspector\"])"
+          "2022 Model Gate Inspector: Time -> Sweep -> MSS -> FVG",
+          "Active America/New_York Killzone or Macro Window",
+          "Visible Prior High/Low Swept (BSL or SSL)",
+          "Energetic Full-Bodied Displacement Candles",
+          "Confirmed Opposing Swing Break (MSS)",
+          "Clean Unmitigated 3-Candle FVG Left Behind",
+          "Grade: Unconfirmed Sweep — Do Not Buy or Sell Prior to MSS"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Attempting to buy or sell prior to a confirmed opposing swing break (MSS)",
+          "Failing to enforce strict chronological confirmation conditions"
         ],
-        "verifiedAt": "2026-12-25T15:38:24.976Z"
+        "verifiedAt": "2026-12-30T12:39:46.929Z",
+        "source": "gemini"
       }
     },
     {
@@ -179,19 +188,27 @@
       "domHash": "9a1a92f2d3e46043",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-model-2022-figure-fvg-ote-confluence-sandbox on \"ICT 2022 Model: A Time-Based Entry Framework\".",
+        "summary": "The image displays an interactive FVG Consequent Encroachment (50% CE) and OTE Confluence Sandbox for the ICT 2022 Model, demonstrating price levels, entry depth sliders, and calculated risk metrics.",
         "keyElements": [
+          "FVG Consequent Encroachment (50% CE) & OTE Confluence Sandbox header",
+          "FVG Entry Depth slider set to 50%",
           "Target BSL: 21,085",
           "Impulse High: 21,060",
-          "OTE 62%–79% Band (70.5% = 21,007.8)",
-          "FVG 21,012–21,032 (50% CE = 21,022)",
+          "FVG 21,012-21,032 with 50% CE at 21,022",
+          "OTE 62%-79% Band with 70.5% at 21,007.8",
           "Stop Beyond Sweep: 20,984",
-          "21022.0 (50%)"
+          "Planned Entry Price: 21022.00",
+          "Discount / OTE Alignment: Inside Discount (< 50% Leg)",
+          "Stop Risk: 38 pts ($76)",
+          "Reward-to-Risk: 1.66R (+63 pts)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Misinterpreting the FVG entry depth percentage",
+          "Incorrectly placing the stop loss beyond the designated sweep level",
+          "Failing to account for the OTE 62%-79% band alignment"
         ],
-        "verifiedAt": "2026-12-25T15:40:00.231Z"
+        "verifiedAt": "2026-12-30T12:39:54.046Z",
+        "source": "gemini"
       }
     },
     {
@@ -202,20 +219,22 @@
       "domHash": "f48e07a89156b4bc",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-model-2022-figure-midnight-open-po3-lab on \"ICT 2022 Model: A Time-Based Entry Framework\".",
+        "summary": "The image illustrates the Power of Three (AMD), NY Midnight Open, and Judas Swing Lab showing where the 2022 Model sits inside a bullish daily expansion profile, highlighting accumulation, the Judas Swing, and distribution with a 2022 FVG Entry.",
         "keyElements": [
-          "Above Midnight Open (Intraday Premium)",
-          "Below Midnight Open (Ideal Long Discount)",
-          "00:00 NY Midnight Open",
-          "Asian Accumulation",
+          "Power of Three (AMD), NY Midnight Open & Judas Swing Lab",
+          "Asian Accumulation phase",
           "Judas Swing Sweeps Low (08:30 / 09:30)",
           "2022 FVG Entry",
-          "Distribution Toward PDH"
+          "Distribution Toward PDH in the region Above Midnight Open (Intraday Premium)",
+          "Below Midnight Open (Ideal Long Discount)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Misinterpreting the accumulation phase timing",
+          "Entering positions outside of the specified 2022 FVG Entry window",
+          "Confusing intraday premium and discount zones relative to the Midnight Open"
         ],
-        "verifiedAt": "2026-12-25T15:41:35.999Z"
+        "verifiedAt": "2026-12-30T12:39:56.400Z",
+        "source": "gemini"
       }
     },
     {
@@ -227,14 +246,22 @@
       "domHash": "6307c9c885d0d53b",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Session Guidance: Standard intraday pairing applied across NQ, ES, and major FX session examples. on \"ICT 2022 Model: A Time-Based Entry Framework\". Session Guidance: Standard intraday pairing applied across NQ, ES, and major FX session examples.",
+        "summary": "The figure illustrates the Multi-Timeframe Hierarchy Selector focusing on the Standard Intraday framework, detailing the four sequential steps from HTF Draw Chart to Protective Stop Anchor.",
         "keyElements": [
-          "SVG element (figure[data-model-2022-figure=\"mtf-2022-matrix\"])"
+          "Multi-Timeframe Hierarchy Selector with options for Swing Alignment, Standard Intraday, and Micro Session",
+          "Standard Intraday selection highlighted using 15m / 5m / 1m timeframes",
+          "1. HTF Draw Chart: 1-Hour / 15-Minute Liquidity Pool",
+          "2. MSS Confirmation Chart: 5-Minute or 3-Minute Displacement",
+          "3. FVG Execution Chart: 1-Minute or 2-Minute FVG Return",
+          "4. Protective Stop Anchor: Beyond 5m/1m sweep extreme",
+          "Session Guidance indicating standard intraday pairing applied across NQ, ES, and major FX session examples"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Mixing distant horizons instead of scaling chart roles proportionally",
+          "Applying incorrect timeframe pairings for the standard intraday model"
         ],
-        "verifiedAt": "2026-12-25T15:43:11.734Z"
+        "verifiedAt": "2026-12-30T12:40:07.124Z",
+        "source": "gemini"
       }
     },
     {
@@ -245,15 +272,22 @@
       "domHash": "f1339088fc8d5d2f",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-model-2022-figure-mistakes-stick-comic on \"ICT 2022 Model: A Time-Based Entry Framework\".",
+        "summary": "The image shows a section titled Four Common Mistakes That Break 2022 Model Setups, featuring animated stick-figure mistake cards with structural fixes. It highlights four selectable options, with the first option, Dead-Hour Chop, currently selected.",
         "keyElements": [
-          "Entering pretty 1m FVGs during 12:30 PM lunch chop",
-          "Fix: Only trigger 2022 entries inside active NY Killzones."
+          "Four Common Mistakes That Break 2022 Model Setups header",
+          "Animated stick-figure mistake cards with structural fix instruction",
+          "Four selectable mistake buttons: 1. Dead-Hour Chop, 2. Buying Pre-MSS, 3. Weak Drift FVG, and 4. Tight Inside Stop",
+          "Red error card showing a sad red stick figure and text about entering pretty 1m FVGs during 12:30 PM lunch chop",
+          "Green fix card showing a happy green stick figure and text advising to only trigger 2022 entries inside active NY Killzones"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Dead-Hour Chop",
+          "Buying Pre-MSS",
+          "Weak Drift FVG",
+          "Tight Inside Stop"
         ],
-        "verifiedAt": "2026-12-25T15:44:47.289Z"
+        "verifiedAt": "2026-12-30T12:40:15.554Z",
+        "source": "gemini"
       }
     }
   ]

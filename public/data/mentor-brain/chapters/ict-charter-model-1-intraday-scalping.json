@@ -58,21 +58,18 @@
       "domHash": "07433dd6555965e9",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-isc-figure-workbook-card on \"Intraday Scalping: Session Frameworks\".",
+        "summary": "The figure illustrates the workbook comparison between scalping horizon and session-day horizon within intraday scalping session frameworks, highlighting distinct rules for intraday scalping versus the session-day model.",
         "keyElements": [
-          "FIG. 01 · WORKBOOK: SCALPING HORIZON VS. SESSION-DAY HORIZON",
-          "01 · INTRADAY SCALPING",
-          "15–20 pip rotation (FX example)",
-          "Split 90-unit budget (30 × 3 orders)",
-          "OTE / FVG / OB kept separate",
-          "02 · SESSION-DAY MODEL",
-          "Asia Range → London Judas → NY",
-          "Anchored to America/New_York clock"
+          "Fig. 01 Workbook: Scalping Horizon vs. Session-Day Horizon",
+          "01 Intraday Scalping: 15-20 pip rotation (FX example), Split 90-unit budget (30 x 3 orders), OTE / FVG / OB kept separate",
+          "02 Session-Day Model: Asia Range to London Judas to NY, Anchored to America/New_York clock, ADR is a mean, never a hard cap",
+          "MUST: Never mix scalp stops with session-day targets on the same position"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Mixing scalp stops with session-day targets on the same position"
         ],
-        "verifiedAt": "2026-12-25T17:06:28.733Z"
+        "verifiedAt": "2026-12-30T12:38:41.443Z",
+        "source": "gemini"
       }
     },
     {
@@ -84,22 +81,21 @@
       "domHash": "f5403901a4aa26db",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Model 1 OTE Scalp on \"Intraday Scalping: Session Frameworks\". Includes interactive step/playback controls.",
+        "summary": "The image outlines the Model 1 OTE Scalp strategy focusing on the Prior-Day Sweep and OTE Rotation framework during different trading sessions like Asia, London, and NY AM / PM. It details position sizing rules, scalp rules, and risk management parameters.",
         "keyElements": [
-          "ASIA",
-          "LONDON",
-          "NY AM / PM",
-          "PRIOR-DAY SWEEP + OTE ROTATION",
-          "DIVIDE ONE 90-UNIT IDEA BUDGET ACROSS SPLIT ENTRIES (30 + 30 + 30)",
-          "62%–79% OTE · Split Budget",
-          "MODEL 1 SCALP RULE",
-          "Wait for PDH/PDL sweep + MSS."
+          "Prior-Day Sweep + OTE Rotation framework",
+          "Session breakdowns for Asia, London, and NY AM / PM",
+          "Budget allocation of one 90-unit idea budget divided across split entries (30 + 30 + 30)",
+          "Model 1 Scalp Rule requiring a wait for PDH/PDL sweep + MSS, and entry at 62-79% OTE or FVG",
+          "Risk and Expiry guidelines noting a 15-20 pip example not equaling NQ pts, and to cancel unfilled orders on window end"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to wait for the PDH/PDL sweep and MSS before entry",
+          "Confusing the 15-20 pip example with NQ points",
+          "Not cancelling unfilled orders upon window end"
         ],
-        "verifiedAt": "2026-12-25T17:08:03.345Z"
+        "verifiedAt": "2026-12-30T12:38:47.627Z",
+        "source": "gemini"
       }
     },
     {
@@ -110,20 +106,18 @@
       "domHash": "d5b744d24ba699f7",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-isc-figure-partial-vs-stop on \"Intraday Scalping: Session Frameworks\".",
+        "summary": "The diagram displays a comparison between a Partial Exit and Stop Modification in intraday scalping, outlining their respective effects on PnL and market exposure.",
         "keyElements": [
-          "FIG. 04 · PARTIAL EXIT VS. STOP MODIFICATION",
-          "PARTIAL EXIT",
-          "Realizes PnL on closed size only.",
-          "Remaining units stay open to market.",
-          "STOP MODIFICATION",
-          "Changes open exposure only.",
-          "Realizes zero PnL until triggered."
+          "FIG. 04 - PARTIAL EXIT VS. STOP MODIFICATION",
+          "Partial Exit: Realizes PnL on closed size only with remaining units staying open to market.",
+          "Stop Modification: Changes open exposure only and realizes zero PnL until triggered."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing the realization of PnL from a partial exit with stop modifications",
+          "Assuming stop modifications realize PnL before being triggered"
         ],
-        "verifiedAt": "2026-12-25T17:09:37.453Z"
+        "verifiedAt": "2026-12-30T12:38:55.671Z",
+        "source": "gemini"
       }
     },
     {
@@ -134,21 +128,19 @@
       "domHash": "1be8981671436923",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-isc-figure-session-ribbon on \"Intraday Scalping: Session Frameworks\".",
+        "summary": "The image shows Fig. 05, the 24-Hour America/New_York Session Ribbon, which outlines three specific trading session frameworks with their respective Eastern Time (ET) ranges and characteristics.",
         "keyElements": [
-          "FIG. 05 · 24-HOUR AMERICA/NEW_YORK SESSION RIBBON",
-          "20:00–00:00 ET",
-          "ASIAN RANGE",
-          "Consolidation frame",
-          "02:00–05:00 ET",
-          "LONDON KZ",
-          "Judas / sweep test",
-          "07:00–10:00 ET"
+          "FIG. 05 24-HOUR AMERICA/NEW_YORK SESSION RIBBON",
+          "ASIAN RANGE: 20:00-00:00 ET, described as Consolidation frame",
+          "LONDON KZ: 02:00-05:00 ET, described as Judas / sweep test",
+          "NY AM KZ: 07:00-10:00 ET, described as Continuation / reversal"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Misinterpreting session time zones",
+          "Confusing the consolidation frame with the continuation or reversal phases"
         ],
-        "verifiedAt": "2026-12-25T17:11:13.257Z"
+        "verifiedAt": "2026-12-30T12:39:02.041Z",
+        "source": "gemini"
       }
     },
     {
@@ -159,17 +151,20 @@
       "domHash": "7e4a6a0b153b3f5d",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-isc-figure-adr-gauge on \"Intraday Scalping: Session Frameworks\".",
+        "summary": "The image shows Fig. 06, an ADR Fuel Gauge indicating 85% ADR with the note that sample mean is not a hard ceiling, high ADR consumption shrinks remaining intraday reward-to-risk, and strong trend or news sessions can exceed 100% of historical ADR.",
         "keyElements": [
-          "FIG. 06 · ADR FUEL GAUGE (SAMPLE MEAN ≠ HARD CEILING)",
-          "85% ADR",
-          "High ADR consumption shrinks remaining intraday reward-to-risk.",
-          "Note: Strong trend or news sessions can exceed 100% of historical ADR."
+          "Fig. 06 - ADR Fuel Gauge (Sample Mean != Hard Ceiling)",
+          "85% ADR gauge fill level",
+          "High ADR consumption shrinks remaining intraday reward-to-risk",
+          "Note regarding strong trend or news sessions exceeding 100% of historical ADR"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating the sample mean ADR as a hard ceiling",
+          "Ignoring high ADR consumption when evaluating remaining intraday reward-to-risk",
+          "Assuming sessions cannot exceed 100% of historical ADR"
         ],
-        "verifiedAt": "2026-12-25T17:12:47.834Z"
+        "verifiedAt": "2026-12-30T12:39:06.596Z",
+        "source": "gemini"
       }
     },
     {
@@ -180,20 +175,19 @@
       "domHash": "fd9b6476e77c8ca7",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-isc-figure-news-gate on \"Intraday Scalping: Session Frameworks\".",
+        "summary": "The image shows Figure 07, titled High-Impact News Execution Gate, which outlines two procedural steps regarding news releases: avoiding the release second due to widening spreads and slippage, and performing a post-news study by declaring expiry, order type, slippage, and logging whipsaws and no-entry outcomes.",
         "keyElements": [
-          "FIG. 07 · HIGH-IMPACT NEWS EXECUTION GATE",
-          "AVOID RELEASE SECOND",
-          "Spreads widen & fills slip past stops.",
-          "Sitting out is a valid, disciplined choice.",
-          "POST-NEWS STUDY",
-          "Declare expiry, order type & slippage.",
-          "Log whipsaws and no-entry outcomes."
+          "Fig. 07 High-Impact News Execution Gate heading",
+          "Avoid Release Second section noting that spreads widen and fills slip past stops, and sitting out is a valid choice",
+          "Post-News Study section detailing the declaration of expiry, order type, and slippage, as well as logging whipsaws and no-entry outcomes"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to sit out during high-impact news releases",
+          "Ignoring order fills slipping past stops due to widened spreads",
+          "Neglecting to log whipsaws and no-entry outcomes during post-news studies"
         ],
-        "verifiedAt": "2026-12-25T17:14:22.582Z"
+        "verifiedAt": "2026-12-30T12:39:08.710Z",
+        "source": "gemini"
       }
     }
   ]

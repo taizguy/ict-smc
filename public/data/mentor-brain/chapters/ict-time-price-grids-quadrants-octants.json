@@ -96,21 +96,17 @@
       "domHash": "15f0434620200b33",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Price grids locate horizontal fractions (where) while time windows separate session phases (when); neither forces a guaranteed reversal. on \"Time and Price: Quadrants and Octants\". Price grids locate horizontal fractions (where) while time windows separate session phases (when); neither forces a guaranteed reversal.",
+        "summary": "The diagram illustrates Quadrants (25%) and Octants (12.5%) paired with declared time windows, showing a green price line interacting with horizontal price levels and a specific time zone.",
         "keyElements": [
-          "Declared Time Window",
-          "09:30–10:30 ET",
-          "100% (140)",
-          "75% Q3 (130)",
-          "50% CE (120)",
-          "25% Q1 (110)",
-          "0% Low (100)",
-          "Price + Time Touch"
+          "Quadrants (25%) & Octants (12.5%) Paired With Declared Time Windows",
+          "Horizontal price levels including 100% (140), 75% Q3 (130), 50% CE (120), 25% Q1 (110), and 0% Low (100)",
+          "Declared Time Window spanning 09:30-10:30 ET with a Price + Time Touch point marked in purple"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming price grids and time windows force a guaranteed reversal"
         ],
-        "verifiedAt": "2026-12-25T10:29:02.110Z"
+        "verifiedAt": "2026-12-30T12:47:31.442Z",
+        "source": "gemini"
       }
     },
     {
@@ -122,21 +118,18 @@
       "domHash": "2590caa5e951b630",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Using L + f(H − L), an FVG spanning 124–126 aligns cleanly with the 125 (62.5%) octant; log the gap’s own creation alongside context rather than treating overlap as proof. on \"Time and Price: Quadrants and Octants\". Using L + f(H − L), an FVG spanning 124–126 aligns cleanly with the 125 (62.5%) octant; log the gap’s own creation alongside context rather than treating overlap as proof.",
+        "summary": "The diagram illustrates worked octants for a 100-140 price range with a step of 5 units, showing how a Fair Value Gap (FVG) spanning 124-126 geometrically overlaps with the 125 (62.5%) octant.",
         "keyElements": [
-          "Range 100–140 (Width = 40)",
-          "100% = 140 | 87.5% = 135",
-          "75% = 130 | 62.5% = 125",
-          "50% = 120 | 37.5% = 115",
-          "25% = 110 | 12.5% = 105",
-          "0% = 100 | 1/8 step = 5",
-          "FVG 124–126 Overlapping Octant 125",
-          "FVG Top: 126"
+          "Range 100-140 with a width of 40 and a step of 5 units",
+          "Octant percentages ranging from 0% (100) to 100% (140)",
+          "FVG spanning 124-126 aligning with the 62.5% octant at 125.00",
+          "Formula reference using L + f(H - L)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating geometric overlap as standalone proof without logging the gap's own creation alongside wider context"
         ],
-        "verifiedAt": "2026-12-25T10:30:37.151Z"
+        "verifiedAt": "2026-12-30T12:47:38.174Z",
+        "source": "gemini"
       }
     },
     {
@@ -148,21 +141,18 @@
       "domHash": "daa3e3a213beca59",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Price 132 did not move between the left and right panels; shifting the upper anchor from 140 to 180 flipped it from upper-quarter premium to discount. on \"Time and Price: Quadrants and Octants\". Price 132 did not move between the left and right panels; shifting the upper anchor from 140 to 180 flipped it from upper-quarter premium to discount.",
+        "summary": "The figure illustrates anchor sensitivity, showing how a constant price of 132 falls into opposite zones when the upper anchor range is shifted from 140 to 180.",
         "keyElements": [
-          "Anchor A: Range 100–140",
-          "50% Midpoint = 120 | 75% Q3 = 130",
-          "Price 132 = 80% (Upper Quarter Premium)",
-          "Reads as expensive relative to 140 top",
-          "Anchor B: Range 100–180",
-          "50% Midpoint = 140 | 25% Q1 = 120",
-          "Price 132 = 40% (Below Equilibrium)",
-          "Same 132 price—only the high anchor moved"
+          "Anchor A: Range 100-140 with Price 132 evaluated at 80% as Upper Quarter Premium",
+          "Anchor B: Range 100-180 with Price 132 evaluated at 40% as Below Equilibrium",
+          "Shift of upper anchor from 140 to 180 flips price 132 from upper-quarter premium to discount"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming the price itself moved between panels",
+          "Failing to recognize that changing the upper anchor alters the percentage and zone interpretation"
         ],
-        "verifiedAt": "2026-12-25T10:32:12.485Z"
+        "verifiedAt": "2026-12-30T12:47:40.654Z",
+        "source": "gemini"
       }
     },
     {
@@ -174,21 +164,23 @@
       "domHash": "514ae185b322c226",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic 100–140 grid stage: evaluate body closes vs. wick crosses on identical pre-locked anchors before adding finer subdivisions. on \"Time and Price: Quadrants and Octants\". Synthetic 100–140 grid stage: evaluate body closes vs. wick crosses on identical pre-locked anchors before adding finer subdivisions. Includes interactive step/playback controls.",
+        "summary": "The screenshots display a motion study widget illustrating price grid reactions, anchor shifts, and failures using a synthetic 100-140 grid stage. It evaluates body closes versus wick crosses on identical pre-locked anchors across sequential stages from 08:30 to 11:00.",
         "keyElements": [
-          "62.5% Octant (125) / FVG 124–126",
-          "50% Midpoint (120)",
-          "08:30",
-          "09:30",
-          "09:50",
-          "10:30",
-          "11:00"
+          "Motion Study: Price Grid Reactions, Anchor Shifts & Failures",
+          "62.5% Octant + FVG Respect",
+          "Anchor Shift Trap (140 vs 180)",
+          "Wick Cross & Overcrowded Grid",
+          "Stage steps: 1. Lock 100-140 Anchor, 2. Rally Leaves FVG 124-126, 3. 09:50 Touch at 125 Octant, 4. Body Closes Respect 125",
+          "Horizontal reference lines for 50% Midpoint (120) and 62.5% Octant (125) / FVG 124-126",
+          "Candlestick price action charted across times 08:30, 09:30, 09:50, 10:30, and 11:00"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Falling into the anchor shift trap by misjudging ranges like 140 vs 180",
+          "Failing to differentiate between simple wick crosses and confirmed body closes on pre-locked anchors",
+          "Using an overcrowded grid without proper subdivision evaluation"
         ],
-        "verifiedAt": "2026-12-25T10:33:48.619Z"
+        "verifiedAt": "2026-12-30T12:47:48.562Z",
+        "source": "gemini"
       }
     },
     {
@@ -200,21 +192,20 @@
       "domHash": "0bfc088bdcc8b59e",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Always specify whether a 50% CE measurement covers a wick, a body, or the full candle high–low span. on \"Time and Price: Quadrants and Octants\". Always specify whether a 50% CE measurement covers a wick, a body, or the full candle high–low span.",
+        "summary": "The diagram explains Candle Interval Separation with open, close, low, and high values (O=112, C=128, L=100, H=140), showing 3 distinct midpoints for the upper wick, body/full range, and lower wick.",
         "keyElements": [
-          "H = 140",
-          "C = 128",
-          "O = 112",
-          "L = 100",
-          "Upper Wick (128–140) -> CE = 134",
-          "Measures rejection inside top shadow only",
-          "Body (112–128) CE = 120 | Full (100–140) CE = 120",
-          "Coincide numerically here because wicks are equal (12 each)—differ otherwise"
+          "Candle Interval Separation with O=112, C=128, L=100, H=140",
+          "Upper Wick (128-140) yielding CE = 134, measuring rejection inside top shadow only",
+          "Body (112-128) and Full (100-140) yielding CE = 120",
+          "Lower Wick (100-112) yielding CE = 106, measuring support/retest inside bottom shadow only",
+          "Caption stating to always specify whether a 50% CE measurement covers a wick, a body, or the full candle high-low span"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to specify whether a 50% CE measurement covers a wick, body, or the full candle high-low span",
+          "Confusing the numerical coincidence of the body and full candle span when wicks are equal with general cases where they differ"
         ],
-        "verifiedAt": "2026-12-25T10:35:23.765Z"
+        "verifiedAt": "2026-12-30T12:47:52.490Z",
+        "source": "gemini"
       }
     },
     {
@@ -225,14 +216,22 @@
       "domHash": "4d682aec7b309f31",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-tpg-figure-calculator on \"Time and Price: Quadrants and Octants\".",
+        "summary": "The image shows the Live Quadrant, Octant & Candle-Interval Calculator with synthetic units, displaying input fields for Range Low, Range High, Candle Open, Candle Close, and Test Price, along with calculated outputs for midpoint, candle body/wicks, test price position, zone classification, nearest grid line, and quadrants.",
         "keyElements": [
-          "SVG element (figure[data-tpg-figure=\"calculator\"])"
+          "Live Quadrant, Octant & Candle-Interval Calculator title",
+          "Input fields for Range Low (100), Range High (140), Candle Open (112), Candle Close (128), and Test Price (132)",
+          "Calculated Full Midpoint (50% CE) displaying 120",
+          "Body / Upper / Lower Wick CE displaying 120 / 134 / 106",
+          "Test Price Position displaying 80%",
+          "Zone output indicating Upper Quarter (75%–100% Premium), Nearest Grid Line (75.0% Upper Quadrant), and Quadrants (110 / 120 / 130)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Entering invalid synthetic unit ranges that invert the Range Low and Range High",
+          "Confusing the Test Price Position percentage with midpoint calculations",
+          "Misinterpreting the nearest grid line value with candle open and close inputs"
         ],
-        "verifiedAt": "2026-12-25T10:36:59.162Z"
+        "verifiedAt": "2026-12-30T12:48:02.510Z",
+        "source": "gemini"
       }
     },
     {
@@ -243,14 +242,20 @@
       "domHash": "de83cb78d30ccb9d",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-tpg-figure-sequence on \"Time and Price: Quadrants and Octants\".",
+        "summary": "The image shows a four-step workflow diagram titled Pre-Declared Time & Price Grid Workflow, detailing the protocol for locking price anchors, naming interval types, declaring time windows, and logging qualifying touches.",
         "keyElements": [
-          "SVG element (figure[data-tpg-figure=\"sequence\"])"
+          "Step 1: Lock Price Anchor First",
+          "Step 2: Name the Interval Type",
+          "Step 3: Declare the Time Window",
+          "Step 4: Log All Qualifying Touches",
+          "Instruction box explaining how to select the pre-existing swing range, gap, body, or wick before drawing lines and warning against mid-trade anchor adjustments"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Adjusting anchors mid-trade",
+          "Drawing 25/50/75% lines before selecting the pre-existing swing range, gap, body, or wick"
         ],
-        "verifiedAt": "2026-12-25T10:38:33.376Z"
+        "verifiedAt": "2026-12-30T12:48:05.972Z",
+        "source": "gemini"
       }
     },
     {
@@ -261,14 +266,22 @@
       "domHash": "a5295bc45e0577d7",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-tpg-figure-checklist on \"Time and Price: Quadrants and Octants\".",
+        "summary": "The image displays an educational interface outlining three grid-fitting traps and a six-point audit gate checklist for time and price quadrants and octants.",
         "keyElements": [
-          "SVG element (figure[data-tpg-figure=\"checklist\"])"
+          "Range Low L and High H locked from completed history before the session window begins",
+          "Quadrant levels verified with L + f(H - L); eighths added only for an explicit question",
+          "Interval type labeled clearly (full candle vs. body vs. upper/lower wick CE)",
+          "Observation window declared in DST-aware America/New_York time prior to price touch",
+          "Body close vs. wick rejection rules kept consistent across winning and losing examples",
+          "Geometric overlap evaluated alongside draw on liquidity"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Line-Saturation Illusion",
+          "Retroactive Anchor Swapping",
+          "End-of-Day Morning Grids"
         ],
-        "verifiedAt": "2026-12-25T10:40:09.032Z"
+        "verifiedAt": "2026-12-30T12:48:11.412Z",
+        "source": "gemini"
       }
     }
   ]

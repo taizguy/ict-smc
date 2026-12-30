@@ -65,21 +65,18 @@
       "domHash": "aaef63d13670cc8d",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The Judas Swing engineers liquidity against the true direction before displacement shifts order flow toward opposing pools. on \"Judas Swing: The Fake Move Before the Real One\". The Judas Swing engineers liquidity against the true direction before displacement shifts order flow toward opposing pools.",
+        "summary": "The diagram illustrates the Judas Swing inside the PO3 framework, broken down into three distinct phases: Accumulation, Judas Swing, and Distribution.",
         "keyElements": [
-          "1. Accumulation (Asia)",
-          "Sideways range near 00:00 Open",
-          "BSL & SSL accumulate at borders",
-          "2. Judas Swing (Trap)",
-          "False breakout opposite daily bias",
-          "Sweeps Asian extreme & 00:00 Open",
-          "3. Distribution (True Leg)",
-          "MSS + Displacement back across open"
+          "1. Accumulation (Asia): Sideways range near 00:00 Open, BSL & SSL accumulate at borders",
+          "2. Judas Swing (Trap): False breakout opposite daily bias, Sweeps Asian extreme & 00:00 Open",
+          "3. Distribution (True Leg): MSS + Displacement back across open, Expands toward opposing HTF target"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating the false breakout in the Judas Swing phase as the true direction",
+          "Failing to recognize liquidity accumulation at the borders during the Asian session"
         ],
-        "verifiedAt": "2026-12-25T14:24:49.543Z"
+        "verifiedAt": "2026-12-30T12:49:59.536Z",
+        "source": "gemini"
       }
     },
     {
@@ -91,21 +88,19 @@
       "domHash": "0d874d3c869842fe",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Keep your chart clock set strictly to America/New_York local time so spring and autumn Daylight Saving Time shifts stay aligned. on \"Judas Swing: The Fake Move Before the Real One\". Keep your chart clock set strictly to America/New_York local time so spring and autumn Daylight Saving Time shifts stay aligned.",
+        "summary": "The diagram displays DST-Aware America/New_York timing windows comparing the London Open versus the NY AM Open for the Judas Swing concept, detailing specific hours and characteristics for the Asian Container, Primary London Open, and Secondary NY AM Open.",
         "keyElements": [
-          "Asian Container",
-          "20:00 – 00:00 ET",
-          "Anchor 00:00 Midnight Open",
-          "Primary: London Open",
-          "02:00 – 05:00 ET",
-          "Classic daily wick manipulation",
-          "Secondary: NY AM Open",
-          "08:30 – 10:00 ET"
+          "Asian Container timing window set to 20:00 - 00:00 ET with Anchor 00:00 Midnight Open",
+          "Primary London Open timing window set to 02:00 - 05:00 ET featuring classic daily wick manipulation",
+          "Secondary NY AM Open timing window set to 08:30 - 10:00 ET for pre-market news and equity open",
+          "Guidance to keep the chart clock set strictly to America/New_York local time to stay aligned with Daylight Saving Time shifts"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to set the chart clock strictly to America/New_York local time",
+          "Misaligning spring and autumn Daylight Saving Time shifts"
         ],
-        "verifiedAt": "2026-12-25T14:26:24.811Z"
+        "verifiedAt": "2026-12-30T12:50:08.661Z",
+        "source": "gemini"
       }
     },
     {
@@ -117,21 +112,17 @@
       "domHash": "fc753042d90bdf30",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Because real breakouts also clear Asian boundaries first, MSS displacement after the sweep is the mandatory separator. on \"Judas Swing: The Fake Move Before the Real One\". Because real breakouts also clear Asian boundaries first, MSS displacement after the sweep is the mandatory separator.",
+        "summary": "The figure illustrates the divergence between a Genuine Judas Swing Reversal and a Real Trend Breakout, noting that MSS displacement after the sweep serves as the mandatory separator.",
         "keyElements": [
-          "Valid Judas Swing Reversal",
-          "Sweeps Asian pool -> snaps back across 00:00",
-          "Displacement MSS prints actionable FVG",
-          "Stop sits strictly beyond manipulation wick",
-          "Real Trend Breakout (Do Not Fade)",
-          "Clears Asian bound & keeps closing outside",
-          "Zero reclaim of 00:00 Open, zero MSS shift",
-          "Stand aside rather than fighting No-Return run"
+          "Valid Judas Swing Reversal section showing sweeps Asian pool and snaps back across 00:00, displacement MSS prints actionable FVG, and stop sits strictly beyond manipulation wick",
+          "Real Trend Breakout section showing clears Asian bound and keeps closing outside, zero reclaim of 00:00 Open and zero MSS shift, and stand aside rather than fighting No-Return run",
+          "Caption explaining that because real breakouts also clear Asian boundaries first, MSS displacement after the sweep is the mandatory separator"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Fading a real trend breakout blindly instead of standing aside"
         ],
-        "verifiedAt": "2026-12-25T14:27:59.924Z"
+        "verifiedAt": "2026-12-30T12:50:11.131Z",
+        "source": "gemini"
       }
     },
     {
@@ -143,21 +134,19 @@
       "domHash": "ceec69424833f8f6",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Quantifying the sweep wick, reclaim, FVG boundary, and stop distance beforehand removes mid-session improvisation. on \"Judas Swing: The Fake Move Before the Real One\". Quantifying the sweep wick, reclaim, FVG boundary, and stop distance beforehand removes mid-session improvisation.",
+        "summary": "The figure illustrates a worked bullish example of a Judas Swing detailing pre-open levels, a 02:45 ET excursion, and the corresponding risk and target metrics to eliminate mid-session improvisation.",
         "keyElements": [
-          "Pre-Open Levels",
-          "Asian High: 114 | Open: 110",
-          "Asian Low: 106",
-          "02:45 ET Excursion",
-          "Sweeps 106 -> Prints 103",
-          "Breaks 112 -> Leaves FVG 108–110",
-          "Risk & Target",
-          "Entry: 109 | Stop: 102"
+          "Worked Bullish Example: Open 110 | Asia 106-114 | Sweep 103 -> FVG 108-110",
+          "Pre-Open Levels: Asian High: 114, Open: 110, Asian Low: 106",
+          "02:45 ET Excursion: Sweeps 106 -> Prints 103, Breaks 112 -> Leaves FVG 108-110",
+          "Risk & Target: Entry: 109, Stop: 102, Targets: 114 -> 124 (2.1R)",
+          "Numeric Map tool option"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Mid-session improvisation by failing to quantify the sweep wick, reclaim, FVG boundary, and stop distance beforehand"
         ],
-        "verifiedAt": "2026-12-25T14:29:34.788Z"
+        "verifiedAt": "2026-12-30T12:50:17.264Z",
+        "source": "gemini"
       }
     },
     {
@@ -169,18 +158,19 @@
       "domHash": "d8073a01e346a96c",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Always demand sweep + Midnight Open reclaim + MSS displacement before treating an opening breakout as a Judas Swing reversal. on \"Judas Swing: The Fake Move Before the Real One\". Always demand sweep + Midnight Open reclaim + MSS displacement before treating an opening breakout as a Judas Swing reversal. Includes interactive step/playback controls.",
+        "summary": "The motion study breaks down the Bullish London Judas Swing pattern across sequential stages, showing Asian consolidation, a fake breakout raid below the Asian low, and subsequent distribution clearing the Asian high.",
         "keyElements": [
-          "Asian High (114)",
-          "00:00 Open (110)",
-          "Asian Low (106)",
-          "1. Asian Balance Around 110"
+          "Asian High (114) and Asian Low (106)",
+          "00:00 Midnight Open (110)",
+          "Stage 1: Asian consolidation locking 106-114",
+          "Stage 2: Fake dive raid below Asian low triggering sell stops",
+          "Stage 4: Distribution clearing the 114 high"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Treating an opening breakout as a Judas Swing reversal without demanding a sweep, Midnight Open reclaim, and MSS displacement"
         ],
-        "verifiedAt": "2026-12-25T14:31:11.219Z"
+        "verifiedAt": "2026-12-30T12:50:29.506Z",
+        "source": "gemini"
       }
     },
     {
@@ -191,14 +181,26 @@
       "domHash": "372c7b914c92f4bb",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-jsw-figure-calculator on \"Judas Swing: The Fake Move Before the Real One\".",
+        "summary": "The image shows an interactive calculator titled Live Judas Swing vs. Trend Breakout Classifier. It includes input fields for 00:00 Midnight Open, Asian High, Asian Low, Opening Excursion Price, Session Window (ET), and Midnight Reclaim + MSS. Based on the inputs, it displays results for Asian Range Width, Excursion Type, Classification, and a Target Focus risk guardrail note.",
         "keyElements": [
-          "SVG element (figure[data-jsw-figure=\"calculator\"])"
+          "00:00 Midnight Open set to 110",
+          "Asian High set to 114",
+          "Asian Low set to 106",
+          "Opening Excursion Price set to 103",
+          "Session Window set to London Open (02:00-05:00)",
+          "Midnight Reclaim + MSS set to Confirmed (Displacement MSS)",
+          "Asian Range Width calculated as 8",
+          "Excursion Type showing Bullish Sell-Stop Sweep Below Asian Low & Midnight Open",
+          "Classification showing Confirmed Bullish Judas Reversal Candidate",
+          "Target Focus and Risk Guardrail instructions at the bottom"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Misinterpreting a trend breakout as a genuine reversal without waiting for a confirmed displacement MSS",
+          "Failing to place structural invalidation strictly below the excursion low",
+          "Incorrectly identifying the Asian range width or excursion prices"
         ],
-        "verifiedAt": "2026-12-25T14:32:46.722Z"
+        "verifiedAt": "2026-12-30T12:50:32.615Z",
+        "source": "gemini"
       }
     },
     {
@@ -209,14 +211,21 @@
       "domHash": "5ca09f444a325bfb",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-jsw-figure-sequence on \"Judas Swing: The Fake Move Before the Real One\".",
+        "summary": "The image shows a diagram illustrating the Four-Step Judas Swing Confirmation & Execution Routine, detailing the first step to lock 00:00 and Asian bounds.",
         "keyElements": [
-          "SVG element (figure[data-jsw-figure=\"sequence\"])"
+          "Four-Step Judas Swing Confirmation & Execution Routine",
+          "1. Lock 00:00 & Asian Bounds",
+          "2. Observe Opening Sweep",
+          "3. Require Reclaim + MSS",
+          "4. Execute With Wick Stop",
+          "Record the 00:00 America/New_York Midnight Open and finished Asian High/Low before 02:00 ET."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Not recording the 00:00 America/New_York Midnight Open",
+          "Failing to note the finished Asian High/Low before 02:00 ET"
         ],
-        "verifiedAt": "2026-12-25T14:34:21.996Z"
+        "verifiedAt": "2026-12-30T12:50:36.762Z",
+        "source": "gemini"
       }
     },
     {
@@ -227,14 +236,22 @@
       "domHash": "365244a5dcf1e544",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-jsw-figure-checklist on \"Judas Swing: The Fake Move Before the Real One\".",
+        "summary": "The image outlines three Judas Swing traps and six verification gates, providing a checklist to avoid common trading pitfalls related to fake breakouts and proper timing alignments.",
         "keyElements": [
-          "SVG element (figure[data-jsw-figure=\"checklist\"])"
+          "Chart timezone confirmed as DST-aware America/New_York",
+          "00:00 ET Midnight Open and finished Asian High/Low marked cleanly before 02:00 ET",
+          "Excursion swept an external boundary inside London (02:00-05:00) or NY (08:30-10:00) window",
+          "Sharp reclaim across Midnight Open verified alongside decisive MSS displacement",
+          "Actionable FVG or Breaker type present aligned with higher-timeframe draw",
+          "Stop placed strictly beyond the manipulation extreme wick; unshifted breakouts skipped"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Blind Opening Fade: Shorting or buying every Asian range breakout without waiting for MSS displacement back inside",
+          "Wrong Clock Alignment: Forgetting Daylight Saving Time shifts and monitoring stale fixed UTC offsets instead of NY time",
+          "Fighting HTF Expansion: Calling a runaway higher-timeframe continuation move a Judas fakeout until multiple stops fail"
         ],
-        "verifiedAt": "2026-12-25T14:35:57.360Z"
+        "verifiedAt": "2026-12-30T12:50:42.671Z",
+        "source": "gemini"
       }
     }
   ]

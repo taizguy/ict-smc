@@ -95,21 +95,19 @@
       "domHash": "f01625858234ef91",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Always declare whether an anchor uses official exchange settlement or last chart close—they are not automatically identical. on \"Opening Gaps: NDOG, NWOG and RTH\". Always declare whether an anchor uses official exchange settlement or last chart close—they are not automatically identical.",
+        "summary": "The image shows an Opening Gap Matrix comparing NDOG, NWOG, RTH Gap, and Midnight Range with details on their calculations and an instruction to declare whether an anchor uses official exchange settlement or last chart close.",
         "keyElements": [
-          "NDOG",
-          "Daily close -> daily open",
-          "Track settlement vs bar",
-          "NWOG",
-          "Friday -> Sunday reopen",
-          "e.g., 104–108 (CE 106)",
-          "RTH Gap",
-          "Prior RTH -> 09:30 open"
+          "NDOG: Daily close to daily open, track settlement vs bar",
+          "NWOG: Friday to Sunday reopen, e.g., 104-108 (CE 106)",
+          "RTH Gap: Prior RTH to 09:30 open, e.g., 108-120 (CE 114)",
+          "Midnight Range: 00:00-00:30 high-low, e.g., 200-208 (Mid 204)",
+          "Caption instruction: Always declare whether an anchor uses official exchange settlement or last chart close"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming official exchange settlement and last chart close are automatically identical"
         ],
-        "verifiedAt": "2026-12-25T09:37:46.021Z"
+        "verifiedAt": "2026-12-30T12:53:34.427Z",
+        "source": "gemini"
       }
     },
     {
@@ -121,14 +119,24 @@
       "domHash": "ee0f5900139b5a5d",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Unvisited older gaps remain historical context—not a debt the market is required to repay. on \"Opening Gaps: NDOG, NWOG and RTH\". Unvisited older gaps remain historical context—not a debt the market is required to repay.",
+        "summary": "The image shows an Opening Gap Quartile, CE & Traversal Calculator (Synthetic) displaying input values for Prior Close, New Session Open, and Observed Retrace Price, along with calculated fields for Gap Interval, 50% CE Midpoint, Quarters, and Traversal Status.",
         "keyElements": [
-          "SVG element (figure[data-og-figure=\"calculator\"])"
+          "Opening Gap Quartile, CE & Traversal Calculator (Synthetic)",
+          "Prior Close / Settlement input value of 120",
+          "New Session Open input value of 108",
+          "Observed Retrace Price input value of 114",
+          "Gap Interval (Size) of 108-120 (12)",
+          "50% CE Midpoint of 114.00",
+          "Quarters (25% / 75%) of 111.00 / 117.00",
+          "Traversal Status showing Midpoint Reached (50% CE, Not Full Fill)",
+          "Discount Opening Gap description noting that a half-gap touch at 50% CE is NOT a full fill"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming a half-gap touch at 50% CE is a full fill",
+          "Treating unvisited older gaps as a debt the market is required to repay"
         ],
-        "verifiedAt": "2026-12-25T09:39:22.136Z"
+        "verifiedAt": "2026-12-30T12:53:38.259Z",
+        "source": "gemini"
       }
     },
     {
@@ -140,22 +148,22 @@
       "domHash": "6c16eebbdeabc2a8",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Separate half-gap CE touches from full 120 traversals, and verify whether price closes past the 112 CISD run open. on \"Opening Gaps: NDOG, NWOG and RTH\". Separate half-gap CE touches from full 120 traversals, and verify whether price closes past the 112 CISD run open. Includes interactive step/playback controls.",
+        "summary": "An interactive trading education interface showing the Opening Gap (108-120) and CISD (112) stage, specifically highlighting Stage 4: Rejection Away where price rejects from the 114 CE down to 105.6 without reaching the 120 far edge.",
         "keyElements": [
-          "CE 114",
-          "CISD Open 112",
-          "Prev",
-          "Open",
-          "B2",
-          "RTH Gap: 108–120",
-          "CE 114 (50%)",
-          "B2 Close: 110.2"
+          "Interactive Opening Gap (108-120) & CISD (112) Stage (Synthetic)",
+          "CE 114 Half-Gap Rejection button",
+          "Stage buttons: 1. Discount Gap (120->108), 2. Bearish Run (112), 3. Half-Gap CE (114), 4. Rejection Away",
+          "Candlestick chart displaying Prev, Open, B2, B3, B4, and B5 candles",
+          "RTH Gap: 108-120 (CE 114 (50%)) indicator box",
+          "B5 Close: 105.6 indicator box",
+          "Explanatory text for Stage 4: Rejection Away"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to separate half-gap CE touches from full 120 traversals",
+          "Not verifying whether price closes past the 112 CISD run open"
         ],
-        "verifiedAt": "2026-12-25T09:40:58.617Z"
+        "verifiedAt": "2026-12-30T12:53:43.123Z",
+        "source": "gemini"
       }
     },
     {
@@ -167,19 +175,18 @@
       "domHash": "b046dbc57cf21561",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Never erase untouched historical gaps or merge overlapping RTH and NWOG levels into an undated rectangle. on \"Opening Gaps: NDOG, NWOG and RTH\". Never erase untouched historical gaps or merge overlapping RTH and NWOG levels into an undated rectangle.",
+        "summary": "The figure illustrates a Structured Gap Register showing how to keep overlapping gap origins separate between an RTH Gap and an NWOG level.",
         "keyElements": [
-          "Entry 1: RTH Gap (108–120 | CE 114)",
-          "Log: Type, Date, Contract, 2 Timestamps",
-          "Status: Untouched / Midpoint / Traversed",
-          "Entry 2: NWOG (112–116 | CE 114)",
-          "Overlaps price yet keeps separate origin",
-          "Track revisit count & retention/expiry rule"
+          "Section indicator 50.6 & 58.6",
+          "Entry 1: RTH Gap (108-120 | CE 114) with status tracking for Untouched, Midpoint, and Traversed",
+          "Entry 2: NWOG (112-116 | CE 114) tracking price overlap, separate origin, revisit count, and retention or expiry rule"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Erasing untouched historical gaps",
+          "Merging overlapping RTH and NWOG levels into an undated rectangle"
         ],
-        "verifiedAt": "2026-12-25T09:42:33.866Z"
+        "verifiedAt": "2026-12-30T12:53:49.729Z",
+        "source": "gemini"
       }
     },
     {
@@ -191,21 +198,19 @@
       "domHash": "bc614d251721ff46",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Both gaps share midpoint 114 and quarters 111/117, yet session delivery begins at opposite edges—always mark opening-side vs. far edge. on \"Opening Gaps: NDOG, NWOG and RTH\". Both gaps share midpoint 114 and quarters 111/117, yet session delivery begins at opposite edges—always mark opening-side vs. far edge.",
+        "summary": "The diagram compares a Discount Opening Gap (Close 120 to Open 108) with a Premium Opening Gap (Close 108 to Open 120). Both share a midpoint at 114 and quarters at 111/117, but session delivery begins at opposite edges.",
         "keyElements": [
-          "Discount Gap (Close 120 -> Open 108)",
-          "Far Edge: 120 (Full Traversal)",
-          "CE 50%: 114 (Rise from 108)",
-          "Opening Edge: 108",
-          "Premium Gap (Close 108 -> Open 120)",
-          "Opening Edge: 120",
-          "CE 50%: 114 (Drop from 120)",
-          "Far Edge: 108 (Full Traversal)"
+          "Discount Gap with Far Edge at 120 and Opening Edge at 108",
+          "Premium Gap with Opening Edge at 120 and Far Edge at 108",
+          "Shared midpoint CE 50% at 114 for both gaps",
+          "Shared quarter levels at 111 and 117"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing the opening-side edge with the far edge",
+          "Failing to mark the correct session delivery direction based on gap orientation"
         ],
-        "verifiedAt": "2026-12-25T09:44:09.256Z"
+        "verifiedAt": "2026-12-30T12:53:52.746Z",
+        "source": "gemini"
       }
     },
     {
@@ -217,20 +222,19 @@
       "domHash": "534bd7e23911b88f",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Specify the preceding candle run and close convention in advance—CISD does not guarantee the full 120 gap will fill. on \"Opening Gaps: NDOG, NWOG and RTH\". Specify the preceding candle run and close convention in advance—CISD does not guarantee the full 120 gap will fill.",
+        "summary": "The image illustrates a Bullish CISD Reference showing the difference between a wick rejection, which does not confirm CISD, and a completed close, which satisfies CISD based on a bearish run open at 112.",
         "keyElements": [
-          "Wick Reject (Does NOT Confirm CISD)",
-          "Bearish Run Open: 112",
-          "Wicks to 113, closes back at 111",
-          "Fails completed-close-above-112 rule",
-          "Completed Close (CISD Satisfied)",
-          "Body closes decisively at 113 (>112)",
-          "Separate from swing-based BOS/MSS"
+          "Bullish CISD Reference (112): Wick Spike vs. Completed Close",
+          "Wick Reject box showing Wicks to 113, closes back at 111, failing the completed-close-above-112 rule",
+          "Completed Close box showing Body closes decisively at 113 (>112), satisfying CISD",
+          "Caption stating: Specify the preceding candle run and close convention in advance—CISD does not guarantee the full 120 gap will fill."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating a wick reject that touches 113 but closes back at 111 as a confirmed CISD",
+          "Failing to separate the completed close rule from swing-based BOS/MSS"
         ],
-        "verifiedAt": "2026-12-25T09:45:45.148Z"
+        "verifiedAt": "2026-12-30T12:53:58.179Z",
+        "source": "gemini"
       }
     },
     {
@@ -242,15 +246,19 @@
       "domHash": "92fe6d6bd5f02131",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "A clean first revisit to a midpoint differs materially from a level chopped five times—log visit counts honestly. on \"Opening Gaps: NDOG, NWOG and RTH\". A clean first revisit to a midpoint differs materially from a level chopped five times—log visit counts honestly. Includes interactive step/playback controls.",
+        "summary": "The provided image displays an Interactive 4-Step Opening Gap & CISD Verification Sequence, currently showing Step 1 which covers verifying settlement versus the last bar and session template.",
         "keyElements": [
-          "INTERACTIVE element (figure[data-og-figure=\"sequence\"])"
+          "Interactive 4-Step Opening Gap & CISD Verification Sequence widget",
+          "Step 1 active tab: Verify Settlement vs. Last Bar & Session Template",
+          "Instructions to record the exact instrument, contract, timezone, and anchor type",
+          "Step navigation buttons for Step 1, Step 2, Step 3, and Step 4"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to log visit counts honestly when levels are repeatedly chopped",
+          "Confusing official settlement with the last chart close"
         ],
-        "verifiedAt": "2026-12-25T09:47:20.682Z"
+        "verifiedAt": "2026-12-30T12:54:02.458Z",
+        "source": "gemini"
       }
     },
     {
@@ -262,14 +270,22 @@
       "domHash": "72cf6126a9f02fe2",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Preserve historical register records even after removing older gap boxes from your active chart. on \"Opening Gaps: NDOG, NWOG and RTH\". Preserve historical register records even after removing older gap boxes from your active chart.",
+        "summary": "The image shows the 6-Gate Gap Register & CISD Verification Checklist from a trading education page about opening gaps, featuring six specific items to verify anchors, separation of gap types, edges and levels, CE touches, CISD closes, and gap logging rules.",
         "keyElements": [
-          "SVG element (figure[data-og-figure=\"checklist\"])"
+          "Verified whether the prior anchor is official exchange settlement or last plotted chart bar.",
+          "Kept NDOG, NWOG, RTH gaps, 00:00-00:30 midnight range, and 3-candle FVGs clearly separated.",
+          "Marked opening-side edge vs. far edge (discount vs. premium opening gap) and 25% / 50% CE / 75% levels.",
+          "Distinguished a half-gap CE touch from a full traversal to the far closing edge.",
+          "Required a completed close through the defined opposing candle-run open for CISD.",
+          "Logged overlapping gaps separately in a dated Gap Register with explicit expiry/retention rules."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to preserve historical register records after removing older gap boxes from the active chart.",
+          "Mixing up NDOG, NWOG, RTH gaps, and 3-candle FVGs without clear separation.",
+          "Confusing a half-gap CE touch with a full traversal to the far closing edge."
         ],
-        "verifiedAt": "2026-12-25T09:48:56.088Z"
+        "verifiedAt": "2026-12-30T12:54:06.117Z",
+        "source": "gemini"
       }
     }
   ]

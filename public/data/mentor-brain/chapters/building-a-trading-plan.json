@@ -90,21 +90,21 @@
       "domHash": "abd3ff7411632a3f",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Every pillar constrains one live decision so nothing is left to mid-candle improvisation. on \"Building a Trading Plan\". Every pillar constrains one live decision so nothing is left to mid-candle improvisation.",
+        "summary": "The image illustrates the Six Core Pillars of a Complete Trading Plan, designed to constrain live decisions and avoid mid-candle improvisation.",
         "keyElements": [
-          "1. Objectives",
-          "Process & Adherence",
-          "2. Scope",
-          "Pairs & NY Window",
-          "3. Risk Caps",
-          "1% Max / -2R Lock",
-          "4. Setup Spec",
-          "Binary POI + Trigger"
+          "1. Objectives: Process & Adherence",
+          "2. Scope: Pairs & NY Window",
+          "3. Risk Caps: 1% Max / -2R Lock",
+          "4. Setup Spec: Binary POI + Trigger",
+          "5. Execution: SL, Partial & Exit",
+          "6. Review: v1.0 -> 25-Trade Lock"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Leaving live trading decisions to mid-candle improvisation",
+          "Failing to establish clear objectives, scope, risk caps, setup specifications, execution rules, and review processes"
         ],
-        "verifiedAt": "2026-12-25T19:46:01.371Z"
+        "verifiedAt": "2026-12-30T12:17:41.845Z",
+        "source": "gemini"
       }
     },
     {
@@ -116,19 +116,19 @@
       "domHash": "b48790907d730900",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Keep deep study notes in your playbook and pin only actionable Yes/No gates beside your monitor. on \"Building a Trading Plan\". Keep deep study notes in your playbook and pin only actionable Yes/No gates beside your monitor.",
+        "summary": "The image compares a 30-page theory binder used for weekend study with a one-page live desk card used during live sessions, highlighting the difference between slow historical essays and fast actionable checklists.",
         "keyElements": [
-          "30-Page Study Binder (Weekend Only)",
-          "Full macro essays & historical case screenshots",
-          "Too slow to scan during live 5-minute entries",
-          "One-Page Desk Card (Live Sessions)",
-          "Scope + Risk Caps + 5-Gate Binary Checklist",
-          "Readable in 10 seconds before every order click"
+          "30-Page Study Binder (Weekend Only) featuring full macro essays and historical case screenshots",
+          "One-Page Desk Card (Live Sessions) featuring scope, risk caps, and a 5-gate binary checklist",
+          "Desk Usability indicator and help icon",
+          "Caption advising to keep deep study notes in the playbook and pin actionable Yes/No gates beside the monitor"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Using a 30-page study binder which is too slow to scan during live 5-minute entries",
+          "Failing to separate deep weekend study material from quick live session checklists"
         ],
-        "verifiedAt": "2026-12-25T19:47:35.758Z"
+        "verifiedAt": "2026-12-30T12:17:54.842Z",
+        "source": "gemini"
       }
     },
     {
@@ -140,21 +140,21 @@
       "domHash": "14e5fd133cfde69f",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Pre-committed If-Then rules protect capital when live conditions turn abnormal. on \"Building a Trading Plan\". Pre-committed If-Then rules protect capital when live conditions turn abnormal.",
+        "summary": "The image shows a Pre-Written If-Then Contingency Matrix from a trading education page, detailing pre-committed rules designed to protect capital when live conditions turn abnormal.",
         "keyElements": [
-          "News < 15m",
-          "Cancel limits / wait",
-          "Gap Past Entry",
-          "Log missed / no chase",
-          "Daily -2R Hit",
-          "Lock platform for day",
-          "Feed Outage",
-          "Verify SL on backup"
+          "Pre-Written If-Then Contingency Matrix title",
+          "News < 15m condition with instruction to cancel limits / wait",
+          "Gap Past Entry condition with instruction to log missed / no chase",
+          "Daily -2R Hit condition with instruction to lock platform for day",
+          "Feed Outage condition with instruction to verify SL on backup"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to pre-commit to rules before live conditions turn abnormal",
+          "Chasing trades when a gap past entry occurs",
+          "Ignoring daily loss limits like the -2R hit condition"
         ],
-        "verifiedAt": "2026-12-25T19:49:10.485Z"
+        "verifiedAt": "2026-12-30T12:17:56.818Z",
+        "source": "gemini"
       }
     },
     {
@@ -166,17 +166,20 @@
       "domHash": "c9b3292b1500e7b8",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic planning simulation: locking rules across 20–30 trades prevents strategy drift and enables clean version upgrades. on \"Building a Trading Plan\". Synthetic planning simulation: locking rules across 20–30 trades prevents strategy drift and enables clean version upgrades. Includes interactive step/playback controls.",
+        "summary": "A motion study showing the simulation of locked v1.0 execution versus mid-streak rule hopping, detailing stages of trade samples, locking rules, and auditing to prevent strategy drift.",
         "keyElements": [
-          "0.0R",
-          "1. v1.0 Frozen (Trade 1–5)",
-          "v1.0 Locked"
+          "Motion Study: Locked v1.0 Sample vs. Mid-Streak Rule Hopping",
+          "Locked v1.0 Execution, Mid-Streak Rule Hopping, and Versioned v1.1 Refinement tabs",
+          "Stage progressions showing frozen trade blocks and clean data sets",
+          "Synthetic planning simulation text highlighting rule locking across 20-30 trades"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Mid-streak rule hopping",
+          "Strategy drift due to changing rules before sample completion",
+          "Failing to lock rules across a sufficient number of trades for clean version upgrades"
         ],
-        "verifiedAt": "2026-12-25T19:50:46.311Z"
+        "verifiedAt": "2026-12-30T12:18:03.909Z",
+        "source": "gemini"
       }
     },
     {
@@ -187,14 +190,20 @@
       "domHash": "ed10142abf64dafb",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-tpl-figure-calculator on \"Building a Trading Plan\".",
+        "summary": "The image shows the Live Trading Plan Completeness and Risk-Cap Auditor interface from the Building a Trading Plan page. It includes input fields for Risk per Trade, Daily Stop Lock, Max Concurrent Open Trades, and Locked Sample Size, alongside calculated output boxes for Worst-Case Open Heat, Max Daily Loss Budget, and Plan Structural Score.",
         "keyElements": [
-          "SVG element (figure[data-tpl-figure=\"calculator\"])"
+          "Live Trading Plan Completeness and Risk-Cap Auditor header",
+          "Input fields for Risk per Trade (%), Daily Stop Lock (R), Max Concurrent Open Trades, and Locked Sample Size",
+          "Output metrics for Worst-Case Open Heat, Max Daily Loss Budget, and Plan Structural Score",
+          "Plan Audit description card recommending a single one-page execution card and trade logging under version tags"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to set strict limits on daily loss budgets and concurrent open trades",
+          "Not maintaining a locked sample size for testing the trading plan",
+          "Neglecting to distill locked risk caps onto a single execution card beside the chart"
         ],
-        "verifiedAt": "2026-12-25T19:52:21.932Z"
+        "verifiedAt": "2026-12-30T12:18:15.783Z",
+        "source": "gemini"
       }
     },
     {
@@ -206,21 +215,18 @@
       "domHash": "a3ff642d38dd55aa",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Never mix two rule versions inside the same performance tally. on \"Building a Trading Plan\". Never mix two rule versions inside the same performance tally.",
+        "summary": "The diagram illustrates the Plan Version Control Cycle, detailing four sequential steps from writing a version and running trades to auditing data and releasing an updated version.",
         "keyElements": [
-          "1. Write v1.0",
-          "Freeze Rules",
-          "2. Run 20–30 Trades",
-          "No Mid-Sample Edits",
-          "3. Audit Data",
-          "A-Grade Metrics Only",
-          "4. Release v1.1",
-          "Test Out-of-Sample"
+          "1. Write v1.0 with Freeze Rules",
+          "2. Run 20-30 Trades with No Mid-Sample Edits",
+          "3. Audit Data using A-Grade Metrics Only",
+          "4. Release v1.1 with Test Out-of-Sample"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Mixing two rule versions inside the same performance tally"
         ],
-        "verifiedAt": "2026-12-25T19:53:56.934Z"
+        "verifiedAt": "2026-12-30T12:18:18.095Z",
+        "source": "gemini"
       }
     },
     {
@@ -231,14 +237,20 @@
       "domHash": "4136b5f3ce12f853",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-tpl-figure-sequence on \"Building a Trading Plan\".",
+        "summary": "The image shows a diagram titled 'Four-Step Trading Plan Drafting Sequence' which outlines four sequential steps for building a trading plan. Step 1, currently highlighted, is 'Fix Scope & Clock' with the accompanying instruction to choose 1-2 instruments and one realistic daily session window aligned with your schedule.",
         "keyElements": [
-          "SVG element (figure[data-tpl-figure=\"sequence\"])"
+          "Step 1: Fix Scope & Clock",
+          "Step 2: Lock Risk & Drawdown",
+          "Step 3: Write Setup & Contingencies",
+          "Step 4: Commit 25-Trade v1.0 Lock",
+          "Explanatory description for Step 1: Choose 1-2 instruments and one realistic daily session window aligned with your schedule."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Not following the sequential drafting steps",
+          "Failing to align instruments and session windows with one's actual schedule"
         ],
-        "verifiedAt": "2026-12-25T19:55:32.747Z"
+        "verifiedAt": "2026-12-30T12:18:22.216Z",
+        "source": "gemini"
       }
     },
     {
@@ -249,14 +261,22 @@
       "domHash": "910b214efc03c7f5",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-tpl-figure-checklist on \"Building a Trading Plan\".",
+        "summary": "The image outlines three plan-writing traps to avoid and six essential written plan gates to include when building a trading plan.",
         "keyElements": [
-          "SVG element (figure[data-tpl-figure=\"checklist\"])"
+          "Allowed instruments, session hours, and no-trade holidays explicitly listed",
+          "Per-trade risk <= 1.0%, concurrent exposure cap, and daily -2R/-3R lock specified",
+          "Binary setup criteria, invalidation placement, and target/partial rules written",
+          "If-Then contingencies documented for CPI/FOMC releases, gaps, and outages",
+          "Live rules distilled onto a crisp one-page execution card beside the monitor",
+          "Plan tagged Version 1.0 and locked for 20 to 30 logged trades before revision"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "30-Page Unread Essay: Burying binary triggers inside long theory notes",
+          "Income Quota Goals: Writing make $300 daily pressures to force low-quality trades",
+          "Unversioned Rule Edits: Tweaking stops after every two losses to destroy sample comparability"
         ],
-        "verifiedAt": "2026-12-25T19:57:09.358Z"
+        "verifiedAt": "2026-12-30T12:18:35.694Z",
+        "source": "gemini"
       }
     }
   ]

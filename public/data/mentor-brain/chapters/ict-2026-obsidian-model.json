@@ -83,21 +83,18 @@
       "domHash": "009d94c65bec766e",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-obs-figure-anchor-blueprint on \"Obsidian Model: Context and Anchors\".",
+        "summary": "The diagram displays Fig. 01, representing the Obsidian Conditional State Machine which follows a 'needs first then' structure with three sequential steps, accompanied by a misconception banner at the bottom.",
         "keyElements": [
-          "FIG. 01 · OBSIDIAN CONDITIONAL STATE MACHINE (NEEDS FIRST → THEN)",
-          "01 · NEEDS FIRST",
-          "Daily Reference + CE",
-          "Opposing wick / gap 120–128",
-          "50% CE = 124 invalidation",
-          "02 · THEN OBSERVE",
-          "07–09 NY + Protraction",
-          "Pre-market 100–116 frozen"
+          "01 - NEEDS FIRST: Daily Reference + CE, opposing wick / gap 120-128, 50% CE = 124 invalidation",
+          "02 - THEN OBSERVE: 07-09 NY + Protraction, pre-market 100-116 frozen, timestamp post-09:30 highs",
+          "03 - THEN RETURN: Close Below Trigger, return to 121 limit, target pre-market 116",
+          "MISCONCEPTION BANNER: A rise into 120-128 alone is NOT proof of bearish control."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming a rise into 120-128 alone is proof of bearish control"
         ],
-        "verifiedAt": "2026-12-25T16:56:53.883Z"
+        "verifiedAt": "2026-12-30T12:37:10.242Z",
+        "source": "gemini"
       }
     },
     {
@@ -109,22 +106,26 @@
       "domHash": "e4b88c75d9fe50d5",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Anchored Protraction on \"Obsidian Model: Context and Anchors\". Includes interactive step/playback controls.",
+        "summary": "The image illustrates the Obsidian Model focusing on Morning Protraction into Daily CE, highlighting specific price references, time windows, and the distinction between protraction and reversal.",
         "keyElements": [
-          "MORNING PROTRACTION INTO DAILY CE",
-          "DAILY REFERENCE 120–128 · CE 124 · PRE-MARKET 100–116",
-          "09:40 → 09:50 NY",
-          "Daily CE 124 (Invalidation)",
+          "Morning Protraction into Daily CE",
+          "Daily Reference 120-128",
+          "CE 124",
+          "Pre-market 100-116",
+          "Time window 09:40 to 09:50 NY",
           "Protraction high 124",
-          "B1",
-          "B2",
-          "B3"
+          "Daily CE 124 (Invalidation) dashed line",
+          "Candlesticks labeled B1, B2, and B3 showing rising price action",
+          "Protraction not equal to reversal note stating rising into 120-128 is only the test event, not proof",
+          "Qualifying response note requiring a close below 120 before evaluating return"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Treating protraction as an automatic reversal",
+          "Mistaking the test event (rising into 120-128) as definitive proof",
+          "Failing to wait for a qualifying response such as a close below 120 before evaluating return"
         ],
-        "verifiedAt": "2026-12-25T16:58:29.249Z"
+        "verifiedAt": "2026-12-30T12:37:15.082Z",
+        "source": "gemini"
       }
     },
     {
@@ -135,20 +136,18 @@
       "domHash": "b95c099dfa387b95",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-obs-figure-invalidation-gate on \"Obsidian Model: Context and Anchors\".",
+        "summary": "The figure illustrates the criteria distinguishing a valid rejection path from a cancelled or invalidated setup based on price levels 120 and 124.",
         "keyElements": [
-          "FIG. 04 · REJECTION BELOW 120 VS. CONTINUED CLOSES ABOVE 124",
-          "VALID REJECTION PATH",
-          "Wick probes 124 CE; body closes < 120.",
-          "Wait for conditional return to 121.",
-          "CANCELLED / INVALIDATED",
-          "Consecutive candle bodies close > 124.",
-          "Conflicts with bearish bias; stand down."
+          "Fig. 04 - Rejection below 120 vs. continued closes above 124",
+          "Valid Rejection Path: Wick probes 124 CE; body closes < 120. Wait for conditional return to 121.",
+          "Cancelled / Invalidated: Consecutive candle bodies close > 124. Conflicts with bearish bias; stand down."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to wait for a conditional return to 121 on a valid rejection path",
+          "Trading when consecutive candle bodies close above 124, which conflicts with bearish bias"
         ],
-        "verifiedAt": "2026-12-25T17:00:04.887Z"
+        "verifiedAt": "2026-12-30T12:37:18.008Z",
+        "source": "gemini"
       }
     },
     {
@@ -159,21 +158,18 @@
       "domHash": "744b7cf8648d51b4",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-obs-figure-scenario-tree on \"Obsidian Model: Context and Anchors\".",
+        "summary": "The image shows a diagram labeled FIG. 05 detailing three pre-declared references before protraction, consisting of a daily area, pre-market interval, and a destination.",
         "keyElements": [
-          "FIG. 05 · THREE PRE-DECLARED REFERENCES BEFORE PROTRACTION",
-          "1. DAILY AREA",
-          "120–128 Bearish Zone",
-          "50% CE = 124",
-          "2. PRE-MARKET",
-          "100–116 Interval",
-          "Completed 07–09 NY",
-          "3. DESTINATION"
+          "1. Daily Area: 120-128 Bearish Zone with 50% CE = 124",
+          "2. Pre-Market: 100-116 Interval completed 07-09 NY",
+          "3. Destination: Return Toward 116 After close < 120"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to track all three pre-declared references before protraction",
+          "Misinterpreting the daily area and pre-market interval values"
         ],
-        "verifiedAt": "2026-12-25T17:01:39.826Z"
+        "verifiedAt": "2026-12-30T12:37:22.381Z",
+        "source": "gemini"
       }
     },
     {
@@ -184,20 +180,18 @@
       "domHash": "df7d46000038a1da",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-obs-figure-range-diff on \"Obsidian Model: Context and Anchors\".",
+        "summary": "The image shows FIG. 06, which provides an anchor comparison between V1 at 09:40 NY and V2 at 09:50 NY, detailing their ranges, widths, midpoints, and update conditions.",
         "keyElements": [
-          "FIG. 06 · V1 (09:40) VS. V2 (09:50) ANCHOR COMPARISON",
-          "V1 · 09:40 NY (100 → 120)",
-          "Width: 20.0 · Midpoint: 110.0",
-          "Available before 124 traded",
-          "V2 · 09:50 NY (100 → 124)",
-          "Width: 24.0 · Midpoint: 112.0",
-          "Updated when 124 printed"
+          "FIG. 06 - V1 (09:40) VS. V2 (09:50) ANCHOR COMPARISON",
+          "V1 at 09:40 NY with a range of 100 to 120, Width: 20.0, Midpoint: 110.0, and Available before 124 traded",
+          "V2 at 09:50 NY with a range of 100 to 124, Width: 24.0, Midpoint: 112.0, and Updated when 124 printed"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing V1 and V2 anchor metrics",
+          "Misinterpreting the width and midpoint values for each version"
         ],
-        "verifiedAt": "2026-12-25T17:03:14.941Z"
+        "verifiedAt": "2026-12-30T12:37:29.026Z",
+        "source": "gemini"
       }
     },
     {
@@ -208,21 +202,20 @@
       "domHash": "a010cec6ac60cf27",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-obs-figure-outcome-matrix on \"Obsidian Model: Context and Anchors\".",
+        "summary": "The image shows Figure 07, titled 'Four Mutually Exclusive Audit Outcomes', outlining four distinct possible results in the Obsidian Model: Valid Fill, No Fill, Filled Failure, and Pre-Cancelled.",
         "keyElements": [
-          "FIG. 07 · FOUR MUTUALLY EXCLUSIVE AUDIT OUTCOMES",
-          "VALID FILL",
-          "Tags 121, holds < 124, hits 116",
-          "NO FILL",
-          "Drops 120→116; misses 121 limit",
-          "FILLED FAILURE",
-          "Tags 121, then closes > 124 stop",
-          "PRE-CANCELLED"
+          "FIG. 07 - FOUR MUTUALLY EXCLUSIVE AUDIT OUTCOMES",
+          "VALID FILL: Tags 121, holds < 124, hits 116",
+          "NO FILL: Drops 120 to 116; misses 121 limit",
+          "FILLED FAILURE: Tags 121, then closes > 124 stop",
+          "PRE-CANCELLED: Closes > 124 before trigger"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing a Valid Fill with a Filled Failure by ignoring stop conditions",
+          "Misinterpreting a Pre-Cancelled outcome when price moves past the trigger level prematurely"
         ],
-        "verifiedAt": "2026-12-25T17:04:49.240Z"
+        "verifiedAt": "2026-12-30T12:37:33.767Z",
+        "source": "gemini"
       }
     }
   ]

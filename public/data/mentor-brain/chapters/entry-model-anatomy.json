@@ -100,21 +100,20 @@
       "domHash": "62234146eec41289",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Every ICT setup checks these six layers in sequence; skipping upstream context turns geometric triggers into noise. on \"What Is an Entry Model? Anatomy of a Setup\". Every ICT setup checks these six layers in sequence; skipping upstream context turns geometric triggers into noise.",
+        "summary": "The diagram displays the six chronological layers of any valid ICT entry model, outlining the sequential pipeline from higher timeframe draw on liquidity to structural stop and target.",
         "keyElements": [
           "1. HTF Draw on Liquidity",
-          "Where is Daily/4H drawing?",
           "2. Authorized Time Window",
-          "Killzone or :50–:10 NY Macro",
           "3. Observable Liquidity Sweep",
-          "Stops cleared at swing H/L",
           "4. Displacement + MSS",
-          "Energetic shift confirms flow"
+          "5. PD Array Entry Trigger",
+          "6. Structural Stop + Target"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Skipping upstream context which turns geometric triggers into noise"
         ],
-        "verifiedAt": "2026-12-25T13:41:12.350Z"
+        "verifiedAt": "2026-12-30T12:33:20.815Z",
+        "source": "gemini"
       }
     },
     {
@@ -126,21 +125,18 @@
       "domHash": "329e967004e2941c",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Recognizable ICT models do not reinvent market logic—they specify tighter filters inside the same six stages. on \"What Is an Entry Model? Anatomy of a Setup\". Recognizable ICT models do not reinvent market logic—they specify tighter filters inside the same six stages.",
+        "summary": "The diagram illustrates how famous ICT setups map onto the exact same architecture, showing that recognizable ICT models specify tighter filters inside the same six stages rather than reinventing market logic.",
         "keyElements": [
-          "Silver Bullet",
-          "Specializes Layer 2:",
-          "Fixed 60-min hour + FVG",
-          "Judas Swing",
-          "Specializes Layer 3:",
-          "00:00 Open raid sweep",
-          "Unicorn Model",
-          "Specializes Layer 5:"
+          "Silver Bullet, specializing in Layer 2 with a fixed 60-min hour + FVG",
+          "Judas Swing, specializing in Layer 3 with 00:00 Open raid sweep",
+          "Unicorn Model, specializing in Layer 5 with Breaker + FVG overlap",
+          "2022 Model, functioning as a baseline blueprint with Purge -> MSS -> 1st FVG"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming different ICT models reinvent market logic instead of utilizing tighter filters within the same architecture"
         ],
-        "verifiedAt": "2026-12-25T13:42:47.629Z"
+        "verifiedAt": "2026-12-30T12:33:30.400Z",
+        "source": "gemini"
       }
     },
     {
@@ -152,21 +148,18 @@
       "domHash": "4f6c2e52c0a1d621",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Never judge an entry trigger from a cropped three-candle snapshot—always read time of day and swept liquidity first. on \"What Is an Entry Model? Anatomy of a Setup\". Never judge an entry trigger from a cropped three-candle snapshot—always read time of day and swept liquidity first.",
+        "summary": "The diagram compares two identical 100-102 FVG screenshots to highlight the importance of context versus lunch chop, contrasting an invalid setup during a lunch chop with a valid post-sweep setup in the New York AM window.",
         "keyElements": [
-          "Gap A: 12:30 PM Lunch Chop (1/6)",
-          "No sweep, no Killzone, against HTF flow",
-          "Price slices straight through 100–102",
-          "Isolated pattern geometry proves nothing",
-          "Gap B: 10:04 ET Post-Sweep (6/6)",
-          "NY AM window + SSL sweep + MSS verified",
-          "100–102 Discount FVG aligns with HTF draw",
-          "Full sequence backs the structural trigger"
+          "Gap A: 12:30 PM Lunch Chop (1/6) featuring no sweep, no Killzone, against HTF flow, price slicing straight through 100-102, and isolated pattern geometry proving nothing.",
+          "Gap B: 10:04 ET Post-Sweep (6/6) featuring NY AM window, SSL sweep, MSS verified, 100-102 Discount FVG aligning with HTF draw, and full sequence backing the structural trigger.",
+          "Caption emphasizing to never judge an entry trigger from a cropped three-candle snapshot and to always read time of day and swept liquidity first."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Judging an entry trigger from a cropped three-candle snapshot.",
+          "Failing to read the time of day and swept liquidity first."
         ],
-        "verifiedAt": "2026-12-25T13:44:22.518Z"
+        "verifiedAt": "2026-12-30T12:33:33.202Z",
+        "source": "gemini"
       }
     },
     {
@@ -178,21 +171,17 @@
       "domHash": "60ad48dbd67123cb",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Compare net expectancy across filled and missed trades rather than chasing illusory 10R micro-stops inside noisy wicks. on \"What Is an Entry Model? Anatomy of a Setup\". Compare net expectancy across filled and missed trades rather than chasing illusory 10R micro-stops inside noisy wicks.",
+        "summary": "The figure illustrates the entry geometry trade-off between using an FVG Near Edge Limit and the 50% Consequent Encroachment, comparing metrics such as stop levels, risk, target, payoff, and fill capture.",
         "keyElements": [
-          "FVG Near Edge Limit (e.g., 102)",
-          "Stop: 98 (Risk 4) | Target: 110 (+8)",
-          "Payoff = 2.0R with higher fill capture",
-          "Best when displacement shows urgency",
-          "50% Consequent Encroachment (101)",
-          "Stop: 98 (Risk 3) | Target: 110 (+9)",
-          "Payoff = 3.0R yet risks missed shallow taps",
-          "Keep stop fixed at 98 structural extreme"
+          "FVG Near Edge Limit (e.g., 102) with Stop 98 (Risk 4), Target 110 (+8), and a payoff of 2.0R with higher fill capture, best when displacement shows urgency.",
+          "50% Consequent Encroachment (101) with Stop 98 (Risk 3), Target 110 (+9), and a payoff of 3.0R yet risking missed shallow taps, keeping the stop fixed at 98 structural extreme.",
+          "Caption instruction to compare net expectancy across filled and missed trades rather than chasing illusory 10R micro-stops inside noisy wicks."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Chasing illusory 10R micro-stops inside noisy wicks instead of comparing net expectancy across filled and missed trades."
         ],
-        "verifiedAt": "2026-12-25T13:45:57.465Z"
+        "verifiedAt": "2026-12-30T12:33:58.271Z",
+        "source": "gemini"
       }
     },
     {
@@ -204,17 +193,20 @@
       "domHash": "7001f646e1aaf10b",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Every entry trigger relies on higher-timeframe direction, active session flow, and verified displacement for structural validity. on \"What Is an Entry Model? Anatomy of a Setup\". Every entry trigger relies on higher-timeframe direction, active session flow, and verified displacement for structural validity. Includes interactive step/playback controls.",
+        "summary": "The screenshots display an interactive motion study illustrating the stages of a 6-layer entry model, specifically showing sell-side sweeps, retests into fair value gaps (FVG), and delivery into opposing liquidity pools with associated rules for structural validity.",
         "keyElements": [
-          "Target Liquidity",
-          "Sweep / Stop Level",
-          "4. Delivery Into Opposing Pool"
+          "6/6 Complete Model tab selection",
+          "Target Liquidity and Sweep / Stop Level thresholds",
+          "Stage-by-stage progression highlighting Sell-Side Sweep, MSS, and FVG triggers",
+          "Interactive playback controls including Pause, Play, Step, and Reset"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Using time-blind patterns without proper session flow",
+          "Entering on slow drift movements lacking market structure shift (MSS)",
+          "Ignoring higher-timeframe direction and verified displacement"
         ],
-        "verifiedAt": "2026-12-25T13:47:33.583Z"
+        "verifiedAt": "2026-12-30T12:34:04.393Z",
+        "source": "gemini"
       }
     },
     {
@@ -225,14 +217,29 @@
       "domHash": "d95f125771425c9a",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-ema-figure-calculator on \"What Is an Entry Model? Anatomy of a Setup\".",
+        "summary": "The image shows the Live Six-Layer Entry Model Completeness and R:R Grader interface, featuring interactive setup checklist buttons, numerical input fields for entry price, structural stop, and target liquidity, calculated metrics such as completeness score and net R:R multiple, and a final setup verdict.",
         "keyElements": [
-          "SVG element (figure[data-ema-figure=\"calculator\"])"
+          "HTF Draw Aligned",
+          "Killzone / Macro Active",
+          "Liquidity Pool Swept",
+          "Displacement + MSS Verified",
+          "Discount/Premium PD Trigger",
+          "Entry Price: 102",
+          "Structural Stop: 98",
+          "Target Liquidity: 112",
+          "Completeness Score: 6 / 6",
+          "Structural Risk / Reward: 4 / 10",
+          "Net R:R Multiple: 2.5R",
+          "Setup Verdict: Complete 6/6 Setup Checklist + >= 2R Geometry"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to align the Higher Timeframe draw before entry",
+          "Executing outside of active Killzones or Macros",
+          "Ignoring liquidity pool sweeps and structural confirmation",
+          "Entering a trade with a risk-to-reward geometry below 2R"
         ],
-        "verifiedAt": "2026-12-25T13:49:09.390Z"
+        "verifiedAt": "2026-12-30T12:34:07.039Z",
+        "source": "gemini"
       }
     },
     {
@@ -243,14 +250,21 @@
       "domHash": "363d97d55b9a9f6e",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-ema-figure-sequence on \"What Is an Entry Model? Anatomy of a Setup\".",
+        "summary": "The image shows a diagram titled Four-Step Pre-Execution Model Readiness Flow detailing the sequential steps required before executing a trade setup.",
         "keyElements": [
-          "SVG element (figure[data-ema-figure=\"sequence\"])"
+          "1. Map HTF Draw & Window",
+          "2. Wait for Liquidity Sweep",
+          "3. Verify Displacement + MSS",
+          "4. Size Stop & Target Fixed"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Skipping the higher timeframe draw and window mapping",
+          "Failing to wait for the liquidity sweep",
+          "Entering without verifying displacement and market structure shift",
+          "Incorrectly sizing the stop and target"
         ],
-        "verifiedAt": "2026-12-25T13:50:45.221Z"
+        "verifiedAt": "2026-12-30T12:34:10.266Z",
+        "source": "gemini"
       }
     },
     {
@@ -261,14 +275,22 @@
       "domHash": "d08aea773becb579",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-ema-figure-checklist on \"What Is an Entry Model? Anatomy of a Setup\".",
+        "summary": "The image shows a checklist and warning guide titled 'Three Entry-Model Traits & Six Pre-Trade Verification Gates', detailing common trading traps to avoid and six necessary pre-trade verification steps.",
         "keyElements": [
-          "SVG element (figure[data-ema-figure=\"checklist\"])"
+          "Higher-timeframe bias and opposing Draw on Liquidity named in writing.",
+          "Current bar falls cleanly inside an authorized DST-aware session window.",
+          "Explicit buy-side or sell-side liquidity pool swept before directional entry search.",
+          "Decisive Displacement + Market Structure Shift verified on close.",
+          "Entry PD array sits in aligned Discount or Premium.",
+          "Stop placed at true structural invalidation for net payoff after costs."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Isolated Pattern Hunting: Trading every 1-minute FVG without verifying higher-timeframe draw or prior liquidity sweeps.",
+          "Time-Blind Execution: Expecting NY AM speed during dead mid-day lunch or post-close illiquid intervals.",
+          "Paper R:R Inflation: Shrinking stops arbitrarily inside noisy candle bodies just to display a 1:5 target ratio."
         ],
-        "verifiedAt": "2026-12-25T13:52:20.022Z"
+        "verifiedAt": "2026-12-30T12:34:18.045Z",
+        "source": "gemini"
       }
     }
   ]

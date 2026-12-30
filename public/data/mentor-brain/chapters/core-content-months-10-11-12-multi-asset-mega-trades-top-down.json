@@ -87,21 +87,18 @@
       "domHash": "e29c43d93b0de4e2",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Read bonds, the dollar, equities, and commodities as regime-dependent context rather than rigid mechanical promises. on \"Multi-Asset Analysis: Top-Down Planning\". Read bonds, the dollar, equities, and commodities as regime-dependent context rather than rigid mechanical promises.",
+        "summary": "The diagram illustrates the Four-Pillar Intermarket Top-Down Flow, outlining four key market pillars: Bonds / Yields, US Dollar (DXY), Equities (ES/NQ), and Commodities & FX, along with their respective descriptions for multi-asset analysis.",
         "keyElements": [
-          "1. Bonds / Yields",
-          "Cost of capital & US10Y",
-          "2. US Dollar (DXY)",
-          "Global FX liquidity anchor",
-          "3. Equities (ES/NQ)",
-          "Growth & earnings appetite",
-          "4. Commodities & FX",
-          "Gold, Oil, EUR/USD, GBP"
+          "1. Bonds / Yields representing Cost of capital & US10Y",
+          "2. US Dollar (DXY) representing Global FX liquidity anchor",
+          "3. Equities (ES/NQ) representing Growth & earnings appetite",
+          "4. Commodities & FX representing Gold, Oil, EUR/USD, GBP"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Reading bonds, the dollar, equities, and commodities as rigid mechanical promises instead of regime-dependent context"
         ],
-        "verifiedAt": "2026-12-25T21:41:17.365Z"
+        "verifiedAt": "2026-12-30T12:29:05.803Z",
+        "source": "gemini"
       }
     },
     {
@@ -113,19 +110,19 @@
       "domHash": "0826bcbbf343af20",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Normalize feed, contract expiry, clock, and tick/dollar scale before transferring any price rule to another market. on \"Multi-Asset Analysis: Top-Down Planning\". Normalize feed, contract expiry, clock, and tick/dollar scale before transferring any price rule to another market.",
+        "summary": "The diagram explains cross-asset alignment focusing on feed, contract month, and timezone, contrasting what needs to be declared before comparing with why blind copying fails.",
         "keyElements": [
-          "Declare Before Comparing",
-          "Feed (CME vs CFD) + Contract Month",
-          "Same America/New_York window",
-          "Why Blind Copying Fails",
-          "RTH vs 24h feeds create fake gaps",
-          "10 FX pips != 10 NQ pts != $10 BTC"
+          "Cross-Asset Alignment: Feed, Contract Month & Timezone",
+          "Declare Before Comparing: Feed (CME vs CFD) + Contract Month",
+          "Same America/New_York window"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "RTH vs 24h feeds create fake gaps",
+          "10 FX pips != 10 NQ pts != $10 BTC",
+          "Blind copying price rules without normalizing feed, contract expiry, clock, and tick/dollar scale"
         ],
-        "verifiedAt": "2026-12-25T21:42:52.938Z"
+        "verifiedAt": "2026-12-30T12:29:09.550Z",
+        "source": "gemini"
       }
     },
     {
@@ -137,21 +134,18 @@
       "domHash": "754285362dc78c8b",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Recording disappeared divergences and failed moves prevents selective hindsight memory in cross-market testing. on \"Multi-Asset Analysis: Top-Down Planning\". Recording disappeared divergences and failed moves prevents selective hindsight memory in cross-market testing.",
+        "summary": "The image shows a diagram titled Repeatable Cross-Market Research Log Architecture with four sequential steps: One Question, Lock Specs, Outcome Column, and Failed Cases, accompanied by a caption explaining that recording vanished divergences and failed moves prevents selective hindsight memory in cross-market testing.",
         "keyElements": [
-          "1. One Question",
-          "Do highs diverge?",
-          "2. Lock Specs",
-          "Feed, month & rule",
-          "3. Outcome Column",
-          "Log what followed",
-          "4. Failed Cases",
-          "Include vanished SMT"
+          "1. One Question: Do highs diverge?",
+          "2. Lock Specs: Feed, month & rule",
+          "3. Outcome Column: Log what followed",
+          "4. Failed Cases: Include vanished SMT"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Falling into selective hindsight memory by failing to record disappeared divergences and failed moves"
         ],
-        "verifiedAt": "2026-12-25T21:44:28.603Z"
+        "verifiedAt": "2026-12-30T12:29:16.024Z",
+        "source": "gemini"
       }
     },
     {
@@ -163,19 +157,18 @@
       "domHash": "fe0776c61d7170ae",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Separate the examples used to choose your rules from later out-of-sample periods before drawing performance conclusions. on \"Multi-Asset Analysis: Top-Down Planning\". Separate the examples used to choose your rules from later out-of-sample periods before drawing performance conclusions.",
+        "summary": "The image outlines a written top-down study specification and out-of-sample split, emphasizing the separation of in-sample rule definitions from untouched out-of-sample data.",
         "keyElements": [
-          "In-Sample Rule Definition",
-          "HTF Ref + LTF Trigger + Invalidation",
-          "Explicit time expiry + source vs edit",
-          "Untouched Out-of-Sample Data",
-          "Test later dates with identical rules",
-          "Guards against narrow-stop overfitting"
+          "In-Sample Rule Definition with HTF Ref + LTF Trigger + Invalidation and Explicit time expiry + source vs edit",
+          "Untouched Out-of-Sample Data involving testing later dates with identical rules and guarding against narrow-stop overfitting",
+          "Caption instruction to separate examples used to choose rules from later out-of-sample periods before drawing performance conclusions"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to separate the examples used to choose rules from later out-of-sample periods",
+          "Drawing performance conclusions without using untouched out-of-sample data"
         ],
-        "verifiedAt": "2026-12-25T21:46:03.549Z"
+        "verifiedAt": "2026-12-30T12:29:24.783Z",
+        "source": "gemini"
       }
     },
     {
@@ -187,18 +180,20 @@
       "domHash": "0e046969f962c7d8",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic multi-asset index (93–115): contrasting written specification discipline, vanished divergences, and factor-budgeted risk. on \"Multi-Asset Analysis: Top-Down Planning\". Synthetic multi-asset index (93–115): contrasting written specification discipline, vanished divergences, and factor-budgeted risk. Includes interactive step/playback controls.",
+        "summary": "A three-stage motion study titled Multi-Asset Spec, Vanished SMT & Factor Shock demonstrates top-down planning for a synthetic multi-asset index, emphasizing aligned yield and DXY specification, written specification discipline, and factor-budgeted risk.",
         "keyElements": [
-          "HTF Target 112",
-          "Invalidation 98",
-          "1. Lock Feeds, Month & NY Clock",
-          "Feeds Locked"
+          "Stage 1: US10Y, DXY, ES, and EUR/USD charts aligned to identical America/New_York timestamps with feeds locked.",
+          "Stage 2: Written specification recording HTF DXY draw, LTF MSS entry, price invalidation, and 11:30 NY expiry.",
+          "Stage 3: Choosing one clean asset with a 1.0% risk cap rather than tripling risk across correlated pairs.",
+          "HTF Target at 112 and Invalidation level at 98 on the synthetic multi-asset index chart."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Tripling risk across correlated pairs instead of selecting a single clean asset with a controlled risk cap.",
+          "Failing to lock feeds and align charts to identical America/New_York timestamps during top-down planning.",
+          "Neglecting written specification discipline for HTF draws and LTF triggers."
         ],
-        "verifiedAt": "2026-12-25T21:47:39.714Z"
+        "verifiedAt": "2026-12-30T12:29:40.517Z",
+        "source": "gemini"
       }
     },
     {
@@ -209,14 +204,25 @@
       "domHash": "4adf3fba9d667d87",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-mat-figure-calculator on \"Multi-Asset Analysis: Top-Down Planning\".",
+        "summary": "The image shows an interactive Multi-Asset Correlation Risk Budget & Study-Spec Calculator interface. It contains input fields for Portfolio Equity, Max Macro Shock Cap, Open Correlated Trades, Cross-Market Correlation, and Locked Spec Gates, alongside output sections showing Macro Shock Cap, Correlation-Adjusted Per-Trade Cap, Naive vs Factor Shock, Spec & Portfolio Audit, and Portfolio Guidance.",
         "keyElements": [
-          "SVG element (figure[data-mat-figure=\"calculator\"])"
+          "Portfolio Equity ($) input set to 20000",
+          "Max Macro Shock Cap (%) input set to 2",
+          "Open Correlated Trades (1-5) input set to 3",
+          "Cross-Market Correlation (0-1) input set to 0.8",
+          "Locked Spec Gates (1-5) input set to 5",
+          "Macro Shock Cap ($) output displaying $400.00 (2%)",
+          "Correlation-Adjusted Per-Trade Cap output displaying 0.77% ($153.85)",
+          "If 1% Each (Naive vs Factor Shock) displaying 3% -> 2.6%",
+          "Spec & Portfolio Audit displaying High Macro Concentration (100%)",
+          "Portfolio Guidance advising that three or more highly correlated trades share one USD or yield shock and to cut per-trade risk to the cap or pick the single cleanest chart"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to account for cross-market correlation when opening multiple correlated trades",
+          "Ignoring macro concentration limits and portfolio guidance when managing risk"
         ],
-        "verifiedAt": "2026-12-25T21:49:14.857Z"
+        "verifiedAt": "2026-12-30T12:29:49.557Z",
+        "source": "gemini"
       }
     },
     {
@@ -227,14 +233,22 @@
       "domHash": "dc957f8a9382f8ba",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-mat-figure-sequence on \"Multi-Asset Analysis: Top-Down Planning\".",
+        "summary": "The image outlines the Four-Step Multi-Asset Top-Down Routine, focusing on multi-asset analysis and planning with a detailed view of step one.",
         "keyElements": [
-          "SVG element (figure[data-mat-figure=\"sequence\"])"
+          "Four-Step Multi-Asset Top-Down Routine heading",
+          "Step 1: Align Feed & Clock",
+          "Step 2: Map Bonds & DXY",
+          "Step 3: Lock Spec & Expiry",
+          "Step 4: Cap Correlated Risk",
+          "Descriptive text for step 1: Declare exact broker/exchange feed, futures contract month, and America/New_York window across all charts."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to declare the exact broker or exchange feed",
+          "Neglecting to align futures contract months across all charts",
+          "Using inconsistent time windows instead of the America/New_York window"
         ],
-        "verifiedAt": "2026-12-25T21:50:50.867Z"
+        "verifiedAt": "2026-12-30T12:29:54.774Z",
+        "source": "gemini"
       }
     },
     {
@@ -245,14 +259,22 @@
       "domHash": "a7c2beff8f4f72ee",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-mat-figure-checklist on \"Multi-Asset Analysis: Top-Down Planning\".",
+        "summary": "The image outlines three multi-asset traps and six cross-market study gates used for top-down trading planning.",
         "keyElements": [
-          "SVG element (figure[data-mat-figure=\"checklist\"])"
+          "Exact data feeds, contract months, and America/New_York windows aligned across charts.",
+          "Archive scope verified honestly without inventing unestablished missing-series attributions.",
+          "Written spec locks HTF reference, LTF trigger, invalidation, and expiry before entry.",
+          "Source conventions clearly separated from your own tested parameter variations.",
+          "Disappearing divergences and failed macro moves recorded in the outcome column.",
+          "Combined correlated-factor exposure capped before opening multiple asset positions."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Naive Rule Transfer: copying a fixed 15-pip FX stop or RTH equity rule unchanged onto Gold, NQ, or 24/7 Bitcoin.",
+          "Correlated Risk Stacking: taking 1% risk long on NQ, EUR/USD, and Gold simultaneously and tripling exposure to one USD shock.",
+          "Hiding Vanished Divergences: saving only SMT charts that worked while deleting mid-session divergences that caught up and failed."
         ],
-        "verifiedAt": "2026-12-25T21:52:26.993Z"
+        "verifiedAt": "2026-12-30T12:29:58.421Z",
+        "source": "gemini"
       }
     }
   ]

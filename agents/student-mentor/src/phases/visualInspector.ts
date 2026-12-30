@@ -3,8 +3,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { Page } from 'playwright';
 import type { BrowserSession } from '../browser.ts';
-import { saveCheckpoint } from '../checkpoint.ts';
-import { resolvePublicBrainDir } from '../compiler.ts';
+import { atomicWriteJson, saveCheckpoint } from '../checkpoint.ts';
+import { assertNoRawCorpusLeak, resolvePublicBrainDir } from '../compiler.ts';
 import {
   GEMINI_MODEL,
   geminiFetchWithRetry,
@@ -126,6 +126,74 @@ async function readVisualDomDetails(
   }, selector);
 }
 
+const DETERMINISTIC_SCHEMATIC_MISTAKE =
+  'Treating schematic examples as live market signals rather than structural illustrations.';
+
+function hasRealGeminiExplanation(
+  explanation: VisualInventoryItem['wave2Explanation'],
+): boolean {
+  if (!explanation?.verifiedAt) return false;
+  if (explanation.source === 'gemini') return true;
+  if (explanation.source === 'deterministic') return false;
+  return !explanation.commonMistakes.includes(DETERMINISTIC_SCHEMATIC_MISTAKE);
+}
+
+function shouldSkipVisual(
+  item: VisualInventoryItem,
+  config: AgentConfig,
+): boolean {
+  if (!config.incremental) return false;
+  if (config.mode === 'gemini') {
+    return hasRealGeminiExplanation(item.wave2Explanation);
+  }
+  return Boolean(item.wave2Explanation?.verifiedAt);
+}
+
+async function loadShardFileMap(brainDir: string): Promise<Map<string, string>> {
+  const map = new Map<string, string>();
+  try {
+    const rawIndex = await fs.readFile(path.join(brainDir, 'index.json'), 'utf8');
+    const index = JSON.parse(rawIndex) as Partial<BrainIndex>;
+    if (Array.isArray(index.shards)) {
+      for (const entry of index.shards) {
+        if (entry && typeof entry.route === 'string' && typeof entry.file === 'string') {
+          map.set(entry.route, entry.file);
+        }
+      }
+    }
+  } catch {
+    // Missing or unreadable index.json falls back to slug-based shard paths
+  }
+  return map;
+}
+
+function resolveShardPath(
+  brainDir: string,
+  shard: BrainShard,
+  shardFileMap: Map<string, string>,
+): string {
+  const mapped = shardFileMap.get(shard.route);
+  if (mapped) {
+    return path.join(brainDir, mapped);
+  }
+  const folder = shard.kind === 'chapter' ? 'chapters' : 'reference';
+  const parts = shard.route.split('/').filter(Boolean);
+  const fileSlug =
+    shard.kind === 'chapter'
+      ? parts[parts.length - 1] || shard.id
+      : parts.join('-') || shard.id;
+  return path.join(brainDir, folder, `${fileSlug}.json`);
+}
+
+async function persistShard(
+  brainDir: string,
+  shard: BrainShard,
+  shardFileMap: Map<string, string>,
+): Promise<void> {
+  assertNoRawCorpusLeak(shard);
+  await atomicWriteJson(resolveShardPath(brainDir, shard, shardFileMap), shard);
+}
+
 function buildDeterministicExplanation(
   item: VisualInventoryItem,
   details: ExtractedVisualDomDetails | null,
@@ -158,7 +226,7 @@ function buildDeterministicExplanation(
   ].filter(Boolean);
 
   const commonMistakes = [
-    'Treating schematic examples as live market signals rather than structural illustrations.',
+    DETERMINISTIC_SCHEMATIC_MISTAKE,
     ...(item.hasStepControls
       ? ['Evaluating the final step without stepping through the preceding sequence states.']
       : []),
@@ -169,6 +237,7 @@ function buildDeterministicExplanation(
     keyElements: Array.from(new Set(keyElements)).slice(0, 10),
     commonMistakes,
     verifiedAt: new Date().toISOString(),
+    source: 'deterministic',
   };
 }
 
@@ -244,6 +313,7 @@ async function buildGeminiVisualExplanation(
       ? parsed.commonMistakes.map((s) => String(s).trim()).filter(Boolean)
       : [],
     verifiedAt: new Date().toISOString(),
+    source: 'gemini',
   };
 }
 
@@ -269,12 +339,26 @@ export async function runVisualInspectorPhase(params: {
       ? shardsWithVisuals.slice(0, config.limit)
       : shardsWithVisuals;
 
+  const shardFileMap = await loadShardFileMap(brainDir);
+
   let inspectedCount = 0;
   let skippedCount = 0;
   let failedCount = 0;
+  let consecutive429Count = 0;
+  let quotaExhausted = false;
   const results: VisualInspectionResult[] = [];
 
   for (const shard of targetShards) {
+    const visualsToInspect =
+      config.limit !== undefined
+        ? shard.visuals.slice(0, Math.min(config.limit, 4))
+        : shard.visuals;
+
+    if (visualsToInspect.every((item) => shouldSkipVisual(item, config))) {
+      skippedCount += visualsToInspect.length;
+      continue;
+    }
+
     const fullUrl = `${config.targetUrl}${shard.route}`;
     session.setCurrentRoute(shard.route);
 
@@ -283,13 +367,8 @@ export async function runVisualInspectorPhase(params: {
       await session.page.waitForSelector('main', { state: 'visible', timeout: 20000 });
       await scrollToHydrate(session.page);
 
-      const visualsToInspect =
-        config.limit !== undefined
-          ? shard.visuals.slice(0, Math.min(config.limit, 4))
-          : shard.visuals;
-
       for (const item of visualsToInspect) {
-        if (config.incremental && item.wave2Explanation?.verifiedAt) {
+        if (shouldSkipVisual(item, config)) {
           skippedCount++;
           continue;
         }
@@ -386,14 +465,32 @@ export async function runVisualInspectorPhase(params: {
           const pageText = corpus.getEntry(shard.route)?.normalizedText || shard.title;
           try {
             explanation = await buildGeminiVisualExplanation(item, screenshots, pageText, apiKey);
+            consecutive429Count = 0;
           } catch (err) {
+            const message = (err as Error).message;
             session.findings.push(
               makeUiFinding(
                 shard.route,
-                `Gemini visual explanation failed for "${item.elementId}": ${(err as Error).message}`,
+                `Gemini visual explanation failed for "${item.elementId}": ${message}`,
                 'high',
               ),
             );
+            if (/(?:HTTP|status)\s*429\b/i.test(message)) {
+              consecutive429Count++;
+              if (consecutive429Count >= 2) {
+                quotaExhausted = true;
+                session.findings.push(
+                  makeUiFinding(
+                    shard.route,
+                    'Stopping visual inspection early due to repeated Gemini HTTP 429 quota exhaustion.',
+                    'high',
+                  ),
+                );
+                break;
+              }
+            } else {
+              consecutive429Count = 0;
+            }
             explanation = buildDeterministicExplanation(item, initialDetails, shard.title);
           }
         } else {
@@ -401,6 +498,7 @@ export async function runVisualInspectorPhase(params: {
         }
 
         item.wave2Explanation = explanation;
+        await persistShard(brainDir, shard, shardFileMap);
         inspectedCount++;
         results.push({
           elementId: item.elementId,
@@ -425,6 +523,10 @@ export async function runVisualInspectorPhase(params: {
           failShot,
         ),
       );
+    }
+
+    if (quotaExhausted) {
+      break;
     }
   }
 

@@ -117,21 +117,19 @@
       "domHash": "0b9800579756e1c1",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual analogy: On a sideways consolidation day, the lagging runner (NQ) is not forced to quit the race. Once it steps back into a discount zone while YM and ES stay ahead, it has measurable open track toward Hurdle 1. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". Visual analogy: On a sideways consolidation day, the lagging runner (NQ) is not forced to quit the race. Once it steps back into a discount zone while YM and ES stay ahead, i",
+        "summary": "The diagram displays a visual analogy using three runners on a consolidation track to represent market selection between YM, ES, and NQ. It illustrates how the lagging runner (NQ), labeled as the Sick Sister, has room to catch up to Hurdle 1 if it steps back into a discount zone while YM and ES stay ahead.",
         "keyElements": [
-          "Hurdle 1 (Swing High A)",
-          "Hurdle 2 (Swing High B)",
-          "YM (Dow)",
-          "ES (S&P 500)",
-          "NQ (Sick Sister)",
-          "Cleared both highs (2/2)",
-          "Cleared 1st high, holds bid (1/2)",
-          "Discount OB + FVG"
+          "YM (Dow) acting as the leader, having cleared both highs (2/2)",
+          "ES (S&P 500) acting as the mid-tier runner, having cleared the 1st high and holding the bid (1/2)",
+          "NQ (Sick Sister) positioned in a Discount OB + FVG zone with room to catch up to Hurdle 1",
+          "Hurdle 1 (Swing High A) and Hurdle 2 (Swing High B) marked by vertical dashed lines"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming the lagging runner must quit the race during a sideways consolidation day",
+          "Ignoring the discount zone and open track toward Hurdle 1 for the Sick Sister runner"
         ],
-        "verifiedAt": "2026-12-25T16:16:59.717Z"
+        "verifiedAt": "2026-12-30T12:57:58.454Z",
+        "source": "gemini"
       }
     },
     {
@@ -143,21 +141,20 @@
       "domHash": "505781409ca70ccb",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Schematic study modeled on the sourced 8 May 2023 consolidation structure: Dow takes both highs, ES takes one, and Nasdaq taps a discount OB/FVG before seeking nearer buy-side reference H1. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". Schematic study modeled on the sourced 8 May 2023 consolidation structure: Dow takes both highs, ES takes one, and Nasdaq taps a discount OB/FVG before seeking nearer buy-side reference H1.",
+        "summary": "The image shows the Colour-Block Atlas 8 May 2023 Relative-Strength Scoreboard aligned at 09:30-10:45 NY Timestamps, depicting a schematic study of the consolidation structure where the Dow (YM) clears both highs, S&P 500 (ES) clears one high, and Nasdaq (NQ) acts as the Sick Sister by pulling into a discount OB/FVG before seeking nearer buy-side reference H1.",
         "keyElements": [
-          "YM · Dow",
-          "2 / 2 Highs Cleared",
-          "H2",
-          "H1",
-          "Leader clears H1 & H2",
-          "ES · S&P 500",
-          "1 / 2 Highs Cleared",
-          "Mid-tier clears H1 only"
+          "YM Dow shown as the leader clearing both H1 and H2 highs (2 / 2 Highs Cleared).",
+          "ES S&P 500 shown as mid-tier clearing H1 only (1 / 2 Highs Cleared).",
+          "NQ Nasdaq identified as the Sick Sister pulling into a discount OB/FVG and heading toward H1 (0 / 2 Highs Cleared).",
+          "Aligned timestamp of 09:30-10:45 NY."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating all indices equally without assessing relative strength.",
+          "Misidentifying which index clears H1 and H2 during the consolidation structure.",
+          "Failing to recognize Nasdaq's role as the Sick Sister tapping a discount order block or fair value gap."
         ],
-        "verifiedAt": "2026-12-25T16:18:35.332Z"
+        "verifiedAt": "2026-12-30T12:58:50.714Z",
+        "source": "gemini"
       }
     },
     {
@@ -169,15 +166,22 @@
       "domHash": "80af46f50e5a682b",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Explicit synthetic 5-minute teaching example (not observed intrabar ticks or live quotes). Keyboard controls: Left/Right arrows step bars, Space plays/pauses, R resets, V toggles Cinema 3D vs. Straight-On Ruler view. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". Explicit synthetic 5-minute teaching example (not observed intrabar ticks or live quotes). Keyboard controls: Left/Right arrows step bars, Space plays/pauses, R resets, V toggl",
+        "summary": "The provided images display an interactive 3D and ruler view for Motion Study 02 from a trading education platform, demonstrating a synthetic 5-minute teaching example of the Sick Sister strategy with branches for catch-up long, double-purge sweep, and decoupling failure. The interface provides playback controls, view toggles, and step descriptions corresponding to specific stages of market movement.",
         "keyElements": [
-          "CANVAS element (figure[data-sick-sister-figure=\"motion-study-3d\"])"
+          "Branch A: Catch-Up Long (102 -> 112)",
+          "Branch B: Double-Purge Sweep (BSL -> SSL -> 111)",
+          "Branch C: Decoupling Failure (-1.00R Stop)",
+          "Interactive controls including Play, Step Back, Step Forward, Reset, Cinema 3D, and Straight-On Ruler",
+          "Key levels highlighted on the chart: Range High 110.0, Equilibrium 105.0, Discount Entry 102.0, and Invalidation 98.5",
+          "Step-by-step descriptive text tracking the progression from Bar 8 to Bar 10"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Treating synthetic 5-minute teaching examples as live observed intrabar ticks or real-time quotes",
+          "Misinterpreting the invalidation level or stop loss placement",
+          "Confusing the different branch setups such as mixing up catch-up long with decoupling failure"
         ],
-        "verifiedAt": "2026-12-25T16:20:11.872Z"
+        "verifiedAt": "2026-12-30T12:58:59.213Z",
+        "source": "gemini"
       }
     },
     {
@@ -189,16 +193,19 @@
       "domHash": "af1cc03ad0091491",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Toggle between modes: identical divergence geometry predicts opposite study plans depending on whether price sits inside a sideways consolidation or at a higher-timeframe trend extreme. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". Toggle between modes: identical divergence geometry predicts opposite study plans depending on whether price sits inside a sideways consolidation or at a higher-timeframe trend extreme.",
+        "summary": "The image displays an Interactive Regime Comparator titled Sick Sister Catch-Up vs. Reversal SMT, featuring a toggle between Consolidation - Sick Sister Catch-Up and HTF Trend Extreme - Reversal SMT. The chart illustrates a Sideways Consolidation Regime where identical divergence geometry predicts opposite study plans based on price location.",
         "keyElements": [
+          "Interactive Regime Comparator with two toggle modes",
           "Sideways Consolidation Regime (Leaders Hold Bid Above 50% Midpoint)",
-          "YM / ES clear range high",
+          "YM / ES clear range high label",
           "Sick Sister pulls to Discount OB/FVG -> Catch-Up Long toward Untaken High"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating identical divergence geometry the same regardless of whether price sits inside a sideways consolidation or at a higher-timeframe trend extreme",
+          "Ignoring whether leaders hold bid above the 50 percent midpoint"
         ],
-        "verifiedAt": "2026-12-25T16:21:47.745Z"
+        "verifiedAt": "2026-12-30T12:59:02.209Z",
+        "source": "gemini"
       }
     },
     {
@@ -210,14 +217,20 @@
       "domHash": "79994b52f09c0dd7",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Click any of the four scenarios to compare how identical three-index dashboards produce different market-selection decisions depending on regime and news catalysts. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". Click any of the four scenarios to compare how identical three-index dashboards produce different market-selection decisions depending on regime and news catalysts.",
+        "summary": "The image shows the Interactive Trio Market-Selection Ranker featuring a 2-Against-1 Tie-Breaker Simulation for three indices: YM (Dow), ES (S&P 500), and NQ (Nasdaq). Four scenario tabs are available to compare market-selection decisions.",
         "keyElements": [
-          "INTERACTIVE element (figure[data-sick-sister-figure=\"trio-ranker-lab\"])"
+          "Interactive Trio Market-Selection Ranker title with a 2-Against-1 Tie-Breaker Simulation label",
+          "Four scenario buttons: Bullish Catch-Up (8 May Style), Bearish Ceiling Lag, HTF Reversal SMT, and Tech Earnings Shock (No-Trade)",
+          "Three-index dashboard showing YM (Dow) as Leader, ES (S&P 500) as Mid-Tier, and NQ (Nasdaq) as Sick Sister",
+          "Selection Verdict box detailing specific conditions for studying NQ based on discount OB/FVG and equilibrium levels"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating all three indices equally without identifying the leader, mid-tier, and sick sister statuses",
+          "Ignoring the scenario tabs and regime-dependent rules when making market-selection decisions",
+          "Studying NQ before it taps a discount OB/FVG below 50% equilibrium while YM and ES remain above midpoint"
         ],
-        "verifiedAt": "2026-12-25T16:23:23.766Z"
+        "verifiedAt": "2026-12-30T12:59:07.271Z",
+        "source": "gemini"
       }
     },
     {
@@ -229,18 +242,19 @@
       "domHash": "18eeea21812c7889",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Sick Sister works inside contained, mean-reverting range regimes. High-impact macro releases reprice equity duration across sectors and invalidate symmetry catch-up assumptions. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". Sick Sister works inside contained, mean-reverting range regimes. High-impact macro releases reprice equity duration across sectors and invalidate symmetry catch-up assumptions.",
+        "summary": "The diagram compares two market regimes for the Sick Sister strategy: a valid Balanced Consolidation Day characterized by light news and overlapping ranges, and a stand-down CPI / NFP / FOMC Trend Day characterized by one-way macro repricing where divergences stay wide for hours.",
         "keyElements": [
-          "VALID: Balanced Consolidation Day",
-          "Clustered NDOG / Midpoint",
-          "Light news · Overlapping ranges · Ideal for Sick Sister",
-          "STAND DOWN: CPI / NFP / FOMC Trend Day",
-          "One-way macro repricing · Divergences stay wide for hours"
+          "Regime Filter Atlas comparing Balanced Consolidation Day vs. Macro Expansion Day",
+          "Valid scenario showing a mean-reverting green line with a clustered NDOG / midpoint",
+          "Stand down scenario showing a red trending line for CPI / NFP / FOMC Trend Days",
+          "Explanatory caption stating that Sick Sister works inside contained, mean-reverting range regimes while high-impact macro releases invalidate symmetry catch-up assumptions"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Applying the Sick Sister strategy during high-impact macro releases like CPI, NFP, or FOMC trend days",
+          "Ignoring regime filters and assuming symmetry catch-up during one-way macro repricing"
         ],
-        "verifiedAt": "2026-12-25T16:24:58.972Z"
+        "verifiedAt": "2026-12-30T12:59:09.887Z",
+        "source": "gemini"
       }
     },
     {
@@ -252,20 +266,20 @@
       "domHash": "4c54ba618f316554",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Waiting for a discount pullback below Equilibrium (105.0) aligns favorable reward-to-risk toward the nearer untaken high (109.0) rather than chasing in premium. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". Waiting for a discount pullback below Equilibrium (105.0) aligns favorable reward-to-risk toward the nearer untaken high (109.0) rather than chasing in premium.",
+        "summary": "The diagram illustrates a precision blueprint showing a discount order block and fair value gap entry versus nearer untaken liquidity within a synthetic 100.0 to 110.0 dealing range, emphasizing the benefit of waiting for a discount pullback below Equilibrium (105.0) rather than chasing longs in the premium half.",
         "keyElements": [
-          "Premium Half (50%–100%) · Avoid Chasing Longs",
-          "Equilibrium 105.0 (50%)",
-          "Discount OB + FVG Entry Zone (101.6–103.0)",
+          "Equilibrium 105.0 (50%) dividing the range",
+          "Discount OB + FVG Entry Zone (101.6-103.0) with a Planned Limit at 102.0",
           "Target 1: Nearer High 109.0 (+2.00R)",
           "Target 2: Sibling High 112.5 (+3.00R)",
-          "Invalidation Stop 98.5 (-1.00R)",
-          "Planned Limit 102.0"
+          "Invalidation Stop 98.5 (-1.00R)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Chasing longs in the premium half (50% to 100%)",
+          "Failing to wait for a discount pullback below Equilibrium"
         ],
-        "verifiedAt": "2026-12-25T16:26:34.613Z"
+        "verifiedAt": "2026-12-30T12:59:24.936Z",
+        "source": "gemini"
       }
     },
     {
@@ -277,20 +291,21 @@
       "domHash": "1d9fedd92664d5dd",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Explicit synthetic example: Two-sided sweeps describe price crossing both edges of a range; they do not prove an empty order book or guarantee the post-sweep move will hold. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". Explicit synthetic example: Two-sided sweeps describe price crossing both edges of a range; they do not prove an empty order book or guarantee the post-sweep move will hold. Includes interactive step/playback controls.",
+        "summary": "The image shows an interactive animator titled 5-Stage Two-Sided Sweep (Double Purge) illustrating market selection and two-sided sweeps. Stage 5 highlights Post-Purge Displacement & Discount FVG Retest, showing how researchers log a conditional entry after bullish displacement reclaims the box and prints an FVG.",
         "keyElements": [
-          "Box High / BSL 110.0",
-          "Equilibrium 105.0",
-          "Box Low / SSL 100.0",
-          "Sweep #1 (BSL 112.5)",
-          "Sweep #2 (SSL 97.5)",
-          "FVG Retest"
+          "Interactive Animator controls for a 5-Stage Two-Sided Sweep with Play, Next Stage, Reset, and stage buttons 1 through 5",
+          "A chart showing Box High / BSL 110.0, Box Low / SSL 100.0, and Equilibrium 105.0",
+          "Sweep #1 (BSL 112.5) above the box high and Sweep #2 (SSL 97.5) below the box low",
+          "An FVG Retest indicator within the range",
+          "Stage 5 descriptive text detailing Post-Purge Displacement & Discount FVG Retest",
+          "Caption explaining that two-sided sweeps describe price crossing both edges of a range without proving an empty order book or guaranteeing the post-sweep move will hold"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Assuming two-sided sweeps prove an empty order book",
+          "Believing that post-sweep moves are guaranteed to hold"
         ],
-        "verifiedAt": "2026-12-25T16:28:10.021Z"
+        "verifiedAt": "2026-12-30T12:59:27.349Z",
+        "source": "gemini"
       }
     },
     {
@@ -302,17 +317,19 @@
       "domHash": "c0a5351e3763485a",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Research variation: Cross-market leader stability (Pane A) combined with a local two-sided sweep into discount on the lagging market (Pane B). Log separately from pure 8 May consolidation examples. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". Research variation: Cross-market leader stability (Pane A) combined with a local two-sided sweep into discount on the lagging market (Pane B). Log separately from pure 8 May consolidation example",
+        "summary": "The image shows a synchronized dual-pane study titled 'Synchronized Dual-Pane Study: Leader Hold + Sick Sister Two-Sided Sweep' for the 09:30–10:45 NY session. Pane A displays the leader market (ES / YM) clearing highs and holding above the range low, while Pane B displays the sick sister market (NQ Two-Sided Sweep) experiencing two-sided sweeps leading to a discount fair value gap (FVG) entry.",
         "keyElements": [
-          "Pane A: Leader (ES / YM)",
-          "Clears high & holds above range low",
-          "Pane B: Sick Sister (NQ Two-Sided Sweep)",
-          "Sweep #1 -> Sweep #2 -> Discount FVG Entry"
+          "Pane A: Leader (ES / YM) showing cross-market leader stability that clears highs and holds above the range low",
+          "Pane B: Sick Sister (NQ Two-Sided Sweep) showing Sweep #1, Sweep #2, and a Discount FVG Entry",
+          "Selected Research Variation timestamp of 09:30–10:45 NY",
+          "Instruction to log separately from pure 8 May consolidation examples"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing the leader market pane with the lagging sick sister market pane",
+          "Failing to log the research variation separately from pure 8 May consolidation examples"
         ],
-        "verifiedAt": "2026-12-25T16:29:44.972Z"
+        "verifiedAt": "2026-12-30T12:59:32.790Z",
+        "source": "gemini"
       }
     },
     {
@@ -324,20 +341,20 @@
       "domHash": "34878b290b6e83b2",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "In Forex, always check DXY in the opposite direction of EUR/USD and GBP/USD, and verify no country-specific central bank release is creating fundamental decoupling. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". In Forex, always check DXY in the opposite direction of EUR/USD and GBP/USD, and verify no country-specific central bank release is creating fundamental decoupling.",
+        "summary": "The image shows an interactive asset-class switcher comparing U.S. Index Futures and Major Forex, specifically highlighting U.S. Index Futures (YM, ES, NQ) with positive correlation and classifications like Leader, Mid-Tier, and Sick Sister.",
         "keyElements": [
-          "YM (Dow · $0.50/pt)",
-          "↑ Leader (2/2 Highs)",
-          "Positive Correlation (+)",
-          "ES (S&P · $5.00/pt)",
-          "↑ Mid-Tier (1/2 Highs)",
-          "NQ (Nasdaq · $2.00/pt)",
-          "↑ Sick Sister (Discount)"
+          "Interactive Asset-Class Switcher: Index Futures vs. Major Forex",
+          "YM (Dow - $0.50/pt) classified as Leader (2/2 Highs)",
+          "ES (S&P - $5.00/pt) classified as Mid-Tier (1/2 Highs)",
+          "NQ (Nasdaq - $2.00/pt) classified as Sick Sister (Discount)",
+          "Positive Correlation (+) shown across all three index futures charts"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to check DXY in the opposite direction of EUR/USD and GBP/USD in Forex",
+          "Not verifying if a country-specific central bank release is creating fundamental decoupling"
         ],
-        "verifiedAt": "2026-12-25T16:31:20.157Z"
+        "verifiedAt": "2026-12-30T12:59:36.816Z",
+        "source": "gemini"
       }
     },
     {
@@ -349,21 +366,22 @@
       "domHash": "60c6a9b0b19cf82c",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Align all three sibling charts to identical America/New_York timestamps and Extended Trading Hours (ETH) front-month futures feeds so no phantom gaps distort the ranking. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". Align all three sibling charts to identical America/New_York timestamps and Extended Trading Hours (ETH) front-month futures feeds so no phantom gaps distort the ranking.",
+        "summary": "The Session Alignment Map illustrates the timeline of America/New_York trading sessions using ETH front-month contracts, breaking down the schedule from pre-market to the PM session.",
         "keyElements": [
-          "08:30–09:29",
-          "Pre-Market Box",
-          "09:30–10:30",
-          "NY Open Prime",
-          "10:00–11:00",
-          "Silver Bullet",
-          "12:00–13:30",
-          "Lunch Caution"
+          "08:30-09:29 Pre-Market Box",
+          "09:30-10:30 NY Open Prime",
+          "10:00-11:00 Silver Bullet",
+          "12:00-13:30 Lunch Caution",
+          "13:30-15:00 PM Session",
+          "Feed Check warning against mixing RTH with ETH or unadjusted continuous contracts during roll week"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Mixing RTH with ETH",
+          "Mixing unadjusted continuous contracts with front-month charts during roll week",
+          "Failing to align sibling charts to identical timestamps causing phantom gaps"
         ],
-        "verifiedAt": "2026-12-25T16:32:55.761Z"
+        "verifiedAt": "2026-12-30T12:59:39.948Z",
+        "source": "gemini"
       }
     },
     {
@@ -375,18 +393,20 @@
       "domHash": "0fb4686fc3f10a20",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Explicit synthetic teaching numbers (MNQ $2/pt). Slippage and commissions reduce net realized R below gross R. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". Explicit synthetic teaching numbers (MNQ $2/pt). Slippage and commissions reduce net realized R below gross R.",
+        "summary": "The chart shows Interactive Case Study A detailing a Synthetic Bullish NQ Catch-Up Long trade setup, highlighting the timeline progression from 09:35 Box Locked to 10:25 T1 & T2 Hit where NQ reclaims Equilibrium and tags targets.",
         "keyElements": [
-          "Target 2: 112.50 (+3.00R)",
-          "Target 1: 109.00 (+2.00R)",
-          "Equilibrium 105.00",
-          "Entry 102.00",
-          "Stop 98.50 (-1.00R)"
+          "Interactive Case Study A: Synthetic Bullish NQ Catch-Up Long title",
+          "Timeline steps: 09:35 Box Locked, 09:45 Trio Split, 09:55 Discount Fill, 10:25 T1 & T2 Hit",
+          "Price levels: Equilibrium at 105.00, Entry at 102.00, Stop at 98.50 (-1.00R)",
+          "Target levels: Target 1 at 109.00 (+2.00R) and Target 2 at 112.50 (+3.00R gross before costs)",
+          "Caption mentioning explicit synthetic teaching numbers (MNQ $2/pt) and how slippage and commissions reduce net realized R below gross R"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to account for slippage and commissions which reduce net realized R below gross R",
+          "Ignoring the specific timeline sequence of the box locked, trio split, discount fill, and targets hit"
         ],
-        "verifiedAt": "2026-12-25T16:34:31.917Z"
+        "verifiedAt": "2026-12-30T12:59:52.950Z",
+        "source": "gemini"
       }
     },
     {
@@ -398,16 +418,22 @@
       "domHash": "9d7f3c631adf1c25",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Explicit synthetic scenarios: Logging real decoupling failures alongside successful setups keeps expectations grounded in risk math rather than hindsight bias. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". Explicit synthetic scenarios: Logging real decoupling failures alongside successful setups keeps expectations grounded in risk math rather than hindsight bias.",
+        "summary": "The image shows an interactive case study titled Interactive Case Study B: Bearish Double-Purge Short vs. Decoupling Failure, comparing a worked bearish double purge setup and a decoupling failure stop-out.",
         "keyElements": [
-          "Stop 110.50 (3.0pt Risk)",
-          "Premium FVG 107.50",
-          "Target 100.00 (+7.5pt = 2.50R Gross)"
+          "Interactive Case Study B: Bearish Double-Purge Short vs. Decoupling Failure",
+          "Worked Bearish Double Purge (+2.50R) button",
+          "Decoupling Failure Stop-Out (-1.00R) button",
+          "Stop 110.50 (3.0pt Risk) line",
+          "Premium IVG 107.50 marker",
+          "Target 100.00 (+7.5pt = 2.50R Gross) dashed line",
+          "Explicit synthetic scenarios caption regarding logging real decoupling failures"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to log real decoupling failures alongside successful setups",
+          "Allowing hindsight bias to distort expectations rather than grounding them in risk math"
         ],
-        "verifiedAt": "2026-12-25T16:36:07.738Z"
+        "verifiedAt": "2026-12-30T12:59:55.320Z",
+        "source": "gemini"
       }
     },
     {
@@ -419,14 +445,20 @@
       "domHash": "1d9ea49bce24f0a3",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Educational sizing arithmetic only. Try sliding Entry from 102.0 up to 106.0 to watch how chasing into premium crushes Net R and inflates break-even frequency. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". Educational sizing arithmetic only. Try sliding Entry from 102.0 up to 106.0 to watch how chasing into premium crushes Net R and inflates break-even frequency.",
+        "summary": "The image shows an Interactive Sick Sister Risk & Break-Even Calculator interface featuring sliders for account equity, risk budget, entry price, invalidation stop, untaken target, and slippage plus fees, along with output metrics like Gross R to Net R, break-even percentages, max micro contracts, and planned risk versus net reward.",
         "keyElements": [
-          "INTERACTIVE element (figure[data-sick-sister-figure=\"risk-math-calculator\"])"
+          "Interactive Sick Sister Risk & Break-Even Calculator title",
+          "Asset selection buttons for MNQ, MES, and MYM",
+          "Input sliders for Account Equity, Risk Budget %, Entry Price, Invalidation Stop, Untaken Target, and Slippage + Fees",
+          "Output metric boxes displaying Gross R : Net R, Break-Even (Gross / Net), Max Micro Contracts, and Planned Risk / Net Reward",
+          "Educational caption detailing sizing arithmetic and sliding entry instructions"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Chasing into premium by increasing the entry price which crushes Net R",
+          "Failing to observe how higher entry prices inflate break-even frequency"
         ],
-        "verifiedAt": "2026-12-25T16:37:43.566Z"
+        "verifiedAt": "2026-12-30T12:59:59.816Z",
+        "source": "gemini"
       }
     },
     {
@@ -438,21 +470,20 @@
       "domHash": "a76286bd931cfcca",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual reminder of the three fastest behavioral errors when comparing correlated indices. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". Visual reminder of the three fastest behavioral errors when comparing correlated indices.",
+        "summary": "A stick-figure survival strip illustrating three classic traps and behavioral errors when comparing correlated indices in trading, along with their respective fixes.",
         "keyElements": [
-          "Trap 1: Shorting Discount",
-          "Selling NQ at 102 because it looks",
-          "weak while YM and ES hold highs.",
-          "Fix: Wait for OB/FVG reaction",
-          "Trap 2: Chasing the Leader",
-          "Buying YM at 112 premium right",
-          "as consolidation stalls at resistance.",
-          "Fix: Study lagging discount"
+          "Stick-Figure Survival Strip with three distinct traps",
+          "Trap 1: Shorting Discount with a fix to wait for OB/FVG reaction",
+          "Trap 2: Chasing the Leader with a fix to study lagging discount",
+          "Trap 3: Fighting Decoupling with a fix to respect fixed stop"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Shorting NQ at 102 because it looks weak while YM and ES hold highs",
+          "Buying YM at 112 premium right as consolidation stalls at resistance",
+          "Adding to a falling NQ long during a tech earnings shock sell-off"
         ],
-        "verifiedAt": "2026-12-25T16:39:18.593Z"
+        "verifiedAt": "2026-12-30T13:00:06.611Z",
+        "source": "gemini"
       }
     },
     {
@@ -464,21 +495,19 @@
       "domHash": "e6c46d0e863f372c",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Write these four abort lines into your journal before opening any replay bar so you never negotiate with a broken setup. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". Write these four abort lines into your journal before opening any replay bar so you never negotiate with a broken setup.",
+        "summary": "The image displays the Red-Line Invalidation Matrix, outlining four automatic abort conditions under pre-defined exit governance to prevent trading a broken setup.",
         "keyElements": [
-          "Trigger 1",
-          "Discount OB Close-Through",
-          "Laggard closes decisively beneath distal discount low.",
-          "Trigger 2",
-          "Leader Structure Break",
-          "YM or ES breaks its own bullish swing structure.",
-          "Trigger 3",
-          "News / Spread Expansion"
+          "Trigger 1: Discount OB Close-Through where the laggard closes decisively beneath the distal discount low.",
+          "Trigger 2: Leader Structure Break where YM or ES breaks its own bullish swing structure.",
+          "Trigger 3: News / Spread Expansion where an unscheduled headline or macro shock widens spreads.",
+          "Trigger 4: Session Window Expiry where 11:00 NY passes without filling the planned discount limit."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Negotiating with a broken setup instead of applying automatic abort conditions.",
+          "Failing to write down the four abort lines in your journal before opening any replay bar."
         ],
-        "verifiedAt": "2026-12-25T16:40:53.717Z"
+        "verifiedAt": "2026-12-30T13:00:21.918Z",
+        "source": "gemini"
       }
     },
     {
@@ -490,14 +519,25 @@
       "domHash": "293dd4e656839307",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Click each criterion during bar-by-bar replay; all 8 boxes should be verified before logging a qualifying Sick Sister study. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". Click each criterion during bar-by-bar replay; all 8 boxes should be verified before logging a qualifying Sick Sister study.",
+        "summary": "The image shows an interactive 8-point Sick Sister qualification checklist from a trading education page, displaying eight distinct criteria required to verify before logging a qualifying Sick Sister study.",
         "keyElements": [
-          "SVG element (figure[data-sick-sister-figure=\"interactive-checklist\"])"
+          "Interactive 8-Point Sick Sister Qualification Checklist with a status of 0 / 8 Verified",
+          "Clear Checklist button",
+          "1. Consolidation Regime Confirmed",
+          "2. Aligned Trio Feeds & New York Clock",
+          "3. Pre-Marked Reference Boundaries",
+          "4. Clear Leader vs. Sick Sister Split",
+          "5. Deep Discount or Premium Array Reached",
+          "6. Leaders Still Holding Structure",
+          "7. Fixed Stop, Nearer Target & Cost Math",
+          "8. Research Tag & Expiry Recorded"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to verify all 8 boxes before logging a qualifying study",
+          "Not clicking each criterion during bar-by-bar replay"
         ],
-        "verifiedAt": "2026-12-25T16:42:29.639Z"
+        "verifiedAt": "2026-12-30T13:00:26.295Z",
+        "source": "gemini"
       }
     },
     {
@@ -509,21 +549,18 @@
       "domHash": "c38200a22d93e59c",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Keep your sample honest: every chart reviewed during bar-by-bar replay must preserve failed catch-ups and missed limits equally with winners. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". Keep your sample honest: every chart reviewed during bar-by-bar replay must preserve failed catch-ups and missed limits equally with winners.",
+        "summary": "The diagram displays a 4-stage objective journaling workflow titled Replay Protocol: Eliminating Hindsight Bias, outlining steps for market review.",
         "keyElements": [
-          "01",
-          "Lock Box Pre-Open",
-          "Freeze YM/ES/NQ lines",
-          "before 09:30 NY.",
-          "02",
-          "Rank Aligned Trio",
-          "Score 2/2, 1/2, 0/2",
-          "on identical clock."
+          "01 Lock Box Pre-Open: Freeze YM/ES/NQ lines before 09:30 NY.",
+          "02 Rank Aligned Trio: Score 2/2, 1/2, 0/2 on identical clock.",
+          "03 Tag Study Type: Separate Sick Sister from Double Purge.",
+          "04 Log Every Outcome: Include unfilled orders, slippage & stop-outs."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to preserve failed catch-ups and missed limits equally with winners during bar-by-bar replay."
         ],
-        "verifiedAt": "2026-12-25T16:44:04.439Z"
+        "verifiedAt": "2026-12-30T13:00:33.425Z",
+        "source": "gemini"
       }
     },
     {
@@ -535,21 +572,19 @@
       "domHash": "00db1ec823ba1901",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Keep the four-step core selection chain cleanly separated from the optional two-sided sweep research variation. on \"Sick Sister: Market Selection and Two-Sided Sweeps\". Keep the four-step core selection chain cleanly separated from the optional two-sided sweep research variation.",
+        "summary": "The visual concept map illustrates how selection, arrays, and sweeps connect through a four-step core selection chain of Correlated Trio, Sick Sister, Discount Array, and Nearer Target, while keeping the optional two-sided sweep research variation cleanly separated.",
         "keyElements": [
-          "Correlated Trio",
-          "YM · ES · NQ",
-          "Sick Sister",
-          "Lagging Market",
-          "Discount Array",
-          "OB + FVG < 50%",
-          "Nearer Target",
-          "Untaken High + Stop"
+          "Correlated Trio (YM, ES, NQ)",
+          "Sick Sister (Lagging Market)",
+          "Discount Array (OB + FVG < 50%)",
+          "Nearer Target (Untaken High + Stop)",
+          "Separate Research Variation: Two-Sided Sweep (Double Purge) Filter"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to keep the four-step core selection chain cleanly separated from the optional two-sided sweep research variation."
         ],
-        "verifiedAt": "2026-12-25T16:45:39.761Z"
+        "verifiedAt": "2026-12-30T13:00:51.415Z",
+        "source": "gemini"
       }
     }
   ]

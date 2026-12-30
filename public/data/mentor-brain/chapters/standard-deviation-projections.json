@@ -80,21 +80,18 @@
       "domHash": "89d59927599898a2",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Place Fib 1 on the manipulation sweep origin and Fib 0 on the inner pivot so negative ratios extend strictly in the expansion direction. on \"Standard Deviation Projections: Targets Beyond the Range\". Place Fib 1 on the manipulation sweep origin and Fib 0 on the inner pivot so negative ratios extend strictly in the expansion direction.",
+        "summary": "The figure illustrates a Bullish vs. Bearish Standard Deviation Ladder using a Synthetic NQ 40-Pt Leg, showing both upward targets for bullish expansion and downward targets for bearish expansion based on specific Fibonacci levels and negative ratios.",
         "keyElements": [
-          "Bullish Expansion (Upward Targets)",
-          "1.0 Origin Sweep: 20,100.00",
-          "0.0 Pivot Start: 20,140.00",
-          "-1.0 (1x): 20,180.00",
-          "-2.0 to -2.5 Zone: 20,220 – 20,240",
-          "-4.0 Max: 20,300.00",
-          "Bearish Expansion (Downward Targets)",
-          "1.0 Origin Sweep High (Fib 1)"
+          "Bullish Expansion (Upward Targets) box with levels from 1.0 Origin Sweep up to -4.0 Max",
+          "Bearish Expansion (Downward Targets) box with levels from 1.0 Origin Sweep High down to -4.0 Deep Trend Target",
+          "Placement instructions specifying to put Fib 1 on the manipulation sweep origin and Fib 0 on the inner pivot"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to place Fib 1 on the manipulation sweep origin and Fib 0 on the inner pivot",
+          "Allowing negative ratios to extend outside of the expansion direction"
         ],
-        "verifiedAt": "2026-12-25T12:24:19.402Z"
+        "verifiedAt": "2026-12-30T13:05:15.690Z",
+        "source": "gemini"
       }
     },
     {
@@ -106,21 +103,20 @@
       "domHash": "fb705efe8e8bccf8",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Linear projections locate geometric inspection prices; they never calculate statistical probability percentages. on \"Standard Deviation Projections: Targets Beyond the Range\". Linear projections locate geometric inspection prices; they never calculate statistical probability percentages.",
+        "summary": "The image compares Statistical Standard Deviation against ICT Linear Range Projections, highlighting that linear projections function as candidate price locators rather than calculations of statistical probability percentages.",
         "keyElements": [
-          "Statistical Sigma (σ)",
-          "Computed from squared deviations",
-          "of N historical returns around mean",
-          "Not what Fib 0 / 1 / -2 computes",
-          "ICT Linear Range Projection",
-          "Replicates fixed leg width R = |P0 - P1|",
-          "P(r) = P0 + r × (P1 - P0) (Log OFF)",
-          "Candidate price locator only"
+          "Statistical Sigma (sigma) computed from squared deviations of N historical returns around the mean",
+          "ICT Linear Range Projection replicates fixed leg width R equals absolute value of P0 minus P1",
+          "Formula P(r) equals P0 plus r multiplied by P1 minus P0",
+          "Candidate price locator only",
+          "Precision Distinction badge"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming linear projections calculate statistical probability percentages",
+          "Confusing ICT linear range projections with what Fib 0, 1, or negative 2 computes"
         ],
-        "verifiedAt": "2026-12-25T12:25:54.424Z"
+        "verifiedAt": "2026-12-30T13:05:20.073Z",
+        "source": "gemini"
       }
     },
     {
@@ -132,21 +128,18 @@
       "domHash": "6b265bfd49f8c65e",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Declare one yardstick before expansion begins—switching from CBDR to a random candle leg mid-move invalidates backtest consistency. on \"Standard Deviation Projections: Targets Beyond the Range\". Declare one yardstick before expansion begins—switching from CBDR to a random candle leg mid-move invalidates backtest consistency.",
+        "summary": "The figure illustrates three common reference ranges used for standard deviation projections: Manipulation Leg, CBDR, and Asian / Opening Gap. It emphasizes the importance of declaring a single yardstick before expansion begins to maintain backtest consistency.",
         "keyElements": [
-          "Manipulation Leg",
-          "Sweep before MSS",
-          "Best for intraday setups",
-          "Consistent wicks/bodies",
-          "CBDR (14:00–20:00 NY)",
-          "Afternoon consolidation",
-          "Daily range symmetry",
-          "Skip if abnormally wide"
+          "Manipulation Leg: Sweep before MSS, best for intraday setups, consistent wicks/bodies",
+          "CBDR (14:00-20:00 NY): Afternoon consolidation, daily range symmetry, skip if abnormally wide",
+          "Asian / Opening Gap: Tokyo or RTH gap pair, London/NY & ATH maps, lock exact session clock"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Switching from CBDR to a random candle leg mid-move",
+          "Failing to declare one yardstick before expansion begins, which invalidates backtest consistency"
         ],
-        "verifiedAt": "2026-12-25T12:27:30.356Z"
+        "verifiedAt": "2026-12-30T13:05:22.928Z",
+        "source": "gemini"
       }
     },
     {
@@ -158,21 +151,19 @@
       "domHash": "25452614e2559f61",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Projection bands identify where to watch price behavior—always confirm structural evidence rather than blind limit fading. on \"Standard Deviation Projections: Targets Beyond the Range\". Projection bands identify where to watch price behavior—always confirm structural evidence rather than blind limit fading.",
+        "summary": "The diagram illustrates three confluence and invalidation branches for standard deviation projections, comparing core reactions at -2.0/-2.5, runaway expansion at -4.0, and premise invalidation scenarios.",
         "keyElements": [
-          "1. Core Reaction (-2.0/-2.5)",
-          "Overlaps HTF Liquidity / FVG",
-          "LTF MSS confirms exhaustion",
-          "Take partials / review flip",
-          "2. Runaway Expansion (-4.0)",
-          "Full-bodied closes past -2.5",
-          "No LTF counter-shift appears",
-          "Avoid blind counter-fades"
+          "Core Reaction (-2.0/-2.5) involving HTF Liquidity/FVG overlap and LTF MSS confirmation",
+          "Runaway Expansion (-4.0) involving full-bodied closes past -2.5 with no LTF counter-shift",
+          "Premise Invalidated where price breaks back past Fib 1 and manipulation sweep fails"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Blind limit fading instead of confirming structural evidence",
+          "Failing to avoid blind counter-fades during runaway expansions",
+          "Trading without reviewing flip or taking partials"
         ],
-        "verifiedAt": "2026-12-25T12:29:06.361Z"
+        "verifiedAt": "2026-12-30T13:05:26.690Z",
+        "source": "gemini"
       }
     },
     {
@@ -184,19 +175,21 @@
       "domHash": "5c7b73475ffa3ca9",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Inspect how P(r) = P0 + r × (P1 - P0) keeps all projection targets fixed while separating -2.5 reversals, -4.0 runaway expansions, and Fib 1 invalidations. on \"Standard Deviation Projections: Targets Beyond the Range\". Inspect how P(r) = P0 + r × (P1 - P0) keeps all projection targets fixed while separating -2.5 reversals, -4.0 runaway expansions, and Fib 1 invalidations. Includes interactive step/playback controls.",
+        "summary": "The provided screenshots illustrate an interactive Standard Deviation Projection stage for Synthetic NQ across four sequential steps. It demonstrates projecting a linear grid using the formula P(r) = P0 + r × (P1 - P0) to establish levels like the 1.0 Origin, 0.0 Pivot, -1.0, -2.0/-2.5 core reaction bands, and -4.0 runaway expansion, culminating in a price structure shift and reversal.",
         "keyElements": [
-          "R=40",
-          "0.0 Pivot: 20140",
-          "1.0 Origin: 20100",
-          "08:30",
-          "08:45"
+          "Interactive Manipulation-Leg SD Projection Stage (Synthetic NQ) with replay and playback controls.",
+          "Stage tabs including Measure Sweep Leg, Project Linear Grid, Enter -2.0 / -2.5, and Structure Shift.",
+          "Projection levels and values displayed on the right: 1.0 Origin (20100), 0.0 Pivot (20140), -1.0 (20180), -2.0 (20220), -2.5 (20240), and -4.0 (20300).",
+          "A highlighted purple core reaction band between the -2.0 and -2.5 levels.",
+          "Candlestick chart showing price progression over time at intervals like 08:30, 08:45, 09:00, 09:15, 09:30, and 09:45."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to keep projection targets fixed while evaluating -2.5 reversals versus -4.0 runaway expansions.",
+          "Misinterpreting the linear grid formula P(r) = P0 + r × (P1 - P0) during the measurement leg.",
+          "Entering positions outside of the designated -2.0 to -2.5 core reaction band without waiting for a structure shift or exhaustion signal."
         ],
-        "verifiedAt": "2026-12-25T12:30:43.111Z"
+        "verifiedAt": "2026-12-30T13:05:37.745Z",
+        "source": "gemini"
       }
     },
     {
@@ -208,15 +201,19 @@
       "domHash": "fd3ee7e01d5821a8",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Follow this exact 4-step sequence so anchors remain auditable before expansion unfolds. on \"Standard Deviation Projections: Targets Beyond the Range\". Follow this exact 4-step sequence so anchors remain auditable before expansion unfolds. Includes interactive step/playback controls.",
+        "summary": "The interactive workflow element outlines a 4-step sequence for standard deviation projections, focusing on identifying the completed manipulation leg by waiting for a liquidity sweep and Market Structure Shift before anchoring Fib 1 and Fib 0.",
         "keyElements": [
-          "INTERACTIVE element (figure[data-sdp-figure=\"sequence\"])"
+          "Interactive 4-Step Manipulation-to-Target Projection Workflow",
+          "Step 1 - Identify the Completed Manipulation Leg",
+          "Liquidity sweep followed by a Market Structure Shift",
+          "Locking the sweep origin (Fib 1) and inner pivot (Fib 0)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Not following the exact 4-step sequence",
+          "Failing to wait for a liquidity sweep and Market Structure Shift before anchoring"
         ],
-        "verifiedAt": "2026-12-25T12:32:18.374Z"
+        "verifiedAt": "2026-12-30T13:05:43.724Z",
+        "source": "gemini"
       }
     },
     {
@@ -228,14 +225,23 @@
       "domHash": "c8013a6faaf61d15",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Verify Fib 0 and Fib 1 positions immediately—if the orientation warning triggers, your Fib tool is inverted. on \"Standard Deviation Projections: Targets Beyond the Range\". Verify Fib 0 and Fib 1 positions immediately—if the orientation warning triggers, your Fib tool is inverted.",
+        "summary": "An interactive calculator interface for standard deviation projections displaying expansion direction, prices, leg width, and standard deviation targets with a valid anchor orientation status.",
         "keyElements": [
-          "SVG element (figure[data-sdp-figure=\"calculator\"])"
+          "Interactive Standard Deviation Target Calculator (Synthetic) title",
+          "Expansion Direction set to Bullish (Upward Pro)",
+          "Fib 1.0 Origin Sweep Price set to 20100",
+          "Fib 0.0 Inner Pivot Price set to 20140",
+          "Decimals set to 2",
+          "Leg Width (R) of 40.00",
+          "Standard deviation outputs for -1.0 SD, -2.0 SD, -2.5 SD, and -4.0 SD",
+          "Orientation Valid status message confirming anchor orientation"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Having an inverted Fib tool which triggers an orientation warning",
+          "Failing to verify Fib 0 and Fib 1 positions immediately"
         ],
-        "verifiedAt": "2026-12-25T12:33:52.860Z"
+        "verifiedAt": "2026-12-30T13:05:47.695Z",
+        "source": "gemini"
       }
     },
     {
@@ -247,14 +253,22 @@
       "domHash": "1bfd2dfff43edd61",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Complete every verification gate before assigning -2.0/-2.5 or -4.0 as study objectives. on \"Standard Deviation Projections: Targets Beyond the Range\". Complete every verification gate before assigning -2.0/-2.5 or -4.0 as study objectives.",
+        "summary": "The image shows the 6-Gate Pre-Projection Verification Checklist used before assigning -2.0/-2.5 or -4.0 as study objectives for standard deviation projections.",
         "keyElements": [
-          "SVG element (figure[data-sdp-figure=\"checklist\"])"
+          "Manipulation leg or CBDR boundary selected BEFORE expansion reached targets.",
+          "Fib 1 sits on the sweep origin extreme; Fib 0 sits on the inner pivot toward expansion.",
+          "TradingView log-scale Fibonacci setting is turned OFF (linear arithmetic verified).",
+          "Wick-to-wick or body-to-body anchor rule matches your study convention consistently.",
+          "Checked whether -2.0 to -2.5 overlaps an independent HTF liquidity pool or PD array.",
+          "Explicit invalidation logged at Fib 1 origin—no blind fading against displacement."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assigning study objectives without completing every verification gate",
+          "Failing to check if -2.0 to -2.5 overlaps an independent HTF liquidity pool or PD array",
+          "Leaving TradingView log-scale Fibonacci setting turned on"
         ],
-        "verifiedAt": "2026-12-25T12:35:28.279Z"
+        "verifiedAt": "2026-12-30T13:05:54.060Z",
+        "source": "gemini"
       }
     }
   ]

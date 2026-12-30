@@ -96,20 +96,20 @@
       "domHash": "ad166f3e9e861e55",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-wop-figure-options-vs-futures on \"Weekly Options: SPX Premium and Risk\".",
+        "summary": "The figure compares options non-linearity versus linear futures, highlighting key characteristics of options contracts versus futures contracts.",
         "keyElements": [
           "FIG. 01 · OPTIONS NON-LINEARITY VS. LINEAR FUTURES",
-          "OPTIONS CONTRACT",
-          "Strike + Expiry + IV + Theta + Multiplier.",
-          "Right direction can still lose if late.",
-          "FUTURES CONTRACT",
-          "Linear PnL per index point moved.",
-          "No time decay, though gap risk remains."
+          "Options Contract: Strike + Expiry + IV + Theta + Multiplier.",
+          "Options Contract: Right direction can still lose if late.",
+          "Futures Contract: Linear PnL per index point moved.",
+          "Futures Contract: No time decay, though gap risk remains."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming being right on the market direction guarantees a profit in options even if late.",
+          "Ignoring time decay and other non-linear factors in options contracts."
         ],
-        "verifiedAt": "2026-12-25T17:54:12.753Z"
+        "verifiedAt": "2026-12-30T12:48:22.757Z",
+        "source": "gemini"
       }
     },
     {
@@ -120,20 +120,19 @@
       "domHash": "e139a442afe0a6e9",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-wop-figure-spx-vs-spy on \"Weekly Options: SPX Premium and Risk\".",
+        "summary": "The figure illustrates the differences between SPX index options and SPY ETF options, highlighting cash settlement versus share delivery and European-style versus American-style characteristics.",
         "keyElements": [
-          "FIG. 02 · SPX CASH SETTLEMENT ≠ SPY SHARE DELIVERY",
-          "SPX INDEX OPTIONS",
-          "Cash-settled · European-style.",
-          "Check AM vs. PM settlement series.",
-          "SPY ETF OPTIONS",
-          "Share delivery · American-style.",
-          "Early assignment risk applies."
+          "FIG. 02 - SPX CASH SETTLEMENT NOT EQUAL TO SPY SHARE DELIVERY",
+          "SPX INDEX OPTIONS: Cash-settled, European-style, Check AM vs. PM settlement series.",
+          "SPY ETF OPTIONS: Share delivery, American-style, Early assignment risk applies."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing cash-settled SPX index options with share delivery SPY ETF options",
+          "Ignoring early assignment risk on American-style options",
+          "Failing to check AM vs. PM settlement series for SPX options"
         ],
-        "verifiedAt": "2026-12-25T17:55:48.050Z"
+        "verifiedAt": "2026-12-30T12:48:28.417Z",
+        "source": "gemini"
       }
     },
     {
@@ -144,20 +143,19 @@
       "domHash": "1d4513b6e45a9360",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-wop-figure-uncovered-bars on \"Weekly Options: SPX Premium and Risk\".",
+        "summary": "The chart illustrates the payout and risk profile for an uncovered short call option with a strike price of 100 and a credit of 2.5, displaying outcomes across three different settlement scenarios.",
         "keyElements": [
-          "FIG. 03 · UNCOVERED SHORT CALL (STRIKE 100 · CREDIT 2.5)",
-          "Settlement 99",
-          "+$250",
-          "Settlement 102",
-          "+$50",
-          "Settlement 110",
-          "-$750"
+          "FIG. 03 - Uncovered Short Call (Strike 100 - Credit 2.5)",
+          "Settlement 99 showing a profit of +$250 in green",
+          "Settlement 102 showing a profit of +$50 in green",
+          "Settlement 110 showing a loss of -$750 in red"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Misinterpreting green payout bars as absolute gains without considering the underlying settlement price risk",
+          "Ignoring the steep financial risk represented by the red loss bar at Settlement 110"
         ],
-        "verifiedAt": "2026-12-25T17:57:22.907Z"
+        "verifiedAt": "2026-12-30T12:48:30.809Z",
+        "source": "gemini"
       }
     },
     {
@@ -169,22 +167,22 @@
       "domHash": "fa76a34d7694fe9c",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Defined Call Credit Spread on \"Weekly Options: SPX Premium and Risk\". Includes interactive step/playback controls.",
+        "summary": "The image shows a SWISS Payoff Card for a Defined-Width Call Credit Spread, detailing the credit, max gain, protective call cap, break-even line, capped upside gain conditions, and defined max loss boundaries.",
         "keyElements": [
-          "SWISS PAYOFF CARD · DEFINED-WIDTH CALL CREDIT SPREAD",
-          "CREDIT 1.2 PTS ($120 MAX GAIN) · PROTECTIVE 105 CALL CAPS MAX LOSS AT $380",
-          "100/105 · Max -$380",
-          "$0 BREAK-EVEN LINE",
-          "CAPPED UPSIDE GAIN",
-          "Settlement <= 100 → +$120",
-          "Break-even = 101.20 pre-cost.",
-          "DEFINED MAX LOSS"
+          "SWISS PAYOFF CARD - DEFINED-WIDTH CALL CREDIT SPREAD header",
+          "Credit of 1.2 pts ($120 max gain) with protective 105 call capping max loss at $380",
+          "100/105 strike width indicator showing Max -$380",
+          "A $0 break-even dashed line with a connected green line representing the payoff range",
+          "Capped upside gain box stating Settlement <= 100 yields +$120 with a break-even at 101.20 pre-cost",
+          "Defined max loss box stating Settlement >= 105 results in -$380 with long 105 leg bound"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to account for the protective 105 call that caps the maximum loss at $380",
+          "Miscalculating the break-even point which is indicated as 101.20 pre-cost",
+          "Ignoring the max gain limit of $120 when settlement is less than or equal to 100"
         ],
-        "verifiedAt": "2026-12-25T17:58:58.219Z"
+        "verifiedAt": "2026-12-30T12:48:57.663Z",
+        "source": "gemini"
       }
     },
     {
@@ -195,18 +193,18 @@
       "domHash": "117778c7e30a6652",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-wop-figure-spread-compare on \"Weekly Options: SPX Premium and Risk\".",
+        "summary": "The figure compares an uncovered call with a 100/105 call credit spread, showing their respective maximum gains and maximum losses.",
         "keyElements": [
-          "FIG. 05 · UNCOVERED CALL VS. 100/105 CALL CREDIT SPREAD",
-          "UNCOVERED CALL",
-          "Max Gain: $250 · Max Loss: Unbounded.",
-          "100/105 CREDIT SPREAD",
-          "Max Gain: $120 · Max Loss: $380."
+          "Fig. 05 - Uncovered Call vs. 100/105 Call Credit Spread",
+          "Uncovered Call: Max Gain: $250, Max Loss: Unbounded.",
+          "100/105 Credit Spread: Max Gain: $120, Max Loss: $380."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming an uncovered call has a limited maximum loss.",
+          "Confusing the max gain and max loss metrics between the uncovered call and the credit spread."
         ],
-        "verifiedAt": "2026-12-25T18:00:33.691Z"
+        "verifiedAt": "2026-12-30T12:49:04.932Z",
+        "source": "gemini"
       }
     },
     {
@@ -217,17 +215,20 @@
       "domHash": "a28e6f5f84462fdd",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-wop-figure-breakeven-card on \"Weekly Options: SPX Premium and Risk\".",
+        "summary": "Figure 07 illustrates terminal break-even and cost erosion for weekly options, contrasting an uncovered call with a spread and noting that closes just inside break-even can result in net losses after commissions and spreads.",
         "keyElements": [
-          "FIG. 07 · TERMINAL BREAK-EVEN & COST EROSION",
-          "Uncovered Call (100, +2.5) Break-Even: 102.50 · 100/105 Spread (+1.2) Break-Even: 101.20",
+          "FIG. 07 . TERMINAL BREAK-EVEN & COST EROSION",
+          "Uncovered Call (100, +2.5) Break-Even: 102.50",
+          "100/105 Spread (+1.2) Break-Even: 101.20",
           "A close just inside break-even can still lose net money once commissions and spreads apply.",
           "Always pair payoff diagrams with broker margin rules and contract specifications."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Ignoring the impact of commissions and bid-ask spreads when a position finishes just inside the break-even point",
+          "Failing to pair payoff diagrams with broker margin rules and contract specifications"
         ],
-        "verifiedAt": "2026-12-25T18:02:08.671Z"
+        "verifiedAt": "2026-12-30T12:49:09.922Z",
+        "source": "gemini"
       }
     }
   ]

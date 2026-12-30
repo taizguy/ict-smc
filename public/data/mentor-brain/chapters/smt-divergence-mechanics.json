@@ -119,21 +119,19 @@
       "domHash": "867764796328dacd",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Always match highs against highs and lows against lows at identical timestamps—closing prices answer a separate question. on \"SMT Divergence: Bullish, Bearish, NQ and ES\". Always match highs against highs and lows against lows at identical timestamps—closing prices answer a separate question.",
+        "summary": "The figure illustrates a direct NQ and ES synthetic study demonstrating Bearish and Bullish SMT Divergence, showing how to compare highs against highs and lows against lows at identical timestamps.",
         "keyElements": [
-          "Bearish SMT (High vs. High)",
-          "Anchor High (NQ 100 / ES 200)",
-          "NQ 102 (HH)",
-          "ES 199 (LH)",
-          "Crack: NQ swept high; ES failed to confirm.",
-          "Bullish SMT (Low vs. Low)",
-          "NQ 98 (LL)",
-          "ES 201 (HL)"
+          "Bearish SMT (High vs. High) featuring NQ 102 (HH) and ES 199 (LH) with the crack showing NQ swept high while ES failed to confirm.",
+          "Bullish SMT (Low vs. Low) featuring ES 201 (HL) and NQ 98 (LL) with the crack showing NQ swept low while ES held above anchor.",
+          "Anchor High (NQ 100 / ES 200) and Anchor Low (NQ 100 / ES 200) as baseline reference points.",
+          "Caption instruction emphasizing to always match highs against highs and lows against lows at identical timestamps."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to match highs against highs or lows against lows at identical timestamps.",
+          "Confusing closing prices with high or low matching during SMT divergence analysis."
         ],
-        "verifiedAt": "2026-12-25T12:11:30.382Z"
+        "verifiedAt": "2026-12-30T13:04:15.964Z",
+        "source": "gemini"
       }
     },
     {
@@ -145,21 +143,19 @@
       "domHash": "054cd798b9b2ca53",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Never apply same-direction high-to-high tests on DXY against EUR/USD; declare the inverted extreme pair before checking candles. on \"SMT Divergence: Bullish, Bearish, NQ and ES\". Never apply same-direction high-to-high tests on DXY against EUR/USD; declare the inverted extreme pair before checking candles.",
+        "summary": "The figure illustrates the comparison between Direct Correlation for EUR/GBP pairs and Inverse Correlation for DXY vs. EUR/USD, highlighting specific rules for handling direct pairs versus inverse pairs.",
         "keyElements": [
-          "Direct Pair (EUR/USD vs. GBP/USD)",
-          "Compare High vs. High (Bearish)",
-          "Compare Low vs. Low (Bullish)",
-          "Same session & timezone required",
-          "Rule: H-to-H / L-to-L",
-          "Inverse Pair (DXY vs. EUR/USD)",
-          "Compare DXY High vs. EUR/USD Low",
-          "Compare DXY Low vs. EUR/USD High"
+          "Direct Pair (EUR/USD vs. GBP/USD) with rules for comparing High vs. High (Bearish) and Low vs. Low (Bullish)",
+          "Inverse Pair (DXY vs. EUR/USD) with rules for comparing DXY High vs. EUR/USD Low and DXY Low vs. EUR/USD High",
+          "Conditional link note stating the relationship can decouple on CPI/rates",
+          "Explicit H-to-L Inversion rule for inverse pairs"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Applying same-direction high-to-high tests on DXY against EUR/USD",
+          "Failing to declare the inverted extreme pair before checking candles"
         ],
-        "verifiedAt": "2026-12-25T12:13:06.073Z"
+        "verifiedAt": "2026-12-30T13:04:20.603Z",
+        "source": "gemini"
       }
     },
     {
@@ -171,21 +167,18 @@
       "domHash": "41e27bab367375e5",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Record recognition time, comparison window end, and any later catch-up—a snapshot does not guarantee permanent divergence. on \"SMT Divergence: Bullish, Bearish, NQ and ES\". Record recognition time, comparison window end, and any later catch-up—a snapshot does not guarantee permanent divergence.",
+        "summary": "The figure illustrates a worked synthetic timeline showing how a valid SMT snapshot disappears across three stages: T1 Preselected Anchors, T2 Divergence Snapshot, and T3 Open Window Catch-Up.",
         "keyElements": [
-          "T1: Preselected Anchors",
-          "NQ High = 100",
-          "ES High = 200",
-          "Baseline extremes locked",
-          "T2: Divergence Snapshot",
-          "NQ = 102 (Broken)",
-          "ES = 199 (Held)",
-          "Valid snapshot at T2"
+          "T1: Preselected Anchors showing NQ High = 100 and ES High = 200 with baseline extremes locked",
+          "T2: Divergence Snapshot showing NQ = 102 (Broken) and ES = 199 (Held) forming a valid snapshot",
+          "T3: Open Window Catch-Up showing NQ = 102 (Broken) and ES = 201 (Broken) where the continuing claim is erased"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming a snapshot guarantees permanent divergence",
+          "Failing to record recognition time, comparison window end, and later catch-up"
         ],
-        "verifiedAt": "2026-12-25T12:14:42.104Z"
+        "verifiedAt": "2026-12-30T13:04:26.001Z",
+        "source": "gemini"
       }
     },
     {
@@ -197,21 +190,21 @@
       "domHash": "91463e1e090cae23",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Evaluate SMT alongside an explicit entry/invalidation rule and test rejected winners vs. accepted losers after transaction costs. on \"SMT Divergence: Bullish, Bearish, NQ and ES\". Evaluate SMT alongside an explicit entry/invalidation rule and test rejected winners vs. accepted losers after transaction costs.",
+        "summary": "The image displays a workflow diagram outlining the integration of SMT into trading strategies, featuring a four-step pipeline: Liquidity Anchor, SMT Check, MSS + PD Array, and Control Test.",
         "keyElements": [
-          "1. Liquidity Anchor",
-          "HTF / Session extreme",
-          "2. SMT Check",
-          "Matched feed & time",
-          "3. MSS + PD Array",
-          "Displacement & stop",
-          "4. Control Test",
-          "With vs. without SMT"
+          "1. Liquidity Anchor: HTF / Session extreme",
+          "2. SMT Check: Matched feed & time",
+          "3. MSS + PD Array: Displacement & stop",
+          "4. Control Test: With vs. without SMT",
+          "Study Pipeline button",
+          "Caption text detailing the evaluation of SMT alongside explicit entry and invalidation rules"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to evaluate SMT alongside an explicit entry and invalidation rule",
+          "Neglecting to test rejected winners versus accepted losers after accounting for transaction costs"
         ],
-        "verifiedAt": "2026-12-25T12:16:17.358Z"
+        "verifiedAt": "2026-12-30T13:04:28.796Z",
+        "source": "gemini"
       }
     },
     {
@@ -223,20 +216,21 @@
       "domHash": "0d1ec7e7a8a8e18e",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Compare matched 09:30–10:45 candle highs or lows across NQ and ES; switch branches to observe how catch-up breaks erase live non-confirmation. on \"SMT Divergence: Bullish, Bearish, NQ and ES\". Compare matched 09:30–10:45 candle highs or lows across NQ and ES; switch branches to observe how catch-up breaks erase live non-confirmation. Includes interactive step/playback controls.",
+        "summary": "The screenshots display an interactive dual-pane NQ vs. ES candlestick stage diagram demonstrating the mechanics of Bearish SMT Divergence across four sequential stages: Mark Anchors, Pullback, Crack Forms, and MSS Down.",
         "keyElements": [
-          "NQ",
-          "ES",
-          "NQ Anchor: 100",
-          "ES Anchor: 200",
-          "09:30",
-          "09:45"
+          "Interactive controls for Bearish SMT, Bullish SMT, and Erased Catch-Up views",
+          "Stage tabs ranging from 1. Mark Anchors to 4. MSS Down",
+          "Dual-pane charts showing NQ and ES index futures candlestick progression from 09:30 to 10:45",
+          "Liquidity anchor indicators with NQ Anchor: 100 and ES Anchor: 200",
+          "Status badges indicating Snapshot Crack Active and Confirmed with MSS"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Confusing Bearish SMT with Bullish SMT setups",
+          "Failing to observe how catch-up breaks erase live non-confirmation",
+          "Misinterpreting the difference between index higher highs and lower highs during an SMT crack"
         ],
-        "verifiedAt": "2026-12-25T12:17:54.054Z"
+        "verifiedAt": "2026-12-30T13:04:35.317Z",
+        "source": "gemini"
       }
     },
     {
@@ -248,14 +242,20 @@
       "domHash": "11795fddef3765cf",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Walk through each verification gate in order before treating an intermarket disagreement as a valid study filter. on \"SMT Divergence: Bullish, Bearish, NQ and ES\". Walk through each verification gate in order before treating an intermarket disagreement as a valid study filter.",
+        "summary": "The figure illustrates Stage 1 of an interactive 4-step SMT verification sequence titled Lock Contract & Time Alignment, detailing how to properly select identical intervals, timestamps, and front-month futures.",
         "keyElements": [
-          "SVG element (figure[data-smt-figure=\"sequence\"])"
+          "Interactive 4-Step SMT Verification Sequence component",
+          "Stage 1 selection button highlighting Step 1",
+          "Step 1 text detailing Lock Contract & Time Alignment",
+          "Instructions to select identical intervals, America/New_York timestamps, and consistent front-month futures",
+          "Caption explaining the requirement to walk through each verification gate in order"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Mixing adjusted continuous history with unadjusted charts",
+          "Treating intermarket disagreements as valid study filters without walking through verification gates in order"
         ],
-        "verifiedAt": "2026-12-25T12:19:29.492Z"
+        "verifiedAt": "2026-12-30T13:04:49.936Z",
+        "source": "gemini"
       }
     },
     {
@@ -267,14 +267,21 @@
       "domHash": "535a98787b255e4a",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Enter 201 in the optional catch-up field (with NQ 100->102 and ES 200->199) to reproduce Section 26.3 divergence erasure. on \"SMT Divergence: Bullish, Bearish, NQ and ES\". Enter 201 in the optional catch-up field (with NQ 100->102 and ES 200->199) to reproduce Section 26.3 divergence erasure.",
+        "summary": "The image shows an Interactive SMT Divergence Classifier and Catch-Up Checker tool with inputs set for NQ and ES, demonstrating a High-Based Non-Confirmation Bearish SMT classification.",
         "keyElements": [
-          "SVG element (figure[data-smt-figure=\"calculator\"])"
+          "Correlation Mode set to Direct (NQ/ES, EUR/)",
+          "Primary Series Test Side set to Highs (Bearish Test)",
+          "Asset A Anchor set to 100 and Asset A Current set to 102",
+          "Asset B Anchor set to 200 and Asset B Current set to 199",
+          "Asset A Delta showing +2 and Asset B Delta showing -1",
+          "Classification showing High-Based Non-Confirmation (Bearish SMT)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming high-based SMT predicts an automatic drop without displacement, MSS, and feed alignment",
+          "Failing to enter 201 in the optional catch-up field to reproduce Section 26.3 divergence erasure"
         ],
-        "verifiedAt": "2026-12-25T12:21:04.283Z"
+        "verifiedAt": "2026-12-30T13:04:53.090Z",
+        "source": "gemini"
       }
     },
     {
@@ -286,14 +293,20 @@
       "domHash": "e2c0bdf12cc46864",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Confirm every feed, contract, and structural check before treating intermarket divergence as part of a trade plan. on \"SMT Divergence: Bullish, Bearish, NQ and ES\". Confirm every feed, contract, and structural check before treating intermarket divergence as part of a trade plan.",
+        "summary": "The image shows a 6-Gate Pre-Study SMT Verification Checklist used to confirm feeds, contracts, and structural checks before treating intermarket divergence as part of a trade plan.",
         "keyElements": [
-          "SVG element (figure[data-smt-figure=\"checklist\"])"
+          "Both instruments use identical candle intervals and America/New_York timestamps.",
+          "Futures contracts match with the same front-month or adjustment method and no roll mismatch.",
+          "Highs are compared strictly to highs and lows strictly to lows or explicit inverse H/L.",
+          "The SMT event sits at a preselected HTF or session liquidity anchor, not mid-range noise.",
+          "Independent MSS, displacement, and PD array confirmation arrived after the SMT snapshot.",
+          "Recognition time, window end, and any catch-up erasure are logged for Backtest Lab review."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating intermarket divergence as part of a trade plan without confirming every feed, contract, and structural check."
         ],
-        "verifiedAt": "2026-12-25T12:22:40.695Z"
+        "verifiedAt": "2026-12-30T13:05:01.591Z",
+        "source": "gemini"
       }
     }
   ]

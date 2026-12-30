@@ -95,21 +95,22 @@
       "domHash": "10642869aae5dbb1",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Both anchors (16:14 close and 09:30 open) use America/New_York 1-minute OHLC bars rather than settlement or the first-hour range. on \"Market Alchemy: Studying All-Time Highs\". Both anchors (16:14 close and 09:30 open) use America/New_York 1-minute OHLC bars rather than settlement or the first-hour range.",
+        "summary": "The diagram illustrates the NQ RTH Opening Gap of 33.75 points and the associated ATH Projection Ladder, detailing specific price levels like the 16:14 close and 09:30 open anchors using America/New_York 1-minute OHLC bars.",
         "keyElements": [
+          "NQ RTH Opening Gap (33.75 pts) & ATH Projection Ladder",
           "0.0 (16:14 Close): 29,510.00",
           "1.0 (09:30 Open): 29,476.25",
           "Width: 33.75 pts",
-          "0.0 Prior Close: 29,510.00 (Gap CE: 29,493.125)",
           "-6.5: 29,729.375 (Exceeded before 11:30)",
-          "-7.0: 29,746.25 (Also 29,476.25 + 8×33.75)",
+          "-7.0: 29,746.25 (Also 29,476.25 + 8x33.75)",
           "-7.5: 29,763.125 (Active Lunch Zone)",
           "-8.0: 29,780.00 | High 29,782.00 (+2.00 Overshoot)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Using settlement or the first-hour range instead of America/New_York 1-minute OHLC bars for the anchors"
         ],
-        "verifiedAt": "2026-12-25T12:37:07.298Z"
+        "verifiedAt": "2026-12-30T12:50:53.124Z",
+        "source": "gemini"
       }
     },
     {
@@ -121,21 +122,19 @@
       "domHash": "4874b07d53615e4f",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Verify the displayed 0 and 1 price labels in TradingView Coordinates—label positions, not click order, govern the projection math. on \"Market Alchemy: Studying All-Time Highs\". Verify the displayed 0 and 1 price labels in TradingView Coordinates—label positions, not click order, govern the projection math.",
+        "summary": "The image shows a diagram titled TradingView Fib Coordinates & The -7 vs. -8 Anchor Error Check, comparing correct coordinates against a common off-by-one trap in projection math.",
         "keyElements": [
-          "Correct Coordinates (Log OFF)",
-          "Fib 0 = 29,510.00 | Fib 1 = 29,476.25",
-          "29,510 - (-8 × 33.75) = 29,780.00",
-          "Matches target -8 line",
-          "Common Off-by-One Trap",
-          "Adding 8 × 33.75 to 09:30 Open",
-          "29,476.25 + 270.00 = 29,746.25",
-          "Silently drops 1 gap (lands on -7)"
+          "Correct Coordinates (Log OFF) box showing Fib 0 = 29,510.00 and Fib 1 = 29,476.25 with the calculation 29,510 - (-8 x 33.75) = 29,780.00 matching the target -8 line",
+          "Common Off-by-One Trap box showing Adding 8 x 33.75 to 09:30 Open with the calculation 29,476.25 + 270.00 = 29,746.25 which silently drops 1 gap and lands on -7",
+          "Error Prevention label in the top right corner",
+          "Caption instructing to verify the displayed 0 and 1 price labels in TradingView Coordinates"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Silently dropping 1 gap and landing on -7 instead of matching the target -8 line",
+          "Failing to recognize that label positions rather than click order govern projection math"
         ],
-        "verifiedAt": "2026-12-25T12:38:42.906Z"
+        "verifiedAt": "2026-12-30T12:50:56.681Z",
+        "source": "gemini"
       }
     },
     {
@@ -147,21 +146,20 @@
       "domHash": "a55a7904aa45396c",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Freeze the chart at the -8 encounter before revealing the inverse FVG response—never annotate an entry onto the highest wick retroactively. on \"Market Alchemy: Studying All-Time Highs\". Freeze the chart at the -8 encounter before revealing the inverse FVG response—never annotate an entry onto the highest wick retroactively.",
+        "summary": "The figure illustrates the 11:30-13:30 lunch filter, -8 overshoot at 29,782.00, and iFVG response at 29,773.25, broken down into three sequential blocks: Before 11:30 NY, 11:30-12:30 Focus Window, and Bearish Response (iFVG).",
         "keyElements": [
-          "Before 11:30 NY",
-          "-6.5 & -7.0 exceeded",
-          "Outside lunch window",
-          "Excluded from event",
-          "11:30–12:30 Focus Window",
-          "-8.0 = 29,780.00",
-          "High = 29,782.00 (+2.00)",
-          "Location reached; touch ≠ signal"
+          "Location vs. Response tag",
+          "Before 11:30 NY box noting -6.5 and -7.0 exceeded outside the lunch window and excluded from event",
+          "11:30-12:30 Focus Window box noting -8.0 equals 29,780.00, High equals 29,782.00 (+2.00), and Location reached; touch equals not signal",
+          "Bearish Response (iFVG) box noting failure above prior high, short note at 29,773.25, and response logged separately",
+          "Caption instruction to freeze the chart at the -8 encounter before revealing the inverse FVG response and never annotating an entry onto the highest wick retroactively"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Annotating an entry onto the highest wick retroactively",
+          "Treating a touch as a signal when location is reached"
         ],
-        "verifiedAt": "2026-12-25T12:40:17.825Z"
+        "verifiedAt": "2026-12-30T12:51:00.634Z",
+        "source": "gemini"
       }
     },
     {
@@ -173,21 +171,20 @@
       "domHash": "9c436b2219b67506",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Distinguish nearer partial benchmarks from deep targets that clear by a single tick, and keep failed MNQ runs in the same journal. on \"Market Alchemy: Studying All-Time Highs\". Distinguish nearer partial benchmarks from deep targets that clear by a single tick, and keep failed MNQ runs in the same journal.",
+        "summary": "The figure illustrates the comparison between a Nearer Event Horizon, a Deep Objective Fill Risk, and a Failed MNQ Long Example, highlighting different price benchmarks, targets, and risk metrics.",
         "keyElements": [
-          "Nearer Event Horizon",
-          "29,692.25 & 29,664.50",
-          "Midpoint = 29,678.375",
-          "Chart display: 29,678.50",
-          "Deep Objective Fill Risk",
-          "Target Low: 29,595.50",
-          "13:26 Low: 29,595.25",
-          "1 tick below; contact ≠ fill"
+          "Nearer Event Horizon with values 29,692.25 & 29,664.50, midpoint 29,678.375, and chart display 29,678.50",
+          "Deep Objective Fill Risk with Target Low 29,595.50, 13:26 Low 29,595.25, and contact not equal to fill note",
+          "Failed MNQ Long Example showing Planned Stop at 29,139.25, Closing Exit at 29,136.75, and a 2.50-pt gap with expansion failed",
+          "Caption explaining how to distinguish nearer partial benchmarks from deep targets that clear by a single tick, and keeping failed MNQ runs in the same journal"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing contact with a fill when price misses by a single tick",
+          "Failing to keep failed MNQ runs in the same journal",
+          "Overlooking the difference between nearer partial benchmarks and deep targets"
         ],
-        "verifiedAt": "2026-12-25T12:41:53.087Z"
+        "verifiedAt": "2026-12-30T12:51:06.201Z",
+        "source": "gemini"
       }
     },
     {
@@ -199,22 +196,20 @@
       "domHash": "6a1ef0934f3730b2",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Keep the 33.75-point RTH opening gap anchors fixed while stepping through morning exclusion, -8.0 location encounters, and structural response checks. on \"Market Alchemy: Studying All-Time Highs\". Keep the 33.75-point RTH opening gap anchors fixed while stepping through morning exclusion, -8.0 location encounters, and structural response checks. Includes interactive step/playback controls.",
+        "summary": "The screenshots display an interactive trading widget titled Interactive RTH Gap and -8 ATH Lunch Window Stage, featuring step-by-step replay options. It demonstrates how to analyze All-Time Highs using a fixed 33.75-point RTH opening gap, tracking price action across different stages including the RTH Gap Base, Pre-11:30 expansion exclusion, and -8 Overshoot during the 11:30-13:30 NY Lunch Window.",
         "keyElements": [
-          "11:30–13:30 NY Lunch Window",
-          "-8.0: 29780.00",
-          "-7.0: 29746.25",
-          "Event H.: 29678.38",
-          "Deep Low: 29595.50",
-          "0.0 Close: 29510.00",
-          "09:30",
-          "10:30"
+          "Fixed 33.75-point RTH opening gap anchored with Fib 0 at 16:14 close (29,510.00) and Fib 1 at 09:30 open (29,476.25)",
+          "Stage 1: RTH Gap Base displaying initial candle formation at 09:30",
+          "Stage 2: Pre-11:30 Ignored, showing morning expansion blowing through -6.5 and -7.0 levels before the 11:30 NY lunch window",
+          "Stage 3: -8 Overshoot 29,782, showing price entering the 11:30-13:30 NY Lunch Window and overshooting the -8.0 level (29,780.00) by +2.00 pts",
+          "Color-coded price levels including -8.0: 29780.00, -7.0: 29746.25, Event H.: 29678.38, Deep Low: 29595.50, and 0.0 Close: 29510.00"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Blind shorting when price reaches or overshoots the -8.0 level instead of checking for structural responses",
+          "Failing to exclude morning expansions that occur before the 11:30 NY lunch window"
         ],
-        "verifiedAt": "2026-12-25T12:43:30.519Z"
+        "verifiedAt": "2026-12-30T12:51:18.535Z",
+        "source": "gemini"
       }
     },
     {
@@ -226,15 +221,20 @@
       "domHash": "734ec366b6d8df2a",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Separate what was known at the -8 encounter from the later outcome in two distinct journal entries. on \"Market Alchemy: Studying All-Time Highs\". Separate what was known at the -8 encounter from the later outcome in two distinct journal entries. Includes interactive step/playback controls.",
+        "summary": "The image shows Step 1 of an Interactive 4-Step NQ ATH Replay Protocol titled Anchor RTH Gap Before Replay. It provides precise instructions for setting up Fibonacci levels using specific prior close and current open prices.",
         "keyElements": [
-          "INTERACTIVE element (figure[data-ma-figure=\"sequence\"])"
+          "Interactive 4-Step NQ ATH Replay Protocol widget",
+          "Step 1 navigation button highlighted",
+          "Step 1 instruction to anchor RTH gap before replay",
+          "Fibonacci parameters: Fib 0 at 29,510.00 and Fib 1 at 29,476.25 with a width of 33.75 pts",
+          "Guidance to separate known information at the -8 encounter from the later outcome into two distinct journal entries"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to separate known data at the -8 encounter from later outcomes into distinct journal entries",
+          "Incorrectly setting Fib 0 and Fib 1 values or miscalculating linear math width"
         ],
-        "verifiedAt": "2026-12-25T12:45:06.607Z"
+        "verifiedAt": "2026-12-30T12:51:22.718Z",
+        "source": "gemini"
       }
     },
     {
@@ -246,14 +246,24 @@
       "domHash": "3b13dae4600cd20d",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Verify how placing zero at the prior close (29,510.00) yields -8 = 29,780.00, while starting eight gaps from the open lands at 29,746.25 (-7). on \"Market Alchemy: Studying All-Time Highs\". Verify how placing zero at the prior close (29,510.00) yields -8 = 29,780.00, while starting eight gaps from the open lands at 29,746.25 (-7).",
+        "summary": "The image shows the Interactive RTH Opening Gap & Event Horizon Calculator, displaying values such as Fib 0 (Prior Close) at 29510, Fib 1 (RTH Open) at 29476.25, Gap Width at 33.75, Gap CE at 29493.125, -7.0 Projection at 29746.25, -8.0 Projection at 29780.00, and Event Horizon Midpoint at 29678.375.",
         "keyElements": [
-          "SVG element (figure[data-ma-figure=\"calculator\"])"
+          "Fib 0 (16:14 Prior Close): 29510",
+          "Fib 1 (09:30 RTH Open): 29476.25",
+          "Near Low A: 29692.25",
+          "Near Low B: 29664.5",
+          "Gap Width: 33.75",
+          "Gap CE (0.5): 29493.125",
+          "-7.0 Projection: 29746.25",
+          "-8.0 Projection: 29780.00",
+          "Event Horizon Midpoint: 29678.375"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing the prior close value with the RTH open value when setting the zero baseline.",
+          "Miscalculating gap projections between the prior close and open start points."
         ],
-        "verifiedAt": "2026-12-25T12:46:41.234Z"
+        "verifiedAt": "2026-12-30T12:51:28.455Z",
+        "source": "gemini"
       }
     },
     {
@@ -265,14 +275,20 @@
       "domHash": "e102b37213e433d0",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Reproducibility requires another learner to reproduce the exact same anchors, window boundaries, and judgment calls. on \"Market Alchemy: Studying All-Time Highs\". Reproducibility requires another learner to reproduce the exact same anchors, window boundaries, and judgment calls.",
+        "summary": "The image shows the 6-Gate ATH Reproducibility Checklist from the Market Alchemy trading education page, detailing the specific steps required to ensure reproducibility in all-time high studies.",
         "keyElements": [
-          "SVG element (figure[data-ma-figure=\"checklist\"])"
+          "Verified 16:14 prior 1m close (Fib 0) and 09:30 RTH open (Fib 1) in America/New_York.",
+          "Checked linear price arithmetic with TradingView Log-Based Fib OFF.",
+          "Marked 11:30-13:30 NY lunch boundaries before revealing candles.",
+          "Excluded pre-11:30 -6.5/-7 touches from the lunch-window event count.",
+          "Logged -8 location, iFVG response, and exit targets in separate journal fields.",
+          "Recorded unqualified touches, unfilled limits, and losing runs (like the MNQ example)."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to use the exact same anchors, window boundaries, and judgment calls required for reproducibility."
         ],
-        "verifiedAt": "2026-12-25T12:48:17.096Z"
+        "verifiedAt": "2026-12-30T12:51:33.422Z",
+        "source": "gemini"
       }
     }
   ]

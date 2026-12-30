@@ -59,21 +59,18 @@
       "domHash": "b7c699b76bbc3fef",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "High directional correlation does not mean equal tick noise—size MNQ and MES individually by structural stop distance. on \"Index Futures: NQ and ES Session Playbook\". High directional correlation does not mean equal tick noise—size MNQ and MES individually by structural stop distance.",
+        "summary": "The figure illustrates the contract DNA and volatility contrast between NQ/MNQ and ES/MES index futures, accompanied by a playbook rule for sizing based on volatility and dollar risk.",
         "keyElements": [
-          "NQ / MNQ (Nasdaq-100)",
-          "100 tech/growth names",
-          "$20/pt ($2 micro) | Higher ATR",
-          "ES / MES (S&P 500)",
-          "500 broad large-caps",
-          "$50/pt ($5 micro) | Deeper book",
-          "Playbook Rule",
-          "Match stop to volatility"
+          "NQ / MNQ (Nasdaq-100) featuring 100 tech/growth names, $20/pt ($2 micro), and higher ATR",
+          "ES / MES (S&P 500) featuring 500 broad large-caps, $50/pt ($5 micro), and a deeper book",
+          "Playbook Rule requiring matching the stop to volatility and scaling MNQ/MES for equal dollar risk"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming high directional correlation means equal tick noise",
+          "Failing to size MNQ and MES individually by structural stop distance"
         ],
-        "verifiedAt": "2026-12-25T21:02:50.904Z"
+        "verifiedAt": "2026-12-30T12:52:48.226Z",
+        "source": "gemini"
       }
     },
     {
@@ -85,21 +82,20 @@
       "domHash": "61e6268dfbaee2f1",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Micro contracts preserve identical chart structure while compressing dollar risk to 1/10th of E-mini contracts. on \"Index Futures: NQ and ES Session Playbook\". Micro contracts preserve identical chart structure while compressing dollar risk to 1/10th of E-mini contracts.",
+        "summary": "The image shows the CME Tick Multipliers and Stop-Distance Dollar Risk Matrix comparing NQ, MNQ, ES, and MES contracts, demonstrating how micro contracts compress dollar risk to 1/10th of E-mini contracts.",
         "keyElements": [
-          "NQ: $5/tick",
-          "25 pt stop = $500",
-          "MNQ: $0.50/tick",
-          "25 pt stop = $50",
-          "ES: $12.50/tick",
-          "8 pt stop = $400",
-          "MES: $1.25/tick",
-          "8 pt stop = $40"
+          "NQ: $5/tick with a 25 pt stop = $500",
+          "MNQ: $0.50/tick with a 25 pt stop = $50",
+          "ES: $12.50/tick with an 8 pt stop = $400",
+          "MES: $1.25/tick with an 8 pt stop = $40",
+          "Caption stating that micro contracts preserve identical chart structure while compressing dollar risk to 1/10th of E-mini contracts"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing E-mini contract risk values with Micro contract risk values",
+          "Failing to recognize that micro contracts compress dollar risk to 1/10th while maintaining identical chart structure"
         ],
-        "verifiedAt": "2026-12-25T21:04:25.728Z"
+        "verifiedAt": "2026-12-30T12:52:50.600Z",
+        "source": "gemini"
       }
     },
     {
@@ -111,21 +107,18 @@
       "domHash": "a34ddc42e1ba162c",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Declare ETH Globex vs RTH-only feed upfront—09:30 RTH gaps often reflect overnight Globex execution rather than missing liquidity. on \"Index Futures: NQ and ES Session Playbook\". Declare ETH Globex vs RTH-only feed upfront—09:30 RTH gaps often reflect overnight Globex execution rather than missing liquidity.",
+        "summary": "The image shows the America/New_York Index-Futures Session Schedule timeline outlining key times for ETH, Pre-market, AM session, and Lunch/PM periods.",
         "keyElements": [
-          "18:00–07:00 ETH",
-          "Overnight & 00:00 MO",
-          "07:00–09:30 Pre",
-          "08:30 macro + PMH/PML",
-          "09:30–11:00 AM",
-          "Opening bell + Silver Bullet",
-          "12:00 Lunch / PM",
-          "Skip chop -> 13:30–16:00"
+          "18:00-07:00 ETH containing Overnight and 00:00 MO",
+          "07:00-09:30 Pre containing 08:30 macro and PMH/PML",
+          "09:30-11:00 AM containing Opening bell and Silver Bullet",
+          "12:00 Lunch / PM containing Skip chop and 13:30-16:00"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Mistaking 09:30 RTH gaps for missing liquidity instead of reflecting overnight Globex execution"
         ],
-        "verifiedAt": "2026-12-25T21:06:00.420Z"
+        "verifiedAt": "2026-12-30T12:52:54.289Z",
+        "source": "gemini"
       }
     },
     {
@@ -137,17 +130,18 @@
       "domHash": "c56c7aa522a7abf7",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Check both contracts at identical New York timestamps; if the lagging index catches up and breaks the extreme, exit the divergence thesis. on \"Index Futures: NQ and ES Session Playbook\". Check both contracts at identical New York timestamps; if the lagging index catches up and breaks the extreme, exit the divergence thesis.",
+        "summary": "The figure illustrates aligned-timestamp NQ versus ES SMT divergence and invalidation, showing how ES sweeps the pre-market high while NQ prints a lower high.",
         "keyElements": [
-          "ES Sweeps Pre-Market High",
-          "Takes buy-side high, then shifts down",
-          "NQ Prints Lower High (Weaker)",
-          "Divergence valid only if MSS follows"
+          "ES Sweeps Pre-Market High: Takes buy-side high, then shifts down",
+          "NQ Prints Lower High (Weaker): Divergence valid only if MSS follows",
+          "Caption instruction to check both contracts at identical New York timestamps and exit the divergence thesis if the lagging index catches up and breaks the extreme"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to check both contracts at identical New York timestamps",
+          "Ignoring whether the lagging index catches up and breaks the extreme"
         ],
-        "verifiedAt": "2026-12-25T21:07:35.999Z"
+        "verifiedAt": "2026-12-30T12:53:00.096Z",
+        "source": "gemini"
       }
     },
     {
@@ -159,17 +153,22 @@
       "domHash": "99355f7752418b31",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic NQ index-futures path (21,392–21,475): comparing opening-bell confirmation, SMT context, and lunch chop avoidance. on \"Index Futures: NQ and ES Session Playbook\". Synthetic NQ index-futures path (21,392–21,475): comparing opening-bell confirmation, SMT context, and lunch chop avoidance. Includes interactive step/playback controls.",
+        "summary": "The screenshots display a motion study of a synthetic NQ index-futures path ranging from 21,392 to 21,475, illustrating the 09:30 open, SMT, and NY lunch chop across different stages like Pre-Market Low marking, MSS & FVG pullback, and AM Silver Bulb delivery reaching the Pre-Market High.",
         "keyElements": [
-          "PMH 21,475",
-          "PML 21,400",
-          "1. Pre-Market Low at 21,400"
+          "Motion Study: Synthetic NQ 09:30 Open, SMT & NY Lunch Chop interface",
+          "Pre-Market High (PMH) at 21,475 and Pre-Market Low (PML) at 21,400",
+          "Stage 1: Pre-Market Low at 21,400",
+          "Stage 3: MSS & FVG Pullback (21,425) with 2 MNQ @21,425",
+          "Stage 4: AM Expansion to 21,475 with +2R @21,475",
+          "Synthetic NQ index-futures path (21,392–21,475) caption detailing opening-bell confirmation, SMT context, and lunch chop avoidance"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Entering trades without waiting for opening-bell confirmation or SMT context",
+          "Failing to mark Pre-Market High and Low levels cleanly before the 09:30 NY bell",
+          "Falling into the NY lunch chop trap"
         ],
-        "verifiedAt": "2026-12-25T21:09:12.410Z"
+        "verifiedAt": "2026-12-30T12:53:03.577Z",
+        "source": "gemini"
       }
     },
     {
@@ -180,14 +179,26 @@
       "domHash": "a44af1a98d1dbb4e",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-nq-figure-calculator on \"Index Futures: NQ and ES Session Playbook\".",
+        "summary": "The image shows the NQ / MNQ / ES / MES Contract Sizing & Tick Risk Calculator, which calculates position sizing, stop distance in ticks, max risk allowance, and sizing status based on account equity, risk percentage, structural stop points, and round-trip fees.",
         "keyElements": [
-          "SVG element (figure[data-nq-figure=\"calculator\"])"
+          "CME Futures Contract selection set to MNQ - Micro Nasdaq",
+          "Account Equity ($) set to 10000",
+          "Risk per Trade (%) set to 1",
+          "Structural Stop (Points) set to 25",
+          "Round-Trip Fee ($/Contract) set to 1.25",
+          "Max Risk Allowance displayed as $100.00",
+          "Stop Distance in Ticks displayed as 100 ticks ($0.5/tick)",
+          "Recommended Contracts displayed as 1 MNQ ($51.25)",
+          "Sizing Status displayed as Aligned Micro/Mini Size",
+          "Futures Sizing Note advising to verify 08:30 macro releases and 09:30 opening spreads before entry"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to verify 08:30 macro releases and 09:30 opening spreads before entry",
+          "Ignoring round-trip fees when calculating total trade risk",
+          "Incorrectly inputting structural stop points or risk per trade percentage"
         ],
-        "verifiedAt": "2026-12-25T21:10:48.257Z"
+        "verifiedAt": "2026-12-30T12:53:07.973Z",
+        "source": "gemini"
       }
     },
     {
@@ -198,14 +209,22 @@
       "domHash": "2185dab0cc43c5d9",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-nq-figure-sequence on \"Index Futures: NQ and ES Session Playbook\".",
+        "summary": "The image displays the Four-Step New York Open Futures Checklist for Index Futures: NQ and ES Session Playbook. The first step is highlighted and instructs users to verify the ETH vs RTH feed by confirming the chart displays continuous ETH Globex or RTH-only hours in America/New_York before marking levels.",
         "keyElements": [
-          "SVG element (figure[data-nq-figure=\"sequence\"])"
+          "Four-Step New York Open Futures Checklist",
+          "1. Verify ETH vs RTH Feed",
+          "2. Plot Overnight & 08:30",
+          "3. Observe 09:30 Sweep",
+          "4. Size in MNQ / MES",
+          "Pre-Bell Routine tag",
+          "Instruction to confirm chart displays continuous ETH Globex or RTH-only hours in America/New_York before marking levels"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to verify ETH vs RTH feed before marking levels",
+          "Not checking America/New_York hours correctly on the chart"
         ],
-        "verifiedAt": "2026-12-25T21:12:24.184Z"
+        "verifiedAt": "2026-12-30T12:53:14.703Z",
+        "source": "gemini"
       }
     },
     {
@@ -216,14 +235,22 @@
       "domHash": "b75047be25687542",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-nq-figure-checklist on \"Index Futures: NQ and ES Session Playbook\".",
+        "summary": "The image illustrates the Three Index-Futures Playbook Traps and Six Session Gates, outlining key trading habits, traps to avoid, and a checklist for index futures sessions.",
         "keyElements": [
-          "SVG element (figure[data-nq-figure=\"checklist\"])"
+          "Chart timezone set to America/New_York with ETH vs RTH setting declared",
+          "Overnight High/Low, Pre-Market High/Low, and 00:00 Midnight Open marked",
+          "08:30 and 10:00 NY economic calendar releases verified beforehand",
+          "Wait for 09:30 opening burst to sweep a pool and print MSS + FVG",
+          "Aligned-timestamp NQ vs ES SMT divergence treated as context, not a blind fade",
+          "Exact MNQ/MES contract count calculated from structural stop points and fees"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Fixed E-Mini Contract Habit: Trading 1 NQ on every setup regardless of stop size randomly triples dollar risk",
+          "Blind 09:30 Market Chasing: Entering the first 1-minute candle at 09:30:00 before the opening auction finishes sweeping pre-market liquidity",
+          "Overtrading NY Lunch (12:00-13:30): Giving back morning session gains inside low-participation midday range chop"
         ],
-        "verifiedAt": "2026-12-25T21:14:00.524Z"
+        "verifiedAt": "2026-12-30T12:53:24.650Z",
+        "source": "gemini"
       }
     }
   ]

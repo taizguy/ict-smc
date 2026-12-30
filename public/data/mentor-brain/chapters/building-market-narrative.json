@@ -116,21 +116,20 @@
       "domHash": "1d48d2461c9b1987",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "A valid narrative unites Higher-Timeframe location, the next Liquidity draw, and an active Killzone window—with a clear invalidation level. on \"Building a Market Narrative: Timeframe, Liquidity, Time\". A valid narrative unites Higher-Timeframe location, the next Liquidity draw, and an active Killzone window—with a clear invalidation level.",
+        "summary": "The figure illustrates the Three-Pillar Narrative Architecture, which consists of Timeframe (Where), Liquidity (Why), and Time (When).",
         "keyElements": [
-          "1. Timeframe (Where)",
-          "HTF (W/D): Destination & Bias",
-          "ITF (4H/1H): Dealing Range",
-          "LTF (5m/1m): Execution Only",
-          "Top-Down Order",
-          "2. Liquidity (Why)",
-          "ERL: Old Highs & Old Lows",
-          "IRL: Fair Value Gaps / Pivots"
+          "1. Timeframe (Where) including HTF, ITF, and LTF with Top-Down Order",
+          "2. Liquidity (Why) including ERL, IRL, and the Cycle of Sweep, Shift, and Draw",
+          "3. Time (When) including London Open, NY AM, Macros & News Calendar Gate, and America/New_York timezone",
+          "A valid narrative unites Higher-Timeframe location, the next Liquidity draw, and an active Killzone window with a clear invalidation level"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Ignoring the Top-Down Order of timeframes",
+          "Failing to identify the ERL and IRL path",
+          "Trading outside of active Killzone windows"
         ],
-        "verifiedAt": "2026-12-25T12:49:57.004Z"
+        "verifiedAt": "2026-12-30T12:18:45.079Z",
+        "source": "gemini"
       }
     },
     {
@@ -142,16 +141,17 @@
       "domHash": "376f92e0c3940692",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Never invert this pyramid by building a directional thesis from a 1-minute candle without higher-timeframe context. on \"Building a Market Narrative: Timeframe, Liquidity, Time\". Never invert this pyramid by building a directional thesis from a 1-minute candle without higher-timeframe context.",
+        "summary": "The diagram illustrates a top-down cascade structure with three tiers representing different timeframes and actions for building a market narrative, moving from higher timeframes for context down to lower timeframes for execution.",
         "keyElements": [
-          "Tier 1 — Daily / Weekly: Mark Untested Draw on Liquidity & HTF Invalidation",
-          "Tier 2 — 4H / 1H: Frame Current Dealing Range, Discount/Premium & Session Highs/Lows",
-          "Tier 3 — 15m / 5m / 1m: Demand MSS + Displacement FVG Inside Window"
+          "Tier 1 - Daily / Weekly: Mark Untested Draw on Liquidity & HTF Invalidation",
+          "Tier 2 - 4H / 1H: Frame Current Dealing Range, Discount/Premium & Session Highs/Lows",
+          "Tier 3 - 15m / 5m / 1m: Demand MSS + Displacement FVG Inside Window"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Inverting the pyramid by building a directional thesis from a 1-minute candle without higher-timeframe context"
         ],
-        "verifiedAt": "2026-12-25T12:51:32.966Z"
+        "verifiedAt": "2026-12-30T12:18:52.208Z",
+        "source": "gemini"
       }
     },
     {
@@ -163,18 +163,20 @@
       "domHash": "ec5b216d2010d202",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Mapping whether price just swept ERL or rebalanced IRL keeps you aligned with the active leg instead of chasing exhausted candles. on \"Building a Market Narrative: Timeframe, Liquidity, Time\". Mapping whether price just swept ERL or rebalanced IRL keeps you aligned with the active leg instead of chasing exhausted candles.",
+        "summary": "The diagram illustrates the ERL and IRL Liquidity Cycle in a synthetic bullish narrative, showing how mapping whether price swept ERL or rebalanced IRL aligns traders with the active leg rather than chasing exhausted candles.",
         "keyElements": [
-          "Opposing ERL Objective (Old Buy-Side High)",
+          "1. ERL Sweep",
           "Prior ERL Low Swept -> Invalidation Boundary Below",
           "IRL Rebalance (Bullish FVG)",
-          "1. ERL Sweep",
-          "3. Target Hit"
+          "3. Target Hit",
+          "Opposing ERL Objective (Old Buy-Side High)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Chasing exhausted candles instead of staying aligned with the active leg",
+          "Failing to map whether price just swept ERL or rebalanced IRL"
         ],
-        "verifiedAt": "2026-12-25T12:53:08.299Z"
+        "verifiedAt": "2026-12-30T12:19:01.367Z",
+        "source": "gemini"
       }
     },
     {
@@ -186,21 +188,18 @@
       "domHash": "b4de8e940e032847",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Standing aside when Time is inactive or invalidation breaks protects capital and keeps sample data uncorrupted. on \"Building a Market Narrative: Timeframe, Liquidity, Time\". Standing aside when Time is inactive or invalidation breaks protects capital and keeps sample data uncorrupted.",
+        "summary": "The figure illustrates a decision matrix for handling narrative alignment, intraday pullbacks, and invalidation, categorized into three states: Aligned, Wait, and Invalidated.",
         "keyElements": [
-          "Aligned (4/4 Gates)",
-          "HTF + Liquidity + Killzone",
-          "+ LTF MSS/FVG confirmed",
-          "Log setup & stop",
-          "Wait (Pullback / Time)",
-          "HTF bullish, 1H pulling back",
-          "or outside Killzone / pre-CPI",
-          "Alert at Discount POI"
+          "Aligned (4/4 Gates) showing HTF + Liquidity + Killzone + LTF MSS/FVG confirmed, advising to log setup and stop.",
+          "Wait (Pullback / Time) showing HTF bullish, 1H pulling back or outside Killzone / pre-CPI, advising an alert at Discount POI.",
+          "Invalidated (Stand Aside) showing HTF invalidation level closed beyond stated boundary, advising no revenge-flipping."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to stand aside when Time is inactive or invalidation breaks.",
+          "Engaging in revenge-flipping when the setup is invalidated."
         ],
-        "verifiedAt": "2026-12-25T12:54:43.270Z"
+        "verifiedAt": "2026-12-30T12:19:05.329Z",
+        "source": "gemini"
       }
     },
     {
@@ -212,22 +211,21 @@
       "domHash": "01208d1bfed70ca1",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Follow how Timeframe context, Liquidity rotation (ERL <-> IRL), and active Killzone Time gate setups—and why broken structure or off-hours drift demands stepping aside. on \"Building a Market Narrative: Timeframe, Liquidity, Time\". Follow how Timeframe context, Liquidity rotation (ERL <-> IRL), and active Killzone Time gate setups—and why broken structure or off-hours drift demands stepping aside. Includes interactive step/playback controls.",
+        "summary": "An interactive trading education diagram illustrating Stage 4 (Expansion) of market narrative building, showing how price draws smoothly from internal rebalancing into the opposing buy-side ERL when all three pillars are aligned.",
         "keyElements": [
-          "HTF: Bullish ✓",
-          "Liquidity: ERL->IRL ✓",
-          "Time: NY AM ✓",
-          "Opposing ERL High",
-          "IRL Rebalance Zone",
-          "Sell-Side ERL Sweep",
-          "HTF Invalidation Floor",
-          "06:30"
+          "HTF: Bullish alignment indicator",
+          "Liquidity rotation from ERL to IRL",
+          "Time gate active during NY AM",
+          "Opposing ERL High, IRL Rebalance Zone, Sell-Side ERL Sweep, and HTF Invalidation Floor markers",
+          "Interactive stage selectors including Mark HTF Draw, Killzone ERL Sweep, IRL FVG Rebalance, and Reach Opposing ERL"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to recognize off-hours chop or invalid structure",
+          "Ignoring active Killzone time gates",
+          "Misinterpreting liquidity rotation between ERL and IRL"
         ],
-        "verifiedAt": "2026-12-25T12:56:20.217Z"
+        "verifiedAt": "2026-12-30T12:19:10.389Z",
+        "source": "gemini"
       }
     },
     {
@@ -239,15 +237,17 @@
       "domHash": "0873e8906a1ff282",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Follow Steps 1 through 4 from macro context down to execution—never start at Step 4. on \"Building a Market Narrative: Timeframe, Liquidity, Time\". Follow Steps 1 through 4 from macro context down to execution—never start at Step 4. Includes interactive step/playback controls.",
+        "summary": "An interactive 4-step pre-session narrative builder widget focusing on Step 1, which involves defining higher timeframe (HTF) destination and invalidation by inspecting Daily and 4H charts.",
         "keyElements": [
-          "INTERACTIVE element (figure[data-mn-figure=\"sequence\"])"
+          "Interactive 4-Step Pre-Session Narrative Builder interface",
+          "Step 1 selection showing Define HTF Destination & Invalidation",
+          "Instructions to inspect Daily and 4H charts to name the Draw on Liquidity and structural low"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Starting at Step 4 instead of following Steps 1 through 4 from macro context down to execution"
         ],
-        "verifiedAt": "2026-12-25T12:57:56.763Z"
+        "verifiedAt": "2026-12-30T12:19:14.699Z",
+        "source": "gemini"
       }
     },
     {
@@ -259,14 +259,25 @@
       "domHash": "dabbcaf6ff464ed9",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Test how missing Time, missing Liquidity sweep, or imminent CPI/FOMC shifts readiness from Aligned to Wait or Stand-Aside. on \"Building a Market Narrative: Timeframe, Liquidity, Time\". Test how missing Time, missing Liquidity sweep, or imminent CPI/FOMC shifts readiness from Aligned to Wait or Stand-Aside.",
+        "summary": "The image shows an Interactive Market Narrative Alignment Scorer calculator interface, displaying inputs such as HTF Bias, Liquidity Event, Active Time Window, LTF Confirmation, and High-Impact News Imminent. The current state shows all four narrative gates aligned, resulting in a Readiness Status of ALIGNED.",
         "keyElements": [
-          "SVG element (figure[data-mn-figure=\"calculator\"])"
+          "Interactive Market Narrative Alignment Scorer title",
+          "HTF Bias (Daily / 4H) dropdown set to Bullish Draw",
+          "Liquidity Event dropdown set to ERL Swept at POI",
+          "Active Time Window dropdown set to Killzone + Macro Active",
+          "LTF Confirmation dropdown set to MSS + Displacement FVG",
+          "High-Impact News Imminent dropdown set to No (Clear Window)",
+          "Readiness Status showing ALIGNED",
+          "Active Cycle panel showing ERL Swept pointing to Internal Range Liquidity or Opposing ERL",
+          "Instructional text detailing that all four narrative gates align and to log entry, stop invalidation, and target before execution"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to account for missing Time or missing Liquidity sweeps",
+          "Ignoring imminent high-impact news like CPI or FOMC which should shift readiness to Wait or Stand-Aside",
+          "Assuming a 4/4 narrative checklist predicts a winning outcome rather than filtering study quality"
         ],
-        "verifiedAt": "2026-12-25T12:59:32.584Z"
+        "verifiedAt": "2026-12-30T12:19:17.846Z",
+        "source": "gemini"
       }
     },
     {
@@ -278,14 +289,20 @@
       "domHash": "1cebf9ebd806f312",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "All six gates confirm study coherence—none of them turns a narrative into a promise of profit. on \"Building a Market Narrative: Timeframe, Liquidity, Time\". All six gates confirm study coherence—none of them turns a narrative into a promise of profit.",
+        "summary": "The image shows the 6-Gate Pre-Session Narrative Checklist with six distinct items designed to confirm study coherence before trading, noting that none of them turns a narrative into a promise of profit.",
         "keyElements": [
-          "SVG element (figure[data-mn-figure=\"checklist\"])"
+          "Named the Daily/Weekly Draw on Liquidity before checking 5m/1m charts.",
+          "Identified whether the market just swept ERL or rebalanced an internal FVG.",
+          "Verified current New York local time sits inside an active Killzone or Macro.",
+          "Checked the economic calendar for CPI, FOMC, NFP, or rate decisions.",
+          "Defined an explicit HTF invalidation level and agreed to stand aside if breached.",
+          "Confirmed LTF MSS + displacement rather than trading a blind level touch."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating the narrative confirmation as a promise of profit."
         ],
-        "verifiedAt": "2026-12-25T13:01:08.712Z"
+        "verifiedAt": "2026-12-30T12:19:21.868Z",
+        "source": "gemini"
       }
     }
   ]

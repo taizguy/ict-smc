@@ -53,21 +53,19 @@
       "domHash": "5b6014d1546bb4ee",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-wre-figure-2x2-matrix on \"Weekly Range: Expansion and Reversal Studies\".",
+        "summary": "The image displays Fig. 01, a 2x2 weekly range expansion and reversal matrix detailing four distinct market behaviors across the week.",
         "keyElements": [
-          "FIG. 01 · 2×2 WEEKLY RANGE EXPANSION & REVERSAL MATRIX",
-          "01 · CLASSIC EXPANSION",
-          "Mon range → Tue sweep → Thu target",
-          "02 · MIDWEEK REVERSAL",
-          "Mon–Wed run → Wed/Thu MSS turn",
-          "03 · CONSOLIDATION",
-          "Inside days → Wait for breakout",
-          "04 · SEEK & DESTROY"
+          "01 Classic Expansion: Mon range to Tue sweep to Thu target",
+          "02 Midweek Reversal: Mon-Wed run to Wed/Thu MSS turn",
+          "03 Consolidation: Inside days to Wait for breakout",
+          "04 Seek & Destroy: Two-sided wicks to No-trade filter"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating consolidation days as expansion setups",
+          "Trading during Seek & Destroy conditions with two-sided wicks instead of applying a no-trade filter"
         ],
-        "verifiedAt": "2026-12-25T17:16:00.719Z"
+        "verifiedAt": "2026-12-30T12:40:26.313Z",
+        "source": "gemini"
       }
     },
     {
@@ -78,17 +76,18 @@
       "domHash": "d015cbd7af3fd3f1",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-wre-figure-overnight-risk on \"Weekly Range: Expansion and Reversal Studies\".",
+        "summary": "Figure 07 explains the overnight exposure and wide target reality in weekly range expansion, highlighting that wide weekly objectives of 50 to 100 plus pips carry multi-session overnight gap and swap risk.",
         "keyElements": [
-          "FIG. 07 · OVERNIGHT EXPOSURE & WIDE TARGET REALITY",
-          "Wide weekly objectives (50–100+ pips) carry multi-session overnight gap and swap risk.",
-          "A stop-loss order cannot guarantee a fill at the exact stop price across an illiquid gap.",
-          "SIZE FOR GAP RISK: Never size a weekly hold as tightly as a 15-minute intraday scalp."
+          "Wide weekly objectives of 50 to 100 plus pips carry multi-session overnight gap and swap risk",
+          "A stop-loss order cannot guarantee a fill at the exact stop price across an illiquid gap",
+          "Size for gap risk by never sizing a weekly hold as tightly as a 15-minute intraday scalp"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Sizing a weekly hold as tightly as a 15-minute intraday scalp",
+          "Assuming a stop-loss order guarantees a fill at the exact stop price across an illiquid gap"
         ],
-        "verifiedAt": "2026-12-25T17:17:34.554Z"
+        "verifiedAt": "2026-12-30T12:40:28.121Z",
+        "source": "gemini"
       }
     },
     {
@@ -100,22 +99,20 @@
       "domHash": "fdb26da63b79f781",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Classic Tuesday Expansion on \"Weekly Range: Expansion and Reversal Studies\". Includes interactive step/playback controls.",
+        "summary": "This diagram illustrates the Tuesday Low of Week to Thursday Expansion model, highlighting the required Monday consolidation and Tuesday sweep into HTF discount, followed by Wednesday-Thursday expansion to DOL, and outlining a key misconception.",
         "keyElements": [
-          "TUESDAY LOW OF WEEK → THURSDAY EXPANSION",
-          "NEEDS FIRST: MONDAY CONSOLIDATION + TUESDAY SWEEP INTO HTF DISCOUNT",
-          "Mon–Fri Blueprint",
-          "MON",
-          "TUE",
-          "NEEDS FIRST: Tue sweep + MSS",
-          "Log timestamp & invalidation.",
-          "THEN: Expand Wed–Thu to DOL"
+          "Tuesday Low of Week to Thursday Expansion title",
+          "Mon-Fri Blueprint button",
+          "Needs first: Monday consolidation + Tuesday sweep into HTF discount",
+          "Needs first: Tue sweep + MSS (Log timestamp & invalidation)",
+          "Then: Expand Wed-Thu to DOL (Apply Thu/Fri cutoff equally)",
+          "Chart visual showing transition from Monday to Tuesday"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Tuesday is a scenario with an invalidation-not a guaranteed weekly low."
         ],
-        "verifiedAt": "2026-12-25T17:19:09.587Z"
+        "verifiedAt": "2026-12-30T12:40:32.951Z",
+        "source": "gemini"
       }
     },
     {
@@ -126,20 +123,17 @@
       "domHash": "c05abe1f5870d1ba",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-wre-figure-tuesday-scenario on \"Weekly Range: Expansion and Reversal Studies\".",
+        "summary": "The figure illustrates FIG. 03, comparing the Tuesday Scenario with a Confirmed Weekly Extreme, highlighting what is observable on Tuesday and detailing the Contradiction Rule regarding bullish expansion.",
         "keyElements": [
-          "FIG. 03 · TUESDAY SCENARIO VS. CONFIRMED WEEKLY EXTREME",
-          "OBSERVABLE ON TUESDAY",
-          "Sweep of Monday low + LTF MSS.",
-          "Remains a scenario until week ends.",
-          "CONTRADICTION RULE",
-          "Close below Tuesday pivot cancels",
-          "bullish expansion—do not relabel."
+          "FIG. 03 - TUESDAY SCENARIO VS. CONFIRMED WEEKLY EXTREME",
+          "Observable on Tuesday: Sweep of Monday low + LTF MSS, remaining a scenario until week ends",
+          "Contradiction Rule: Close below Tuesday pivot cancels bullish expansion—do not relabel"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Relabeling the chart when a close below the Tuesday pivot occurs instead of acknowledging the cancellation of bullish expansion"
         ],
-        "verifiedAt": "2026-12-25T17:20:45.090Z"
+        "verifiedAt": "2026-12-30T12:40:42.954Z",
+        "source": "gemini"
       }
     },
     {
@@ -150,20 +144,19 @@
       "domHash": "350225f20db61ffa",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-wre-figure-timezone-bridge on \"Weekly Range: Expansion and Reversal Studies\".",
+        "summary": "The image shows Fig. 04 detailing date-aware multi-session timezone discipline, contrasting the London Local Clock and America/New_York (ET) timezones.",
         "keyElements": [
           "FIG. 04 · DATE-AWARE MULTI-SESSION TIMEZONE DISCIPLINE",
-          "LONDON LOCAL CLOCK",
-          "09:00 BST ≠ 09:00 NY ET",
-          "DST shifts vary by region",
-          "AMERICA/NEW_YORK (ET)",
-          "Standard reference for all sessions",
-          "Freeze anchor before outcome"
+          "LONDON LOCAL CLOCK: 09:00 BST ≠ 09:00 NY ET, DST shifts vary by region",
+          "AMERICA/NEW_YORK (ET): Standard reference for all sessions, Freeze anchor before outcome"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming London local clock is identical to New York Eastern Time at 09:00",
+          "Failing to account for varying regional DST shifts",
+          "Not using America/New_York (ET) as the standard reference for all sessions"
         ],
-        "verifiedAt": "2026-12-25T17:22:19.675Z"
+        "verifiedAt": "2026-12-30T12:40:45.862Z",
+        "source": "gemini"
       }
     },
     {
@@ -174,17 +167,22 @@
       "domHash": "071af7987fdce01c",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-wre-figure-cutoff-audit on \"Weekly Range: Expansion and Reversal Studies\".",
+        "summary": "Fig. 06 outlines the Thursday/Friday cutoff and cost audit framework, detailing four categories of trade states and instructing traders to apply time-based exit cutoffs consistently while deducting swap, commissions, and slippage before calculating net R.",
         "keyElements": [
-          "FIG. 06 · THURSDAY / FRIDAY CUTOFF & COST AUDIT",
-          "1. Closed Targets 2. Stopped Positions 3. Unfilled Orders 4. Open at Cutoff",
+          "Fig. 06 - Thursday / Friday Cutoff & Cost Audit",
+          "1. Closed Targets",
+          "2. Stopped Positions",
+          "3. Unfilled Orders",
+          "4. Open at Cutoff",
           "Apply the exact same time-based exit cutoff to losing and flat setups as to winners.",
           "Deduct overnight swap/rollover, commissions, and gap slippage before net R."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Applying different time-based exit cutoffs to losing or flat setups compared to winning setups",
+          "Failing to deduct overnight swap/rollover, commissions, and gap slippage before calculating net R"
         ],
-        "verifiedAt": "2026-12-25T17:23:54.303Z"
+        "verifiedAt": "2026-12-30T12:40:50.259Z",
+        "source": "gemini"
       }
     }
   ]

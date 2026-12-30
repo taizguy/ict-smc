@@ -82,21 +82,20 @@
       "domHash": "36125f6ca8e87780",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-nvn-figure-calendar-flowchart on \"News Trading: CPI, NFP, FOMC and Volatility\".",
+        "summary": "The image shows a flowchart titled Fig. 01: News-Day Yes / No Decision Flowchart, which guides traders through checking major news events like CPI, NFP, or FOMC on the ET calendar, evaluating the spread within the 15 to 30-minute release window, and deciding whether to stand aside for observation or proceed to post-news conditions.",
         "keyElements": [
-          "FIG. 01 · NEWS-DAY YES / NO DECISION FLOWCHART",
-          "START · CHECK",
-          "CPI / NFP / FOMC",
-          "on ET calendar?",
-          "CHECK · SPREAD",
-          "Within 15–30m",
-          "release window?",
-          "YES → STAND ASIDE"
+          "Start and check for CPI, NFP, or FOMC on the ET calendar",
+          "Check spread within the 15 to 30-minute release window",
+          "Yes path: Stand aside, observation only, zero market fills",
+          "No path: Post-news with normal spreads and clear displacement"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Trading during the release window when spreads are wide",
+          "Failing to check the ET calendar for CPI, NFP, or FOMC events",
+          "Attempting to take market fills during observation-only periods"
         ],
-        "verifiedAt": "2026-12-25T17:44:39.274Z"
+        "verifiedAt": "2026-12-30T12:45:09.004Z",
+        "source": "gemini"
       }
     },
     {
@@ -108,22 +107,20 @@
       "domHash": "85e73ebc7cb6cf90",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Two-Stage Event Reversal on \"News Trading: CPI, NFP, FOMC and Volatility\". Includes interactive step/playback controls.",
+        "summary": "The diagram titled Lab Log: Statement Spike vs. Presser Reversal illustrates a two-stage event framework during high-impact news like FOMC, showing how Stage 1 displacement differs from Stage 2 continuation.",
         "keyElements": [
-          "LAB LOG · STATEMENT SPIKE VS. PRESSER REVERSAL",
-          "STAGE 1 DISPLACEMENT ≠ STAGE 2 CONTINUATION · FREEZE EACH TIMESTAMP",
-          "FOMC 14:00 → 14:30",
-          "T1",
-          "T2",
-          "T3",
-          "STAGE 1 (STATEMENT)",
-          "Initial spike clears buy-stops."
+          "LAB LOG: STATEMENT SPIKE VS. PRESSER REVERSAL title",
+          "Stage 1 (Statement) describing an initial spike clearing buy-stops and creating a wide FVG that may never retrace",
+          "Stage 2 (Presser) describing remarks shifting expectations and the second leg reversing Stage 1",
+          "Timestamps T1, T2, and T3 alongside candlestick visuals",
+          "FOMC 14:00 -> 14:30 timestamp indicator"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Assuming Stage 1 displacement equals Stage 2 continuation",
+          "Failing to freeze each timestamp"
         ],
-        "verifiedAt": "2026-12-25T17:46:14.156Z"
+        "verifiedAt": "2026-12-30T12:45:13.587Z",
+        "source": "gemini"
       }
     },
     {
@@ -134,19 +131,19 @@
       "domHash": "bd7ff25d681abb0d",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-nvn-figure-ohlc-ambiguity on \"News Trading: CPI, NFP, FOMC and Volatility\".",
+        "summary": "Figure 03 illustrates why one OHLC candle cannot prove whether a target was hit first during news volatility, demonstrating two possible price paths from an entry of 100 with a stop at 98 and a target at 104.",
         "keyElements": [
-          "FIG. 03 · WHY ONE OHLC CANDLE CANNOT PROVE TARGET-FIRST",
-          "Entry 100 · Stop 98 · Target 104 · Next Bar High 105 / Low 97",
-          "PATH A: 100 → 97 → 105",
-          "Stop hit first (-1R+ slippage).",
-          "PATH B: 100 → 105 → 97",
-          "Target hit first; needs tick data."
+          "Fig. 03 - Why One OHLC Candle Cannot Prove Target-First",
+          "Entry 100, Stop 98, Target 104, Next Bar High 105 / Low 97",
+          "Path A: 100 to 97 to 105 (Stop hit first, -1R+ slippage)",
+          "Path B: 100 to 105 to 97 (Target hit first; needs tick data)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming an OHLC candle alone can prove which price level was hit first",
+          "Failing to recognize that determining target-first requires tick data"
         ],
-        "verifiedAt": "2026-12-25T17:47:49.208Z"
+        "verifiedAt": "2026-12-30T12:45:16.573Z",
+        "source": "gemini"
       }
     },
     {
@@ -157,21 +154,19 @@
       "domHash": "0f33022e127bbfbf",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-nvn-figure-contract-bars on \"News Trading: CPI, NFP, FOMC and Volatility\".",
+        "summary": "The image shows a diagram titled FIG. 06 - 10-POINT ADVERSE MOVE EXPOSURE (1 CONTRACT), displaying the financial exposure of a 10-point adverse move across four different contract types: ES, NQ, MES, and MNQ.",
         "keyElements": [
-          "FIG. 06 · 10-POINT ADVERSE MOVE EXPOSURE (1 CONTRACT)",
-          "ES ($50/pt)",
-          "$500",
-          "NQ ($20/pt)",
-          "$200",
-          "MES ($5/pt)",
-          "$50",
-          "MNQ ($2/pt)"
+          "ES ($50/pt) showing an exposure of $500",
+          "NQ ($20/pt) showing an exposure of $200",
+          "MES ($5/pt) showing an exposure of $50",
+          "MNQ ($2/pt) showing an exposure of $20"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Miscalculating contract point values during high volatility events",
+          "Failing to account for adverse move exposure on standard contracts versus micro contracts"
         ],
-        "verifiedAt": "2026-12-25T17:49:24.617Z"
+        "verifiedAt": "2026-12-30T12:45:22.917Z",
+        "source": "gemini"
       }
     },
     {
@@ -182,21 +177,20 @@
       "domHash": "c49a0fd8c1837815",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-nvn-figure-hrlr-route on \"News Trading: CPI, NFP, FOMC and Volatility\".",
+        "summary": "The image shows a diagram titled FIG. 05 - MAP THE ROUTE BEFORE NAMING ITS RESISTANCE (108 -> 120), illustrating a route from an origin point of 108 to an objective of 120 through multiple arrays.",
         "keyElements": [
-          "FIG. 05 · MAP THE ROUTE BEFORE NAMING ITS RESISTANCE (108 → 120)",
-          "108",
-          "Origin",
-          "110",
-          "Array 1",
-          "113",
-          "Array 2",
-          "116"
+          "Origin value of 108",
+          "Array 1 at 110",
+          "Array 2 at 113",
+          "Array 3 at 116",
+          "Objective value of 120"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to map the route before naming its resistance",
+          "Skipping intermediate arrays when identifying objectives"
         ],
-        "verifiedAt": "2026-12-25T17:50:59.633Z"
+        "verifiedAt": "2026-12-30T12:45:25.334Z",
+        "source": "gemini"
       }
     },
     {
@@ -207,17 +201,18 @@
       "domHash": "be574a9e1395112b",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-nvn-figure-no-trade-log on \"News Trading: CPI, NFP, FOMC and Volatility\".",
+        "summary": "The image shows Fig. 07, which instructs traders to preserve excluded news intervals in their sample audit log, even if the moves looked profitable, to prevent artificial backtest smoothness.",
         "keyElements": [
-          "FIG. 07 · PRESERVE EXCLUDED NEWS INTERVALS IN YOUR SAMPLE",
-          "Keep skipped releases—even moves that looked profitable—in your audit log.",
-          "Deleting difficult minutes after seeing them creates artificial backtest smoothness.",
-          "Observation-only is a legitimate, disciplined study outcome—never a failed trade."
+          "Fig. 07: Preserve Excluded News Intervals In Your Sample",
+          "Keep skipped releases, including seemingly profitable moves, in the audit log",
+          "Observation-only is a legitimate, disciplined study outcome and never a failed trade"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Deleting difficult minutes after seeing them to create artificial backtest smoothness",
+          "Treating observation-only outcomes as failed trades"
         ],
-        "verifiedAt": "2026-12-25T17:52:33.866Z"
+        "verifiedAt": "2026-12-30T12:45:38.397Z",
+        "source": "gemini"
       }
     }
   ]

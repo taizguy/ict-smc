@@ -81,18 +81,19 @@
       "domHash": "330cfa89a5d82146",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "All three lookbacks count completed trading days to the left of your stated anchor date, mapping nested Premium/Discount partitions. on \"IPDA Lookbacks: 20, 40 and 60 Days\". All three lookbacks count completed trading days to the left of your stated anchor date, mapping nested Premium/Discount partitions.",
+        "summary": "The image shows a diagram titled Nested 20 / 40 / 60 Trading-Day Lookback Ladder (Synthetic EUR/USD) illustrating how IPDA lookbacks count completed trading days to the left of an anchor date to map nested Premium and Discount partitions.",
         "keyElements": [
-          "60-Day Window (~1 Quarter): 1.0720 – 1.1120 (EQ 1.0920)",
-          "40-Day (~2 Mo): 1.0760 – 1.1040 (EQ 1.0900)",
-          "20-Day (~1 Mo): 1.0800 – 1.1000",
-          "EQ 1.0900 | Current 1.0870 (Discount)",
+          "60-Day Window (~1 Quarter): 1.0720 - 1.1120 (EQ 1.0920)",
+          "40-Day (~2 Mo): 1.0760 - 1.1040 (EQ 1.0900)",
+          "20-Day (~1 Mo): 1.0800 - 1.1000 with EQ 1.0900 and Current 1.0870 (Discount)",
           "Anchor Date (Incomplete Day Excluded)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Including incomplete trading days when counting lookbacks to the left of the anchor date",
+          "Misinterpreting nested Premium and Discount partitions across different time windows"
         ],
-        "verifiedAt": "2026-12-25T11:45:55.051Z"
+        "verifiedAt": "2026-12-30T12:25:11.133Z",
+        "source": "gemini"
       }
     },
     {
@@ -104,21 +105,21 @@
       "domHash": "7ad60a2dccf842de",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Delivery changes do not adhere strictly to March/June/September/December dates; always log delayed and failed candidates alongside clean shifts. on \"IPDA Lookbacks: 20, 40 and 60 Days\". Delivery changes do not adhere strictly to March/June/September/December dates; always log delayed and failed candidates alongside clean shifts.",
+        "summary": "The diagram illustrates Calendar Quarters vs. Rolling Observation Shifts, dividing outcomes into 3 outcome branches: Clean Shift, Delayed / Consolidating, and Failed Shift / Continuation, while emphasizing that delivery changes do not adhere strictly to March, June, September, and December dates.",
         "keyElements": [
-          "Mar",
-          "Jun",
-          "Sep",
-          "Dec",
-          "Clean Shift",
-          "Swing + displacement +",
-          "logged invalidation holds",
-          "May occur off-calendar"
+          "IPDA Lookbacks: 20, 40 and 60 Days",
+          "Calendar Quarters vs. Rolling Observation Shifts (Section 41.1)",
+          "Clean Shift: Swing plus displacement plus logged invalidation holds, may occur off-calendar",
+          "Delayed / Consolidating: Range extends past 90-120 calendar days, no forced reversal clock",
+          "Failed Shift / Continuation: Initial shift breaks prior invalidation swing, retain in sample logs",
+          "Timeline markers for Mar, Jun, Sep, and Dec"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Expecting delivery changes to adhere strictly to March, June, September, and December dates",
+          "Failing to log delayed and failed candidates alongside clean shifts"
         ],
-        "verifiedAt": "2026-12-25T11:47:30.002Z"
+        "verifiedAt": "2026-12-30T12:25:14.190Z",
+        "source": "gemini"
       }
     },
     {
@@ -130,21 +131,20 @@
       "domHash": "178ebabf9cafa1b8",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Mark prior extremes from fixed historical data left of the anchor before casting forward—never cherry-pick a rolling window afterward. on \"IPDA Lookbacks: 20, 40 and 60 Days\". Mark prior extremes from fixed historical data left of the anchor before casting forward—never cherry-pick a rolling window afterward.",
+        "summary": "The diagram illustrates the methodology of IPDA Lookbacks using 20, 40, and 60 days left of an anchor date, and casting forward to an open float horizon on the right, emphasizing fixed historical data analysis.",
         "keyElements": [
-          "Look Back Left (-60 / -40 / -20 Days)",
-          "Mark observable highs, lows & FVGs",
-          "Exclude live incomplete session",
-          "Observed Prices Only",
-          "Anchor Date (1st Session of Month)",
-          "Cast Forward Right (+20 / +40 / +60 Days)",
-          "Track reactions at projected levels",
-          "Open Float = inferred resting interest"
+          "Look Back Left (-60 / -40 / -20 Days) for marking observable highs, lows, and FVGs using observed prices only while excluding live incomplete sessions",
+          "Anchor Date (1st Session of Month) acting as the dividing line between historical lookback and future projection",
+          "Cast Forward Right (+20 / +40 / +60 Days) for tracking reactions at projected levels with open float representing inferred resting interest",
+          "Time Symmetry indicator and framework"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Cherry-picking a rolling window afterward instead of using fixed historical data left of the anchor",
+          "Including live incomplete sessions in the lookback phase",
+          "Assuming the order book is visible on OHLC"
         ],
-        "verifiedAt": "2026-12-25T11:49:04.935Z"
+        "verifiedAt": "2026-12-30T12:25:18.580Z",
+        "source": "gemini"
       }
     },
     {
@@ -156,15 +156,18 @@
       "domHash": "e27a6ca6c80ae297",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic 3D geometry showing how 20-, 40-, and 60-trading-day lookbacks nest inside one another relative to a fixed anchor pillar before casting references forward. on \"IPDA Lookbacks: 20, 40 and 60 Days\". Synthetic 3D geometry showing how 20-, 40-, and 60-trading-day lookbacks nest inside one another relative to a fixed anchor pillar before casting references forward. Includes interactive step/playback controls.",
+        "summary": "The screenshots display an interactive educational tool featuring a synthetic 3D geometry model that illustrates IPDA Lookbacks of 20, 40, and 60 trading days nested relative to a fixed anchor pillar before casting references forward.",
         "keyElements": [
-          "CANVAS element (figure[data-ipda-figure=\"scene\"])"
+          "3D Nested 20 / 40 / 60-Day Lookback Horizons (Synthetic)",
+          "Control buttons including 20-Day Window (~1 Mo), 40-Day Window (~2 Mo), 60-Day Quarter (~3 Mo), Pause/Play, Step, and Reset",
+          "A synthetic 3D geometry visualization showing nested lookbacks relative to a fixed anchor pillar"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Treating lookback windows as isolated timeframes rather than nested structures relative to a fixed anchor pillar",
+          "Ignoring the hierarchical relationship between 20-, 40-, and 60-trading-day lookbacks"
         ],
-        "verifiedAt": "2026-12-25T11:50:41.262Z"
+        "verifiedAt": "2026-12-30T12:25:26.638Z",
+        "source": "gemini"
       }
     },
     {
@@ -176,14 +179,25 @@
       "domHash": "a38ed6115b11403d",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Reproducible anchors and explicit cash-risk math keep multi-week studies testable across unseen data. on \"IPDA Lookbacks: 20, 40 and 60 Days\". Reproducible anchors and explicit cash-risk math keep multi-week studies testable across unseen data.",
+        "summary": "The image shows the first stage of a 4-Stage IPDA Lookback & Position-Risk Workflow titled 'Fix Anchor & Trading Calendar', detailing how to select a fixed anchor date and exclude the incomplete current bar.",
         "keyElements": [
-          "SVG element (figure[data-ipda-figure=\"sequence\"])"
+          "IPDA Lookbacks: 20, 40 and 60 Days",
+          "4-Stage IPDA Lookback & Position-Risk Workflow",
+          "Stage 1 / 4 indicator",
+          "1. Fix Anchor & Trading Calendar (highlighted in purple)",
+          "2. Measure 20 / 40 / 60 Extremes",
+          "3. Cast Forward & Separate Evidence",
+          "4. Size by True Cash Denominator",
+          "Detailed description for Stage 1 instructing to select a fixed anchor date, document the feed calendar, and exclude the incomplete current bar",
+          "Caption: Reproducible anchors and explicit cash-risk math keep multi-week studies testable across unseen data."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to fix an anchor date like the first trading day of the closed month",
+          "Including the incomplete current bar in the analysis",
+          "Not documenting the feed calendar"
         ],
-        "verifiedAt": "2026-12-25T11:52:16.556Z"
+        "verifiedAt": "2026-12-30T12:25:33.260Z",
+        "source": "gemini"
       }
     },
     {
@@ -195,14 +209,29 @@
       "domHash": "9accefc15a5e477f",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Equilibrium partitions chosen ranges only; always verify contract increments, correlated exposure, and overnight gap risk. on \"IPDA Lookbacks: 20, 40 and 60 Days\". Equilibrium partitions chosen ranges only; always verify contract increments, correlated exposure, and overnight gap risk.",
+        "summary": "The image shows an Interactive IPDA 20/40/60 Range & Sleeve-Risk Calculator displaying inputs for high and low prices across 20-day, 40-day, and 60-day lookbacks, along with current price, account equity, allocated sleeve, and risk percentages, calculating equilibrium zones and cash risk.",
         "keyElements": [
-          "SVG element (figure[data-ipda-figure=\"calculator\"])"
+          "Interactive IPDA 20/40/60 Range & Sleeve-Risk Calculator title",
+          "20-Day High / Low inputs: 1.1 and 1.08",
+          "40-Day High / Low inputs: 1.104 and 1.076",
+          "60-Day High / Low inputs: 1.112 and 1.072",
+          "Current Price input: 1.087",
+          "Account Equity input: 100000",
+          "Allocated Sleeve input: 25",
+          "Risk on Sleeve input: 2",
+          "20-Day EQ / Zone output: 1.0900 (Discount)",
+          "40-Day EQ / Zone output: 1.0900 (Discount)",
+          "60-Day EQ / Zone output: 1.0920 (Discount)",
+          "Cash Risk / True Account % output: $500.00 (0.50%)",
+          "Denominator Check text stating that 2.0% of a 25% allocated sleeve equals 0.50% of total account equity ($500.00)",
+          "Caption: Equilibrium partitions chosen ranges only; always verify contract increments, correlated exposure, and overnight gap risk."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to verify contract increments, correlated exposure, and overnight gap risk",
+          "Ignoring the denominator check when assessing true account percentage risk"
         ],
-        "verifiedAt": "2026-12-25T11:53:51.908Z"
+        "verifiedAt": "2026-12-30T12:25:36.154Z",
+        "source": "gemini"
       }
     },
     {
@@ -214,20 +243,18 @@
       "domHash": "43b3de95a7e4cce4",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Always compute potential cash loss against your whole-account denominator and remember stop orders do not guarantee exact fills. on \"IPDA Lookbacks: 20, 40 and 60 Days\". Always compute potential cash loss against your whole-account denominator and remember stop orders do not guarantee exact fills.",
+        "summary": "The figure illustrates the allocation denominator rule comparing an allocated sleeve versus the whole account, detailing a total account equity of $100,000, a 25% allocated sleeve yielding $500 cash risk, and a whole-account denominator yielding $2,000 cash risk.",
         "keyElements": [
-          "Total Account Equity = $100,000",
-          "25% Allocated Sleeve ($25,000)",
-          "2% of Sleeve = $500 cash risk",
-          "= 0.50% of Whole Account",
-          "Whole-Account Denominator ($100,000)",
-          "2% of Account = $2,000 cash risk",
-          "Plus gap, swap & correlated exposure"
+          "Total Account Equity equals $100,000",
+          "25% Allocated Sleeve equals $25,000 with 2% of sleeve equaling $500 cash risk or 0.50% of the whole account",
+          "Whole-Account Denominator equals $100,000 with 2% of account equaling $2,000 cash risk plus gap, swap, and correlated exposure"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to compute potential cash loss against the whole-account denominator",
+          "Forgetting that stop orders do not guarantee exact fills"
         ],
-        "verifiedAt": "2026-12-25T11:55:27.788Z"
+        "verifiedAt": "2026-12-30T12:25:39.759Z",
+        "source": "gemini"
       }
     },
     {
@@ -239,14 +266,22 @@
       "domHash": "acebadd7ab26bc38",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Testing identical lookback rules across unseen data beats retrofitting the cleanest historical window. on \"IPDA Lookbacks: 20, 40 and 60 Days\". Testing identical lookback rules across unseen data beats retrofitting the cleanest historical window.",
+        "summary": "The image displays the 6-Gate IPDA Lookback & Position-Risk Checklist containing six distinct items to verify before trading, as well as a footer caption emphasizing testing identical lookback rules on unseen data instead of retrofitting historical windows.",
         "keyElements": [
-          "SVG element (figure[data-ipda-figure=\"checklist\"])"
+          "Stated the exact anchor date, trading calendar, and exclusion of the live incomplete bar",
+          "Recorded 20-, 40-, and 60-trading-day highs, lows, and 50% Equilibriums beforehand",
+          "Checked whether broker Sunday candles distort a raw 20/40/60 bar count",
+          "Kept measurable range breaches separate from inferred Open Float stop theories",
+          "Logged delayed, continuing, and failed quarterly shift examples alongside reversals",
+          "Calculated potential cash loss using the whole-account denominator (not just sleeve %)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Retrofitting the cleanest historical window instead of testing identical lookback rules across unseen data",
+          "Failing to account for broker Sunday candles distorting bar counts",
+          "Calculating potential cash loss using only a sleeve percentage rather than the whole-account denominator"
         ],
-        "verifiedAt": "2026-12-25T11:57:02.423Z"
+        "verifiedAt": "2026-12-30T12:25:44.259Z",
+        "source": "gemini"
       }
     }
   ]

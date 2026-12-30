@@ -103,21 +103,19 @@
       "domHash": "1f69adc6e100cb77",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Keep structural swing and imbalance tools while replacing stock-close assumptions and tight FX stops with crypto-scaled risk. on \"Crypto: Applying These Ideas to Bitcoin\". Keep structural swing and imbalance tools while replacing stock-close assumptions and tight FX stops with crypto-scaled risk.",
+        "summary": "The figure illustrates what transfers versus what changes when applying Smart Money Concepts (SMC) to 24/7 Bitcoin trading, including specific sizing rules and required adaptations.",
         "keyElements": [
-          "Transfers to BTC",
-          "BOS / MSS & FVG geometry",
-          "EQH/EQL sweep targets",
-          "Must Adapt",
-          "24/7 candle reset clock",
-          "1–3% structural stop widths",
-          "BTC Sizing Rule",
-          "Qty = Risk $ ÷ Stop $"
+          "Transfers to BTC: BOS/MSS & FVG geometry and EQH/EQL sweep targets",
+          "Must Adapt: 24/7 candle reset clock and 1-3 percent structural stop widths",
+          "BTC Sizing Rule: Qty = Risk $ divided by Stop $ and sizing by risk instead of a 20x slider"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Using stock-close assumptions in a 24/7 crypto market",
+          "Applying tight FX stops to Bitcoin",
+          "Sizing positions using a 20x slider rather than strict risk calculations"
         ],
-        "verifiedAt": "2026-12-25T21:28:28.880Z"
+        "verifiedAt": "2026-12-30T12:30:10.615Z",
+        "source": "gemini"
       }
     },
     {
@@ -129,21 +127,19 @@
       "domHash": "6f4aa653265d80f4",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Even in a continuous 24/7 market, institutional execution concentrates during US equity and ETF overlap hours. on \"Crypto: Applying These Ideas to Bitcoin\". Even in a continuous 24/7 market, institutional execution concentrates during US equity and ETF overlap hours.",
+        "summary": "The image shows the 24/7 Bitcoin Session Liquidity Cycle, breaking down the day into four specific time blocks with distinct characteristics related to institutional execution and market liquidity.",
         "keyElements": [
-          "00:00 UTC / NY",
-          "Pick one daily reset",
-          "London 02–05 NY",
-          "Sweeps Asia extremes",
-          "US ETF 09:30–11:30",
-          "Peak institutional flow",
-          "Sat–Sun Weekends",
-          "Thin depth & fake wicks"
+          "00:00 UTC / NY: Pick one daily reset",
+          "London 02-05 NY: Sweeps Asia extremes",
+          "US ETF 09:30-11:30: Peak institutional flow",
+          "Sat-Sun Weekends: Thin depth & fake wicks"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming liquidity and institutional execution remain constant throughout the 24/7 market",
+          "Ignoring the peak institutional flow concentration during US equity and ETF overlap hours"
         ],
-        "verifiedAt": "2026-12-25T21:30:04.438Z"
+        "verifiedAt": "2026-12-30T12:30:13.162Z",
+        "source": "gemini"
       }
     },
     {
@@ -155,19 +151,18 @@
       "domHash": "01eb40a46be4f9b2",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Anchor higher-timeframe levels on one liquid spot feed, then account for perp wicks, taker fees, and funding on execution. on \"Crypto: Applying These Ideas to Bitcoin\". Anchor higher-timeframe levels on one liquid spot feed, then account for perp wicks, taker fees, and funding on execution.",
+        "summary": "The diagram compares Spot BTC Feeds for reference with Perpetual Futures for execution, illustrating the differences in mechanics such as forced liquidations, HTF swing levels, 8-hour funding, OI leverage clusters, and cascade wicks.",
         "keyElements": [
-          "Spot BTC Feeds (Reference)",
-          "No forced margin liquidations",
-          "Cleaner HTF swing & FVG levels",
-          "Perpetual Futures (Execution)",
-          "8h funding + OI leverage clusters",
-          "Sharper cascade wicks during sweeps"
+          "Spot BTC Feeds (Reference) featuring no forced margin liquidations and cleaner HTF swing & FVG levels",
+          "Perpetual Futures (Execution) featuring 8h funding + OI leverage clusters and sharper cascade wicks during sweeps",
+          "Caption instruction to anchor higher-timeframe levels on a liquid spot feed while accounting for perp wicks, taker fees, and funding on execution"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to account for perp wicks and funding on execution",
+          "Using perpetual futures instead of spot feeds for anchoring higher-timeframe levels"
         ],
-        "verifiedAt": "2026-12-25T21:31:39.225Z"
+        "verifiedAt": "2026-12-30T12:30:16.860Z",
+        "source": "gemini"
       }
     },
     {
@@ -179,19 +174,18 @@
       "domHash": "1d466adc7848f150",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Do not build strategies around mandatory CME gap fills—continuous trading shrinks weekend gaps and breakaway gaps can stay open. on \"Crypto: Applying These Ideas to Bitcoin\". Do not build strategies around mandatory CME gap fills—continuous trading shrinks weekend gaps and breakaway gaps can stay open.",
+        "summary": "The diagram illustrates the evolution of CME Bitcoin gaps, comparing historical Friday-Sunday gaps with the modern 24/7 CME structure, emphasizing that gaps are never guaranteed to fill.",
         "keyElements": [
-          "Historical Friday–Sunday Gaps",
-          "16:00 Fri close -> 18:00 Sun reopen",
-          "Reference only—never guaranteed to fill",
-          "Modern 24/7 CME Structure",
-          "Continuous crypto futures + brief pause",
-          "Focus on session liquidity & structure"
+          "CME Bitcoin Gap Evolution: Weekend Gaps vs. Continuous Trading title",
+          "Historical Friday-Sunday Gaps box showing 16:00 Fri close to 18:00 Sun reopen and reference only/never guaranteed to fill",
+          "Modern 24/7 CME Structure box showing continuous crypto futures with brief pause and focus on session liquidity & structure"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Building trading strategies around mandatory CME gap fills",
+          "Assuming weekend gaps will always close despite continuous trading shrinking them and breakaway gaps staying open"
         ],
-        "verifiedAt": "2026-12-25T21:33:14.409Z"
+        "verifiedAt": "2026-12-30T12:30:20.678Z",
+        "source": "gemini"
       }
     },
     {
@@ -203,17 +197,21 @@
       "domHash": "5b82e1002bbb23db",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic BTC prices ($89,400–$93,600): illustrating NY ETF overlap liquidity, weekend depth gaps, and perp liquidation cascades. on \"Crypto: Applying These Ideas to Bitcoin\". Synthetic BTC prices ($89,400–$93,600): illustrating NY ETF overlap liquidity, weekend depth gaps, and perp liquidation cascades. Includes interactive step/playback controls.",
+        "summary": "The screenshots display a motion study for synthetic BTC prices ranging from $89,400 to $93,600, focusing on the NY ETF sweep, weekend chop, and cascading liquidations. It illustrates sequential market stages including opening volatility spikes, bullish Fair Value Gap (FVG) entries, and expansion toward the $93,600 target.",
         "keyElements": [
-          "Target $93,600",
-          "EQL $90,000",
-          "1. Equal Lows Resting at $90,000"
+          "Motion Study: Synthetic BTC NY/ETF Sweep, Weekend Chop & Cascade interface with playback and step controls",
+          "Stage 2 showing an opening volatility spike below $90,000 down to $89,650",
+          "Stage 3 highlighting a price tap at the $91,000 bullish FVG with a 0.067 BTC position sizing",
+          "Stage 4 illustrating expansion toward the $93,600 target delivering +1.73R before fees",
+          "Visual indicators including Target $93,600 and EQL $90,000 reference lines"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Miscalculating risk parameters below the $89,500 threshold during FVG entry",
+          "Ignoring the specific timing of the 09:30 NY/ETF sweep and liquidity dynamics",
+          "Failing to account for account leverage settings such as the 0.61x level shown in stage 4"
         ],
-        "verifiedAt": "2026-12-25T21:34:49.824Z"
+        "verifiedAt": "2026-12-30T12:30:48.598Z",
+        "source": "gemini"
       }
     },
     {
@@ -224,14 +222,26 @@
       "domHash": "f5838ec7d6d938ee",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-btc-figure-calculator on \"Crypto: Applying These Ideas to Bitcoin\".",
+        "summary": "The image shows the Bitcoin Dollar-Risk Position Size, Leverage & Fee Calculator, which includes input fields for Account Equity, Risk Budget, Entry Price, Invalidation Stop, and Round-Trip Fee, along with output fields displaying Stop Distance, Position Size, Effective Leverage & Fees, Sizing Status, and a BTC Sizing Note.",
         "keyElements": [
-          "SVG element (figure[data-btc-figure=\"calculator\"])"
+          "Account Equity ($): 10000",
+          "Risk Budget (%): 1",
+          "Entry Price ($): 91000",
+          "Invalidation Stop ($): 89500",
+          "Round-Trip Fee (%): 0.1",
+          "Stop Distance: $1500 (1.65%)",
+          "Position Size (BTC): 0.0629 BTC ($5720)",
+          "Effective Leverage & Fees: 0.57x ($5.72 fee)",
+          "Sizing Status: Controlled Dollar Risk",
+          "BTC Sizing Note: BTC quantity is anchored to your dollar risk ceiling and broker fees."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to account for round-trip fees when calculating position size",
+          "Not monitoring 8-hour perp funding",
+          "Using inconsistent spot feeds for structure"
         ],
-        "verifiedAt": "2026-12-25T21:36:25.587Z"
+        "verifiedAt": "2026-12-30T12:30:52.321Z",
+        "source": "gemini"
       }
     },
     {
@@ -242,15 +252,21 @@
       "domHash": "bfffd118d0191124",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Visual data-btc-figure-sequence on \"Crypto: Applying These Ideas to Bitcoin\". Includes interactive step/playback controls.",
+        "summary": "The image shows a four-step Bitcoin SMC pre-execution workflow titled 'Four-Step Bitcoin SMC Pre-Execution Workflow', with the first step, '1. Lock Spot & Daily Reset', highlighted and explained below.",
         "keyElements": [
-          "INTERACTIVE element (figure[data-btc-figure=\"sequence\"])"
+          "Four-Step Bitcoin SMC Pre-Execution Workflow",
+          "1. Lock Spot & Daily Reset",
+          "2. Target Active Windows",
+          "3. Check Funding & OI",
+          "4. Size by Risk $, Not 20x",
+          "Anchor HTF swings on one liquid spot BTC chart using a consistent 00:00 UTC or 00:00 NY daily open."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Not following the sequential four-step workflow",
+          "Failing to anchor HTF swings on a consistent daily open time"
         ],
-        "verifiedAt": "2026-12-25T21:38:01.313Z"
+        "verifiedAt": "2026-12-30T12:31:02.136Z",
+        "source": "gemini"
       }
     },
     {
@@ -261,14 +277,22 @@
       "domHash": "cd069e2d2e2ca8f9",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-btc-figure-checklist on \"Crypto: Applying These Ideas to Bitcoin\".",
+        "summary": "The image outlines three crypto SMC traps and six 24/7 execution gates for applying trading concepts to Bitcoin, covering critical rules for market analysis, timing, sizing, and handling weekend conditions.",
         "keyElements": [
-          "SVG element (figure[data-btc-figure=\"checklist\"])"
+          "Higher-timeframe levels marked on one consistent liquid spot BTC feed",
+          "Daily candle open standardized to either 00:00 UTC or 00:00 NY",
+          "Execution focused on London Open or US Equity/ETF overlap",
+          "Perpetual funding rate and Open Interest checked only as secondary context",
+          "BTC quantity computed via Risk dollars divided by Stop dollars after deducting round-trip taker fees",
+          "Weekend thin-book ranges treated cautiously with reduced size or observation only"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Sizing by 20x leverage slider by picking a margin multiplier instead of dividing risk by stop",
+          "Mandatory CME gap fill myth by fading strong trends purely because of a historical or maintenance gap",
+          "Chasing thin weekend wicks by taking tight perp stops inside low-depth Saturday/Sunday books before Monday NY liquidity arrives"
         ],
-        "verifiedAt": "2026-12-25T21:39:37.514Z"
+        "verifiedAt": "2026-12-30T12:31:09.109Z",
+        "source": "gemini"
       }
     }
   ]

@@ -62,21 +62,20 @@
       "domHash": "161953a7ef482a26",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Freeze L and H at the declared cutoff using America/New_York chart time, then calculate midpoint, quarters, and 0.125 octant steps. on \"Pre-Market Range: NQ and ES 7-9 AM Study\". Freeze L and H at the declared cutoff using America/New_York chart time, then calculate midpoint, quarters, and 0.125 octant steps.",
+        "summary": "The figure illustrates the 07:00-09:00 New York Pre-Market Range and Octant Ladder, detailing the pre-market window rules and the frozen octant grid calculations based on America/New_York chart time.",
         "keyElements": [
-          "Pre-Market Window",
-          "Standard: 07:00–08:59 (freeze at 09:00)",
-          "08:30 News Day: earlier 08:30 cutoff",
-          "Do NOT merge with 08:00–09:30 Venom",
-          "Frozen 100–116 Octant Grid (+2 Steps)",
-          "H = 116 (100%) | 7/8 Octant = 114 (113–115 FVG)",
-          "Mid = 108 (50%) | 109–110 FVG misses 114",
-          "L = 100 (0%) | Quarters: 104 & 112"
+          "Pre-Market Window with standard 07:00-08:59 timing (freeze at 09:00) and an earlier 08:30 cutoff for 08:30 News Days",
+          "Rule to not merge with 08:00-09:30 Venom",
+          "Frozen 100-116 Octant Grid showing H at 116 (100%), 7/8 Octant at 114, Mid at 108 (50%), and L at 100 (0%) with quarters at 104 and 112",
+          "Instruction that location filters PD arrays and is never an entry trigger alone",
+          "Directive to freeze L and H at the declared cutoff using America/New_York chart time, then calculate midpoint, quarters, and 0.125 octant steps"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Merging the 07:00-09:00 pre-market window with 08:00-09:30 Venom",
+          "Treating location filters and PD arrays as an entry trigger alone"
         ],
-        "verifiedAt": "2026-12-25T09:24:56.276Z"
+        "verifiedAt": "2026-12-30T12:51:45.893Z",
+        "source": "gemini"
       }
     },
     {
@@ -88,14 +87,27 @@
       "domHash": "321d9973dab06a65",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Octants map location cleanly; always pair location with a post-cutoff event and predefined invalidation. on \"Pre-Market Range: NQ and ES 7-9 AM Study\". Octants map location cleanly; always pair location with a post-cutoff event and predefined invalidation.",
+        "summary": "The image shows a live 7-9 AM Pre-Market Octant and Location Calculator tool interface displaying inputs such as Pre-Market High, Pre-Market Low, FVG / PD Array Price, and Declared Cutoff, along with calculated outputs including Octant Step, Midpoint, Quarters, and Octants. It also includes a section detailing the Upper Premium Quarter and a caption about mapping octant location cleanly.",
         "keyElements": [
-          "SVG element (figure[data-pmr-figure=\"calculator\"])"
+          "Live 7-9 AM Pre-Market Octant & Location Calculator (Synthetic)",
+          "Pre-Market High (H) input set to 116",
+          "Pre-Market Low (L) input set to 100",
+          "FVG / PD Array Price input set to 114",
+          "Declared Cutoff set to 09:00 ET (Standard)",
+          "Octant Step (1/8) output showing 2.00 pts",
+          "Midpoint (50%) output showing 108.00",
+          "Quarters (25% / 75%) output showing 104.00 / 112.00",
+          "Octants (1/8..7/8) output listing 102, 104, 106, 108, 110, 112, 114",
+          "Upper Premium Quarter (75%-100%) panel with rule text about the 09:00 ET standard cutoff",
+          "Caption stating that octants map location cleanly and to always pair location with a post-cutoff event and predefined invalidation"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to freeze Low and High only after the 08:59 bar closes",
+          "Treating a 09:00 bar as belonging to the pre-market interval rather than the next interval",
+          "Forgetting to pair location with a post-cutoff event and predefined invalidation"
         ],
-        "verifiedAt": "2026-12-25T09:26:32.147Z"
+        "verifiedAt": "2026-12-30T12:52:01.231Z",
+        "source": "gemini"
       }
     },
     {
@@ -107,21 +119,20 @@
       "domHash": "7daf9fef793891b8",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Two valid 3-candle gaps answer different location questions—require the 116 sweep and return before treating 113–115 as post-sweep confirmation. on \"Pre-Market Range: NQ and ES 7-9 AM Study\". Two valid 3-candle gaps answer different location questions—require the 116 sweep and return before treating 113–115 as post-sweep confirmation.",
+        "summary": "The figure illustrates a Worked Octant Grid ranging from 100 to 116 for FVG Location Filtering, featuring octant divisions from 100 to 116 with corresponding percentages and two specific fair value gaps positioned at 109-110 and 113-115.",
         "keyElements": [
-          "100",
-          "0%",
-          "102",
-          "12.5%",
-          "104",
-          "25%",
-          "106",
-          "37.5%"
+          "Worked Octant Grid (100-116): FVG Location Filtering",
+          "Octant blocks labeled from 100 (0%) to 116 (100%)",
+          "109-110 FVG (Mid) located below the 108-110 area",
+          "113-115 FVG @ 114 (7/8) located below the 112-114 area",
+          "Caption explaining the requirement of the 116 sweep and return before treating 113-115 as post-sweep confirmation"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating 113-115 as post-sweep confirmation without requiring the 116 sweep and return first",
+          "Ignoring the specific location questions answered by the two different valid 3-candle gaps"
         ],
-        "verifiedAt": "2026-12-25T09:28:07.448Z"
+        "verifiedAt": "2026-12-30T12:52:05.164Z",
+        "source": "gemini"
       }
     },
     {
@@ -133,22 +144,21 @@
       "domHash": "eb94a32ef415a0cf",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Compare post-sweep 114 FVG reversal, trend continuation beyond 117, and 08:30 report-day cutoff adjustments. on \"Pre-Market Range: NQ and ES 7-9 AM Study\". Compare post-sweep 114 FVG reversal, trend continuation beyond 117, and 08:30 report-day cutoff adjustments. Includes interactive step/playback controls.",
+        "summary": "The screenshots display an interactive 7-9 AM Pre-Market Octant & Outcome Stage study for NQ and ES, detailing specific stages of price action including Freeze 100-116, 116 Sweep + 113 Close, and 113-115 at 114 Octant with corresponding chart annotations and controls.",
         "keyElements": [
-          "7/8 Octant (114)",
-          "Midpoint (108)",
-          "07:30",
-          "08:59",
-          "09:30",
-          "09:00 Cutoff: 100–116",
-          "Octant Step = 2 pts",
-          "09:30 Close: 113.0"
+          "Interactive 7-9 AM Pre-Market Octant & Outcome Stage interface with playback controls",
+          "Stage tabs: 1. Freeze 100-116, 2. 116 Sweep + 113 Close, 3. 113-115 @ 114 Octant, and 4. Midpoint 108 Delivery",
+          "Price chart showing candlestick movements mapped across key levels like Midpoint (108) and 7/8 Octant (114)",
+          "Informational side panels indicating cutoff points, close values, and octant step details",
+          "Explanatory text blocks corresponding to each active stage of the pre-market session rules"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Misinterpreting the pre-market range cutoff times and stage transitions",
+          "Confusing the 114 octant location with midpoint delivery levels during sweep scenarios",
+          "Ignoring the specific candle close conditions outlined in the event stages"
         ],
-        "verifiedAt": "2026-12-25T09:29:44.320Z"
+        "verifiedAt": "2026-12-30T12:52:09.963Z",
+        "source": "gemini"
       }
     },
     {
@@ -160,21 +170,20 @@
       "domHash": "ecd3083ad8c312da",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "On 1-minute bar-open charts, a 09:00 bar belongs to the next interval—never let cash-open approach bars bleed into 7–9 AM. on \"Pre-Market Range: NQ and ES 7-9 AM Study\". On 1-minute bar-open charts, a 09:00 bar belongs to the next interval—never let cash-open approach bars bleed into 7–9 AM.",
+        "summary": "The diagram illustrates four morning session windows kept strictly separate for NQ and ES 7-9 AM study, detailing the specific times, names, and notes for each window.",
         "keyElements": [
-          "00:00–00:30",
-          "Midnight Box",
-          "Overnight reference",
-          "07:00–09:00",
-          "Pre-Market (2026)",
-          "08:30 cutoff on news",
-          "08:00–09:30",
-          "Venom (2025)"
+          "Midnight Box: 00:00–00:30 with overnight reference",
+          "Pre-Market (2026): 07:00–09:00 with 08:30 cutoff on news",
+          "Venom (2025): 08:00–09:30 with separate model rules",
+          "First Hour: 09:30–10:30 with cash dealing range",
+          "Caption rule stating that on 1-minute bar-open charts, a 09:00 bar belongs to the next interval and cash-open approach bars should not bleed into 7–9 AM."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Letting cash-open approach bars bleed into the 7–9 AM interval",
+          "Treating the 09:00 bar as part of the 7-9 AM window instead of the next interval on 1-minute bar-open charts"
         ],
-        "verifiedAt": "2026-12-25T09:31:19.284Z"
+        "verifiedAt": "2026-12-30T12:52:15.261Z",
+        "source": "gemini"
       }
     },
     {
@@ -186,21 +195,19 @@
       "domHash": "7b63a04bc69465af",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Define trend vs. balance using swing sequence and closing location before replay—never decide based on whether a later trade won. on \"Pre-Market Range: NQ and ES 7-9 AM Study\". Define trend vs. balance using swing sequence and closing location before replay—never decide based on whether a later trade won.",
+        "summary": "The diagram displays a study on Trending vs. Balanced Pre-Market sessions along with the 3-Layer Rule, outlining behaviors such as steady climbs, repeated crossing, and execution steps like location, event, and stop rules.",
         "keyElements": [
-          "Trending Morning",
-          "Climbs 100 -> 116 steadily",
-          "May reverse OR keep trending",
-          "Balanced Morning",
-          "Crosses 108 repeatedly",
-          "Same 100–116 math, choppy path",
-          "3-Layer Rule",
-          "114 Location + 116->113 Event"
+          "Trending Morning box detailing steady climbs from 100 to 116 and potential reversal or continuation",
+          "Balanced Morning box detailing repeated crosses at 108 with the same math and a choppy path",
+          "3-Layer Rule box outlining location, event, limit, and stop execution rules",
+          "Caption instructing to define trend versus balance using swing sequence and closing location before replay rather than trade outcome"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Deciding trend versus balance based on whether a later trade won",
+          "Failing to use swing sequence and closing location before replay"
         ],
-        "verifiedAt": "2026-12-25T09:32:54.049Z"
+        "verifiedAt": "2026-12-30T12:52:18.146Z",
+        "source": "gemini"
       }
     },
     {
@@ -212,15 +219,20 @@
       "domHash": "343beaf8ae4067ec",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Retain original study anchors after entry—document any revised range as a separate version. on \"Pre-Market Range: NQ and ES 7-9 AM Study\". Retain original study anchors after entry—document any revised range as a separate version. Includes interactive step/playback controls.",
+        "summary": "An interactive 4-step 7-9 AM pre-market study sequence for NQ and ES, highlighting Step 1 which involves verifying the calendar and pre-market cutoff time.",
         "keyElements": [
-          "INTERACTIVE element (figure[data-pmr-figure=\"sequence\"])"
+          "Interactive 4-Step 7-9 AM Pre-Market Study Sequence",
+          "Step 1 - Verify Calendar & Pre-Market Cutoff",
+          "America/New_York chart time confirmation",
+          "09:00 cutoff or 08:30 on scheduled 08:30 report days"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to confirm America/New_York chart time before 07:00 opens",
+          "Not adjusting the cutoff time to 08:30 on scheduled 08:30 report days",
+          "Failing to retain original study anchors after entry or document revised ranges properly"
         ],
-        "verifiedAt": "2026-12-25T09:34:30.109Z"
+        "verifiedAt": "2026-12-30T12:52:24.573Z",
+        "source": "gemini"
       }
     },
     {
@@ -232,14 +244,22 @@
       "domHash": "a7cff1e4e8022322",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Retain both unfilled limit misses and stopped-out executions in your pre-market log. on \"Pre-Market Range: NQ and ES 7-9 AM Study\". Retain both unfilled limit misses and stopped-out executions in your pre-market log.",
+        "summary": "The image shows the 6-Gate Pre-Market Range & Execution Checklist, which contains six specific verification steps for trading setup and session rules, alongside a caption instructing to retain both unfilled limit misses and stopped-out executions in the pre-market log.",
         "keyElements": [
-          "SVG element (figure[data-pmr-figure=\"checklist\"])"
+          "Confirmed America/New_York chart time and declared 09:00 (or 08:30 news-day) cutoff.",
+          "Verified bar-open timestamp convention so the 09:00 bar stayed outside 07:00-09:00.",
+          "Kept 07:00-09:00 distinct from 08:00-09:30 Venom, 00:00-00:30 midnight, and 09:30-10:30 first hour.",
+          "Classified trending vs. balanced pre-market delivery before judging post-09:30 reversals.",
+          "Separated Location (octant), Event (sweep + close return), and Execution (entry, stop, non-fill).",
+          "Preserved original anchors without shifting L or H after an entry or outcome."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Shifting original anchors (L or H) after an entry or outcome.",
+          "Failing to retain unfilled limit misses and stopped-out executions in the pre-market log.",
+          "Mixing up distinct time intervals such as 07:00-09:00 with other sessions."
         ],
-        "verifiedAt": "2026-12-25T09:36:06.092Z"
+        "verifiedAt": "2026-12-30T12:52:34.677Z",
+        "source": "gemini"
       }
     }
   ]

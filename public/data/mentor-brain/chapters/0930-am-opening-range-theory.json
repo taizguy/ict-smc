@@ -60,21 +60,17 @@
       "domHash": "04b62aedcbded99a",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Mark the 09:30 opening price immediately, update highs/lows only as they print, and freeze the 98–106 opening range at 10:00 ET. on \"ICT Opening Range: 9:30 to 10:00\". Mark the 09:30 opening price immediately, update highs/lows only as they print, and freeze the 98–106 opening range at 10:00 ET.",
+        "summary": "The diagram compares the Developing Window from 09:30 to 09:59 against the Frozen Opening Range at 10:00 ET, illustrating how highs and lows are updated as prices print before freezing the range between 98 and 106.",
         "keyElements": [
-          "Developing Window (09:30–09:59)",
-          "09:30 Open: 100 | 09:40 Span: 98–103",
-          "09:52 New High: 106 expands box upward",
-          "Do NOT backdate 106 onto a 09:35 chart",
-          "Frozen Range at 10:00 ET",
-          "Frozen High: 106",
-          "50% Midpoint: 102",
-          "Frozen Low: 98"
+          "Developing Window (09:30-09:59) showing 09:30 Open at 100, 09:40 Span at 98-103, and 09:52 New High at 106 expanding the box upward",
+          "Frozen Range at 10:00 ET showing a Frozen High at 106, 50% Midpoint at 102, and Frozen Low at 98",
+          "Instruction to classify post-10:00 conditions as Acceptance versus Rejection"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Backdating the 106 high onto a 09:35 chart"
         ],
-        "verifiedAt": "2026-12-25T08:59:15.096Z"
+        "verifiedAt": "2026-12-30T12:15:49.458Z",
+        "source": "gemini"
       }
     },
     {
@@ -86,21 +82,20 @@
       "domHash": "7ab168a75b7a4515",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Each window uses date-aware America/New_York time; never merge 08:00 pre-open or 16:00 MOC context into the 09:30–10:00 opening range. on \"ICT Opening Range: 9:30 to 10:00\". Each window uses date-aware America/New_York time; never merge 08:00 pre-open or 16:00 MOC context into the 09:30–10:00 opening range.",
+        "summary": "The figure illustrates five distinct New York clock windows using date-aware America/New_York time for the ICT Opening Range trading framework, emphasizing that the opening range must be kept separate from pre-open and MOC contexts.",
         "keyElements": [
-          "00:00–00:30",
-          "Midnight",
-          "Overnight open",
-          "08:00–09:30",
-          "Venom Ref",
-          "Pre-open range",
-          "09:30–10:00",
-          "Morning OR"
+          "00:00-00:30 Midnight (Overnight open)",
+          "08:00-09:30 Venom Ref (Pre-open range)",
+          "09:30-10:00 Morning OR (Cash 30m box)",
+          "13:30-14:00 Afternoon OR (PM 30m box)",
+          "To 16:00 Final / MOC (Closing context)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Merging 08:00 pre-open context into the 09:30-10:00 opening range",
+          "Merging 16:00 MOC context into the 09:30-10:00 opening range"
         ],
-        "verifiedAt": "2026-12-25T09:00:51.479Z"
+        "verifiedAt": "2026-12-30T12:16:00.766Z",
+        "source": "gemini"
       }
     },
     {
@@ -112,21 +107,21 @@
       "domHash": "edf7a2123239cd15",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "An excursion to 107 after 10:00 is above the frozen 98–106 box; returning below 106 is a different observation from sustained acceptance above it. on \"ICT Opening Range: 9:30 to 10:00\". An excursion to 107 after 10:00 is above the frozen 98–106 box; returning below 106 is a different observation from sustained acceptance above it.",
+        "summary": "The image displays a worked timeline for the ICT Opening Range from 9:30 to 10:00, showing the progression of range updates from the initial print to the 10:00 range freeze at 98-106.",
         "keyElements": [
-          "09:30 Open",
-          "100",
-          "Initial print only",
-          "09:40 Running",
-          "98–103",
-          "Running mid 100.5",
-          "09:52 Expansion",
-          "98–106"
+          "Worked Timeline: 09:30 -> 09:40 -> 09:52 -> 10:00 Range Freeze",
+          "09:30 Open: Initial print only at 100",
+          "09:40 Running: Range at 98-103 with a running mid of 100.5",
+          "09:52 Expansion: Range at 98-106 with new high updates",
+          "10:00 Frozen: Range frozen at 98-106 with a frozen mid of 102",
+          "Caption explaining an excursion to 107 after 10:00 relative to the frozen 98-106 box"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing an excursion above the frozen range with sustained acceptance",
+          "Failing to recognize the distinction between returning below 106 and sustained acceptance above it"
         ],
-        "verifiedAt": "2026-12-25T09:02:26.495Z"
+        "verifiedAt": "2026-12-30T12:16:06.366Z",
+        "source": "gemini"
       }
     },
     {
@@ -138,21 +133,19 @@
       "domHash": "4cb53f94e96eebea",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Freeze the 98–106 boundaries at 10:00 ET before classifying later bars as acceptance, rejection, or unresolved chop. on \"ICT Opening Range: 9:30 to 10:00\". Freeze the 98–106 boundaries at 10:00 ET before classifying later bars as acceptance, rejection, or unresolved chop. Includes interactive step/playback controls.",
+        "summary": "The interactive chart sequence demonstrates the ICT opening range theory from 9:30 to 10:00 ET, focusing on the 98 to 106 boundaries freeze at 10:00 ET and subsequent classification stages including break, retest, and sustained acceptance above the range.",
         "keyElements": [
-          "Midpoint 102",
-          "09:30",
-          "09:40",
-          "Developing Range",
-          "Wait for 10:00 close",
-          "09:40 Close: 102.5",
-          "1. 09:30 Open (100)"
+          "Opening range boundaries frozen at 98-106 at 10:00 ET with a midpoint at 102",
+          "Stage progression through 09:30 Open, 09:52 High, 10:00 Break, and Sustained Hold",
+          "Classification options for post-10:00 response: Sustained Acceptance (>106), False-Break Rejection (<106), and Unresolved Inside Range"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to freeze the range boundaries strictly at 10:00 ET",
+          "Misclassifying post-10:00 price action as acceptance or rejection before a confirmed close",
+          "Ignoring the midpoint level (102) when evaluating inside range chop"
         ],
-        "verifiedAt": "2026-12-25T09:04:02.566Z"
+        "verifiedAt": "2026-12-30T12:16:21.054Z",
+        "source": "gemini"
       }
     },
     {
@@ -164,21 +157,18 @@
       "domHash": "1a7dd0ec52d92194",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "A frozen opening range alone never supplies an entry signal—check whether a separate qualifying model triggered before the objective was reached. on \"ICT Opening Range: 9:30 to 10:00\". A frozen opening range alone never supplies an entry signal—check whether a separate qualifying model triggered before the objective was reached.",
+        "summary": "The diagram displays post-10:00 classification categories for the opening range theory, breaking them down into Sustained Acceptance, Failed Break / Rejection, and Unresolved Balance.",
         "keyElements": [
-          "Sustained Acceptance",
-          "Breaks 106 -> holds 107+",
-          "Separate entry model check",
-          "Failed Break / Rejection",
-          "Pushes 107 -> closes < 106",
-          "Tests midpoint 102 / low 98",
-          "Unresolved Balance",
-          "Rotates inside 98–106"
+          "Sustained Acceptance with conditions like breaks 106 and holds 107+, and checking a separate entry model",
+          "Failed Break / Rejection with conditions like pushes 107 and closes < 106, and testing midpoint 102 / low 98",
+          "Unresolved Balance with conditions like rotating inside 98-106 and no directional edge forced",
+          "Caption instruction emphasizing that a frozen opening range alone never supplies an entry signal"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating a frozen opening range alone as a standalone entry signal without checking for a separate qualifying model"
         ],
-        "verifiedAt": "2026-12-25T09:05:38.435Z"
+        "verifiedAt": "2026-12-30T12:16:25.137Z",
+        "source": "gemini"
       }
     },
     {
@@ -190,15 +180,19 @@
       "domHash": "dd8846f51a9d14d5",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Recording each stage in real-time order stops you from pretending a 09:52 high was known at 09:35. on \"ICT Opening Range: 9:30 to 10:00\". Recording each stage in real-time order stops you from pretending a 09:52 high was known at 09:35. Includes interactive step/playback controls.",
+        "summary": "The image shows Step 1 of an Interactive 4-Step Morning Observation Sheet Sequence for the ICT Opening Range (9:30 to 10:00). Step 1 focuses on pre-09:30 prep and calendar checks, instructing traders to verify time zones, schedules, feed labels, overnight extremes, and news releases.",
         "keyElements": [
-          "INTERACTIVE element (figure[data-or-figure=\"sequence\"])"
+          "Interactive 4-Step Morning Observation Sheet Sequence interface",
+          "Step 1 selected out of four steps",
+          "Pre-09:30 Prep & Calendar Check instructions",
+          "Real-time recording guidance caption"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Pretending a later price high (such as a 09:52 high) was known earlier at 09:35",
+          "Failing to record stages in real-time order"
         ],
-        "verifiedAt": "2026-12-25T09:07:14.504Z"
+        "verifiedAt": "2026-12-30T12:16:29.087Z",
+        "source": "gemini"
       }
     },
     {
@@ -210,14 +204,22 @@
       "domHash": "392301e1051fe059",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "A clean observation sheet prevents mistaking hindsight boxes for tradable real-time setups. on \"ICT Opening Range: 9:30 to 10:00\". A clean observation sheet prevents mistaking hindsight boxes for tradable real-time setups.",
+        "summary": "The image shows a 6-Gate Opening Range Observation Checklist used to maintain a clean observation sheet and prevent mistaking hindsight boxes for tradable real-time setups.",
         "keyElements": [
-          "SVG element (figure[data-or-figure=\"checklist\"])"
+          "Confirmed America/New_York date-aware clock and verified exchange holiday/early-close calendar",
+          "Recorded exact futures contract month, RTH vs. ETH session template, and data feed",
+          "Kept developing pre-10:00 extremes separate from the frozen 10:00 range",
+          "Kept 09:30-10:00 distinct from 00:00-00:30 midnight, 08:00-09:30 Venom, and 13:30-14:00 afternoon",
+          "Verified whether a separate entry model triggered before the selected objective was reached",
+          "Evaluated morning and afternoon samples separately using points and ticks"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Mistaking hindsight boxes for tradable real-time setups",
+          "Mixing up pre-10:00 extremes with the frozen 10:00 range",
+          "Conflating the 09:30-10:00 time window with other sessions like midnight, Venom, or afternoon periods"
         ],
-        "verifiedAt": "2026-12-25T09:08:50.149Z"
+        "verifiedAt": "2026-12-30T12:16:32.311Z",
+        "source": "gemini"
       }
     },
     {
@@ -229,14 +231,25 @@
       "domHash": "18e4e65ee75f823d",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Compare narrow vs. wide opening ranges fairly in points/ticks before choosing stop distances or midpoint expectations. on \"ICT Opening Range: 9:30 to 10:00\". Compare narrow vs. wide opening ranges fairly in points/ticks before choosing stop distances or midpoint expectations.",
+        "summary": "The image shows an Opening Range Midpoint & Point/Tick Excursion Calculator (Synthetic) tool for the 09:30 to 10:00 morning session. It displays inputs for session window, window state, range high, range low, and observed price, alongside calculated outputs including range width, 50% midpoint, range references, and position status.",
         "keyElements": [
-          "SVG element (figure[data-or-figure=\"calculator\"])"
+          "Session Window set to 09:30-10:00 Morning",
+          "Window State set to Frozen (After Close)",
+          "Range High (H) value of 106",
+          "Range Low (L) value of 98",
+          "Observed Price value of 107",
+          "Range Width of 8.00 pts",
+          "50% Midpoint of 102.00",
+          "Plus or minus 0.5x Range Refs of 94.00 / 110.00",
+          "Position Status showing Above Frozen Range High",
+          "Instructional text for post-10:00 response classification"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to report range width and boundary excursion in instrument points or ticks before converting into monetary risk",
+          "Not comparing narrow versus wide opening ranges fairly before choosing stop distances or midpoint expectations"
         ],
-        "verifiedAt": "2026-12-25T09:10:26.591Z"
+        "verifiedAt": "2026-12-30T12:16:36.741Z",
+        "source": "gemini"
       }
     }
   ]

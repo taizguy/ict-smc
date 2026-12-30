@@ -154,3 +154,98 @@ html[data-theme='dark'] .mentor-fox-pill {
     animation: none !important;
   }
 }
+
+.mentor-fox-tap-pill {
+  pointer-events: auto;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 250px;
+  padding: 5px 8px 5px 11px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.98);
+  color: #1D1D1F;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+html[data-theme='dark'] .mentor-fox-tap-pill {
+  background: rgba(18, 20, 23, 0.98);
+  color: #F5F5F7;
+  border-color: rgba(52, 211, 153, 0.45);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
+}
+
+.mentor-fox-tap-body {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mentor-fox-tap-dismiss {
+  background: rgba(128, 128, 128, 0.14);
+  border: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mentor-fox-snooze-dot {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 75;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(29, 29, 31, 0.18);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mentor-fox-snooze-dot.is-start {
+  right: auto;
+  left: 16px;
+}
+
+html[data-theme='dark'] .mentor-fox-snooze-dot {
+  background: rgba(20, 22, 26, 0.92);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.mentor-fox-snooze-core {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #10B981;
+}
+
+.mentor-fox-snooze-dot[data-fox-state='locked'] .mentor-fox-snooze-core {
+  background: #F59E0B;
+}

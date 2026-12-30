@@ -22,6 +22,14 @@ interface Env {
   MENTOR_DAILY_LIMIT?: string;
 }
 
+interface ExecutionContextLike {
+  waitUntil: (promise: Promise<unknown>) => void;
+}
+
+interface CloudflareCacheStorage {
+  default?: Cache;
+}
+
 const MENTOR_WINDOW_MS = 86_400_000;
 const mentorIpHits = new Map<string, number[]>();
 
@@ -69,13 +77,19 @@ interface MentorSnippetInput {
   heading?: string;
 }
 
-async function handleMentorApi(request: Request, env: Env): Promise<Response> {
+async function handleMentorApi(
+  request: Request,
+  env: Env,
+  ctx?: ExecutionContextLike,
+): Promise<Response> {
   if (request.method !== 'POST') {
     return jsonResponse({ error: 'POST required' }, 400, { Allow: 'POST' });
   }
 
   let body: {
     question?: unknown;
+    stream?: unknown;
+    masteryBand?: unknown;
     context?: {
       route?: unknown;
       locale?: unknown;
@@ -134,14 +148,11 @@ async function handleMentorApi(request: Request, env: Env): Promise<Response> {
     return jsonResponse({ fallback: true, reason: 'static_only' });
   }
 
-  const clientIp =
-    request.headers.get('CF-Connecting-IP') ||
-    request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
-    'unknown';
-  if (!checkMentorRateLimit(clientIp, env.MENTOR_DAILY_LIMIT)) {
-    return jsonResponse({ fallback: true, reason: 'rate_limited' });
-  }
-
+  const wantsStream = body.stream === true;
+  const masteryBand =
+    body.masteryBand === 'developing' || body.masteryBand === 'advanced'
+      ? body.masteryBand
+      : 'beginner';
   const locale = body.context?.locale === 'ur' ? 'ur' : 'en';
   const socraticOnly = body.context?.socraticOnly === true;
   const blindModeActive = body.context?.blindModeActive === true;
@@ -158,6 +169,13 @@ async function handleMentorApi(request: Request, env: Env): Promise<Response> {
       quote: typeof s.quote === 'string' ? s.quote.slice(0, 300) : '',
     };
   });
+
+  const curriculumSnippets = sanitizedSnippets.filter(
+    (s) => s.title !== '[ACTIVE_SCREEN]' && s.title !== '[ACTIVE_VISUAL]',
+  );
+  const volatileSnippets = sanitizedSnippets.filter(
+    (s) => s.title === '[ACTIVE_SCREEN]' || s.title === '[ACTIVE_VISUAL]',
+  );
 
   const systemRules = [
     'You are the LearnSMC Educational Study Mentor.',
@@ -191,17 +209,100 @@ async function handleMentorApi(request: Request, env: Env): Promise<Response> {
         .join('\n')
     : '';
 
+  // Static -> Volatile prompt ordering for Gemini implicit caching
   const userPrompt = [
-    `Current page: ${pageTitle} (${pageRoute})`,
-    `Context chunks:\n${JSON.stringify(sanitizedSnippets)}`,
+    `Curriculum context:\n${JSON.stringify(curriculumSnippets)}`,
+    volatileSnippets.length > 0 ? `Active screen context:\n${JSON.stringify(volatileSnippets)}` : '',
     historyLines ? `Recent turns:\n${historyLines}` : '',
-    `Question: ${question}`,
+    `Current page: ${pageTitle} (${pageRoute})\nMastery band: ${masteryBand}\nQuestion: ${question}`,
   ]
     .filter(Boolean)
     .join('\n\n');
 
+  // Zero-KV-cost PoP edge cache for non-ephemeral curriculum queries (checked before rate limit)
+  const normRoute = pageRoute.split(/[?#]/)[0].toLowerCase();
+  const isCacheable =
+    !socraticOnly &&
+    !blindModeActive &&
+    volatileSnippets.length === 0 &&
+    !historyLines &&
+    question.length <= 240;
+  const edgeCache =
+    typeof caches !== 'undefined'
+      ? (caches as unknown as CloudflareCacheStorage).default
+      : undefined;
+  const cacheKey = isCacheable
+    ? new Request(
+        `https://learnsmc.xyz/__mentor_cache?r=${encodeURIComponent(normRoute)}&l=${locale}&m=${masteryBand}&q=${encodeURIComponent(question.toLowerCase())}`,
+        { method: 'GET' },
+      )
+    : undefined;
+
+  if (cacheKey && edgeCache) {
+    try {
+      const cached = await edgeCache.match(cacheKey);
+      if (cached) {
+        const headers = new Headers(cached.headers);
+        headers.set('X-Mentor-Cache', 'HIT');
+        applySecurityHeaders(headers, false);
+        return new Response(cached.body, { status: cached.status, headers });
+      }
+    } catch {
+      // Ignore cache read failures
+    }
+  }
+
+  const clientIp =
+    request.headers.get('CF-Connecting-IP') ||
+    request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
+    'unknown';
+  if (!checkMentorRateLimit(clientIp, env.MENTOR_DAILY_LIMIT)) {
+    return jsonResponse({ fallback: true, reason: 'rate_limited' });
+  }
+
+  const geminiPayload = JSON.stringify({
+    systemInstruction: { parts: [{ text: systemRules }] },
+    contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+    generationConfig: {
+      temperature: 0.2,
+      maxOutputTokens: 512,
+    },
+  });
+
   try {
     const model = env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite';
+
+    if (wantsStream) {
+      const upstreamStream = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
+          },
+          body: geminiPayload,
+        },
+      );
+
+      if (!upstreamStream.ok || !upstreamStream.body) {
+        return jsonResponse({ fallback: true, reason: 'upstream_unavailable' });
+      }
+
+      const { readable, writable } = new TransformStream();
+      const pipePromise = upstreamStream.body.pipeTo(writable).catch(() => {});
+      if (ctx) ctx.waitUntil(pipePromise);
+      else void pipePromise;
+
+      const headers = new Headers({
+        'Content-Type': 'text/event-stream; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Mentor-Cache': 'MISS',
+      });
+      applySecurityHeaders(headers, false);
+      return new Response(readable, { status: 200, headers });
+    }
+
     const upstream = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
       {
@@ -210,14 +311,7 @@ async function handleMentorApi(request: Request, env: Env): Promise<Response> {
           'Content-Type': 'application/json',
           'x-goog-api-key': apiKey,
         },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemRules }] },
-          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-          generationConfig: {
-            temperature: 0.2,
-            maxOutputTokens: 512,
-          },
-        }),
+        body: geminiPayload,
       },
     );
 
@@ -238,8 +332,8 @@ async function handleMentorApi(request: Request, env: Env): Promise<Response> {
       return jsonResponse({ fallback: true, reason: 'upstream_unavailable' });
     }
 
-    const citations = sanitizedSnippets
-      .filter((s) => s.route && s.title && s.title !== '[ACTIVE_SCREEN]' && s.title !== '[ACTIVE_VISUAL]')
+    const citations = curriculumSnippets
+      .filter((s) => s.route && s.title)
       .slice(0, 3)
       .map((s) => ({
         route: s.route as string,
@@ -248,7 +342,19 @@ async function handleMentorApi(request: Request, env: Env): Promise<Response> {
         heading: s.heading || undefined,
       }));
 
-    return jsonResponse({ ok: true, fallback: false, answer, citations });
+    const payload = { ok: true, fallback: false, answer, citations };
+    if (cacheKey && edgeCache) {
+      const cacheHeaders = new Headers({
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'public, max-age=3600',
+      });
+      const cacheResp = new Response(JSON.stringify(payload), { status: 200, headers: cacheHeaders });
+      const putPromise = edgeCache.put(cacheKey, cacheResp).catch(() => {});
+      if (ctx) ctx.waitUntil(putPromise);
+      else void putPromise;
+    }
+
+    return jsonResponse(payload, 200, { 'X-Mentor-Cache': 'MISS' });
   } catch {
     return jsonResponse({ fallback: true, reason: 'upstream_unavailable' });
   }
@@ -294,11 +400,11 @@ async function fetchStatic404(
 
 /** Normalize documents at the edge; static assets and missing pages retain their real statuses. */
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: ExecutionContextLike): Promise<Response> {
     try {
       const url = new URL(request.url);
       if (url.pathname === '/api/mentor' || url.pathname === '/api/mentor/') {
-        return handleMentorApi(request, env);
+        return handleMentorApi(request, env, ctx);
       }
       const needsHostRedirect = url.hostname === 'www.learnsmc.xyz' || (url.hostname === 'learnsmc.xyz' && url.protocol !== 'https:');
       if (needsHostRedirect) {

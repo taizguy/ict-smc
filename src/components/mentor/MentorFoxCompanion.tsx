@@ -2,9 +2,17 @@ import React, { useEffect, useRef, useState } from 'react';
 import './mentor-fox.css';
 import {
   getMentorPageContext,
+  hasShoulderTappedRoute,
   loadFoxParked,
+  loadFoxSide,
+  loadFoxSnoozed,
+  markShoulderTappedRoute,
+  saveFoxSnoozed,
   subscribeMentorPageContext,
+  subscribeMentorPrefs,
+  type FoxSide,
 } from '../../utils/mentor/mentorContext';
+import { hasActiveVisualStepControls } from '../../utils/mentor/visualSpotlight';
 import { useViewportContext } from '../../utils/mentor/useViewportContext';
 
 export type FoxState = 'perched' | 'thinking' | 'walking' | 'running' | 'laying' | 'locked';
@@ -55,11 +63,12 @@ function getIsCanvasRoute(): boolean {
   );
 }
 
-function getParkedX(): number {
+function getParkedX(side: FoxSide, rtl: boolean): number {
   if (typeof window === 'undefined') return EDGE_MARGIN_PX;
   const vw = window.innerWidth || 1280;
   const fw = getFoxWidthPx();
-  if (getIsRtl()) return EDGE_MARGIN_PX;
+  const isLeftCorner = (rtl && side === 'end') || (!rtl && side === 'start');
+  if (isLeftCorner) return EDGE_MARGIN_PX;
   return Math.max(EDGE_MARGIN_PX, vw - fw - EDGE_MARGIN_PX);
 }
 
@@ -77,8 +86,10 @@ export const MentorFoxCompanion: React.FC<MentorFoxCompanionProps> = ({
   onOpen,
 }) => {
   const actorRef = useRef<HTMLDivElement | null>(null);
-  const xRef = useRef<number>(getParkedX());
-  const dirRef = useRef<1 | -1>(getIsRtl() ? 1 : -1);
+  const initialSide = loadFoxSide();
+  const initialRtl = getIsRtl();
+  const xRef = useRef<number>(getParkedX(initialSide, initialRtl));
+  const dirRef = useRef<1 | -1>(initialRtl ? 1 : -1);
 
   const [phase, setPhase] = useState<IdlePhase>('laying');
   const [facingLeft, setFacingLeft] = useState<boolean>(false);
@@ -86,16 +97,26 @@ export const MentorFoxCompanion: React.FC<MentorFoxCompanionProps> = ({
   const [examLocked, setExamLocked] = useState<boolean>(() => getMentorPageContext().examLocked);
   const [isCanvasRoute, setIsCanvasRoute] = useState<boolean>(() => getIsCanvasRoute());
   const [canvasInteracted, setCanvasInteracted] = useState<boolean>(false);
-  const [isRtl, setIsRtl] = useState<boolean>(() => getIsRtl());
+  const [isRtl, setIsRtl] = useState<boolean>(() => initialRtl);
+  const [foxSide, setFoxSide] = useState<FoxSide>(() => initialSide);
+  const [foxSnoozed, setFoxSnoozed] = useState<boolean>(() => loadFoxSnoozed());
+  const [shoulderTap, setShoulderTap] = useState<{ text: string; prompt: string } | null>(null);
+  const [routePath, setRoutePath] = useState<string>(() => getMentorPageContext().route);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() =>
     typeof window !== 'undefined' &&
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
 
-  // Sync persisted foxParked preference on mount
+  // Sync persisted foxParked + session-only foxSide / foxSnoozed preferences
   useEffect(() => {
     onSyncFoxParked(loadFoxParked());
+    setFoxSide(loadFoxSide());
+    setFoxSnoozed(loadFoxSnoozed());
+    return subscribeMentorPrefs(() => {
+      setFoxSide(loadFoxSide());
+      setFoxSnoozed(loadFoxSnoozed());
+    });
   }, [onSyncFoxParked]);
 
   // Watch reduced motion preference
@@ -122,7 +143,9 @@ export const MentorFoxCompanion: React.FC<MentorFoxCompanionProps> = ({
       if (next.rawPathname !== lastPathname) {
         lastPathname = next.rawPathname;
         setCanvasInteracted(false);
+        setShoulderTap(null);
       }
+      setRoutePath(next.route);
       setExamLocked(next.examLocked);
       setIsCanvasRoute(getIsCanvasRoute());
       setIsRtl(getIsRtl());
@@ -158,21 +181,22 @@ export const MentorFoxCompanion: React.FC<MentorFoxCompanionProps> = ({
           return;
         }
         e.preventDefault();
+        if (foxSnoozed) saveFoxSnoozed(false);
         onOpen();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, onOpen]);
+  }, [isOpen, onOpen, foxSnoozed]);
 
   const isParked =
     foxParked || examLocked || isCanvasRoute || canvasInteracted || prefersReducedMotion;
 
-  // Snap to parked corner whenever parked or resized
+  // Snap to parked corner whenever parked, flipped, or resized
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const applyTransform = () => {
-      const parkedX = getParkedX();
+      const parkedX = getParkedX(foxSide, isRtl);
       const maxX = Math.max(EDGE_MARGIN_PX, (window.innerWidth || 1280) - getFoxWidthPx() - EDGE_MARGIN_PX);
       if (isParked) {
         xRef.current = parkedX;
@@ -187,7 +211,7 @@ export const MentorFoxCompanion: React.FC<MentorFoxCompanionProps> = ({
     applyTransform();
     window.addEventListener('resize', applyTransform, { passive: true });
     return () => window.removeEventListener('resize', applyTransform);
-  }, [isParked, isRtl, isOpen]);
+  }, [isParked, isRtl, isOpen, foxSide, foxSnoozed]);
 
   // Random idle phase timer (5s–16s) when roaming is active
   useEffect(() => {
@@ -252,8 +276,81 @@ export const MentorFoxCompanion: React.FC<MentorFoxCompanionProps> = ({
     return () => window.cancelAnimationFrame(rafId);
   }, [isOpen, isParked, isHovered, isThinking, phase]);
 
-  // Only inspect viewport visuals when hovered & deck is closed
-  const viewportCtx = useViewportContext(isHovered && !isOpen && !examLocked, examLocked);
+  // Only inspect viewport visuals when hovered & deck is closed & not snoozed
+  const viewportCtx = useViewportContext(
+    !isOpen && !examLocked && !foxSnoozed,
+    examLocked,
+  );
+
+  // Distraction-budgeted Shoulder Taps (max 1 per route per session; never during examLocked/snoozed/open)
+  useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      typeof document === 'undefined' ||
+      isOpen ||
+      examLocked ||
+      foxSnoozed ||
+      hasShoulderTappedRoute(routePath)
+    ) {
+      return;
+    }
+
+    const mainEl = document.querySelector('main');
+    if (!mainEl) return;
+
+    // 1. Quiz / Chart Lab 2-miss detector
+    const seenWrongKeys = new Set<string>();
+    const checkWrongFeedback = () => {
+      if (hasShoulderTappedRoute(routePath)) return;
+      const wrongNodes = mainEl.querySelectorAll(
+        '[data-result="wrong"], [data-status="wrong"], .is-wrong, .chapter-quiz-feedback.is-incorrect, [aria-invalid="true"]',
+      );
+      for (const node of wrongNodes) {
+        const key = (node.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+        if (key) seenWrongKeys.add(key);
+      }
+      if (seenWrongKeys.size >= 2) {
+        markShoulderTappedRoute(routePath);
+        setShoulderTap({
+          text: isRtl ? 'دو غلطیاں — سقراطی اشارے کے لیے ٹیپ کریں' : 'Two misses here — tap for a Socratic hint',
+          prompt: `Give me a Socratic hint for ${document.title.replace(/\s*\|\s*LearnSMC.*$/i, '').trim() || 'this exercise'}`,
+        });
+      }
+    };
+
+    const obs = new MutationObserver(checkWrongFeedback);
+    obs.observe(mainEl, { childList: true, subtree: true, attributes: true });
+    return () => obs.disconnect();
+  }, [isOpen, examLocked, foxSnoozed, routePath, isRtl]);
+
+  // 2. 45s dwell on an interactive multi-step chapter visual
+  const activeVisualId = viewportCtx.activeVisual?.visualId;
+  const activeVisualTitle = viewportCtx.activeVisual?.title;
+  useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      isOpen ||
+      examLocked ||
+      foxSnoozed ||
+      !activeVisualId ||
+      hasShoulderTappedRoute(routePath) ||
+      !routePath.startsWith('/learn/') ||
+      !hasActiveVisualStepControls(activeVisualId)
+    ) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      if (hasShoulderTappedRoute(routePath)) return;
+      markShoulderTappedRoute(routePath);
+      setShoulderTap({
+        text: isRtl ? 'اس ڈایاگرام کی مختصر وضاحت دیکھنا چاہیں گے؟' : 'Want a quick walkthrough of this diagram?',
+        prompt: `Explain this diagram: ${activeVisualTitle || 'this figure'}`,
+      });
+    }, 45000);
+
+    return () => window.clearTimeout(timer);
+  }, [isOpen, examLocked, foxSnoozed, activeVisualId, activeVisualTitle, routePath, isRtl]);
 
   if (isOpen || typeof window === 'undefined') {
     return null;
@@ -268,6 +365,25 @@ export const MentorFoxCompanion: React.FC<MentorFoxCompanionProps> = ({
     effectiveState = isCanvasRoute || canvasInteracted ? 'thinking' : 'laying';
   }
 
+  if (foxSnoozed) {
+    const snoozeLeft = (isRtl && foxSide === 'end') || (!isRtl && foxSide === 'start');
+    return (
+      <button
+        type="button"
+        className={`mentor-fox-snooze-dot${snoozeLeft ? ' is-start' : ''}`}
+        aria-label="Open LearnSMC Mentor"
+        data-fox-state={effectiveState}
+        title="Open LearnSMC Mentor"
+        onClick={() => {
+          saveFoxSnoozed(false);
+          onOpen();
+        }}
+      >
+        <span className="mentor-fox-snooze-core" aria-hidden="true" />
+      </button>
+    );
+  }
+
   const dims = FOX_SPRITE_DIMS[effectiveState];
   const pillText = examLocked
     ? isRtl
@@ -279,6 +395,17 @@ export const MentorFoxCompanion: React.FC<MentorFoxCompanionProps> = ({
         ? 'سائبر فاکس سے پوچھیں'
         : 'Ask Cyber-Fox';
 
+  const openShoulderTap = () => {
+    if (!shoulderTap) return;
+    const prompt = shoulderTap.prompt;
+    setShoulderTap(null);
+    window.dispatchEvent(
+      new CustomEvent('learnsmc:open-mentor', {
+        detail: { tab: 'chat', query: prompt },
+      }),
+    );
+  };
+
   return (
     <div className="mentor-fox-rail" aria-hidden={false}>
       <div
@@ -286,6 +413,21 @@ export const MentorFoxCompanion: React.FC<MentorFoxCompanionProps> = ({
         className="mentor-fox-actor"
         style={{ transform: `translate3d(${Math.round(xRef.current)}px, 0, 0)` }}
       >
+        {shoulderTap && !examLocked && (
+          <div className="mentor-fox-tap-pill" dir={isRtl ? 'rtl' : 'ltr'}>
+            <button type="button" className="mentor-fox-tap-body" onClick={openShoulderTap}>
+              {shoulderTap.text}
+            </button>
+            <button
+              type="button"
+              className="mentor-fox-tap-dismiss"
+              aria-label="Dismiss hint"
+              onClick={() => setShoulderTap(null)}
+            >
+              ×
+            </button>
+          </div>
+        )}
         <button
           type="button"
           className="mentor-fox-btn"
@@ -297,7 +439,7 @@ export const MentorFoxCompanion: React.FC<MentorFoxCompanionProps> = ({
           onFocus={() => setIsHovered(true)}
           onBlur={() => setIsHovered(false)}
         >
-          {isHovered && (
+          {isHovered && !shoulderTap && (
             <span className="mentor-fox-pill" dir={isRtl ? 'rtl' : 'ltr'}>
               {pillText}
             </span>

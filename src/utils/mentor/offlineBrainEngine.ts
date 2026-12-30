@@ -1,11 +1,21 @@
 import type { EdgeType, KnowledgeEdge, KnowledgeNode } from '../../data/knowledgeGraphData';
+import { readLearnerMastery, type MasteryBand } from './masteryReader';
 import {
   loadBrainIndex,
   loadBrainShard,
   normalizeMentorRoute,
+  type BrainIndexEntry,
   type BrainShard,
 } from './mentorBrainClient';
-import type { MentorChatCitation, MentorPageContext } from './mentorContext';
+import {
+  loadConfusionMisses,
+  loadPendingTeachBack,
+  saveConfusionMisses,
+  savePendingTeachBack,
+  type MentorChatCitation,
+  type MentorPageContext,
+  type PendingTeachBackState,
+} from './mentorContext';
 import type { ActiveViewportContext } from './useViewportContext';
 
 export type MentorIntent =
@@ -15,6 +25,7 @@ export type MentorIntent =
   | 'compare'
   | 'quiz_me'
   | 'socratic_hint'
+  | 'teach_back'
   | 'general';
 
 export interface RelatedConceptPill {
@@ -37,6 +48,8 @@ export interface OfflineBrainReply {
   relatedConcepts: RelatedConceptPill[];
   quiz?: OfflineQuizCard;
   matchedNodeId?: string;
+  masteryBand?: MasteryBand;
+  teachBackActive?: boolean;
   tier: 'tier1_offline';
   confidence: number;
 }
@@ -344,6 +357,57 @@ function findBestKgMatches(
   return scored.filter((s) => s.score >= 2.5).slice(0, 3).map((s) => s.node);
 }
 
+const EDGE_PRIORITY: Record<EdgeType, number> = {
+  prereq: 0,
+  combines: 1,
+  confused: 2,
+};
+
+const CONFUSION_RESCUE_PATTERN =
+  /\b(just tell me|explain simply|i don'?t know|idk|confused|lost|give me the answer|plain english|simple terms)\b|سمجھ نہیں|آسان/i;
+const UNCERTAIN_REPLY_PATTERN = /\b(not sure|maybe|guess|no idea)\b|\?{2,}/i;
+const TEACH_BACK_PATTERN =
+  /^\/teach\b|\b(teach\s*(?:the\s*)?fox|teach[\s-]?back|quiz me by teach[\s-]?back|let me explain|i(?:'ll| will) explain)\b/i;
+
+function computeIndexExactPinScore(
+  entry: BrainIndexEntry,
+  rawQuery: string,
+  expandedPhrases: string[],
+): number {
+  const cleanQ = rawQuery.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').replace(/\s+/g, ' ').trim();
+  const titleLower = entry.title.toLowerCase();
+  const routeSlug = normalizeMentorRoute(entry.route).split('/').filter(Boolean).pop() || '';
+  if (cleanQ.length >= 2 && (titleLower === cleanQ || routeSlug.replace(/-/g, ' ') === cleanQ)) {
+    return 2;
+  }
+  for (const phrase of expandedPhrases) {
+    if (phrase.length >= 2 && (hasWholeTerm(titleLower, phrase) || hasWholeTerm(routeSlug.replace(/-/g, ' '), phrase))) {
+      return 1;
+    }
+  }
+  return 0;
+}
+
+function computeDocExactPinScore(
+  doc: ShardDoc,
+  rawQuery: string,
+  expandedPhrases: string[],
+): number {
+  if (doc.isVisual) return 0;
+  const cleanQ = rawQuery.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').replace(/\s+/g, ' ').trim();
+  const titleLower = doc.title.toLowerCase();
+  const headingLower = (doc.heading || '').toLowerCase();
+  if (cleanQ.length >= 2 && (headingLower === cleanQ || titleLower === cleanQ)) {
+    return 2;
+  }
+  for (const phrase of expandedPhrases) {
+    if (phrase.length >= 2 && (hasWholeTerm(headingLower, phrase) || hasWholeTerm(titleLower, phrase))) {
+      return 1;
+    }
+  }
+  return 0;
+}
+
 function buildRelatedConceptPills(
   primaryNode: KnowledgeNode | undefined,
   nodes: KnowledgeNode[],
@@ -354,7 +418,13 @@ function buildRelatedConceptPills(
   const pills: RelatedConceptPill[] = [];
   const seen = new Set<string>([primaryNode.id]);
 
-  for (const edge of edges) {
+  const sortedEdges = [...edges].sort(
+    (a, b) => EDGE_PRIORITY[a.type] - EDGE_PRIORITY[b.type],
+  );
+
+  // 1-hop neighbors ordered prereq -> combines -> confused
+  const hop1Ids: string[] = [];
+  for (const edge of sortedEdges) {
     if (pills.length >= 3) break;
     const neighborId =
       edge.from === primaryNode.id ? edge.to : edge.to === primaryNode.id ? edge.from : null;
@@ -362,11 +432,32 @@ function buildRelatedConceptPills(
     const neighbor = byId.get(neighborId);
     if (!neighbor) continue;
     seen.add(neighborId);
+    hop1Ids.push(neighborId);
     pills.push({
       label: neighbor.shortTitle,
       route: getNodeRoute(neighbor),
       relation: edge.type,
     });
+  }
+
+  // 2-hop expansion if 1-hop yielded < 2 neighbors
+  if (pills.length < 2) {
+    for (const h1Id of hop1Ids) {
+      if (pills.length >= 3) break;
+      for (const edge of sortedEdges) {
+        if (pills.length >= 3) break;
+        const hop2Id = edge.from === h1Id ? edge.to : edge.to === h1Id ? edge.from : null;
+        if (!hop2Id || seen.has(hop2Id)) continue;
+        const neighbor = byId.get(hop2Id);
+        if (!neighbor) continue;
+        seen.add(hop2Id);
+        pills.push({
+          label: neighbor.shortTitle,
+          route: getNodeRoute(neighbor),
+          relation: edge.type,
+        });
+      }
+    }
   }
 
   return pills;
@@ -387,6 +478,9 @@ export function detectMentorIntent(
   }
 
   const q = question.trim();
+  if (TEACH_BACK_PATTERN.test(q)) {
+    return 'teach_back';
+  }
   if (/\b(quiz|test me|check my|question me|ask me)\b/i.test(q)) {
     return 'quiz_me';
   }
@@ -441,25 +535,103 @@ export async function runOfflineBrain(params: {
     };
   }
 
+  const pendingTeachBack = loadPendingTeachBack();
+  const isRescue = CONFUSION_RESCUE_PATTERN.test(question);
+  const isNewSlashOrCommand = /^\/(teach|quiz|visual|cite|ur)\b/i.test(question.trim());
+
+  const [index, kg] = await Promise.all([loadBrainIndex(), loadKnowledgeGraph()]);
+  const mastery = readLearnerMastery({
+    route: pageContext.route,
+    nodes: kg.nodes,
+    examLocked: pageContext.examLocked,
+  });
+
+  // Grade active Feynman Teach-the-Fox response if awaiting learner's explanation
+  if (pendingTeachBack && !isNewSlashOrCommand && !isRescue) {
+    const userExp = expandIctQuery(question);
+    const userTextLower = `${question} ${userExp.expandedPhrases.join(' ')}`.toLowerCase();
+
+    const thesisTerms = tokenizeWords(pendingTeachBack.coreThesis).slice(0, 6);
+    const ruleTerms = tokenizeWords(pendingTeachBack.rules.join(' ')).slice(0, 6);
+    const invTerms = tokenizeWords(pendingTeachBack.invalidation || '').slice(0, 6);
+
+    const matchedThesis = thesisTerms.filter((t) => hasWholeTerm(userTextLower, t));
+    const matchedRules = ruleTerms.filter((t) => hasWholeTerm(userTextLower, t));
+    const matchedInv = invTerms.filter((t) => hasWholeTerm(userTextLower, t));
+
+    const nailedParts: string[] = [];
+    if (matchedThesis.length > 0) nailedParts.push(`core mechanics (${matchedThesis.slice(0, 3).join(', ')})`);
+    if (matchedRules.length > 0) nailedParts.push(`execution rules (${matchedRules.slice(0, 3).join(', ')})`);
+    if (matchedInv.length > 0) nailedParts.push(`invalidation condition (${matchedInv.slice(0, 3).join(', ')})`);
+
+    const missedParts: string[] = [];
+    if (matchedThesis.length === 0) missedParts.push(`Core thesis: ${truncateText(pendingTeachBack.coreThesis, 180)}`);
+    if (pendingTeachBack.invalidation && matchedInv.length === 0) {
+      missedParts.push(`Invalidation rule: ${truncateText(pendingTeachBack.invalidation, 180)}`);
+    } else if (pendingTeachBack.rules[0] && matchedRules.length === 0) {
+      missedParts.push(`Key rule: ${truncateText(pendingTeachBack.rules[0], 180)}`);
+    }
+
+    const gradeLines: string[] = [
+      `Teach-the-Fox Review — ${pendingTeachBack.conceptTitle}`,
+      nailedParts.length > 0
+        ? `What You Nailed: You captured ${nailedParts.join(' and ')}.`
+        : 'What You Nailed: Good attempt framing the concept in your own words.',
+      missedParts.length > 0
+        ? `Key Condition You Missed: ${missedParts.join(' · ')}`
+        : 'Key Condition You Missed: None — solid coverage of both mechanics and invalidation!',
+    ];
+
+    savePendingTeachBack(null);
+    const tbNode = pendingTeachBack.nodeId
+      ? kg.nodes.find((n) => n.id === pendingTeachBack.nodeId)
+      : undefined;
+    const tbRelated = buildRelatedConceptPills(tbNode, kg.nodes, kg.edges);
+
+    let gradedText = sanitizeForBlindMode(gradeLines.join('\n\n'), pageContext.blindModeActive);
+    if (pageContext.locale === 'ur') gradedText = wrapUrduLtrTokens(gradedText);
+
+    return {
+      intent: 'teach_back',
+      text: gradedText,
+      citations: [
+        {
+          route: pendingTeachBack.conceptRoute,
+          title: pendingTeachBack.conceptTitle,
+          quote: truncateText(pendingTeachBack.coreThesis, 200),
+        },
+      ],
+      relatedConcepts: tbRelated,
+      ...(tbNode ? { matchedNodeId: tbNode.id } : {}),
+      masteryBand: mastery.routeBand,
+      teachBackActive: false,
+      tier: 'tier1_offline',
+      confidence: 1,
+    };
+  }
+
   const intent = detectMentorIntent(question, pageContext, viewportContext);
+  const effectiveQuery =
+    intent === 'teach_back'
+      ? question.replace(/^\/teach\s*/i, '').trim() || pageContext.pageTitle
+      : question;
+
   const { rawTokens, expandedTokens, expandedPhrases } = expandIctQuery(
     [
-      question,
-      DEICTIC_PATTERN.test(question) && viewportContext?.activeVisual
+      effectiveQuery,
+      DEICTIC_PATTERN.test(effectiveQuery) && viewportContext?.activeVisual
         ? `${viewportContext.activeVisual.title} ${viewportContext.activeVisual.stepLabel || ''}`
         : '',
-      DEICTIC_PATTERN.test(question) && viewportContext?.activeHeading
+      DEICTIC_PATTERN.test(effectiveQuery) && viewportContext?.activeHeading
         ? viewportContext.activeHeading
         : '',
     ].join(' '),
   );
 
-  const [index, kg] = await Promise.all([loadBrainIndex(), loadKnowledgeGraph()]);
-
   let rankedDocs: Array<{ doc: ShardDoc; score: number }> = [];
 
   if (index && index.shards.length > 0) {
-    const hasDeictic = DEICTIC_PATTERN.test(question);
+    const hasDeictic = DEICTIC_PATTERN.test(effectiveQuery);
     const normCurrent = normalizeMentorRoute(pageContext.route);
     const indexDocsTokens = index.shards.map((s) =>
       tokenizeWords(`${s.title} ${s.keywords.join(' ')} ${s.route}`),
@@ -469,10 +641,12 @@ export async function runOfflineBrain(params: {
     const scoredEntries = index.shards.map((entry, idx) => {
       const normEntry = normalizeMentorRoute(entry.route);
       const routeBoost = normEntry === normCurrent ? (hasDeictic ? 5 : 1.5) : 0;
-      const titleBoost = expandedPhrases.some((p) => p.length >= 3 && hasWholeTerm(entry.title, p)) ? 4 : 0;
-      return { entry, score: indexBm25[idx] + routeBoost + titleBoost };
+      const pin = !hasDeictic && intent !== 'explain_visual'
+        ? computeIndexExactPinScore(entry, effectiveQuery, expandedPhrases)
+        : 0;
+      return { entry, pin, score: indexBm25[idx] + routeBoost + pin * 4 };
     });
-    scoredEntries.sort((a, b) => b.score - a.score);
+    scoredEntries.sort((a, b) => (b.pin !== a.pin ? b.pin - a.pin : b.score - a.score));
 
     const candidateFiles = new Set<string>();
     const currentEntry = index.shards.find((s) => normalizeMentorRoute(s.route) === normCurrent);
@@ -492,15 +666,14 @@ export async function runOfflineBrain(params: {
       expandedTokens,
     );
 
-    rankedDocs = allDocs.map((doc, idx) => {
+    const scoredDocs = allDocs.map((doc, idx) => {
       const effectiveRouteBoost = hasDeictic || intent === 'explain_visual' ? doc.routeBoost : Math.min(doc.routeBoost, 1.5);
-      let score = bm25Scores[idx] + effectiveRouteBoost + computeProximityBoost(doc.tokens, rawTokens);
+      const pin = !hasDeictic && intent !== 'explain_visual'
+        ? computeDocExactPinScore(doc, effectiveQuery, expandedPhrases)
+        : 0;
+      let score = bm25Scores[idx] + effectiveRouteBoost + computeProximityBoost(doc.tokens, rawTokens) + pin * 4;
       if (!doc.isVisual && intent !== 'explain_visual' && !hasDeictic) {
         score += 1.5;
-      }
-      const titleAndHeading = `${doc.title} ${doc.heading || ''}`;
-      if (expandedPhrases.some((p) => p.length >= 3 && hasWholeTerm(titleAndHeading, p))) {
-        score += 4.0;
       }
       if (hasDeictic && viewportContext?.activeVisual) {
         if (doc.visualId && doc.visualId === viewportContext.activeVisual.visualId) {
@@ -518,10 +691,11 @@ export async function runOfflineBrain(params: {
         const overlap = hToks.filter((t) => doc.tokens.includes(t)).length;
         score += overlap * 1.2;
       }
-      return { doc, score };
+      return { doc, pin, score };
     });
 
-    rankedDocs.sort((a, b) => b.score - a.score);
+    scoredDocs.sort((a, b) => (b.pin !== a.pin ? b.pin - a.pin : b.score - a.score));
+    rankedDocs = scoredDocs.map(({ doc, score }) => ({ doc, score }));
   }
 
   const topDoc = rankedDocs[0]?.doc;
@@ -572,10 +746,48 @@ export async function runOfflineBrain(params: {
     });
   }
 
+  const confusionMisses = loadConfusionMisses();
+  let rescueDirect = isRescue || confusionMisses >= 2;
+  if (isRescue) {
+    saveConfusionMisses(0);
+  } else if (mastery.routeBand === 'advanced' && UNCERTAIN_REPLY_PATTERN.test(question)) {
+    const nextMisses = confusionMisses + 1;
+    saveConfusionMisses(nextMisses);
+    if (nextMisses >= 2) {
+      rescueDirect = true;
+      saveConfusionMisses(0);
+    }
+  }
+  const effectiveBand: MasteryBand = rescueDirect ? 'beginner' : mastery.routeBand;
+
   let quiz: OfflineQuizCard | undefined;
+  let teachBackActive = false;
   const lines: string[] = [];
 
-  if (intent === 'explain_visual' && viewportContext?.activeVisual) {
+  if (intent === 'teach_back') {
+    const conceptTitle = primaryNode?.shortTitle || topDoc?.heading || topDoc?.title || pageContext.pageTitle;
+    const conceptRoute = topDoc?.route || (primaryNode ? getNodeRoute(primaryNode) : pageContext.route);
+    const coreThesis = topDoc?.summary || primaryNode?.definition || pageContext.pageTitle;
+    const invalidation = primaryNode?.invalidation || topDoc?.invalidation || topDoc?.mistakes[0];
+    const rules = topDoc?.rules || [];
+
+    const state: PendingTeachBackState = {
+      conceptTitle,
+      conceptRoute,
+      ...(primaryNode ? { nodeId: primaryNode.id } : {}),
+      coreThesis,
+      ...(invalidation ? { invalidation } : {}),
+      rules,
+      expectedTerms: tokenizeWords(`${coreThesis} ${invalidation || ''} ${rules.join(' ')}`).slice(0, 12),
+    };
+    savePendingTeachBack(state);
+    teachBackActive = true;
+
+    lines.push(`Teach-the-Fox Mode — ${conceptTitle}`);
+    lines.push(
+      `Explain ${conceptTitle} to me in 1–2 sentences: how does it work, and what invalidates it?`,
+    );
+  } else if (intent === 'explain_visual' && viewportContext?.activeVisual) {
     const v = viewportContext.activeVisual;
     const visualSummary =
       v.wave2Explanation ||
@@ -676,23 +888,39 @@ export async function runOfflineBrain(params: {
         ? primaryNode?.invalidation || topDoc?.mistakes[0]
         : topDoc.invalidation || topDoc.mistakes[0] || primaryNode?.invalidation;
     if (core) {
-      lines.push(`Core Principle: ${truncateText(core, 240)}`);
-      if (trap) lines.push(`Why Traders Get Trapped: ${truncateText(trap, 220)}`);
-      if (relatedConcepts.length > 0) {
-        lines.push(`Connected Concepts: ${relatedConcepts.map((c) => c.label).join(' · ')}`);
+      if (effectiveBand === 'advanced') {
+        lines.push(`Trap Check (${primaryNode?.shortTitle || topDoc?.title || 'Concept'}): ${truncateText(trap || core, 220)}`);
+        lines.push('What structural condition invalidates this setup before entry? (Say "explain simply" for a direct breakdown.)');
+      } else if (effectiveBand === 'developing') {
+        lines.push(`Core Principle: ${truncateText(core, 220)}`);
+        lines.push(`Quick Check: Based on this rule, what invalidates ${primaryNode?.shortTitle || topDoc?.title || 'this setup'}?`);
+      } else {
+        lines.push(`Core Principle: ${truncateText(core, 240)}`);
+        if (trap) lines.push(`Why Traders Get Trapped: ${truncateText(trap, 220)}`);
+        if (relatedConcepts.length > 0) {
+          lines.push(`Connected Concepts: ${relatedConcepts.map((c) => c.label).join(' · ')}`);
+        }
       }
     }
   } else {
     // general
     const core = topDoc?.summary || primaryNode?.definition;
     if (core) {
-      lines.push(`Core Takeaway (${primaryNode?.shortTitle || topDoc?.title || 'LearnSMC'}): ${truncateText(core, 240)}`);
-      if (topDoc?.rules[0]) {
-        lines.push(`Key Rule: ${truncateText(topDoc.rules[0], 200)}`);
-      }
       const inv = primaryNode?.invalidation || topDoc?.invalidation || topDoc?.mistakes[0];
-      if (inv) {
-        lines.push(`Watch-Out / Invalidation: ${truncateText(inv, 180)}`);
+      if (effectiveBand === 'advanced') {
+        lines.push(`Trap Check (${primaryNode?.shortTitle || topDoc?.title || 'LearnSMC'}): ${truncateText(inv || core, 220)}`);
+        lines.push('Before acting on this, what invalidation edge must hold? (Say "explain simply" for a direct summary.)');
+      } else if (effectiveBand === 'developing') {
+        lines.push(`Core Takeaway (${primaryNode?.shortTitle || topDoc?.title || 'LearnSMC'}): ${truncateText(core, 220)}`);
+        lines.push(`Check Your Read: What would invalidate ${primaryNode?.shortTitle || topDoc?.title || 'this setup'}?`);
+      } else {
+        lines.push(`Core Takeaway (${primaryNode?.shortTitle || topDoc?.title || 'LearnSMC'}): ${truncateText(core, 240)}`);
+        if (topDoc?.rules[0]) {
+          lines.push(`Key Rule: ${truncateText(topDoc.rules[0], 200)}`);
+        }
+        if (inv) {
+          lines.push(`Watch-Out / Invalidation: ${truncateText(inv, 180)}`);
+        }
       }
     }
   }
@@ -725,6 +953,8 @@ export async function runOfflineBrain(params: {
     relatedConcepts,
     ...(quiz ? { quiz } : {}),
     ...(primaryNode ? { matchedNodeId: primaryNode.id } : {}),
+    masteryBand: effectiveBand,
+    ...(teachBackActive ? { teachBackActive: true } : {}),
     tier: 'tier1_offline',
     confidence,
   };

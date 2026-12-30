@@ -2,17 +2,21 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Anchor,
+  ArrowLeftRight,
   BookOpen,
   ChevronDown,
   ChevronUp,
   Crosshair,
   ExternalLink,
   Eye,
+  EyeOff,
   Lock,
   MessageSquare,
   Search,
   Send,
+  SkipForward,
   Sparkles,
+  Square,
   Trash2,
   X,
 } from 'lucide-react';
@@ -27,13 +31,26 @@ import {
 import {
   clearMentorSession,
   getMentorPageContext,
+  loadFoxSide,
   loadMentorSession,
+  loadPendingTeachBack,
+  saveFoxSide,
+  saveFoxSnoozed,
   saveMentorSession,
   subscribeMentorPageContext,
+  subscribeMentorPrefs,
+  type FoxSide,
   type MentorChatCitation,
   type MentorChatTurn,
   type MentorPageContext,
 } from '../../utils/mentor/mentorContext';
+import {
+  advanceActiveVisualStep,
+  clearVisualSpotlight,
+  hasActiveVisualStepControls,
+  spotlightVisualOnPage,
+} from '../../utils/mentor/visualSpotlight';
+import { readLearnerMastery, type OverdueRecallItem } from '../../utils/mentor/masteryReader';
 import { useViewportContext } from '../../utils/mentor/useViewportContext';
 import {
   runOfflineBrain,
@@ -41,9 +58,12 @@ import {
 } from '../../utils/mentor/offlineBrainEngine';
 import {
   isChromeBuiltInAiAvailable,
+  isOnDeviceUrduTranslatorAvailable,
   MENTOR_ENGINE_BADGES,
   prependActiveScreenChunks,
-  tryChromeBuiltInAiReply,
+  prewarmChromeBuiltInAi,
+  tryChromeBuiltInAiStream,
+  tryOnDeviceUrduTranslate,
   type MentorEngineTier,
 } from '../../utils/mentor/chromeBuiltInAi';
 
@@ -111,6 +131,14 @@ const UR_COPY: Record<string, string> = {
   'Live Flash': 'لائیو فلیش',
   'Seeing': 'زیرِ مشاہدہ',
   'Reading': 'مطالعہ',
+  'Teach Fox': 'فاکس کو سکھائیں',
+  'Due for recall': 'دہرائی کا وقت',
+  'Quick Check': 'فوری جانچ',
+  'Ask or type /teach, /quiz, /visual…': 'سوال پوچھیں یا /teach، /quiz لکھیں…',
+  'Stop': 'روکیں',
+  'Next Step': 'اگلا مرحلہ',
+  'Flip': 'سمت بدلیں',
+  'Hide': 'چھپائیں',
 };
 
 function formatLocalizedHref(route: string, locale: 'en' | 'ur'): string {
@@ -174,10 +202,15 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
   const [turns, setTurns] = useState<MentorChatTurn[]>(() => loadMentorSession());
   const [chatInput, setChatInput] = useState<string>('');
   const [chatLoading, setChatLoading] = useState<boolean>(false);
+  const [streamingText, setStreamingText] = useState<string>('');
   const [activeTier, setActiveTier] = useState<MentorEngineTier>('static_brain');
   const [revealedQuizIds, setRevealedQuizIds] = useState<Record<string, boolean>>({});
+  const [overdueRecall, setOverdueRecall] = useState<OverdueRecallItem | null>(null);
+  const [translatedVisuals, setTranslatedVisuals] = useState<Record<string, string>>({});
+  const [foxSide, setFoxSide] = useState<FoxSide>(() => loadFoxSide());
 
   const chatEndRef = useRef<HTMLDivElement | null>(null);
+  const streamAbortRef = useRef<AbortController | null>(null);
   const viewportCtx = useViewportContext(true, ctx.examLocked);
 
   const label = useCallback(
@@ -198,8 +231,49 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
   }, []);
 
   useEffect(() => {
+    setFoxSide(loadFoxSide());
+    return subscribeMentorPrefs(() => {
+      setFoxSide(loadFoxSide());
+    });
+  }, []);
+
+  useEffect(() => {
+    if (ctx.examLocked) {
+      setOverdueRecall(null);
+      return;
+    }
+    let active = true;
+    import('../../data/knowledgeGraphData')
+      .then((m) => {
+        if (!active) return;
+        const snap = readLearnerMastery({
+          route: ctx.route,
+          nodes: m.KNOWLEDGE_NODES,
+          examLocked: ctx.examLocked,
+        });
+        setOverdueRecall(snap.overdueRecall);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [ctx.route, ctx.examLocked]);
+
+  useEffect(() => {
     onThinkingChange?.(chatLoading);
   }, [chatLoading, onThinkingChange]);
+
+  const handleClose = useCallback(() => {
+    clearVisualSpotlight();
+    onClose();
+  }, [onClose]);
+
+  useEffect(() => {
+    return () => {
+      clearVisualSpotlight();
+      streamAbortRef.current?.abort();
+    };
+  }, []);
 
   useEffect(() => {
     if (ctx.examLocked || effectiveLocale !== 'en') return;
@@ -208,6 +282,7 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
       .then((ok) => {
         if (active && ok) {
           setActiveTier((prev) => (prev === 'live' ? prev : 'on_device'));
+          void prewarmChromeBuiltInAi();
         }
       })
       .catch(() => {});
@@ -215,6 +290,27 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
       active = false;
     };
   }, [ctx.examLocked, effectiveLocale]);
+
+  useEffect(() => {
+    if (effectiveLocale !== 'ur' || !expandedVisualId) return;
+    const vis = visuals.find((v) => v.elementId === expandedVisualId);
+    const rawSummary = vis?.wave2Explanation?.summary;
+    if (!vis || !rawSummary || translatedVisuals[vis.elementId]) return;
+    if (!hasLatinLetters(rawSummary) || hasUrduLetters(rawSummary)) return;
+
+    let active = true;
+    isOnDeviceUrduTranslatorAvailable()
+      .then((ok) => (ok ? tryOnDeviceUrduTranslate(rawSummary) : null))
+      .then((translated) => {
+        if (active && translated) {
+          setTranslatedVisuals((prev) => ({ ...prev, [vis.elementId]: translated }));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [effectiveLocale, expandedVisualId, visuals, translatedVisuals]);
 
   useEffect(() => {
     if (initialTab) setActiveTab(initialTab);
@@ -251,7 +347,7 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose();
+        handleClose();
         return;
       }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -266,12 +362,12 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
           return;
         }
         e.preventDefault();
-        onClose();
+        handleClose();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose]);
+  }, [handleClose]);
 
   useEffect(() => {
     if (activeTab === 'chat') {
@@ -279,17 +375,8 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
     }
   }, [turns, activeTab, chatLoading]);
 
-  const handleHighlightOnPage = (selector: string) => {
-    if (typeof document === 'undefined') return;
-    const target = document.querySelector(selector);
-    if (!target) return;
-    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    target.classList.remove('mentor-figure-highlight');
-    void (target as HTMLElement).offsetWidth;
-    target.classList.add('mentor-figure-highlight');
-    window.setTimeout(() => {
-      target.classList.remove('mentor-figure-highlight');
-    }, 2400);
+  const handleHighlightOnPage = (selector: string, visualId?: string) => {
+    spotlightVisualOnPage({ selector, visualId, examLocked: ctx.examLocked });
   };
 
   const handleLookupSubmit = async (e: React.FormEvent) => {
@@ -334,6 +421,9 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
       question = rest ? `Quiz me on ${rest}` : `Quiz me on ${ctx.pageTitle}`;
     }
 
+    const isTeachBackFlow =
+      trimmed.startsWith('/teach') || Boolean(loadPendingTeachBack());
+
     const userTurn: MentorChatTurn = {
       id: `u-${Date.now()}`,
       role: 'user',
@@ -344,7 +434,10 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
     setTurns(nextWithUser);
     saveMentorSession(nextWithUser);
     setChatInput('');
+    setStreamingText('');
     setChatLoading(true);
+    const streamAbort = new AbortController();
+    streamAbortRef.current = streamAbort;
 
     try {
       const [offlineReply, rawSnippets] = await Promise.all([
@@ -379,62 +472,133 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
         5800,
       );
 
-      // Tier 3: Live Flash (/api/mentor)
-      const controller = new AbortController();
-      const timer = window.setTimeout(() => controller.abort(), 12000);
-      try {
-        const res = await fetch('/api/mentor', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: controller.signal,
-          body: JSON.stringify({
-            question,
-            context: effectiveCtx,
-            snippets: workerSnippets,
-            history: nextWithUser.slice(-6).map((t) => ({ role: t.role, text: t.text })),
-          }),
-        });
-        window.clearTimeout(timer);
+      // Tier 3: Live Flash (/api/mentor) — skip when in deterministic local Teach-the-Fox flow
+      if (!isTeachBackFlow) {
+        const controller = new AbortController();
+        const onUserStop = () => controller.abort();
+        streamAbort.signal.addEventListener('abort', onUserStop, { once: true });
+        const timer = window.setTimeout(() => controller.abort(), 12000);
+        try {
+          const res = await fetch('/api/mentor', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              question,
+              stream: true,
+              masteryBand: offlineReply.masteryBand || 'beginner',
+              context: effectiveCtx,
+              snippets: workerSnippets,
+              history: nextWithUser.slice(-6).map((t) => ({ role: t.role, text: t.text })),
+            }),
+          });
+          window.clearTimeout(timer);
 
-        if (res.ok) {
-          const data = (await res.json()) as {
-            answer?: string;
-            fallback?: boolean;
-            citations?: MentorChatCitation[];
-          };
-          if (!data.fallback && typeof data.answer === 'string' && data.answer.trim()) {
-            assistantText = data.answer.trim();
-            mode = 'live';
-            tier = 'live';
-            if (Array.isArray(data.citations) && data.citations.length > 0) {
-              citations = data.citations;
+          if (res.ok) {
+            const contentType = res.headers.get('content-type') || '';
+            if (contentType.includes('text/event-stream') && res.body) {
+              const reader = res.body.getReader();
+              const decoder = new TextDecoder('utf-8');
+              let buffer = '';
+              let streamed = '';
+              try {
+                while (true) {
+                  const { done, value } = await reader.read();
+                  if (done) break;
+                  buffer += decoder.decode(value, { stream: true });
+                  const lines = buffer.split(/\r?\n/);
+                  buffer = lines.pop() || '';
+                  for (const line of lines) {
+                    if (!line.startsWith('data:')) continue;
+                    const rawData = line.slice(5).trim();
+                    if (!rawData || rawData === '[DONE]') continue;
+                    try {
+                      const chunk = JSON.parse(rawData) as {
+                        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+                      };
+                      const delta =
+                        chunk.candidates?.[0]?.content?.parts
+                          ?.map((p) => p.text || '')
+                          .join('') || '';
+                      if (delta) {
+                        streamed += delta;
+                        setActiveTier('live');
+                        setStreamingText(streamed);
+                      }
+                    } catch {
+                      // Ignore malformed partial SSE frame
+                    }
+                  }
+                }
+              } finally {
+                reader.releaseLock();
+              }
+              if (streamed.trim()) {
+                assistantText = streamed.trim();
+                mode = 'live';
+                tier = 'live';
+              }
+            } else {
+              const data = (await res.json()) as {
+                answer?: string;
+                fallback?: boolean;
+                citations?: MentorChatCitation[];
+              };
+              if (!data.fallback && typeof data.answer === 'string' && data.answer.trim()) {
+                assistantText = data.answer.trim();
+                mode = 'live';
+                tier = 'live';
+                if (Array.isArray(data.citations) && data.citations.length > 0) {
+                  citations = data.citations;
+                }
+              }
             }
           }
+        } catch {
+          window.clearTimeout(timer);
+        } finally {
+          streamAbort.signal.removeEventListener('abort', onUserStop);
         }
-      } catch {
-        window.clearTimeout(timer);
       }
 
-      // Tier 2: Chrome Built-in Gemini Nano (when EN + unlocked + available)
-      if (!assistantText && !ctx.examLocked && effectiveLocale === 'en') {
-        const nano = await tryChromeBuiltInAiReply({
-          question,
-          pageContext: effectiveCtx,
-          viewportContext: viewportCtx,
-          snippets: baseSnippets,
-          relatedConcepts,
-        });
+      // Tier 2: Chrome Built-in Gemini Nano (when EN + unlocked + available, with live token streaming)
+      if (!assistantText && !isTeachBackFlow && !ctx.examLocked && effectiveLocale === 'en') {
+        const nano = await tryChromeBuiltInAiStream(
+          {
+            question,
+            pageContext: effectiveCtx,
+            viewportContext: viewportCtx,
+            snippets: baseSnippets,
+            relatedConcepts,
+            intent: offlineReply.intent,
+            signal: streamAbort.signal,
+          },
+          (accumulated) => {
+            setActiveTier('on_device');
+            setStreamingText(accumulated);
+          },
+        );
         if (nano?.answer) {
           assistantText = nano.answer;
           tier = 'on_device';
         }
       }
 
-      // Tier 1: Static Brain · 222 Shards
+      // Tier 1: Static Brain · 222 Shards (with optional on-device en->ur Translator on /ur/)
       if (!assistantText) {
         assistantText = offlineReply.text;
         tier = 'static_brain';
         mode = 'static';
+        if (
+          effectiveLocale === 'ur' &&
+          hasLatinLetters(assistantText) &&
+          !hasUrduLetters(assistantText)
+        ) {
+          const urTranslated = await tryOnDeviceUrduTranslate(assistantText);
+          if (urTranslated) {
+            assistantText = urTranslated;
+          }
+        }
       }
 
       setActiveTier(tier);
@@ -455,6 +619,8 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
       setTurns(finalTurns);
       saveMentorSession(finalTurns);
     } finally {
+      streamAbortRef.current = null;
+      setStreamingText('');
       setChatLoading(false);
     }
   };
@@ -515,6 +681,12 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
         }
       : null;
 
+  const hasStepControls = Boolean(
+    !ctx.examLocked &&
+      viewportCtx.activeVisual &&
+      hasActiveVisualStepControls(viewportCtx.activeVisual.visualId),
+  );
+
   return createPortal(
     <div
       className="mentor-drawer-root"
@@ -522,9 +694,9 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
       data-lenis-prevent="true"
     >
       <div
-        className="mentor-backdrop"
+        className={`mentor-backdrop${foxSide === 'start' ? ' is-side-start' : ''}`}
         onClick={(e) => {
-          if (e.target === e.currentTarget) onClose();
+          if (e.target === e.currentTarget) handleClose();
         }}
       >
         <aside
@@ -552,6 +724,27 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                   <p className="mentor-subtitle">{ctx.pageTitle}</p>
                 </div>
                 <div className="mentor-header-actions">
+                  <button
+                    type="button"
+                    className="mentor-header-icon-btn"
+                    onClick={() => saveFoxSide(foxSide === 'end' ? 'start' : 'end')}
+                    title={label('Flip')}
+                    aria-label={label('Flip')}
+                  >
+                    <ArrowLeftRight size={13} />
+                  </button>
+                  <button
+                    type="button"
+                    className="mentor-park-btn"
+                    onClick={() => {
+                      saveFoxSnoozed(true);
+                      handleClose();
+                    }}
+                    title="Hide Cyber-Fox for this visit"
+                  >
+                    <EyeOff size={12} />
+                    <span>{label('Hide')}</span>
+                  </button>
                   {onTogglePark && (
                     <button
                       type="button"
@@ -567,7 +760,7 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                   <button
                     type="button"
                     className="mentor-close-btn"
-                    onClick={onClose}
+                    onClick={handleClose}
                     aria-label={label('Close')}
                   >
                     <X size={17} />
@@ -596,14 +789,37 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                     )}
                   </strong>
                 </span>
-                <button
-                  type="button"
-                  className="mentor-seeing-btn"
-                  onClick={() => handleQuickAction(seeingLabel.prompt)}
-                  disabled={chatLoading}
-                >
-                  {label('Explain')}
-                </button>
+                <div className="mentor-seeing-actions">
+                  {hasStepControls && viewportCtx.activeVisual && (
+                    <button
+                      type="button"
+                      className="mentor-seeing-btn"
+                      onClick={() =>
+                        advanceActiveVisualStep(viewportCtx.activeVisual?.visualId)
+                      }
+                      disabled={chatLoading}
+                    >
+                      <SkipForward size={11} />
+                      <span>{label('Next Step')}</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="mentor-seeing-btn"
+                    onClick={() => {
+                      if (viewportCtx.activeVisual) {
+                        spotlightVisualOnPage({
+                          visualId: viewportCtx.activeVisual.visualId,
+                          examLocked: ctx.examLocked,
+                        });
+                      }
+                      handleQuickAction(seeingLabel.prompt);
+                    }}
+                    disabled={chatLoading}
+                  >
+                    {label('Explain')}
+                  </button>
+                </div>
               </div>
             )}
 
@@ -655,16 +871,27 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                       const isExpanded = expandedVisualId === vis.elementId;
                       const exp = vis.wave2Explanation;
                       const { title: visTitle, subtitle: visSubtitle } = splitVisualCaption(vis.caption);
-                      const summaryText = exp?.summary || (visSubtitle ? `${visTitle} — ${visSubtitle}` : visTitle);
+                      const rawSummaryText = exp?.summary || (visSubtitle ? `${visTitle} — ${visSubtitle}` : visTitle);
+                      const translatedSummary =
+                        effectiveLocale === 'ur' ? translatedVisuals[vis.elementId] : undefined;
+                      const summaryText = translatedSummary || rawSummaryText;
                       return (
                         <div key={vis.elementId} className="mentor-card">
                           <button
                             type="button"
                             className="mentor-vis-trigger"
                             aria-expanded={isExpanded}
-                            onClick={() =>
-                              setExpandedVisualId(isExpanded ? null : vis.elementId)
-                            }
+                            onClick={() => {
+                              const nextExpanded = isExpanded ? null : vis.elementId;
+                              setExpandedVisualId(nextExpanded);
+                              if (nextExpanded) {
+                                spotlightVisualOnPage({
+                                  selector: vis.selector,
+                                  visualId: vis.elementId,
+                                  examLocked: ctx.examLocked,
+                                });
+                              }
+                            }}
                           >
                             <div>
                               <div
@@ -696,7 +923,7 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                                   style={{ margin: 0 }}
                                   dir={isLatinFallbackText(summaryText) ? 'ltr' : undefined}
                                 >
-                                  {summaryText}
+                                  {renderBdiText(summaryText)}
                                 </p>
                               </div>
 
@@ -729,7 +956,9 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                               <button
                                 type="button"
                                 className="mentor-secondary-btn"
-                                onClick={() => handleHighlightOnPage(vis.selector)}
+                                onClick={() =>
+                                  handleHighlightOnPage(vis.selector, vis.elementId)
+                                }
                               >
                                 <Crosshair size={14} />
                                 <span>{label('Highlight on page')}</span>
@@ -837,9 +1066,25 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                   )}
 
                   {!ctx.examLocked && (turns.length === 0 ? (
-                    <p className="mentor-empty">
-                      {label('Ask a question grounded in LearnSMC chapters, diagrams, and rulebooks.')}
-                    </p>
+                    <div className="mentor-empty">
+                      <p style={{ margin: 0 }}>
+                        {label('Ask a question grounded in LearnSMC chapters, diagrams, and rulebooks.')}
+                      </p>
+                      {overdueRecall && (
+                        <button
+                          type="button"
+                          className="mentor-recall-chip"
+                          onClick={() => handleQuickAction(`Quiz me on ${overdueRecall.title}`)}
+                          disabled={chatLoading}
+                        >
+                          <span>{label('Due for recall')}:</span>{' '}
+                          <strong>{overdueRecall.shortTitle}</strong>
+                          {typeof overdueRecall.daysSince === 'number' && (
+                            <span> ({overdueRecall.daysSince}d)</span>
+                          )}
+                        </button>
+                      )}
+                    </div>
                   ) : (
                     turns.map((turn) => {
                       const isTrapCard =
@@ -939,7 +1184,13 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
 
                   {chatLoading && (
                     <div className="mentor-msg is-assistant">
-                      <p className="mentor-msg-text">{label('Thinking…')}</p>
+                      <div className="mentor-msg-text">
+                        {(streamingText || label('Thinking…')).split('\n\n').map((para, pIdx) => (
+                          <p key={pIdx} className="mentor-msg-para">
+                            {renderBdiText(para)}
+                          </p>
+                        ))}
+                      </div>
                     </div>
                   )}
                   <div ref={chatEndRef} />
@@ -954,13 +1205,17 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                     type="button"
                     className={`mentor-arcade-chip${viewportCtx.activeVisual ? ' is-active' : ''}`}
                     disabled={ctx.examLocked || chatLoading}
-                    onClick={() =>
+                    onClick={() => {
+                      spotlightVisualOnPage({
+                        visualId: viewportCtx.activeVisual?.visualId,
+                        examLocked: ctx.examLocked,
+                      });
                       handleQuickAction(
                         viewportCtx.activeVisual
                           ? `Explain this diagram: ${viewportCtx.activeVisual.title}`
                           : `Explain the visual or concept in ${ctx.pageTitle}`,
-                      )
-                    }
+                      );
+                    }}
                   >
                     {label('Explain Visual')}
                   </button>
@@ -986,6 +1241,14 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                     type="button"
                     className="mentor-arcade-chip"
                     disabled={ctx.examLocked || chatLoading}
+                    onClick={() => handleQuickAction('/teach')}
+                  >
+                    {label('Teach Fox')}
+                  </button>
+                  <button
+                    type="button"
+                    className="mentor-arcade-chip"
+                    disabled={ctx.examLocked || chatLoading}
                     onClick={() => setLocaleOverride(effectiveLocale === 'ur' ? 'en' : 'ur')}
                   >
                     {effectiveLocale === 'ur' ? 'English (EN)' : 'Urdu (UR)'}
@@ -1000,16 +1263,28 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                       value={chatInput}
                       onChange={(e) => setChatInput(e.target.value)}
                       disabled={ctx.examLocked || chatLoading}
-                      placeholder={label('Ask about this chapter, rule, or diagram…')}
+                      placeholder={label('Ask or type /teach, /quiz, /visual…')}
                     />
-                    <button
-                      type="submit"
-                      className="mentor-primary-btn"
-                      disabled={ctx.examLocked || chatLoading || !chatInput.trim()}
-                    >
-                      <Send size={14} />
-                      <span>{label('Send')}</span>
-                    </button>
+                    {chatLoading ? (
+                      <button
+                        type="button"
+                        className="mentor-secondary-btn mentor-stop-btn"
+                        aria-label={label('Stop')}
+                        onClick={() => streamAbortRef.current?.abort()}
+                      >
+                        <Square size={12} />
+                        <span>{label('Stop')}</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="submit"
+                        className="mentor-primary-btn"
+                        disabled={ctx.examLocked || !chatInput.trim()}
+                      >
+                        <Send size={14} />
+                        <span>{label('Send')}</span>
+                      </button>
+                    )}
                     {!ctx.examLocked && turns.length > 0 && (
                       <button
                         type="button"

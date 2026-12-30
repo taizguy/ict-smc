@@ -248,10 +248,29 @@ function isValidTurn(value: unknown): value is MentorChatTurn {
   );
 }
 
+export type FoxSide = 'end' | 'start';
+
+export interface PendingTeachBackState {
+  conceptTitle: string;
+  conceptRoute: string;
+  nodeId?: string;
+  coreThesis: string;
+  invalidation?: string;
+  rules: string[];
+  expectedTerms: string[];
+}
+
 interface MentorSessionEnvelope {
   turns: MentorChatTurn[];
   foxParked?: boolean;
+  foxSide?: FoxSide;
+  foxSnoozed?: boolean;
+  tappedRoutes?: string[];
+  confusionMisses?: number;
+  pendingTeachBack?: PendingTeachBackState | null;
 }
+
+const MENTOR_PREFS_EVENT = 'learnsmc:mentor-prefs';
 
 function readRawSessionEnvelope(): MentorSessionEnvelope {
   if (typeof window === 'undefined') return { turns: [] };
@@ -270,6 +289,15 @@ function readRawSessionEnvelope(): MentorSessionEnvelope {
       return {
         turns,
         ...(typeof env.foxParked === 'boolean' ? { foxParked: env.foxParked } : {}),
+        ...(env.foxSide === 'start' || env.foxSide === 'end' ? { foxSide: env.foxSide } : {}),
+        ...(typeof env.foxSnoozed === 'boolean' ? { foxSnoozed: env.foxSnoozed } : {}),
+        ...(Array.isArray(env.tappedRoutes)
+          ? { tappedRoutes: env.tappedRoutes.filter((r): r is string => typeof r === 'string').slice(-30) }
+          : {}),
+        ...(typeof env.confusionMisses === 'number' ? { confusionMisses: env.confusionMisses } : {}),
+        ...(env.pendingTeachBack && typeof env.pendingTeachBack === 'object'
+          ? { pendingTeachBack: env.pendingTeachBack }
+          : {}),
       };
     }
     return { turns: [] };
@@ -284,6 +312,15 @@ function writeRawSessionEnvelope(env: MentorSessionEnvelope): void {
     const capped: MentorSessionEnvelope = {
       turns: env.turns.slice(-MAX_MENTOR_TURNS),
       ...(typeof env.foxParked === 'boolean' ? { foxParked: env.foxParked } : {}),
+      ...(env.foxSide === 'start' || env.foxSide === 'end' ? { foxSide: env.foxSide } : {}),
+      ...(typeof env.foxSnoozed === 'boolean' ? { foxSnoozed: env.foxSnoozed } : {}),
+      ...(Array.isArray(env.tappedRoutes) && env.tappedRoutes.length > 0
+        ? { tappedRoutes: env.tappedRoutes.slice(-30) }
+        : {}),
+      ...(typeof env.confusionMisses === 'number' && env.confusionMisses > 0
+        ? { confusionMisses: env.confusionMisses }
+        : {}),
+      ...(env.pendingTeachBack ? { pendingTeachBack: env.pendingTeachBack } : {}),
     };
     window.sessionStorage.setItem(MENTOR_SESSION_KEY, JSON.stringify(capped));
   } catch {
@@ -300,17 +337,23 @@ export function loadMentorSession(): MentorChatTurn[] {
 export function saveMentorSession(turns: MentorChatTurn[]): void {
   const existing = readRawSessionEnvelope();
   writeRawSessionEnvelope({
+    ...existing,
     turns: turns.slice(-MAX_MENTOR_TURNS),
-    ...(typeof existing.foxParked === 'boolean' ? { foxParked: existing.foxParked } : {}),
   });
 }
 
-/** Clear Mentor chat history from sessionStorage (preserving foxParked preference). */
+/** Clear Mentor chat history from sessionStorage (preserving fox UI preferences). */
 export function clearMentorSession(): void {
   if (typeof window === 'undefined') return;
   const existing = readRawSessionEnvelope();
-  if (existing.foxParked) {
-    writeRawSessionEnvelope({ turns: [], foxParked: true });
+  if (existing.foxParked || existing.foxSide || existing.foxSnoozed || existing.tappedRoutes?.length) {
+    writeRawSessionEnvelope({
+      turns: [],
+      ...(typeof existing.foxParked === 'boolean' ? { foxParked: existing.foxParked } : {}),
+      ...(existing.foxSide ? { foxSide: existing.foxSide } : {}),
+      ...(typeof existing.foxSnoozed === 'boolean' ? { foxSnoozed: existing.foxSnoozed } : {}),
+      ...(existing.tappedRoutes ? { tappedRoutes: existing.tappedRoutes } : {}),
+    });
     return;
   }
   try {
@@ -329,7 +372,96 @@ export function loadFoxParked(): boolean {
 export function saveFoxParked(parked: boolean): void {
   const existing = readRawSessionEnvelope();
   writeRawSessionEnvelope({
-    turns: existing.turns,
+    ...existing,
     foxParked: parked,
   });
+}
+
+/** Read consecutive confusion misses count from sessionStorage. */
+export function loadConfusionMisses(): number {
+  return readRawSessionEnvelope().confusionMisses || 0;
+}
+
+/** Save consecutive confusion misses count inside sessionStorage. */
+export function saveConfusionMisses(count: number): void {
+  const existing = readRawSessionEnvelope();
+  writeRawSessionEnvelope({
+    ...existing,
+    confusionMisses: Math.max(0, Math.floor(count)),
+  });
+}
+
+/** Read active Feynman Teach-the-Fox state from sessionStorage. */
+export function loadPendingTeachBack(): PendingTeachBackState | null {
+  return readRawSessionEnvelope().pendingTeachBack || null;
+}
+
+/** Save or clear active Feynman Teach-the-Fox state inside sessionStorage. */
+export function savePendingTeachBack(state: PendingTeachBackState | null): void {
+  const existing = readRawSessionEnvelope();
+  writeRawSessionEnvelope({
+    ...existing,
+    pendingTeachBack: state,
+  });
+}
+
+function notifyMentorPrefs(): void {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(MENTOR_PREFS_EVENT));
+  }
+}
+
+/** Read Cyber-Fox corner preference ('end' default or 'start') from sessionStorage. */
+export function loadFoxSide(): FoxSide {
+  return readRawSessionEnvelope().foxSide === 'start' ? 'start' : 'end';
+}
+
+/** Persist Cyber-Fox corner preference inside sessionStorage. */
+export function saveFoxSide(side: FoxSide): void {
+  const existing = readRawSessionEnvelope();
+  writeRawSessionEnvelope({
+    ...existing,
+    foxSide: side,
+  });
+  notifyMentorPrefs();
+}
+
+/** Read whether the Cyber-Fox companion is snoozed for this visit. */
+export function loadFoxSnoozed(): boolean {
+  return Boolean(readRawSessionEnvelope().foxSnoozed);
+}
+
+/** Persist Cyber-Fox snooze state inside sessionStorage. */
+export function saveFoxSnoozed(snoozed: boolean): void {
+  const existing = readRawSessionEnvelope();
+  writeRawSessionEnvelope({
+    ...existing,
+    foxSnoozed: snoozed,
+  });
+  notifyMentorPrefs();
+}
+
+/** Return true if a shoulder-tap prompt has already fired on this normalized route in this session. */
+export function hasShoulderTappedRoute(route: string): boolean {
+  const norm = normalizeMentorRoute(route);
+  return Boolean(readRawSessionEnvelope().tappedRoutes?.includes(norm));
+}
+
+/** Record that a shoulder-tap prompt has fired on this normalized route in this session. */
+export function markShoulderTappedRoute(route: string): void {
+  const norm = normalizeMentorRoute(route);
+  const existing = readRawSessionEnvelope();
+  const prev = existing.tappedRoutes || [];
+  if (prev.includes(norm)) return;
+  writeRawSessionEnvelope({
+    ...existing,
+    tappedRoutes: [...prev, norm].slice(-30),
+  });
+}
+
+/** Subscribe to session-only Cyber-Fox UI preference updates (foxSide / foxSnoozed). */
+export function subscribeMentorPrefs(onChange: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+  window.addEventListener(MENTOR_PREFS_EVENT, onChange);
+  return () => window.removeEventListener(MENTOR_PREFS_EVENT, onChange);
 }

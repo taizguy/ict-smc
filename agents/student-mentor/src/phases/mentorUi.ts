@@ -19,6 +19,9 @@ export interface MentorUiPhaseResult {
   explainVisualNoCeHijack: boolean;
   enChipsNoUrduOrTofu: boolean;
   spaExamLockReactive: boolean;
+  teachBackOk: boolean;
+  spotlightTriggered: boolean;
+  flipAndSnoozeOk: boolean;
   darkModeBg: string | null;
   urduRtlDir: string | null;
   examLockedBeforeSubmit: boolean;
@@ -283,6 +286,10 @@ export async function runMentorUiPhase(params: {
   const explainText = await page.locator('.mentor-msg.is-assistant .mentor-msg-text').last().textContent().catch(() => '');
   const explainVisualOk = Boolean(explainText && explainText.trim().length > 20);
   const explainVisualNoCeHijack = Boolean(explainText && !/50%\s*CE/i.test(explainText));
+  const spotlightTriggered = await page
+    .waitForSelector('[data-mentor-spotlight="active"]', { state: 'attached', timeout: 3000 })
+    .then(() => true)
+    .catch(() => false);
   if (!explainVisualOk) {
     await fail(ch1Route, 'Explain Visual action did not produce a grounded diagram reply.', 'mentor-explain-visual-failed');
   }
@@ -291,6 +298,70 @@ export async function runMentorUiPhase(params: {
       ch1Route,
       `Explain Visual on Chapter 1 was hijacked by 50% CE: "${(explainText || '').slice(0, 140)}".`,
       'mentor-explain-visual-ce-hijack',
+    );
+  }
+  if (!spotlightTriggered) {
+    await fail(ch1Route, 'Clicking Explain Visual did not apply [data-mentor-spotlight="active"].', 'mentor-spotlight-missing');
+  }
+
+  // Teach-the-Fox (/teach) Feynman round
+  const teachPrevCount = await page.locator('.mentor-msg.is-assistant').count();
+  await page.locator('.mentor-arcade-chip', { hasText: /Teach Fox/i }).first().click();
+  await page
+    .waitForFunction(
+      (prevCount) => {
+        const nodes = document.querySelectorAll('.mentor-msg.is-assistant .mentor-msg-text');
+        if (nodes.length <= prevCount) return false;
+        const text = nodes[nodes.length - 1]?.textContent?.trim() || '';
+        return /Teach-the-Fox/i.test(text);
+      },
+      teachPrevCount,
+      { timeout: 10000 },
+    )
+    .catch(() => undefined);
+  const teachGradePrevCount = await page.locator('.mentor-msg.is-assistant').count();
+  await page
+    .locator('.mentor-composer input.mentor-input')
+    .fill('Aggressive market orders consume resting limit liquidity and move price; assuming patterns move price without order flow invalidates it.');
+  await page.locator('.mentor-composer button[type="submit"].mentor-primary-btn').click();
+  await page
+    .waitForFunction(
+      (prevCount) => {
+        const nodes = document.querySelectorAll('.mentor-msg.is-assistant .mentor-msg-text');
+        if (nodes.length <= prevCount) return false;
+        const text = nodes[nodes.length - 1]?.textContent?.trim() || '';
+        return /What You Nailed|Teach-the-Fox Review/i.test(text);
+      },
+      teachGradePrevCount,
+      { timeout: 10000 },
+    )
+    .catch(() => undefined);
+  const teachGradeText = await page.locator('.mentor-msg.is-assistant .mentor-msg-text').last().textContent().catch(() => '');
+  const teachBackOk = Boolean(teachGradeText && /What You Nailed/i.test(teachGradeText) && /Key Condition You Missed/i.test(teachGradeText));
+  if (!teachBackOk) {
+    await fail(ch1Route, `Teach-the-Fox grading failed: "${(teachGradeText || '').slice(0, 140)}".`, 'mentor-teach-back-failed');
+  }
+
+  // Flip Corner & Hide/Snooze re-summon check
+  let flipAndSnoozeOk = false;
+  await page.locator('.mentor-header-actions button[aria-label="Flip"]').click();
+  const flippedToStart = await page.locator('.mentor-backdrop.is-side-start').isVisible().catch(() => false);
+  await page.locator('.mentor-header-actions button[aria-label="Flip"]').click();
+  await page.locator('.mentor-header-actions button', { hasText: /Hide/i }).click();
+  await page.waitForSelector('.mentor-drawer', { state: 'hidden', timeout: 5000 }).catch(() => undefined);
+  const snoozeDot = page.locator('.mentor-fox-snooze-dot');
+  const snoozeDotVisible = await snoozeDot.isVisible().catch(() => false);
+  if (snoozeDotVisible) {
+    await snoozeDot.click();
+    await page.waitForSelector('.mentor-drawer', { state: 'visible', timeout: 8000 }).catch(() => undefined);
+  }
+  const reopenedFromSnooze = await page.locator('.mentor-drawer').isVisible().catch(() => false);
+  flipAndSnoozeOk = flippedToStart && snoozeDotVisible && reopenedFromSnooze;
+  if (!flipAndSnoozeOk) {
+    await fail(
+      ch1Route,
+      `Flip/Snooze check failed (flipped=${flippedToStart}, snoozeDot=${snoozeDotVisible}, reopened=${reopenedFromSnooze}).`,
+      'mentor-flip-snooze-failed',
     );
   }
 
@@ -316,6 +387,12 @@ export async function runMentorUiPhase(params: {
 
   await page.locator('.mentor-close-btn').click();
   await page.waitForSelector('.mentor-drawer', { state: 'hidden', timeout: 5000 }).catch(() => undefined);
+  const spotlightClearedOnClose = await page.evaluate(
+    () => !document.querySelector('[data-mentor-spotlight="active"]'),
+  );
+  if (!spotlightClearedOnClose) {
+    await fail(ch1Route, 'Visual spotlight [data-mentor-spotlight="active"] did not clear when drawer closed.', 'mentor-spotlight-not-cleared');
+  }
 
   // 2. Urdu RTL check + overflow/tofu check
   session.setCurrentRoute(urCh1Route);
@@ -494,6 +571,9 @@ export async function runMentorUiPhase(params: {
     explainVisualNoCeHijack,
     enChipsNoUrduOrTofu,
     spaExamLockReactive,
+    teachBackOk,
+    spotlightTriggered,
+    flipAndSnoozeOk,
     darkModeBg,
     urduRtlDir,
     examLockedBeforeSubmit,

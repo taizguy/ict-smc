@@ -70,6 +70,10 @@ html[data-theme='dark'] .mentor-drawer-root {
   justify-content: flex-end;
 }
 
+.mentor-backdrop.is-side-start {
+  justify-content: flex-start;
+}
+
 .mentor-drawer {
   position: relative;
   width: min(440px, calc(100vw - 32px));
@@ -233,8 +237,27 @@ html:lang(ur) .mentor-eyebrow,
 .mentor-header-actions {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-shrink: 0;
+}
+
+.mentor-header-icon-btn {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 9999px;
+  border: 1px solid var(--mentor-card-border);
+  background: var(--mentor-pill-bg);
+  color: var(--mentor-pill-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.mentor-header-icon-btn:hover {
+  background: var(--mentor-pill-hover);
 }
 
 .mentor-park-btn {
@@ -324,9 +347,16 @@ html:lang(ur) .mentor-eyebrow,
   font-weight: 600;
 }
 
+.mentor-seeing-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
 .mentor-seeing-btn {
   flex-shrink: 0;
-  padding: 3px 10px;
+  padding: 3px 9px;
   border-radius: 9999px;
   border: 1px solid var(--mentor-card-border);
   background: var(--mentor-card);
@@ -334,6 +364,10 @@ html:lang(ur) .mentor-eyebrow,
   font-size: 11px;
   font-weight: 650;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
 }
 
 .mentor-seeing-btn:hover {
@@ -561,7 +595,8 @@ html:lang(ur) .mentor-subhead,
   gap: 6px;
 }
 
-.mentor-clear-btn {
+.mentor-clear-btn,
+.mentor-stop-btn {
   min-height: 36px;
   padding: 6px 10px;
   white-space: nowrap;
@@ -742,11 +777,17 @@ html:lang(ur) .mentor-subhead,
 
 .mentor-arcade-strip {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
   gap: 6px;
   padding: 8px 14px 0;
   background: var(--mentor-card);
   border-top: 1px solid var(--mentor-divider);
+}
+
+.mentor-arcade-strip::-webkit-scrollbar {
+  display: none;
 }
 
 .mentor-arcade-chip {
@@ -757,8 +798,29 @@ html:lang(ur) .mentor-subhead,
   color: var(--mentor-pill-ink);
   font-size: 11.5px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: background 140ms ease, border-color 140ms ease;
+}
+
+.mentor-recall-chip {
+  margin-top: 10px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--mentor-card-border);
+  background: var(--mentor-pill-bg);
+  color: var(--mentor-ink);
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mentor-recall-chip:hover:not(:disabled) {
+  background: var(--mentor-pill-hover);
+  border-color: var(--mentor-focus);
 }
 
 .mentor-arcade-chip:hover:not(:disabled) {
@@ -814,5 +876,23 @@ html:lang(ur) .mentor-subhead,
 
 .mentor-figure-highlight {
   animation: mentorPulseHighlight 1.1s ease 2;
+  border-radius: 12px;
+}
+
+@keyframes mentorCyberSpotlight {
+  0%, 100% {
+    outline: 2.5px solid #10B981;
+    outline-offset: 5px;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
+  }
+  50% {
+    outline: 3px solid #06B6D4;
+    outline-offset: 8px;
+    box-shadow: 0 0 0 8px rgba(6, 182, 212, 0.18);
+  }
+}
+
+[data-mentor-spotlight='active'] {
+  animation: mentorCyberSpotlight 1.25s ease-in-out 3;
   border-radius: 12px;
 }

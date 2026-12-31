@@ -23,7 +23,6 @@
     "/articles/a-good-trade-can-lose/": { "jsRaw": 555000, "jsGzip": 185000, "cssRaw": 250000, "cssGzip": 44000 },
     "/tools/": { "jsRaw": 510000, "jsGzip": 170000, "cssRaw": 355000, "cssGzip": 64000 },
     "/tools/compare/": { "jsRaw": 585000, "jsGzip": 185000, "cssRaw": 355000, "cssGzip": 64000 },
-    "/tools/glossary/": { "jsRaw": 645000, "jsGzip": 215000, "cssRaw": 380000, "cssGzip": 69000 },
-    "/masood/bias-calculator/": { "jsRaw": 435000, "jsGzip": 142000, "cssRaw": 230000, "cssGzip": 39000 }
+    "/tools/glossary/": { "jsRaw": 645000, "jsGzip": 215000, "cssRaw": 380000, "cssGzip": 69000 }
   }
 }

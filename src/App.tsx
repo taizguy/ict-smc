@@ -247,51 +247,8 @@ export const App: React.FC = () => {
         return;
       }
 
-      // 4. Masood Academy deep routing: /masood/, /masood/lectures/:id/, /masood/animations/, etc.
+      // 4. Retired /masood/ paths -> 404 in SPA (Worker returns 410 Gone in production)
       if (path.startsWith('/masood/')) {
-        setActiveTab('masood');
-        if (path === '/masood/' || path === '/masood/lectures/') {
-          setMasoodSubTab('lectures');
-          setMasoodLectureId(null);
-          return;
-        }
-        const playlistMatch = path.match(/^\/masood\/playlists\/([^/]+)\/$/);
-        if (playlistMatch && masoodPlaylistsData.some(p => p.id === playlistMatch[1])) {
-          setMasoodSubTab('lectures'); setMasoodLectureId(null); return;
-        }
-        const lectureMatch = path.match(/^\/masood\/lectures\/([^/]+)\/$/i);
-        if (lectureMatch) {
-          const lecParam = lectureMatch[1];
-          const matchedLec = allMasoodLectures.find(l =>
-            l.id.toLowerCase() === lecParam.toLowerCase() ||
-            String(l.lectureNumber) === lecParam
-          );
-          if (matchedLec) {
-            setMasoodSubTab('lectures');
-            setMasoodLectureId(matchedLec.id);
-            return;
-          } else {
-            setActiveTab('not_found');
-            setAttemptedInvalidPath(window.location.pathname);
-            return;
-          }
-        }
-        if (path.startsWith('/masood/animations/')) {
-          setMasoodSubTab('animations');
-          setMasoodLectureId(null);
-          return;
-        }
-        if (path === '/masood/bias-calculator/' || path === '/masood/bias_calc/') {
-          setMasoodSubTab('bias_calc');
-          setMasoodLectureId(null);
-          return;
-        }
-        if (path === '/masood/golden-rules/' || path === '/masood/rules/') {
-          setMasoodSubTab('rules');
-          setMasoodLectureId(null);
-          return;
-        }
-        // Unknown masood subpath
         setActiveTab('not_found');
         setAttemptedInvalidPath(window.location.pathname);
         return;

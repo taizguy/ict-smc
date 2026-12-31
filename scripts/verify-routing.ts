@@ -56,11 +56,9 @@ for (const [input, destination] of [
   ['https://learnsmc.xyz/ur/tools/backtest/silver-bullet/', 'https://learnsmc.xyz/ur/tools/backtest/'],
   ['https://learnsmc.xyz/tools/concepts/', 'https://learnsmc.xyz/tools/glossary/'],
   ['https://learnsmc.xyz/tools/glossary/foundations/', 'https://learnsmc.xyz/tools/glossary/'],
-  ['https://learnsmc.xyz/masood/playlists/beginners/', 'https://learnsmc.xyz/masood/'],
   ['https://learnsmc.xyz/tools/compare/bsl-vs-ssl/', 'https://learnsmc.xyz/learn/buyside-sellside-liquidity/'],
-  ['https://learnsmc.xyz/masood', 'https://learnsmc.xyz/masood/'],
   ['https://learnsmc.xyz/ur', 'https://learnsmc.xyz/ur/'],
-  ['https://www.learnsmc.xyz/masood/', 'https://learnsmc.xyz/masood/'],
+  ['https://www.learnsmc.xyz/curriculum/', 'https://learnsmc.xyz/curriculum/'],
   ['https://learnsmc.xyz/?chapter=13', 'https://learnsmc.xyz/learn/fair-value-gaps-fvg-and-consequent-encroachment/'],
   ['https://learnsmc.xyz/chapter-13/', 'https://learnsmc.xyz/learn/fair-value-gaps-fvg-and-consequent-encroachment/'],
   ...[
@@ -120,14 +118,14 @@ for (const path of ['/missing/', '/?chapter=not-a-lesson', '/chapter/not-a-lesso
   const response = await worker.fetch(new Request(`https://learnsmc.xyz${path}`), env);
   assert.equal(response.status, 404); assert.equal(response.headers.get('X-Robots-Tag'), 'noindex');
 }
-for (const path of ['/adsense/', '/ur/adsense/', '/masood/lectures/masood-beg-1/', '/masood/animations/', '/masood/bias-calculator/', '/masood/golden-rules/', '/tools/compare/idm-vs-turtle-soup/']) {
+for (const path of ['/adsense/', '/ur/adsense/', '/masood/', '/masood', '/ur/masood/', '/ur/masood', '/masood/playlists/beginners/', '/ur/masood/playlists/beginners/', '/masood/lectures/masood-beg-1/', '/masood/animations/', '/masood/bias-calculator/', '/masood/golden-rules/', '/tools/compare/idm-vs-turtle-soup/']) {
   const response = await worker.fetch(new Request(`https://learnsmc.xyz${path}`), env);
   assert.equal(response.status, 410, `${path} must return 410 Gone`);
   assert.equal(response.headers.get('X-Robots-Tag'), 'noindex');
 }
 const asset = await worker.fetch(new Request('https://learnsmc.xyz/assets/CaseSensitive.webp'), env);
 assert.equal(await asset.text(), '/assets/CaseSensitive.webp');
-const preview = await worker.fetch(new Request('http://localhost:8788/masood/'), env);
+const preview = await worker.fetch(new Request('http://localhost:8788/curriculum/'), env);
 assert.equal(preview.status, 200, 'Local and preview hosts should stay on the preview');
 assert.equal(selectedMentorship({hash:'#mentorship=2022',search:''}), '2022');
 assert.equal(selectedMentorship({hash:'#mentorship=2022',search:'?mentorship=2025'}), '2022', 'Fragment takes precedence');

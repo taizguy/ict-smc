@@ -7,14 +7,6 @@ export function auditedReadingRoute(pathname: string) {
   if (path === '/tools/chartlab/') return 'chartlab';
   if (glossaryPrimaryPaths.has(path)) return 'glossary';
   if (['/tools/delivery-suite/','/tools/backtest/'].includes(path)) return 'practice';
-  if (/^\/masood\/lectures\/[^/]+\/$/.test(path)) return 'masood';
-  if (
-    path === '/masood/' ||
-    path === '/masood/animations/' ||
-    path === '/masood/bias-calculator/' ||
-    path === '/masood/golden-rules/' ||
-    /^\/masood\/playlists\/[^/]+\/$/.test(path)
-  ) return 'masood-hub';
   if (path === '/tools/') return 'tools-overview';
   if (/^\/tools\/compare\/(?:[^/]+\/)?$/.test(path)) return 'compare';
   if (/^\/(?:about|disclaimer|privacy|terms|contact|adsense)\/$/.test(path)) return 'legal';
@@ -36,8 +28,6 @@ export function progressiveReadingRoute(pathname: string): boolean {
     /^\/learn\/[^/]+\/$/.test(path) ||
     path === '/articles/' ||
     path.startsWith('/articles/') ||
-    path === '/masood/' ||
-    path.startsWith('/masood/') ||
     path === '/tools/' ||
     path.startsWith('/tools/') ||
     path === '/workbench/' ||

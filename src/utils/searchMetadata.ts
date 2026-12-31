@@ -61,7 +61,6 @@ const routeTitles: Record<string, string> = {
   '/privacy/': 'Privacy & Cookie Policy',
   '/disclaimer/': 'Trading Risk & Hypothetical Results Disclaimer',
   '/curriculum/': 'Free ICT & Smart Money Concepts Curriculum',
-  '/masood/': 'Abdullah Masood ICT Lectures & Study Notes',
   '/articles/': 'Trading Articles: Psychology, Risk & ICT',
   '/tools/simulator/ict-2022-model/': 'ICT 2022 Model: Decision Practice',
   '/tools/simulator/': 'Trade Simulator: Candle-by-Candle Practice',
@@ -117,13 +116,11 @@ export function searchDescription(value: string, title: string, path: string): s
   if (Object.prototype.hasOwnProperty.call(reviewedDescriptions, path)) return reviewedDescriptions[path];
   const topic = primaryTopic(title);
   let text = path.startsWith('/learn/') ? `Study ${topic}. Review definitions, chart examples, failure conditions and the limits of the framework.`
-    : path.startsWith('/masood/lectures/') ? `Study ${topic}. Independent Abdullah Masood video notes, with key points, practice and source links.`
     : value.replace(/\s+/g, ' ').trim();
   if (text.length <= DESCRIPTION_LIMIT && estimatedSearchWidth(text, 14) <= 920) return text;
   const sentence = text.match(/^.*?[.!?](?:\s|$)/)?.[0].trim();
   if (sentence && sentence.length >= 65 && sentence.length <= DESCRIPTION_LIMIT && estimatedSearchWidth(sentence, 14) <= 920) return sentence;
   if (path.startsWith('/learn/')) text = `Study ${topic}. Review definitions, chart examples and the conditions that can invalidate an interpretation.`;
-  else if (path.startsWith('/masood/lectures/')) text = `${topic}: independent Abdullah Masood video notes, key takeaways, common mistakes and a demo exercise.`;
   else if (path.startsWith('/tools/')) text = value;
   else text = value;
   const result = fitWords(text, DESCRIPTION_LIMIT - 1, 910, 14).replace(/[.!?…]+$/, '');

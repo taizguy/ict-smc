@@ -4,11 +4,8 @@ import {resolveGlossaryUrl} from '../utils/glossaryRoutes';
 import { Header, type MainTabType } from './Header';
 import { SiteFooter } from './SiteFooter';
 import { TradingToolsWorkbench } from './TradingToolsWorkbench';
-import { MasoodLecturePage } from './MasoodLecturePage';
-import { MasoodAcademyView } from './masood/MasoodAcademyView';
 import { LegalPageView, type LegalTabType } from './LegalPageView';
 import { CheatSheetPage } from './CheatSheetPage';
-import { masoodPlaylistsData } from '../data/masoodData';
 import { auditedReadingRoute } from '../utils/auditedReadingRoutes';
 import { withoutLocale } from '../i18n/locale';
 
@@ -19,19 +16,6 @@ export function AuditedRouteBody({ pathname, heading }: { pathname: string; head
   if(path==='/tools/chartlab/')return <ChartLabHubPage/>;
   if (kind === 'chartlab') return <TradingToolsWorkbench documentPath={path} documentHeading={heading} initialTool="chartlab" chartScenarioSlug={path.split('/')[3]} />;
   if(kind==='glossary'){const state=resolveGlossaryUrl(path);return <TradingToolsWorkbench documentPath={path} documentHeading={heading} initialTool="concepts" glossaryCategory={state.categorySlug} glossaryConceptId={state.conceptId}/>;}
-  if (kind === 'masood') {
-    const id = path.split('/')[3];
-    const lecture = masoodPlaylistsData.flatMap(series => series.lectures).find(item => item.id === id);
-    if (lecture) return <MasoodLecturePage lecture={lecture} />;
-  }
-  if (kind === 'masood-hub') {
-    const initialSubTab =
-      path === '/masood/animations/' ? 'animations'
-      : path === '/masood/bias-calculator/' ? 'bias_calc'
-      : path === '/masood/golden-rules/' ? 'rules'
-      : 'lectures';
-    return <MasoodAcademyView documentPath={path} initialSubTab={initialSubTab} />;
-  }
   if (kind === 'tools-overview') return <TradingToolsWorkbench documentPath={path} documentHeading={heading} initialTool="overview" />;
   if (kind === 'compare') return <TradingToolsWorkbench documentPath={path} documentHeading={heading} initialTool="compare" comparisonSlug={path.split('/')[3] || undefined} />;
   if (kind === 'legal') {
@@ -51,7 +35,6 @@ export function AuditedRouteBody({ pathname, heading }: { pathname: string; head
 
 function activeTabForPath(pathname: string): MainTabType {
   const path = withoutLocale(pathname).replace(/\/?$/, '/');
-  if (path.startsWith('/masood/')) return 'masood';
   if (path.startsWith('/tools/glossary/') || path.startsWith('/tools/concepts/')) return 'concepts';
   if (path.startsWith('/tools/') || path.startsWith('/workbench/')) return 'tools';
   if (path.startsWith('/resources/')) return 'resources';

@@ -27,7 +27,6 @@ const KEY_ROUTES = [
   { route: '/tools/', html: 'dist/tools/index.html' },
   { route: '/tools/compare/', html: 'dist/tools/compare/index.html' },
   { route: '/tools/glossary/', html: 'dist/tools/glossary/index.html' },
-  { route: '/masood/bias-calculator/', html: 'dist/masood/bias-calculator/index.html' },
 ];
 
 function measureRoute({ route, html }) {

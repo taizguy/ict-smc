@@ -488,11 +488,6 @@ const homePage: RouteMeta = {
           <a href="/curriculum/" style="color: #705692; text-decoration: none; font-weight: 600; font-size: 0.85rem;">Browse ${publishedChapterCount} Chapters &rarr;</a>
         </div>
         <div style="background: rgba(34,59,53,0.03); border: 1px solid rgba(34,59,53,0.08); border-radius: 8px; padding: 1.25rem;">
-          <h3 style="font-size: 1.1rem; color: #23796d; margin-top: 0; margin-bottom: 0.5rem;">${masoodLectureCount} Abdullah Masood Masterclasses</h3>
-          <p style="color: #4f5d75; font-size: 0.85rem; line-height: 1.5; margin-bottom: 1rem;">Curated video lectures, timestamped breakdown notes, and mechanical checklists.</p>
-          <a href="/masood/" style="color: #705692; text-decoration: none; font-weight: 600; font-size: 0.85rem;">Explore Masood Academy &rarr;</a>
-        </div>
-        <div style="background: rgba(34,59,53,0.03); border: 1px solid rgba(34,59,53,0.08); border-radius: 8px; padding: 1.25rem;">
           <h3 style="font-size: 1.1rem; color: #23796d; margin-top: 0; margin-bottom: 0.5rem;">Interactive Practice Lab</h3>
           <p style="color: #4f5d75; font-size: 0.85rem; line-height: 1.5; margin-bottom: 1rem;">Chart Lab, algorithmic trade simulator, backtest expectancy engine, and journal.</p>
           <a href="/tools/" style="color: #705692; text-decoration: none; font-weight: 600; font-size: 0.85rem;">Open Practice Lab &rarr;</a>
@@ -715,26 +710,6 @@ const curriculumHubPage: RouteMeta = {
           </div>
         `).join('')}
       </div>
-    </section>
-  `
-};
-
-// 3. Masood Academy Hub
-const masoodHubPage: RouteMeta = {
-  url: 'https://learnsmc.xyz/masood/',
-  outputPath: 'masood/index.html',
-  title: `Trader Abdullah Masood Academy — ${masoodLectureCount} Masterclasses | LearnSMC`,
-  description: `Study Trader Abdullah Masood complete ${masoodLectureCount}-lecture institutional curriculum on ICT and Smart Money Concepts with video links and notes.`,
-  canonical: 'https://learnsmc.xyz/masood/',
-  heading: 'Trader Abdullah Masood Mentorship Academy',
-  subheading: `${masoodLectureCount} video lectures across ${masoodPlaylistCount} YouTube series.`,
-  badge: 'Masterclass Archive',
-  bodyHtml: `
-    <section style="margin-bottom: 2rem;">
-      <h2 style="font-size: 1.4rem; color: #121c32; margin-bottom: 0.75rem;">Mentorship Curriculum</h2>
-      <p style="line-height: 1.7; color: #435b50; margin-bottom: 1.5rem;">
-        Browse all ${masoodPlaylistCount} playlist series covering Beginner Foundations, Gold Legacy, Core ICT Mentorship, Advanced Market Geometry, and Live Trade Breakdowns.
-      </p>
     </section>
   `
 };
@@ -1487,7 +1462,6 @@ const glossaryConceptRoutes: RouteMeta[] = ictConcepts.map(c => {
 allRoutes.push(homePage);
 allRoutes.push(...legalPages);
 allRoutes.push(curriculumHubPage);
-allRoutes.push(masoodHubPage);
 allRoutes.push(...workbenchTools);
 allRoutes.push(...masterclassCategoryRoutes);
 allRoutes.push(...masterclassModuleRoutes);
@@ -1864,12 +1838,6 @@ for (const cat of GLOSSARY_CATEGORIES) {
   redirectsLines.push(`/tools/glossary/${cat.slug}/ /tools/glossary/ 301`);
 }
 redirectsLines.push('');
-redirectsLines.push('# Consolidated Masood playlist directories -> /masood/');
-for (const pl of masoodPlaylistsData) {
-  redirectsLines.push(`/masood/playlists/${pl.id} /masood/ 301`);
-  redirectsLines.push(`/masood/playlists/${pl.id}/ /masood/ 301`);
-}
-redirectsLines.push('');
 redirectsLines.push('# Consolidated Compare pages with 1:1 equivalent chapters');
 const compare301Targets: Array<[string, string]> = [
   ['bsl-vs-ssl', '/learn/buyside-sellside-liquidity/'],
@@ -1915,7 +1883,7 @@ fs.writeFileSync(path.resolve(distDir, 'seo-manifest.json'), JSON.stringify(allR
 
 // Optional AI orientation files, not a substitute for indexing or robots rules.
 const llms = '# LearnSMC\n\n> Independent ICT and Smart Money Concepts study notes by Umer. Education is not investment advice or proof of future performance.\n\n## Main sections\n\n' +
-  ['/curriculum/', '/masood/', '/tools/chartlab/', '/tools/delivery-suite/', '/tools/backtest/', '/tools/glossary/', '/tools/compare/', '/about/', '/contact/', '/disclaimer/'].map(p => {
+  ['/curriculum/', '/tools/chartlab/', '/tools/delivery-suite/', '/tools/backtest/', '/tools/glossary/', '/tools/compare/', '/about/', '/contact/', '/disclaimer/'].map(p => {
     const r = allRoutes.find(r => new URL(r.canonical).pathname === p)!;
     return `- [${r.heading}](${r.canonical}): ${r.description}`;
   }).join('\n') + '\n\n## Attribution\n\nWritten notes: Umer. Linked videos retain their original authorship; linking does not imply endorsement or review. Canonical HTML pages are the primary source.\n';

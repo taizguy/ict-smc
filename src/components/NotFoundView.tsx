@@ -107,7 +107,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
       </div>
 
       {/* Suggested Primary Navigation Destinations */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
 
         <a
           href={href('/curriculum/')}
@@ -122,22 +122,6 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
           </div>
           <p className="text-xs text-ink-secondary leading-relaxed">
             {message('Browse all {count} curriculum chapters, from foundations to execution.',{count:textbookChapters.length})}
-          </p>
-        </a>
-
-        <a
-          href={href('/masood/')}
-          onClick={(e) => { if (isPlainLeftClick(e)) { e.preventDefault(); onNavigate('masood'); } }}
-          className="block p-5 rounded-xl bg-ink/[0.02] hover:bg-ink/[0.05] border border-ink/[0.08] hover:border-negative/40 text-left space-y-2 group transition-[color,background-color,border-color,box-shadow,opacity,transform] cursor-pointer"
-        >
-          <div className="w-8 h-8 rounded-lg bg-negative/10 border border-negative/20 flex items-center justify-center text-negative">
-            <Youtube className="w-4 h-4" />
-          </div>
-          <div className="font-semibold text-sm text-ink group-hover:text-negative transition-colors">
-            Masood Academy
-          </div>
-          <p className="text-xs text-ink-secondary leading-relaxed">
-            52 institutional masterclasses, Daily Bias tool, and 10 Golden Execution Rules.
           </p>
         </a>
 

@@ -48,7 +48,7 @@ export const Header: React.FC<HeaderProps> = ({activeTab, onOpenSearch, document
   const header=useRef<HTMLElement>(null);
   useEffect(()=>{const close=(event:PointerEvent|KeyboardEvent)=>{if(event instanceof KeyboardEvent&&event.key!=='Escape')return;if(event instanceof PointerEvent&&header.current?.contains(event.target as Node))return;header.current?.querySelectorAll<HTMLDetailsElement>('.playground-library[open], .nav-dropdown[open]').forEach(menu=>{menu.open=false;});};document.addEventListener('pointerdown',close);document.addEventListener('keydown',close);return()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',close);};},[]);
   const cleanPath=withoutLocale((documentPath||(typeof window!=='undefined'?window.location.pathname:'')).split(/[?#]/)[0]);
-  const isStudyPaths=activeTab==='masood'||cleanPath.startsWith('/curriculum/market-foundations/')||cleanPath.startsWith('/curriculum/mentorships/');
+  const isStudyPaths=cleanPath.startsWith('/curriculum/market-foundations/')||cleanPath.startsWith('/curriculum/mentorships/');
   const isGlossary=activeTab==='concepts'||cleanPath.startsWith('/tools/glossary/')||cleanPath.startsWith('/tools/concepts/');
   const isTools=['tools','chartlab','simulator','backtest','journal','graph','compare','dashboard','masterclass','ict_suite'].includes(activeTab)&&!isGlossary;
   const isCurriculum=['curriculum','chapter_room','world_map','textbook'].includes(activeTab)&&!isStudyPaths;
@@ -69,9 +69,8 @@ export const Header: React.FC<HeaderProps> = ({activeTab, onOpenSearch, document
             {([
               ['/curriculum/market-foundations/','Beginner Roadmap'],
               ['/curriculum/mentorships/','Mentorships'],
-              ['/masood/','Masood Academy'],
             ] as const).map(([path,label])=>{
-              const current=path==='/masood/'?activeTab==='masood':cleanPath.startsWith(path);
+              const current=cleanPath.startsWith(path);
               return <a key={path} role="menuitem" href={href(path)} aria-current={current?'page':undefined}>{t(label)}</a>;
             })}
           </div>
@@ -88,7 +87,6 @@ export const Header: React.FC<HeaderProps> = ({activeTab, onOpenSearch, document
             ['/articles/','Articles','04'],
             ['/curriculum/market-foundations/','Beginner Roadmap','05'],
             ['/curriculum/mentorships/','Mentorships','06'],
-            ['/masood/','Masood Academy','07'],
           ] as const).map(([path,label,n])=><a key={path} href={href(path)}><small>{n}</small><span>{t(label)}</span><span aria-hidden="true">↗</span></a>)}
         </nav>
       </details>

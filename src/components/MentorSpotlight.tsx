@@ -77,8 +77,8 @@ export function MentorSpotlight({isOpen,onClose}:MentorSpotlightProps){
     </>}
     {active==='curriculum'&&<>
      <h3 className="text-lg font-semibold">{copy('Continue with a study series','مطالعے کی ایک سیریز منتخب کریں')}</h3>
-     <p className="text-ink-secondary">{copy('These links lead to the existing LearnSMC series, with notes and original video references. Choose a topic that fits your current understanding.','یہ روابط LearnSMC کی موجودہ سیریز پر لے جاتے ہیں، جہاں نوٹس اور اصل ویڈیوز کے حوالے موجود ہیں۔ اپنی موجودہ سمجھ کے مطابق موضوع منتخب کریں۔')}</p>
-     <div className="grid gap-3">{masoodPlaylistsData.map(p=><a key={p.id} href={href('/masood/playlists/'+p.id+'/')} className="block rounded-lg border border-ink/15 p-4 text-teal underline underline-offset-4 hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-teal">{t(p.title)}</a>)}</div>
+     <p className="text-ink-secondary">{copy('These links open the original YouTube series by Trader Abdullah Masood. Choose a topic that fits your current understanding.','یہ روابط ٹریڈر عبداللہ مسعود کی اصل یوٹیوب سیریز کھولتے ہیں۔ اپنی موجودہ سمجھ کے مطابق موضوع منتخب کریں۔')}</p>
+     <div className="grid gap-3">{masoodPlaylistsData.map(p=><a key={p.id} href={p.lectures[0]?.youtubeId?`https://www.youtube.com/watch?v=${p.lectures[0].youtubeId}`:'https://www.youtube.com/@TraderAbdullahMasood'} target="_blank" rel="noopener noreferrer" className="block rounded-lg border border-ink/15 p-4 text-teal underline underline-offset-4 hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-teal">{t(p.title)}</a>)}</div>
     </>}
     {active==='daily_bias_checklist'&&<>
      <h3 className="text-lg font-semibold">{copy('Prepare a chart study','چارٹ کے مطالعے کی تیاری')}</h3>

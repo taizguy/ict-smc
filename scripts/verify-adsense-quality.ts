@@ -19,6 +19,7 @@ const ACRONYMS = new Set([
 
 const RETIRED_PATHS = new Set([
   '/adsense/',
+  '/masood/',
   '/masood/animations/',
   '/masood/bias-calculator/',
   '/masood/bias_calc/',
@@ -79,12 +80,8 @@ function decodeHtml(s: string): string {
     .replace(/&nbsp;/g, ' ');
 }
 
-function extractMainHtml(raw: string, stripMasoodTitles = false): string {
-  let noMedia = raw.replace(/<(script|style|svg)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ');
-  if (stripMasoodTitles) {
-    // Strip ONLY Masood YouTube video title elements on /ur/masood/
-    noMedia = noMedia.replace(/<a\b[^>]*\bdata-masood-video-title=["']true["'][^>]*>[\s\S]*?<\/a>/gi, ' ');
-  }
+function extractMainHtml(raw: string): string {
+  const noMedia = raw.replace(/<(script|style|svg)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ');
   const m = noMedia.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
   return m ? m[1] : noMedia;
 }
@@ -115,7 +112,6 @@ interface PageData {
   url: string;
   lang: 'en' | 'ur';
   lines: string[];
-  urPurityLines: string[];
   words: string[];
   grams: Set<string>;
 }
@@ -149,7 +145,7 @@ for (const file of htmlFiles) {
       if (!href.startsWith('/')) continue;
       const norm = href.replace(/^\/ur(?=\/)/, '');
       if (norm === '/adsense/') adsenseLinks.push(`${url} -> ${href}`);
-      if (RETIRED_PATHS.has(norm) || norm.startsWith('/masood/lectures/')) {
+      if (RETIRED_PATHS.has(norm) || norm === '/masood/' || norm.startsWith('/masood/')) {
         retiredLinks.push({ from: url, to: href });
       }
     }
@@ -157,15 +153,13 @@ for (const file of htmlFiles) {
 
   if (isRefresh || isNoindex || url === '/404.html' || url === '/ur/404.html') continue;
   const isUr = url.startsWith('/ur/');
-  const mainHtml = extractMainHtml(raw, false);
+  const mainHtml = extractMainHtml(raw);
   const lines = extractLines(mainHtml);
-  const urPurityLines = url === '/ur/masood/' ? extractLines(extractMainHtml(raw, true)) : lines;
   const words = wordsOf(lines.join(' '));
   indexable.push({
     url,
     lang: isUr ? 'ur' : 'en',
     lines,
-    urPurityLines,
     words,
     grams: fiveGrams(words),
   });
@@ -217,7 +211,7 @@ for (const lang of ['en', 'ur'] as const) {
 // 4. Urdu non-acronym English > 12%
 const urduEnglishWarnings: Array<{ url: string; pct: number }> = [];
 for (const p of indexable.filter((x) => x.lang === 'ur')) {
-  const text = p.urPurityLines.join(' ');
+  const text = p.lines.join(' ');
   const enToks: string[] = text.match(/[A-Za-z]+/g) || [];
   const urToks: string[] = text.match(/[\u0600-\u06FF]+/g) || [];
   const nonAcronymEn = enToks.filter((t) => !ACRONYMS.has(t.toLowerCase()) && t.length > 1).length;

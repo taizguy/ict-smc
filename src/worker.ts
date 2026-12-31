@@ -459,11 +459,6 @@ export default {
     const routePath = locale === 'ur' ? withoutLocale(url.pathname) : url.pathname;
     const GONE_EXACT_PATHS = new Set<string>([
       '/adsense/',
-      '/masood/animations/',
-      '/masood/bias-calculator/',
-      '/masood/bias_calc/',
-      '/masood/golden-rules/',
-      '/masood/rules/',
       '/tools/compare/idm-vs-turtle-soup/',
       '/tools/compare/judas-swing-vs-turtle-soup/',
       '/tools/compare/breaker-vs-mitigation-vs-rejection/',
@@ -475,7 +470,7 @@ export default {
       '/tools/compare/gold-vs-nq-es-vs-eurusd/',
       '/tools/compare/scalping-vs-swing-position/',
     ]);
-    if (GONE_EXACT_PATHS.has(routePath) || routePath.startsWith('/masood/lectures/')) {
+    if (GONE_EXACT_PATHS.has(routePath) || routePath === '/masood/' || routePath.startsWith('/masood/')) {
       if (needsHostRedirect) return Response.redirect(url.href, 301);
       const headers = new Headers({
         'Content-Type': 'text/html; charset=utf-8',
@@ -508,13 +503,6 @@ export default {
       '/tools/glossary/order-blocks/': '/tools/glossary/',
       '/tools/glossary/time-and-sessions/': '/tools/glossary/',
       '/tools/glossary/trade-models/': '/tools/glossary/',
-      // Consolidated Masood playlist directories -> /masood/
-      '/masood/playlists/advanced/': '/masood/',
-      '/masood/playlists/beginners/': '/masood/',
-      '/masood/playlists/daily_bias/': '/masood/',
-      '/masood/playlists/godfather/': '/masood/',
-      '/masood/playlists/psychology/': '/masood/',
-      '/masood/playlists/syndicate/': '/masood/',
       // Consolidated Compare pages -> 1:1 equivalent chapters
       '/tools/compare/bsl-vs-ssl/': '/learn/buyside-sellside-liquidity/',
       '/tools/compare/sweep-vs-liquidity-run/': '/learn/liquidity-engineering-and-liquidity-runs/',

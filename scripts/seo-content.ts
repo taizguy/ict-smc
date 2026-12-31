@@ -256,18 +256,9 @@ export function prepareRoutes(routes: RouteMeta[]) {
   root.bodyHtml += `<div class="static-diagram-directory">${activeCurriculumChapters.map(c => `<a href="/learn/${escape(c.slug)}/">${renderToStaticMarkup(createElement(ChapterDiagram, { chapterId:c.id, thumbnail:true, staticOnly:true }))}</a>`).join('')}</div>`;
   root.bodyHtml += section('Browse by topic', list(topicClusters.map(c => link(`/curriculum/${c.slug}/`, c.part))));
 
-  const hub = routes.find(r => r.canonical === 'https://learnsmc.xyz/masood/')!;
-  const lectures = masoodPlaylistsData.flatMap(p => p.lectures);
-  hub.title = `Abdullah Masood ICT & SMC Lectures and Study Notes | LearnSMC`;
-  hub.description = `Explore ${lectures.length} Abdullah Masood video study guides across ${masoodPlaylistsData.length} series: ICT, SMC, daily bias, trading psychology and risk management.`;
-  hub.subheading = hub.description;
-  hub.bodyHtml = source + masoodPlaylistsData.map(p => section(p.title,
-    `<p>${escape(p.description)}</p>` +
-    list(p.lectures.map(l => `<a href="https://www.youtube.com/watch?v=${escape(l.youtubeId)}" target="_blank" rel="noopener noreferrer">${escape(masoodLectureTopic(l))}</a>`)))).join('');
-
   const home = routes.find(r => r.canonical === 'https://learnsmc.xyz/')!;
   home.bodyHtml += section('What are ICT and Smart Money Concepts?', '<p>ICT stands for Inner Circle Trader, a trading education framework associated with Michael J. Huddleston. Smart Money Concepts is a broader collection of chart-reading terms covering market structure, liquidity, order blocks and price imbalances. LearnSMC explains these ideas as study frameworks. A chart pattern does not establish that a bank placed an order or that a future move is certain.</p>') +
-    section('Choose a study path', '<p>Begin with market foundations in the curriculum, then study liquidity and market structure before entry patterns. Read a definition in the glossary, compare similar concepts, and use chart exercises to test whether you can identify the required conditions without looking ahead. The Abdullah Masood directory provides independently written notes and links to the original videos.</p>') +
+    section('Choose a study path', '<p>Begin with market foundations in the curriculum, then study liquidity and market structure before entry patterns. Read a definition in the glossary, compare similar concepts, and use chart exercises to test whether you can identify the required conditions without looking ahead.</p>') +
     section('A practice example', '<p>If price moves above a previous high and returns below it, record it as a possible liquidity sweep. Do not assume that a reversal follows. Write down the timeframe, the prior range, the next structural level and the condition that would invalidate your interpretation. Compare the idea with a case where price continues higher. Use historical charts or a demo account, not money needed for living expenses.</p>') + byline + notice;
   root.bodyHtml += section('How to study a chapter', '<p>Read the definition first, identify its conditions on a historical chart, and record at least one example where the pattern fails. Hide future candles during practice to reduce hindsight bias. Keep observations separate from assumptions about institutional intent. Revisit market foundations whenever a later entry model depends on an unfamiliar term.</p>');
   for (const r of routes.filter(r => r.canonical.includes('/tools/compare/'))) {

@@ -244,7 +244,6 @@ function auditHtmlFile(relPath: string, expectedCanonical: string, isRedirect = 
 // Audit Core Hubs & Legal Pages
 auditHtmlFile('index.html', 'https://learnsmc.xyz/');
 auditHtmlFile('curriculum/index.html', 'https://learnsmc.xyz/curriculum/');
-auditHtmlFile('masood/index.html', 'https://learnsmc.xyz/masood/');
 auditHtmlFile('tools/index.html', 'https://learnsmc.xyz/tools/');
 auditHtmlFile('about/index.html', 'https://learnsmc.xyz/about/');
 auditHtmlFile('disclaimer/index.html', 'https://learnsmc.xyz/disclaimer/');
@@ -357,7 +356,7 @@ assert(homeContent.includes('Learn to read the chart.') && homeContent.includes(
 assert(homeContent.includes('Concepts you can see move') && homeContent.includes('Questions people ask first'), 'Homepage includes crawlable concept explanations and FAQ');
 
 // 2. Verify non-chapter hub & legal pages do NOT leak Chapter 1
-const standaloneHubsToCheck = ['masood/index.html', 'tools/index.html', 'about/index.html', 'privacy/index.html', 'terms/index.html', 'disclaimer/index.html', 'contact/index.html'];
+const standaloneHubsToCheck = ['tools/index.html', 'about/index.html', 'privacy/index.html', 'terms/index.html', 'disclaimer/index.html', 'contact/index.html'];
 let hubBleedCount = 0;
 for (const hub of standaloneHubsToCheck) {
   const hubContent = fs.readFileSync(path.resolve(distDir, hub), 'utf-8');

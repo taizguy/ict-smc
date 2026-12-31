@@ -77,8 +77,8 @@ html[data-theme='dark'] .mentor-drawer-root {
 .mentor-drawer {
   position: relative;
   width: min(440px, calc(100vw - 32px));
-  height: calc(100dvh - 88px);
-  margin: 72px 16px 16px;
+  height: calc(100dvh - 102px);
+  margin: 86px 16px 16px;
   z-index: 900;
   background: var(--mentor-bg);
   color: var(--mentor-ink);
@@ -137,10 +137,10 @@ html:lang(ur) .mentor-drawer,
 
 .mentor-perched-fox {
   position: absolute;
-  top: -76px;
-  inset-inline-end: 108px;
-  width: 88px;
-  height: 88px;
+  top: -78px;
+  inset-inline-end: 164px;
+  width: 80px;
+  height: 80px;
   pointer-events: none;
   z-index: 5;
   display: flex;
@@ -167,7 +167,7 @@ html:lang(ur) .mentor-drawer,
   .mentor-drawer {
     width: 100vw;
     max-width: 100vw;
-    height: min(82dvh, calc(100dvh - 64px));
+    height: min(80dvh, calc(100dvh - 76px));
     margin: 0;
     border-radius: 18px 18px 0 0;
     border-bottom: 0;
@@ -176,8 +176,8 @@ html:lang(ur) .mentor-drawer,
   .mentor-perched-fox {
     width: 64px;
     height: 64px;
-    top: -56px;
-    inset-inline-end: 96px;
+    top: -62px;
+    inset-inline-end: 112px;
   }
 }
 
@@ -602,6 +602,29 @@ html:lang(ur) .mentor-subhead,
   white-space: nowrap;
   flex-shrink: 0;
   align-self: center;
+}
+
+.mentor-secondary-btn.mentor-stop-btn {
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #b91c1c;
+  font-weight: 650;
+}
+
+.mentor-secondary-btn.mentor-stop-btn:hover:not(:disabled) {
+  background: #b91c1c;
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .mentor-secondary-btn.mentor-stop-btn {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #ef4444;
+}
+
+html[data-theme='dark'] .mentor-secondary-btn.mentor-stop-btn:hover:not(:disabled) {
+  background: #b91c1c;
+  color: #ffffff;
 }
 
 .mentor-input {

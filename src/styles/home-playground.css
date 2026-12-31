@@ -43,3 +43,11 @@ html[data-theme=dark] .playground-home .learning-concept-art{--color-ink:#f4f0e8
 @media(max-width:360px){.playground-home .learning-concept-card{grid-template-columns:105px minmax(0,1fr)}.playground-home .learning-concept-copy{padding:18px 14px}}
 @media(prefers-reduced-motion:reduce){.playground-home *,.playground-footer *{animation:none!important;transition:none!important}.playground-home .learning-concept-card:hover{transform:none}}
 .playground-practice .learning-practice-grid{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.playground-practice .learning-practice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.playground-practice .learning-practice-grid{grid-template-columns:minmax(0,1fr)}}
+html[data-theme='dark'] .playground-home .playground-hero a.learning-primary,
+html[data-theme='dark'] .playground-home .playground-hero a.learning-primary:visited,
+html[data-theme='dark'] .playground-home .playground-hero a.learning-primary:focus-visible,
+html[data-theme='dark'] #static-content .playground-home .playground-hero a.learning-primary,
+html[data-theme='dark'] #static-content .playground-home .playground-hero a.learning-primary:visited,
+html[data-theme='dark'] #static-content .playground-home .playground-hero a.learning-primary:focus-visible{background:var(--pg-yellow);color:var(--pg-yellow-ink);border-color:var(--pg-shadow);box-shadow:4px 5px 0 var(--pg-shadow)}
+html[data-theme='dark'] .playground-home .playground-hero a.learning-primary:hover,
+html[data-theme='dark'] #static-content .playground-home .playground-hero a.learning-primary:hover{background:#f5c044;color:var(--pg-yellow-ink);border-color:var(--pg-shadow);box-shadow:5px 7px 0 var(--pg-shadow)}

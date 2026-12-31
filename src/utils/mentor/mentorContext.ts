@@ -224,7 +224,12 @@ export function subscribeMentorPageContext(
   let domObs: MutationObserver | null = null;
   if (typeof MutationObserver !== 'undefined') {
     domObs = new MutationObserver(scheduleCheck);
-    domObs.observe(document.body, { childList: true, subtree: true });
+    domObs.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class', 'disabled'],
+    });
   }
 
   return () => {
@@ -251,6 +256,7 @@ function isValidTurn(value: unknown): value is MentorChatTurn {
 export type FoxSide = 'end' | 'start';
 
 export interface PendingTeachBackState {
+  route?: string;
   conceptTitle: string;
   conceptRoute: string;
   nodeId?: string;
@@ -464,4 +470,16 @@ export function subscribeMentorPrefs(onChange: () => void): () => void {
   if (typeof window === 'undefined') return () => {};
   window.addEventListener(MENTOR_PREFS_EVENT, onChange);
   return () => window.removeEventListener(MENTOR_PREFS_EVENT, onChange);
+}
+
+let explicitVisualsTabRequested = false;
+
+export function setExplicitVisualsTab(val: boolean): void {
+  explicitVisualsTabRequested = val;
+}
+
+export function consumeExplicitVisualsTab(): boolean {
+  const val = explicitVisualsTabRequested;
+  explicitVisualsTabRequested = false;
+  return val;
 }

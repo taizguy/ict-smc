@@ -130,10 +130,33 @@ function tokenizeWords(text: string): string[] {
     .filter((t) => t.length >= 2 && !STOP_WORDS.has(t));
 }
 
-function truncateText(text: string, maxChars: number): string {
+/** Trim text cleanly at a sentence or word boundary without cutting mid-word. */
+export function trimAtWordBoundary(text: string, maxChars: number): string {
   const clean = text.replace(/\s+/g, ' ').trim();
   if (clean.length <= maxChars) return clean;
-  return `${clean.slice(0, Math.max(0, maxChars - 1)).trimEnd()}…`;
+  const budget = Math.max(12, maxChars - 3);
+  const slice = clean.slice(0, budget);
+
+  // Prefer a natural sentence end within the last 30% of the budget.
+  const minSentenceIdx = Math.floor(budget * 0.7);
+  for (let i = slice.length - 1; i >= minSentenceIdx; i--) {
+    const ch = slice[i];
+    if ((ch === '.' || ch === '!') && (i === slice.length - 1 || /\s/.test(clean[i + 1] || ''))) {
+      return slice.slice(0, i + 1).trimEnd();
+    }
+  }
+
+  const lastSpace = slice.lastIndexOf(' ');
+  let trimmed = (lastSpace > 12 ? slice.slice(0, lastSpace) : slice)
+    .replace(/[,;:\-–—]+$/g, '')
+    .trimEnd();
+  while (/\s\w{1,2}$/.test(trimmed) && trimmed.length > 20) {
+    trimmed = trimmed
+      .replace(/\s\w{1,2}$/, '')
+      .replace(/[,;:\-–—]+$/g, '')
+      .trimEnd();
+  }
+  return `${trimmed}...`;
 }
 
 function escapeRegExp(s: string): string {
@@ -295,7 +318,7 @@ function buildDocsFromShard(shard: BrainShard, currentRoute: string): ShardDoc[]
       id: `${shard.id}:vis:${vis.elementId}`,
       route: vis.route || shard.route,
       title: shard.title,
-      heading: truncateText(vis.caption || 'Diagram', 80),
+      heading: trimAtWordBoundary(vis.caption || 'Diagram', 80),
       text: fullText,
       summary,
       rules: keyEls,
@@ -463,6 +486,160 @@ function buildRelatedConceptPills(
   return pills;
 }
 
+const GENERIC_TEACH_WORDS = new Set([
+  'price', 'order', 'orders', 'market', 'trade', 'trading', 'setup', 'level',
+  'zone', 'candle', 'candles', 'chart', 'time', 'move', 'moves', 'trend',
+  'bias', 'high', 'low', 'entry', 'target',
+]);
+const EXPLICIT_INVALIDATION_PATTERN =
+  /\b(invalidat\w*|fail\w*|void\w*|wrong|false|break(?:s|ing)?|broken|violat\w*|negat\w*|cancel\w*|disrespect\w*|without|no\s+displacement|wick\s+only|sweep\s+only|stop(?:ped)?|against)\b/i;
+const NEW_QUESTION_OR_COMMAND_PATTERN =
+  /[?؟]$|^\s*(?:\/|give me|how|what|why|when|where|explain|compare|hint)\b/i;
+
+/** Determine whether a pending Teach-the-Fox session is stale and should be cleared. */
+export function shouldClearPendingTeachBack(
+  pending: PendingTeachBackState | null,
+  pageContext: MentorPageContext,
+  question?: string,
+): boolean {
+  if (!pending) return false;
+  if (pageContext.socraticOnly || pageContext.blindModeActive || pageContext.examLocked) {
+    return true;
+  }
+  const pendingRoute = normalizeMentorRoute(pending.route || pending.conceptRoute);
+  const currentRoute = normalizeMentorRoute(pageContext.route);
+  if (pendingRoute !== currentRoute) {
+    return true;
+  }
+  if (question && NEW_QUESTION_OR_COMMAND_PATTERN.test(question.trim())) {
+    return true;
+  }
+  return false;
+}
+
+interface CompareSideMatch {
+  id: string;
+  label: string;
+  summary: string;
+  invalidation?: string;
+  route: string;
+  title: string;
+}
+
+function parseExplicitComparison(rawQuery: string): { sideA: string; sideB: string } | null {
+  const stripped = rawQuery
+    .trim()
+    .replace(/^(?:compare|contrast|what(?:'s| is) the difference between|difference between|explain)\s+/i, '')
+    .trim();
+  const vsMatch = stripped.match(/^(.+?)\s+(?:vs\.?|versus|compared to|against)\s+(.+?)(?:[?.!]*)$/i);
+  if (vsMatch) {
+    return { sideA: vsMatch[1].trim(), sideB: vsMatch[2].trim() };
+  }
+  if (/^(?:compare|contrast|what(?:'s| is) the difference between|difference between)\b/i.test(rawQuery.trim())) {
+    const andMatch = stripped.match(/^(.+?)\s+and\s+(.+?)(?:[?.!]*)$/i);
+    if (andMatch) {
+      return { sideA: andMatch[1].trim(), sideB: andMatch[2].trim() };
+    }
+  }
+  return null;
+}
+
+function resolveCompareSide(
+  sideText: string,
+  nodes: KnowledgeNode[],
+  docs: Array<{ doc: ShardDoc; score: number }>,
+  excludeId?: string,
+): CompareSideMatch | null {
+  const cleanSide = sideText
+    .toLowerCase()
+    .replace(/^(?:a|an|the)\s+/i, '')
+    .replace(/[?.!]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleanSide) return null;
+
+  const { expandedTokens, expandedPhrases } = expandIctQuery(cleanSide);
+
+  let bestNode: { node: KnowledgeNode; score: number } | null = null;
+  for (const node of nodes) {
+    if (excludeId && node.id === excludeId) continue;
+    const titleLower = node.title.toLowerCase();
+    const shortLower = node.shortTitle.toLowerCase();
+    const defLower = node.definition.toLowerCase();
+    let score = 0;
+
+    if (shortLower === cleanSide || titleLower === cleanSide) score += 20;
+    if (hasWholeTerm(shortLower, cleanSide)) score += 10;
+    if (hasWholeTerm(titleLower, cleanSide)) score += 8;
+
+    for (const phrase of expandedPhrases) {
+      if (phrase.length < 2) continue;
+      if (hasWholeTerm(shortLower, phrase) || hasWholeTerm(titleLower, phrase)) score += 8;
+      else if (hasWholeTerm(defLower, phrase)) score += 2;
+    }
+    for (const tok of expandedTokens) {
+      if (hasWholeTerm(shortLower, tok) || hasWholeTerm(titleLower, tok)) score += 3;
+      else if (hasWholeTerm(defLower, tok)) score += 1;
+    }
+
+    if (/\s+vs\.?\s+|\s+\/\s+/i.test(node.title) || node.shortTitle.includes(' / ')) {
+      score -= 8;
+    }
+    if (!bestNode || score > bestNode.score) {
+      bestNode = { node, score };
+    }
+  }
+
+  if (bestNode && bestNode.score >= 4) {
+    return {
+      id: bestNode.node.id,
+      label: bestNode.node.shortTitle,
+      summary: bestNode.node.definition,
+      invalidation: bestNode.node.invalidation,
+      route: getNodeRoute(bestNode.node),
+      title: bestNode.node.title,
+    };
+  }
+
+  let bestDoc: { doc: ShardDoc; score: number } | null = null;
+  for (const item of docs) {
+    const d = item.doc;
+    if (d.isVisual || (excludeId && d.id === excludeId)) continue;
+    const headingLower = (d.heading || '').toLowerCase();
+    const titleLower = d.title.toLowerCase();
+    const summaryLower = d.summary.toLowerCase();
+    let score = 0;
+
+    if (headingLower === cleanSide || titleLower === cleanSide) score += 16;
+    if (hasWholeTerm(headingLower, cleanSide) || hasWholeTerm(titleLower, cleanSide)) score += 8;
+    for (const phrase of expandedPhrases) {
+      if (phrase.length < 2) continue;
+      if (hasWholeTerm(headingLower, phrase) || hasWholeTerm(titleLower, phrase)) score += 6;
+      else if (hasWholeTerm(summaryLower, phrase)) score += 2;
+    }
+    for (const tok of expandedTokens) {
+      if (hasWholeTerm(headingLower, tok) || hasWholeTerm(titleLower, tok)) score += 2.5;
+      else if (hasWholeTerm(summaryLower, tok)) score += 1;
+    }
+    if (!bestDoc || score > bestDoc.score) {
+      bestDoc = { doc: d, score };
+    }
+  }
+
+  if (bestDoc && bestDoc.score >= 4) {
+    return {
+      id: bestDoc.doc.id,
+      label: bestDoc.doc.heading || bestDoc.doc.title,
+      summary: bestDoc.doc.summary,
+      invalidation: bestDoc.doc.invalidation || bestDoc.doc.mistakes[0],
+      route: bestDoc.doc.route,
+      title: bestDoc.doc.title,
+    };
+  }
+
+  return null;
+}
+
 /** Detect the user's coaching intent from question + page/viewport context. */
 export function detectMentorIntent(
   question: string,
@@ -522,6 +699,7 @@ export async function runOfflineBrain(params: {
   const { question, pageContext, viewportContext } = params;
 
   if (pageContext.examLocked) {
+    savePendingTeachBack(null);
     return {
       intent: 'general',
       text:
@@ -535,9 +713,14 @@ export async function runOfflineBrain(params: {
     };
   }
 
-  const pendingTeachBack = loadPendingTeachBack();
+  let pendingTeachBack = loadPendingTeachBack();
   const isRescue = CONFUSION_RESCUE_PATTERN.test(question);
   const isNewSlashOrCommand = /^\/(teach|quiz|visual|cite|ur)\b/i.test(question.trim());
+
+  if (shouldClearPendingTeachBack(pendingTeachBack, pageContext, question)) {
+    savePendingTeachBack(null);
+    pendingTeachBack = null;
+  }
 
   const [index, kg] = await Promise.all([loadBrainIndex(), loadKnowledgeGraph()]);
   const mastery = readLearnerMastery({
@@ -552,24 +735,39 @@ export async function runOfflineBrain(params: {
     const userTextLower = `${question} ${userExp.expandedPhrases.join(' ')}`.toLowerCase();
 
     const thesisTerms = tokenizeWords(pendingTeachBack.coreThesis).slice(0, 6);
+    const thesisTermSet = new Set(thesisTerms);
     const ruleTerms = tokenizeWords(pendingTeachBack.rules.join(' ')).slice(0, 6);
-    const invTerms = tokenizeWords(pendingTeachBack.invalidation || '').slice(0, 6);
+    const distinctInvTerms = tokenizeWords(pendingTeachBack.invalidation || '')
+      .filter((t) => t.length >= 4 && !GENERIC_TEACH_WORDS.has(t) && !thesisTermSet.has(t))
+      .slice(0, 8);
 
     const matchedThesis = thesisTerms.filter((t) => hasWholeTerm(userTextLower, t));
     const matchedRules = ruleTerms.filter((t) => hasWholeTerm(userTextLower, t));
-    const matchedInv = invTerms.filter((t) => hasWholeTerm(userTextLower, t));
+    const matchedInv = distinctInvTerms.filter((t) => hasWholeTerm(userTextLower, t));
+    const coveredInvalidation = Boolean(
+      pendingTeachBack.invalidation &&
+        (EXPLICIT_INVALIDATION_PATTERN.test(question) ||
+          matchedInv.length >= 2 ||
+          (distinctInvTerms.length > 0 && distinctInvTerms.length <= 2 && matchedInv.length >= 1)),
+    );
 
     const nailedParts: string[] = [];
     if (matchedThesis.length > 0) nailedParts.push(`core mechanics (${matchedThesis.slice(0, 3).join(', ')})`);
     if (matchedRules.length > 0) nailedParts.push(`execution rules (${matchedRules.slice(0, 3).join(', ')})`);
-    if (matchedInv.length > 0) nailedParts.push(`invalidation condition (${matchedInv.slice(0, 3).join(', ')})`);
+    if (coveredInvalidation) {
+      nailedParts.push(
+        matchedInv.length > 0
+          ? `invalidation condition (${matchedInv.slice(0, 3).join(', ')})`
+          : 'invalidation condition',
+      );
+    }
 
     const missedParts: string[] = [];
-    if (matchedThesis.length === 0) missedParts.push(`Core thesis: ${truncateText(pendingTeachBack.coreThesis, 180)}`);
-    if (pendingTeachBack.invalidation && matchedInv.length === 0) {
-      missedParts.push(`Invalidation rule: ${truncateText(pendingTeachBack.invalidation, 180)}`);
+    if (matchedThesis.length === 0) missedParts.push(`Core thesis: ${trimAtWordBoundary(pendingTeachBack.coreThesis, 180)}`);
+    if (pendingTeachBack.invalidation && !coveredInvalidation) {
+      missedParts.push(`Invalidation rule: ${trimAtWordBoundary(pendingTeachBack.invalidation, 180)}`);
     } else if (pendingTeachBack.rules[0] && matchedRules.length === 0) {
-      missedParts.push(`Key rule: ${truncateText(pendingTeachBack.rules[0], 180)}`);
+      missedParts.push(`Key rule: ${trimAtWordBoundary(pendingTeachBack.rules[0], 180)}`);
     }
 
     const gradeLines: string[] = [
@@ -598,7 +796,7 @@ export async function runOfflineBrain(params: {
         {
           route: pendingTeachBack.conceptRoute,
           title: pendingTeachBack.conceptTitle,
-          quote: truncateText(pendingTeachBack.coreThesis, 200),
+          quote: trimAtWordBoundary(pendingTeachBack.coreThesis, 200),
         },
       ],
       relatedConcepts: tbRelated,
@@ -733,7 +931,7 @@ export async function runOfflineBrain(params: {
     citations.push({
       route: item.doc.route,
       title: item.doc.title,
-      quote: truncateText(item.doc.quote, 200),
+      quote: trimAtWordBoundary(item.doc.quote, 200),
       heading: item.doc.heading,
     });
   }
@@ -772,6 +970,7 @@ export async function runOfflineBrain(params: {
     const rules = topDoc?.rules || [];
 
     const state: PendingTeachBackState = {
+      route: normalizeMentorRoute(pageContext.route),
       conceptTitle,
       conceptRoute,
       ...(primaryNode ? { nodeId: primaryNode.id } : {}),
@@ -796,9 +995,9 @@ export async function runOfflineBrain(params: {
       'Inspect the structural sequence shown in this diagram.';
     lines.push(`Visual Breakdown — ${v.title}`);
     if (v.stepLabel) lines.push(`Active Step: ${v.stepLabel}`);
-    lines.push(truncateText(visualSummary, 320));
+    lines.push(trimAtWordBoundary(visualSummary, 320));
     const inv = primaryNode?.invalidation || topDoc?.invalidation || topDoc?.mistakes[0];
-    if (inv) lines.push(`Invalidation Rule: ${truncateText(inv, 180)}`);
+    if (inv) lines.push(`Invalidation Rule: ${trimAtWordBoundary(inv, 180)}`);
   } else if (intent === 'socratic_hint') {
     const rule =
       primaryNode?.definition ||
@@ -810,8 +1009,8 @@ export async function runOfflineBrain(params: {
       topDoc?.invalidation ||
       'Check whether candle bodies confirm or reject the level before committing.';
     lines.push('Socratic Desk Coach (Rules & Hints Only)');
-    lines.push(`1. Structure Check: ${truncateText(rule, 200)} — What does the current bar sequence confirm?`);
-    lines.push(`2. Invalidation Check: ${truncateText(inv, 200)} — Where would your thesis be objectively wrong?`);
+    lines.push(`1. Structure Check: ${trimAtWordBoundary(rule, 200)} — What does the current bar sequence confirm?`);
+    lines.push(`2. Invalidation Check: ${trimAtWordBoundary(inv, 200)} — Where would your thesis be objectively wrong?`);
   } else if (intent === 'quiz_me') {
     if (primaryNode?.recall) {
       const r = primaryNode.recall;
@@ -827,7 +1026,7 @@ export async function runOfflineBrain(params: {
       const ans = topDoc.rules[0] || topDoc.summary;
       quiz = {
         prompt: `What is the core rule for ${topDoc.heading || topDoc.title}?`,
-        answer: truncateText(ans, 220),
+        answer: trimAtWordBoundary(ans, 220),
         explanation: topDoc.invalidation || topDoc.mistakes[0],
       };
       lines.push(`Quick Recall Check — ${topDoc.title}`);
@@ -836,31 +1035,57 @@ export async function runOfflineBrain(params: {
       lines.push('No curriculum quiz prompt matched that term yet. Try asking about FVG, MSS, or Breaker Block.');
     }
   } else if (intent === 'compare') {
-    const confusedEdge = primaryNode
-      ? kg.edges.find(
-          (e) =>
-            e.type === 'confused' &&
-            (e.from === primaryNode.id || e.to === primaryNode.id),
-        )
-      : undefined;
-    const confusedPartner = confusedEdge
-      ? kg.nodes.find(
-          (n) => n.id === (confusedEdge.from === primaryNode!.id ? confusedEdge.to : confusedEdge.from),
-        )
-      : undefined;
-    const nodeA = primaryNode;
-    const nodeB = confusedPartner || kgMatches[1];
+    const explicitPair = parseExplicitComparison(effectiveQuery);
+    const sideA = explicitPair ? resolveCompareSide(explicitPair.sideA, kg.nodes, rankedDocs) : null;
+    const sideB = explicitPair
+      ? resolveCompareSide(explicitPair.sideB, kg.nodes, rankedDocs, sideA?.id)
+      : null;
 
-    if (nodeA && nodeB) {
-      lines.push(`Side-by-Side: ${nodeA.shortTitle} vs ${nodeB.shortTitle}`);
-      lines.push(`• ${nodeA.shortTitle}: ${nodeA.definition} (Invalidation: ${nodeA.invalidation})`);
-      lines.push(`• ${nodeB.shortTitle}: ${nodeB.definition} (Invalidation: ${nodeB.invalidation})`);
-    } else if (topDoc && secondDoc) {
-      lines.push(`Side-by-Side: ${topDoc.title} vs ${secondDoc.title}`);
-      lines.push(`• ${topDoc.title}: ${truncateText(topDoc.summary, 180)}`);
-      lines.push(`• ${secondDoc.title}: ${truncateText(secondDoc.summary, 180)}`);
-    } else if (topDoc) {
-      lines.push(`${topDoc.title}: ${truncateText(topDoc.summary, 240)}`);
+    if (sideA && sideB) {
+      lines.push(`Side-by-Side: ${sideA.label} vs ${sideB.label}`);
+      lines.push(
+        `• ${sideA.label}: ${trimAtWordBoundary(sideA.summary, 180)}${sideA.invalidation ? ` (Invalidation: ${trimAtWordBoundary(sideA.invalidation, 140)})` : ''}`,
+      );
+      lines.push(
+        `• ${sideB.label}: ${trimAtWordBoundary(sideB.summary, 180)}${sideB.invalidation ? ` (Invalidation: ${trimAtWordBoundary(sideB.invalidation, 140)})` : ''}`,
+      );
+      for (const side of [sideA, sideB]) {
+        if (citations.length < 4 && !citations.some((c) => normalizeMentorRoute(c.route) === normalizeMentorRoute(side.route))) {
+          citations.push({
+            route: side.route,
+            title: side.title,
+            quote: trimAtWordBoundary(side.summary, 200),
+            heading: side.label,
+          });
+        }
+      }
+    } else {
+      const confusedEdge = !explicitPair && primaryNode
+        ? kg.edges.find(
+            (e) =>
+              e.type === 'confused' &&
+              (e.from === primaryNode.id || e.to === primaryNode.id),
+          )
+        : undefined;
+      const confusedPartner = confusedEdge
+        ? kg.nodes.find(
+            (n) => n.id === (confusedEdge.from === primaryNode!.id ? confusedEdge.to : confusedEdge.from),
+          )
+        : undefined;
+      const nodeA = primaryNode;
+      const nodeB = confusedPartner || kgMatches[1];
+
+      if (nodeA && nodeB) {
+        lines.push(`Side-by-Side: ${nodeA.shortTitle} vs ${nodeB.shortTitle}`);
+        lines.push(`• ${nodeA.shortTitle}: ${nodeA.definition} (Invalidation: ${nodeA.invalidation})`);
+        lines.push(`• ${nodeB.shortTitle}: ${nodeB.definition} (Invalidation: ${nodeB.invalidation})`);
+      } else if (topDoc && secondDoc) {
+        lines.push(`Side-by-Side: ${topDoc.title} vs ${secondDoc.title}`);
+        lines.push(`• ${topDoc.title}: ${trimAtWordBoundary(topDoc.summary, 180)}`);
+        lines.push(`• ${secondDoc.title}: ${trimAtWordBoundary(secondDoc.summary, 180)}`);
+      } else if (topDoc) {
+        lines.push(`${topDoc.title}: ${trimAtWordBoundary(topDoc.summary, 240)}`);
+      }
     }
   } else if (intent === 'invalidation_trap') {
     const inv =
@@ -871,8 +1096,8 @@ export async function runOfflineBrain(params: {
       topDoc?.mistakes[0] ||
       'Entering on wick probes or against HTF draw without displacement.';
     lines.push(`Invalidation & Trap Guard — ${primaryNode?.shortTitle || topDoc?.title || 'Curriculum Rule'}`);
-    lines.push(`Invalidation Trigger: ${truncateText(inv, 220)}`);
-    lines.push(`Common Mistake to Avoid: ${truncateText(mistake, 220)}`);
+    lines.push(`Invalidation Trigger: ${trimAtWordBoundary(inv, 220)}`);
+    lines.push(`Common Mistake to Avoid: ${trimAtWordBoundary(mistake, 220)}`);
   } else if (intent === 'why_principle') {
     const primaryMatchesTopDoc = Boolean(
       primaryNode &&
@@ -889,14 +1114,14 @@ export async function runOfflineBrain(params: {
         : topDoc.invalidation || topDoc.mistakes[0] || primaryNode?.invalidation;
     if (core) {
       if (effectiveBand === 'advanced') {
-        lines.push(`Trap Check (${primaryNode?.shortTitle || topDoc?.title || 'Concept'}): ${truncateText(trap || core, 220)}`);
+        lines.push(`Trap Check (${primaryNode?.shortTitle || topDoc?.title || 'Concept'}): ${trimAtWordBoundary(trap || core, 220)}`);
         lines.push('What structural condition invalidates this setup before entry? (Say "explain simply" for a direct breakdown.)');
       } else if (effectiveBand === 'developing') {
-        lines.push(`Core Principle: ${truncateText(core, 220)}`);
+        lines.push(`Core Principle: ${trimAtWordBoundary(core, 220)}`);
         lines.push(`Quick Check: Based on this rule, what invalidates ${primaryNode?.shortTitle || topDoc?.title || 'this setup'}?`);
       } else {
-        lines.push(`Core Principle: ${truncateText(core, 240)}`);
-        if (trap) lines.push(`Why Traders Get Trapped: ${truncateText(trap, 220)}`);
+        lines.push(`Core Principle: ${trimAtWordBoundary(core, 240)}`);
+        if (trap) lines.push(`Why Traders Get Trapped: ${trimAtWordBoundary(trap, 220)}`);
         if (relatedConcepts.length > 0) {
           lines.push(`Connected Concepts: ${relatedConcepts.map((c) => c.label).join(' · ')}`);
         }
@@ -908,18 +1133,18 @@ export async function runOfflineBrain(params: {
     if (core) {
       const inv = primaryNode?.invalidation || topDoc?.invalidation || topDoc?.mistakes[0];
       if (effectiveBand === 'advanced') {
-        lines.push(`Trap Check (${primaryNode?.shortTitle || topDoc?.title || 'LearnSMC'}): ${truncateText(inv || core, 220)}`);
+        lines.push(`Trap Check (${primaryNode?.shortTitle || topDoc?.title || 'LearnSMC'}): ${trimAtWordBoundary(inv || core, 220)}`);
         lines.push('Before acting on this, what invalidation edge must hold? (Say "explain simply" for a direct summary.)');
       } else if (effectiveBand === 'developing') {
-        lines.push(`Core Takeaway (${primaryNode?.shortTitle || topDoc?.title || 'LearnSMC'}): ${truncateText(core, 220)}`);
+        lines.push(`Core Takeaway (${primaryNode?.shortTitle || topDoc?.title || 'LearnSMC'}): ${trimAtWordBoundary(core, 220)}`);
         lines.push(`Check Your Read: What would invalidate ${primaryNode?.shortTitle || topDoc?.title || 'this setup'}?`);
       } else {
-        lines.push(`Core Takeaway (${primaryNode?.shortTitle || topDoc?.title || 'LearnSMC'}): ${truncateText(core, 240)}`);
+        lines.push(`Core Takeaway (${primaryNode?.shortTitle || topDoc?.title || 'LearnSMC'}): ${trimAtWordBoundary(core, 240)}`);
         if (topDoc?.rules[0]) {
-          lines.push(`Key Rule: ${truncateText(topDoc.rules[0], 200)}`);
+          lines.push(`Key Rule: ${trimAtWordBoundary(topDoc.rules[0], 200)}`);
         }
         if (inv) {
-          lines.push(`Watch-Out / Invalidation: ${truncateText(inv, 180)}`);
+          lines.push(`Watch-Out / Invalidation: ${trimAtWordBoundary(inv, 180)}`);
         }
       }
     }

@@ -379,15 +379,44 @@ export async function searchMentorBrain(
   return bounded;
 }
 
+/** Normalize missing spaces after punctuation or closing parens before a capital letter. */
+export function normalizeCaptionSpacing(text: string): string {
+  return (text || '')
+    .replace(/([.!?)\]])([A-Z])/g, '$1 $2')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Format visual summary with normalized punctuation spacing and deduplicated sentences. */
+export function formatVisualSummary(text: string): string {
+  const normalized = normalizeCaptionSpacing(text);
+  if (!normalized) return '';
+  const sentences = normalized.split(/(?<=[.!?])\s+/);
+  const seen = new Set<string>();
+  const deduped: string[] = [];
+  for (const s of sentences) {
+    const trimmed = s.trim();
+    if (!trimmed) continue;
+    const key = trimmed.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    deduped.push(trimmed);
+  }
+  return deduped.join(' ');
+}
+
 /** Split concatenated visual captions (e.g. "Short TitleDescription sentence...") into title + subtitle. */
 export function splitVisualCaption(rawCaption: string): { title: string; subtitle?: string } {
   const clean = (rawCaption || '').replace(/\s+/g, ' ').trim();
   if (!clean) return { title: '' };
   const match = clean.match(/^(.{8,120}?[a-z0-9)%?])([A-Z](?:[a-z]|\s+[a-z]).+)$/);
   if (match) {
-    return { title: match[1].trim(), subtitle: match[2].trim() };
+    return {
+      title: normalizeCaptionSpacing(match[1]),
+      subtitle: normalizeCaptionSpacing(match[2]),
+    };
   }
-  return { title: clean };
+  return { title: normalizeCaptionSpacing(clean) };
 }
 
 /** Return all VisualInventoryItems (including wave2Explanation when available) for a route. */

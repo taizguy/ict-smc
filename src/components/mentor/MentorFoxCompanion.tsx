@@ -8,6 +8,7 @@ import {
   loadFoxSnoozed,
   markShoulderTappedRoute,
   saveFoxSnoozed,
+  setExplicitVisualsTab,
   subscribeMentorPageContext,
   subscribeMentorPrefs,
   type FoxSide,
@@ -102,6 +103,9 @@ export const MentorFoxCompanion: React.FC<MentorFoxCompanionProps> = ({
   const [foxSnoozed, setFoxSnoozed] = useState<boolean>(() => loadFoxSnoozed());
   const [shoulderTap, setShoulderTap] = useState<{ text: string; prompt: string } | null>(null);
   const [routePath, setRoutePath] = useState<string>(() => getMentorPageContext().route);
+  const [pillAlign, setPillAlign] = useState<'left' | 'right'>(() =>
+    (initialRtl && initialSide === 'end') || (!initialRtl && initialSide === 'start') ? 'left' : 'right',
+  );
   const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() =>
     typeof window !== 'undefined' &&
     typeof window.matchMedia === 'function' &&
@@ -192,6 +196,24 @@ export const MentorFoxCompanion: React.FC<MentorFoxCompanionProps> = ({
   const isParked =
     foxParked || examLocked || isCanvasRoute || canvasInteracted || prefersReducedMotion;
 
+  const syncPillAlign = () => {
+    if (typeof window === 'undefined') return;
+    const vw = window.innerWidth || 1280;
+    const center = xRef.current + getFoxWidthPx() / 2;
+    setPillAlign(center >= vw / 2 ? 'right' : 'left');
+  };
+
+  // Track explicit tab:'visuals' on learnsmc:open-mentor so 0-visual pages only stay on Visuals if requested
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onMentorOpenEvent = (e: Event) => {
+      const detail = (e as CustomEvent<{ tab?: string }>).detail;
+      setExplicitVisualsTab(detail?.tab === 'visuals');
+    };
+    window.addEventListener('learnsmc:open-mentor', onMentorOpenEvent);
+    return () => window.removeEventListener('learnsmc:open-mentor', onMentorOpenEvent);
+  }, []);
+
   // Snap to parked corner whenever parked, flipped, or resized
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -207,6 +229,7 @@ export const MentorFoxCompanion: React.FC<MentorFoxCompanionProps> = ({
       if (actorRef.current) {
         actorRef.current.style.transform = `translate3d(${Math.round(xRef.current)}px, 0, 0)`;
       }
+      syncPillAlign();
     };
     applyTransform();
     window.addEventListener('resize', applyTransform, { passive: true });
@@ -311,6 +334,7 @@ export const MentorFoxCompanion: React.FC<MentorFoxCompanionProps> = ({
       }
       if (seenWrongKeys.size >= 2) {
         markShoulderTappedRoute(routePath);
+        syncPillAlign();
         setShoulderTap({
           text: isRtl ? 'دو غلطیاں — سقراطی اشارے کے لیے ٹیپ کریں' : 'Two misses here — tap for a Socratic hint',
           prompt: `Give me a Socratic hint for ${document.title.replace(/\s*\|\s*LearnSMC.*$/i, '').trim() || 'this exercise'}`,
@@ -343,6 +367,7 @@ export const MentorFoxCompanion: React.FC<MentorFoxCompanionProps> = ({
     const timer = window.setTimeout(() => {
       if (hasShoulderTappedRoute(routePath)) return;
       markShoulderTappedRoute(routePath);
+      syncPillAlign();
       setShoulderTap({
         text: isRtl ? 'اس ڈایاگرام کی مختصر وضاحت دیکھنا چاہیں گے؟' : 'Want a quick walkthrough of this diagram?',
         prompt: `Explain this diagram: ${activeVisualTitle || 'this figure'}`,
@@ -414,7 +439,7 @@ export const MentorFoxCompanion: React.FC<MentorFoxCompanionProps> = ({
         style={{ transform: `translate3d(${Math.round(xRef.current)}px, 0, 0)` }}
       >
         {shoulderTap && !examLocked && (
-          <div className="mentor-fox-tap-pill" dir={isRtl ? 'rtl' : 'ltr'}>
+          <div className={`mentor-fox-tap-pill is-align-${pillAlign}`} dir={isRtl ? 'rtl' : 'ltr'}>
             <button type="button" className="mentor-fox-tap-body" onClick={openShoulderTap}>
               {shoulderTap.text}
             </button>
@@ -433,14 +458,23 @@ export const MentorFoxCompanion: React.FC<MentorFoxCompanionProps> = ({
           className="mentor-fox-btn"
           aria-label="Open LearnSMC Mentor"
           data-fox-state={effectiveState}
-          onClick={onOpen}
-          onMouseEnter={() => setIsHovered(true)}
+          onClick={() => {
+            setExplicitVisualsTab(false);
+            onOpen();
+          }}
+          onMouseEnter={() => {
+            syncPillAlign();
+            setIsHovered(true);
+          }}
           onMouseLeave={() => setIsHovered(false)}
-          onFocus={() => setIsHovered(true)}
+          onFocus={() => {
+            syncPillAlign();
+            setIsHovered(true);
+          }}
           onBlur={() => setIsHovered(false)}
         >
           {isHovered && !shoulderTap && (
-            <span className="mentor-fox-pill" dir={isRtl ? 'rtl' : 'ltr'}>
+            <span className={`mentor-fox-pill is-align-${pillAlign}`} dir={isRtl ? 'rtl' : 'ltr'}>
               {pillText}
             </span>
           )}

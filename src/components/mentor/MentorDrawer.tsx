@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import './mentor.css';
 import {
+  formatVisualSummary,
   getVisualExplanationsForRoute,
   searchMentorBrain,
   splitVisualCaption,
@@ -30,6 +31,7 @@ import {
 } from '../../utils/mentor/mentorBrainClient';
 import {
   clearMentorSession,
+  consumeExplicitVisualsTab,
   getMentorPageContext,
   loadFoxSide,
   loadMentorSession,
@@ -37,6 +39,7 @@ import {
   saveFoxSide,
   saveFoxSnoozed,
   saveMentorSession,
+  savePendingTeachBack,
   subscribeMentorPageContext,
   subscribeMentorPrefs,
   type FoxSide,
@@ -54,6 +57,7 @@ import { readLearnerMastery, type OverdueRecallItem } from '../../utils/mentor/m
 import { useViewportContext } from '../../utils/mentor/useViewportContext';
 import {
   runOfflineBrain,
+  shouldClearPendingTeachBack,
   type RelatedConceptPill,
 } from '../../utils/mentor/offlineBrainEngine';
 import {
@@ -209,8 +213,11 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
   const [translatedVisuals, setTranslatedVisuals] = useState<Record<string, string>>({});
   const [foxSide, setFoxSide] = useState<FoxSide>(() => loadFoxSide());
 
+  const bodyRef = useRef<HTMLDivElement | null>(null);
   const chatEndRef = useRef<HTMLDivElement | null>(null);
   const streamAbortRef = useRef<AbortController | null>(null);
+  const userSelectedTabRef = useRef<boolean>(false);
+  const explicitVisualsRef = useRef<boolean>(consumeExplicitVisualsTab());
   const viewportCtx = useViewportContext(true, ctx.examLocked);
 
   const label = useCallback(
@@ -313,6 +320,12 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
   }, [effectiveLocale, expandedVisualId, visuals, translatedVisuals]);
 
   useEffect(() => {
+    if (shouldClearPendingTeachBack(loadPendingTeachBack(), ctx)) {
+      savePendingTeachBack(null);
+    }
+  }, [ctx.route, ctx.socraticOnly, ctx.blindModeActive, ctx.examLocked]);
+
+  useEffect(() => {
     if (initialTab) setActiveTab(initialTab);
   }, [initialTab]);
 
@@ -325,6 +338,7 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
 
   useEffect(() => {
     let active = true;
+    userSelectedTabRef.current = false;
     setVisualsLoading(true);
     getVisualExplanationsForRoute(ctx.route)
       .then((items) => {
@@ -334,7 +348,14 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
           setExpandedVisualId(initialElementId);
         } else if (items.length > 0 && !expandedVisualId) {
           setExpandedVisualId(items[0].elementId);
+        } else if (
+          items.length === 0 &&
+          !userSelectedTabRef.current &&
+          !explicitVisualsRef.current
+        ) {
+          setActiveTab((prev) => (prev === 'visuals' ? 'chat' : prev));
         }
+        explicitVisualsRef.current = false;
       })
       .finally(() => {
         if (active) setVisualsLoading(false);
@@ -371,9 +392,14 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
 
   useEffect(() => {
     if (activeTab === 'chat') {
-      chatEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      window.requestAnimationFrame(() => {
+        if (bodyRef.current) {
+          bodyRef.current.scrollTop = bodyRef.current.scrollHeight;
+        }
+        chatEndRef.current?.scrollIntoView({ block: 'end' });
+      });
     }
-  }, [turns, activeTab, chatLoading]);
+  }, [turns.length, activeTab, chatLoading, streamingText]);
 
   const handleHighlightOnPage = (selector: string, visualId?: string) => {
     spotlightVisualOnPage({ selector, visualId, examLocked: ctx.examLocked });
@@ -419,6 +445,10 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
     } else if (trimmed.startsWith('/quiz')) {
       const rest = trimmed.slice(5).trim();
       question = rest ? `Quiz me on ${rest}` : `Quiz me on ${ctx.pageTitle}`;
+    }
+
+    if (shouldClearPendingTeachBack(loadPendingTeachBack(), effectiveCtx, trimmed)) {
+      savePendingTeachBack(null);
     }
 
     const isTeachBackFlow =
@@ -829,7 +859,10 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                 role="tab"
                 aria-selected={activeTab === 'visuals'}
                 className="mentor-tab-btn"
-                onClick={() => setActiveTab('visuals')}
+                onClick={() => {
+                  userSelectedTabRef.current = true;
+                  setActiveTab('visuals');
+                }}
               >
                 <Sparkles size={14} />
                 <span>{label('Visuals')}</span>
@@ -840,7 +873,10 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                 role="tab"
                 aria-selected={activeTab === 'lookup'}
                 className="mentor-tab-btn"
-                onClick={() => setActiveTab('lookup')}
+                onClick={() => {
+                  userSelectedTabRef.current = true;
+                  setActiveTab('lookup');
+                }}
               >
                 <Search size={14} />
                 <span>{label('Lookup')}</span>
@@ -850,14 +886,17 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                 role="tab"
                 aria-selected={activeTab === 'chat'}
                 className="mentor-tab-btn"
-                onClick={() => setActiveTab('chat')}
+                onClick={() => {
+                  userSelectedTabRef.current = true;
+                  setActiveTab('chat');
+                }}
               >
                 <MessageSquare size={14} />
                 <span>{label('Ask Mentor')}</span>
               </button>
             </nav>
 
-            <div className="mentor-body">
+            <div className="mentor-body" ref={bodyRef}>
               {activeTab === 'visuals' && (
                 <>
                   {visualsLoading ? (
@@ -871,7 +910,9 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                       const isExpanded = expandedVisualId === vis.elementId;
                       const exp = vis.wave2Explanation;
                       const { title: visTitle, subtitle: visSubtitle } = splitVisualCaption(vis.caption);
-                      const rawSummaryText = exp?.summary || (visSubtitle ? `${visTitle} — ${visSubtitle}` : visTitle);
+                      const rawSummaryText = formatVisualSummary(
+                        exp?.summary || (visSubtitle ? `${visTitle} — ${visSubtitle}` : visTitle),
+                      );
                       const translatedSummary =
                         effectiveLocale === 'ur' ? translatedVisuals[vis.elementId] : undefined;
                       const summaryText = translatedSummary || rawSummaryText;
@@ -1262,6 +1303,13 @@ export const MentorDrawer: React.FC<MentorDrawerProps> = ({
                       className="mentor-input"
                       value={chatInput}
                       onChange={(e) => setChatInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          void submitQuestion(chatInput);
+                        }
+                      }}
                       disabled={ctx.examLocked || chatLoading}
                       placeholder={label('Ask or type /teach, /quiz, /visual…')}
                     />

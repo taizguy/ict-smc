@@ -20,6 +20,9 @@ export interface MentorUiPhaseResult {
   enChipsNoUrduOrTofu: boolean;
   spaExamLockReactive: boolean;
   teachBackOk: boolean;
+  bosVsChochOk: boolean;
+  noMidWordTruncationOk: boolean;
+  staleTeachBackClearedOnNavOk: boolean;
   spotlightTriggered: boolean;
   flipAndSnoozeOk: boolean;
   darkModeBg: string | null;
@@ -342,6 +345,47 @@ export async function runMentorUiPhase(params: {
     await fail(ch1Route, `Teach-the-Fox grading failed: "${(teachGradeText || '').slice(0, 140)}".`, 'mentor-teach-back-failed');
   }
 
+  // BOS vs CHoCH explicit two-sided comparison + word-boundary truncation check
+  const cmpPrevCount = await page.locator('.mentor-msg.is-assistant').count();
+  await page.locator('.mentor-composer input.mentor-input').fill('BOS vs CHoCH');
+  await page.locator('.mentor-composer input.mentor-input').press('Enter');
+  await page
+    .waitForFunction(
+      (prevCount) => {
+        const nodes = document.querySelectorAll('.mentor-msg.is-assistant .mentor-msg-text');
+        if (nodes.length <= prevCount) return false;
+        const text = nodes[nodes.length - 1]?.textContent?.trim() || '';
+        return text.length > 0 && !/thinking/i.test(text);
+      },
+      cmpPrevCount,
+      { timeout: 10000 },
+    )
+    .catch(() => undefined);
+  const bosChochText = await page.locator('.mentor-msg.is-assistant .mentor-msg-text').last().textContent().catch(() => '');
+  const bosVsChochOk = Boolean(
+    bosChochText &&
+      /\bBOS\b/i.test(bosChochText) &&
+      /\bCHoCH\b/i.test(bosChochText) &&
+      !/BOS\s+vs\s+MSS|MSS\s+vs\s+BOS/i.test(bosChochText),
+  );
+  if (!bosVsChochOk) {
+    await fail(ch1Route, `Explicit "BOS vs CHoCH" comparison failed: "${(bosChochText || '').slice(0, 160)}".`, 'mentor-bos-vs-choch-failed');
+  }
+
+  const noMidWordTruncationOk = await page.evaluate(() => {
+    const paras = Array.from(document.querySelectorAll('.mentor-msg.is-assistant .mentor-msg-para'));
+    return (
+      paras.length > 0 &&
+      paras.every((p) => {
+        const txt = (p.textContent || '').trim();
+        return !/\s\w{1,2}(?:\.\.\.|…)$/.test(txt);
+      })
+    );
+  });
+  if (!noMidWordTruncationOk) {
+    await fail(ch1Route, 'Detected mid-word truncation (/\\s\\w{1,2}\\.\\.\\.$/) in offline mentor answer.', 'mentor-mid-word-truncation');
+  }
+
   // Flip Corner & Hide/Snooze re-summon check
   let flipAndSnoozeOk = false;
   await page.locator('.mentor-header-actions button[aria-label="Flip"]').click();
@@ -539,7 +583,68 @@ export async function runMentorUiPhase(params: {
     await spaContext.close();
   }
 
-  // 4. Storage isolation & sessionStorage persistence check
+  // 4. Stale /teach state cleared when navigating from Ch. 1 to /tools/chartlab/
+  let staleTeachBackClearedOnNavOk = false;
+  const staleTeachContext = await session.browser.newContext({ viewport: { width: 1440, height: 900 } });
+  try {
+    const stalePage = await staleTeachContext.newPage();
+    await stalePage.goto(`${config.targetUrl}${ch1Route}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await waitForAppHydrated(stalePage);
+    await stalePage.locator('button[aria-label="Open LearnSMC Mentor"]').click();
+    await stalePage.waitForSelector('.mentor-drawer', { state: 'visible', timeout: 15000 });
+    await stalePage.locator('.mentor-tabs button[role="tab"]').nth(2).click();
+    await stalePage.locator('.mentor-arcade-chip', { hasText: /Teach Fox/i }).first().click();
+    await stalePage
+      .waitForFunction(
+        () => {
+          const nodes = document.querySelectorAll('.mentor-msg.is-assistant .mentor-msg-text');
+          const text = nodes[nodes.length - 1]?.textContent?.trim() || '';
+          return /Teach-the-Fox/i.test(text);
+        },
+        undefined,
+        { timeout: 10000 },
+      )
+      .catch(() => undefined);
+
+    const chartLabRoute = '/tools/chartlab/';
+    await stalePage.goto(`${config.targetUrl}${chartLabRoute}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await waitForAppHydrated(stalePage);
+    await stalePage.locator('button[aria-label="Open LearnSMC Mentor"]').click();
+    await stalePage.waitForSelector('.mentor-drawer', { state: 'visible', timeout: 15000 });
+    await stalePage.waitForSelector('.mentor-composer input.mentor-input', { state: 'visible', timeout: 10000 });
+    const prevCount = await stalePage.locator('.mentor-msg.is-assistant').count();
+    await stalePage.locator('.mentor-composer input.mentor-input').fill('Give me a hint on FVG');
+    await stalePage.locator('.mentor-composer input.mentor-input').press('Enter');
+    await stalePage
+      .waitForFunction(
+        (prev) => {
+          const nodes = document.querySelectorAll('.mentor-msg.is-assistant .mentor-msg-text');
+          if (nodes.length <= prev) return false;
+          const text = nodes[nodes.length - 1]?.textContent?.trim() || '';
+          return text.length > 0 && !/thinking/i.test(text);
+        },
+        prevCount,
+        { timeout: 10000 },
+      )
+      .catch(() => undefined);
+    const chartLabReply = await stalePage.locator('.mentor-msg.is-assistant .mentor-msg-text').last().textContent().catch(() => '');
+    staleTeachBackClearedOnNavOk = Boolean(
+      chartLabReply &&
+        chartLabReply.trim().length > 20 &&
+        !/What You Nailed|Teach-the-Fox Review/i.test(chartLabReply),
+    );
+    if (!staleTeachBackClearedOnNavOk) {
+      await fail(
+        chartLabRoute,
+        `Stale /teach state leaked across navigation to Chart Lab: "${(chartLabReply || '').slice(0, 140)}".`,
+        'mentor-stale-teachback-leak',
+      );
+    }
+  } finally {
+    await staleTeachContext.close();
+  }
+
+  // 5. Storage isolation & sessionStorage persistence check
   const finalStorage = await readProtectedStorageSnapshot(session);
   const storageIsolated = JSON.stringify(initialStorage) === JSON.stringify(finalStorage);
   if (!storageIsolated) {
@@ -572,6 +677,9 @@ export async function runMentorUiPhase(params: {
     enChipsNoUrduOrTofu,
     spaExamLockReactive,
     teachBackOk,
+    bosVsChochOk,
+    noMidWordTruncationOk,
+    staleTeachBackClearedOnNavOk,
     spotlightTriggered,
     flipAndSnoozeOk,
     darkModeBg,

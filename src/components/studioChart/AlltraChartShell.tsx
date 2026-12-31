@@ -375,8 +375,10 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
         setCanUndo(u);
         setCanRedo(r);
       },
-      onContextMenu: (x, y, drawingId, price, barIndex, epoch) =>
-        setContextMenu({ clientX: x, clientY: y, drawingId, price, barIndex, epoch }),
+      onContextMenu: (x, y, drawingId, price, barIndex, epoch) => {
+        setClickedCandle(null);
+        setContextMenu({ clientX: x, clientY: y, drawingId, price, barIndex, epoch });
+      },
       onDoubleClickDrawing: (d) => {
         setEditingLabelId(d.id);
         setLabelDraft(d.label || '');
@@ -385,7 +387,10 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
       onBracketUpdated: (id, patch) => callbacksRef.current.onBracketUpdated?.(id, patch),
       onModifyPositionLevels: (payload) => callbacksRef.current.onModifyPositionLevels?.(payload),
       onVisibleRangeChange: (range) => callbacksRef.current.onVisibleRangeChange?.(range),
-      onCandleClick: (payload) => setClickedCandle(payload),
+      onCandleClick: (payload) => {
+        setContextMenu(null);
+        setClickedCandle(payload);
+      },
     });
     engine.setSymbolLabel(symbolLabel);
     engine.setBlindMode(blindMode);
@@ -394,6 +399,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
     const syncTheme = () => {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       engine.setTheme(isDark ? 'dark' : 'light');
+      setClickedCandle(null);
     };
     syncTheme();
     const themeObserver = new MutationObserver(syncTheme);
@@ -410,6 +416,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   }, []);
 
   useEffect(() => {
+    setHoverBar(null);
     const prev = prevBarsMetaRef.current;
     const nextLastTime = activeBars.length ? activeBars[activeBars.length - 1].time : 0;
     const isPrepend =
@@ -990,7 +997,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
                   <span>H {statusBar.high.toFixed(2)}</span>
                   <span>L {statusBar.low.toFixed(2)}</span>
                   <span>C {statusBar.close.toFixed(2)}</span>
-                  <span style={{ color: changePts >= 0 ? '#16a34a' : '#dc2626' }}>
+                  <span style={{ color: changePts >= 0 ? 'var(--studio-green)' : 'var(--studio-red)' }}>
                     {changePts >= 0 ? '+' : ''}
                     {changePts.toFixed(2)} ({changePct >= 0 ? '+' : ''}
                     {changePct.toFixed(2)}%)
@@ -1039,8 +1046,11 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
             const isUp = bar.close >= bar.open;
             const stageW = stageRef.current?.clientWidth ?? 680;
             const stageH = stageRef.current?.clientHeight ?? 420;
-            const left = Math.max(10, Math.min(stageW - 295, x - 120));
-            const top = y > 90 ? Math.max(44, y - 66) : Math.min(stageH - 80, y + 24);
+            const plotW = Math.max(200, stageW - 76);
+            const plotH = Math.max(140, stageH - 32);
+            const popW = 280;
+            const left = x + 150 > plotW ? Math.max(10, x - popW - 14) : Math.max(10, Math.min(plotW - popW - 6, x - 120));
+            const top = y > 90 ? Math.max(44, y - 66) : Math.min(plotH - 80, y + 24);
             return (
               <div
                 className="studio-ohlc-popover studio-num"
@@ -1050,7 +1060,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
               >
                 <div className="studio-ohlc-popover-head">
                   <span>{formatCrosshairTimestamp(bar.time, settings.tz, tf)}</span>
-                  <span style={{ color: isUp ? '#16a34a' : '#dc2626', fontWeight: 700 }}>
+                  <span style={{ color: isUp ? 'var(--studio-green)' : 'var(--studio-red)', fontWeight: 700 }}>
                     {pct >= 0 ? '+' : ''}{pct.toFixed(2)}%
                   </span>
                   <button
@@ -1559,14 +1569,23 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
 
       {canPortal &&
         contextMenu &&
-        createPortal(
-          <div
-            className="studio-portal-popover"
-            style={{
-              ...clampPopoverPos(contextMenu.clientX, contextMenu.clientY, 220),
-              minWidth: 200,
-            }}
-          >
+        (() => {
+          const rect = stageRef.current?.getBoundingClientRect();
+          const maxRight = rect ? rect.right - 72 : window.innerWidth - 16;
+          const maxBottom = rect ? rect.bottom - 32 : window.innerHeight - 16;
+          const menuW = 220;
+          const menuH = 190;
+          const clampedLeft = Math.max(8, Math.min(contextMenu.clientX, maxRight - menuW));
+          const clampedTop = Math.max(8, Math.min(contextMenu.clientY, maxBottom - menuH));
+          return createPortal(
+            <div
+              className="studio-portal-popover"
+              style={{
+                left: clampedLeft,
+                top: clampedTop,
+                minWidth: 200,
+              }}
+            >
             {contextMenu.drawingId ? (
               <>
                 <button
@@ -1635,8 +1654,9 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
               </>
             )}
           </div>,
-          document.body,
-        )}
+            document.body,
+          );
+        })()}
 
       {canPortal &&
         editingLabelId &&

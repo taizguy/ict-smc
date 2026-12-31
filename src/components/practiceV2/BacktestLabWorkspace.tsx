@@ -224,6 +224,27 @@ function isEditableEventTarget(target: EventTarget | null): boolean {
   return Boolean(target.closest('input, textarea, select, [contenteditable]'));
 }
 
+function formatSignedUsd(val: number, decimals = 0): string {
+  return val < 0 ? `-$${Math.abs(val).toFixed(decimals)}` : `+$${val.toFixed(decimals)}`;
+}
+
+function formatUsd(val: number, decimals = 0): string {
+  return val < 0 ? `-$${Math.abs(val).toFixed(decimals)}` : `$${val.toFixed(decimals)}`;
+}
+
+function renderBidiText(text: string): React.ReactNode {
+  const parts = text.split(/(\b\d{1,2}:\d{2}(?:[–-]\d{1,2}:\d{2})?\s*ET\b|\b\d+[mMhHdD](?:\/\d+[mMhHdD])*\b|>=\s*\d+(?:\.\d+)?R)/g);
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? (
+      <bdi key={idx} dir="ltr" className="bt-rtl-bdi">
+        {part}
+      </bdi>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    ),
+  );
+}
+
 const JOURNAL_STORAGE_KEY = 'learnsmc_backtest_journal_v2';
 
 function loadSavedJournal(): ClosedTrade[] {
@@ -921,9 +942,14 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     [baseBars, cursorTs, openTrade, pendingOrder, advanceExecutionBars],
   );
 
-  // Input-safe keyboard shortcuts
+  // Input-safe keyboard shortcuts + Escape dismissal for Go To & Lesson Drawer
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (goToOpen) setGoToOpen(false);
+        if (lessonDrawerOpen) setLessonDrawerOpen(false);
+        return;
+      }
       if (isEditableEventTarget(e.target)) return;
       const key = e.key.toLowerCase();
       if (e.code === 'Space' && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -956,6 +982,17 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   });
+
+  useEffect(() => {
+    if (!goToOpen) return;
+    const closeGoTo = () => setGoToOpen(false);
+    window.addEventListener('scroll', closeGoTo, true);
+    window.addEventListener('resize', closeGoTo);
+    return () => {
+      window.removeEventListener('scroll', closeGoTo, true);
+      window.removeEventListener('resize', closeGoTo);
+    };
+  }, [goToOpen]);
 
   useEffect(() => {
     if (labMode !== 'prop' || !propAttempt || !currentBaseBar) return;
@@ -1672,28 +1709,20 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         {t('Watch 1 Example →')}
       </a>
 
-      <span className="studio-num" style={{ fontSize: 11.5, padding: '2px 7px', borderRadius: 5, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
-        BAL <strong>${balance.toFixed(0)}</strong>
+      <span className="studio-num bt-metric-pill">
+        BAL <strong>{formatUsd(balance, 0)}</strong>
       </span>
-      <span className="studio-num" style={{ fontSize: 11.5, padding: '2px 7px', borderRadius: 5, background: realizedPnl >= 0 ? '#f0fdf4' : '#fef2f2', color: realizedPnl >= 0 ? '#15803d' : '#b91c1c' }}>
-        RP&amp;L {realizedPnl >= 0 ? '+' : ''}${realizedPnl.toFixed(0)}
+      <span className={`studio-num bt-metric-pill ${realizedPnl >= 0 ? 'bt-metric-pill--pos' : 'bt-metric-pill--neg'}`}>
+        RP&amp;L <bdi dir="ltr">{formatSignedUsd(realizedPnl, 0)}</bdi>
       </span>
-      <span className="studio-num" style={{ fontSize: 11.5, padding: '2px 7px', borderRadius: 5, background: unrealizedPnl >= 0 ? '#f0fdf4' : '#fef2f2', color: unrealizedPnl >= 0 ? '#15803d' : '#b91c1c' }}>
-        UP&amp;L {unrealizedPnl >= 0 ? '+' : ''}${unrealizedPnl.toFixed(0)}
+      <span className={`studio-num bt-metric-pill ${unrealizedPnl >= 0 ? 'bt-metric-pill--pos' : 'bt-metric-pill--neg'}`}>
+        UP&amp;L <bdi dir="ltr">{formatSignedUsd(unrealizedPnl, 0)}</bdi>
       </span>
-      <span className="studio-num" style={{ fontSize: 11.5, padding: '2px 7px', borderRadius: 5, background: '#f8fafc', border: '1px solid #e2e8f0', color: '#475569' }}>
-        MLL ${mllFloor.toFixed(0)}
+      <span className="studio-num bt-metric-pill bt-muted">
+        MLL <bdi dir="ltr">{formatUsd(mllFloor, 0)}</bdi>
       </span>
       <span
-        className="studio-num"
-        style={{
-          fontSize: 11.5,
-          padding: '2px 7px',
-          borderRadius: 5,
-          background: processScore.score >= 85 ? '#f0fdf4' : processScore.score >= 65 ? '#fefce8' : '#fef2f2',
-          color: processScore.score >= 85 ? '#15803d' : processScore.score >= 65 ? '#a16207' : '#b91c1c',
-          border: '1px solid #e2e8f0',
-        }}
+        className={`studio-num bt-metric-pill ${processScore.score >= 85 ? 'bt-metric-pill--pos' : processScore.score >= 65 ? 'bt-metric-pill--warn' : 'bt-metric-pill--neg'}`}
         title="Process adherence score (0-100)"
       >
         {t('Process')} <bdi dir="ltr"><strong>{processScore.score}</strong>/100</bdi>
@@ -1840,15 +1869,8 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       </div>
       {baseTf === '5m' && (
         <span
-          className="studio-num"
-          style={{
-            fontSize: 10.5,
-            padding: '2px 6px',
-            borderRadius: 4,
-            background: '#f1f5f9',
-            border: '1px solid #cbd5e1',
-            color: '#475569',
-          }}
+          className="studio-num bt-metric-pill bt-muted"
+          style={{ fontSize: 10.5 }}
           title="Finest stored resolution for this session date is 5m"
         >
           Base: 5m
@@ -1903,7 +1925,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         </button>
       </div>
 
-      <div style={{ border: '1px solid #e2e8f0', borderRadius: 6, background: '#ffffff', overflow: 'hidden' }}>
+      <div className="bt-dock-card" style={{ overflow: 'hidden' }}>
         <button
           type="button"
           onClick={() => setChecklistOpen((v) => !v)}
@@ -1913,9 +1935,9 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '5px 8px',
-            background: '#f8fafc',
+            background: 'var(--studio-surface-subtle)',
             border: 0,
-            color: '#0f172a',
+            color: 'var(--studio-text)',
             fontSize: 11,
             fontWeight: 700,
             cursor: 'pointer',
@@ -1929,7 +1951,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         {checklistOpen && (
           <div style={{ padding: '6px 8px', display: 'flex', flexDirection: 'column', gap: 5 }}>
             {activeGuide.checklist.map((step, i) => (
-              <label key={step} style={{ display: 'flex', alignItems: 'flex-start', gap: 6, fontSize: 11, color: '#334155', cursor: 'pointer' }}>
+              <label key={step} style={{ display: 'flex', alignItems: 'flex-start', gap: 6, fontSize: 11, color: 'var(--studio-text)', cursor: 'pointer' }}>
                 <input
                   type="checkbox"
                   checked={Boolean(checklistState[i])}
@@ -1937,7 +1959,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
                     setChecklistState((prev) => prev.map((v, idx) => (idx === i ? e.target.checked : v)))
                   }
                 />
-                <span>{t(step)}</span>
+                <span>{renderBidiText(t(step))}</span>
               </label>
             ))}
           </div>
@@ -1946,12 +1968,11 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
       {sessionOutcome && (
         <div
+          className={`bt-metric-pill ${sessionOutcome.kind === 'win' ? 'bt-metric-pill--pos' : 'bt-metric-pill--warn'}`}
           style={{
             padding: '6px 8px',
             borderRadius: 6,
             fontSize: 11,
-            background: sessionOutcome.kind === 'win' ? '#dcfce7' : '#fef3c7',
-            color: sessionOutcome.kind === 'win' ? '#166534' : '#92400e',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -1960,7 +1981,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         >
           <span>
             {sessionOutcome.kind === 'win'
-              ? `Session Complete (+$${sessionOutcome.pnl.toFixed(0)})`
+              ? `Session Complete (${formatSignedUsd(sessionOutcome.pnl, 0)})`
               : 'Session Stop Hit — Tag mistake & advance'}
           </span>
           <button
@@ -1974,7 +1995,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         </div>
       )}
 
-      <div style={{ fontWeight: 700, fontSize: 13, color: '#0f172a' }}>{t('Execution Ticket')}</div>
+      <div style={{ fontWeight: 700, fontSize: 13, color: 'var(--studio-text)' }}>{t('Execution Ticket')}</div>
 
       <label style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: 11 }}>
         <span>{t('Playbook Tag')}</span>
@@ -2075,7 +2096,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         </label>
       </div>
 
-      <div className="studio-num" style={{ display: 'flex', justifyContent: 'space-between', padding: '5px 8px', background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 5 }}>
+      <div className="studio-num bt-dock-card" style={{ display: 'flex', justifyContent: 'space-between', padding: '5px 8px' }}>
         <span>{t('Whole Contracts')}</span>
         <strong><bdi dir="ltr">{wholeContracts} {activeInstrumentSymbol}</bdi></strong>
       </div>
@@ -2102,7 +2123,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
               <ArrowDownRight size={14} /> {t('Sell Market')}
             </button>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: 6, background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 5 }}>
+          <div className="bt-dock-subtle" style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: 6 }}>
             <select
               aria-label="Skip setup reason"
               value={skipReason}
@@ -2203,33 +2224,33 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
       <div style={{ fontWeight: 700, fontSize: 12.5, marginTop: 4 }}>{t('Performance Scorecard')}</div>
       <div className="studio-num" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 5, padding: 6 }}>
-          <div style={{ fontSize: 10.5, color: '#64748b' }}>{t('Win Rate')}</div>
+        <div className="bt-dock-card" style={{ padding: 6 }}>
+          <div className="bt-muted" style={{ fontSize: 10.5 }}>{t('Win Rate')}</div>
           <strong><bdi dir="ltr">{stats.winRate.toFixed(0)}%</bdi></strong>
         </div>
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 5, padding: 6 }}>
-          <div style={{ fontSize: 10.5, color: '#64748b' }}>{t('Profit Factor')}</div>
+        <div className="bt-dock-card" style={{ padding: 6 }}>
+          <div className="bt-muted" style={{ fontSize: 10.5 }}>{t('Profit Factor')}</div>
           <strong><bdi dir="ltr">{stats.pf.toFixed(2)}</bdi></strong>
         </div>
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 5, padding: 6 }}>
-          <div style={{ fontSize: 10.5, color: '#64748b' }}>{t('Expectancy')}</div>
+        <div className="bt-dock-card" style={{ padding: 6 }}>
+          <div className="bt-muted" style={{ fontSize: 10.5 }}>{t('Expectancy')}</div>
           <strong><bdi dir="ltr">{stats.expR >= 0 ? '+' : ''}{stats.expR.toFixed(2)}R</bdi></strong>
         </div>
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 5, padding: 6 }}>
-          <div style={{ fontSize: 10.5, color: '#64748b' }}>{t('Net P&L')}</div>
-          <strong style={{ color: stats.net >= 0 ? '#16a34a' : '#dc2626' }}>
-            <bdi dir="ltr">{stats.net >= 0 ? '+' : ''}${stats.net.toFixed(2)}</bdi>
+        <div className="bt-dock-card" style={{ padding: 6 }}>
+          <div className="bt-muted" style={{ fontSize: 10.5 }}>{t('Net P&L')}</div>
+          <strong className={stats.net >= 0 ? 'bt-pos' : 'bt-neg'}>
+            <bdi dir="ltr">{formatSignedUsd(stats.net, 2)}</bdi>
           </strong>
         </div>
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 5, padding: 6, gridColumn: '1 / -1', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span style={{ fontSize: 10.5, color: '#64748b' }}>{t('Process Score')} (<bdi dir="ltr">{sessionStore.skippedSetups.length}</bdi> {t('skips')})</span>
+        <div className="bt-dock-card" style={{ padding: 6, gridColumn: '1 / -1', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span className="bt-muted" style={{ fontSize: 10.5 }}>{t('Process Score')} (<bdi dir="ltr">{sessionStore.skippedSetups.length}</bdi> {t('skips')})</span>
           <strong><bdi dir="ltr">{processScore.score}/100</bdi> · {t(processScore.label)}</strong>
         </div>
       </div>
 
       {equityCurveSvg && (
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 5, padding: 6 }}>
-          <div style={{ fontSize: 10, color: '#64748b', marginBottom: 2 }}>Equity Curve ($50k Base)</div>
+        <div className="bt-dock-card" style={{ padding: 6 }}>
+          <div className="bt-muted" style={{ fontSize: 10, marginBottom: 2 }}>Equity Curve ($50k Base)</div>
           <svg width="100%" height={equityCurveSvg.h} viewBox={`0 0 ${equityCurveSvg.w} ${equityCurveSvg.h}`} preserveAspectRatio="none">
             <path d={equityCurveSvg.pathD} fill="none" stroke={equityCurveSvg.lastColor} strokeWidth="1.75" />
           </svg>
@@ -2251,7 +2272,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 220, overflowY: 'auto' }}>
         {closedTrades.length === 0 && (
-          <div style={{ color: '#64748b', fontSize: 11.5 }}>
+          <div className="bt-muted" style={{ fontSize: 11.5 }}>
             Right-click chart for Limit/Stop orders, draw a Position (Alt+L / Alt+S), or use Buy/Sell Market.
           </div>
         )}
@@ -2262,14 +2283,12 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           return (
             <div
               key={trade.id}
+              className="bt-dock-card"
               style={{
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 4,
                 padding: '6px 7px',
-                background: '#ffffff',
-                border: '1px solid #e2e8f0',
-                borderRadius: 5,
                 fontSize: 11,
               }}
             >
@@ -2291,27 +2310,27 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
                   padding: 0,
                   cursor: 'pointer',
                   textAlign: 'left',
-                  color: '#0f172a',
+                  color: 'var(--studio-text)',
                 }}
               >
                 <span>
                   <bdi dir="ltr">{trade.direction} · {trade.exitReason} ({(trade.netR ?? trade.rMultiple) >= 0 ? '+' : ''}{(trade.netR ?? trade.rMultiple).toFixed(2)}R)</bdi>
                   {((trade.commissionUsd ?? 0) > 0 || (trade.slippageUsd ?? 0) > 0) && (
-                    <span style={{ fontSize: 10, color: '#64748b', marginInlineStart: 5 }}>
+                    <span className="bt-muted" style={{ fontSize: 10, marginInlineStart: 5 }}>
                       ({t('Gross')} <bdi dir="ltr">{(trade.grossR ?? trade.rMultiple) >= 0 ? '+' : ''}{(trade.grossR ?? trade.rMultiple).toFixed(2)}R</bdi>)
                     </span>
                   )}
                 </span>
-                <strong style={{ color: trade.netPnl >= 0 ? '#16a34a' : '#dc2626' }}>
-                  <bdi dir="ltr">{trade.netPnl >= 0 ? '+' : ''}${trade.netPnl.toFixed(2)}</bdi>
+                <strong className={trade.netPnl >= 0 ? 'bt-pos' : 'bt-neg'}>
+                  <bdi dir="ltr">{formatSignedUsd(trade.netPnl, 2)}</bdi>
                 </strong>
               </button>
 
-              <div className="studio-num" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 10, color: '#64748b' }}>
+              <div className="studio-num bt-muted" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 10 }}>
                 <span>MAE -{maeVal.toFixed(1)}R</span>
-                <div style={{ flex: 1, height: 5, background: '#f1f5f9', borderRadius: 3, overflow: 'hidden', display: 'flex' }}>
-                  <div style={{ width: `${(maeVal / totalExc) * 100}%`, background: '#dc2626' }} />
-                  <div style={{ width: `${(mfeVal / totalExc) * 100}%`, background: '#16a34a' }} />
+                <div style={{ flex: 1, height: 5, background: 'var(--studio-surface-subtle)', borderRadius: 3, overflow: 'hidden', display: 'flex' }}>
+                  <div style={{ width: `${(maeVal / totalExc) * 100}%`, background: 'var(--studio-red)' }} />
+                  <div style={{ width: `${(mfeVal / totalExc) * 100}%`, background: 'var(--studio-green)' }} />
                 </div>
                 <span>MFE +{mfeVal.toFixed(1)}R</span>
               </div>

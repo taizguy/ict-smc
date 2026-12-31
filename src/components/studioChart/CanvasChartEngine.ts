@@ -1197,11 +1197,25 @@ export class CanvasChartEngine {
   }
 
   private drawExternalOverlays(ctx: CanvasRenderingContext2D, pw: number, _ph: number) {
-    const drawnLabelRects: Array<{ x: number; y: number; w: number; h: number }> = [];
+    // Reserve top-left OHLC status line region so overlay pills never collide with NQ=F · 5M header
+    const drawnLabelRects: Array<{ x: number; y: number; w: number; h: number }> = [
+      { x: 0, y: 0, w: Math.min(340, pw * 0.48), h: 52 },
+    ];
     const collides = (cx: number, cy: number, w = 84, h = 18) =>
       drawnLabelRects.some(
-        (r) => Math.abs(cx - (r.x + r.w / 2)) < (w + r.w) * 0.48 && Math.abs(cy - (r.y + r.h / 2)) < h + 2,
+        (r) => Math.abs(cx - (r.x + r.w / 2)) < (w + r.w) * 0.48 && Math.abs(cy - (r.y + r.h / 2)) < h + 4,
       );
+    const placeLabelY = (cx: number, startY: number, preferDown: boolean, label?: string): number => {
+      const estW = label ? Math.max(48, label.length * 6.4 + 14) : 84;
+      let ly = clamp(startY, 14, Math.max(14, this.plotHeight - 14));
+      for (let attempt = 0; attempt < 6 && collides(cx, ly, estW, 18); attempt++) {
+        ly += preferDown ? 22 : -22;
+        if (ly < 14 || ly > this.plotHeight - 14) {
+          ly = clamp(startY + (preferDown ? -22 : 22) * (attempt + 1), 14, Math.max(14, this.plotHeight - 14));
+        }
+      }
+      return ly;
+    };
 
     for (const ov of this.overlays) {
       ctx.save();
@@ -1239,8 +1253,8 @@ export class CanvasChartEngine {
         }
         if (ov.label) {
           const midX = clamp(bx + bw / 2, 46, Math.max(46, pw - 46));
-          let ly = ov.direction === 'bear' ? by + bh + 12 : Math.max(12, by - 12);
-          if (collides(midX, ly)) ly += ov.direction === 'bear' ? 20 : -20;
+          const preferDown = ov.direction === 'bear';
+          const ly = placeLabelY(midX, preferDown ? by + bh + 12 : by - 12, preferDown, ov.label);
           drawnLabelRects.push(
             this.drawPillBadge(
               ctx,
@@ -1334,9 +1348,8 @@ export class CanvasChartEngine {
 
           if (ov.label) {
             const mx = clamp((x1 + x2) / 2, 48, Math.max(48, pw - 48));
-            let ly = ov.direction === 'bear' ? Math.max(y1, y2) + 14 : Math.min(y1, y2) - 14;
-            if (collides(mx, ly)) ly += ov.direction === 'bear' ? 20 : -20;
-            ly = clamp(ly, 12, Math.max(12, this.plotHeight - 12));
+            const preferDown = ov.direction === 'bear';
+            const ly = placeLabelY(mx, preferDown ? Math.max(y1, y2) + 14 : Math.min(y1, y2) - 14, preferDown, ov.label);
             drawnLabelRects.push(
               this.drawPillBadge(
                 ctx,
@@ -1360,20 +1373,18 @@ export class CanvasChartEngine {
           ctx.stroke();
           if (ov.label) {
             const lx = clamp(pw - 96, 48, Math.max(48, pw - 48));
-            const ly = clamp(y - 12, 12, Math.max(12, this.plotHeight - 12));
-            if (!collides(lx, ly)) {
-              drawnLabelRects.push(
-                this.drawPillBadge(
-                  ctx,
-                  ov.label,
-                  lx,
-                  ly,
-                  this.themeMode === 'dark' ? this.palette.pillBg : semColor,
-                  this.themeMode === 'dark' ? this.palette.pillText : '#ffffff',
-                  this.themeMode === 'dark' ? semColor : undefined,
-                ),
-              );
-            }
+            const ly = placeLabelY(lx, y - 12, false, ov.label);
+            drawnLabelRects.push(
+              this.drawPillBadge(
+                ctx,
+                ov.label,
+                lx,
+                ly,
+                this.themeMode === 'dark' ? this.palette.pillBg : semColor,
+                this.themeMode === 'dark' ? this.palette.pillText : '#ffffff',
+                this.themeMode === 'dark' ? semColor : undefined,
+              ),
+            );
           }
         }
       } else if (ov.kind === 'marker' && ov.epoch !== undefined && ov.price !== undefined) {
@@ -1384,12 +1395,14 @@ export class CanvasChartEngine {
         ctx.arc(x, y, 4.5, 0, Math.PI * 2);
         ctx.fill();
         if (ov.label) {
+          const mx = clamp(x + 36, 44, Math.max(44, pw - 44));
+          const my = placeLabelY(mx, y - 12, false, ov.label);
           drawnLabelRects.push(
             this.drawPillBadge(
               ctx,
               ov.label,
-              clamp(x + 36, 44, Math.max(44, pw - 44)),
-              clamp(y - 12, 12, Math.max(12, this.plotHeight - 12)),
+              mx,
+              my,
               this.themeMode === 'dark' ? this.palette.pillBg : semColor,
               this.themeMode === 'dark' ? this.palette.pillText : '#ffffff',
               this.themeMode === 'dark' ? semColor : undefined,

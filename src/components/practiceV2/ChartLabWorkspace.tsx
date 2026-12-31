@@ -922,7 +922,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
         )}
 
       <span
-        className="studio-num"
+        className={`studio-num ${caughtIds.size >= effectiveGoalCount ? 'cl-badge-ok' : 'cl-badge-neutral'}`}
         dir="ltr"
         style={{
           display: 'inline-flex',
@@ -934,8 +934,6 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
           borderRadius: 999,
           whiteSpace: 'nowrap',
           flexShrink: 0,
-          background: caughtIds.size >= effectiveGoalCount ? '#dcfce7' : '#f1f5f9',
-          color: caughtIds.size >= effectiveGoalCount ? '#15803d' : '#0f172a',
         }}
         title={activeMissionPrompt}
       >
@@ -943,7 +941,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
       </span>
 
       <span
-        className="studio-num"
+        className="studio-num cl-badge-accent"
         dir="ltr"
         style={{
           display: 'inline-flex',
@@ -956,8 +954,6 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
           borderRadius: 999,
           whiteSpace: 'nowrap',
           flexShrink: 0,
-          background: '#eff6ff',
-          color: '#1d4ed8',
         }}
         title={`Practice streak: ${mastery.streakDays} day(s)`}
       >
@@ -996,19 +992,19 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
   const guideContent = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} dir={ur ? 'rtl' : 'ltr'}>
       <div>
-        <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#64748b' }}>
+        <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: 'var(--studio-text-muted)' }}>
           {activeTrackLabel}
         </div>
-        <p style={{ margin: '4px 0 0', fontWeight: 600, color: '#0f172a' }}>{activeMissionPrompt}</p>
+        <p style={{ margin: '4px 0 0', fontWeight: 600, color: 'var(--studio-text)' }}>{activeMissionPrompt}</p>
       </div>
       <div>
-        <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#64748b' }}>
+        <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: 'var(--studio-text-muted)' }}>
           {ur ? CHART_LAB_UI_URDU.definition : 'Definition'}
         </div>
         <p style={{ margin: '4px 0 0' }}>{ur ? urduDrill.definition : drill.guide.definition}</p>
       </div>
       <div>
-        <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#64748b' }}>
+        <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: 'var(--studio-text-muted)' }}>
           {ur ? CHART_LAB_UI_URDU.ruleChecklist : 'Rule Checklist'}
         </div>
         <ul style={{ margin: '4px 0 0', paddingInlineStart: 18 }}>
@@ -1018,7 +1014,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
         </ul>
       </div>
       <div>
-        <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#64748b' }}>
+        <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: 'var(--studio-text-muted)' }}>
           {ur ? CHART_LAB_UI_URDU.commonTraps : 'Common Traps'}
         </div>
         <ul style={{ margin: '4px 0 0', paddingInlineStart: 18 }}>
@@ -1027,10 +1023,10 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
           ))}
         </ul>
       </div>
-      <div style={{ paddingTop: 6, borderTop: '1px solid #e2e8f0' }}>
+      <div style={{ paddingTop: 6, borderTop: '1px solid var(--studio-border)' }}>
         <a
           href={href(drill.guide.chapterUrl)}
-          style={{ color: '#2563eb', fontWeight: 600, textDecoration: 'underline' }}
+          style={{ color: 'var(--studio-accent)', fontWeight: 600, textDecoration: 'underline' }}
         >
           {ur ? CHART_LAB_UI_URDU.openChapter : 'Open full curriculum chapter'}
         </a>
@@ -1039,35 +1035,20 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
   );
 
   const feedbackStyle = (status: WorkspaceFeedbackStatus) => {
-    if (status === 'EXAMPLE') return { bg: '#eff6ff', fg: '#1d4ed8', tag: ur ? 'مثال' : 'EXAMPLE' };
-    if (status === 'EXACT_MATCH') return { bg: '#dcfce7', fg: '#15803d', tag: ur ? CHART_LAB_UI_URDU.tags.EXACT_MATCH : 'EXACT MATCH' };
-    if (status === 'CLOSE_EDGES') return { bg: '#fef3c7', fg: '#92400e', tag: ur ? CHART_LAB_UI_URDU.tags.CLOSE_EDGES : 'CLOSE EDGES' };
-    if (status === 'WRONG_DIRECTION') return { bg: '#fee2e2', fg: '#b91c1c', tag: ur ? CHART_LAB_UI_URDU.tags.WRONG_DIRECTION : 'WRONG DIRECTION' };
-    if (status === 'WRONG_TOOL') return { bg: '#fee2e2', fg: '#b91c1c', tag: ur ? CHART_LAB_UI_URDU.tags.WRONG_TOOL : 'WRONG TOOL' };
-    if (status === 'OUTSIDE_WINDOW') return { bg: '#ffedd5', fg: '#9a3412', tag: ur ? CHART_LAB_UI_URDU.tags.OUTSIDE_WINDOW : 'OUTSIDE WINDOW' };
-    return { bg: '#fee2e2', fg: '#b91c1c', tag: ur ? CHART_LAB_UI_URDU.tags.MISSING_PREREQUISITE : 'MISSING PREREQUISITE' };
+    if (status === 'EXAMPLE') return { cls: 'cl-toast--example', tag: ur ? 'مثال' : 'EXAMPLE' };
+    if (status === 'EXACT_MATCH') return { cls: 'cl-toast--ok', tag: ur ? CHART_LAB_UI_URDU.tags.EXACT_MATCH : 'EXACT MATCH' };
+    if (status === 'CLOSE_EDGES') return { cls: 'cl-toast--warn', tag: ur ? CHART_LAB_UI_URDU.tags.CLOSE_EDGES : 'CLOSE EDGES' };
+    if (status === 'WRONG_DIRECTION') return { cls: 'cl-toast--bad', tag: ur ? CHART_LAB_UI_URDU.tags.WRONG_DIRECTION : 'WRONG DIRECTION' };
+    if (status === 'WRONG_TOOL') return { cls: 'cl-toast--bad', tag: ur ? CHART_LAB_UI_URDU.tags.WRONG_TOOL : 'WRONG TOOL' };
+    if (status === 'OUTSIDE_WINDOW') return { cls: 'cl-toast--warn', tag: ur ? CHART_LAB_UI_URDU.tags.OUTSIDE_WINDOW : 'OUTSIDE WINDOW' };
+    return { cls: 'cl-toast--bad', tag: ur ? CHART_LAB_UI_URDU.tags.MISSING_PREREQUISITE : 'MISSING PREREQUISITE' };
   };
 
   return (
-    <div style={{ position: 'relative', width: '100%', maxWidth: '100%', minWidth: 0, overflowX: 'clip' }}>
+    <div className="cl-studio-scope" style={{ position: 'relative', width: '100%', maxWidth: '100%', minWidth: 0, overflowX: 'clip' }}>
       {/* Pinned 1-Line Mission Bar OR Storyboard Stepper Bar above canvas */}
       {watchExampleMode && storyboardVisuals ? (
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 8,
-            padding: '7px 12px',
-            marginBottom: 6,
-            background: '#eff6ff',
-            border: '1px solid #bfdbfe',
-            borderRadius: 8,
-            fontSize: 12,
-            color: '#0f172a',
-          }}
-        >
+        <div className="cl-storyboard-bar">
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
             <select
               aria-label="Storyboard Entry Model"
@@ -1146,31 +1127,12 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
           </div>
         </div>
       ) : (
-        <div
-          dir={ur ? 'rtl' : 'ltr'}
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 8,
-            padding: '6px 12px',
-            marginBottom: 6,
-            background: '#f8fafc',
-            border: '1px solid #e2e8f0',
-            borderRadius: 8,
-            fontSize: 12,
-            color: '#0f172a',
-            width: '100%',
-            maxWidth: '100%',
-            boxSizing: 'border-box',
-          }}
-        >
+        <div dir={ur ? 'rtl' : 'ltr'} className="cl-mission-bar">
           <span style={{ fontWeight: 600, minWidth: 0 }}>{activeMissionBarText}</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
             <span
               className={ur ? undefined : 'studio-num'}
-              style={{ color: '#64748b', fontSize: 11, whiteSpace: 'nowrap', marginInlineEnd: 4 }}
+              style={{ color: 'var(--studio-text-muted)', fontSize: 11, whiteSpace: 'nowrap', marginInlineEnd: 4 }}
             >
               {xrayOn && xrayResult.totalInWindow > xrayResult.shown ? (
                 ur ? (
@@ -1194,13 +1156,12 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
             </span>
             <button
               type="button"
-              className={`studio-btn${watchExampleMode ? ' is-active' : ''}`}
+              className={`cl-pill${watchExampleMode ? ' is-active' : ''}`}
               onClick={() => {
                 setWatchExampleMode((v) => !v);
                 setSbStep(1);
                 setSbOutcomeBars(0);
               }}
-              style={{ height: 25, fontSize: 11, padding: '0 8px', borderRadius: 5, border: '1px solid #cbd5e1', background: '#ffffff', color: '#0f172a', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
               title={ur ? CHART_LAB_UI_URDU.watchExampleTitle : 'Watch 5-step annotated entry model storyboard'}
             >
               <Play size={11} />
@@ -1208,8 +1169,8 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
             </button>
             <button
               type="button"
+              className={`cl-pill${ghostExample ? ' is-active' : ''}`}
               onClick={handleShowOneExample}
-              style={{ height: 25, fontSize: 11, padding: '0 8px', borderRadius: 5, border: '1px solid #cbd5e1', background: ghostExample ? '#eff6ff' : '#ffffff', color: ghostExample ? '#2563eb' : '#0f172a', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
               title={ur ? CHART_LAB_UI_URDU.oneExampleTitle : 'Show or hide 1 dashed reference example on canvas'}
             >
               <Lightbulb size={11} />
@@ -1218,8 +1179,8 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
             {(drill.track === 4 || drill.isTrapDrill) && (
               <button
                 type="button"
+                className="cl-pill"
                 onClick={handleNoTradeDecision}
-                style={{ height: 25, fontSize: 11, padding: '0 8px', borderRadius: 5, border: '1px solid #cbd5e1', background: '#ffffff', color: '#0f172a', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
                 title={ur ? CHART_LAB_UI_URDU.noTradeTitle : 'Identify session with no valid sweep + displacement'}
               >
                 <Hand size={11} />
@@ -1228,6 +1189,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
             )}
             <button
               type="button"
+              className={`cl-pill${xrayOn ? ' is-active' : ''}`}
               onClick={() =>
                 setXrayOn((v) => {
                   const next = !v;
@@ -1235,7 +1197,6 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
                   return next;
                 })
               }
-              style={{ height: 25, fontSize: 11, padding: '0 8px', borderRadius: 5, border: '1px solid #cbd5e1', background: xrayOn ? '#eff6ff' : '#ffffff', color: xrayOn ? '#2563eb' : '#0f172a', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
               title={ur ? CHART_LAB_UI_URDU.xrayTitle : 'Toggle X-Ray pattern overlay (X)'}
             >
               <Sparkles size={11} />
@@ -1243,6 +1204,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
             </button>
             <button
               type="button"
+              className={`cl-pill${blindMode ? ' is-active' : ''}`}
               onClick={() =>
                 setBlindMode((v) => {
                   const next = !v;
@@ -1258,7 +1220,6 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
                   return next;
                 })
               }
-              style={{ height: 25, fontSize: 11, padding: '0 8px', borderRadius: 5, border: '1px solid #cbd5e1', background: blindMode ? '#eff6ff' : '#ffffff', color: blindMode ? '#2563eb' : '#0f172a', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
               title={ur ? CHART_LAB_UI_URDU.blindTitle : 'Clip future bars to practice without hindsight'}
             >
               {blindMode ? <EyeOff size={11} /> : <Eye size={11} />}
@@ -1267,8 +1228,8 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
             {blindMode && (
               <button
                 type="button"
+                className="cl-pill"
                 onClick={() => setBlindCount((c) => Math.min(allBars.length, c + 5))}
-                style={{ height: 25, fontSize: 11, padding: '0 8px', borderRadius: 5, border: '1px solid #cbd5e1', background: '#ffffff', color: '#0f172a', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4 }}
                 title={ur ? CHART_LAB_UI_URDU.plus5Title : 'Reveal next 5 candles'}
               >
                 <StepForward size={11} />
@@ -1285,25 +1246,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
           <div
             role="status"
             dir={ur ? 'rtl' : 'ltr'}
-            style={{
-              position: 'absolute',
-              bottom: 118,
-              left: '50%',
-              transform: 'translateX(-50%)',
-              zIndex: 40,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              padding: '5px 12px',
-              borderRadius: 999,
-              fontSize: 12,
-              fontWeight: 600,
-              background: st.bg,
-              color: st.fg,
-              border: '1px solid rgba(15, 23, 42, 0.12)',
-              boxShadow: '0 4px 12px rgba(15, 23, 42, 0.12)',
-              maxWidth: 'min(90vw, 680px)',
-            }}
+            className={`cl-toast ${st.cls}`}
           >
             <span style={{ whiteSpace: 'nowrap' }}>{st.tag}</span>
             <span style={{ fontWeight: 500 }}>{lastFeedback.feedback.reason}</span>
@@ -1312,9 +1255,9 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
                 type="button"
                 onClick={handleSnapExact}
                 style={{
-                  border: `1px solid ${st.fg}`,
-                  background: '#ffffff',
-                  color: st.fg,
+                  border: '1px solid currentColor',
+                  background: 'var(--studio-surface)',
+                  color: 'currentColor',
                   borderRadius: 5,
                   padding: '2px 7px',
                   fontSize: 11,
@@ -1333,7 +1276,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
               style={{
                 border: 0,
                 background: 'transparent',
-                color: st.fg,
+                color: 'currentColor',
                 cursor: 'pointer',
                 padding: 2,
                 display: 'inline-flex',

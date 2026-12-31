@@ -783,6 +783,7 @@ export const toolsUrdu: Record<string, string> = {
   'Phase 2': 'فیز 2',
   'Verified Replay': 'تصدیق شدہ ری پلے',
   'End / Switch Track': 'ختم / ٹریک بدلیں',
+  'Confirm End?': 'ختم کرنے کی تصدیق؟',
   'Profit Target': 'منافع کا ہدف',
   'Target Inflated': 'ہدف میں اضافہ',
   'Drawdown Cushion': 'ڈرا ڈاؤن گنجائش',

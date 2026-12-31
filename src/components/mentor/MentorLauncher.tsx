@@ -44,17 +44,23 @@ export const MentorLauncher: React.FC<{ staticOnly?: boolean }> = ({ staticOnly 
 
   if (staticOnly || typeof window === 'undefined') return null;
 
+  const isStudioRoute = /^\/(?:ur\/)?tools\/(?:chartlab|backtest)(?:\/|$)/.test(
+    window.location.pathname,
+  );
+
   return (
     <>
-      <Suspense fallback={null}>
-        <MentorFoxCompanion
-          isOpen={isOpen}
-          isThinking={isThinking}
-          foxParked={foxParked}
-          onSyncFoxParked={setFoxParked}
-          onOpen={handleOpen}
-        />
-      </Suspense>
+      {!isStudioRoute && (
+        <Suspense fallback={null}>
+          <MentorFoxCompanion
+            isOpen={isOpen}
+            isThinking={isThinking}
+            foxParked={foxParked}
+            onSyncFoxParked={setFoxParked}
+            onOpen={handleOpen}
+          />
+        </Suspense>
+      )}
 
       {isOpen && (
         <Suspense fallback={null}>

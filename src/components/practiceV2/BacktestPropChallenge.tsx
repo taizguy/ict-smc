@@ -51,6 +51,7 @@ export const BacktestPropChallenge: React.FC<BacktestPropChallengeProps> = ({
   const { t } = useTranslation();
   const [softDllOpt, setSoftDllOpt] = useState<boolean>(true);
   const [blindOpt, setBlindOpt] = useState<boolean>(false);
+  const [confirmEnd, setConfirmEnd] = useState<boolean>(false);
 
   if (!attempt) {
     return (
@@ -183,14 +184,36 @@ export const BacktestPropChallenge: React.FC<BacktestPropChallengeProps> = ({
           )}
         </div>
 
-        <button
-          type="button"
-          className="bt-prop-btn-secondary"
-          onClick={onResetChallenge}
-        >
-          <RotateCcw size={13} aria-hidden="true" />
-          <span>{t('End / Switch Track')}</span>
-        </button>
+        {confirmEnd ? (
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <button
+              type="button"
+              className="bt-prop-btn-primary"
+              onClick={() => {
+                setConfirmEnd(false);
+                onResetChallenge();
+              }}
+            >
+              <span>{t('Confirm End?')}</span>
+            </button>
+            <button
+              type="button"
+              className="bt-prop-btn-secondary"
+              onClick={() => setConfirmEnd(false)}
+            >
+              <span>{t('Cancel')}</span>
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            className="bt-prop-btn-secondary"
+            onClick={() => setConfirmEnd(true)}
+          >
+            <RotateCcw size={13} aria-hidden="true" />
+            <span>{t('End / Switch Track')}</span>
+          </button>
+        )}
       </div>
 
       <div className="bt-prop-hud">
@@ -206,7 +229,7 @@ export const BacktestPropChallenge: React.FC<BacktestPropChallengeProps> = ({
           </div>
           <div className="bt-prop-meter-val">
             <bdi dir="ltr">
-              {metrics.netPnl >= 0 ? '+' : ''}${metrics.netPnl.toFixed(0)} / $
+              {metrics.netPnl < 0 ? `-$${Math.abs(metrics.netPnl).toFixed(0)}` : `+$${metrics.netPnl.toFixed(0)}`} / $
               {metrics.effectiveTarget.toLocaleString('en-US')}
             </bdi>
           </div>
@@ -268,7 +291,7 @@ export const BacktestPropChallenge: React.FC<BacktestPropChallengeProps> = ({
             )}
           </div>
           <div className="bt-prop-card-sub">
-            {t('Today P&L')}: <bdi dir="ltr">{metrics.dayPnl >= 0 ? '+' : ''}${metrics.dayPnl.toFixed(0)}</bdi>
+            {t('Today P&L')}: <bdi dir="ltr">{metrics.dayPnl < 0 ? `-$${Math.abs(metrics.dayPnl).toFixed(0)}` : `+$${metrics.dayPnl.toFixed(0)}`}</bdi>
           </div>
         </div>
 

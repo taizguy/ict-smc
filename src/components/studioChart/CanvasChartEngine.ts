@@ -38,6 +38,7 @@ export interface EngineCallbacks {
   onDoubleClickDrawing?: (drawing: DrawingObject, clientX: number, clientY: number) => void;
   onBarCutClick?: (bar: OhlcvBar, index: number) => void;
   onBracketUpdated?: (id: string, patch: { entryPrice?: number; stopPrice?: number; targetPrice?: number }) => void;
+  onModifyPositionLevels?: (payload: { id: string; sl: number; tp: number }) => void;
   onVisibleRangeChange?: (range: VisibleChartRange) => void;
   onCandleClick?: (payload: { bar: OhlcvBar; barIndex: number; x: number; y: number } | null) => void;
 }
@@ -46,12 +47,96 @@ type HandleId = 'tl' | 'tm' | 'tr' | 'ml' | 'mr' | 'bl' | 'bm' | 'br' | 'p0' | '
 
 const RIGHT_GUTTER = 68;
 const BOTTOM_GUTTER = 26;
-const BULL_COLOR = '#16a34a';
-const BEAR_COLOR = '#111827';
-const MUTED_TEXT = '#64748b';
-const DARK_TEXT = '#0f172a';
-const SNAP_BLUE = '#2563eb';
 const FIB_RATIOS = [0, 0.236, 0.382, 0.5, 0.618, 0.705, 0.786, 1] as const;
+
+export type ChartThemeMode = 'light' | 'dark';
+
+export interface ChartThemePalette {
+  mode: ChartThemeMode;
+  bg: string;
+  axisText: string;
+  primaryText: string;
+  separator: string;
+  crosshair: string;
+  crosshairPillBg: string;
+  crosshairPillText: string;
+  bull: string;
+  bear: string;
+  volumeBull: string;
+  volumeBear: string;
+  watermark: string;
+  killzoneFill: string;
+  killzoneText: string;
+  accent: string;
+  green: string;
+  red: string;
+  amber: string;
+  blue: string;
+  zoneFillAlpha: number;
+  pillBg: string;
+  pillText: string;
+  badgeTextOnColor: string;
+  handleFill: string;
+}
+
+export function getChartTheme(isDark: boolean): ChartThemePalette {
+  if (isDark) {
+    return {
+      mode: 'dark',
+      bg: '#0B0C0E',
+      axisText: '#86868B',
+      primaryText: '#F5F5F7',
+      separator: '#2A2A2A',
+      crosshair: 'rgba(245, 245, 247, 0.30)',
+      crosshairPillBg: '#2A2A2A',
+      crosshairPillText: '#F5F5F7',
+      bull: '#30D158',
+      bear: '#FF453A',
+      volumeBull: 'rgba(48, 209, 88, 0.20)',
+      volumeBear: 'rgba(255, 69, 58, 0.20)',
+      watermark: 'rgba(245, 245, 247, 0.055)',
+      killzoneFill: 'rgba(41, 151, 255, 0.09)',
+      killzoneText: 'rgba(41, 151, 255, 0.85)',
+      accent: '#2997FF',
+      green: '#30D158',
+      red: '#FF453A',
+      amber: '#FF9F0A',
+      blue: '#2997FF',
+      zoneFillAlpha: 0.16,
+      pillBg: 'rgba(20, 20, 20, 0.88)',
+      pillText: '#F5F5F7',
+      badgeTextOnColor: '#F5F5F7',
+      handleFill: '#141414',
+    };
+  }
+  return {
+    mode: 'light',
+    bg: '#FFFFFF',
+    axisText: '#6E6E73',
+    primaryText: '#1D1D1F',
+    separator: '#E2E8F0',
+    crosshair: 'rgba(29, 29, 31, 0.25)',
+    crosshairPillBg: '#1D1D1F',
+    crosshairPillText: '#FFFFFF',
+    bull: '#16A34A',
+    bear: '#111827',
+    volumeBull: 'rgba(22, 163, 74, 0.18)',
+    volumeBear: 'rgba(17, 24, 39, 0.14)',
+    watermark: 'rgba(15, 23, 42, 0.045)',
+    killzoneFill: 'rgba(0, 113, 227, 0.06)',
+    killzoneText: 'rgba(0, 113, 227, 0.72)',
+    accent: '#0071E3',
+    green: '#34C759',
+    red: '#FF3B30',
+    amber: '#FF9500',
+    blue: '#0071E3',
+    zoneFillAlpha: 0.14,
+    pillBg: 'rgba(255, 255, 255, 0.96)',
+    pillText: '#1D1D1F',
+    badgeTextOnColor: '#FFFFFF',
+    handleFill: '#FFFFFF',
+  };
+}
 
 const NY_AM_WINDOW = INDICES_SESSION_WINDOWS.find((w) => w.id === 'ny-am')!;
 
@@ -102,6 +187,8 @@ export class CanvasChartEngine {
   private dpr = 1;
   private fontSans = 'sans-serif';
   private fontMono = 'monospace';
+  private themeMode: ChartThemeMode = 'light';
+  private palette: ChartThemePalette = getChartTheme(false);
 
   private bars: OhlcvBar[] = [];
   private timeframe: NdxTimeframe = '5m';
@@ -186,6 +273,12 @@ export class CanvasChartEngine {
     if (!ctx) throw new Error('2D Canvas context unavailable');
     this.ctx = ctx;
 
+    const initialDark =
+      typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-theme') === 'dark';
+    this.themeMode = initialDark ? 'dark' : 'light';
+    this.palette = getChartTheme(initialDark);
+
     this.resolveFonts();
     this.resize();
 
@@ -230,6 +323,25 @@ export class CanvasChartEngine {
   }
 
   // --- Public API ---
+
+  public setTheme(theme: ChartThemeMode) {
+    if (this.themeMode === theme) return;
+    this.themeMode = theme;
+    this.palette = getChartTheme(theme === 'dark');
+    this.resolveFonts();
+    this.render();
+  }
+
+  private adaptColor(hex: string): string {
+    if (this.themeMode === 'light') return hex;
+    const norm = hex.trim().toLowerCase();
+    if (norm === '#16a34a' || norm === '#15803d' || norm === '#34c759') return this.palette.green;
+    if (norm === '#dc2626' || norm === '#b91c1c' || norm === '#ff3b30') return this.palette.red;
+    if (norm === '#2563eb' || norm === '#0284c7' || norm === '#0071e3' || norm === '#1d4ed8') return this.palette.blue;
+    if (norm === '#d97706' || norm === '#f59e0b' || norm === '#ff9500' || norm === '#eab308') return this.palette.amber;
+    if (norm === '#0f172a' || norm === '#111827' || norm === '#1d1d1f' || norm === '#334155') return this.palette.primaryText;
+    return hex;
+  }
 
   public setBars(bars: OhlcvBar[], fit = true) {
     const prevBars = this.bars;
@@ -787,8 +899,7 @@ export class CanvasChartEngine {
     ctx.save();
     ctx.scale(this.dpr, this.dpr);
 
-    // Pure white single light theme canvas
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = this.palette.bg;
     ctx.fillRect(0, 0, this.width, this.height);
 
     this.computeVisiblePriceRange();
@@ -867,7 +978,7 @@ export class CanvasChartEngine {
     if (crosshair) {
       const { cx, cy } = crosshair;
       ctx.save();
-      ctx.strokeStyle = this.selectBarCutMode ? '#2563eb' : 'rgba(100, 116, 139, 0.45)';
+      ctx.strokeStyle = this.selectBarCutMode ? this.palette.accent : this.palette.crosshair;
       ctx.lineWidth = this.selectBarCutMode ? 1.5 : 1;
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
@@ -882,7 +993,7 @@ export class CanvasChartEngine {
 
       if (this.snappedPoint) {
         ctx.save();
-        ctx.strokeStyle = SNAP_BLUE;
+        ctx.strokeStyle = this.palette.accent;
         ctx.lineWidth = 1.75;
         ctx.beginPath();
         ctx.arc(this.snappedPoint.x, this.snappedPoint.y, 4.5, 0, Math.PI * 2);
@@ -892,11 +1003,11 @@ export class CanvasChartEngine {
           const tw = ctx.measureText(this.snappedPoint.ohlcPart).width + 12;
           const rx = clamp(this.snappedPoint.x + 10, 6, Math.max(6, pw - tw - 6));
           const ry = clamp(this.snappedPoint.y - 22, 6, Math.max(6, ph - 22));
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+          ctx.fillStyle = this.palette.crosshairPillBg;
           ctx.beginPath();
           ctx.roundRect(rx, ry, tw, 18, 4);
           ctx.fill();
-          ctx.fillStyle = '#ffffff';
+          ctx.fillStyle = this.palette.crosshairPillText;
           ctx.textAlign = 'left';
           ctx.textBaseline = 'middle';
           ctx.fillText(this.snappedPoint.ohlcPart, rx + 6, ry + 9);
@@ -918,7 +1029,7 @@ export class CanvasChartEngine {
 
   private drawWatermark(ctx: CanvasRenderingContext2D, pw: number, ph: number) {
     ctx.save();
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.045)';
+    ctx.fillStyle = this.palette.watermark;
     ctx.font = `700 42px ${this.fontSans}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -937,9 +1048,9 @@ export class CanvasChartEngine {
       const x1 = this.indexToX(runStart) - this.barSpacing * 0.5;
       const x2 = this.indexToX(endIdx) + this.barSpacing * 0.5;
       ctx.save();
-      ctx.fillStyle = 'rgba(37, 99, 235, 0.06)';
+      ctx.fillStyle = this.palette.killzoneFill;
       ctx.fillRect(x1, 0, Math.max(2, x2 - x1), ph);
-      ctx.fillStyle = 'rgba(37, 99, 235, 0.65)';
+      ctx.fillStyle = this.palette.killzoneText;
       ctx.font = `600 10px ${this.fontSans}`;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
@@ -973,7 +1084,7 @@ export class CanvasChartEngine {
       const b = this.bars[i];
       const h = (b.volume / maxVol) * volMaxH;
       const x = this.indexToX(i) - bw / 2;
-      ctx.fillStyle = b.close >= b.open ? 'rgba(22, 163, 74, 0.18)' : 'rgba(17, 24, 39, 0.14)';
+      ctx.fillStyle = b.close >= b.open ? this.palette.volumeBull : this.palette.volumeBear;
       ctx.fillRect(x, ph - h, bw, h);
     }
     ctx.restore();
@@ -1005,21 +1116,21 @@ export class CanvasChartEngine {
     ctx.textAlign = 'right';
 
     const yH = this.priceToY(pdh);
-    ctx.strokeStyle = '#0284c7';
+    ctx.strokeStyle = this.palette.blue;
     ctx.beginPath();
     ctx.moveTo(0, yH);
     ctx.lineTo(pw, yH);
     ctx.stroke();
-    ctx.fillStyle = '#0284c7';
+    ctx.fillStyle = this.palette.blue;
     ctx.fillText(`PDH ${pdh.toFixed(2)}`, pw - 8, yH - 3);
 
     const yL = this.priceToY(pdl);
-    ctx.strokeStyle = '#d97706';
+    ctx.strokeStyle = this.palette.amber;
     ctx.beginPath();
     ctx.moveTo(0, yL);
     ctx.lineTo(pw, yL);
     ctx.stroke();
-    ctx.fillStyle = '#d97706';
+    ctx.fillStyle = this.palette.amber;
     ctx.fillText(`PDL ${pdl.toFixed(2)}`, pw - 8, yL - 3);
     ctx.restore();
   }
@@ -1038,13 +1149,13 @@ export class CanvasChartEngine {
       const x = this.indexToX(i);
       if (cur.high > prev.high && cur.high > next.high) {
         const y = this.priceToY(cur.high) - 6;
-        ctx.fillStyle = '#dc2626';
+        ctx.fillStyle = this.palette.red;
         ctx.textBaseline = 'bottom';
         ctx.fillText('SH', x, y);
       }
       if (cur.low < prev.low && cur.low < next.low) {
         const y = this.priceToY(cur.low) + 6;
-        ctx.fillStyle = '#16a34a';
+        ctx.fillStyle = this.palette.green;
         ctx.textBaseline = 'top';
         ctx.fillText('SL', x, y);
       }
@@ -1096,7 +1207,11 @@ export class CanvasChartEngine {
       ctx.save();
       if (ov.opacity !== undefined) ctx.globalAlpha = ov.opacity;
       const semColor =
-        ov.direction === 'bull' ? '#16a34a' : ov.direction === 'bear' ? '#dc2626' : ov.color;
+        ov.direction === 'bull'
+          ? this.palette.green
+          : ov.direction === 'bear'
+            ? this.palette.red
+            : this.adaptColor(ov.color);
 
       if (ov.kind === 'box' && ov.startEpoch !== undefined && ov.endEpoch !== undefined && ov.high !== undefined && ov.low !== undefined) {
         const x1 = this.epochToX(ov.startEpoch);
@@ -1107,7 +1222,7 @@ export class CanvasChartEngine {
         const by = Math.min(y1, y2);
         const bw = Math.max(2, Math.abs(x2 - x1));
         const bh = Math.max(2, Math.abs(y2 - y1));
-        ctx.fillStyle = ov.fill || hexToRgba(semColor, 0.14);
+        ctx.fillStyle = ov.fill && this.themeMode === 'light' ? ov.fill : hexToRgba(semColor, this.palette.zoneFillAlpha);
         ctx.fillRect(bx, by, bw, bh);
         ctx.strokeStyle = semColor;
         ctx.lineWidth = 1;
@@ -1126,7 +1241,17 @@ export class CanvasChartEngine {
           const midX = clamp(bx + bw / 2, 46, Math.max(46, pw - 46));
           let ly = ov.direction === 'bear' ? by + bh + 12 : Math.max(12, by - 12);
           if (collides(midX, ly)) ly += ov.direction === 'bear' ? 20 : -20;
-          drawnLabelRects.push(this.drawPillBadge(ctx, ov.label, midX, ly, semColor, '#ffffff'));
+          drawnLabelRects.push(
+            this.drawPillBadge(
+              ctx,
+              ov.label,
+              midX,
+              ly,
+              this.themeMode === 'dark' ? this.palette.pillBg : semColor,
+              this.themeMode === 'dark' ? this.palette.pillText : '#ffffff',
+              this.themeMode === 'dark' ? semColor : undefined,
+            ),
+          );
         }
       } else if (ov.kind === 'hline' && ov.price !== undefined) {
         if (ov.originBarIndex !== undefined && ov.triggerBarIndex !== undefined && this.bars.length > 0) {
@@ -1212,7 +1337,17 @@ export class CanvasChartEngine {
             let ly = ov.direction === 'bear' ? Math.max(y1, y2) + 14 : Math.min(y1, y2) - 14;
             if (collides(mx, ly)) ly += ov.direction === 'bear' ? 20 : -20;
             ly = clamp(ly, 12, Math.max(12, this.plotHeight - 12));
-            drawnLabelRects.push(this.drawPillBadge(ctx, ov.label, mx, ly, semColor, '#ffffff'));
+            drawnLabelRects.push(
+              this.drawPillBadge(
+                ctx,
+                ov.label,
+                mx,
+                ly,
+                this.themeMode === 'dark' ? this.palette.pillBg : semColor,
+                this.themeMode === 'dark' ? this.palette.pillText : '#ffffff',
+                this.themeMode === 'dark' ? semColor : undefined,
+              ),
+            );
           }
         } else {
           const y = this.priceToY(ov.price);
@@ -1227,7 +1362,17 @@ export class CanvasChartEngine {
             const lx = clamp(pw - 96, 48, Math.max(48, pw - 48));
             const ly = clamp(y - 12, 12, Math.max(12, this.plotHeight - 12));
             if (!collides(lx, ly)) {
-              drawnLabelRects.push(this.drawPillBadge(ctx, ov.label, lx, ly, semColor, '#ffffff'));
+              drawnLabelRects.push(
+                this.drawPillBadge(
+                  ctx,
+                  ov.label,
+                  lx,
+                  ly,
+                  this.themeMode === 'dark' ? this.palette.pillBg : semColor,
+                  this.themeMode === 'dark' ? this.palette.pillText : '#ffffff',
+                  this.themeMode === 'dark' ? semColor : undefined,
+                ),
+              );
             }
           }
         }
@@ -1239,7 +1384,17 @@ export class CanvasChartEngine {
         ctx.arc(x, y, 4.5, 0, Math.PI * 2);
         ctx.fill();
         if (ov.label) {
-          drawnLabelRects.push(this.drawPillBadge(ctx, ov.label, clamp(x + 36, 44, Math.max(44, pw - 44)), clamp(y - 12, 12, Math.max(12, this.plotHeight - 12)), semColor, '#ffffff'));
+          drawnLabelRects.push(
+            this.drawPillBadge(
+              ctx,
+              ov.label,
+              clamp(x + 36, 44, Math.max(44, pw - 44)),
+              clamp(y - 12, 12, Math.max(12, this.plotHeight - 12)),
+              this.themeMode === 'dark' ? this.palette.pillBg : semColor,
+              this.themeMode === 'dark' ? this.palette.pillText : '#ffffff',
+              this.themeMode === 'dark' ? semColor : undefined,
+            ),
+          );
         }
       }
 
@@ -1263,7 +1418,7 @@ export class CanvasChartEngine {
 
           // Leader line & candle anchor dot
           ctx.save();
-          ctx.strokeStyle = '#2563eb';
+          ctx.strokeStyle = this.palette.accent;
           ctx.lineWidth = 1;
           ctx.setLineDash([2, 2]);
           ctx.beginPath();
@@ -1271,13 +1426,23 @@ export class CanvasChartEngine {
           ctx.lineTo(px, py);
           ctx.stroke();
           ctx.setLineDash([]);
-          ctx.fillStyle = '#2563eb';
+          ctx.fillStyle = this.palette.accent;
           ctx.beginPath();
           ctx.arc(sx, sy, 3.5, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
 
-          drawnLabelRects.push(this.drawPillBadge(ctx, badgeText, px, py, '#ffffff', '#0f172a', '#2563eb'));
+          drawnLabelRects.push(
+            this.drawPillBadge(
+              ctx,
+              badgeText,
+              px,
+              py,
+              this.palette.pillBg,
+              this.palette.pillText,
+              this.palette.accent,
+            ),
+          );
         }
       }
       ctx.restore();
@@ -1293,10 +1458,10 @@ export class CanvasChartEngine {
 
       ctx.save();
       // Target zone
-      ctx.fillStyle = br.isPending ? 'rgba(22, 163, 74, 0.06)' : 'rgba(22, 163, 74, 0.10)';
+      ctx.fillStyle = hexToRgba(this.palette.green, br.isPending ? 0.08 : this.palette.zoneFillAlpha);
       ctx.fillRect(xStart, Math.min(yEntry, yTarget), pw - xStart, Math.abs(yTarget - yEntry));
       // Stop zone
-      ctx.fillStyle = br.isPending ? 'rgba(220, 38, 38, 0.06)' : 'rgba(220, 38, 38, 0.10)';
+      ctx.fillStyle = hexToRgba(this.palette.red, br.isPending ? 0.08 : this.palette.zoneFillAlpha);
       ctx.fillRect(xStart, Math.min(yEntry, yStop), pw - xStart, Math.abs(yStop - yEntry));
 
       const riskPts = Math.max(0.25, Math.abs(br.entryPrice - br.stopPrice));
@@ -1306,21 +1471,32 @@ export class CanvasChartEngine {
       const tpDollar = mult > 0 ? `+$${(rewardPts * mult).toFixed(0)} / ` : '';
       const slDollar = mult > 0 ? `-$${(riskPts * mult).toFixed(0)} / ` : '';
 
-      const drawLevel = (y: number, color: string, text: string, dashed: boolean, showDragPill: boolean) => {
+      const drawLevel = (
+        y: number,
+        color: string,
+        text: string,
+        dashed: boolean,
+        showDragPill: boolean,
+        isDraggingLevel = false,
+      ) => {
         ctx.save();
         ctx.strokeStyle = color;
-        ctx.lineWidth = 1.25;
+        ctx.lineWidth = isDraggingLevel ? 2 : 1.25;
         if (dashed) ctx.setLineDash([5, 4]);
         ctx.beginPath();
         ctx.moveTo(xStart, y);
         ctx.lineTo(pw, y);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = color;
-        ctx.font = `600 10px ${this.fontMono}`;
-        ctx.fillText(text, xStart + 6, y - 4);
+        if (isDraggingLevel) {
+          this.drawPillBadge(ctx, text, Math.min(pw - 90, xStart + 96), y - 12, color, this.palette.badgeTextOnColor);
+        } else {
+          ctx.fillStyle = color;
+          ctx.font = `600 10px ${this.fontMono}`;
+          ctx.fillText(text, xStart + 6, y - 4);
+        }
         if (showDragPill) {
-          ctx.fillStyle = '#ffffff';
+          ctx.fillStyle = this.palette.handleFill;
           ctx.strokeStyle = color;
           ctx.lineWidth = 1.2;
           ctx.fillRect(pw - 18, y - 4, 12, 8);
@@ -1329,23 +1505,33 @@ export class CanvasChartEngine {
         ctx.restore();
       };
 
+      const isDraggingThis = this.activeBracketDrag?.id === br.id;
       const entryText = br.isPending
         ? `${br.direction === 'LONG' ? 'BUY' : 'SELL'} ${br.orderType ?? 'LIMIT'} ${br.label || ''} @ ${br.entryPrice.toFixed(2)}`
         : `${br.label || br.direction} Entry ${br.entryPrice.toFixed(2)}`;
-      drawLevel(yEntry, '#2563eb', entryText, Boolean(br.isPending), Boolean(br.draggable && br.isPending));
+      drawLevel(
+        yEntry,
+        this.palette.blue,
+        entryText,
+        Boolean(br.isPending),
+        Boolean(br.draggable && br.isPending),
+        isDraggingThis && this.activeBracketDrag?.part === 'entry',
+      );
       drawLevel(
         yTarget,
-        '#16a34a',
+        this.palette.green,
         `TP ${br.targetPrice.toFixed(2)} (${tpDollar}+${rr.toFixed(1)}R)`,
         Boolean(br.isPending),
         Boolean(br.draggable),
+        isDraggingThis && this.activeBracketDrag?.part === 'target',
       );
       drawLevel(
         yStop,
-        '#dc2626',
+        this.palette.red,
         `SL ${br.stopPrice.toFixed(2)} (${slDollar}-1.0R)`,
         Boolean(br.isPending),
         Boolean(br.draggable),
+        isDraggingThis && this.activeBracketDrag?.part === 'stop',
       );
       ctx.restore();
     }
@@ -1358,7 +1544,7 @@ export class CanvasChartEngine {
 
     if (this.chartStyle === 'line') {
       ctx.save();
-      ctx.strokeStyle = BEAR_COLOR;
+      ctx.strokeStyle = this.palette.primaryText;
       ctx.lineWidth = 1.75;
       ctx.beginPath();
       for (let i = leftIdx; i <= rightIdx; i++) {
@@ -1379,7 +1565,7 @@ export class CanvasChartEngine {
       const b = this.bars[i];
       const x = Math.round(this.indexToX(i)) + 0.5;
       const isBull = b.close >= b.open;
-      const color = isBull ? BULL_COLOR : BEAR_COLOR;
+      const color = isBull ? this.palette.bull : this.palette.bear;
 
       const yHigh = this.priceToY(b.high);
       const yLow = this.priceToY(b.low);
@@ -1400,9 +1586,9 @@ export class CanvasChartEngine {
       const left = Math.round(x - halfW);
 
       if (this.chartStyle === 'hollow' && isBull) {
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = this.palette.bg;
         ctx.fillRect(left, top, bodyW, height);
-        ctx.strokeStyle = BULL_COLOR;
+        ctx.strokeStyle = this.palette.bull;
         ctx.lineWidth = 1;
         ctx.strokeRect(left + 0.5, top + 0.5, Math.max(1, bodyW - 1), Math.max(1, height - 1));
       } else {
@@ -1429,14 +1615,14 @@ export class CanvasChartEngine {
     const hiBar = this.bars[hiIdx];
     const hiTxt = `H ${hiBar.high.toFixed(2)}`;
     const hiW = ctx.measureText(hiTxt).width;
-    ctx.fillStyle = DARK_TEXT;
+    ctx.fillStyle = this.palette.primaryText;
     ctx.textBaseline = 'bottom';
     ctx.fillText(hiTxt, clamp(this.indexToX(hiIdx), hiW / 2 + 8, this.plotWidth - hiW / 2 - 8), this.priceToY(hiBar.high) - 4);
 
     const loBar = this.bars[loIdx];
     const loTxt = `L ${loBar.low.toFixed(2)}`;
     const loW = ctx.measureText(loTxt).width;
-    ctx.fillStyle = DARK_TEXT;
+    ctx.fillStyle = this.palette.primaryText;
     ctx.textBaseline = 'top';
     ctx.fillText(loTxt, clamp(this.indexToX(loIdx), loW / 2 + 8, this.plotWidth - loW / 2 - 8), this.priceToY(loBar.low) + 4);
     ctx.restore();
@@ -1447,7 +1633,7 @@ export class CanvasChartEngine {
     const last = this.bars[this.bars.length - 1];
     const y = this.priceToY(last.close);
     ctx.save();
-    ctx.strokeStyle = last.close >= last.open ? BULL_COLOR : BEAR_COLOR;
+    ctx.strokeStyle = last.close >= last.open ? this.palette.bull : this.palette.bear;
     ctx.lineWidth = 1;
     ctx.setLineDash([2, 3]);
     ctx.beginPath();
@@ -1462,14 +1648,14 @@ export class CanvasChartEngine {
     const last = this.bars[this.bars.length - 1];
     const y = clamp(this.priceToY(last.close), 12, this.plotHeight - 12);
     const isBull = last.close >= last.open;
-    const bg = isBull ? BULL_COLOR : BEAR_COLOR;
+    const bg = isBull ? this.palette.bull : this.palette.bear;
 
     const pillH = this.settings.countdown ? 28 : 18;
     ctx.save();
     ctx.fillStyle = bg;
     ctx.fillRect(pw + 2, y - pillH / 2, RIGHT_GUTTER - 4, pillH);
 
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = this.themeMode === 'dark' ? '#08090A' : '#FFFFFF';
     ctx.font = `600 10.5px ${this.fontMono}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -1482,7 +1668,7 @@ export class CanvasChartEngine {
       const mm = String(Math.floor(rem / 60)).padStart(2, '0');
       const ss = String(rem % 60).padStart(2, '0');
       ctx.font = `500 9.5px ${this.fontMono}`;
-      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.fillStyle = this.themeMode === 'dark' ? 'rgba(8, 9, 10, 0.85)' : 'rgba(255,255,255,0.85)';
       ctx.fillText(`${mm}:${ss}`, pw + RIGHT_GUTTER / 2, y + 7);
     }
     ctx.restore();
@@ -1490,7 +1676,7 @@ export class CanvasChartEngine {
 
   private drawPriceAxis(ctx: CanvasRenderingContext2D, pw: number, ph: number) {
     ctx.save();
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = this.palette.bg;
     ctx.fillRect(pw, 0, RIGHT_GUTTER, ph);
     const span = this.viewPriceMax - this.viewPriceMin;
     if (!Number.isFinite(span) || span <= 0) {
@@ -1512,7 +1698,7 @@ export class CanvasChartEngine {
     }
 
     const first = Math.ceil(this.viewPriceMin / step) * step;
-    ctx.fillStyle = MUTED_TEXT;
+    ctx.fillStyle = this.palette.axisText;
     ctx.font = `400 11px ${this.fontMono}`;
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
@@ -1527,7 +1713,7 @@ export class CanvasChartEngine {
 
   private drawTimeAxis(ctx: CanvasRenderingContext2D, pw: number, ph: number) {
     ctx.save();
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = this.palette.bg;
     ctx.fillRect(0, ph, pw + RIGHT_GUTTER, BOTTOM_GUTTER);
     if (!this.bars.length) {
       ctx.restore();
@@ -1575,7 +1761,7 @@ export class CanvasChartEngine {
         const step = Math.max(1, Math.ceil(64 / Math.max(1, this.barSpacing)));
         for (let i = leftIdx; i <= rightIdx; i++) {
           if (i % step !== 0) continue;
-          tryDrawLabel(`Day ${i + 1}`, this.indexToX(i), regularFont, MUTED_TEXT);
+          tryDrawLabel(`Day ${i + 1}`, this.indexToX(i), regularFont, this.palette.axisText);
         }
         ctx.restore();
         return;
@@ -1592,7 +1778,7 @@ export class CanvasChartEngine {
         const isYearStart = prevYear !== '' && yr !== prevYear;
         prevYear = yr;
         if (!isYearStart) continue;
-        tryDrawLabel(yr, this.indexToX(i), boldFont, DARK_TEXT);
+        tryDrawLabel(yr, this.indexToX(i), boldFont, this.palette.primaryText);
       }
 
       // Pass 2: Dynamic granularity based on barSpacing (Day/Week -> Month -> Quarter -> Semi-annual)
@@ -1624,7 +1810,7 @@ export class CanvasChartEngine {
             label = `Jul '${yr.slice(2)}`;
           }
         }
-        if (label && tryDrawLabel(label, this.indexToX(i), regularFont, MUTED_TEXT)) {
+        if (label && tryDrawLabel(label, this.indexToX(i), regularFont, this.palette.axisText)) {
           lastDrawnBar = i;
         }
       }
@@ -1645,7 +1831,7 @@ export class CanvasChartEngine {
       lastDate = nyDate;
       if (!isDateBoundary) continue;
       const boundaryLabel = this.blindMode ? `Day ${blindDayCount}` : nyDate.slice(5);
-      tryDrawLabel(boundaryLabel, this.indexToX(i), boldIntradayFont, DARK_TEXT);
+      tryDrawLabel(boundaryLabel, this.indexToX(i), boldIntradayFont, this.palette.primaryText);
     }
 
     // Pass 2: draw intraday HH:MM ticks respecting dynamic width + 22px padding
@@ -1653,7 +1839,7 @@ export class CanvasChartEngine {
     for (let i = leftIdx; i <= rightIdx; i++) {
       if (i % stepBars !== 0) continue;
       const label = formatEpochInTz(this.bars[i].time, this.settings.tz, false);
-      tryDrawLabel(label, this.indexToX(i), regularIntradayFont, MUTED_TEXT);
+      tryDrawLabel(label, this.indexToX(i), regularIntradayFont, this.palette.axisText);
     }
     ctx.restore();
   }
@@ -1746,9 +1932,9 @@ export class CanvasChartEngine {
 
     ctx.save();
     // Price pill
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = this.palette.crosshairPillBg;
     ctx.fillRect(pw + 2, cy - 9, RIGHT_GUTTER - 4, 18);
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = this.palette.crosshairPillText;
     ctx.font = `600 10.5px ${this.fontMono}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -1757,9 +1943,9 @@ export class CanvasChartEngine {
     // Time pill
     const timePill = this.getCrosshairTimePill(ctx, pw);
     if (timePill) {
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = this.palette.crosshairPillBg;
       ctx.fillRect(timePill.bx, ph + 3, timePill.boxW, 20);
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = this.palette.crosshairPillText;
       ctx.font = `600 10.5px ${this.fontMono}`;
       ctx.fillText(timePill.label, timePill.bx + timePill.boxW / 2, ph + 13);
     }
@@ -1769,7 +1955,7 @@ export class CanvasChartEngine {
   // --- Drawing Rendering ---
 
   private applyStrokeStyle(ctx: CanvasRenderingContext2D, d: DrawingObject) {
-    ctx.strokeStyle = d.borderColor;
+    ctx.strokeStyle = this.adaptColor(d.borderColor);
     ctx.lineWidth = d.lineWidth;
     if (d.lineStyle === 'dashed') ctx.setLineDash([6, 4]);
     else if (d.lineStyle === 'dotted') ctx.setLineDash([2, 3]);
@@ -1822,7 +2008,16 @@ export class CanvasChartEngine {
         if (d.label) {
           const mx = clamp((p0.x + p1.x) / 2, 46, Math.max(46, pw - 46));
           const my = clamp(Math.min(p0.y, p1.y) - 13, 12, Math.max(12, ph - 12));
-          this.drawPillBadge(ctx, d.label, mx, my, d.borderColor, '#ffffff');
+          const adaptedBorder = this.adaptColor(d.borderColor);
+          this.drawPillBadge(
+            ctx,
+            d.label,
+            mx,
+            my,
+            this.themeMode === 'dark' ? this.palette.pillBg : adaptedBorder,
+            this.themeMode === 'dark' ? this.palette.pillText : '#ffffff',
+            this.themeMode === 'dark' ? adaptedBorder : undefined,
+          );
         }
         break;
       }
@@ -1833,7 +2028,7 @@ export class CanvasChartEngine {
         ctx.moveTo(x, y);
         ctx.lineTo(pw, y);
         ctx.stroke();
-        ctx.fillStyle = d.borderColor;
+        ctx.fillStyle = this.adaptColor(d.borderColor);
         ctx.beginPath();
         ctx.arc(x, y, 3, 0, Math.PI * 2);
         ctx.fill();
@@ -1851,7 +2046,7 @@ export class CanvasChartEngine {
         ctx.lineTo(pw, y);
         ctx.stroke();
         if (d.label) {
-          ctx.fillStyle = d.borderColor;
+          ctx.fillStyle = this.adaptColor(d.borderColor);
           ctx.font = `600 11px ${this.fontSans}`;
           ctx.fillText(`${d.label} (${d.points[0].price.toFixed(2)})`, 10, y - 5);
         }
@@ -1865,7 +2060,7 @@ export class CanvasChartEngine {
         ctx.lineTo(x, ph);
         ctx.stroke();
         if (d.label) {
-          ctx.fillStyle = d.borderColor;
+          ctx.fillStyle = this.adaptColor(d.borderColor);
           ctx.font = `600 11px ${this.fontSans}`;
           ctx.fillText(d.label, x + 5, 16);
         }
@@ -1890,7 +2085,7 @@ export class CanvasChartEngine {
         const y = Math.min(pts[0].y, pts[1].y);
         const w = Math.abs(pts[1].x - pts[0].x);
         const h = Math.abs(pts[1].y - pts[0].y);
-        ctx.fillStyle = hexToRgba(d.fillColor, d.fillOpacity);
+        ctx.fillStyle = hexToRgba(this.adaptColor(d.fillColor), this.themeMode === 'dark' ? Math.max(d.fillOpacity, this.palette.zoneFillAlpha) : d.fillOpacity);
         ctx.fillRect(x, y, w, h);
         ctx.strokeRect(x, y, w, h);
         if (d.showMidline) {
@@ -1903,7 +2098,7 @@ export class CanvasChartEngine {
           ctx.restore();
         }
         if (d.label) {
-          ctx.fillStyle = d.borderColor;
+          ctx.fillStyle = this.adaptColor(d.borderColor);
           ctx.font = `600 11px ${this.fontSans}`;
           ctx.fillText(d.label, x + 5, y + 14);
         }
@@ -1918,7 +2113,7 @@ export class CanvasChartEngine {
         const ry = Math.max(2, Math.abs(pts[1].y - pts[0].y) / 2);
         ctx.beginPath();
         ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-        ctx.fillStyle = hexToRgba(d.fillColor, d.fillOpacity);
+        ctx.fillStyle = hexToRgba(this.adaptColor(d.fillColor), this.themeMode === 'dark' ? Math.max(d.fillOpacity, this.palette.zoneFillAlpha) : d.fillOpacity);
         ctx.fill();
         ctx.stroke();
         break;
@@ -1931,18 +2126,19 @@ export class CanvasChartEngine {
         const pStart = d.points[0].price;
         const pEnd = d.points[1].price;
         ctx.font = `600 10px ${this.fontMono}`;
+        const adaptedBorder = this.adaptColor(d.borderColor);
         for (const r of FIB_RATIOS) {
           const price = pStart + (pEnd - pStart) * r;
           const y = this.priceToY(price);
           const isOte = r === 0.618 || r === 0.705 || r === 0.786;
-          ctx.strokeStyle = isOte ? '#2563eb' : d.borderColor;
+          ctx.strokeStyle = isOte ? this.palette.blue : adaptedBorder;
           ctx.lineWidth = isOte ? 1.5 : 1;
           ctx.setLineDash(r === 0.5 ? [4, 4] : []);
           ctx.beginPath();
           ctx.moveTo(x1, y);
           ctx.lineTo(x2, y);
           ctx.stroke();
-          ctx.fillStyle = isOte ? '#2563eb' : d.borderColor;
+          ctx.fillStyle = isOte ? this.palette.blue : adaptedBorder;
           ctx.fillText(`${(r * 100).toFixed(1)}% (${price.toFixed(2)})`, x1 + 4, y - 3);
         }
         break;
@@ -1963,21 +2159,21 @@ export class CanvasChartEngine {
         const yTp = this.priceToY(tpP);
         const ySl = this.priceToY(slP);
 
-        ctx.fillStyle = 'rgba(22, 163, 74, 0.16)';
+        ctx.fillStyle = hexToRgba(this.palette.green, this.palette.zoneFillAlpha);
         ctx.fillRect(x1, Math.min(yEntry, yTp), w, Math.abs(yTp - yEntry));
-        ctx.fillStyle = 'rgba(220, 38, 38, 0.16)';
+        ctx.fillStyle = hexToRgba(this.palette.red, this.palette.zoneFillAlpha);
         ctx.fillRect(x1, Math.min(yEntry, ySl), w, Math.abs(ySl - yEntry));
 
-        ctx.strokeStyle = '#16a34a';
+        ctx.strokeStyle = this.palette.green;
         ctx.strokeRect(x1, Math.min(yEntry, yTp), w, Math.abs(yTp - yEntry));
-        ctx.strokeStyle = '#dc2626';
+        ctx.strokeStyle = this.palette.red;
         ctx.strokeRect(x1, Math.min(yEntry, ySl), w, Math.abs(ySl - yEntry));
 
         const riskPts = Math.abs(entryP - slP);
         const rewardPts = Math.abs(tpP - entryP);
         const rr = riskPts > 0 ? rewardPts / riskPts : 0;
 
-        ctx.fillStyle = DARK_TEXT;
+        ctx.fillStyle = this.palette.primaryText;
         ctx.font = `600 10.5px ${this.fontMono}`;
         ctx.fillText(`R:R ${rr.toFixed(2)} · TP +${rewardPts.toFixed(1)} · SL -${riskPts.toFixed(1)}`, x1 + 6, yEntry - 6);
         break;
@@ -2002,7 +2198,7 @@ export class CanvasChartEngine {
 
       case 'text': {
         const { x, y } = pts[0];
-        ctx.fillStyle = d.borderColor;
+        ctx.fillStyle = this.adaptColor(d.borderColor);
         ctx.font = `600 13px ${this.fontSans}`;
         ctx.fillText(d.label || 'Note', x, y);
         break;
@@ -2013,9 +2209,15 @@ export class CanvasChartEngine {
         const txt = `${d.label ? d.label + ' ' : ''}${d.points[0].price.toFixed(2)}`;
         ctx.font = `600 11px ${this.fontMono}`;
         const tw = ctx.measureText(txt).width + 12;
-        ctx.fillStyle = d.borderColor;
+        const bg = this.adaptColor(d.borderColor);
+        ctx.fillStyle = this.themeMode === 'dark' ? this.palette.pillBg : bg;
         ctx.fillRect(x, y - 10, tw, 20);
-        ctx.fillStyle = '#ffffff';
+        if (this.themeMode === 'dark') {
+          ctx.strokeStyle = bg;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x, y - 10, tw, 20);
+        }
+        ctx.fillStyle = this.themeMode === 'dark' ? this.palette.pillText : '#ffffff';
         ctx.textBaseline = 'middle';
         ctx.fillText(txt, x + 6, y);
         break;
@@ -2077,8 +2279,8 @@ export class CanvasChartEngine {
     ctx.save();
     ctx.setLineDash([]);
     for (const h of handles) {
-      ctx.fillStyle = '#ffffff';
-      ctx.strokeStyle = h.id === 'tp' ? '#16a34a' : h.id === 'sl' ? '#dc2626' : SNAP_BLUE;
+      ctx.fillStyle = this.palette.handleFill;
+      ctx.strokeStyle = h.id === 'tp' ? this.palette.green : h.id === 'sl' ? this.palette.red : this.palette.accent;
       ctx.lineWidth = 1.5;
       ctx.fillRect(h.x - 4, h.y - 4, 8, 8);
       ctx.strokeRect(h.x - 4, h.y - 4, 8, 8);
@@ -2097,9 +2299,10 @@ export class CanvasChartEngine {
     const pct = a.price !== 0 ? (diff / a.price) * 100 : 0;
     const barsCount = Math.abs(Math.round(this.epochToFloatIndex(b.epoch) - this.epochToFloatIndex(a.epoch)));
 
+    const tone = diff >= 0 ? this.palette.green : this.palette.red;
     ctx.save();
-    ctx.fillStyle = diff >= 0 ? 'rgba(22, 163, 74, 0.14)' : 'rgba(220, 38, 38, 0.14)';
-    ctx.strokeStyle = diff >= 0 ? '#16a34a' : '#dc2626';
+    ctx.fillStyle = hexToRgba(tone, this.palette.zoneFillAlpha);
+    ctx.strokeStyle = tone;
     ctx.lineWidth = 1;
     ctx.fillRect(x, y, w, h);
     ctx.strokeRect(x, y, w, h);
@@ -2109,9 +2312,14 @@ export class CanvasChartEngine {
     const tw = ctx.measureText(txt).width + 14;
     const lx = x + w / 2 - tw / 2;
     const ly = diff >= 0 ? y - 24 : y + h + 6;
-    ctx.fillStyle = diff >= 0 ? '#16a34a' : '#dc2626';
+    ctx.fillStyle = this.themeMode === 'dark' ? this.palette.pillBg : tone;
     ctx.fillRect(lx, ly, tw, 20);
-    ctx.fillStyle = '#ffffff';
+    if (this.themeMode === 'dark') {
+      ctx.strokeStyle = tone;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(lx, ly, tw, 20);
+    }
+    ctx.fillStyle = this.themeMode === 'dark' ? this.palette.pillText : '#ffffff';
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'center';
     ctx.fillText(txt, x + w / 2, ly + 10);
@@ -2367,10 +2575,12 @@ export class CanvasChartEngine {
     }
 
     if (this.activeBracketDrag) {
-      const snappedP = Math.round(this.yToPrice(y) * 4) / 4;
       const { id, part } = this.activeBracketDrag;
+      const rawPrice = this.yToPrice(y);
       this.brackets = this.brackets.map((b) => {
         if (b.id !== id) return b;
+        const tick = b.tickSize ?? 0.25;
+        const snappedP = Math.round(rawPrice / tick) * tick;
         if (part === 'entry') return { ...b, entryPrice: snappedP };
         if (part === 'stop') return { ...b, stopPrice: snappedP };
         return { ...b, targetPrice: snappedP };
@@ -2398,18 +2608,6 @@ export class CanvasChartEngine {
       return;
     }
 
-    if (this.activeBracketDrag) {
-      const { id, part } = this.activeBracketDrag;
-      const br = this.brackets.find((b) => b.id === id);
-      this.activeBracketDrag = null;
-      this.canvas.style.cursor = this.selectBarCutMode ? 'col-resize' : 'crosshair';
-      if (br) {
-        if (part === 'entry') this.callbacks.onBracketUpdated?.(id, { entryPrice: br.entryPrice });
-        else if (part === 'stop') this.callbacks.onBracketUpdated?.(id, { stopPrice: br.stopPrice });
-        else this.callbacks.onBracketUpdated?.(id, { targetPrice: br.targetPrice });
-      }
-      return;
-    }
     if (this.activeHandle) {
       this.applyHandleDrag(pt);
       return;
@@ -2431,6 +2629,8 @@ export class CanvasChartEngine {
       if (y >= this.plotHeight && x < this.plotWidth) {
         this.canvas.style.cursor = 'ew-resize';
       } else if (x > this.plotWidth && y < this.plotHeight) {
+        this.canvas.style.cursor = 'ns-resize';
+      } else if (this.activeTool === 'cursor' && this.hitTestBracket(x, y)) {
         this.canvas.style.cursor = 'ns-resize';
       } else {
         this.canvas.style.cursor = this.selectBarCutMode ? 'col-resize' : this.spaceHeld ? 'grab' : 'crosshair';
@@ -2474,6 +2674,11 @@ export class CanvasChartEngine {
         if (part === 'entry') this.callbacks.onBracketUpdated?.(id, { entryPrice: br.entryPrice });
         else if (part === 'stop') this.callbacks.onBracketUpdated?.(id, { stopPrice: br.stopPrice });
         else this.callbacks.onBracketUpdated?.(id, { targetPrice: br.targetPrice });
+        this.callbacks.onModifyPositionLevels?.({
+          id: br.id,
+          sl: br.stopPrice,
+          tp: br.targetPrice,
+        });
       }
       return;
     }

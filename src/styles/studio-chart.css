@@ -677,7 +677,7 @@ html:lang(ur) .studio-num bdi[dir='ltr'] {
 /* Click-to-inspect OHLC Pill */
 .studio-ohlc-popover {
   position: absolute;
-  z-index: 35;
+  z-index: 9999;
   width: 280px;
   padding: 6px 9px;
   background: rgba(255, 255, 255, 0.96);
@@ -1289,17 +1289,25 @@ html[data-theme='dark'] .bt-lesson-drawer-head {
   flex-shrink: 0;
 }
 
-.bt-lesson-drawer-title {
+.bt-lesson-drawer .bt-lesson-drawer-head h2.bt-lesson-drawer-title {
   margin: 0;
+  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.45;
+  color: #1d1d1f;
   white-space: normal;
   overflow: visible;
+  max-height: none;
   overflow-wrap: break-word;
 }
 
-html:lang(ur) .bt-lesson-drawer-title {
+html[data-theme='dark'] .bt-lesson-drawer .bt-lesson-drawer-head h2.bt-lesson-drawer-title {
+  color: #f5f5f7;
+}
+
+html:lang(ur) .bt-lesson-drawer .bt-lesson-drawer-head h2.bt-lesson-drawer-title {
+  font-family: var(--font-urdu);
   line-height: 1.65;
   letter-spacing: 0;
   padding-block: 2px;
@@ -1549,4 +1557,408 @@ html[data-theme='dark'] .bt-desk-handoff-pill--bear {
 html[data-theme='dark'] .bt-desk-handoff-pill--warn {
   background: rgba(255, 159, 10, 0.16);
   color: #ffd60a;
+}
+
+.bt-top-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 12px;
+  color: #0f172a;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Grok Dark Theme for Studio Chart Shell, Popovers & Toolbars */
+html[data-theme='dark'] .studio-shell {
+  color-scheme: dark;
+  background: #141414;
+  color: #f5f5f7;
+  border-color: #2a2a2a;
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .studio-shell,
+html[data-theme='dark'] .studio-shell button,
+html[data-theme='dark'] .studio-shell input,
+html[data-theme='dark'] .studio-shell select,
+html[data-theme='dark'] .studio-shell textarea,
+html[data-theme='dark'] .studio-shell svg,
+html[data-theme='dark'] .studio-portal-popover,
+html[data-theme='dark'] .studio-portal-popover button,
+html[data-theme='dark'] .studio-portal-popover input,
+html[data-theme='dark'] .studio-portal-popover select,
+html[data-theme='dark'] .studio-portal-popover svg,
+html[data-theme='dark'] .studio-tracks-popover,
+html[data-theme='dark'] .studio-tracks-popover button,
+html[data-theme='dark'] .studio-tracks-popover svg,
+html[data-theme='dark'] .studio-modal {
+  color: #f5f5f7 !important;
+}
+
+html[data-theme='dark'] .studio-shell input::placeholder,
+html[data-theme='dark'] .studio-shell textarea::placeholder {
+  color: #86868b !important;
+}
+
+html[data-theme='dark'] .studio-shell button:hover:not(:disabled) {
+  color: #f5f5f7 !important;
+}
+
+html[data-theme='dark'] .studio-shell select,
+html[data-theme='dark'] .studio-shell input[type='text'],
+html[data-theme='dark'] .studio-shell input[type='number'],
+html[data-theme='dark'] .studio-shell input[type='date'],
+html[data-theme='dark'] .studio-portal-popover select,
+html[data-theme='dark'] .studio-portal-popover input[type='text'],
+html[data-theme='dark'] .studio-portal-popover input[type='number'],
+html[data-theme='dark'] .studio-portal-popover input[type='date'],
+html[data-theme='dark'] .studio-shell .obj-toolbar select.studio-line-style-select {
+  background-color: #1f1f1f !important;
+  color: #f5f5f7 !important;
+  border-color: #2a2a2a !important;
+}
+
+html[data-theme='dark'] .studio-shell option,
+html[data-theme='dark'] .studio-portal-popover option {
+  background: #141414 !important;
+  color: #f5f5f7 !important;
+}
+
+html[data-theme='dark'] .studio-shell a {
+  color: #2997ff;
+}
+
+html[data-theme='dark'] .studio-header,
+html[data-theme='dark'] .chart-toolbar,
+html[data-theme='dark'] .studio-bottom-bar,
+html[data-theme='dark'] .tool-rail,
+html[data-theme='dark'] .studio-guide-drawer,
+html[data-theme='dark'] .studio-guide-head,
+html[data-theme='dark'] .bt-top-banner {
+  background: #141414;
+  color: #f5f5f7;
+  border-color: #2a2a2a;
+}
+
+html[data-theme='dark'] .studio-right-dock {
+  background: #08090a;
+  color: #f5f5f7;
+  border-color: #2a2a2a;
+}
+
+html[data-theme='dark'] .studio-right-dock .studio-num[style*='background'],
+html[data-theme='dark'] .studio-right-dock div[style*='background: rgb(255, 255, 255)'],
+html[data-theme='dark'] .studio-right-dock div[style*='background: #ffffff'],
+html[data-theme='dark'] .studio-right-dock div[style*='background: #f8fafc'],
+html[data-theme='dark'] .studio-right-dock button[style*='background: #f8fafc'] {
+  background: #141414 !important;
+  border-color: #2a2a2a !important;
+  color: #f5f5f7 !important;
+}
+
+html[data-theme='dark'] .studio-right-dock label {
+  color: #9ca3af;
+}
+
+html[data-theme='dark'] .studio-canvas-stage,
+html[data-theme='dark'] .studio-canvas-wrap {
+  background: #0b0c0e;
+}
+
+html[data-theme='dark'] .studio-brand,
+html[data-theme='dark'] .studio-ohlc-popover-vals {
+  color: #f5f5f7;
+}
+
+html[data-theme='dark'] .studio-ohlc-popover-head,
+html[data-theme='dark'] .studio-guide-body,
+html[data-theme='dark'] .studio-tracks-group-label {
+  color: #9ca3af;
+}
+
+html[data-theme='dark'] .chart-toolbar-sep,
+html[data-theme='dark'] .tool-rail-sep {
+  background: #2a2a2a;
+}
+
+html[data-theme='dark'] .studio-tracks-group + .studio-tracks-group {
+  border-top-color: #2a2a2a;
+}
+
+html[data-theme='dark'] .studio-mode-tabs,
+html[data-theme='dark'] .studio-symbol-pill,
+html[data-theme='dark'] .studio-ind-pill,
+html[data-theme='dark'] .studio-eth-badge {
+  background: #1f1f1f;
+  border-color: #2a2a2a;
+  color: #f5f5f7;
+}
+
+html[data-theme='dark'] .studio-shell .studio-mode-tab,
+html[data-theme='dark'] .studio-shell .studio-tf-btn,
+html[data-theme='dark'] .studio-portal-popover .studio-tf-btn,
+html[data-theme='dark'] .studio-shell .studio-icon-btn,
+html[data-theme='dark'] .studio-portal-popover .studio-icon-btn,
+html[data-theme='dark'] .studio-shell .tool-rail .tool-rail-btn {
+  color: #a1a1aa !important;
+}
+
+html[data-theme='dark'] .studio-shell .studio-tf-btn:hover,
+html[data-theme='dark'] .studio-portal-popover .studio-tf-btn:hover,
+html[data-theme='dark'] .studio-shell .studio-icon-btn:hover:not(:disabled),
+html[data-theme='dark'] .studio-portal-popover .studio-icon-btn:hover:not(:disabled),
+html[data-theme='dark'] .studio-shell .tool-rail .tool-rail-btn:hover,
+html[data-theme='dark'] .studio-portal-popover .studio-menu-item:hover,
+html[data-theme='dark'] .studio-menu-item:hover,
+html[data-theme='dark'] .tool-flyout-row:hover,
+html[data-theme='dark'] .studio-tracks-option:hover,
+html[data-theme='dark'] .studio-shell .studio-ohlc-close:hover {
+  background: #1f1f1f;
+  color: #f5f5f7 !important;
+}
+
+html[data-theme='dark'] .studio-shell .studio-btn,
+html[data-theme='dark'] .studio-portal-popover .studio-btn,
+html[data-theme='dark'] .studio-shell .studio-tracks-trigger {
+  background: #1f1f1f !important;
+  border-color: #2a2a2a !important;
+  color: #f5f5f7 !important;
+}
+
+html[data-theme='dark'] .studio-shell .studio-btn:hover:not(:disabled),
+html[data-theme='dark'] .studio-portal-popover .studio-btn:hover:not(:disabled),
+html[data-theme='dark'] .studio-shell .studio-tracks-trigger:hover {
+  background: #2a2a2a !important;
+  border-color: #3a3a3c !important;
+}
+
+html[data-theme='dark'] .studio-shell .studio-mode-tab[aria-pressed='true'],
+html[data-theme='dark'] .studio-shell .studio-mode-tab.active,
+html[data-theme='dark'] .studio-shell .studio-mode-tab[aria-current='page'],
+html[data-theme='dark'] .studio-shell .studio-mode-tab[aria-pressed='true']:hover,
+html[data-theme='dark'] .studio-shell .studio-mode-tab.active:hover,
+html[data-theme='dark'] .studio-shell .studio-mode-tab[aria-current='page']:hover,
+html[data-theme='dark'] .studio-shell .studio-tf-btn[aria-pressed='true'],
+html[data-theme='dark'] .studio-portal-popover .studio-tf-btn[aria-pressed='true'],
+html[data-theme='dark'] .studio-shell .studio-btn.is-active,
+html[data-theme='dark'] .studio-portal-popover .studio-btn.is-active,
+html[data-theme='dark'] .studio-shell .studio-btn-primary {
+  background: #ffffff !important;
+  color: #08090a !important;
+  border-color: #ffffff !important;
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .studio-shell .studio-mode-tab[aria-pressed='true'] svg,
+html[data-theme='dark'] .studio-shell .studio-btn.is-active svg,
+html[data-theme='dark'] .studio-portal-popover .studio-btn.is-active svg,
+html[data-theme='dark'] .studio-shell .studio-btn-primary svg {
+  color: #08090a !important;
+}
+
+html[data-theme='dark'] .studio-shell .studio-btn-buy {
+  background: #30d158 !important;
+  color: #08090a !important;
+  border-color: #30d158 !important;
+}
+
+html[data-theme='dark'] .studio-shell .studio-btn-sell {
+  background: #ff453a !important;
+  color: #08090a !important;
+  border-color: #ff453a !important;
+}
+
+html[data-theme='dark'] .studio-shell .studio-btn-buy svg,
+html[data-theme='dark'] .studio-shell .studio-btn-sell svg {
+  color: #08090a !important;
+}
+
+html[data-theme='dark'] .studio-shell .studio-icon-btn.is-active,
+html[data-theme='dark'] .studio-portal-popover .studio-icon-btn.is-active,
+html[data-theme='dark'] .studio-shell .tool-rail .tool-rail-btn[aria-pressed='true'],
+html[data-theme='dark'] .studio-shell .tool-rail .tool-rail-btn[aria-pressed='true']:hover,
+html[data-theme='dark'] .tool-flyout-row.is-active,
+html[data-theme='dark'] .studio-tracks-option.is-active {
+  background: rgba(41, 151, 255, 0.16) !important;
+  color: #2997ff !important;
+  box-shadow: inset 0 0 0 1px rgba(41, 151, 255, 0.32);
+}
+
+html[data-theme='dark'] .studio-shell .studio-icon-btn.is-active svg,
+html[data-theme='dark'] .studio-portal-popover .studio-icon-btn.is-active svg,
+html[data-theme='dark'] .studio-shell .tool-rail .tool-rail-btn[aria-pressed='true'] svg {
+  color: #2997ff !important;
+}
+
+html[data-theme='dark'] .studio-status-ohlc {
+  background: rgba(20, 20, 20, 0.88);
+  color: #f5f5f7;
+}
+
+html[data-theme='dark'] .studio-ohlc-popover {
+  background: rgba(20, 20, 20, 0.94);
+  color: #f5f5f7;
+  border-color: #2a2a2a;
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .fav-toolbar,
+html[data-theme='dark'] .obj-toolbar,
+html[data-theme='dark'] .studio-portal-popover,
+html[data-theme='dark'] .studio-tracks-popover,
+html[data-theme='dark'] .studio-modal {
+  color-scheme: dark;
+  background: #141414;
+  color: #f5f5f7;
+  border-color: #2a2a2a;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme='dark'] .studio-saved-badge {
+  background: rgba(48, 209, 88, 0.14);
+  border-color: rgba(48, 209, 88, 0.3);
+  color: #30d158;
+}
+
+html[data-theme='dark'] .studio-tracks-popover,
+html[data-theme='dark'] .studio-guide-body,
+html[data-theme='dark'] .studio-portal-popover,
+html[data-theme='dark'] .studio-right-dock,
+html[data-theme='dark'] .tool-rail {
+  --studio-scroll-thumb: #3a3a3c;
+  --studio-scroll-thumb-hover: #52525b;
+}
+
+/* Wave 4: Segmented Mode Switch, Scenario Goal Banner & Go To Menu */
+.bt-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 9999px;
+  background: rgba(29, 29, 31, 0.06);
+  gap: 2px;
+}
+
+html[data-theme='dark'] .bt-mode-switch {
+  background: #1f1f1f;
+}
+
+.studio-shell .bt-mode-btn,
+.bt-mode-btn {
+  height: 24px !important;
+  min-height: 24px !important;
+  border: 0 !important;
+  border-radius: 9999px !important;
+  padding: 0 10px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+  color: #6e6e73 !important;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.studio-shell .bt-mode-btn.is-active,
+.bt-mode-btn.is-active {
+  background: #0071e3 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .studio-shell .bt-mode-btn,
+html[data-theme='dark'] .bt-mode-btn {
+  color: #a1a1aa !important;
+}
+
+html[data-theme='dark'] .studio-shell .bt-mode-btn.is-active,
+html[data-theme='dark'] .bt-mode-btn.is-active {
+  background: #ffffff !important;
+  color: #08090a !important;
+}
+
+.bt-scenario-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 14px;
+  margin-block-end: 10px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1d1d1f;
+  border-inline-start: 3px solid #0071e3;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+html:lang(ur) .bt-scenario-banner {
+  font-family: var(--font-urdu);
+}
+
+html[data-theme='dark'] .bt-scenario-banner {
+  background: #141414;
+  color: #f5f5f7;
+  border: 1px solid #2a2a2a;
+  border-inline-start: 3px solid #2997ff;
+  box-shadow: none;
+}
+
+.bt-goto-menu {
+  min-width: 240px;
+}
+
+.bt-goto-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #1d1d1f;
+  cursor: pointer;
+  text-align: start;
+}
+
+.bt-goto-item:hover:not(:disabled) {
+  background: rgba(29, 29, 31, 0.06);
+}
+
+.bt-goto-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.bt-goto-kbd {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #6e6e73;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(29, 29, 31, 0.06);
+}
+
+html[data-theme='dark'] .bt-goto-item {
+  color: #f5f5f7 !important;
+}
+
+html[data-theme='dark'] .bt-goto-item:hover:not(:disabled) {
+  background: #1f1f1f;
+}
+
+html[data-theme='dark'] .bt-goto-kbd {
+  background: #1f1f1f;
+  color: #a1a1aa;
 }

@@ -111,6 +111,7 @@ export interface PositionBracket {
   isPending?: boolean;
   orderType?: 'LIMIT' | 'STOP' | 'MARKET';
   draggable?: boolean;
+  tickSize?: number;
 }
 
 export interface CanvasContextMenuPayload {
@@ -236,6 +237,7 @@ export interface AlltraChartShellProps {
   rightDockSlot?: ReactNode;
   defaultHideDrawings?: boolean;
   onBracketUpdated?: (id: string, patch: { entryPrice?: number; stopPrice?: number; targetPrice?: number }) => void;
+  onModifyPositionLevels?: (payload: { id: string; sl: number; tp: number }) => void;
   canvasContextMenuItems?: (payload: CanvasContextMenuPayload, close: () => void) => ReactNode;
   onVisibleRangeChange?: (range: VisibleChartRange) => void;
   focusEpoch?: { epoch: number; endEpoch?: number; nonce: number } | null;

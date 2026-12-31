@@ -203,6 +203,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   rightDockSlot,
   defaultHideDrawings = false,
   onBracketUpdated,
+  onModifyPositionLevels,
   canvasContextMenuItems,
   onVisibleRangeChange,
   focusEpoch,
@@ -224,6 +225,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
     onDrawingDeleted,
     onSelectBarCut,
     onBracketUpdated,
+    onModifyPositionLevels,
     onVisibleRangeChange,
   });
   callbacksRef.current = {
@@ -232,6 +234,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
     onDrawingDeleted,
     onSelectBarCut,
     onBracketUpdated,
+    onModifyPositionLevels,
     onVisibleRangeChange,
   };
 
@@ -380,6 +383,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
       },
       onBarCutClick: (bar, index) => callbacksRef.current.onSelectBarCut?.(bar, index),
       onBracketUpdated: (id, patch) => callbacksRef.current.onBracketUpdated?.(id, patch),
+      onModifyPositionLevels: (payload) => callbacksRef.current.onModifyPositionLevels?.(payload),
       onVisibleRangeChange: (range) => callbacksRef.current.onVisibleRangeChange?.(range),
       onCandleClick: (payload) => setClickedCandle(payload),
     });
@@ -387,8 +391,19 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
     engine.setBlindMode(blindMode);
     engine.setDrillMode(drillMode);
     engine.setTool('cursor');
+    const syncTheme = () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      engine.setTheme(isDark ? 'dark' : 'light');
+    };
+    syncTheme();
+    const themeObserver = new MutationObserver(syncTheme);
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
     engineRef.current = engine;
     return () => {
+      themeObserver.disconnect();
       engine.destroy();
       engineRef.current = null;
     };

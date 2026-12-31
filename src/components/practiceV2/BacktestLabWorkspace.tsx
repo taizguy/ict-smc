@@ -1,4 +1,5 @@
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -26,6 +27,7 @@ import {
 import { useTranslation } from '../../i18n/TranslationProvider';
 import {
   listValidIntradaySessionDates,
+  loadContinuousNdxHistory,
   loadNdxBars,
   loadNdxManifest,
   loadNdxSession,
@@ -48,6 +50,22 @@ import {
   type ReplayStepMode,
 } from '../../utils/practiceV2/mtfReplay';
 import type { StoredCustomDataset } from '../../lib/studioChart/customOhlcvStore';
+import {
+  advanceToPhase2,
+  claimSimulatedPayout,
+  createPropAttempt,
+  evaluatePropBarTick,
+  getPropContractLimits,
+  recordPropTradeClose,
+  type PropAttemptState,
+  type PropTrackId,
+} from '../../lib/studioChart/propChallengeEngine';
+import {
+  appendPropEvent,
+  clearActivePropAttemptPointer,
+  loadActivePropAttempt,
+  savePropAttempt,
+} from '../../utils/practiceV2/propChallengeStore';
 import {
   buildBacktestExportCsv,
   buildBacktestExportJson,
@@ -92,7 +110,7 @@ type MistakeTag =
 interface OpenTrade {
   id: string;
   direction: 'LONG' | 'SHORT';
-  playbookId: BacktestPlaybookId;
+  playbookId: string;
   instrument: string;
   pointValue?: number;
   tickSize?: number;
@@ -113,7 +131,7 @@ interface PendingOrder {
   id: string;
   direction: 'LONG' | 'SHORT';
   orderType: 'LIMIT' | 'STOP';
-  playbookId: BacktestPlaybookId;
+  playbookId: string;
   instrument: string;
   pointValue?: number;
   tickSize?: number;
@@ -128,7 +146,7 @@ interface PendingOrder {
 interface ClosedTrade {
   id: string;
   direction: 'LONG' | 'SHORT';
-  playbookId: BacktestPlaybookId;
+  playbookId: string;
   instrument: string;
   contracts: number;
   entryPrice: number;
@@ -153,6 +171,7 @@ interface ClosedTrade {
 
 const BacktestWave2Analytics = lazy(() => import('./BacktestWave2Analytics'));
 const CustomDatasetModal = lazy(() => import('./CustomDatasetModal'));
+const BacktestPropChallenge = lazy(() => import('./BacktestPropChallenge'));
 
 interface ActiveCustomDatasetState {
   id: string;
@@ -174,6 +193,36 @@ interface DeskHandoffPlan {
 }
 
 const PREMARKET_DESK_KEY = 'learnsmc_premarket_desk_v1';
+
+type LabMode = 'open' | 'guided' | 'prop';
+type TradePlaybookTag = BacktestPlaybookId | 'discretionary';
+
+const GUIDED_SCENARIO_FALLBACK_DATES: readonly string[] = [
+  '2025-01-15',
+  '2025-02-12',
+  '2025-03-19',
+  '2025-04-09',
+  '2025-05-14',
+  '2025-06-18',
+  '2025-07-16',
+  '2025-08-20',
+];
+
+const nyWeekdayShortFmt = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York',
+  weekday: 'short',
+});
+
+function isNyWeekend(epochSec: number): boolean {
+  const wd = nyWeekdayShortFmt.format(new Date(epochSec * 1000));
+  return wd === 'Sat' || wd === 'Sun';
+}
+
+function isEditableEventTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  if (target.isContentEditable) return true;
+  return Boolean(target.closest('input, textarea, select, [contenteditable]'));
+}
 
 const JOURNAL_STORAGE_KEY = 'learnsmc_backtest_journal_v2';
 
@@ -270,6 +319,13 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   const [customCommissionRt, setCustomCommissionRt] = useState<number>(1.24);
   const [deskPlan, setDeskPlan] = useState<DeskHandoffPlan | null>(null);
   const [deskPlanCollapsed, setDeskPlanCollapsed] = useState<boolean>(false);
+  const [labMode, setLabMode] = useState<LabMode>('open');
+  const [tradePlaybookTag, setTradePlaybookTag] = useState<TradePlaybookTag>(initialPlaybookId);
+  const [guidedDatesByPlaybook, setGuidedDatesByPlaybook] = useState<Partial<Record<BacktestPlaybookId, string>>>({});
+  const [autoPause, setAutoPause] = useState<boolean>(true);
+  const [goToOpen, setGoToOpen] = useState<boolean>(false);
+  const [propAttempt, setPropAttempt] = useState<PropAttemptState | null>(null);
+  const goToBtnRef = useRef<HTMLButtonElement>(null);
   const importFileRef = useRef<HTMLInputElement>(null);
   const preBlindSessionDateRef = useRef<string>('');
 
@@ -281,18 +337,41 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     (nextId: BacktestPlaybookId) => {
       const nextGuide = getPlaybookGuide(nextId);
       setPlaybookId(nextId);
+      setTradePlaybookTag(nextId);
       setChecklistState([false, false, false]);
       setIsPlaying(false);
       startMinEtRef.current = nextGuide.startMinEt;
       if (nextGuide.defaultTf !== tf) {
         setTf(nextGuide.defaultTf);
       }
+      if (labMode === 'guided') {
+        const distinctDate = guidedDatesByPlaybook[nextId];
+        if (distinctDate && distinctDate !== sessionDate) {
+          setSessionDate(distinctDate);
+          return;
+        }
+      }
       if (!openTrade && !pendingOrder && baseBars.length > 0) {
         const initIdx = findReplayIndexForEtMinutes(baseBars, sessionDate, nextGuide.startMinEt);
         setCursorTs(baseBars[Math.max(0, initIdx - 1)].time);
       }
     },
-    [tf, baseBars, sessionDate, openTrade, pendingOrder],
+    [tf, labMode, guidedDatesByPlaybook, baseBars, sessionDate, openTrade, pendingOrder],
+  );
+
+  const handleModeSwitch = useCallback(
+    (nextMode: LabMode) => {
+      if (nextMode === labMode) return;
+      setIsPlaying(false);
+      setLabMode(nextMode);
+      if (nextMode === 'prop') {
+        setReplayMode('prop');
+      } else if (nextMode === 'guided') {
+        const targetDate = guidedDatesByPlaybook[playbookId];
+        if (targetDate) setSessionDate(targetDate);
+      }
+    },
+    [labMode, guidedDatesByPlaybook, playbookId],
   );
 
   useEffect(() => {
@@ -313,6 +392,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       const nextId = pbParam as BacktestPlaybookId;
       const guide = getPlaybookGuide(nextId);
       setPlaybookId(nextId);
+      setTradePlaybookTag(nextId);
       setChecklistState([false, false, false]);
       startMinEtRef.current = guide.startMinEt;
       setTf(guide.defaultTf);
@@ -355,12 +435,48 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
   useEffect(() => {
     let alive = true;
+    void loadActivePropAttempt().then((loaded) => {
+      if (alive && loaded) setPropAttempt(loaded);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (propAttempt) {
+      void savePropAttempt(propAttempt);
+    }
+  }, [propAttempt]);
+
+  useEffect(() => {
+    let alive = true;
     loadNdxManifest()
-      .then((m) => {
+      .then(async (m) => {
         if (!alive) return;
         setManifest(m);
         const firstDate = m.bookmarks[0]?.dateIso || m.dateRange.to;
         if (firstDate) setSessionDate(firstDate);
+
+        // Assign 8 distinct valid session dates for Guided Scenarios
+        const validDates = await listValidIntradaySessionDates().catch(() => [] as string[]);
+        if (!alive) return;
+        const pool =
+          validDates.length >= BACKTEST_PLAYBOOKS.length
+            ? validDates
+            : m.bookmarks.length >= BACKTEST_PLAYBOOKS.length
+              ? m.bookmarks.map((b) => b.dateIso)
+              : [...GUIDED_SCENARIO_FALLBACK_DATES];
+        const mapping: Partial<Record<BacktestPlaybookId, string>> = {};
+        const step = Math.max(1, Math.floor(pool.length / BACKTEST_PLAYBOOKS.length));
+        const used = new Set<string>();
+        BACKTEST_PLAYBOOKS.forEach((pb, i) => {
+          let idx = Math.min(pool.length - 1, i * step);
+          while (used.has(pool[idx]) && idx + 1 < pool.length) idx += 1;
+          used.add(pool[idx]);
+          mapping[pb.id] = pool[idx];
+        });
+        setGuidedDatesByPlaybook(mapping);
       })
       .catch(() => {});
     return () => {
@@ -382,9 +498,8 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       const isHtfBase = activeCustomDataset.baseTf === '4h' || activeCustomDataset.baseTf === '1d';
       let loadedBase: OhlcvBar[] = [];
       let prefixBars: OhlcvBar[] = [];
-      if (isHtfBase) {
-        loadedBase = allBars.filter((b) => getNyDateIso(b.time) <= sessionDate);
-        if (loadedBase.length < 5) loadedBase = allBars;
+      if (labMode === 'open' || isHtfBase) {
+        loadedBase = allBars;
       } else {
         const dayBars = allBars.filter((b) => getNyDateIso(b.time) === sessionDate);
         loadedBase = dayBars.length >= 5 ? dayBars : allBars;
@@ -411,6 +526,25 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
     (async () => {
       try {
+        if ((labMode === 'open' || labMode === 'prop') && !blindMode) {
+          let cont = await loadContinuousNdxHistory('1m').catch(() => ({ bars: [] as OhlcvBar[] }));
+          if (!alive) return;
+          let detectedBaseTf: BaseTimeframe = '1m';
+          if (cont.bars.length < 30) {
+            detectedBaseTf = '5m';
+            cont = await loadContinuousNdxHistory('5m').catch(() => ({ bars: [] as OhlcvBar[] }));
+            if (!alive) return;
+          }
+          if (cont.bars.length >= 20) {
+            setBaseTf(detectedBaseTf);
+            setBaseBars(cont.bars);
+            setHtfPrefixBars([]);
+            const initIdx = findReplayIndexForEtMinutes(cont.bars, sessionDate, startMinEtRef.current);
+            setCursorTs(cont.bars[Math.max(0, initIdx - 1)].time);
+            return;
+          }
+        }
+
         const bars1m = await loadNdxSession(sessionDate, '1m');
         if (!alive) return;
         let detectedBaseTf: BaseTimeframe = '1m';
@@ -447,7 +581,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     return () => {
       alive = false;
     };
-  }, [sessionDate, activeCustomDataset]);
+  }, [sessionDate, activeCustomDataset, labMode, blindMode]);
 
   const mtfResult = useMemo(
     () => buildLookaheadSafeBars(baseBars, tf, cursorTs, baseTf, htfPrefixBars),
@@ -568,15 +702,28 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           setSessionOutcome({ kind: net > 0 ? 'win' : 'loss', pnl: net });
         }
       }
+      if (labMode === 'prop' && propAttempt) {
+        const updated = recordPropTradeClose(propAttempt, {
+          netPnl: net,
+          entryEpoch: trade.entryEpoch,
+        });
+        void appendPropEvent(updated, {
+          ts: currentBaseBar?.time ?? trade.entryEpoch,
+          type: 'TRADE_CLOSE',
+          note: `${trade.direction} ${reason} ${net >= 0 ? '+' : ''}$${net.toFixed(2)}`,
+          equity: updated.closedBalance,
+        }).then((withHash) => setPropAttempt(withHash));
+      }
     },
-    [oneTradePerSession, commissionRt, sessionStore.rulesFrozenAt, activePointValue, activeRtCommission],
+    [oneTradePerSession, commissionRt, sessionStore.rulesFrozenAt, activePointValue, activeRtCommission, labMode, propAttempt, currentBaseBar],
   );
 
   const advanceExecutionBars = useCallback(
-    (stepBars: readonly OhlcvBar[], stopOnEvent = false): number => {
+    (stepBars: readonly OhlcvBar[], stopOnEvent = false): { lastTs: number; eventTriggered: boolean } => {
       let active: OpenTrade | null = openTrade ? { ...openTrade } : null;
       let pending: PendingOrder | null = pendingOrder ? { ...pendingOrder } : null;
       let lastProcessedTs = cursorTs;
+      let anyEvent = false;
 
       for (let i = 0; i < stepBars.length; i++) {
         const bar = stepBars[i];
@@ -669,13 +816,14 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           }
         }
 
-        if (stopOnEvent && eventTriggered) {
-          break;
+        if (eventTriggered) {
+          anyEvent = true;
+          if (stopOnEvent) break;
         }
       }
 
       if (active) setOpenTrade(active);
-      return lastProcessedTs;
+      return { lastTs: lastProcessedTs, eventTriggered: anyEvent };
     },
     [baseBars, cursorTs, openTrade, pendingOrder, slippageTicks, settleTrade, activeTickSize],
   );
@@ -690,11 +838,33 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       }
 
       const stepBars = getBaseBarsInWindow(baseBars, cursorTs, nextCursorTs);
-      advanceExecutionBars(stepBars, false);
+      const { eventTriggered } = advanceExecutionBars(stepBars, false);
       setCursorTs(nextCursorTs);
+
+      if (autoPause && isPlaying) {
+        let crossedKz = false;
+        const kzOpens = [2 * 60, 8 * 60 + 30, 10 * 60];
+        for (let i = 0; i < stepBars.length; i++) {
+          const prevTs = i === 0 ? cursorTs : stepBars[i - 1].time;
+          const prevMin = getNyMinutesOfDay(prevTs);
+          const curMin = getNyMinutesOfDay(stepBars[i].time);
+          const sameDay = getNyDateIso(prevTs) === getNyDateIso(stepBars[i].time);
+          for (const target of kzOpens) {
+            if ((sameDay && prevMin < target && curMin >= target) || (!sameDay && curMin >= target)) {
+              crossedKz = true;
+              break;
+            }
+          }
+          if (crossedKz) break;
+        }
+        if (eventTriggered || crossedKz) {
+          setIsPlaying(false);
+        }
+      }
+
       if (nextCursorTs >= baseBars[baseBars.length - 1].time) setIsPlaying(false);
     },
-    [baseBars, cursorTs, stepMode, tf, baseTf, advanceExecutionBars],
+    [baseBars, cursorTs, stepMode, tf, baseTf, advanceExecutionBars, autoPause, isPlaying],
   );
 
   // Auto-play timer
@@ -705,16 +875,81 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     return () => window.clearInterval(id);
   }, [isPlaying, speed, stepForward]);
 
-  // Keyboard shortcuts: Shift+Right (+1 bar), N (NY 09:30), Z (Next session)
+  const jumpToNextEtWindow = useCallback(
+    (targetMinEt: number, requireNextDay = false) => {
+      if (!baseBars.length) return;
+      const curIdx = Math.max(0, findCursorIndexAtOrBefore(baseBars, cursorTs));
+      const curDate = getNyDateIso(baseBars[curIdx].time);
+      let foundIdx = -1;
+
+      for (let i = curIdx + 1; i < baseBars.length; i++) {
+        const b = baseBars[i];
+        if (isNyWeekend(b.time)) continue;
+        const d = getNyDateIso(b.time);
+        const min = getNyMinutesOfDay(b.time);
+        const prevMin = getNyMinutesOfDay(baseBars[i - 1].time);
+        const prevDate = getNyDateIso(baseBars[i - 1].time);
+
+        if (requireNextDay) {
+          if (d > curDate && min >= targetMinEt) {
+            foundIdx = i;
+            break;
+          }
+        } else if (
+          (d === prevDate && prevMin < targetMinEt && min >= targetMinEt) ||
+          (d !== prevDate && min >= targetMinEt)
+        ) {
+          foundIdx = i;
+          break;
+        }
+      }
+
+      if (foundIdx < 0) {
+        void handleNextSession();
+        return;
+      }
+
+      const targetTs = baseBars[foundIdx].time;
+      setIsPlaying(false);
+      setGoToOpen(false);
+      if (targetTs > cursorTs && (openTrade || pendingOrder)) {
+        const stepBars = getBaseBarsInWindow(baseBars, cursorTs, targetTs);
+        advanceExecutionBars(stepBars, false);
+      }
+      setCursorTs(targetTs);
+    },
+    [baseBars, cursorTs, openTrade, pendingOrder, advanceExecutionBars],
+  );
+
+  // Input-safe keyboard shortcuts
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLElement && e.target.closest('input,textarea,select')) return;
-      if (e.shiftKey && e.key === 'ArrowRight') {
+      if (isEditableEventTarget(e.target)) return;
+      const key = e.key.toLowerCase();
+      if (e.code === 'Space' && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
         stepForward(1);
-      } else if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      } else if (e.shiftKey && e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepForward(1);
+      } else if (e.shiftKey && key === 'z') {
+        e.preventDefault();
+        jumpToNextEtWindow(20 * 60, false);
+      } else if (e.shiftKey && key === 'i') {
+        e.preventDefault();
+        jumpToNextEtWindow(2 * 60, false);
+      } else if (e.shiftKey && key === 'l') {
+        e.preventDefault();
+        jumpToNextEtWindow(8 * 60 + 30, false);
+      } else if (e.shiftKey && key === 'n') {
+        e.preventDefault();
+        jumpToNextEtWindow(10 * 60, false);
+      } else if (e.shiftKey && key === 'w') {
+        e.preventDefault();
+        jumpToNextEtWindow(8 * 60 + 30, true);
+      } else if (key === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
         jumpToNy0930();
-      } else if (e.key.toLowerCase() === 'z' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      } else if (key === 'z' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
         void handleNextSession();
       }
     };
@@ -722,7 +957,47 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  const sessionLocked = oneTradePerSession && sessionOutcome !== null;
+  useEffect(() => {
+    if (labMode !== 'prop' || !propAttempt || !currentBaseBar) return;
+    const res = evaluatePropBarTick(propAttempt, {
+      barEpoch: currentBaseBar.time,
+      barPrice: currentBaseBar.close,
+      unrealizedPnl,
+      hasOpenPosition: Boolean(openTrade),
+      usedMinis: openTrade?.instrument === 'NQ',
+    });
+    if (res.attempt !== propAttempt) {
+      setPropAttempt(res.attempt);
+    }
+    if (res.shouldAutoFlatten && openTrade) {
+      setIsPlaying(false);
+      const tickSz = openTrade.tickSize ?? activeTickSize;
+      const exitFill = applyAdverseSlippage(
+        currentBaseBar.close,
+        openTrade.direction === 'LONG' ? 'SELL' : 'BUY',
+        slippageTicks,
+        tickSz,
+      );
+      settleTrade(openTrade, exitFill, 'Manual', {
+        exitSlippagePts: Math.max(0, slippageTicks) * tickSz,
+      });
+    }
+  }, [labMode, propAttempt, currentBaseBar, unrealizedPnl, openTrade, activeTickSize, slippageTicks, settleTrade]);
+
+  const propLocked =
+    labMode === 'prop' &&
+    propAttempt !== null &&
+    (propAttempt.status === 'SOFT_LOCKED' ||
+      propAttempt.status === 'FAILED' ||
+      propAttempt.status === 'PASSED_EVAL' ||
+      propAttempt.status === 'PAYOUT_ELIGIBLE');
+  const propMaxAllowedContracts =
+    labMode === 'prop' && propAttempt
+      ? activeInstrumentSymbol === 'NQ'
+        ? getPropContractLimits(propAttempt).maxMinis
+        : getPropContractLimits(propAttempt).maxMicros
+      : Infinity;
+  const sessionLocked = (oneTradePerSession && sessionOutcome !== null) || propLocked || wholeContracts > propMaxAllowedContracts;
 
   const openMarketOrder = (direction: 'LONG' | 'SHORT') => {
     if (!currentBaseBar || openTrade || sessionLocked || wholeContracts <= 0) return;
@@ -739,7 +1014,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     setOpenTrade({
       id: `trd_${Date.now()}`,
       direction,
-      playbookId,
+      playbookId: labMode === 'open' ? tradePlaybookTag : playbookId,
       instrument: activeInstrumentSymbol,
       pointValue: activePointValue,
       tickSize: activeTickSize,
@@ -766,7 +1041,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       id: `ord_${Date.now()}`,
       direction,
       orderType,
-      playbookId,
+      playbookId: labMode === 'open' ? tradePlaybookTag : playbookId,
       instrument: activeInstrumentSymbol,
       pointValue: activePointValue,
       tickSize: activeTickSize,
@@ -800,7 +1075,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     setOpenTrade({
       id: `trd_${Date.now()}`,
       direction: isLong ? 'LONG' : 'SHORT',
-      playbookId,
+      playbookId: labMode === 'open' ? tradePlaybookTag : playbookId,
       instrument: activeInstrumentSymbol,
       pointValue: activePointValue,
       tickSize: activeTickSize,
@@ -835,10 +1110,10 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     }
   };
 
-  const handleTakePartial = () => {
+  const handleTakePartial = (fraction: 0.25 | 0.5) => {
     if (!openTrade || !currentBaseBar || openTrade.contracts < 2) return;
-    const half = Math.floor(openTrade.contracts / 2);
-    const remaining = openTrade.contracts - half;
+    const qty = Math.max(1, Math.min(openTrade.contracts - 1, Math.floor(openTrade.contracts * fraction)));
+    const remaining = openTrade.contracts - qty;
     const tickSz = openTrade.tickSize ?? activeTickSize;
     const exitFill = applyAdverseSlippage(
       currentBaseBar.close,
@@ -847,7 +1122,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       tickSz,
     );
     settleTrade(openTrade, exitFill, 'Partial', {
-      qtyOverride: half,
+      qtyOverride: qty,
       exitSlippagePts: Math.max(0, slippageTicks) * tickSz,
     });
     setOpenTrade((t) => (t ? { ...t, contracts: remaining, stopPrice: t.entryPrice } : null));
@@ -885,8 +1160,9 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     );
     if (!futureBars.length) return;
     setIsPlaying(false);
-    const stopTs = advanceExecutionBars(futureBars, true);
-    setCursorTs(stopTs);
+    setGoToOpen(false);
+    const { lastTs } = advanceExecutionBars(futureBars, true);
+    setCursorTs(lastTs);
   };
 
   const pickRandomIntradayDate = async (excludeDate?: string): Promise<string> => {
@@ -1070,6 +1346,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         isPending: true,
         orderType: pendingOrder.orderType,
         draggable: true,
+        tickSize: activeTickSize,
       });
     }
     if (openTrade) {
@@ -1085,10 +1362,11 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         contracts: openTrade.contracts,
         isPending: false,
         draggable: true,
+        tickSize: activeTickSize,
       });
     }
     return out;
-  }, [pendingOrder, openTrade]);
+  }, [pendingOrder, openTrade, activePointValue, activeTickSize]);
 
   const equityCurveSvg = useMemo(() => {
     if (closedTrades.length < 1) return null;
@@ -1180,24 +1458,31 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   }, [visibleBars]);
 
   const topBannerSlot = (
-    <div
-      style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 8,
-        padding: '6px 12px',
-        background: '#f8fafc',
-        borderBottom: '1px solid #e2e8f0',
-        fontSize: 12,
-        color: '#0f172a',
-        width: '100%',
-        maxWidth: '100%',
-        boxSizing: 'border-box',
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
+    <div className="bt-top-banner">
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+        <div className="bt-mode-switch" role="group" aria-label={t('Replay Mode')}>
+          <button
+            type="button"
+            className={`bt-mode-btn${labMode === 'open' ? ' is-active' : ''}`}
+            onClick={() => handleModeSwitch('open')}
+          >
+            {t('Open Replay')}
+          </button>
+          <button
+            type="button"
+            className={`bt-mode-btn${labMode === 'guided' ? ' is-active' : ''}`}
+            onClick={() => handleModeSwitch('guided')}
+          >
+            {t('Guided Scenarios')}
+          </button>
+          <button
+            type="button"
+            className={`bt-mode-btn${labMode === 'prop' ? ' is-active' : ''}`}
+            onClick={() => handleModeSwitch('prop')}
+          >
+            {t('Prop Challenge')}
+          </button>
+        </div>
         <button
           type="button"
           className="studio-btn studio-num"
@@ -1340,9 +1625,17 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   const headerMetricsSlot = (
     <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
       <select
-        aria-label="Select Execution Playbook"
-        value={playbookId}
-        onChange={(e) => handleSelectPlaybook(e.target.value as BacktestPlaybookId)}
+        aria-label={t('Select Execution Playbook')}
+        value={labMode === 'open' ? 'open-scan' : playbookId}
+        onChange={(e) => {
+          const val = e.target.value;
+          if (val === 'open-scan') {
+            handleModeSwitch('open');
+          } else {
+            setLabMode('guided');
+            handleSelectPlaybook(val as BacktestPlaybookId);
+          }
+        }}
         style={{
           height: 28,
           fontSize: 12,
@@ -1352,9 +1645,10 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           padding: '0 8px',
           background: '#f8fafc',
           color: '#0f172a',
-          maxWidth: 195,
+          maxWidth: 210,
         }}
       >
+        <option value="open-scan">{t('Open Scan (Tag on Entry)')}</option>
         {BACKTEST_PLAYBOOKS.map((p) => (
           <option key={p.id} value={p.id}>
             {t(p.shortLabel)}
@@ -1484,8 +1778,28 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       >
         {isPlaying ? <Pause size={12} /> : <Play size={12} />}
       </button>
-      <button type="button" className="studio-btn" onClick={() => stepForward(1)} title="Step +1 candle (Shift+Right)">
+      <button type="button" className="studio-btn" onClick={() => stepForward(1)} title="Step +1 candle (Space / Shift+Right)">
         <StepForward size={12} />
+      </button>
+      <button
+        ref={goToBtnRef}
+        type="button"
+        className={`studio-btn${goToOpen ? ' is-active' : ''}`}
+        aria-expanded={goToOpen}
+        onClick={() => setGoToOpen((v) => !v)}
+        title={t('Jump to next Killzone open or trade event')}
+      >
+        <span>{t('Go To')}</span>
+        <ChevronDown size={11} />
+      </button>
+      <button
+        type="button"
+        className={`studio-btn${autoPause ? ' is-active' : ''}`}
+        aria-pressed={autoPause}
+        onClick={() => setAutoPause((v) => !v)}
+        title={t('Auto-pause playback on fill, SL/TP, or Killzone open')}
+      >
+        {t('Auto-Pause')}
       </button>
       <button type="button" className="studio-btn" onClick={() => stepForward(10)} title="Step +10 candles">
         <FastForward size={12} />
@@ -1662,6 +1976,29 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
       <div style={{ fontWeight: 700, fontSize: 13, color: '#0f172a' }}>{t('Execution Ticket')}</div>
 
+      <label style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: 11 }}>
+        <span>{t('Playbook Tag')}</span>
+        <select
+          aria-label={t('Playbook Tag')}
+          value={labMode === 'open' ? tradePlaybookTag : playbookId}
+          onChange={(e) => {
+            const val = e.target.value as TradePlaybookTag;
+            setTradePlaybookTag(val);
+            if (labMode === 'guided' && val !== 'discretionary') {
+              handleSelectPlaybook(val);
+            }
+          }}
+          style={{ width: '100%', padding: '4px 6px', border: '1px solid #cbd5e1', borderRadius: 4, background: '#ffffff', fontSize: 11.5 }}
+        >
+          {BACKTEST_PLAYBOOKS.map((p) => (
+            <option key={p.id} value={p.id}>
+              {t(p.shortLabel)}
+            </option>
+          ))}
+          <option value="discretionary">{t('Discretionary / Other')}</option>
+        </select>
+      </label>
+
       {activeCustomDataset ? (
         <div className="studio-num" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '5px 8px', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: 5, fontSize: 11 }}>
           <span>
@@ -1811,7 +2148,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           <div className="studio-num" style={{ fontWeight: 700 }}>
             OPEN {openTrade.direction} · {openTrade.contracts} {openTrade.instrument} @ {openTrade.entryPrice.toFixed(2)}
           </div>
-          <div style={{ display: 'flex', gap: 4 }}>
+          <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
             <button
               type="button"
               className="studio-btn"
@@ -1820,14 +2157,24 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
             >
               <Shield size={12} /> {t('BE')}
             </button>
+            {openTrade.contracts >= 4 && (
+              <button
+                type="button"
+                className="studio-btn"
+                style={{ flex: 1, justifyContent: 'center', fontSize: 11 }}
+                onClick={() => handleTakePartial(0.25)}
+              >
+                <bdi dir="ltr">25%</bdi>
+              </button>
+            )}
             {openTrade.contracts >= 2 && (
               <button
                 type="button"
                 className="studio-btn"
                 style={{ flex: 1, justifyContent: 'center', fontSize: 11 }}
-                onClick={handleTakePartial}
+                onClick={() => handleTakePartial(0.5)}
               >
-                {t('50% Partial')}
+                <bdi dir="ltr">50%</bdi>
               </button>
             )}
             <button
@@ -2131,6 +2478,76 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         </div>
       )}
 
+      {labMode === 'prop' && (
+        <Suspense fallback={<div className="bt-w2-skeleton" style={{ minHeight: 140 }}>{t('Loading Prop Challenge…')}</div>}>
+          <BacktestPropChallenge
+            attempt={propAttempt}
+            unrealizedPnl={unrealizedPnl}
+            onStartChallenge={(trackId: PropTrackId, opts) => {
+              const startTs = currentBaseBar?.time ?? Math.floor(Date.now() / 1000);
+              const fresh = createPropAttempt(trackId, {
+                startEpoch: startTs,
+                softDllEnabled: opts.softDllEnabled,
+                blindMode: opts.blindMode,
+              });
+              setOpenTrade(null);
+              setPendingOrder(null);
+              setReplayMode('prop');
+              if (opts.blindMode && !blindMode) {
+                void handleToggleBlindMode();
+              }
+              void appendPropEvent(fresh, {
+                ts: startTs,
+                type: 'START',
+                note: trackId,
+                equity: fresh.closedBalance,
+              }).then((withHash) => setPropAttempt(withHash));
+            }}
+            onSkipNextTradingDay={() => jumpToNextEtWindow(8 * 60 + 30, true)}
+            onReviewBreachCandle={(ts) => {
+              setIsPlaying(false);
+              setReplayMode('free');
+              if (baseBars.length > 0) {
+                const idx = findCursorIndexAtOrBefore(baseBars, ts);
+                setCursorTs(baseBars[Math.max(0, idx)].time);
+              }
+            }}
+            onResetChallenge={() => {
+              clearActivePropAttemptPointer();
+              setPropAttempt(null);
+            }}
+            onAdvancePhase2={() => {
+              if (!propAttempt) return;
+              setPropAttempt(advanceToPhase2(propAttempt));
+            }}
+            onStartFundedSim={() => {
+              const startTs = currentBaseBar?.time ?? Math.floor(Date.now() / 1000);
+              const fresh = createPropAttempt('funded_payout_sim', {
+                startEpoch: startTs,
+                softDllEnabled: true,
+                blindMode: propAttempt?.blindMode ?? false,
+              });
+              setPropAttempt(fresh);
+            }}
+            onClaimPayout={() => {
+              if (!propAttempt) return;
+              setPropAttempt(claimSimulatedPayout(propAttempt));
+            }}
+          />
+        </Suspense>
+      )}
+
+      {labMode === 'guided' && (
+        <div className="bt-scenario-banner" role="status">
+          <span>
+            <strong>{t('Scenario Goal')}:</strong> {t(activeGuide.missionBarText)}
+          </span>
+          <span className="studio-num" style={{ fontSize: 11, opacity: 0.75 }}>
+            <bdi dir="ltr">{sessionDate}</bdi>
+          </span>
+        </div>
+      )}
+
       <AlltraChartShell
         mode="backtest"
         onModeChange={handleModeChange}
@@ -2149,6 +2566,9 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         bars={visibleBars}
         brackets={activeBrackets}
         onBracketUpdated={handleBracketUpdated}
+        onModifyPositionLevels={({ id, sl, tp }) =>
+          handleBracketUpdated(id, { stopPrice: sl, targetPrice: tp })
+        }
         canvasContextMenuItems={canvasContextMenuItems}
         drawings={drawings}
         onDrawingCreated={(d) => setDrawings((prev) => [...prev, d])}
@@ -2212,21 +2632,62 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         </Suspense>
       )}
 
+      {goToOpen &&
+        goToBtnRef.current &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <>
+            <div
+              style={{ position: 'fixed', inset: 0, zIndex: 9998 }}
+              onClick={() => setGoToOpen(false)}
+            />
+            <div
+              className="studio-portal-popover bt-goto-menu"
+              style={{
+                bottom: Math.max(46, window.innerHeight - goToBtnRef.current.getBoundingClientRect().top + 6),
+                left: Math.min(window.innerWidth - 260, Math.max(8, goToBtnRef.current.getBoundingClientRect().left)),
+              }}
+            >
+              <button type="button" className="bt-goto-item" onClick={() => jumpToNextEtWindow(20 * 60, false)}>
+                <span>{t('Next Asia Open')} (<bdi dir="ltr">20:00 ET</bdi>)</span>
+                <kbd className="bt-goto-kbd"><bdi dir="ltr">Shift+Z</bdi></kbd>
+              </button>
+              <button type="button" className="bt-goto-item" onClick={() => jumpToNextEtWindow(2 * 60, false)}>
+                <span>{t('Next London Open')} (<bdi dir="ltr">02:00 ET</bdi>)</span>
+                <kbd className="bt-goto-kbd"><bdi dir="ltr">Shift+I</bdi></kbd>
+              </button>
+              <button type="button" className="bt-goto-item" onClick={() => jumpToNextEtWindow(8 * 60 + 30, false)}>
+                <span>{t('Next NY AM Open')} (<bdi dir="ltr">08:30 ET</bdi>)</span>
+                <kbd className="bt-goto-kbd"><bdi dir="ltr">Shift+L</bdi></kbd>
+              </button>
+              <button type="button" className="bt-goto-item" onClick={() => jumpToNextEtWindow(10 * 60, false)}>
+                <span>{t('Next Silver Bullet')} (<bdi dir="ltr">10:00 ET</bdi>)</span>
+                <kbd className="bt-goto-kbd"><bdi dir="ltr">Shift+N</bdi></kbd>
+              </button>
+              <button type="button" className="bt-goto-item" onClick={() => jumpToNextEtWindow(8 * 60 + 30, true)}>
+                <span>{t('Next Trading Day')} (<bdi dir="ltr">08:30 ET</bdi>)</span>
+                <kbd className="bt-goto-kbd"><bdi dir="ltr">Shift+W</bdi></kbd>
+              </button>
+              <button
+                type="button"
+                className="bt-goto-item"
+                disabled={!openTrade && !pendingOrder}
+                onClick={jumpToNextFillOrExit}
+              >
+                <span>{t('Next Order Fill / SL / TP')}</span>
+              </button>
+            </div>
+          </>,
+          document.body,
+        )}
+
       {lessonDrawerOpen && (
         <aside className="bt-lesson-drawer" aria-label={t('Lesson Drawer')}>
           <div className="bt-lesson-drawer-head">
             <div className="bt-lesson-drawer-head-text">
               <h2 className="bt-lesson-drawer-title">{t(activeGuide.title)}</h2>
               <span className="bt-lesson-drawer-kz">
-                {(() => {
-                  const kzParts = splitKillzoneLabel(activeGuide.defaultKillzone);
-                  return (
-                    <>
-                      <span>{t(kzParts.name)}</span>
-                      {kzParts.time && <bdi dir="ltr">{kzParts.time}</bdi>}
-                    </>
-                  );
-                })()}
+                <bdi dir="ltr">{activeGuide.defaultKillzone}</bdi>
               </span>
             </div>
             <button

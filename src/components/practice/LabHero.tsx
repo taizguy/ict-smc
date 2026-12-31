@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useTranslation } from '../../i18n/TranslationProvider';
 
@@ -6,7 +7,7 @@ export type LabHeroVariant = 'chartlab' | 'delivery' | 'backtest';
 interface LabHeroProps {
   variant: LabHeroVariant;
   kicker: string;
-  meta: string;
+  meta: ReactNode;
   eyebrow: string;
   title: string;
   description: string;
@@ -28,14 +29,14 @@ export function LabHero({
   secondaryHref,
   secondaryLabel,
 }: LabHeroProps) {
-  const { locale } = useTranslation();
+  const { t, locale } = useTranslation();
   const ur = locale === 'ur';
 
   return (
     <section className="lab-hero" aria-labelledby={`lab-hero-title-${variant}`}>
       <div className="lab-hero-label">
         <span className="lab-hero-kicker">{kicker}</span>
-        <span className="lab-hero-meta" dir="ltr">
+        <span className="lab-hero-meta">
           {meta}
         </span>
       </div>
@@ -56,15 +57,21 @@ export function LabHero({
       </div>
 
       <figure className="lab-hero-visual">
-        <div className="lab-hero-visual-head" dir="ltr">
-          <span>
+        <div className="lab-hero-visual-head">
+          <span dir="ltr">
             {variant === 'chartlab'
               ? 'NQ=F · FVG / SWEEP'
               : variant === 'delivery'
                 ? 'NY ET · PKT · UTC'
                 : 'NQ=F · REPLAY & BRACKET'}
           </span>
-          <span>{variant === 'chartlab' ? '4 TRACKS' : variant === 'delivery' ? '3 MODULES' : 'SL / TP'}</span>
+          <span>
+            {variant === 'chartlab'
+              ? '4 TRACKS'
+              : variant === 'delivery'
+                ? t('3 MODULES')
+                : 'SL / TP'}
+          </span>
         </div>
 
         {variant === 'chartlab' && (

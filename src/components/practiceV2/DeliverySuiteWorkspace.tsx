@@ -893,7 +893,7 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = () 
               <input
                 className="dd-input"
                 type="text"
-                value={plan.dol}
+                value={isUrdu && plan.dol === DEFAULT_PLAN.dol ? t(DEFAULT_PLAN.dol) : plan.dol}
                 onChange={(e) => setPlan((prev) => ({ ...prev, dol: e.target.value }))}
                 placeholder={t('e.g. Prior Day High / ERL')}
               />
@@ -981,7 +981,10 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = () 
               <span>{copiedPlan ? t('Copied') : t('Copy Session Plan')}</span>
             </button>
 
-            <a className="dd-btn-primary" href={href('/tools/backtest/')}>
+            <a
+              className="dd-btn-primary"
+              href={`${href('/tools/backtest/')}?playbook=${encodeURIComponent(plan.playbookId)}&from=desk`}
+            >
               <span>{t('Practice in Backtest Lab')}</span>
               <ArrowRight size={16} aria-hidden="true" />
             </a>

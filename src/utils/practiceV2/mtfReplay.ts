@@ -4,7 +4,7 @@ export interface SyntheticOhlcvBar extends OhlcvBar {
   isForming?: boolean;
 }
 
-export type BaseTimeframe = '1m' | '5m';
+export type BaseTimeframe = NdxTimeframe;
 export type ReplayStepMode = 'base' | 'active-tf';
 
 export const NQ_TICK_SIZE = 0.25;
@@ -32,8 +32,9 @@ export function applyAdverseSlippage(
   price: number,
   side: 'BUY' | 'SELL',
   slippageTicks: number,
+  tickSize: number = NQ_TICK_SIZE,
 ): number {
-  const delta = Math.max(0, slippageTicks) * NQ_TICK_SIZE;
+  const delta = Math.max(0, slippageTicks) * tickSize;
   return side === 'BUY' ? price + delta : price - delta;
 }
 
@@ -49,13 +50,13 @@ export function buildLookaheadSafeBars(
     return { bars: [], effectiveTf: targetTf, isClampedToBase: false };
   }
 
-  if (targetTf === '1m' && baseTf === '5m') {
+  if (TF_SECONDS[targetTf] < TF_SECONDS[baseTf]) {
     return {
       bars: revealedBase.map((b, i) => ({
         ...b,
         isForming: i === revealedBase.length - 1,
       })),
-      effectiveTf: '5m',
+      effectiveTf: baseTf,
       isClampedToBase: true,
     };
   }

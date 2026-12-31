@@ -107,7 +107,17 @@ export function PracticeLoopPage({ tool }: { tool: Exclude<PracticeTool, 'chartl
         <LabHero
           variant={heroVariant}
           kicker={stage.name[n]}
-          meta={tool === 'delivery' ? '3 MODULES · NY ET' : 'NQ=F · BAR REPLAY'}
+          meta={
+            tool === 'delivery' ? (
+              <>
+                <span>{T('3 MODULES', '3 ماڈیولز')}</span>
+                {' · '}
+                <bdi dir="ltr">NY ET</bdi>
+              </>
+            ) : (
+              <bdi dir="ltr">NQ=F · BAR REPLAY</bdi>
+            )
+          }
           eyebrow={page.tagline[n]}
           title={page.h1[n]}
           description={page.intro[n]}

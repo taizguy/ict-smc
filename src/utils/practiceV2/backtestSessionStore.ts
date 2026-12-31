@@ -30,6 +30,7 @@ export interface BacktestSessionStoreData {
   version: 1;
   blindSessionCount: number;
   skippedSetups: SkippedSetupEntry[];
+  rulesFrozenAt?: number | null;
 }
 
 export interface ProcessTradeInput {
@@ -43,6 +44,7 @@ const DEFAULT_STORE: BacktestSessionStoreData = {
   version: 1,
   blindSessionCount: 1,
   skippedSetups: [],
+  rulesFrozenAt: null,
 };
 
 export function loadBacktestSessionStore(): BacktestSessionStoreData {
@@ -58,6 +60,10 @@ export function loadBacktestSessionStore(): BacktestSessionStoreData {
           ? Math.floor(parsed.blindSessionCount)
           : 1,
       skippedSetups: Array.isArray(parsed.skippedSetups) ? parsed.skippedSetups.slice(0, 200) : [],
+      rulesFrozenAt:
+        typeof parsed.rulesFrozenAt === 'number' && Number.isFinite(parsed.rulesFrozenAt) && parsed.rulesFrozenAt > 0
+          ? parsed.rulesFrozenAt
+          : null,
     };
   } catch {
     return { ...DEFAULT_STORE };
@@ -71,6 +77,10 @@ export function saveBacktestSessionStore(data: BacktestSessionStoreData): void {
       version: 1,
       blindSessionCount: Math.max(1, Math.floor(data.blindSessionCount)),
       skippedSetups: data.skippedSetups.slice(0, 200),
+      rulesFrozenAt:
+        typeof data.rulesFrozenAt === 'number' && Number.isFinite(data.rulesFrozenAt) && data.rulesFrozenAt > 0
+          ? data.rulesFrozenAt
+          : null,
     };
     window.localStorage.setItem(BACKTEST_SESSIONS_STORAGE_KEY, JSON.stringify(trimmed));
   } catch {
@@ -224,6 +234,7 @@ const CSV_HEADERS = [
   'mfeR',
   'quality',
   'mistake',
+  'oos',
 ] as const;
 
 function csvEscape(val: unknown): string {
@@ -298,6 +309,10 @@ export function parseBacktestImportJson(
             ? Math.floor(st.blindSessionCount)
             : 1,
         skippedSetups: Array.isArray(st.skippedSetups) ? st.skippedSetups.slice(0, 200) : [],
+        rulesFrozenAt:
+          typeof st.rulesFrozenAt === 'number' && Number.isFinite(st.rulesFrozenAt) && st.rulesFrozenAt > 0
+            ? st.rulesFrozenAt
+            : null,
       };
     }
   } else {

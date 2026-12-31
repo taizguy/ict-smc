@@ -1,11 +1,13 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDownRight,
   ArrowUpRight,
+  BarChart3,
   BookOpen,
   CheckSquare,
   ChevronDown,
   ChevronRight,
+  Database,
   Download,
   EyeOff,
   FastForward,
@@ -41,9 +43,11 @@ import {
   findCursorIndexAtOrBefore,
   getBaseBarsInWindow,
   NQ_TICK_SIZE,
+  TF_SECONDS,
   type BaseTimeframe,
   type ReplayStepMode,
 } from '../../utils/practiceV2/mtfReplay';
+import type { StoredCustomDataset } from '../../lib/studioChart/customOhlcvStore';
 import {
   buildBacktestExportCsv,
   buildBacktestExportJson,
@@ -89,7 +93,9 @@ interface OpenTrade {
   id: string;
   direction: 'LONG' | 'SHORT';
   playbookId: BacktestPlaybookId;
-  instrument: 'MNQ' | 'NQ';
+  instrument: string;
+  pointValue?: number;
+  tickSize?: number;
   contracts: number;
   entryPrice: number;
   stopPrice: number;
@@ -108,7 +114,9 @@ interface PendingOrder {
   direction: 'LONG' | 'SHORT';
   orderType: 'LIMIT' | 'STOP';
   playbookId: BacktestPlaybookId;
-  instrument: 'MNQ' | 'NQ';
+  instrument: string;
+  pointValue?: number;
+  tickSize?: number;
   contracts: number;
   entryPrice: number;
   stopPrice: number;
@@ -121,7 +129,7 @@ interface ClosedTrade {
   id: string;
   direction: 'LONG' | 'SHORT';
   playbookId: BacktestPlaybookId;
-  instrument: 'MNQ' | 'NQ';
+  instrument: string;
   contracts: number;
   entryPrice: number;
   exitPrice: number;
@@ -140,7 +148,32 @@ interface ClosedTrade {
   mfeR?: number;
   quality?: TradeQuality;
   mistake?: MistakeTag;
+  oos?: boolean;
 }
+
+const BacktestWave2Analytics = lazy(() => import('./BacktestWave2Analytics'));
+const CustomDatasetModal = lazy(() => import('./CustomDatasetModal'));
+
+interface ActiveCustomDatasetState {
+  id: string;
+  name: string;
+  symbol: string;
+  baseTf: NdxTimeframe;
+  pointValue: number;
+  rtCommission: number;
+  tickSize: number;
+  bars: OhlcvBar[];
+  dates: string[];
+}
+
+interface DeskHandoffPlan {
+  bias: 'Bullish' | 'Bearish' | 'Neutral';
+  dol: string;
+  watchLevel: string;
+  newsCaution: string;
+}
+
+const PREMARKET_DESK_KEY = 'learnsmc_premarket_desk_v1';
 
 const JOURNAL_STORAGE_KEY = 'learnsmc_backtest_journal_v2';
 
@@ -154,6 +187,12 @@ function loadSavedJournal(): ClosedTrade[] {
   } catch {
     return [];
   }
+}
+
+function splitKillzoneLabel(kz: string): { name: string; time: string | null } {
+  const match = kz.match(/^(.+?)\s*(\([^)]+\))$/);
+  if (!match) return { name: kz, time: null };
+  return { name: match[1].trim(), time: match[2].trim() };
 }
 
 function findReplayIndexForEtMinutes(
@@ -226,6 +265,11 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   const [skipReason, setSkipReason] = useState<SkipReasonTag>('Chop / No Setup');
   const [importStatus, setImportStatus] = useState<string | null>(null);
   const [lessonDrawerOpen, setLessonDrawerOpen] = useState<boolean>(false);
+  const [datasetModalOpen, setDatasetModalOpen] = useState<boolean>(false);
+  const [activeCustomDataset, setActiveCustomDataset] = useState<ActiveCustomDatasetState | null>(null);
+  const [customCommissionRt, setCustomCommissionRt] = useState<number>(1.24);
+  const [deskPlan, setDeskPlan] = useState<DeskHandoffPlan | null>(null);
+  const [deskPlanCollapsed, setDeskPlanCollapsed] = useState<boolean>(false);
   const importFileRef = useRef<HTMLInputElement>(null);
   const preBlindSessionDateRef = useRef<string>('');
 
@@ -263,6 +307,41 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const pbParam = params.get('playbook');
+    if (pbParam && BACKTEST_PLAYBOOKS.some((p) => p.id === pbParam)) {
+      const nextId = pbParam as BacktestPlaybookId;
+      const guide = getPlaybookGuide(nextId);
+      setPlaybookId(nextId);
+      setChecklistState([false, false, false]);
+      startMinEtRef.current = guide.startMinEt;
+      setTf(guide.defaultTf);
+    }
+    if (params.get('from') === 'desk') {
+      try {
+        const raw = window.localStorage.getItem(PREMARKET_DESK_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as Partial<DeskHandoffPlan> & { version?: number };
+          if (parsed?.version === 1) {
+            setDeskPlan({
+              bias:
+                parsed.bias === 'Bullish' || parsed.bias === 'Bearish' || parsed.bias === 'Neutral'
+                  ? parsed.bias
+                  : 'Bullish',
+              dol: typeof parsed.dol === 'string' ? parsed.dol : 'Prior Day High / ERL',
+              watchLevel: typeof parsed.watchLevel === 'string' ? parsed.watchLevel : '09:30–10:00 OR',
+              newsCaution: typeof parsed.newsCaution === 'string' ? parsed.newsCaution : 'Clear',
+            });
+          }
+        }
+      } catch {
+        // Ignore storage read errors
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
     try {
       window.localStorage.setItem(JOURNAL_STORAGE_KEY, JSON.stringify(closedTrades.slice(0, 100)));
     } catch {
@@ -297,6 +376,38 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     setPendingOrder(null);
     setSessionOutcome(null);
     setChecklistState([false, false, false]);
+
+    if (activeCustomDataset) {
+      const allBars = activeCustomDataset.bars;
+      const isHtfBase = activeCustomDataset.baseTf === '4h' || activeCustomDataset.baseTf === '1d';
+      let loadedBase: OhlcvBar[] = [];
+      let prefixBars: OhlcvBar[] = [];
+      if (isHtfBase) {
+        loadedBase = allBars.filter((b) => getNyDateIso(b.time) <= sessionDate);
+        if (loadedBase.length < 5) loadedBase = allBars;
+      } else {
+        const dayBars = allBars.filter((b) => getNyDateIso(b.time) === sessionDate);
+        loadedBase = dayBars.length >= 5 ? dayBars : allBars;
+        if (loadedBase.length > 0) {
+          const sessionStart = loadedBase[0].time;
+          prefixBars = allBars.filter((b) => b.time >= sessionStart - 14 * 86400 && b.time < sessionStart);
+        }
+      }
+      setBaseTf(activeCustomDataset.baseTf);
+      setBaseBars(loadedBase);
+      setHtfPrefixBars(prefixBars);
+      if (loadedBase.length > 0) {
+        const initIdx = isHtfBase
+          ? Math.min(loadedBase.length, Math.max(10, Math.floor(loadedBase.length * 0.35)))
+          : findReplayIndexForEtMinutes(loadedBase, sessionDate, startMinEtRef.current);
+        setCursorTs(loadedBase[Math.max(0, initIdx - 1)].time);
+      } else {
+        setCursorTs(0);
+      }
+      return () => {
+        alive = false;
+      };
+    }
 
     (async () => {
       try {
@@ -336,7 +447,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     return () => {
       alive = false;
     };
-  }, [sessionDate]);
+  }, [sessionDate, activeCustomDataset]);
 
   const mtfResult = useMemo(
     () => buildLookaheadSafeBars(baseBars, tf, cursorTs, baseTf, htfPrefixBars),
@@ -350,10 +461,15 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   const currentBaseBar = cursorIdx >= 0 ? baseBars[cursorIdx] : null;
 
   const spec = CONTRACT_SPECS[instrument];
+  const activePointValue = activeCustomDataset ? activeCustomDataset.pointValue : spec.pointValue;
+  const activeRtCommission = activeCustomDataset ? customCommissionRt : commissionRt[instrument];
+  const activeTickSize = activeCustomDataset ? activeCustomDataset.tickSize : NQ_TICK_SIZE;
+  const activeInstrumentSymbol = activeCustomDataset ? activeCustomDataset.symbol : instrument;
+
   const wholeContracts = useMemo(() => {
-    const perUnit = stopPts * spec.pointValue + commissionRt[instrument];
+    const perUnit = stopPts * activePointValue + activeRtCommission;
     return perUnit > 0 ? Math.max(0, Math.floor(riskBudget / perUnit)) : 0;
-  }, [riskBudget, stopPts, spec, commissionRt, instrument]);
+  }, [riskBudget, stopPts, activePointValue, activeRtCommission]);
 
   const realizedPnl = useMemo(
     () => closedTrades.reduce((acc, t) => acc + t.netPnl, 0),
@@ -363,13 +479,16 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
   const unrealizedPnl = useMemo(() => {
     if (!openTrade || !currentBaseBar) return 0;
-    const sp = CONTRACT_SPECS[openTrade.instrument];
+    const pv =
+      openTrade.pointValue ??
+      CONTRACT_SPECS[openTrade.instrument as 'MNQ' | 'NQ']?.pointValue ??
+      activePointValue;
     const diff =
       openTrade.direction === 'LONG'
         ? currentBaseBar.close - openTrade.entryPrice
         : openTrade.entryPrice - currentBaseBar.close;
-    return diff * sp.pointValue * openTrade.contracts;
-  }, [openTrade, currentBaseBar]);
+    return diff * pv * openTrade.contracts;
+  }, [openTrade, currentBaseBar, activePointValue]);
 
   useEffect(() => {
     if (balance > peakBalance) setPeakBalance(balance);
@@ -391,19 +510,26 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         tieBreaker?: 'conservative_sl';
       },
     ) => {
-      const sp = CONTRACT_SPECS[trade.instrument];
+      const pv =
+        trade.pointValue ??
+        CONTRACT_SPECS[trade.instrument as 'MNQ' | 'NQ']?.pointValue ??
+        activePointValue;
+      const rtFee =
+        trade.instrument === 'MNQ' || trade.instrument === 'NQ'
+          ? commissionRt[trade.instrument]
+          : activeRtCommission;
       const qty = opts?.qtyOverride ?? trade.contracts;
       const ptsDiff =
         trade.direction === 'LONG' ? exitPrice - trade.entryPrice : trade.entryPrice - exitPrice;
-      const rawFillPnl = ptsDiff * sp.pointValue * qty;
+      const rawFillPnl = ptsDiff * pv * qty;
       const totalSlipPts = trade.entrySlippagePts + (opts?.exitSlippagePts ?? 0);
-      const slippageUsd = Math.round(totalSlipPts * sp.pointValue * qty * 100) / 100;
+      const slippageUsd = Math.round(totalSlipPts * pv * qty * 100) / 100;
       const grossPnl = Math.round((rawFillPnl + slippageUsd) * 100) / 100;
-      const commissionUsd = Math.round(commissionRt[trade.instrument] * qty * 100) / 100;
+      const commissionUsd = Math.round(rtFee * qty * 100) / 100;
       const net = Math.round((rawFillPnl - commissionUsd) * 100) / 100;
       const riskDist = Math.max(0.25, trade.initialRiskDist || Math.abs(trade.entryPrice - trade.stopPrice));
       const rMultiple = Math.round((ptsDiff / riskDist) * 100) / 100;
-      const riskUsd = riskDist * sp.pointValue * qty;
+      const riskUsd = riskDist * pv * qty;
       const netR = riskUsd > 0 ? Math.round((net / riskUsd) * 100) / 100 : 0;
       const grossR = riskUsd > 0 ? Math.round((grossPnl / riskUsd) * 100) / 100 : rMultiple;
       const maeR = Math.round((trade.maePts / riskDist) * 100) / 100;
@@ -432,6 +558,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           mfeR,
           quality: trade.checklistUnchecked ? 'C' : 'A+',
           mistake: trade.checklistUnchecked ? 'Rule Break: Unchecked' : 'None',
+          oos: Boolean(sessionStore.rulesFrozenAt),
         },
         ...prev,
       ]);
@@ -442,7 +569,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         }
       }
     },
-    [oneTradePerSession, commissionRt],
+    [oneTradePerSession, commissionRt, sessionStore.rulesFrozenAt, activePointValue, activeRtCommission],
   );
 
   const advanceExecutionBars = useCallback(
@@ -467,20 +594,24 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
                 : bar.low <= pending.entryPrice;
           if (filled) {
             const isStopOrder = pending.orderType === 'STOP';
+            const tickSz = pending.tickSize ?? activeTickSize;
             const fillPrice = isStopOrder
               ? applyAdverseSlippage(
                   pending.entryPrice,
                   pending.direction === 'LONG' ? 'BUY' : 'SELL',
                   slippageTicks,
+                  tickSz,
                 )
               : pending.entryPrice;
-            const entrySlipPts = isStopOrder ? Math.max(0, slippageTicks) * NQ_TICK_SIZE : 0;
+            const entrySlipPts = isStopOrder ? Math.max(0, slippageTicks) * tickSz : 0;
             const barIdx = findCursorIndexAtOrBefore(baseBars, bar.time) + 1;
             active = {
               id: pending.id,
               direction: pending.direction,
               playbookId: pending.playbookId,
               instrument: pending.instrument,
+              pointValue: pending.pointValue,
+              tickSize: tickSz,
               contracts: pending.contracts,
               entryPrice: fillPrice,
               stopPrice: pending.stopPrice,
@@ -518,13 +649,15 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
           // Conservative SL-before-TP tie-breaker on same base bar
           if (hitSl) {
+            const tickSz = active.tickSize ?? activeTickSize;
             const slFill = applyAdverseSlippage(
               active.stopPrice,
               active.direction === 'LONG' ? 'SELL' : 'BUY',
               slippageTicks,
+              tickSz,
             );
             settleTrade(active, slFill, 'SL', {
-              exitSlippagePts: Math.max(0, slippageTicks) * NQ_TICK_SIZE,
+              exitSlippagePts: Math.max(0, slippageTicks) * tickSz,
               tieBreaker: hitTp ? 'conservative_sl' : undefined,
             });
             active = null;
@@ -544,7 +677,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       if (active) setOpenTrade(active);
       return lastProcessedTs;
     },
-    [baseBars, cursorTs, openTrade, pendingOrder, slippageTicks, settleTrade],
+    [baseBars, cursorTs, openTrade, pendingOrder, slippageTicks, settleTrade, activeTickSize],
   );
 
   const stepForward = useCallback(
@@ -597,6 +730,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       currentBaseBar.close,
       direction === 'LONG' ? 'BUY' : 'SELL',
       slippageTicks,
+      activeTickSize,
     );
     const sl = direction === 'LONG' ? entry - stopPts : entry + stopPts;
     const tp = direction === 'LONG' ? entry + stopPts * rrRatio : entry - stopPts * rrRatio;
@@ -606,14 +740,16 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       id: `trd_${Date.now()}`,
       direction,
       playbookId,
-      instrument,
+      instrument: activeInstrumentSymbol,
+      pointValue: activePointValue,
+      tickSize: activeTickSize,
       contracts: wholeContracts,
       entryPrice: entry,
       stopPrice: sl,
       targetPrice: tp,
       entryEpoch: currentBaseBar.time,
       entryBarIdx: cursorIdx + 1,
-      entrySlippagePts: Math.max(0, slippageTicks) * NQ_TICK_SIZE,
+      entrySlippagePts: Math.max(0, slippageTicks) * activeTickSize,
       initialRiskDist: Math.max(0.25, Math.abs(entry - sl)),
       checklistUnchecked,
       maePts: 0,
@@ -631,7 +767,9 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       direction,
       orderType,
       playbookId,
-      instrument,
+      instrument: activeInstrumentSymbol,
+      pointValue: activePointValue,
+      tickSize: activeTickSize,
       contracts: wholeContracts,
       entryPrice,
       stopPrice: sl,
@@ -648,13 +786,14 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       currentBaseBar.close,
       isLong ? 'BUY' : 'SELL',
       slippageTicks,
+      activeTickSize,
     );
     const rawSl = d.slPrice ?? d.points[1].price;
     const rawTp = d.tpPrice ?? (isLong ? entry + Math.abs(entry - rawSl) * 2 : entry - Math.abs(entry - rawSl) * 2);
     const sl = isLong ? Math.min(rawSl, entry - 1) : Math.max(rawSl, entry + 1);
     const tp = isLong ? Math.max(rawTp, entry + 1) : Math.min(rawTp, entry - 1);
     const dist = Math.max(1, Math.abs(entry - rawSl));
-    const perUnit = dist * spec.pointValue + commissionRt[instrument];
+    const perUnit = dist * activePointValue + activeRtCommission;
     const qty = Math.max(1, Math.floor(riskBudget / perUnit));
     const checklistUnchecked = !checklistState.every(Boolean);
     setPendingOrder(null);
@@ -662,14 +801,16 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       id: `trd_${Date.now()}`,
       direction: isLong ? 'LONG' : 'SHORT',
       playbookId,
-      instrument,
+      instrument: activeInstrumentSymbol,
+      pointValue: activePointValue,
+      tickSize: activeTickSize,
       contracts: qty,
       entryPrice: entry,
       stopPrice: sl,
       targetPrice: tp,
       entryEpoch: currentBaseBar.time,
       entryBarIdx: cursorIdx + 1,
-      entrySlippagePts: Math.max(0, slippageTicks) * NQ_TICK_SIZE,
+      entrySlippagePts: Math.max(0, slippageTicks) * activeTickSize,
       initialRiskDist: Math.max(0.25, Math.abs(entry - sl)),
       checklistUnchecked,
       maePts: 0,
@@ -698,14 +839,16 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     if (!openTrade || !currentBaseBar || openTrade.contracts < 2) return;
     const half = Math.floor(openTrade.contracts / 2);
     const remaining = openTrade.contracts - half;
+    const tickSz = openTrade.tickSize ?? activeTickSize;
     const exitFill = applyAdverseSlippage(
       currentBaseBar.close,
       openTrade.direction === 'LONG' ? 'SELL' : 'BUY',
       slippageTicks,
+      tickSz,
     );
     settleTrade(openTrade, exitFill, 'Partial', {
       qtyOverride: half,
-      exitSlippagePts: Math.max(0, slippageTicks) * NQ_TICK_SIZE,
+      exitSlippagePts: Math.max(0, slippageTicks) * tickSz,
     });
     setOpenTrade((t) => (t ? { ...t, contracts: remaining, stopPrice: t.entryPrice } : null));
   };
@@ -814,7 +957,57 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     window.setTimeout(() => setImportStatus(null), 3000);
   };
 
+  const handleActivateCustomDataset = (ds: StoredCustomDataset) => {
+    const bars: OhlcvBar[] = ds.tuples.map((tp) => ({
+      time: tp[0],
+      open: tp[1],
+      high: tp[2],
+      low: tp[3],
+      close: tp[4],
+      volume: tp[5],
+    }));
+    const seen = new Set<string>();
+    const dates: string[] = [];
+    for (let i = 0; i < bars.length; i++) {
+      const d = getNyDateIso(bars[i].time);
+      if (!seen.has(d)) {
+        seen.add(d);
+        dates.push(d);
+      }
+    }
+    setActiveCustomDataset({
+      id: ds.id,
+      name: ds.name,
+      symbol: ds.symbol,
+      baseTf: ds.baseTf,
+      pointValue: ds.pointValue,
+      rtCommission: ds.rtCommission,
+      tickSize: ds.tickSize,
+      bars,
+      dates,
+    });
+    setCustomCommissionRt(ds.rtCommission);
+    if (TF_SECONDS[tf] < TF_SECONDS[ds.baseTf]) {
+      setTf(ds.baseTf);
+    }
+    if (dates.length > 0) {
+      setSessionDate(dates[dates.length - 1]);
+    }
+  };
+
+  const handleResetBuiltInDataset = () => {
+    setActiveCustomDataset(null);
+    const firstDate = manifest?.bookmarks[0]?.dateIso || manifest?.dateRange.to || '';
+    if (firstDate) setSessionDate(firstDate);
+  };
+
   const handleNextSession = async () => {
+    if (activeCustomDataset && activeCustomDataset.dates.length > 0) {
+      const curIdx = activeCustomDataset.dates.indexOf(sessionDate);
+      const nextDate = activeCustomDataset.dates[(curIdx + 1) % activeCustomDataset.dates.length];
+      if (nextDate) setSessionDate(nextDate);
+      return;
+    }
     if (manifest?.bookmarks.length) {
       const curIdx = manifest.bookmarks.findIndex((b) => b.dateIso === sessionDate);
       const nextBm = manifest.bookmarks[(curIdx + 1) % manifest.bookmarks.length];
@@ -828,6 +1021,12 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   };
 
   const handleRandomDate = async () => {
+    if (activeCustomDataset && activeCustomDataset.dates.length > 0) {
+      const pool = activeCustomDataset.dates.filter((d) => d !== sessionDate);
+      const src = pool.length > 0 ? pool : activeCustomDataset.dates;
+      setSessionDate(src[Math.floor(Math.random() * src.length)]);
+      return;
+    }
     const picked = await pickRandomNdxSession(tf, sessionDate);
     if (picked.dateIso) setSessionDate(picked.dateIso);
   };
@@ -866,7 +1065,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         targetPrice: pendingOrder.targetPrice,
         entryEpoch: pendingOrder.createdEpoch,
         label: `${pendingOrder.contracts} ${pendingOrder.instrument}`,
-        pointValue: CONTRACT_SPECS[pendingOrder.instrument].pointValue,
+        pointValue: pendingOrder.pointValue ?? activePointValue,
         contracts: pendingOrder.contracts,
         isPending: true,
         orderType: pendingOrder.orderType,
@@ -882,7 +1081,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         targetPrice: openTrade.targetPrice,
         entryEpoch: openTrade.entryEpoch,
         label: `${openTrade.contracts} ${openTrade.instrument}`,
-        pointValue: CONTRACT_SPECS[openTrade.instrument].pointValue,
+        pointValue: openTrade.pointValue ?? activePointValue,
         contracts: openTrade.contracts,
         isPending: false,
         draggable: true,
@@ -1050,6 +1249,22 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
         <button
           type="button"
+          className={`studio-btn${activeCustomDataset ? ' is-active' : ''}`}
+          style={{ height: 24, fontSize: 11, padding: '0 7px' }}
+          onClick={() => setDatasetModalOpen(true)}
+          title={t('Switch or import custom CSV/JSON OHLCV dataset')}
+        >
+          <Database size={12} />
+          <span>
+            {t('Data:')}{' '}
+            <bdi dir="ltr">
+              {activeCustomDataset ? `${activeCustomDataset.symbol} (${activeCustomDataset.baseTf})` : 'NQ=F'}
+            </bdi>{' '}
+            {!activeCustomDataset && `(${t('Built-in')})`} ▾
+          </span>
+        </button>
+        <button
+          type="button"
           className={`studio-btn${blindMode ? ' is-active' : ''}`}
           style={{ height: 24, fontSize: 11, padding: '0 7px' }}
           onClick={() => void handleToggleBlindMode()}
@@ -1194,6 +1409,16 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
   const headerActionSlot = (
     <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+      <button
+        type="button"
+        className="studio-btn"
+        onClick={() =>
+          document.getElementById('backtest-wave2-analytics')?.scrollIntoView({ behavior: 'smooth' })
+        }
+      >
+        <BarChart3 size={13} />
+        {t('Edge Suite')}
+      </button>
       <button
         type="button"
         className={`studio-btn${lessonDrawerOpen ? ' is-active' : ''}`}
@@ -1437,19 +1662,35 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
       <div style={{ fontWeight: 700, fontSize: 13, color: '#0f172a' }}>{t('Execution Ticket')}</div>
 
-      <div style={{ display: 'flex', gap: 4 }}>
-        {(['MNQ', 'NQ'] as const).map((sym) => (
+      {activeCustomDataset ? (
+        <div className="studio-num" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '5px 8px', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: 5, fontSize: 11 }}>
+          <span>
+            <bdi dir="ltr">{activeCustomDataset.symbol} (${activeCustomDataset.pointValue}/pt · {activeCustomDataset.tickSize} tick)</bdi>
+          </span>
           <button
-            key={sym}
             type="button"
-            className={`studio-btn${instrument === sym ? ' is-active' : ''}`}
-            style={{ flex: 1, justifyContent: 'center', fontSize: 11 }}
-            onClick={() => setInstrument(sym)}
+            className="studio-btn"
+            style={{ height: 20, fontSize: 10, padding: '0 6px' }}
+            onClick={() => setDatasetModalOpen(true)}
           >
-            <bdi dir="ltr">{CONTRACT_SPECS[sym].label}</bdi>
+            {t('Change')}
           </button>
-        ))}
-      </div>
+        </div>
+      ) : (
+        <div style={{ display: 'flex', gap: 4 }}>
+          {(['MNQ', 'NQ'] as const).map((sym) => (
+            <button
+              key={sym}
+              type="button"
+              className={`studio-btn${instrument === sym ? ' is-active' : ''}`}
+              style={{ flex: 1, justifyContent: 'center', fontSize: 11 }}
+              onClick={() => setInstrument(sym)}
+            >
+              <bdi dir="ltr">{CONTRACT_SPECS[sym].label}</bdi>
+            </button>
+          ))}
+        </div>
+      )}
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6 }}>
         <label style={{ fontSize: 11 }}>{t('Risk ($)')}
@@ -1469,10 +1710,14 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
             type="number"
             min={0}
             step={0.05}
-            value={commissionRt[instrument]}
+            value={activeRtCommission}
             onChange={(e) => {
               const v = Number(e.target.value);
-              if (Number.isFinite(v)) setCommissionRt((prev) => ({ ...prev, [instrument]: Math.max(0, v) }));
+              if (Number.isFinite(v)) {
+                const safe = Math.max(0, v);
+                if (activeCustomDataset) setCustomCommissionRt(safe);
+                else setCommissionRt((prev) => ({ ...prev, [instrument]: safe }));
+              }
             }}
             style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4, background: '#ffffff' }}
           />
@@ -1495,7 +1740,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
       <div className="studio-num" style={{ display: 'flex', justifyContent: 'space-between', padding: '5px 8px', background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 5 }}>
         <span>{t('Whole Contracts')}</span>
-        <strong><bdi dir="ltr">{wholeContracts} {instrument}</bdi></strong>
+        <strong><bdi dir="ltr">{wholeContracts} {activeInstrumentSymbol}</bdi></strong>
       </div>
 
       {!openTrade ? (
@@ -1591,13 +1836,15 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
               style={{ flex: 1, justifyContent: 'center', fontSize: 11 }}
               onClick={() => {
                 if (!currentBaseBar) return;
+                const tickSz = openTrade.tickSize ?? activeTickSize;
                 const exitFill = applyAdverseSlippage(
                   currentBaseBar.close,
                   openTrade.direction === 'LONG' ? 'SELL' : 'BUY',
                   slippageTicks,
+                  tickSz,
                 );
                 settleTrade(openTrade, exitFill, 'Manual', {
-                  exitSlippagePts: Math.max(0, slippageTicks) * NQ_TICK_SIZE,
+                  exitSlippagePts: Math.max(0, slippageTicks) * tickSz,
                 });
               }}
             >
@@ -1829,6 +2076,61 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
   return (
     <>
+      {deskPlan && (
+        <div className="bt-desk-handoff" role="region" aria-label={t('Pre-Market Plan')}>
+          <div className="bt-desk-handoff-items">
+            <strong>{t('Pre-Market Plan')}</strong>
+            {!deskPlanCollapsed && (
+              <>
+                <span
+                  className={`bt-desk-handoff-pill ${
+                    deskPlan.bias === 'Bullish'
+                      ? 'bt-desk-handoff-pill--bull'
+                      : deskPlan.bias === 'Bearish'
+                        ? 'bt-desk-handoff-pill--bear'
+                        : ''
+                  }`}
+                >
+                  {t('Bias')}: {t(deskPlan.bias)}
+                </span>
+                <span>
+                  {t('DOL')}: <strong>{deskPlan.dol === 'Prior Day High / ERL' ? t('Prior Day High / ERL') : deskPlan.dol}</strong>
+                </span>
+                <span>
+                  {t('Watch Level')}: <strong>{t(deskPlan.watchLevel)}</strong>
+                </span>
+                <span
+                  className={`bt-desk-handoff-pill ${
+                    deskPlan.newsCaution === 'Clear' ? 'bt-desk-handoff-pill--bull' : 'bt-desk-handoff-pill--warn'
+                  }`}
+                >
+                  {deskPlan.newsCaution === 'Clear' ? t('News Filter: Clear') : t('CPI / NFP / FOMC Caution')}
+                </span>
+              </>
+            )}
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <button
+              type="button"
+              className="studio-btn"
+              style={{ height: 22, fontSize: 11 }}
+              onClick={() => setDeskPlanCollapsed((v) => !v)}
+            >
+              {deskPlanCollapsed ? t('Show Plan') : t('Collapse')}
+            </button>
+            <button
+              type="button"
+              className="studio-btn"
+              aria-label={t('Dismiss Pre-Market Plan')}
+              style={{ height: 22, fontSize: 11 }}
+              onClick={() => setDeskPlan(null)}
+            >
+              <X size={12} />
+            </button>
+          </div>
+        </div>
+      )}
+
       <AlltraChartShell
         mode="backtest"
         onModeChange={handleModeChange}
@@ -1836,7 +2138,13 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         onTimeframeChange={setTf}
         sessionDateIso={blindMode ? `Blind #${sessionStore.blindSessionCount}` : sessionDate}
         onSessionDateChange={setSessionDate}
-        symbolLabel={blindMode ? `Blind Session #${sessionStore.blindSessionCount} · Day ${blindDayNum}` : 'NQ=F'}
+        symbolLabel={
+          blindMode
+            ? `Blind Session #${sessionStore.blindSessionCount} · Day ${blindDayNum}`
+            : activeCustomDataset
+              ? activeCustomDataset.symbol
+              : 'NQ=F'
+        }
         blindMode={blindMode}
         bars={visibleBars}
         brackets={activeBrackets}
@@ -1865,18 +2173,65 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         rightDockSlot={rightDockSlot}
       />
 
+      <Suspense
+        fallback={
+          <div className="bt-w2-skeleton">
+            {t('Loading Statistical Edge Suite…')}
+          </div>
+        }
+      >
+        <BacktestWave2Analytics
+          closedTrades={closedTrades}
+          rulesFrozenAt={sessionStore.rulesFrozenAt ?? null}
+          onToggleFreezeRules={() =>
+            setSessionStore((prev) => ({
+              ...prev,
+              rulesFrozenAt: prev.rulesFrozenAt ? null : Date.now(),
+            }))
+          }
+          startBalance={EVAL_START_BALANCE}
+          defaultRiskPct={Math.round((riskBudget / EVAL_START_BALANCE) * 1000) / 10}
+          defaultMllPct={Math.round((EVAL_TRAIL_OFFSET / EVAL_START_BALANCE) * 1000) / 10}
+        />
+      </Suspense>
+
+      {datasetModalOpen && (
+        <Suspense fallback={null}>
+          <CustomDatasetModal
+            open={datasetModalOpen}
+            activeDatasetId={activeCustomDataset?.id ?? null}
+            activeDatasetLabel={
+              activeCustomDataset
+                ? `${activeCustomDataset.name} (${activeCustomDataset.symbol} · ${activeCustomDataset.baseTf})`
+                : `NQ=F (${t('Built-in')})`
+            }
+            onClose={() => setDatasetModalOpen(false)}
+            onActivateDataset={handleActivateCustomDataset}
+            onResetBuiltIn={handleResetBuiltInDataset}
+          />
+        </Suspense>
+      )}
+
       {lessonDrawerOpen && (
         <aside className="bt-lesson-drawer" aria-label={t('Lesson Drawer')}>
           <div className="bt-lesson-drawer-head">
-            <div>
+            <div className="bt-lesson-drawer-head-text">
               <h2 className="bt-lesson-drawer-title">{t(activeGuide.title)}</h2>
               <span className="bt-lesson-drawer-kz">
-                <bdi dir="ltr">{activeGuide.defaultKillzone}</bdi>
+                {(() => {
+                  const kzParts = splitKillzoneLabel(activeGuide.defaultKillzone);
+                  return (
+                    <>
+                      <span>{t(kzParts.name)}</span>
+                      {kzParts.time && <bdi dir="ltr">{kzParts.time}</bdi>}
+                    </>
+                  );
+                })()}
               </span>
             </div>
             <button
               type="button"
-              className="studio-btn"
+              className="studio-btn bt-lesson-drawer-close"
               aria-label={t('Close Lesson Drawer')}
               onClick={() => setLessonDrawerOpen(false)}
             >

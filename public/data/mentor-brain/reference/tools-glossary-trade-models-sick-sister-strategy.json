@@ -61,17 +61,21 @@
       "domHash": "9ec76b9dbe39da81",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: A takes two reference highs, B takes one and C takes neither. C can later catch up, remain weak or continue falling; comparison alone chooses none of those outcomes. on \"Sick Sister\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: A takes two reference highs, B takes one and C takes neither. C can later catch up, ",
+        "summary": "The schematic diagram illustrates the Sick Sister trade model by comparing three instruments—YM (Dow), ES (S&P), and NQ—showing YM and ES as cleared while NQ acts as the laggard in a conditional catch-up study.",
         "keyElements": [
-          "YM (Dow) — Cleared",
-          "ES (S&P) — Cleared",
-          "NQ — Laggard",
-          "Conditional catch-up study"
+          "YM (Dow) - Cleared",
+          "ES (S&P) - Cleared",
+          "NQ - Laggard with a conditional catch-up study",
+          "A horizontal dashed threshold line across all three panels",
+          "Key Methodological Rule stating that Sick Sister compares YM, ES, and NQ highs in tight consolidation, and relative lag does not guarantee catch-up without its own entry trigger"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming that relative lag guarantees a catch-up outcome",
+          "Trading based solely on comparison without requiring an independent entry trigger",
+          "Treating the schematic diagram as a guaranteed predictive outcome rather than an illustrative model"
         ],
-        "verifiedAt": "2026-12-26T01:09:50.718Z"
+        "verifiedAt": "2026-12-31T12:15:57.896Z",
+        "source": "gemini"
       }
     }
   ]

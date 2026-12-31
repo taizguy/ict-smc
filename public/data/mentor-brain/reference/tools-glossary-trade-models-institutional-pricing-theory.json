@@ -57,19 +57,21 @@
       "domHash": "b0c5ad7bee224926",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: within 100–200, references at 100, 120, 150 and 180 describe positions in the interval. Passing 150 does not require a move to 180. on \"Pricing Levels (00, 20, 50, 80)\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: within 100–200, references at 100, 120, 150 and 180 describe positions in the interval. Passing 15",
+        "summary": "The schematic diagram illustrates pricing levels (00, 20, 50, 80) acting as price-scale grid references with an illustrative candlestick progression between a 0% Base and 100% High.",
         "keyElements": [
-          "00 (100% High)",
-          "80 Level",
-          "50 Equilibrium",
-          "20 Level",
-          "00 (0% Base)",
-          "Reference scale only — requires entry rules"
+          "00 (0% Base) and 00 (100% High) boundary levels",
+          "20 Level and 80 Level dashed reference lines",
+          "50 Equilibrium level",
+          "Reference scale only - requires entry rules annotation",
+          "Key Methodological Rule regarding round and fractional levels acting as price-scale grid references"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming instrument increments and spreads prove orders",
+          "Believing that passing the 50 level or 150 mark requires a move to the 80 level or 180",
+          "Treating the schematic diagram and numerical example as definitive market orders rather than separate invented cases"
         ],
-        "verifiedAt": "2026-12-26T00:48:27.609Z"
+        "verifiedAt": "2026-12-31T12:15:26.443Z",
+        "source": "gemini"
       }
     }
   ]

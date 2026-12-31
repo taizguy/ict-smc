@@ -58,22 +58,22 @@
       "domHash": "358d4c60fd397f5f",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Purple Breaker Block corridor overlapping yellow Fair Value Gap corridor, with an entry pin right at the intersection and target at clean equal lows. on \"ICT Unicorn model: breaker block and FVG overlap\". Purple Breaker Block corridor overlapping yellow Fair Value Gap corridor, with an entry pin right at the intersection and target at clean equal lows. Includes interactive step/playback controls.",
+        "summary": "The schematic diagram illustrates the ICT Unicorn Model, showing the confluence of a purple Breaker Block corridor and a yellow Fair Value Gap (FVG) corridor. It details steps including a Swing Low, a Stop Raid at the Previous Daily High, execution of a short entry within the Unicorn Zone (overlap), and a draw on liquidity.",
         "keyElements": [
-          "PREVIOUS DAILY HIGH (PDH / BSL POOL)",
           "1. Swing Low (Future Breaker)",
-          "2. STOP RAID (PDH)",
-          "-BREAKER BLOCK",
-          "DISPLACEMENT FVG",
-          "🦄 UNICORN ZONE (OVERLAP)",
-          "3. EXECUTE SHORT ENTRY",
-          "Stop above Breaker & FVG High"
+          "2. Stop Raid (PDH / BSL Pool)",
+          "3. Execute Short Entry (Unicorn Zone Overlap)",
+          "4. Draw on Liquidity (Engineered SSL / STDV -2.0)",
+          "Purple Breaker Block corridor overlapping yellow Fair Value Gap corridor",
+          "Stop loss placed above the Breaker & FVG high"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Entering without a prior liquidity raid or stop hunt",
+          "Placing the stop loss incorrectly instead of above the Breaker and FVG high",
+          "Failing to wait for the proper confluence and overlap of the Breaker Block and Fair Value Gap"
         ],
-        "verifiedAt": "2026-12-25T22:14:10.406Z"
+        "verifiedAt": "2026-12-31T12:18:57.879Z",
+        "source": "gemini"
       }
     }
   ]

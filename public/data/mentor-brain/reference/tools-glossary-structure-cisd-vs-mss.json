@@ -73,18 +73,20 @@
       "domHash": "9cb772fee0d68f01",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a close below the opening reference 105 occurs while swing low 102 still holds. CISD under that convention precedes MSS; a later close at 101 can satisfy the swing condition. on \"CISD vs MSS\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a close below the opening reference 105 occurs while swing low 102 still ho",
+        "summary": "The schematic diagram illustrates the distinction between CISD and MSS, showing a close below the delivery run open (CISD Level) first, followed later by a close below the structural swing low (MSS Level) and the formation of a Fair Value Gap (FVG).",
         "keyElements": [
-          "Structural Swing Low (MSS Level)",
-          "Delivery Run Open (CISD Level)",
           "1. CISD First",
           "2. MSS Later",
+          "Delivery Run Open (CISD Level)",
+          "Structural Swing Low (MSS Level)",
           "FVG"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming CISD and MSS always occur on the same candle",
+          "Treating either CISD or MSS as a guarantee of a reversal"
         ],
-        "verifiedAt": "2026-12-26T01:16:25.112Z"
+        "verifiedAt": "2026-12-31T12:13:37.524Z",
+        "source": "gemini"
       }
     }
   ]

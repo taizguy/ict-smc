@@ -62,16 +62,20 @@
       "domHash": "0e4c2eacde728c6a",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: an opening reference at 103 is crossed by a close at 102 while the selected swing low remains 100. The body condition occurred, but the swing condition has not. on \"Changing state of delivery\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: an opening reference at 103 is crossed by a close at 102 while the selecte",
+        "summary": "The schematic diagram illustrates the changing state of delivery, showing how a candle body closing across an opposing delivery run open satisfies the body condition while the prior swing low remains intact.",
         "keyElements": [
-          "Prior Swing Low (Still Intact)",
           "Delivery Run Open",
-          "CSoD Close < Run Open"
+          "CSoD Close",
+          "Run Open",
+          "Prior Swing Low (Still Intact)",
+          "Key Methodological Rule: CSoD / CISD tracks a candle body closing across a selected opposing delivery run open independent of whether a wider swing has broken"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming the swing condition has occurred when only the body condition has been met",
+          "Confusing the numerical example with actual chart data"
         ],
-        "verifiedAt": "2026-12-26T00:56:40.857Z"
+        "verifiedAt": "2026-12-31T12:13:29.079Z",
+        "source": "gemini"
       }
     }
   ]

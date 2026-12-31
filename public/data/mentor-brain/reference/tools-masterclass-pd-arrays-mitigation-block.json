@@ -58,18 +58,21 @@
       "domHash": "479a64e3302284cc",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Diagram comparing a Breaker (with high sweep) vs Mitigation Block (lower high failure swing), highlighting the break-even return. on \"ICT mitigation block: failure swing, break and retest\". Diagram comparing a Breaker (with high sweep) vs Mitigation Block (lower high failure swing), highlighting the break-even return. Includes interactive step/playback controls.",
+        "summary": "The diagram illustrates an ICT Mitigation Block masterclass concept, demonstrating a failure swing, break and retest, where a mitigation block acts as a failed breaker forming after a failure swing without a stop raid, used by institutions to mitigate underwater positions at break-even.",
         "keyElements": [
-          "1. Swing High A",
-          "2. FAILURE SWING (No Stop Raid)",
-          "MITIGATION BLOCK (Unhedged Positions at Break-even)",
-          "Mitigation Selloff ↓"
+          "Swing High A",
+          "Failure Swing (No Stop Raid)",
+          "Mitigation Block (Unhedged Positions at Break-even)",
+          "Mitigation Selloff",
+          "Key Methodological Rule regarding institutional break-even mitigation"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Confusing a mitigation block with a standard breaker that features a high sweep",
+          "Expecting a stop raid on a failure swing",
+          "Misidentifying the break-even return level"
         ],
-        "verifiedAt": "2026-12-25T22:25:48.356Z"
+        "verifiedAt": "2026-12-31T12:21:42.066Z",
+        "source": "gemini"
       }
     }
   ]

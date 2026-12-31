@@ -58,19 +58,20 @@
       "domHash": "a3a09afc76594ca4",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "A London-context question branches into continuation and reversal studies rather than a fixed outcome. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT New York session: continuation versus reversal\". A London-context question branches into continuation and reversal studies rather than a fixed outcome. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback contro",
+        "summary": "A flowchart demonstrating how a London-context question branches into either continuation or reversal studies based on a higher timeframe (HTF) evaluation.",
         "keyElements": [
-          "London context",
-          "HTF?",
-          "Continuation",
-          "study",
-          "Reversal"
+          "London context starting point",
+          "HTF? decision diamond",
+          "Continuation study branch",
+          "Reversal study branch",
+          "Dotted connecting lines showing the flow"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Treating the flowchart as a fixed outcome instead of a branching study",
+          "Assuming the diagram represents a historical chart or trade signal"
         ],
-        "verifiedAt": "2026-12-25T22:29:05.610Z"
+        "verifiedAt": "2026-12-31T12:18:10.068Z",
+        "source": "gemini"
       }
     }
   ]

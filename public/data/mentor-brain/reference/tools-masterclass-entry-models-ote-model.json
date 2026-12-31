@@ -59,22 +59,22 @@
       "domHash": "7e0b1555a610b9ef",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Impulse swing with shaded green OTE zone between 62% and 79%, with a bold red line at 70.5% sweet spot and target at -0.62 extension. on \"ICT optimal trade entry: OTE Fibonacci setup\". Impulse swing with shaded green OTE zone between 62% and 79%, with a bold red line at 70.5% sweet spot and target at -0.62 extension. Includes interactive step/playback controls.",
+        "summary": "The schematic diagram illustrates the ICT Optimal Trade Entry (OTE) model, featuring an impulse swing from a Swing Low (0.0) to a Swing High (1.0), followed by a retracement into a shaded green OTE zone located between the 62% and 79% levels, with a 70.5% sweet spot and a target extension at -0.62.",
         "keyElements": [
           "0.0 (Swing Low)",
           "1.0 (Swing High)",
           "0.50 Equilibrium",
           "0.62 Level",
-          "★ 0.705 SWEET SPOT",
+          "0.705 Sweet Spot",
           "0.79 Level",
           "Optimal Trade Entry (Aligned with SIBI/BISI)",
-          "Terminus Target (-0.27 / -0.62) ↑"
+          "Terminus Target (-0.27 / -0.62)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to align the optimal trade entry with displacement, SIBI/BISI rebalance, and time of day."
         ],
-        "verifiedAt": "2026-12-25T22:32:27.633Z"
+        "verifiedAt": "2026-12-31T12:19:48.864Z",
+        "source": "gemini"
       }
     }
   ]

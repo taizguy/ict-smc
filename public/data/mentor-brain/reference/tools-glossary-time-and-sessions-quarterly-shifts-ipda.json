@@ -118,20 +118,20 @@
       "domHash": "975a1eb8c052aa8c",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a 20-day lookback spans 90–120 with 50% equilibrium at 105 while price trades at 115. A breakout above 120 and a pullback toward 105 both remain valid test outcomes in the record. on \"IPDA lookbacks & quarterly shifts\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a 20-day lookback spans 90–120 with 50% equilibr",
+        "summary": "The schematic diagram illustrates IPDA lookbacks and quarterly shifts, showing 20-day, 40-day, and 60-day completed trading day lookbacks on a daily chart anchored to a specific date and cast forward.",
         "keyElements": [
-          "60-Day Lookback (~3M)",
+          "20-Day Lookback (~1M) with 50% Equilibrium",
           "40-Day Lookback (~2M)",
-          "20-Day Lookback (~1M)",
-          "50% Equilibrium",
-          "Anchor Date",
-          "Cast forward",
-          "Rolling trading days (not calendar quarters)"
+          "60-Day Lookback (~3M)",
+          "Anchor Date cast forward",
+          "Rolling trading days rather than calendar quarters"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing rolling trading days with fixed calendar quarters",
+          "Treating IPDA lookbacks as a predictive reset"
         ],
-        "verifiedAt": "2026-12-26T00:45:10.828Z"
+        "verifiedAt": "2026-12-31T12:14:18.786Z",
+        "source": "gemini"
       }
     }
   ]

@@ -62,17 +62,19 @@
       "domHash": "95157e438d44d7f3",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "A clock highlights a one-hour study window beside a separate three-candle gap sketch. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT Silver Bullet: time windows and setup sequence\". A clock highlights a one-hour study window beside a separate three-candle gap sketch. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "summary": "The image illustrates the ICT Silver Bullet time windows and setup sequence, featuring a clock highlighting a one-hour study window from 10-11 NY next to a separate three-candle gap sketch demonstrating timing and price conditions.",
         "keyElements": [
-          "10–11 NY",
-          "One study window",
-          "Timing + price conditions"
+          "A clock graphic highlighting a one-hour study window labeled 10-11 NY",
+          "A separate box containing a three-candle gap sketch labeled One study window",
+          "Text below the sketch indicating Timing + price conditions",
+          "An illustrative reference geometry, not a historical chart or trade signal"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Treating the illustrative reference geometry as a historical chart or actual trade signal",
+          "Misinterpreting the one-hour study window as applying to any random time outside the specified 10-11 NY range"
         ],
-        "verifiedAt": "2026-12-25T22:12:29.233Z"
+        "verifiedAt": "2026-12-31T12:18:28.126Z",
+        "source": "gemini"
       }
     }
   ]

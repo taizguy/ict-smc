@@ -58,18 +58,21 @@
       "domHash": "29254b312bd8c9d6",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a range from 100 to 108 measures 8 price units; a 1.25 extension from 100 is 110. Price can stop below 110, overshoot it or reverse before reaching it. on \"Market Alchemy & ATH\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a range from 100 to 108 measures 8 price units; a 1.25 extension from 100 is 110. Price c",
+        "summary": "The schematic diagram for Market Alchemy & ATH illustrates the concept of all-time high range anchors, a range base at 0.0, a prior ATH anchor at 1.0, and projected extensions such as the 1.25x Extension and 1.50x Extension in untraded price discovery.",
         "keyElements": [
-          "1.0 Prior ATH Anchor",
           "0.0 Range Base",
+          "1.0 Prior ATH Anchor",
           "Price Discovery (Untraded)",
           "1.25x Extension",
-          "1.50x Extension"
+          "1.50x Extension",
+          "Key Methodological Rule: Freeze the all-time high range anchors and extension formula beforehand; projected Fibonacci levels are proposed references, not guaranteed targets."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating projected Fibonacci levels as guaranteed targets rather than proposed references",
+          "Failing to freeze all-time high range anchors and extension formulas beforehand"
         ],
-        "verifiedAt": "2026-12-26T00:53:23.442Z"
+        "verifiedAt": "2026-12-31T12:15:33.885Z",
+        "source": "gemini"
       }
     }
   ]

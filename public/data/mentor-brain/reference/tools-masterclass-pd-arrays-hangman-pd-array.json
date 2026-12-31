@@ -73,16 +73,19 @@
       "domHash": "17ef3c5c1402619f",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "A highlighted rejection wick is split by its midpoint guide beside a later response candle. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT Hangman PD array: wick rejection and midpoint retest\". A highlighted rejection wick is split by its midpoint guide beside a later response candle. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "summary": "The diagram illustrates the ICT Hangman PD array concept, showing a highlighted rejection wick split by a midpoint guide, accompanied by a later response candle as illustrative reference geometry.",
         "keyElements": [
-          "Wick midpoint",
-          "Response"
+          "Highlighted rejection wick",
+          "Midpoint guide extending from the wick",
+          "Wick midpoint indicator circle",
+          "Response candle"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Treating the illustrative reference geometry as a historical chart or trade signal",
+          "Ignoring the wick midpoint guide"
         ],
-        "verifiedAt": "2026-12-25T22:48:53.685Z"
+        "verifiedAt": "2026-12-31T12:21:21.774Z",
+        "source": "gemini"
       }
     }
   ]

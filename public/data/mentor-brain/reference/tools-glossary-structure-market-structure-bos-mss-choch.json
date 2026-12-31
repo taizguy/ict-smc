@@ -85,21 +85,19 @@
       "domHash": "46cfbae60b1d078a",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: swings at 100, 104, and 102 define 104 as a high. A close at 105 is a BOS; an initial break below 102 is a CHoCH, while a sweep plus displacement close beyond 102 leaving an FVG is studied as an MSS. on \"BOS, MSS & CHoCH\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: swings at 100, 104, and 102 define 104 as a h",
+        "summary": "The diagram displays three schematic panels illustrating BOS (Break of Structure), CHoCH (Change of Character), and MSS (Market Structure Shift) concepts with associated candlestick patterns and definitions.",
         "keyElements": [
-          "1. BOS (Continuation)",
-          "Prior High",
-          "Close above trend high",
-          "2. CHoCH (Early Warning)",
-          "Higher Low",
-          "First opposing close",
-          "3. MSS (Sweep + FVG)",
-          "Sweep"
+          "Panel 1: BOS (Continuation) showing a close above a prior trend high.",
+          "Panel 2: CHoCH (Early Warning) showing the first opposing close below a higher low.",
+          "Panel 3: MSS (Sweep + FVG) showing a sweep, displacement, and Fair Value Gap.",
+          "Key Methodological Rule stating that BOS marks with-trend continuation, CHoCH marks the first opposing break, and MSS pairs a sweep, displacement, and an FVG."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing an initial break with a full MSS setup without checking for displacement and FVG.",
+          "Treating the schematic numerical example as a fixed real-market price rather than an invented illustrative case."
         ],
-        "verifiedAt": "2026-12-26T00:15:34.942Z"
+        "verifiedAt": "2026-12-31T12:13:45.037Z",
+        "source": "gemini"
       }
     }
   ]

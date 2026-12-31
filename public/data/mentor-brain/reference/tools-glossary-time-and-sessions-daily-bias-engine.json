@@ -58,7 +58,7 @@
       "domHash": "96eb1db420d647ae",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a bullish hypothesis targets PDH at 108 after a PDL sweep at 98, but price closes and accepts below 98 (or 96 invalidation). The pre-defined invalidation must override the earlier directional plan. on \"Daily bias\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a bullish hypothesis targets PDH at 108 after a PDL s",
+        "summary": "The schematic diagram illustrates a daily bias setup involving a PDL sweep and reclaim, a draw to PDH, and an Invalidation Branch where a body close below the PDL invalidates the bullish hypothesis, triggering a Neutral Option.",
         "keyElements": [
           "PDH (BSL Objective)",
           "PDL (SSL Reference)",
@@ -66,13 +66,14 @@
           "Draw to PDH",
           "Invalidation Branch",
           "Body close < PDL invalidates",
-          "Neutral Option",
-          "Stand aside on conflict"
+          "Neutral Option: Stand aside on conflict"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to let the pre-defined invalidation override the earlier directional plan",
+          "Ignoring body-close acceptance below the PDL level in a bullish setup"
         ],
-        "verifiedAt": "2026-12-26T00:35:19.382Z"
+        "verifiedAt": "2026-12-31T12:13:55.577Z",
+        "source": "gemini"
       }
     }
   ]

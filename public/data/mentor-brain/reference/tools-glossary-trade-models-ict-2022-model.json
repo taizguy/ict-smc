@@ -60,20 +60,21 @@
       "domHash": "e0a22f4794cece33",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a low at 100 is breached to 99, price closes above swing 103 and leaves an FVG at 101–102. No return means no fill under a return-only rule. on \"ICT 2022 model\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a low at 100 is breached to 99, price closes above swing 103 and leaves an FVG at 101–102. No return means",
+        "summary": "The diagram illustrates the schematic ICT 2022 model, highlighting a sequence that includes a NY Session Window, a Prior SSL sweep, Displacement MSS, FVG / OTE Return, and Opposing BSL, with a key methodological rule stating that breaking the origin ends the study.",
         "keyElements": [
           "NY Session Window (Context -> Entry)",
-          "Prior SSL",
-          "1. Sweep",
+          "1. Sweep (Prior SSL)",
           "2. Displacement MSS",
           "3. FVG / OTE Return",
           "4. Opposing BSL",
           "Origin break invalidates"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to recognize that no return means no fill under a return-only rule",
+          "Ignoring that breaking the origin ends the study"
         ],
-        "verifiedAt": "2026-12-26T00:27:06.346Z"
+        "verifiedAt": "2026-12-31T12:15:05.777Z",
+        "source": "gemini"
       }
     }
   ]

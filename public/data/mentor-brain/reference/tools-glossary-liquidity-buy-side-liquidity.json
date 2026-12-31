@@ -61,7 +61,7 @@
       "domHash": "5fa85463eccd39c0",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: price crosses a marked high at 105 to reach 106. A close back at 104 differs from a close at 107 followed by continued buying. on \"Buy-side liquidity\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: price crosses a marked high at 105 to reach 106. A close back at 104 differs from a close at 107 followed by continu",
+        "summary": "The diagram illustrates a schematic of buy-side liquidity showing price crossing a previous high or equal highs, marked as a sweep, followed by a bearish market structure shift, a bearish fair value gap, and delivery toward sell-side liquidity.",
         "keyElements": [
           "Previous High / Equal Highs (BSL)",
           "Sweep",
@@ -70,9 +70,11 @@
           "Delivery toward SSL"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating a sweep above a high as an entry instead of an observation",
+          "Failing to wait for displacement leaving an FVG and a closing MSS below the prior swing"
         ],
-        "verifiedAt": "2026-12-26T00:12:17.971Z"
+        "verifiedAt": "2026-12-31T12:11:55.598Z",
+        "source": "gemini"
       }
     }
   ]

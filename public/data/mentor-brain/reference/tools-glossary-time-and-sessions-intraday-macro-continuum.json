@@ -61,20 +61,20 @@
       "domHash": "31c1334312f2f1da",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a declared 11:50–12:10 window contains a 12:09 close; a 12:11 close is outside that convention. Neither clock position establishes a trade by itself. on \"Intraday macro windows\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a declared 11:50–12:10 window contains a 12:09 close; a 12:11 close is outside that conve",
+        "summary": "The schematic diagram displays intraday macro observation windows using the America/New_York clock, including the Lunch Macro (11:50-12:10 NY), Afternoon Macro (13:30-14:00 NY), and Final Hour (15:00-16:00 NY), accompanied by candlestick examples.",
         "keyElements": [
-          "Lunch Macro",
-          "11:50–12:10 NY",
-          "Afternoon Macro",
-          "13:30–14:00 NY",
-          "Final Hour",
-          "15:00–16:00 NY",
-          "America/New_York clock (DST-aware)"
+          "Lunch Macro: 11:50-12:10 NY",
+          "Afternoon Macro: 13:30-14:00 NY",
+          "Final Hour: 15:00-16:00 NY",
+          "America/New_York clock (DST-aware) reference line",
+          "Schematic candlestick illustrations for each window"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming a clock position establishes a trade by itself",
+          "Treating a close outside the declared convention (such as 12:11) as inside the window"
         ],
-        "verifiedAt": "2026-12-26T00:58:18.984Z"
+        "verifiedAt": "2026-12-31T12:14:03.231Z",
+        "source": "gemini"
       }
     }
   ]

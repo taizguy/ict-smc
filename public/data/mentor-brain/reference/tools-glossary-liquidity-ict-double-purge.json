@@ -68,18 +68,20 @@
       "domHash": "666ccd714109fa26",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: range 100–110 is breached first to 99, then 111. A return to 108 contrasts with continued closes at 112; both crossed both boundaries. on \"Double purge\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: range 100–110 is breached first to 99, then 111. A return to 108 contrasts with continued closes at 112; both cros",
+        "summary": "The schematic diagram illustrates an ICT Double Purge setup where a price range bounded by a Range High (BSL) and Range Low (SSL) experiences excursions beyond both sides in chronological order, consisting of a first purge of SSL followed by a second purge of BSL, culminating in a Reclaim & Expansion.",
         "keyElements": [
-          "Range High (BSL)",
-          "Range Low (SSL)",
-          "1. Purge SSL",
-          "2. Purge BSL",
-          "Reclaim & Expansion"
+          "Range High (BSL) and Range Low (SSL) boundaries",
+          "1. Purge SSL showing a candle wick extending below the Range Low",
+          "2. Purge BSL showing a candle wick extending above the Range High",
+          "Reclaim & Expansion phase indicated by a downward-pointing red line and candle structure",
+          "Key Methodological Rule stating that a double purge logs excursions beyond both sides of a range in chronological order and that a second sweep alone does not guarantee reversal"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming that a second sweep alone guarantees a reversal",
+          "Confusing the chronological order of the excursions beyond both boundaries of the range"
         ],
-        "verifiedAt": "2026-12-26T01:11:29.325Z"
+        "verifiedAt": "2026-12-31T12:12:11.323Z",
+        "source": "gemini"
       }
     }
   ]

@@ -59,18 +59,20 @@
       "domHash": "0209e9cafb169038",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Four panels separate a liquidity sweep, displacement, structure shift and FVG return. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT 2022 model: from liquidity sweep to FVG entry\". Four panels separate a liquidity sweep, displacement, structure shift and FVG return. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "summary": "The diagram illustrates the ICT 2022 model across four distinct panels: a liquidity sweep, displacement, structure shift, and FVG return. It serves as illustrative reference geometry rather than a historical chart or trade signal.",
         "keyElements": [
-          "Sweep",
-          "Displace",
-          "Shift",
-          "Return"
+          "Four separate panels labeled Sweep, Displace, Shift, and Return",
+          "Panel 1 shows a liquidity sweep below a dashed reference line",
+          "Panel 2 displays a displacement candlestick with a highlighted box",
+          "Panel 3 shows a structure shift breaking above a dashed line",
+          "Panel 4 illustrates the return to a Fair Value Gap (FVG) area"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Treating the illustrative reference geometry as a historical chart or trade signal",
+          "Confusing the sequence of the four panels"
         ],
-        "verifiedAt": "2026-12-25T22:07:31.085Z"
+        "verifiedAt": "2026-12-31T12:17:07.847Z",
+        "source": "gemini"
       }
     }
   ]

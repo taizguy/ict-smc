@@ -58,14 +58,19 @@
       "domHash": "4e79c96f2b853c5b",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: equity index A rises while bond reference B falls during the same interval. That relationship can change before a planned entry becomes available. on \"Multi-asset trade framework\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: equity index A rises while bond reference B falls during the same interval. That relati",
+        "summary": "The diagram outlines a three-step multi-asset trade framework schematic, detailing macro context and draw on weekly and daily timeframes, location and liquidity events on intermediate timeframes, and displacement and entry on lower timeframes.",
         "keyElements": [
-          "SVG element (figure:nth-of-type(1))"
+          "1. Weekly / Daily: Macro Context & Draw including Premium vs Discount, External BSL / SSL, and Weekly Open & PDH/PDL",
+          "2. 4H / 1H / 15M: Location & Liquidity Event including Session Highs / Lows, Liquidity Sweep, and HTF PD Arrays (FVG/OB)",
+          "3. 5M / 1M: Displacement & Entry including Bullish / Bearish MSS, FVG Retracement (CE), and Stop at Invalidation",
+          "Key Methodological Rule stating higher timeframes frame the dealing range and liquidity draw while lower timeframes define the sweep, displacement, and invalidation"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming the schematic numerical example applies universally without checking changing asset relationships",
+          "Failing to wait for lower timeframe confirmation like sweep, displacement, and invalidation after identifying higher timeframe liquidity draws"
         ],
-        "verifiedAt": "2026-12-26T00:50:05.672Z"
+        "verifiedAt": "2026-12-31T12:15:41.660Z",
+        "source": "gemini"
       }
     }
   ]

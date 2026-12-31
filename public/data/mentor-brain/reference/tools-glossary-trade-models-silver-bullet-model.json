@@ -62,21 +62,20 @@
       "domHash": "e34e290992a21269",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: an FVG completes at 10:12 and is revisited at 10:18 during the 10:00–11:00 NY AM window. A similar formation at 11:05 falls outside a rule requiring formation inside the window. on \"Silver Bullet\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: an FVG completes at 10:12 and is revisited at 10:18 during the 10:00–1",
+        "summary": "The schematic diagram illustrates the Silver Bullet trade model, highlighting different time windows such as London SB (03:00-04:00 NY), NY AM SB (10:00-11:00 NY), and NY PM SB (14:00-15:00 NY). It demonstrates key methodological components including a sweep of prior liquidity, a window FVG, and a liquidity target.",
         "keyElements": [
-          "London SB",
-          "03:00–04:00 NY",
-          "NY AM SB",
-          "10:00–11:00 NY",
-          "NY PM SB",
-          "14:00–15:00 NY",
-          "Prior SSL",
-          "1. Sweep"
+          "London SB (03:00-04:00 NY)",
+          "NY AM SB (10:00-11:00 NY)",
+          "NY PM SB (14:00-15:00 NY)",
+          "Prior SSL and 1. Sweep",
+          "2. Window FVG",
+          "3. Liquidity Target"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Relying on a formation that falls outside the required time windows, such as a formation at 11:05 which violates the rule requiring formation inside the window."
         ],
-        "verifiedAt": "2026-12-26T00:28:45.080Z"
+        "verifiedAt": "2026-12-31T12:16:05.582Z",
+        "source": "gemini"
       }
     }
   ]

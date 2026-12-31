@@ -57,21 +57,19 @@
       "domHash": "c3d982cfc0d224d0",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: open 100, range 99–101, excursion to 98, then expansion to 105. Continuing below 98 instead is a contrasting path, not a completed bullish AMD. on \"Power of Three\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: open 100, range 99–101, excursion to 98, then expansion to 105. Continuing below 98 instead is a contra",
+        "summary": "The schematic diagram illustrates the Power of Three (AMD) concept, mapping Accumulation, Manipulation (Sweep), and Distribution as a single Daily OHLC candle based on the 00:00 NY Open.",
         "keyElements": [
-          "00:00 NY Open",
-          "1. Accumulation",
-          "2. Manipulation (Sweep)",
-          "3. Distribution",
-          "Daily OHLC Candle",
-          "High",
-          "Close",
-          "Open"
+          "1. Accumulation near the 00:00 NY Open",
+          "2. Manipulation (Sweep) excursion below the open",
+          "3. Distribution with expansion upwards",
+          "Daily OHLC Candle representation showing High, Close, Open, and Low (Wick)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Continuing below the excursion point instead of forming a completed bullish AMD",
+          "Treating the schematic numerical example as a fixed rule rather than an illustrative case"
         ],
-        "verifiedAt": "2026-12-26T00:30:23.265Z"
+        "verifiedAt": "2026-12-31T12:14:11.273Z",
+        "source": "gemini"
       }
     }
   ]

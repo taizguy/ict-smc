@@ -62,19 +62,20 @@
       "domHash": "8d17c18e63ff29cc",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Green candle tapping blue HTF resistance line; red candle body decisively closing below green candle body; retest of green candle open price. on \"ICT CISD: change in state of delivery explained\". Green candle tapping blue HTF resistance line; red candle body decisively closing below green candle body; retest of green candle open price. Includes interactive step/playback controls.",
+        "summary": "The diagram illustrates the Change in State of Delivery (C.I.S.D) masterclass concept, showing a green candle tapping a Higher Timeframe (HTF) key level, followed by a red candle closing decisively below the green candle's body, and a subsequent retest of the reference level.",
         "keyElements": [
-          "HIGHER TIMEFRAME KEY LEVEL (HTF FVG / OLD HIGH)",
-          "C.I.S.D OPEN PRICE REF LEVEL",
-          "BODY CLOSE = CISD!",
+          "Higher Timeframe Key Level (HTF FVG / Old High)",
+          "C.I.S.D Open Price Reference Level",
+          "Body Close = CISD!",
           "Tap +OB CISD Sensitive Level",
-          "Delivery to Relative Equal Lows (REQLs) ↓"
+          "Delivery to Relative Equal Lows (REQLs)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to wait for a decisive body close through the delivery candles",
+          "Confusing non-validated price actions with a true Change in State of Delivery"
         ],
-        "verifiedAt": "2026-12-25T22:09:10.899Z"
+        "verifiedAt": "2026-12-31T12:17:17.782Z",
+        "source": "gemini"
       }
     }
   ]

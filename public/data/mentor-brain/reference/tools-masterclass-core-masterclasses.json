@@ -233,22 +233,20 @@
       "domHash": "801a6ec8322809a6",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "How Smart Money Engineers a Weekly MoveIllustrative concept animation on \"Core ICT Concepts: Visual Masterclasses\". How Smart Money Engineers a Weekly Move Illustrative concept animation Includes interactive step/playback controls.",
+        "summary": "An illustrative concept animation from the Core ICT Concepts Visual Masterclasses titled 'How Smart Money Engineers a Weekly Move' showing price action across days of the week relative to a weekly opening reference.",
         "keyElements": [
-          "Mon",
-          "Tue",
-          "Wed",
-          "Thu",
-          "Fri",
-          "Weekly opening reference",
-          "Excursion",
-          "How Smart Money Engineers a Weekly Move"
+          "Core frameworks Unit 01",
+          "Weekly opening reference dashed line",
+          "Mon, Tue, Wed, Thu, and Fri daily sections",
+          "Excursion point marked on Tuesday",
+          "Price line showing movement across the week"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Assuming the chart represents live market data rather than an illustrative concept animation",
+          "Misinterpreting the daily sections without considering the weekly opening reference"
         ],
-        "verifiedAt": "2026-12-25T21:55:52.871Z"
+        "verifiedAt": "2026-12-31T12:16:55.084Z",
+        "source": "gemini"
       }
     }
   ]

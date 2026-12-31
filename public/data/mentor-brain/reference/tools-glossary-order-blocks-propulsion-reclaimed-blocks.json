@@ -71,19 +71,20 @@
       "domHash": "22bc450eaac02b41",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a parent bullish OB spans 98–101; a secondary down-candle dips to 100 and closes higher with 50% Mean Threshold at 100.5 as a Propulsion candidate. A close below 100.5 or 98 tests whether the convention fails. on \"Propulsion & reclaimed blocks\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a parent bullish OB sp",
+        "summary": "The diagram is schematic and illustrates two concepts: a Propulsion Block where price dips into a parent OB and respects its 50% Mean Threshold, and a Reclaimed OB where the order block is broken below and subsequently regained via a qualifying Reclaim Close.",
         "keyElements": [
-          "1. Propulsion Block",
           "Parent OB",
           "50% Mean Threshold",
-          "2. Reclaimed OB",
+          "Propulsion Block",
+          "Reclaimed OB",
           "Broken Below",
           "Reclaim Close"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Closing below 100.5 or 98 which tests whether the convention fails"
         ],
-        "verifiedAt": "2026-12-26T00:41:52.274Z"
+        "verifiedAt": "2026-12-31T12:13:07.746Z",
+        "source": "gemini"
       }
     }
   ]

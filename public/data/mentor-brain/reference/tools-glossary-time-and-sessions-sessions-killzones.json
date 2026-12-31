@@ -113,14 +113,22 @@
       "domHash": "88919e9594e04218",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: 09:30 New York is 13:30 UTC during US daylight time and 14:30 UTC during US standard time. A broker chart may use another display clock. on \"Sessions & killzones\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: 09:30 New York is 13:30 UTC during US daylight time and 14:30 UTC during US standard time. A broker char",
+        "summary": "The diagram displays a schematic timeline of trading sessions and killzones based on America/New_York DST-adjusted local time, ranging from 20:00 New York through the Asian session, London killzone, NY AM killzone, and NY PM session to the next 20:00 New York.",
         "keyElements": [
-          "SVG element (figure:nth-of-type(1))"
+          "Schematic diagram header indicating Sessions & killzones",
+          "America/New_York (DST-adjusted) timeline anchor",
+          "Asian Session from 20:00 to 00:00 NY where the Asian range forms",
+          "London Killzone from 02:00 to 05:00 NY where London raids prior range",
+          "NY AM Killzone from 07:00 to 10:00 NY",
+          "NY PM Session from 13:30 to 16:00 NY where NY AM & PM expand or reverse",
+          "Key Methodological Rule regarding the use of America/New_York local time with daylight-saving shifts"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Ignoring daylight-saving time shifts when aligning local trading times with broker charts or UTC",
+          "Confusing UTC display clocks on broker charts with the required America/New_York local time zones"
         ],
-        "verifiedAt": "2026-12-26T00:32:01.621Z"
+        "verifiedAt": "2026-12-31T12:14:26.703Z",
+        "source": "gemini"
       }
     }
   ]

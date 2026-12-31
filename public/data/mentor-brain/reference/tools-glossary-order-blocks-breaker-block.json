@@ -61,20 +61,21 @@
       "domHash": "a844414a8d9a1f3c",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a bullish support block at 100–102 fails after a high sweep and an OHLC close at 99. A retest from below rejecting 101 differs from an invalidating close back above 102 reclaiming the range. on \"Breaker block\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a bullish support block at 100–102 fails after a high swe",
+        "summary": "The schematic diagram illustrates a breaker block setup where a bullish support block fails following a high sweep, inverting support into resistance and leading to price delivery toward sell-side liquidity.",
         "keyElements": [
           "Point A (BSL)",
-          "Point B: Failed OB -> Breaker",
+          "Point B: Failed OB to Breaker",
           "Point C (Sweeps A)",
           "Point D (Close < OB)",
-          "Invalidation (Close > Breaker)",
           "Breaker Retest",
+          "Invalidation (Close > Breaker)",
           "Delivery toward SSL"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing a retest from below rejecting a level with an invalidating close back above the range that reclaims it"
         ],
-        "verifiedAt": "2026-12-26T00:23:47.694Z"
+        "verifiedAt": "2026-12-31T12:12:44.366Z",
+        "source": "gemini"
       }
     }
   ]

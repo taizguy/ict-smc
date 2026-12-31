@@ -201,18 +201,19 @@
       "domHash": "cf0f40e534cb3dae",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "ICT Propulsion Block MasterclassIllustrative concept animation on \"ICT PD Arrays: Gaps, Blocks and Their Boundaries\". ICT Propulsion Block Masterclass Illustrative concept animation Includes interactive step/playback controls.",
+        "summary": "An illustrative concept animation for the ICT Propulsion Block Masterclass showing price action interacting with an earlier order block and a later retest order block.",
         "keyElements": [
           "Earlier OB",
           "Retest OB",
-          "Later block tests the earlier reference",
-          "ICT Propulsion Block Masterclass"
+          "Price line showing upward and downward swings",
+          "Label indicating that the later block tests the earlier reference"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Ignoring the relationship between the earlier order block and the retest block",
+          "Misidentifying the boundaries of the propulsion block"
         ],
-        "verifiedAt": "2026-12-25T21:57:34.203Z"
+        "verifiedAt": "2026-12-31T12:21:13.180Z",
+        "source": "gemini"
       }
     }
   ]

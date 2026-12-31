@@ -64,20 +64,20 @@
       "domHash": "0d9e1f4405be04c8",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "A shaded rectangle representing an earlier bullish gap, penetrated by a large bearish displacement candle, followed by an upside retest that acts like a ceiling. on \"ICT inversion fair value gap: close-through and retest\". A shaded rectangle representing an earlier bullish gap, penetrated by a large bearish displacement candle, followed by an upside retest that acts like a ceiling. Includes interactive step/playback controls.",
+        "summary": "The masterclass diagram illustrates an ICT inversion fair value gap (IFVG) process where price triggers a liquidity raid (stop hunt), creates an original bullish FVG (BISI), experiences a large bearish displacement candle closing below the FVG, and subsequently offers an upside retest acting as a ceiling for short execution.",
         "keyElements": [
-          "LIQUIDITY RAID (PDH / BSL SWEPT)",
-          "ORIGINAL BULLISH FVG (BISI)",
-          "Stop Hunt (Turtle Soup)",
-          "BODY CLOSED BELOW → IFVG!",
+          "Original Bullish FVG (BISI)",
+          "Liquidity Raid (PDH / BSL Sweep) and Stop Hunt (Turtle Soup)",
+          "Body Closed Below IFVG!",
           "Short on Retest of IFVG",
-          "SELLSIDE LIQUIDITY DRAW (REQLs / PRE-MARKET LOWS)"
+          "Sellside Liquidity Draw (REQLs / Pre-Market Lows)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Entering a short position before a decisive full-body close through the FVG",
+          "Failing to recognize the inverted FVG acting as opposing support or resistance"
         ],
-        "verifiedAt": "2026-12-25T22:10:51.580Z"
+        "verifiedAt": "2026-12-31T12:17:43.650Z",
+        "source": "gemini"
       }
     }
   ]

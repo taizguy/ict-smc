@@ -57,19 +57,20 @@
       "domHash": "3b8655860b047874",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "The ICT 3-Day Rule MasterclassIllustrative concept animation on \"ICT Mentorship Frameworks: Time and Session Studies\". The ICT 3-Day Rule Masterclass Illustrative concept animation Includes interactive step/playback controls.",
+        "summary": "The image illustrates the ICT 3-Day Rule Masterclass from Unit 19 under Mentorship Frameworks: Time and Session Studies, showcasing a rolling review window across three days labeled Day -2, Day -1, and Today.",
         "keyElements": [
-          "Day −2",
-          "Day −1",
+          "Day -2",
+          "Day -1",
           "Today",
           "Rolling review window",
           "The ICT 3-Day Rule Masterclass"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Ignoring the rolling review window across the three-day sequence",
+          "Failing to track time and session studies according to the framework"
         ],
-        "verifiedAt": "2026-12-25T22:02:35.958Z"
+        "verifiedAt": "2026-12-31T12:20:21.036Z",
+        "source": "gemini"
       }
     }
   ]

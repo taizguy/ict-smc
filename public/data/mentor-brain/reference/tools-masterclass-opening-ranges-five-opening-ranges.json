@@ -58,15 +58,20 @@
       "domHash": "94f697ff21456b25",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "A 5-column dashboard comparing each opening range with its local NY time, purpose, and standard deviation projection targets. on \"ICT opening ranges: five session references in New York time\". A 5-column dashboard comparing each opening range with its local NY time, purpose, and standard deviation projection targets. Includes interactive step/playback controls.",
+        "summary": "A 5-column dashboard comparing the five algorithmic opening ranges in New York local time, detailing their purposes and standard deviation projection targets.",
         "keyElements": [
-          "INTERACTIVE element (figure.mj-lesson-art)"
+          "Range 1: Midnight (12:00 - 12:30 AM) with PO3 daily anchor and standard deviation projections (-1 to -3).",
+          "Range 2: London (1:30 - 2:00 AM) serving as the first directional impulse with 3:30 AM delivery sweet spot.",
+          "Range 3: NY Killzone (7:00 - 7:30 AM) as universal for all instruments including Forex, indices, and metals.",
+          "Master/Range 4: AM Session (9:30 - 10:00 AM) highlighted as most powerful, equities open, with 0.5 to 2.5 SD targets.",
+          "Range 5: PM Session (1:30 - 2:00 PM) noting end of lunch, driving 2:50/3:15 macros and 3:50 MOC run."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Confusing the specific time windows for each opening range.",
+          "Applying incorrect standard deviation targets to non-matching opening ranges."
         ],
-        "verifiedAt": "2026-12-25T22:19:08.483Z"
+        "verifiedAt": "2026-12-31T12:20:59.187Z",
+        "source": "gemini"
       }
     }
   ]

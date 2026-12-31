@@ -60,19 +60,21 @@
       "domHash": "a58a392bda869730",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: reference range 100–108 is breached to 99 and reclaimed at 101. Reaching 108 is one outcome; closing below 99 again is a failed reclaim study. on \"Candle range theory\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: reference range 100–108 is breached to 99 and reclaimed at 101. Reaching 108 is one outcome; closin",
+        "summary": "The diagram illustrates Candle Range Theory (CRT), showing a schematic progression from a reference candle to a sweep and reclaim, and finally to range expansion towards a CRT High objective. It highlights key levels such as CRT High, CRT Low, and conditions for invalidation.",
         "keyElements": [
           "1. Reference Candle",
+          "2. Sweep & Reclaim",
+          "3. Range Expansion",
           "CRT High (Objective)",
           "CRT Low",
-          "2. Sweep & Reclaim",
-          "Close < Sweep Low invalidates",
-          "3. Range Expansion"
+          "Close < Sweep Low invalidates"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to recognize a close below the sweep low as an invalidation of the reclaim study",
+          "Assuming closing below 99 again after a reclaim is a successful setup instead of a failed reclaim study"
         ],
-        "verifiedAt": "2026-12-26T01:08:12.922Z"
+        "verifiedAt": "2026-12-31T12:14:37.769Z",
+        "source": "gemini"
       }
     }
   ]

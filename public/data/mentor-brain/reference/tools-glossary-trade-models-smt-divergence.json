@@ -58,18 +58,19 @@
       "domHash": "7b857e074a47ea5f",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: market A exceeds its earlier high while B remains below its own corresponding high. If B later also exceeds it, the original disagreement has changed. on \"SMT divergence\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: market A exceeds its earlier high while B remains below its own corresponding high. If B later a",
+        "summary": "The schematic diagram illustrates SMT divergence by comparing two markets, Market A (NQ) and Market B (ES), at matched timestamps. Market A sweeps a high to create a higher high, while Market B fails to sweep its corresponding high, resulting in a lower high (SMT). A key methodological rule notes that if the lagging market later breaks its own swing, the divergence has changed.",
         "keyElements": [
-          "Market A (NQ) — Sweeps High",
-          "Higher High",
-          "Market B (ES) — Fails to Sweep",
-          "Lower High (SMT)",
-          "Matched timestamps — later break of B high ends SMT"
+          "Market A (NQ) - Sweeps High with a Higher High",
+          "Market B (ES) - Fails to Sweep, showing a Lower High (SMT)",
+          "Matched timestamps indicating later break of B high ends SMT",
+          "Key methodological rule stating SMT compares corresponding swings at matched timestamps"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming the numerical example is anything other than a separate invented case",
+          "Failing to recognize that if market B later exceeds its high, the original disagreement changes"
         ],
-        "verifiedAt": "2026-12-26T00:33:40.791Z"
+        "verifiedAt": "2026-12-31T12:16:13.548Z",
+        "source": "gemini"
       }
     }
   ]

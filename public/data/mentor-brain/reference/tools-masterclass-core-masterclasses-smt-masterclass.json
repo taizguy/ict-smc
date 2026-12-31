@@ -58,17 +58,19 @@
       "domHash": "d3e7cd03a0568fbf",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Two stacked market traces share a time guide but form different corresponding highs. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT SMT divergence: comparing correlated market swings\". Two stacked market traces share a time guide but form different corresponding highs. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "summary": "The image shows an illustrative reference geometry for ICT SMT divergence, comparing two stacked market traces (Market A and Market B) that share a vertical time guide to highlight corresponding highs.",
         "keyElements": [
-          "Market A",
-          "Market B",
-          "Corresponding highs"
+          "Market A displayed as a blue line trace",
+          "Market B displayed as a red-brown line trace",
+          "A shared vertical time guide indicating corresponding highs",
+          "Dashed horizontal reference lines highlighting the price levels of the highs"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Treating the illustrative reference geometry as a historical chart or trade signal",
+          "Confusing the diagram with actual live market data"
         ],
-        "verifiedAt": "2026-12-25T22:35:44.904Z"
+        "verifiedAt": "2026-12-31T12:18:37.398Z",
+        "source": "gemini"
       }
     }
   ]

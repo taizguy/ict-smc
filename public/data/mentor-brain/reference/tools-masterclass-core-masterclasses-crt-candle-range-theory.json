@@ -58,17 +58,18 @@
       "domHash": "a04d64919ee6af86",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "One large reference candle defines a range; later candles move beyond its low and close back inside. Illustrative reference geometry, not a historical chart or trade signal. on \"Candle range theory: CRT reference candle and sweep\". One large reference candle defines a range; later candles move beyond its low and close back inside. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "summary": "The diagram illustrates Candle Range Theory (CRT), showing how one large reference candle defines a range bounded by a reference high and reference low, followed by subsequent candles moving beyond the low and closing back inside.",
         "keyElements": [
-          "Reference high",
-          "Reference low",
-          "Close returns inside"
+          "Reference high and reference low defining the range boundaries",
+          "A large reference candle on the left",
+          "A middle candle moving beyond the reference low",
+          "A final candle showing the close returning inside the range"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Treating the illustrative reference geometry as a historical chart or actual trade signal"
         ],
-        "verifiedAt": "2026-12-25T22:43:58.145Z"
+        "verifiedAt": "2026-12-31T12:17:25.816Z",
+        "source": "gemini"
       }
     }
   ]

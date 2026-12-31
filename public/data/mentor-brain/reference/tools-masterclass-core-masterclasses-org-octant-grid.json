@@ -102,7 +102,7 @@
       "domHash": "66df4cfc80762ada",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Horizontal octant grid with 8 parallel lines, highlighting the bold 0.50 Consequent Encroachment line and downward standard deviation projections. on \"ICT opening range gap: calculate and draw the octant grid\". Horizontal octant grid with 8 parallel lines, highlighting the bold 0.50 Consequent Encroachment line and downward standard deviation projections. Includes interactive step/playback controls.",
+        "summary": "The image shows a schematic diagram of the ICT opening range gap (ORG) and octant grid, illustrating how to calculate and draw the grid between the 1.0 HIGH at the 9:30 AM Open ($28,576.75) and the 0.0 LOW at the selected prior-session reference close ($28,324.75). It highlights intermediate levels like octants and quadrants, a bold 0.50 Consequent Encroachment line, and downward standard deviation projections.",
         "keyElements": [
           "1.0 HIGH (9:30 AM Open: $28,576.75)",
           "0.875 Upper Octant",
@@ -111,13 +111,18 @@
           "0.50 C.E. (~70% Hit by 10:00 AM)",
           "0.375 Octant",
           "0.25 Lower Quadrant",
-          "0.125 Lower Octant"
+          "0.125 Lower Octant",
+          "0.0 LOW (selected prior-session reference close: $28,324.75)",
+          "-0.5 Standard Deviation Target",
+          "-1.0 Final Expansion Objective"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to divide the opening range gap accurately into octants and quadrants",
+          "Misidentifying the 0.50 Consequent Encroachment line",
+          "Confusing the 9:30 AM Open level with the prior-session reference close"
         ],
-        "verifiedAt": "2026-12-25T22:15:50.941Z"
+        "verifiedAt": "2026-12-31T12:18:19.993Z",
+        "source": "gemini"
       }
     }
   ]

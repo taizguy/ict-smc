@@ -60,21 +60,22 @@
       "domHash": "61a688f971108bf5",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Chart showing the 9:30 open line, Judas raid down to 9:31, violent up-candle creating the highlighted 1st Presentation FVG, and retest entry. on \"ICT 1st presented FVG: first qualifying gap after the open\". Chart showing the 9:30 open line, Judas raid down to 9:31, violent up-candle creating the highlighted 1st Presentation FVG, and retest entry. Includes interactive step/playback controls.",
+        "summary": "The diagram illustrates the 1st Presentation Fvg Model starting from the 9:30 AM open line, going through a stop raid on SSL, a real displacement post-9:31 creating the 1st presented FVG, execution on the FVG retest, and final delivery into REQHs / PSH.",
         "keyElements": [
-          "9:30 AM OPEN LINE",
-          "Pre-Market Engineered SSL",
+          "9:30 AM Open Line",
           "1. Stop Raid on SSL",
           "2. Real Displacement (Post-9:31)",
-          "★ 1st PRESENTED FVG",
           "3. Execution on 1st FVG Retest",
-          "4. Delivery into REQHs / PSH ↑"
+          "4. Delivery into REQHs / PSH",
+          "1st Presented FVG highlighted box"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Entering before 9:31 AM or before a stop raid occurs",
+          "Failing to wait for real displacement breaking away from balance",
+          "Misidentifying the execution anchor without framework selection"
         ],
-        "verifiedAt": "2026-12-25T22:30:46.850Z"
+        "verifiedAt": "2026-12-31T12:19:39.139Z",
+        "source": "gemini"
       }
     }
   ]

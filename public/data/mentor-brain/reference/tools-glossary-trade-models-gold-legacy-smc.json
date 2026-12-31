@@ -60,7 +60,7 @@
       "domHash": "707acf4fa782871f",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a reference interval 2000–2004 has midpoint 2002. A wick to 2001 followed by a close at 2003 differs from a close at 1999 rejecting the support hypothesis. on \"Gold Legacy model\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a reference interval 2000–2004 has midpoint 2002. A wick to 2001 followed by a close at ",
+        "summary": "The diagram illustrates the Gold Legacy model schematic, showing session context, XAUUSD Session Low, liquidity sweep, PD Array Retest, and invalidation rules.",
         "keyElements": [
           "Session Context",
           "XAUUSD Session Low",
@@ -69,9 +69,11 @@
           "Close < Sweep invalidates"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to separate feed spreads and synthetic prices from live results",
+          "Confusing a wick rejection with a close below the sweep level"
         ],
-        "verifiedAt": "2026-12-26T00:36:57.274Z"
+        "verifiedAt": "2026-12-31T12:14:58.848Z",
+        "source": "gemini"
       }
     }
   ]

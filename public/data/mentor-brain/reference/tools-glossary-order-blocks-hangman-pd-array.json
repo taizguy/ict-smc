@@ -62,17 +62,19 @@
       "domHash": "edb547e553af317e",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: high 110, low 100, open 102 and close 103 give an upper wick of 7 on a 10-unit range (70%) followed by rejection. A later close above 110 invalidates the bearish rejection thesis. on \"Hangman PD array\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: high 110, low 100, open 102 and close 103 give an upper wick of 7",
+        "summary": "The schematic diagram illustrates the Hangman PD array, demonstrating a wick excursion above a reference level followed by a rejection close and subsequent bearish price action, with a numerical example illustrating a 70% upper wick.",
         "keyElements": [
           "Reference Level",
           "Wick Excursion",
-          "Close > Wick High invalidates",
-          "Rejection Close"
+          "Rejection Close",
+          "Close > Wick High invalidates"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating the setup as a mechanical doji rule instead of studying wick excursion and rejection close after bodies suggested continuation",
+          "Failing to recognize that a later close above 110 invalidates the bearish rejection thesis"
         ],
-        "verifiedAt": "2026-12-26T01:13:08.071Z"
+        "verifiedAt": "2026-12-31T12:12:52.010Z",
+        "source": "gemini"
       }
     }
   ]

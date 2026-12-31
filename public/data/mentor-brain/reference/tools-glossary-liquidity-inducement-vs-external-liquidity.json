@@ -60,7 +60,7 @@
       "domHash": "065d97c63f830631",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: range 90–110 contains an internal high at 103. Crossing 103 does not mean the external high at 110 must be reached. on \"Inducement & external liquidity\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: range 90–110 contains an internal high at 103. Crossing 103 does not mean the external high at 110 must be reached",
+        "summary": "The schematic diagram illustrates the concept of inducement versus external liquidity by showing candlestick movements between an ERL High and an ERL Low, highlighting an Internal IDM, an IDM Swept event, and a subsequent move toward ERL.",
         "keyElements": [
           "ERL High (External Liquidity)",
           "ERL Low / Invalidation",
@@ -69,9 +69,11 @@
           "Move toward ERL"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming that crossing the internal high means the external high at 110 must be reached",
+          "Failing to freeze internal inducement and external range boundaries beforehand"
         ],
-        "verifiedAt": "2026-12-26T00:38:35.190Z"
+        "verifiedAt": "2026-12-31T12:12:18.203Z",
+        "source": "gemini"
       }
     }
   ]

@@ -61,7 +61,7 @@
       "domHash": "1eb7249152506024",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a low at 95 is breached to 94. A return close at 96 is a reclaim; several closes at 93 describe a different outcome. on \"Sell-side liquidity\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a low at 95 is breached to 94. A return close at 96 is a reclaim; several closes at 93 describe a different outcome.",
+        "summary": "The schematic diagram illustrates sell-side liquidity (SSL) with a price sweep below a previous low, followed by a bullish market structure shift (MSS), a bullish fair value gap (FVG), and subsequent delivery toward buy-side liquidity (BSL).",
         "keyElements": [
           "Previous Low / Equal Lows (SSL)",
           "Sweep",
@@ -70,9 +70,11 @@
           "Delivery toward BSL"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing a wick sweep and reclaim with sustained body closes below the low",
+          "Treating the numerical example as anything other than a separate invented case"
         ],
-        "verifiedAt": "2026-12-26T00:13:55.670Z"
+        "verifiedAt": "2026-12-31T12:12:33.910Z",
+        "source": "gemini"
       }
     }
   ]

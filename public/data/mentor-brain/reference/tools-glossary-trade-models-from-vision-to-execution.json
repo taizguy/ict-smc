@@ -57,20 +57,20 @@
       "domHash": "0e525c7f2e57a68f",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: the higher-timeframe thesis targets external high 110 from 100 via an ERL→IRL retracement, requiring a 5M sweep and FVG return at 102. A direct rally to 110 without that pullback is a missed condition, not a filled trade. on \"Vision to execution\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: the higher-timeframe",
+        "summary": "The diagram illustrates the transition from vision to execution by separating higher-timeframe context from the lower-timeframe entry trigger, emphasizing that narrative alone is not an entry.",
         "keyElements": [
-          "1. HTF Context (ERL <-> IRL)",
-          "HTF ERL Target",
-          "HTF IRL (FVG)",
-          "Narrative is not an entry",
-          "2. LTF Entry Trigger",
-          "LTF Sweep",
-          "LTF MSS + FVG"
+          "1. HTF Context (ERL to IRL) showing HTF ERL Target and HTF IRL (FVG) with the note 'Narrative is not an entry'",
+          "2. LTF Entry Trigger showing LTF Sweep and LTF MSS + FVG",
+          "Key methodological rule to keep higher-timeframe ERL/IRL narrative separate from the lower-timeframe entry trigger and skip the setup if the LTF trigger never appears",
+          "Numerical example illustrating a higher-timeframe thesis targeting external high 110 from 100 via an ERL to IRL retracement, requiring a 5M sweep and FVG return at 102"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating the higher-timeframe narrative as an automatic entry",
+          "Taking a filled trade on a direct rally to 110 without the required pullback and condition",
+          "Failing to wait for the lower-timeframe trigger to appear"
         ],
-        "verifiedAt": "2026-12-26T00:51:45.051Z"
+        "verifiedAt": "2026-12-31T12:14:44.845Z",
+        "source": "gemini"
       }
     }
   ]

@@ -63,17 +63,19 @@
       "domHash": "39ea6da73f882206",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Candles at a peak with long wicks; a red highlighted corridor extending from the top body line to the highest wick wick tip. on \"ICT rejection block: wick extremes and body-close references\". Candles at a peak with long wicks; a red highlighted corridor extending from the top body line to the highest wick wick tip. Includes interactive step/playback controls.",
+        "summary": "The diagram illustrates an ICT rejection block defined from the highest candle body close to the wick extreme, acting as an algorithmic price delimiter and deferred entry zone.",
         "keyElements": [
-          "REJECTION BLOCK (Wick Extr. to Highest Body Close)",
+          "Candles at a peak with long wicks",
+          "A red highlighted corridor extending from the top body line to the highest wick tip labeled Rejection Block",
           "Highest Body Close Line",
-          "Algorithmic Delimiter Rejection ↓"
+          "Algorithmic Delimiter Rejection indicator"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Confusing the rejection block with standard order blocks by ignoring the wick extreme to body close definition",
+          "Misidentifying the entry zone boundary relative to the highest body close line"
         ],
-        "verifiedAt": "2026-12-25T22:24:08.640Z"
+        "verifiedAt": "2026-12-31T12:22:22.139Z",
+        "source": "gemini"
       }
     }
   ]

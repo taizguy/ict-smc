@@ -61,20 +61,19 @@
       "domHash": "bc2bcf3e6a6708c2",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: opposing gaps 100–104 and 102–106 create a BPR at 102–104 with a 50% equilibrium at 103. A brief reaction followed by separation and a second revisit to 103 differs from a close across 104 invalidating the range. on \"RDRB\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: opposing gaps 100–104 and 102–106 create a B",
+        "summary": "The schematic diagram illustrates a Redelivered Balanced Price Range (RDRB) showing opposing gaps creating a BPR with a 50 percent equilibrium, followed by a first visit, separation, a second visit, and an invalidation rule via a close beyond the BPR.",
         "keyElements": [
-          "FVG 1 (Bearish)",
-          "50% BPR",
-          "BPR Overlap",
-          "1st Visit",
-          "Separation",
+          "FVG 1 (Bearish) and BPR Overlap",
+          "50 percent BPR equilibrium level",
+          "1st Visit and Separation",
           "2nd Visit (RDRB)",
-          "Close beyond BPR invalidates"
+          "Close beyond BPR invalidates rule"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing a brief reaction and separation followed by a second revisit with a close across the range which invalidates it"
         ],
-        "verifiedAt": "2026-12-26T01:06:35.032Z"
+        "verifiedAt": "2026-12-31T12:11:44.882Z",
+        "source": "gemini"
       }
     }
   ]

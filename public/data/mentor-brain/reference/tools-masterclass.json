@@ -71,18 +71,20 @@
       "domHash": "3c870dca9c93eb4f",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "The ICT Unicorn Model (Breaker and FVG Confluence)Illustrative concept animation on \"ICT Masterclass: Visual Lessons on Smart Money Concepts\". The ICT Unicorn Model (Breaker and FVG Confluence) Illustrative concept animation Includes interactive step/playback controls.",
+        "summary": "The image illustrates the ICT Unicorn Model, focusing on the confluence between a Breaker reference and an FVG (Fair Value Gap), highlighting the shared overlapping area.",
         "keyElements": [
-          "Breaker reference",
-          "FVG",
-          "Inspect the shared area",
-          "The ICT Unicorn Model (Breaker and FVG Confluence)"
+          "Core frameworks Unit 07 label",
+          "Breaker reference box",
+          "FVG box",
+          "Inspect the shared area text",
+          "Zoomed inset circle showing detailed alignment"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Ignoring the shared confluence area between the Breaker and FVG",
+          "Misidentifying the Breaker reference level"
         ],
-        "verifiedAt": "2026-12-25T21:54:10.467Z"
+        "verifiedAt": "2026-12-31T12:16:36.013Z",
+        "source": "gemini"
       }
     }
   ]

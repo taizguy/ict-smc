@@ -103,17 +103,19 @@
       "domHash": "e2473078580c0969",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Two price phases sit on a stepped diagram, with a midpoint guide before the second expansion. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT MMXM: second-stage distribution and reaccumulation\". Two price phases sit on a stepped diagram, with a midpoint guide before the second expansion. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "summary": "The diagram illustrates ICT MMXM second-stage distribution and reaccumulation, displaying two distinct price phases on a stepped diagram with a midpoint guide before the second expansion.",
         "keyElements": [
           "Stage one",
           "Stage two",
-          "Midpoint review"
+          "Midpoint review",
+          "Stepped diagram with two price phases",
+          "Illustrative reference geometry line"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Treating the illustrative reference geometry as a historical chart or trade signal"
         ],
-        "verifiedAt": "2026-12-25T22:17:29.346Z"
+        "verifiedAt": "2026-12-31T12:18:01.200Z",
+        "source": "gemini"
       }
     }
   ]

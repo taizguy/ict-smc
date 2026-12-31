@@ -60,19 +60,20 @@
       "domHash": "2d3534961ea70ec9",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a completed 09:30–10:00 range of 18000–18020 is breached to 18025 after 10:00. A close back inside 18020 differs from sustained acceptance above 18020. on \"ICT opening range (09:30-10:00)\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a completed 09:30–10:00 range of 18000–18020 is breached to 18025 after 10:00.",
+        "summary": "The diagram illustrates the ICT opening range model from 09:30 to 10:00, showing a developing opening range, a 10:00 range complete line, a Sweep and Return scenario, and OR Acceptance.",
         "keyElements": [
-          "09:30–10:00 Developing OR",
-          "10:00 OR High",
-          "10:00 OR Low",
-          "10:00 Range Complete",
-          "Sweep & Return",
-          "OR Acceptance"
+          "09:30-10:00 Developing OR",
+          "10:00 Range Complete vertical dashed line",
+          "Sweep & Return price action",
+          "OR Acceptance above the 10:00 OR High",
+          "10:00 OR High and 10:00 OR Low levels"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing a close back inside the range with sustained acceptance above the range",
+          "Treating the schematic diagram as an exact numerical prediction rather than a conceptual model"
         ],
-        "verifiedAt": "2026-12-26T00:40:13.030Z"
+        "verifiedAt": "2026-12-31T12:15:50.773Z",
+        "source": "gemini"
       }
     }
   ]

@@ -57,20 +57,20 @@
       "domHash": "f619645037313808",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: candle 1 body ends at 100, candle 2 body sits at 101–102, and candle 3 body begins at 103, while outer wicks overlap between 100 and 103. A dual body gap coexists with overlapping wicks. on \"Suspension block\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: candle 1 body ends at 100, candle 2 body sits at 101–102, ",
+        "summary": "The schematic diagram illustrates a suspension block where an isolated candle body (C2 Suspension) sits between two body-to-body Volume Imbalances while outer wicks overlap.",
         "keyElements": [
-          "Candle 1",
-          "C2 (Suspension)",
-          "Candle 3",
-          "Lower Body VI (C1-C2)",
-          "Upper Body VI (C2-C3)",
-          "Wicks overlap (No FVG)",
-          "Isolated C2 Body"
+          "Candle 1 with its body ending at 100",
+          "C2 (Suspension) with its body sitting at 101-102",
+          "Candle 3 with its body beginning at 103",
+          "Lower Body VI (C1-C2) and Upper Body VI (C2-C3)",
+          "Wicks overlap indicating no FVG"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing body-to-body volume imbalances with fair value gaps when outer wicks overlap",
+          "Neglecting the dual body gap that coexists with overlapping wicks"
         ],
-        "verifiedAt": "2026-12-26T01:04:54.973Z"
+        "verifiedAt": "2026-12-31T12:13:15.395Z",
+        "source": "gemini"
       }
     }
   ]

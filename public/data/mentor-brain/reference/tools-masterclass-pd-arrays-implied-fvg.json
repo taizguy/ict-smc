@@ -59,21 +59,20 @@
       "domHash": "2785106d08a331b8",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Three candles where Candle 1 and Candle 3 wicks overlap, with red circles at their 50% wick midpoints framing a blue Implied FVG box. on \"ICT implied fair value gap: wick overlap and midpoints\". Three candles where Candle 1 and Candle 3 wicks overlap, with red circles at their 50% wick midpoints framing a blue Implied FVG box. Includes interactive step/playback controls.",
+        "summary": "The masterclass diagrams demonstrate the concept of an ICT Implied Fair Value Gap, which forms when consecutive candles display overlapping long wicks without a traditional body void, utilizing the consequent encroachment of both wicks to define the implied gap space.",
         "keyElements": [
-          "Candle 1",
-          "C.E. Lower Wick",
-          "Candle 2",
-          "Candle 3",
-          "C.E. Upper Wick",
-          "IMPLIED FAIR VALUE GAP (Wick CE Space)",
-          "Expansion from Implied FVG ↑"
+          "Three consecutive candles with overlapping long wicks labeled Candle 1, Candle 2, and Candle 3",
+          "Red circle denoting the consequent encroachment lower wick midpoint",
+          "Blue circle denoting the consequent encroachment upper wick",
+          "A blue Implied Fair Value Gap box representing the wick-consequent encroachment space",
+          "An indicator showing price expansion from the Implied FVG"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Confusing an implied FVG with a traditional body void FVG",
+          "Failing to use the consequent encroachment of both wicks to correctly define the implied gap boundaries"
         ],
-        "verifiedAt": "2026-12-25T22:22:28.435Z"
+        "verifiedAt": "2026-12-31T12:21:31.613Z",
+        "source": "gemini"
       }
     }
   ]

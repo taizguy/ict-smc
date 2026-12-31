@@ -57,17 +57,18 @@
       "domHash": "6be1a6f163913d7f",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "A balanced reference band is visited twice, with the later visit marked separately. Illustrative reference geometry, not a historical chart or trade signal. on \"RDRB: studying a later balanced price range revisit\". A balanced reference band is visited twice, with the later visit marked separately. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "summary": "The diagram illustrates a balanced reference band being visited twice, with an earlier visit and a later revisit shown separately.",
         "keyElements": [
-          "Selected balanced reference",
-          "Earlier visit",
-          "Later revisit"
+          "Selected balanced reference band",
+          "Earlier visit with a circular marker",
+          "Later revisit with a circular marker",
+          "An arrow connecting the earlier visit to the later revisit"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Interpreting the illustrative reference geometry as a historical chart or trade signal"
         ],
-        "verifiedAt": "2026-12-25T22:42:20.282Z"
+        "verifiedAt": "2026-12-31T12:22:00.207Z",
+        "source": "gemini"
       }
     }
   ]

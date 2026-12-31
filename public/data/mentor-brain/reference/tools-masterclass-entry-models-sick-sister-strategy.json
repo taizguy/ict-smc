@@ -69,18 +69,20 @@
       "domHash": "6fecd72939a41ccd",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Three vertically aligned Dow, ES and Nasdaq sketches show different relative swing strength. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT Sick Sister: relative performance across related markets\". Three vertically aligned Dow, ES and Nasdaq sketches show different relative swing strength. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "summary": "The image illustrates the ICT Sick Sister strategy, showing three vertically aligned sketches for Dow, ES, and Nasdaq with aligned time but different relative swing strengths, serving as illustrative reference geometry rather than historical charts or trade signals.",
         "keyElements": [
-          "Dow",
-          "ES",
-          "Nasdaq",
-          "Aligned time, different relative strength"
+          "Three vertically aligned sketches labeled Dow, ES, and Nasdaq",
+          "Dotted horizontal reference lines for each market",
+          "End points marked with circles on each line graph",
+          "Caption text stating 'Aligned time, different relative strength'"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Treating the illustrative reference geometry as a historical chart",
+          "Using the diagram as a direct trade signal",
+          "Ignoring the relative performance differences across the related markets"
         ],
-        "verifiedAt": "2026-12-25T22:45:36.599Z"
+        "verifiedAt": "2026-12-31T12:19:58.751Z",
+        "source": "gemini"
       }
     }
   ]

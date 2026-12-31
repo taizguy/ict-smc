@@ -57,18 +57,21 @@
       "domHash": "eea36ca5a24184ff",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: an 08:00–09:30 range spans 100–106. After 09:30, Fang 1 closes above 106 to 108 and Fang 2 displaces back inside below 106, overlapping into a 104–106 BPR; a later close back above 108 invalidates the bearish thesis. on \"Venom model\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: an 08:00–09:30 range spans 100–10",
+        "summary": "The schematic diagram for the Venom model illustrates the 08:00-09:30 NY Range followed by post-09:30 price action featuring Fang 1, Fang 2 displacement, and a BPR / Deferred Entry zone, accompanied by a rule on invalidation when price closes above the Fang 1 high.",
         "keyElements": [
-          "08:00–09:30 NY Range",
+          "08:00-09:30 NY Range",
           "Fang 1 (Post-09:30)",
-          "Close > Fang 1 High invalidates",
           "Fang 2 Displacement",
-          "BPR / Deferred Entry"
+          "BPR / Deferred Entry",
+          "Close > Fang 1 High invalidates"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to freeze the 08:00-09:30 NY range before 09:30",
+          "Confusing Fang 1 sweep and Fang 2 opposing displacement",
+          "Ignoring the invalidation condition when a close occurs back above Fang 1 high"
         ],
-        "verifiedAt": "2026-12-26T01:01:36.321Z"
+        "verifiedAt": "2026-12-31T12:15:19.429Z",
+        "source": "gemini"
       }
     }
   ]

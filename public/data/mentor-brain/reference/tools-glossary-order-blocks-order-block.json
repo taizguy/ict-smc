@@ -136,20 +136,21 @@
       "domHash": "99c0362ebaea0fe9",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a selected down-close run has body range 99–101, full wick range 98–101, and 50% Mean Threshold at 100 (or 99.5 on full range). A mitigation retest holding 100 differs from a close below 98 invalidating the zone. on \"Order block\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a selected down-close run has body ra",
+        "summary": "A schematic diagram illustrating a bullish order block setup with a down-close run, 50% Mean Threshold, BOS confirmed via expansion, and a subsequent mitigation test that holds the zone.",
         "keyElements": [
           "Prior Swing",
           "Bullish OB (Full Range)",
-          "50% Mean Threshold",
-          "Invalidation (Close < OB Low)",
           "BOS Confirmed",
+          "50% Mean Threshold",
           "Mitigation Test",
-          "Expansion"
+          "Invalidation (Close < OB Low)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing a mitigation retest holding the 50% level with a close below 98 that invalidates the zone",
+          "Marking the opposing candle run before displacement breaks a real prior swing"
         ],
-        "verifiedAt": "2026-12-26T00:22:09.266Z"
+        "verifiedAt": "2026-12-31T12:12:59.561Z",
+        "source": "gemini"
       }
     }
   ]

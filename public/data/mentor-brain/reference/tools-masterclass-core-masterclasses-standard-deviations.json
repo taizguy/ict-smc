@@ -61,7 +61,7 @@
       "domHash": "eda56cf7ec6a5563",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Horizontal projection lines extending downward from anchor 0.0 down to -4.0 SD with price hitting each milestone. on \"ICT standard deviation projections: settings and anchors\". Horizontal projection lines extending downward from anchor 0.0 down to -4.0 SD with price hitting each milestone. Includes interactive step/playback controls.",
+        "summary": "A schematic diagram illustrating ICT Standard Deviations for Algorithmic Projections, showing settings and anchors from 0.0 down to -4.0 SD.",
         "keyElements": [
           "0.0 (Manipulation Anchor High)",
           "-1.0 Dealing Range Anchor Low",
@@ -71,10 +71,11 @@
           "-4.0 SD (Macro Terminus Target)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Incorrectly anchoring the standard deviations outside the manipulation range (0.0 to -1.0).",
+          "Misidentifying extension levels such as the -2.0 PDL/PDH target or the -4.0 macro terminus."
         ],
-        "verifiedAt": "2026-12-25T22:27:26.883Z"
+        "verifiedAt": "2026-12-31T12:18:46.330Z",
+        "source": "gemini"
       }
     }
   ]

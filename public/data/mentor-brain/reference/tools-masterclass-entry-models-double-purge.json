@@ -61,16 +61,20 @@
       "domHash": "ba7e3e93aaebe037",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "A price path crosses both the upper and lower edges of a range before its later response. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT double purge: two-sided liquidity sweep sequence\". A price path crosses both the upper and lower edges of a range before its later response. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "summary": "The image illustrates an ICT double purge, representing a two-sided liquidity sweep sequence where a price path crosses both the upper and lower edges of a range before its later response.",
         "keyElements": [
-          "Both edges crossed",
-          "Then inspect response"
+          "A price path crossing the upper edge marked with the number 1",
+          "A price path crossing the lower edge marked with the number 2",
+          "A shaded range area bounded by upper and lower dashed lines",
+          "Labels reading Both edges crossed and Then inspect response",
+          "A button at the bottom left to Pause animation"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Treating the illustrative reference geometry as a historical chart",
+          "Using the diagram as a direct trade signal"
         ],
-        "verifiedAt": "2026-12-25T22:47:15.173Z"
+        "verifiedAt": "2026-12-31T12:19:28.742Z",
+        "source": "gemini"
       }
     }
   ]

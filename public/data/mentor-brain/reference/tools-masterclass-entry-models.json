@@ -105,18 +105,21 @@
       "domHash": "99ab4c238aeafc20",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "The 1st Presentation FVG ModelIllustrative concept animation on \"ICT Entry Models: Conditions Before Execution\". The 1st Presentation FVG Model Illustrative concept animation Includes interactive step/playback controls.",
+        "summary": "The image illustrates the 1st Presentation FVG Model showing entry conditions before execution, specifically highlighting the first qualifying gap, the time gate, and a later gap.",
         "keyElements": [
-          "After the time gate",
           "First qualifying gap",
+          "After the time gate",
           "Later gap",
-          "The 1st Presentation FVG Model"
+          "The 1st Presentation FVG Model diagram",
+          "Unit 17 Entry models"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Ignoring the time gate condition",
+          "Trading the later gap instead of the first qualifying gap",
+          "Entering positions without identifying the correct FVG model presentation"
         ],
-        "verifiedAt": "2026-12-25T21:59:15.685Z"
+        "verifiedAt": "2026-12-31T12:19:20.095Z",
+        "source": "gemini"
       }
     }
   ]

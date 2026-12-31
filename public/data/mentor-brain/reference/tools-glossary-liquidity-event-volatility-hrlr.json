@@ -58,17 +58,20 @@
       "domHash": "a2414f84aac1d6ec",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: target 110 lies beyond ranges at 103–105 and 107–108 before a scheduled announcement. A sudden jump across them does not prove that the obstacles were never relevant. on \"Event calendars & resistance\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: target 110 lies beyond ranges at 103–105 and 107–108 before a sche",
+        "summary": "The schematic diagram illustrates event calendars and resistance around a scheduled release such as CPI, NFP, or FOMC. It highlights the Pre-Event HRLR phase followed by a Release zone designated as a Spread and Slippage Zone, leading into the Post-Release phase.",
         "keyElements": [
-          "Pre-Event HRLR",
-          "Release (CPI / NFP / FOMC)",
-          "Spread & Slippage Zone",
-          "Post-Release"
+          "Pre-Event HRLR showing multiple candlesticks bounded by resistance levels",
+          "A vertical dashed red line marking the Release event (CPI / NFP / FOMC)",
+          "A shaded Spread and Slippage Zone containing large volatile candlesticks",
+          "Post-Release candlesticks showing subsequent price action",
+          "A key methodological rule advising to verify official release calendars rather than weekday labels"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming a sudden price jump across obstacles like resistance ranges proves the obstacles were never relevant",
+          "Expecting candle diagrams to bound spreads and slippage caused by news spikes"
         ],
-        "verifiedAt": "2026-12-26T00:59:57.489Z"
+        "verifiedAt": "2026-12-31T12:12:03.855Z",
+        "source": "gemini"
       }
     }
   ]

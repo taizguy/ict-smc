@@ -57,18 +57,18 @@
       "domHash": "4a7d8d51420bef21",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "A nested pair of gap references is enlarged beside a close-below and first-return sequence. Illustrative reference geometry, not a historical chart or trade signal. on \"ICT Reaper FVG: nested gaps in a breaker context\". A nested pair of gap references is enlarged beside a close-below and first-return sequence. Illustrative reference geometry, not a historical chart or trade signal. Includes interactive step/playback controls.",
+        "summary": "The diagram illustrates an ICT Reaper FVG featuring nested gaps in a breaker context, showing a nested pair of gap references beside a three-step sequence of context, close below, and first return.",
         "keyElements": [
-          "Nested references",
-          "Context",
-          "Close below",
-          "First return"
+          "Nested references box containing nested gap shapes",
+          "Numbered sequence items: 1 Context, 2 Close below, 3 First return",
+          "Illustrative reference geometry indicator stating it is not a historical chart or trade signal"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Treating the illustrative reference geometry as an actual historical chart or direct trade signal",
+          "Misinterpreting the nested gap references as standard standalone fair value gaps without the breaker context"
         ],
-        "verifiedAt": "2026-12-25T22:39:03.845Z"
+        "verifiedAt": "2026-12-31T12:22:10.596Z",
+        "source": "gemini"
       }
     }
   ]

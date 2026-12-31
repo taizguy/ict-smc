@@ -61,18 +61,21 @@
       "domHash": "1b7e6ef0890b286a",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Step 4-Stage IRL ↔ ERL Liquidity Loop on \"Internal vs. External Range Liquidity (IRL vs ERL)\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "summary": "The image shows Stage 2 of the 4-Stage IRL to ERL Liquidity Loop from an interactive microstructure lab, focusing on an internal pullback into discount or premium where price retraces into an internal FVG or sweeps minor IRL without breaking external structure.",
         "keyElements": [
-          "ERL · BUYSIDE (BSL)",
-          "HTF DISCOUNT / SSL",
-          "ERL",
-          "IRL",
-          "EXEC"
+          "Stage 2 / 4 indicator",
+          "IRL to ERL dealing range graphic with highlighted ERL, IRL, EXEC, and HTF Discount / SSL levels",
+          "Live Structural State showing Internal Range (IRL) and Internal Pullback Into Discount / Premium",
+          "Phase Mechanism showing Internal FVG / IDM",
+          "Liquidity Flow showing Execution Fuel",
+          "Operator Action showing LTF Entry Window",
+          "Key Invalidation Rule regarding internal swings breaking during a pullback"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming internal swing breaks during a pullback reverse the higher-timeframe dealing range"
         ],
-        "verifiedAt": "2026-12-25T23:16:39.133Z"
+        "verifiedAt": "2026-12-31T11:19:53.218Z",
+        "source": "gemini"
       }
     }
   ]

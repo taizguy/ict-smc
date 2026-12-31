@@ -76,21 +76,18 @@
       "domHash": "7ede51c901944f1a",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a best bid of 100 and ask of 101 give a spread of 1. Buying can consume the offer, but a replacement offer may prevent a price increase. on \"Order book & liquidity\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a best bid of 100 and ask of 101 give a spread of 1. Buying can consume the offer, but a replacement o",
+        "summary": "The diagram illustrates order book and liquidity mechanics, comparing a Depth of Market (DOM) ladder showing resting limit orders with a Market Order Sweep candle chart where thin liquidity causes slippage.",
         "keyElements": [
-          "Depth of Market (DOM) Ladder",
-          "Ask +2",
-          "Ask +1",
-          "Best Ask",
-          "Bid-Ask Spread",
-          "Best Bid",
-          "Bid -1",
-          "Bid -2"
+          "Depth of Market (DOM) Ladder displaying Ask levels, Best Ask, Bid-Ask Spread, Best Bid, and Bid levels as resting passive limit orders",
+          "Market Order Sweep chart showing candles that clear the ask queue",
+          "Key Methodological Rule stating that price moves when aggressive market orders consume resting limit queues across the spread"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming a candle chart alone reveals hidden book depth",
+          "Ignoring how a replacement offer may prevent a price increase after buying consumes the initial offer"
         ],
-        "verifiedAt": "2026-12-26T00:10:39.299Z"
+        "verifiedAt": "2026-12-31T11:22:20.278Z",
+        "source": "gemini"
       }
     }
   ]

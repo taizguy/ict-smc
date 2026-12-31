@@ -61,21 +61,20 @@
       "domHash": "d4855c686e408fff",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Test Structural Preconditions Live on \"ICT Unicorn Model vs. ICT 2022 Model\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "summary": "An interactive microstructure lab interface showing the Unicorn Model with a Breaker plus Overlapping FVG Confluence setup, along with precondition switchboards and a live structural state panel.",
         "keyElements": [
-          "PRIOR HIGH (SWEPT)",
-          "BREAKER ZONE",
-          "FVG OVERLAP",
-          "H1",
-          "OB",
-          "SWEEP",
-          "BREAK",
-          "RETEST"
+          "Prior High (Swept)",
+          "Breaker Zone",
+          "FVG Overlap",
+          "Precondition Switchboard with buttons like Prior Liquidity Sweep: ON, Body Close Through: ON, FVG Overlap: ON, and Wick > 50%: OFF",
+          "Live Structural State displaying Unicorn Model and Breaker + Overlapping FVG Confluence",
+          "Key Invalidation Rule panel"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to align both the Breaker Block and overlapping FVG inside the same displacement leg"
         ],
-        "verifiedAt": "2026-12-25T23:34:35.096Z"
+        "verifiedAt": "2026-12-31T11:21:41.165Z",
+        "source": "gemini"
       }
     }
   ]

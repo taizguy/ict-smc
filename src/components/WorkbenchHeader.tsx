@@ -3,7 +3,7 @@ import {ChevronDown} from 'lucide-react';
 import {useTranslation} from '../i18n/TranslationProvider';
 import {workbenchNavigation} from '../data/workbenchNavigation';
 import {RoleLine,LoopStrip} from './practice/PracticeLoop';
-export function WorkbenchHeader({activeTool,heading,hideHeading=false,extraControls,rightControls}:{activeTool:string;heading:string;hideHeading?:boolean;extraControls?:ReactNode;rightControls?:ReactNode}){
+export function WorkbenchHeader({activeTool,heading,hideHeading=false,extraControls,rightControls,breadcrumb}:{activeTool:string;heading:string;hideHeading?:boolean;extraControls?:ReactNode;rightControls?:ReactNode;breadcrumb?:ReactNode}){
  const {t,href,locale}=useTranslation(),switcher=useRef<HTMLDetailsElement>(null);
  useEffect(()=>{
   const dismiss=(event:PointerEvent)=>{if(switcher.current?.open&&!switcher.current.contains(event.target as Node))switcher.current.open=false;};
@@ -13,8 +13,8 @@ export function WorkbenchHeader({activeTool,heading,hideHeading=false,extraContr
  },[]);
  return <header className="workbench-header rounded-2xl border border-ink/10 bg-surface p-4 sm:p-5 space-y-3">
   <div className="wb-header-top flex flex-wrap items-center justify-between gap-3 text-sm">
-   <div className="flex items-center gap-4">
-    <a href={href('/tools/')} className={hideHeading ? 'cmp-all-tools' : 'wb-back-link underline text-teal'}><span className="wb-back-arrow" aria-hidden="true">{locale==='ur'?'→':'←'}</span> {t('All tools')}</a>
+   <div className="flex items-center gap-4 min-w-0">
+    {breadcrumb ?? <a href={href('/tools/')} className={hideHeading ? 'cmp-all-tools' : 'wb-back-link underline text-teal'}><span className="wb-back-arrow" aria-hidden="true">{locale==='ur'?'→':'←'}</span> {t('All tools')}</a>}
     {extraControls}
    </div>
    <div className="flex flex-wrap items-center gap-3">

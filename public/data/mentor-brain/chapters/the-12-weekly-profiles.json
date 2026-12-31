@@ -83,22 +83,19 @@
       "domHash": "ce2feb6f02963fc1",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Weekly extremes shift from Tuesday to Wednesday or Thursday depending on early-week compression and catalyst timing; Seek & Destroy clears stops on both sides. on \"Weekly Profiles: Scenarios and Limits\". Weekly extremes shift from Tuesday to Wednesday or Thursday depending on early-week compression and catalyst timing; Seek & Destroy clears stops on both sides.",
+        "summary": "The image and page text illustrate how weekly extremes shift from Tuesday to Wednesday or Thursday depending on early-week compression and catalyst timing, featuring four archetypes: Classic Tue, Wed Reversal, Thu Reversal, and Seek & Destroy.",
         "keyElements": [
-          "Classic Tue",
-          "Tue sweep -> Wed/Thu run",
-          "Wed Reversal",
-          "Wed sweep flips Mon–Tue",
-          "Thu Reversal",
-          "3-day range -> Thu trap",
-          "Seek & Destroy",
-          "Both sides swept -> sit out"
+          "Classic Tue with a Tue sweep leading to a Wed/Thu run",
+          "Wed Reversal with a Wed sweep flipping Mon-Tue",
+          "Thu Reversal showing a 3-day range leading to a Thu trap",
+          "Seek & Destroy showing both sides swept where traders sit out"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Ignoring early-week compression and catalyst timing",
+          "Failing to recognize when stops are cleared on both sides during a Seek & Destroy profile"
         ],
-        "verifiedAt": "2026-12-30T13:08:23.993Z",
-        "source": "deterministic"
+        "verifiedAt": "2026-12-31T11:11:54.179Z",
+        "source": "gemini"
       }
     },
     {
@@ -185,21 +182,17 @@
       "domHash": "72664954efe93dd2",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Neither an all-time high nor the arrival of Friday forces a retracement; define the completed expansion and retracement anchor before logging. on \"Weekly Profiles: Scenarios and Limits\". Neither an all-time high nor the arrival of Friday forces a retracement; define the completed expansion and retracement anchor before logging.",
+        "summary": "The diagram illustrates ATH Price Discovery and Friday Retracement Limits, showing that neither an all-time high nor the arrival of Friday forces a retracement.",
         "keyElements": [
-          "All-Time High (ATH) Discovery",
-          "Old ATH (No Left-Side Ceiling Above)",
-          "Absence of prior high != reversal signal",
-          "Conditional Friday Retracement",
-          "Conditional pullback",
-          "Or strong close",
-          "Keep both extensions and pullbacks in log"
+          "All-Time High (ATH) Discovery box indicating that the absence of a prior high does not equal a reversal signal and there is no left-side ceiling above the old ATH.",
+          "Conditional Friday Retracement box showing a conditional pullback alongside a potential strong close, advising to keep both extensions and pullbacks in the log."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming an all-time high forces a retracement.",
+          "Assuming the arrival of Friday forces a retracement."
         ],
-        "verifiedAt": "2026-12-30T13:10:40.251Z",
-        "source": "deterministic"
+        "verifiedAt": "2026-12-31T11:11:59.731Z",
+        "source": "gemini"
       }
     },
     {
@@ -210,14 +203,22 @@
       "domHash": "46a750f9d9e30270",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-wp12-figure-sequence on \"Weekly Profiles: Scenarios and Limits\".",
+        "summary": "The image shows a 4-step alignment process for connecting weekly context to an intraday plan, titled Weekly Profiles: Scenarios and Limits. Step 1, Weekly Map First, is highlighted and instructs the trader to record the prior week range, NWOG, current quadrant, and scheduled macro events before the Monday London opens.",
         "keyElements": [
-          "SVG element (figure[data-wp12-figure=\"sequence\"])"
+          "Connecting Weekly Context to an Intraday Plan",
+          "4-Step Alignment",
+          "1. Weekly Map First",
+          "2. Keep Both Branches Alive",
+          "3. Separate Daily Draw",
+          "4. Independent Scorekeeping",
+          "Record prior week range, NWOG, current quadrant, and scheduled macro events before Monday London opens."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to record the prior week range and scheduled macro events before Monday London opens",
+          "Not mapping the weekly context first before proceeding to intraday plans"
         ],
-        "verifiedAt": "2026-12-25T10:12:58.520Z"
+        "verifiedAt": "2026-12-31T11:12:02.105Z",
+        "source": "gemini"
       }
     },
     {
@@ -228,14 +229,22 @@
       "domHash": "eb509a939ece6247",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-wp12-figure-checklist on \"Weekly Profiles: Scenarios and Limits\".",
+        "summary": "An educational interface titled Three Weekly-Profile Traps & Six Verification Gates, outlining three major traps to avoid and a six-step checklist for verifying weekly trading profiles.",
         "keyElements": [
-          "SVG element (figure[data-wp12-figure=\"checklist\"])"
+          "Prior week high/low, current quadrant, and NWOG logged before Monday session.",
+          "Economic calendar (CPI, FOMC, NFP) and holiday hours flagged upfront.",
+          "Both reversal acceptance and continuation breakout levels written before Tuesday sweep.",
+          "Seek & Destroy two-sided whipsaw rule defined (stand aside if stops sweep both sides).",
+          "Friday TGIF retracement evaluated only after a completed directional leg.",
+          "Intraday entries carry their own timeframe-matched stop, target, and execution cost."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Deterministic 12-Script Myth: Treating the 12 profile names as fixed weekday timetables instead of conditional branches.",
+          "ATH Ceiling Fallacy: Shorting blindly at all-time highs simply because no higher historical level sits on the chart.",
+          "Weekly Stop Rescue: Widening or holding a busted intraday trade by citing a distant weekly objective."
         ],
-        "verifiedAt": "2026-12-25T10:14:34.116Z"
+        "verifiedAt": "2026-12-31T11:12:08.642Z",
+        "source": "gemini"
       }
     }
   ]

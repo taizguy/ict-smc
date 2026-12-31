@@ -61,20 +61,22 @@
       "domHash": "0b22096beab27414",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Compare Cross-Asset SMT vs. Lagging 14-RSI on \"SMT Divergence vs. Regular Indicator Divergence\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "summary": "The interactive microstructure lab compares cross-asset SMT divergence versus a lagging 14-RSI indicator using synchronized NQ=F and ES=F charts, showing that SMT identifies structural shifts 3 to 4 bars earlier than RSI.",
         "keyElements": [
-          "NQ=F (SWEEPS BSL)",
-          "H1",
-          "HH",
-          "ES=F (DRAG SWING 2)",
-          "LH (SMT)",
-          "14-RSI (LAGS 3–4 BARS)",
-          "RSI CONFIRMS LATE"
+          "Interactive Lab, Side-by-Side, 14-RSI Sub-Pane, and Bullish Context control buttons",
+          "Synchronized NQ=F and ES=F candlestick visualizers with a 14-RSI sub-pane",
+          "Live Structural State showing SMT Divergence Active where NQ swept BSL and ES failed to confirm with a lower high",
+          "Benchmark stats comparing NQ Swept High against ES Failed (LH)",
+          "Timing comparison showing SMT signals occur 3-4 bars earlier than RSI",
+          "Adjust ES=F Swing 2 Height slider control",
+          "Key Invalidation Rule stating to enter only when SMT Divergence at a key liquidity pool pairs with an LTF MSS/CISD"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Entering trades without pairing SMT Divergence at a key liquidity pool with an LTF MSS/CISD",
+          "Relying solely on lagging 14-RSI instead of cross-asset SMT for early structural timing"
         ],
-        "verifiedAt": "2026-12-25T23:26:25.503Z"
+        "verifiedAt": "2026-12-31T11:21:08.569Z",
+        "source": "gemini"
       }
     }
   ]

@@ -58,21 +58,21 @@
       "domHash": "85f16db7aa29c596",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: boundaries 100 and 104 give CE 102. Price can react at 102, cross it but stay inside the zone, or traverse all the way below 100. on \"Consequent encroachment\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: boundaries 100 and 104 give CE 102. Price can react at 102, cross it but stay inside the zone, or traverse a",
+        "summary": "The schematic diagram illustrates the concept of consequent encroachment using three candles, showing a wick gap zone with a 50 percent CE midpoint, C3 Low Near Edge, and C1 High Far Edge, alongside a rule regarding invalidation if price closes below the far boundary.",
         "keyElements": [
-          "Candle 1",
-          "C1 High (Far Edge)",
-          "C2 (Displacement)",
-          "Candle 3",
+          "Candle 1, Candle 2 (Displacement), and Candle 3",
           "C3 Low (Near Edge)",
           "50% CE Midpoint",
+          "C1 High (Far Edge)",
           "Retest Hold",
           "Close below C1 High invalidates"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to wait for Candle 3 to close before marking the wick gap and 50 percent CE midpoint",
+          "Ignoring the rule that a close beyond the far boundary invalidates the FVG"
         ],
-        "verifiedAt": "2026-12-26T00:20:29.948Z"
+        "verifiedAt": "2026-12-31T11:22:30.811Z",
+        "source": "gemini"
       }
     }
   ]

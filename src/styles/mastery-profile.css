@@ -483,6 +483,17 @@ fieldset[aria-disabled="true"] .op-option-card { cursor: default; opacity: 1; }
   margin-top: 0;
 }
 
+.op-option-card input[type="radio"]:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.op-sym,
+.op-ok,
+.op-dim {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
 /* Gauge SVG & Ring Dots */
 .op-gauge-svg text {
   font-family: var(--font-sans);

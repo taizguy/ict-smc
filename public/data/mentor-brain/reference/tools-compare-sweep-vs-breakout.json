@@ -65,21 +65,20 @@
       "domHash": "0c640ba0cdce941e",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Step Bar-by-Bar: Sweep vs. Acceptance on \"Liquidity Sweep vs. Genuine Breakout\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "summary": "The image shows an interactive microstructure lab for step bar-by-bar analysis comparing liquidity sweeps versus acceptance, specifically highlighting Bar 5 with a 'Wick Reclaimed - Early Reversal Signal' where price closes back below the swept pool.",
         "keyElements": [
-          "SWEEP RECLAIM LEVEL",
-          "ACCEPTANCE BREAK LEVEL",
-          "HL1",
-          "HH1",
-          "HL2",
-          "SWEEP",
-          "CISD"
+          "Bar-by-bar playback controls showing Bar 5 / 8 with a scrub slider",
+          "Live Structural State showing SWEEP RECLAIMED",
+          "Details for Wick Reclaimed - Early Reversal Signal and Stop Distance of 10 pts",
+          "Key Invalidation Rule regarding strict stop placement above the Bar 4 sweep high",
+          "Visual chart highlighting Sweep Reclaim Level and Acceptance Break Level"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to place strict stop placement above the Bar 4 sweep high on early CISD/Sweep triggers",
+          "Confusing a Liquidity Sweep with a genuine Breakout when price closes back below the swept pool"
         ],
-        "verifiedAt": "2026-12-25T23:15:00.885Z"
+        "verifiedAt": "2026-12-31T11:21:31.924Z",
+        "source": "gemini"
       }
     }
   ]

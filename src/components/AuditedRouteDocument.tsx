@@ -36,6 +36,10 @@ export function AuditedRouteBody({ pathname, heading }: { pathname: string; head
 function activeTabForPath(pathname: string): MainTabType {
   const path = withoutLocale(pathname).replace(/\/?$/, '/');
   if (path.startsWith('/tools/glossary/') || path.startsWith('/tools/concepts/')) return 'concepts';
+  if (path.startsWith('/tools/profile/')) return 'dashboard';
+  if (path.startsWith('/tools/masterclass/')) return 'masterclass';
+  if (path.startsWith('/tools/compare/')) return 'compare';
+  if (path.startsWith('/tools/knowledge-graph/')) return 'graph';
   if (path.startsWith('/tools/') || path.startsWith('/workbench/')) return 'tools';
   if (path.startsWith('/resources/')) return 'resources';
   const legal = path.replace(/^\/|\/$/g, '') as LegalTabType;

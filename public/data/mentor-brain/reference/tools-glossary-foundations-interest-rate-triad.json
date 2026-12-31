@@ -57,19 +57,19 @@
       "domHash": "0b4608d40e5535b8",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: a 10-year yield rises from 4.0% to 4.1% while a longer maturity is unchanged. That difference is context, not an instruction to buy or sell a currency. on \"Interest rate triad\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: a 10-year yield rises from 4.0% to 4.1% while a longer maturity is unchanged. That differe",
+        "summary": "The diagram displays a schematic overview of the interest rate triad, featuring two main panels titled US 10Y vs 30Y Yields and DXY & FX Context. It emphasizes comparing sovereign yield maturities as macro context rather than mechanical trading signals.",
         "keyElements": [
-          "US 10Y vs 30Y Yields",
-          "10Y Higher High",
-          "30Y fails to confirm",
-          "DXY & FX Context",
-          "Context only, not a fixed FX signal",
-          "Verify unit & matched timestamps"
+          "US 10Y vs 30Y Yields chart showing a 10Y Higher High and 30Y fails to confirm",
+          "DXY & FX Context chart showing multiple candlestick patterns labeled with context reminders",
+          "Key Methodological Rule regarding matched feeds, timestamps, and macro context",
+          "Illustrative numerical example where a 10-year yield rises from 4.0% to 4.1% while a longer maturity remains unchanged"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating the interest rate difference as a direct instruction to buy or sell a currency",
+          "Using mismatched feeds or timestamps for sovereign yield maturities"
         ],
-        "verifiedAt": "2026-12-26T00:43:31.650Z"
+        "verifiedAt": "2026-12-31T11:22:10.129Z",
+        "source": "gemini"
       }
     }
   ]

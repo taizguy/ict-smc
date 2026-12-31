@@ -77,21 +77,20 @@
       "domHash": "d256ec216649c570",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Running the funnel in strict top-down sequence ensures news catalysts and HTF levels frame every intraday chart. on \"Weekly Market Preparation Routine\". Running the funnel in strict top-down sequence ensures news catalysts and HTF levels frame every intraday chart.",
+        "summary": "The diagram displays a Five-Stage Weekend Top-Down Prep Funnel designed for weekly market preparation, outlining five sequential stages from calendar analysis to the final watchlist.",
         "keyElements": [
-          "1. Calendar",
-          "News & Holidays",
-          "2. Monthly/Wk",
-          "PWH / PWL / 50%",
-          "3. Daily",
-          "PDH / PDL / FVG",
-          "4. 4H / 1H",
-          "If-Then Branches"
+          "Stage 1: Calendar (News & Holidays)",
+          "Stage 2: Monthly/Wk (PWH / PWL / 50%)",
+          "Stage 3: Daily (PDH / PDL / FVG)",
+          "Stage 4: 4H / 1H (If-Then Branches)",
+          "Stage 5: Watchlist (2-4 Clean Pairs)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to run the funnel in strict top-down sequence",
+          "Skipping news catalysts and HTF levels before framing intraday charts"
         ],
-        "verifiedAt": "2026-12-25T19:58:49.382Z"
+        "verifiedAt": "2026-12-31T11:18:26.920Z",
+        "source": "gemini"
       }
     },
     {
@@ -103,21 +102,18 @@
       "domHash": "32c57d1873f12f31",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Event triage prevents applying standard execution rules to holiday or news-spike sessions. on \"Weekly Market Preparation Routine\". Event triage prevents applying standard execution rules to holiday or news-spike sessions.",
+        "summary": "The image shows the Weekly Event Risk Triage Matrix diagram from the Weekly Market Preparation Routine, highlighting how event triage prevents applying standard execution rules to holiday or news-spike sessions.",
         "keyElements": [
-          "Red-Folder Days",
-          "CPI / FOMC / NFP",
-          "15m pre/post buffer",
-          "Holidays / Early Close",
-          "Thin / Erratic Volume",
-          "Mark stand-aside",
-          "Clean Normal Sessions",
-          "Full Participation"
+          "Weekly Event Risk Triage Matrix title",
+          "Red-Folder Days category including CPI, FOMC, NFP, and 15m pre/post buffer",
+          "Holidays / Early Close category including thin or erratic volume and mark stand-aside",
+          "Clean Normal Sessions category including full participation and execute scenario A/B"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Applying standard execution rules to holiday or news-spike sessions"
         ],
-        "verifiedAt": "2026-12-25T20:00:24.743Z"
+        "verifiedAt": "2026-12-31T11:18:30.544Z",
+        "source": "gemini"
       }
     },
     {
@@ -129,19 +125,19 @@
       "domHash": "58cb1af4641e9418",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Mapping both branches keeps you objective regardless of which direction Monday’s opening liquidity takes. on \"Weekly Market Preparation Routine\". Mapping both branches keeps you objective regardless of which direction Monday’s opening liquidity takes.",
+        "summary": "The diagram contrasts a Rigid Sunday Forecast (Trap) with a Two-Sided Conditional Map, demonstrating how mapping both branches helps traders stay objective regarding Monday's opening liquidity.",
         "keyElements": [
-          "Rigid Sunday Forecast (Trap)",
-          "\"Market MUST rally to PWH all week\"",
-          "Invalidated Monday morning -> forces counter-trend buys",
-          "Two-Sided Conditional Map",
-          "A: Sweep PWL + 1H Shift -> Target Midpoint",
-          "B: Break Support -> Stand Aside or Bearish Target"
+          "Single-Direction Prediction vs. Two-Sided If-Then Scenarios title",
+          "Rigid Sunday Forecast (Trap) box stating Market MUST rally to PWH all week and Invalidated Monday morning -> forces counter-trend buys",
+          "Two-Sided Conditional Map box stating A: Sweep PWL + 1H Shift -> Target Midpoint and B: Break Support -> Stand Aside or Bearish Target",
+          "Caption stating Mapping both branches keeps you objective regardless of which direction Monday’s opening liquidity takes"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Using a rigid Sunday forecast that forces counter-trend buys when invalidated on Monday morning",
+          "Failing to map both branches of potential market direction"
         ],
-        "verifiedAt": "2026-12-25T20:02:00.606Z"
+        "verifiedAt": "2026-12-31T11:18:34.464Z",
+        "source": "gemini"
       }
     },
     {
@@ -153,21 +149,20 @@
       "domHash": "21bb084591ba4904",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Separating context from execution keeps origin labels visible without burying price candles under twenty boxes. on \"Weekly Market Preparation Routine\". Separating context from execution keeps origin labels visible without burying price candles under twenty boxes.",
+        "summary": "The figure illustrates a three-chart clean workspace separation method for weekly market preparation, dividing the workspace into HTF Context, Session Ref, and Execution charts to prevent clutter.",
         "keyElements": [
-          "Chart 1: HTF Context",
-          "Weekly / Daily Levels",
-          "Dated PWH/PWL & pools",
-          "Chart 2: Session Ref",
-          "H1 / M15 Window",
-          "Midnight open & NY window",
-          "Chart 3: Execution",
-          "M5 / M1 Clean Feed"
+          "Chart 1: HTF Context featuring Weekly / Daily Levels and Dated PWH/PWL & pools",
+          "Chart 2: Session Ref featuring H1 / M15 Window and Midnight open & NY window",
+          "Chart 3: Execution featuring M5 / M1 Clean Feed and Zero clutter at trigger",
+          "Workspace Hygiene label",
+          "Caption explaining that separating context from execution keeps origin labels visible without burying price candles"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Burying price candles under twenty boxes by combining context and execution on a single chart",
+          "Failing to separate origin labels from execution triggers"
         ],
-        "verifiedAt": "2026-12-25T20:03:35.504Z"
+        "verifiedAt": "2026-12-31T11:18:38.174Z",
+        "source": "gemini"
       }
     },
     {
@@ -179,17 +174,20 @@
       "domHash": "c1dcd6b424d39333",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic routine simulation: capping watchlists and writing two-sided scenarios keeps mid-week decisions objective. on \"Weekly Market Preparation Routine\". Synthetic routine simulation: capping watchlists and writing two-sided scenarios keeps mid-week decisions objective. Includes interactive step/playback controls.",
+        "summary": "The screenshots display a motion study simulation titled 'Focused Two-Sided Prep vs. Cluttered 12-Pair Guessing' across three stages of a weekly market preparation routine, illustrating how keeping a capped watchlist and two-sided scenarios leads to objective, clean trade execution.",
         "keyElements": [
-          "0.0R",
-          "1. Sunday 45-Min Funnel",
-          "3 Pairs / 45m"
+          "Motion study simulation interface with interactive playback controls like Play, Pause, Step, and Reset.",
+          "Stage 1: Sunday 45-Min Funnel focusing on auditing the CPI/FOMC calendar, marking PWH/PWL on 3 focus pairs, and saving Sunday snapshots.",
+          "Stage 2: Monday Calm Wait where price sits mid-range, alerts remain silent, and zero forced trades are executed.",
+          "Stage 3: Tuesday Scenario A Fires where the Tuesday NY Open sweeps PWL and shifts 1H structure, executing cleanly for a +2.4R result."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Cluttering the routine with excessive pairs such as guessing across 12 pairs instead of capping the watchlist to 3 focus pairs.",
+          "Forcing trades when price sits mid-range and alerts remain silent on Monday.",
+          "Failing to write two-sided scenarios, which leads to subjective and emotional mid-week decisions."
         ],
-        "verifiedAt": "2026-12-25T20:05:12.281Z"
+        "verifiedAt": "2026-12-31T11:18:43.805Z",
+        "source": "gemini"
       }
     },
     {
@@ -200,14 +198,24 @@
       "domHash": "09a7138e41b27c25",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-wpr-figure-calculator on \"Weekly Market Preparation Routine\".",
+        "summary": "The image displays a screenshot of the Live Weekly Prep Time-Budget & Focus Auditor calculator tool from a weekly market preparation routine page, showing fields for instruments, prep minutes, macro calendar verification, and resulting scores.",
         "keyElements": [
-          "SVG element (figure[data-wpr-figure=\"calculator\"])"
+          "Instruments on Watchlist input set to 3",
+          "Weekend Prep Minutes input set to 45",
+          "Macro Calendar Audited dropdown set to Yes - Verified",
+          "Two-Sided If-Then Mapped dropdown set to Yes - Verified",
+          "Focus Depth per market displayed as 15 min",
+          "Watchlist Concentration displayed as 3 / 4 max",
+          "Prep Readiness Score displayed as 100 / 100",
+          "Routine Audit text box recommending focused Sunday readiness and saving a timestamped snapshot"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to audit the macro calendar before the trading week opens",
+          "Exceeding the maximum recommended watchlist concentration of 4 instruments",
+          "Not mapping two-sided If-Then scenarios during weekend preparation"
         ],
-        "verifiedAt": "2026-12-25T20:06:47.033Z"
+        "verifiedAt": "2026-12-31T11:18:46.503Z",
+        "source": "gemini"
       }
     },
     {
@@ -218,14 +226,23 @@
       "domHash": "1d1347e4835a53f6",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-wpr-figure-sequence on \"Weekly Market Preparation Routine\".",
+        "summary": "The image shows a diagram titled 'Four-Step Sunday Prep Sequence' with a 45-min flow label. It outlines four preparation steps, with the first step highlighted: Audit Calendar & Holidays, Mark Dated HTF Pools, Write Scenario A / B, and Cap Watchlist & Snapshot. A description box below notes to flag CPI, FOMC, NFP, bank holidays, shortened futures sessions, and intermarket benchmarks first.",
         "keyElements": [
-          "SVG element (figure[data-wpr-figure=\"sequence\"])"
+          "Four-Step Sunday Prep Sequence title",
+          "45-Min Flow indicator",
+          "Step 1: Audit Calendar & Holidays (highlighted)",
+          "Step 2: Mark Dated HTF Pools",
+          "Step 3: Write Scenario A / B",
+          "Step 4: Cap Watchlist & Snapshot",
+          "Description box regarding flagging CPI, FOMC, NFP, bank holidays, shortened futures sessions, and intermarket benchmarks"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Skipping the calendar and holiday audit",
+          "Failing to flag important events like CPI, FOMC, and NFP",
+          "Rushing through the four-step sequence without following the 45-minute flow"
         ],
-        "verifiedAt": "2026-12-25T20:08:22.444Z"
+        "verifiedAt": "2026-12-31T11:18:50.531Z",
+        "source": "gemini"
       }
     },
     {
@@ -236,14 +253,22 @@
       "domHash": "a551b828cc2c1adc",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-wpr-figure-checklist on \"Weekly Market Preparation Routine\".",
+        "summary": "An educational figure detailing Three Prep Traps and Six Sunday Pre-Market Gates for weekly trading preparation.",
         "keyElements": [
-          "SVG element (figure[data-wpr-figure=\"checklist\"])"
+          "Weekly economic calendar, CPI/FOMC/NFP releases, and holidays marked",
+          "Intermarket anchors (DXY, 10Y yields, VIX, front-month futures) checked",
+          "PWH, PWL, 50% equilibrium, PDH/PDL, and key Daily pools labeled by origin",
+          "Two-sided If-Then Scenario A, Scenario B, and stand-aside conditions drafted",
+          "Active watchlist capped at 2-4 clean instruments with alerts attached",
+          "Timestamped Sunday context snapshot saved prior to weekly open"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "15-Pair Chart Overload",
+          "One-Way Bias Addiction",
+          "Overwriting Sunday Notes"
         ],
-        "verifiedAt": "2026-12-25T20:09:58.018Z"
+        "verifiedAt": "2026-12-31T11:18:54.794Z",
+        "source": "gemini"
       }
     }
   ]

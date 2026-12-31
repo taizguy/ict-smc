@@ -4,13 +4,14 @@ import type { MpStrings } from '../../data/masteryProfileI18n';
 
 export interface DataPortabilityPanelProps {
   L: MpStrings;
+  canReset?: boolean;
   onDownload: () => void;
   onCopy: () => Promise<boolean>;
   onImport: (raw: string) => { ok: true; chapters: number; exams: number; error?: undefined } | { ok: false; error: string; chapters?: undefined; exams?: undefined };
   onResetAll: () => boolean;
 }
 
-export const DataPortabilityPanel: React.FC<DataPortabilityPanelProps> = ({ L, onDownload, onCopy, onImport, onResetAll }) => {
+export const DataPortabilityPanel: React.FC<DataPortabilityPanelProps> = ({ L, canReset = true, onDownload, onCopy, onImport, onResetAll }) => {
   const [text, setText] = useState('');
   const [msg, setMsg] = useState('');
   const [open, setOpen] = useState(false);
@@ -63,7 +64,7 @@ export const DataPortabilityPanel: React.FC<DataPortabilityPanelProps> = ({ L, o
             const r = onImport(text);
             if (r.ok) { setText(''); setMsg(doneMsg(r)); } else setMsg(r.error);
           }}>{L.rj}</button>
-          <button type="button" className={`${P} op-rd-btn`} onClick={() => setOpen(true)}>{L.ra}</button>
+          <button type="button" className={`${P} op-rd-btn`} disabled={!canReset} onClick={() => setOpen(true)}>{L.ra}</button>
         </div>
       </div>
       {msg && <p role="status" className="op-xs-m">{msg}</p>}

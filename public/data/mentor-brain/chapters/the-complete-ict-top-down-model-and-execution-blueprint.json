@@ -100,20 +100,19 @@
       "domHash": "c1bfdddd1df154f5",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Each tier answers a different question: higher charts establish range location and targets, while lower charts verify trigger timing and stop placement. on \"Top-Down Analysis: Context to Execution\". Each tier answers a different question: higher charts establish range location and targets, while lower charts verify trigger timing and stop placement.",
+        "summary": "The Context-to-Execution Pyramid diagram illustrates a four-tier top-down analysis model ranging from macro context down to lower timeframe triggers, helping traders establish range location, targets, trigger timing, and stop placement.",
         "keyElements": [
-          "1. Macro Context (MN / W1 / D1)",
-          "Dealing range high/low, Premium vs. Discount, major Buy-Side / Sell-Side Draw on Liquidity",
-          "2. Intermediate Bridge (4H / 1H)",
-          "Session swing structure, intermediate Fair Value Gaps, Order Blocks, and SMT checks",
-          "3. Session & Event Filter (Kill Zones)",
-          "Date-aware America/New_York window (London / NY AM) + scheduled CPI/FOMC check",
+          "1. Macro Context (MN / W1 / D1): Dealing range high/low, Premium vs. Discount, major Buy-Side / Sell-Side Draw on Liquidity",
+          "2. Intermediate Bridge (4H / 1H): Session swing structure, intermediate Fair Value Gaps, Order Blocks, and SMT checks",
+          "3. Session & Event Filter (Kill Zones): Date-aware America/New_York window (London / NY AM) + scheduled CPI/FOMC check",
           "4. LTF Trigger (15m / 5m / 1m): Sweep + MSS + Defined Variant & Stop"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing higher chart goals with lower chart goals by failing to use higher charts for range location and targets and lower charts for trigger timing and stop placement",
+          "Skipping macro context tiers or intermediate bridges when executing trades"
         ],
-        "verifiedAt": "2026-12-25T11:07:28.236Z"
+        "verifiedAt": "2026-12-31T11:12:58.689Z",
+        "source": "gemini"
       }
     },
     {
@@ -125,21 +124,19 @@
       "domHash": "3a1243cb98b969af",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Premium and Discount measure relative range position only. Always wait for local structural confirmation rather than buying blindly below 50%. on \"Top-Down Analysis: Context to Execution\". Premium and Discount measure relative range position only. Always wait for local structural confirmation rather than buying blindly below 50%.",
+        "summary": "The diagram compares two cases for price delivery in a range relative to the 50% equilibrium line: Case A shows a Discount Sweep and Reversal where price bounces from an HTF IRL toward an ERL High, while Case B shows a continuation where price breaks through the discount zone and expands lower.",
         "keyElements": [
-          "Case A: Discount Sweep + Reversal",
-          "ERL High (BSL Target)",
-          "50% EQ",
-          "HTF IRL (FVG)",
-          "LTF MSS confirms Discount bounce toward ERL.",
-          "Case B: Remains in Discount (Continuation)",
-          "Range High",
-          "Broken IRL"
+          "Premium/Discount & ERL to IRL Delivery vs. Continued-Discount Path title",
+          "Case A: Discount Sweep + Reversal featuring an ERL High (BSL Target), 50% EQ line, and HTF IRL (FVG)",
+          "Case B: Remains in Discount (Continuation) featuring a Range High, 50% EQ line, and a Broken IRL",
+          "Caption stating that Premium and Discount measure relative range position only and to wait for local structural confirmation rather than buying blindly below 50%"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Buying blindly below the 50% equilibrium line without waiting for local structural confirmation",
+          "Assuming that being in a discount zone automatically forces a bounce"
         ],
-        "verifiedAt": "2026-12-25T11:09:04.185Z"
+        "verifiedAt": "2026-12-31T11:13:01.904Z",
+        "source": "gemini"
       }
     },
     {
@@ -151,19 +148,22 @@
       "domHash": "e98289403e24f4b9",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "All synthetic NQ prices are invented for geometry study: 53.00 points risk vs. 195.00 points gross target (3.68R before spread, commission, and slippage). on \"Top-Down Analysis: Context to Execution\". All synthetic NQ prices are invented for geometry study: 53.00 points risk vs. 195.00 points gross target (3.68R before spread, commission, and slippage).",
+        "summary": "The diagram illustrates a worked synthetic NQ top-down blueprint for geometry study, showing price action with a 20,080 sweep, an invalidation level at 20,072.00, an MSS break at 20,140.00, a 5m FVG entry at 20,125, a 50% equilibrium level at 20,200.00, and an ERL target (BSL) at 20,320.00. The risk is 53.00 points versus a 195.00 points gross target, yielding 3.68R.",
         "keyElements": [
-          "20,320.00 ERL Target (BSL)",
-          "20,200.00 (50% EQ)",
-          "20,140.00 MSS Break",
-          "5m FVG 20,115–20,128 (Entry 20,125)",
+          "Worked Synthetic NQ Top-Down Blueprint (20,000-20,400)",
+          "20,080 Sweep",
           "20,072.00 Invalidation (Below 20,080 Sweep Low)",
-          "20,080 Sweep"
+          "20,140.00 MSS Break",
+          "5m FVG 20,115-20,128 (Entry 20,125)",
+          "20,200.00 (50% EQ)",
+          "20,320.00 ERL Target (BSL)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Ignoring spread, commission, and slippage when calculating the 3.68R gross target",
+          "Placing invalidation incorrectly relative to the 20,080 sweep low"
         ],
-        "verifiedAt": "2026-12-25T11:10:40.351Z"
+        "verifiedAt": "2026-12-31T11:13:05.877Z",
+        "source": "gemini"
       }
     },
     {
@@ -175,15 +175,21 @@
       "domHash": "7d46304e705ab550",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic 3D geometry comparing an aligned Discount-to-ERL rotation, a failed Discount continuation model, and a bounded counter-HTF retracement. on \"Top-Down Analysis: Context to Execution\". Synthetic 3D geometry comparing an aligned Discount-to-ERL rotation, a failed Discount continuation model, and a bounded counter-HTF retracement. Includes interactive step/playback controls.",
+        "summary": "The image shows a 3D Nested Timeframe Stack synthetic geometry interface demonstrating top-down analysis concepts including an Aligned Discount to ERL rotation model, a Failed Discount Continuation model, and a Bounded LTF Retracement.",
         "keyElements": [
-          "CANVAS element (figure[data-tda-figure=\"scene\"])"
+          "3D Nested Timeframe Stack (Synthetic Geometry) title",
+          "Interactive buttons for Aligned Discount to ERL, Failed Discount Continuation, and Bounded LTF Retracement",
+          "Pause and Reset playback controls",
+          "3D rendered chart elements including red and green candlestick structures, an orange sphere, and horizontal structural planes",
+          "Grid floor representing 3D spatial orientation"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Assuming real-time live market data instead of recognizing the synthetic 3D geometry representation",
+          "Misinterpreting the interactive model buttons as static text labels",
+          "Confusing the different geometric scenarios of discount rotations and retracements"
         ],
-        "verifiedAt": "2026-12-25T11:12:15.873Z"
+        "verifiedAt": "2026-12-31T11:13:09.504Z",
+        "source": "gemini"
       }
     },
     {
@@ -195,14 +201,22 @@
       "domHash": "51de4c51d50cc5ca",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Step sequentially from higher-timeframe preparation to objective execution or stand-aside logging. on \"Top-Down Analysis: Context to Execution\". Step sequentially from higher-timeframe preparation to objective execution or stand-aside logging.",
+        "summary": "The image shows the first stage of the 4-Stage Top-Down Replay Simulator titled '1. Lock Context & Feed', which outlines the initial preparation steps involving recording product details, session windows, scheduled events, and the chosen 4H dealing range before replay.",
         "keyElements": [
-          "SVG element (figure[data-tda-figure=\"sequence\"])"
+          "4-Stage Top-Down Replay Simulator interface",
+          "Stage 1: Lock Context & Feed (currently selected)",
+          "Stage 2: Observe Liquidity Touch",
+          "Stage 3: Verify Displacement & FVG Separately",
+          "Stage 4: Execute Variant or Stand Aside",
+          "Descriptive text instructing to record product, contract, America/New_York session window, scheduled CPI/FOMC events, and chosen 4H dealing range"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Skipping context locking before beginning the replay",
+          "Failing to note important scheduled events such as CPI or FOMC",
+          "Not defining the chosen 4H dealing range prior to execution"
         ],
-        "verifiedAt": "2026-12-25T11:13:51.235Z"
+        "verifiedAt": "2026-12-31T11:13:13.791Z",
+        "source": "gemini"
       }
     },
     {
@@ -214,14 +228,27 @@
       "domHash": "e8fc8d3702aa805c",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Algebraic cost-adjusted break-even check; actual fills, partial exits, and unfilled orders alter realized outcomes. on \"Top-Down Analysis: Context to Execution\". Algebraic cost-adjusted break-even check; actual fills, partial exits, and unfilled orders alter realized outcomes.",
+        "summary": "The image shows an Interactive Top-Down Alignment and Cost-Adjusted R:R Planner interface from an ICT trading education page, detailing parameters such as Study Horizon, Direction, Entry Variant, HTF range levels, Entry/Stop/Target prices, and calculation results including Gross vs. Net R:R and Cost-Adjusted Break-Even.",
         "keyElements": [
-          "SVG element (figure[data-tda-figure=\"calculator\"])"
+          "Study Horizon set to Day Trade (D1/4H)",
+          "Direction set to Long (Discount Bias)",
+          "Entry Variant set to FVG Retracement Limit",
+          "HTF Range Low and High values set to 20000 and 20400 respectively",
+          "Entry Price at 20125, Stop Price at 20072, and Target Price at 20320",
+          "Spread + Slippage set to 2.5 pts",
+          "Timeframe Stack showing Daily / 4H to 15m / 5m",
+          "Range Location showing Discount (31.3%)",
+          "50% Equilibrium calculated at 20200.00",
+          "Gross vs. Net R:R showing 3.68R to 3.47R",
+          "Cost-Adjusted Break-Even showing 22.4%"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Ignoring actual fills, partial exits, and unfilled orders which alter realized outcomes",
+          "Failing to account for spread and slippage costs in risk-to-reward calculations",
+          "Misinterpreting discount and equilibrium range locations for long setups"
         ],
-        "verifiedAt": "2026-12-25T11:15:27.391Z"
+        "verifiedAt": "2026-12-31T11:13:17.760Z",
+        "source": "gemini"
       }
     },
     {
@@ -233,21 +260,18 @@
       "domHash": "0e887e88d8e5f7b6",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Keep retracement limit rules and stop-break rules strictly separated when evaluating expectancy and net R:R. on \"Top-Down Analysis: Context to Execution\". Keep retracement limit rules and stop-break rules strictly separated when evaluating expectancy and net R:R.",
+        "summary": "The diagram illustrates the Entry Variant & Execution Cost Separation with two distinct trading approaches: Variant A (FVG Retracement Limit) focusing on tighter fill prices and higher nominal R:R, and Variant B (Stop-Break Execution) emphasizing higher fill frequency and wider stop distances. It highlights the importance of keeping retracement limit rules and stop-break rules strictly separated.",
         "keyElements": [
-          "Variant A: FVG Retracement Limit",
-          "• Tighter fill price & higher nominal R:R",
-          "• Risk: unfilled orders when impulse runs away",
-          "• Requires pre-set limit expiry time",
-          "Rule: Log missed fills in sample stats",
-          "Variant B: Stop-Break Execution",
-          "• Higher fill frequency on fast breakouts",
-          "• Risk: wider stop distance & entry slippage"
+          "Variant A: FVG Retracement Limit with tighter fill price, higher nominal R:R, risk of unfilled orders, pre-set limit expiry time, and a rule to log missed fills in sample stats.",
+          "Variant B: Stop-Break Execution with higher fill frequency, risk of wider stop distance and entry slippage, deduction of spread, commission, and slippage, and a rule to never mix Variant A fill with Variant B hit rate.",
+          "Variant Audit button and caption instructing to keep retracement limit rules and stop-break rules strictly separated when evaluating expectancy and net R:R."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Mixing Variant A fill with Variant B hit rate.",
+          "Failing to keep retracement limit rules and stop-break rules strictly separated when evaluating expectancy and net R:R."
         ],
-        "verifiedAt": "2026-12-25T11:17:03.607Z"
+        "verifiedAt": "2026-12-31T11:13:21.522Z",
+        "source": "gemini"
       }
     },
     {
@@ -259,14 +283,22 @@
       "domHash": "a15e2798e0a0715f",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Completing every pre-replay gate structures disciplined chart study; it never guarantees a profitable trade. on \"Top-Down Analysis: Context to Execution\". Completing every pre-replay gate structures disciplined chart study; it never guarantees a profitable trade.",
+        "summary": "The image shows a 6-Gate Top-Down Verification Checklist designed to structure disciplined chart study before chart replay, emphasizing that completion of the gates does not guarantee a profitable trade.",
         "keyElements": [
-          "SVG element (figure[data-tda-figure=\"checklist\"])"
+          "Recorded product, contract, feed, America/New_York window, and news calendar",
+          "Marked HTF dealing range, 50% Equilibrium, and visible Draw on Liquidity",
+          "Wrote both the expected path AND the stand-aside invalidation condition",
+          "Verified local sweep, displacement, and FVG separately without forcing missing blocks",
+          "Specified single entry variant, stop price, target, and order expiry beforehand",
+          "Accounted for spread, commission, slippage, total exposure, and unfilled orders"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Forcing missing blocks during local sweep, displacement, and FVG verification",
+          "Failing to account for spread, commission, slippage, total exposure, and unfilled orders",
+          "Assuming that completing every pre-replay gate guarantees a profitable trade"
         ],
-        "verifiedAt": "2026-12-25T11:18:38.929Z"
+        "verifiedAt": "2026-12-31T11:13:25.333Z",
+        "source": "gemini"
       }
     }
   ]

@@ -60,19 +60,20 @@
       "domHash": "bfa694dfa60f1a02",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: earlier bodies span 1 price unit; a new candle spans 4 price units and closes beyond a selected swing. A large candle that returns inside the range is a contrast. on \"Displacement\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: earlier bodies span 1 price unit; a new candle spans 4 price units and closes beyond a",
+        "summary": "The schematic diagram compares a normal overlapping range featuring small candle bodies and heavy overlap with a displacement expansion featuring a large body, minimal overlap, a swing break, and an FVG.",
         "keyElements": [
-          "Normal Overlapping Range",
-          "Small bodies, heavy overlap",
-          "Displacement Expansion",
-          "Swing Break",
-          "FVG",
-          "Large body, minimal overlap"
+          "Normal Overlapping Range with small bodies and heavy overlap",
+          "Displacement Expansion with a large body and minimal overlap",
+          "Swing Break indicator line",
+          "FVG zone",
+          "Key methodological rule stating displacement is a rapid, low-overlap candle expansion"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing normal overlapping ranges with displacement expansions",
+          "Failing to identify the swing break and FVG created by the large candle"
         ],
-        "verifiedAt": "2026-12-26T00:17:13.489Z"
+        "verifiedAt": "2026-12-31T11:22:38.946Z",
+        "source": "gemini"
       }
     }
   ]

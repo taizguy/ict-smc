@@ -58,21 +58,18 @@
       "domHash": "0b594481300b6fca",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "When the breached swing block and the displacement imbalance occupy the exact same price interval, the overlap refines pullback entry bounds. on \"Unicorn Model: Breaker and FVG Overlap\". When the breached swing block and the displacement imbalance occupy the exact same price interval, the overlap refines pullback entry bounds.",
+        "summary": "The diagram illustrates the Unicorn Model anatomy, showing how a structural breaker and a displacement FVG combine to form an overlap box that refines pullback entry bounds.",
         "keyElements": [
-          "1. Structural Breaker",
-          "Sweep raid + break across swing",
-          "Example: 104 – 108",
-          "2. Displacement FVG",
-          "3-candle imbalance from shift",
-          "Example: 105 – 111",
-          "3. Unicorn Intersection",
-          "Shared dual-support zone"
+          "1. Structural Breaker featuring a sweep raid plus break across swing with example range 104 - 108",
+          "2. Displacement FVG featuring a 3-candle imbalance from shift with example range 105 - 111",
+          "3. Unicorn Intersection featuring a shared dual-support zone and an overlap range of 105 - 108 with CE 106.5"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to identify the exact price interval overlap between the breached swing block and the displacement imbalance",
+          "Ignoring the refined pullback entry bounds provided by the Unicorn Intersection"
         ],
-        "verifiedAt": "2026-12-25T14:37:36.052Z"
+        "verifiedAt": "2026-12-31T11:17:49.971Z",
+        "source": "gemini"
       }
     },
     {
@@ -84,17 +81,18 @@
       "domHash": "69fdcb4ea3ea35b0",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Both templates begin by purging opposing stops before displacing across structure to create the inverted Breaker. on \"Unicorn Model: Breaker and FVG Overlap\". Both templates begin by purging opposing stops before displacing across structure to create the inverted Breaker.",
+        "summary": "The diagram displays Bullish vs. Bearish Unicorn Structural Sequences, illustrating how both templates begin by purging opposing stops before displacing across structure to create the inverted Breaker.",
         "keyElements": [
-          "Bullish Unicorn (L -> H -> LL -> Break H)",
-          "Lower low raids SSL, then rally leaves Bull Breaker + FVG",
-          "Bearish Unicorn (H -> L -> HH -> Break L)",
-          "Higher high raids BSL, then drop leaves Bear Breaker + FVG"
+          "Bullish Unicorn sequence showing L -> H -> LL -> Break H with a lower low raiding SSL and a rally leaving a Bull Breaker + FVG",
+          "Bearish Unicorn sequence showing H -> L -> HH -> Break L with a higher high raiding BSL and a drop leaving a Bear Breaker + FVG",
+          "Caption explaining that both templates begin by purging opposing stops before displacing across structure to create the inverted Breaker"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing the Bullish Unicorn sequence with the Bearish Unicorn sequence",
+          "Failing to recognize that both templates begin by purging opposing stops"
         ],
-        "verifiedAt": "2026-12-25T14:39:11.475Z"
+        "verifiedAt": "2026-12-31T11:17:53.140Z",
+        "source": "gemini"
       }
     },
     {
@@ -106,21 +104,20 @@
       "domHash": "70de183351b7acd9",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Verify genuine intersection arithmetic and sweep history rather than calling any crowded pullback zone a Unicorn. on \"Unicorn Model: Breaker and FVG Overlap\". Verify genuine intersection arithmetic and sweep history rather than calling any crowded pullback zone a Unicorn.",
+        "summary": "The diagram compares overlap interval arithmetic versus fake disjoint setups for the Unicorn Model, highlighting true interval overlaps with positive intersection and sweep origin against false unicorn labels that should be avoided.",
         "keyElements": [
-          "True Overlap: [104–108] ∩ [105–111]",
-          "Overlap = [max(104,105), min(108,111)] = [105–108]",
-          "50% Consequent Encroachment = 106.50",
-          "Strict positive intersection + sweep origin",
-          "False Unicorn Labels (Avoid)",
-          "1. Ordinary OB + FVG with zero prior sweep",
-          "2. Disjoint Breaker [100–104] vs FVG [107–111]",
-          "Treat disjoint arrays independently—do not stretch"
+          "True Overlap arithmetic showing [104-108] intersecting with [105-111] resulting in [105-108]",
+          "50% Consequent Encroachment calculated at 106.50 for the true overlap",
+          "Strict positive intersection and sweep origin verification",
+          "False Unicorn Labels section listing ordinary OB + FVG with zero prior sweep and disjoint breakers"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Calling any crowded pullback zone a Unicorn without verifying genuine intersection arithmetic and sweep history",
+          "Treating disjoint arrays independently or stretching them improperly",
+          "Using ordinary OB or FVG with zero prior sweep"
         ],
-        "verifiedAt": "2026-12-25T14:40:46.438Z"
+        "verifiedAt": "2026-12-31T11:17:57.797Z",
+        "source": "gemini"
       }
     },
     {
@@ -132,21 +129,20 @@
       "domHash": "8e96c21c0a8ebcc2",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Even with clean confluence, inspect whether stop distance behind the sweep leaves sufficient Reward-to-Risk toward opposing liquidity. on \"Unicorn Model: Breaker and FVG Overlap\". Even with clean confluence, inspect whether stop distance behind the sweep leaves sufficient Reward-to-Risk toward opposing liquidity.",
+        "summary": "This diagram provides a worked 09:50 ET macro example of the Unicorn Model featuring Raid & Displacement, Shared Zone Math, and Risk & Target breakdowns, highlighting the importance of evaluating reward-to-risk toward opposing liquidity.",
         "keyElements": [
-          "Raid & Displacement",
-          "09:50 Sweep Low: 101",
-          "Breaks 108 -> Runs 114",
-          "Shared Zone Math",
-          "Breaker: 104–108 | FVG: 105–111",
-          "Unicorn: 105–108 (CE 106.5)",
-          "Risk & Target",
-          "Entry: 106.5 | Stop: 100.5"
+          "Worked 09:50 ET Macro Example: Sweep 101 -> Overlap 105-108 -> Target 116",
+          "Raid & Displacement box showing 09:50 Sweep Low: 101, Breaks 108 -> Runs 114",
+          "Shared Zone Math box showing Breaker: 104-108 | FVG: 105-111, and Unicorn: 105-108 (CE 106.5)",
+          "Risk & Target box showing Entry: 106.5 | Stop: 100.5, Target: 116 (+9.5 / 1.58R)",
+          "Caption indicating to inspect whether stop distance behind the sweep leaves sufficient Reward-to-Risk toward opposing liquidity even with clean confluence"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to inspect whether the stop distance behind the sweep leaves sufficient Reward-to-Risk toward opposing liquidity",
+          "Overlooking the math behind the shared zone, breaker, and FVG overlap"
         ],
-        "verifiedAt": "2026-12-25T14:42:22.841Z"
+        "verifiedAt": "2026-12-31T11:18:01.594Z",
+        "source": "gemini"
       }
     },
     {
@@ -158,15 +154,15 @@
       "domHash": "810ab7fba8354bae",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "True Unicorn overlap pairs a sweep-born Breaker Block with an intersecting displacement FVG inside an aligned higher-timeframe draw. on \"Unicorn Model: Breaker and FVG Overlap\". True Unicorn overlap pairs a sweep-born Breaker Block with an intersecting displacement FVG inside an aligned higher-timeframe draw. Includes interactive step/playback controls.",
+        "summary": "The motion study illustrates the Bullish Unicorn model, showing how a sweep-born Breaker Block pairs with an intersecting displacement Fair Value Gap (FVG) across three sequential stages of price action.",
         "keyElements": [
-          "1. Swing Low -> High (108) -> Raid 101"
+          "Stage 1: Price prints swing High 108, then dips sharply to 101 sweeping sell stops.",
+          "Stage 2: Energetic rally breaks 108 cleanly, forging a Bullish Breaker (104-108) and FVG (105-111).",
+          "Stage 3: Controlled pullback taps the shared Breaker x FVG overlap zone at the 106.50 CE midpoint."
         ],
-        "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
-        ],
-        "verifiedAt": "2026-12-25T14:43:59.462Z"
+        "commonMistakes": [],
+        "verifiedAt": "2026-12-31T11:18:05.666Z",
+        "source": "gemini"
       }
     },
     {
@@ -177,14 +173,25 @@
       "domHash": "7e008cd6c787de6b",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-uni-figure-calculator on \"Unicorn Model: Breaker and FVG Overlap\".",
+        "summary": "The image shows the Live Unicorn Breaker x FVG Overlap & CE Calculator tool from the Unicorn Model lesson, detailing input fields for Breaker Low, Breaker High, FVG Low, FVG High, Structural Stop, and Target Liquidity, along with calculated outputs for the Unicorn Overlap Range, Overlap 50% CE, Net R:R, and Overlap Verdict.",
         "keyElements": [
-          "SVG element (figure[data-uni-figure=\"calculator\"])"
+          "Breaker Low input set to 104",
+          "Breaker High input set to 108",
+          "FVG Low input set to 105",
+          "FVG High input set to 111",
+          "Structural Stop input set to 101",
+          "Target Liquidity input set to 118",
+          "Unicorn Overlap Range calculated as 105 - 108",
+          "Overlap 50% CE calculated as 106.5",
+          "Net R:R From 50% CE calculated as 2.09R",
+          "Overlap Verdict indicating a Valid Unicorn Intersection with instructions to check Killzone/Macro timing and HTF Draw on Liquidity"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to check Killzone or Macro timing before bidding inside the shared area",
+          "Ignoring the HTF Draw on Liquidity prior to entry"
         ],
-        "verifiedAt": "2026-12-25T14:45:34.575Z"
+        "verifiedAt": "2026-12-31T11:18:09.119Z",
+        "source": "gemini"
       }
     },
     {
@@ -195,14 +202,18 @@
       "domHash": "7f59da8fe17ca2fd",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-uni-figure-sequence on \"Unicorn Model: Breaker and FVG Overlap\".",
+        "summary": "The image shows the first step of the Four-Step Unicorn Verification and Execution Protocol, focusing on HTF Bias and Time Window.",
         "keyElements": [
-          "SVG element (figure[data-uni-figure=\"sequence\"])"
+          "Four-Step Unicorn Verification & Execution Protocol",
+          "1. HTF Bias & Time Window",
+          "2. Swing Raid + Fast MSS",
+          "3. Verify Shared Overlap",
+          "4. Stop Behind Raid Origin",
+          "Confirm Higher-Timeframe Draw on Liquidity and active London/NY Killzone or :50-:10 Macro window."
         ],
-        "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
-        ],
-        "verifiedAt": "2026-12-25T14:47:09.314Z"
+        "commonMistakes": [],
+        "verifiedAt": "2026-12-31T11:18:13.490Z",
+        "source": "gemini"
       }
     },
     {
@@ -213,14 +224,22 @@
       "domHash": "9eabbae7d79b9045",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-uni-figure-checklist on \"Unicorn Model: Breaker and FVG Overlap\".",
+        "summary": "The image displays a checklist and trap analysis for the Unicorn Model regarding Breaker and FVG overlap, detailing three confluence traps and six verification gates.",
         "keyElements": [
-          "SVG element (figure[data-uni-figure=\"checklist\"])"
+          "Prerequisite swing liquidity raid explicitly verified",
+          "Energetic displacement broke intervening swing cleanly, forming true Breaker bounds",
+          "Unmitigated FVG shares strict positive price overlap with the Breaker interval",
+          "Current bar inside DST-aware Killzone or :50-:10 intraday Macro window",
+          "Higher-timeframe Draw on Liquidity aligns cleanly with the Unicorn target",
+          "Protective stop set beyond sweep extreme or Breaker boundary with acceptable net R:R"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Standard OB Masquerade: Labeling an un-swept Order Block + FVG pair a Unicorn when no swing raid formed a real Breaker",
+          "Disjoint Zone Stretching: Calling a non-overlapping Breaker and distant FVG one combined Unicorn trigger by stretching lines",
+          "Counter-HTF Overconfidence: Expecting a clean local 1M Unicorn bounce to stop a runaway Daily liquidity draw"
         ],
-        "verifiedAt": "2026-12-25T14:48:45.365Z"
+        "verifiedAt": "2026-12-31T11:18:17.464Z",
+        "source": "gemini"
       }
     }
   ]

@@ -106,21 +106,20 @@
       "domHash": "7b90c83d06341143",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Every active management step should trigger off predefined structural milestones rather than short-term emotional discomfort. on \"Trade Management: Partials, Break-Even, Trailing\". Every active management step should trigger off predefined structural milestones rather than short-term emotional discomfort.",
+        "summary": "The diagram illustrates the active trade lifecycle consisting of four sequential steps: Initial Entry (1R), Milestone Partial, Structural BE, and Runner Trail / TP. Active management steps should be triggered by predefined structural milestones rather than emotional discomfort.",
         "keyElements": [
-          "1. Initial Entry (1R)",
-          "Hard Structural Stop",
-          "Plan frozen before fill",
-          "2. Milestone Partial",
-          "Trim 30%–50% at Pool",
-          "Cuts open variance",
-          "3. Structural BE",
-          "Move After BOS Clears"
+          "1. Initial Entry (1R) featuring a Hard Structural Stop and a plan frozen before fill",
+          "2. Milestone Partial involving trimming 30% to 50% at pool to cut open variance",
+          "3. Structural BE involving a move after BOS clears without choking too early",
+          "4. Runner Trail / TP utilizing a swing pivot or ATR trail while respecting session cutoff"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Triggering active management steps based on short-term emotional discomfort rather than predefined structural milestones",
+          "Choking too early during the Structural BE phase",
+          "Failing to freeze the plan before fill during the Initial Entry phase"
         ],
-        "verifiedAt": "2026-12-25T18:42:07.290Z"
+        "verifiedAt": "2026-12-31T11:15:56.769Z",
+        "source": "gemini"
       }
     },
     {
@@ -132,21 +131,18 @@
       "domHash": "db4aea1910dbfc19",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Partial profits lower emotional strain and smooth short-term cash flow, but heavy early trims compress top-end R payoff sharply. on \"Trade Management: Partials, Break-Even, Trailing\". Partial profits lower emotional strain and smooth short-term cash flow, but heavy early trims compress top-end R payoff sharply.",
+        "summary": "The chart illustrates scaling-out arithmetic and blended R outcomes when a full 3R target is hit, showing how different partial profit strategies impact the final R payoff.",
         "keyElements": [
-          "100% Hold -> 3R",
-          "+3.00R",
-          "50% @ 2R + 50% @ 3R",
-          "+2.50R",
-          "50% @ 1R + 50% @ 3R",
-          "+2.00R",
-          "70% @ 1R + 30% @ 3R",
-          "+1.60R"
+          "100% Hold yields +3.00R",
+          "50% at 2R + 50% at 3R yields +2.50R",
+          "50% at 1R + 50% at 3R yields +2.00R",
+          "70% at 1R + 30% at 3R yields +1.60R"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Heavy early trims compress top-end R payoff sharply"
         ],
-        "verifiedAt": "2026-12-25T18:43:42.091Z"
+        "verifiedAt": "2026-12-31T11:16:00.223Z",
+        "source": "gemini"
       }
     },
     {
@@ -158,21 +154,20 @@
       "domHash": "20ec508bd9b36241",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Give trades structural breathing room inside the entry zone; advance stops to entry only after a real swing break confirms. on \"Trade Management: Partials, Break-Even, Trailing\". Give trades structural breathing room inside the entry zone; advance stops to entry only after a real swing break confirms.",
+        "summary": "The figure illustrates the comparison between a Premature Break-Even Choke and Post-Structure Protection, detailing the outcomes of dragging a stop to entry too early versus waiting for a confirmed structural break.",
         "keyElements": [
-          "Premature BE (+0.5R Move)",
-          "Stop dragged to entry before BOS",
-          "Routine FVG retest tags 0R exit",
-          "Winner converts into scratch trade",
-          "Confirmed Structural BE",
-          "Wait for intermediate swing BOS / +1.5R",
-          "Entry zone protected during expansion",
-          "Runner rides cleanly to liquidity target"
+          "Premature BE (+0.5R Move) with stop dragged to entry before BOS",
+          "Routine FVG retest tags or exit resulting in a winner converting into a scratch trade",
+          "Confirmed Structural BE waiting for intermediate swing BOS / +1.5R",
+          "Entry zone protected during expansion allowing the runner to ride cleanly to the liquidity target"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Dragging the stop to entry before BOS",
+          "Letting routine FVG retest tags trigger an exit too early",
+          "Allowing a winning trade to convert into a scratch trade"
         ],
-        "verifiedAt": "2026-12-25T18:45:18.121Z"
+        "verifiedAt": "2026-12-31T11:16:03.957Z",
+        "source": "gemini"
       }
     },
     {
@@ -184,21 +179,18 @@
       "domHash": "2aa23d74b30d3011",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Select one objective trailing convention upfront so exit adjustments stay systematic across winning streaks. on \"Trade Management: Partials, Break-Even, Trailing\". Select one objective trailing convention upfront so exit adjustments stay systematic across winning streaks.",
+        "summary": "The figure illustrates three distinct trailing mechanisms for trade management: Swing Pivot Trail, ATR Volatility Trail, and Session/News Exit, emphasizing the selection of one objective trailing convention upfront.",
         "keyElements": [
-          "1. Swing Pivot Trail",
-          "Behind confirmed HL / LH",
-          "Best for clean trending legs",
-          "2. ATR Volatility Trail",
-          "1.5×–2.0× ATR buffer",
-          "Adapts to volatility swings",
-          "3. Session / News Exit",
-          "16:00–17:00 NY or Pre-News"
+          "1. Swing Pivot Trail: placed behind confirmed HL / LH, best for clean trending legs",
+          "2. ATR Volatility Trail: uses 1.5x-2.0x ATR buffer, adapts to volatility swings",
+          "3. Session / News Exit: uses 16:00-17:00 NY or Pre-News, prevents gap/rollover risk"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to select one objective trailing convention upfront",
+          "Inconsistent exit adjustments during winning streaks"
         ],
-        "verifiedAt": "2026-12-25T18:46:52.821Z"
+        "verifiedAt": "2026-12-31T11:16:08.288Z",
+        "source": "gemini"
       }
     },
     {
@@ -210,19 +202,20 @@
       "domHash": "0cc295ec96932f7a",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic management walkthrough: wait for structural confirmation before moving to break-even, and size partial splits around true expectancy. on \"Trade Management: Partials, Break-Even, Trailing\". Synthetic management walkthrough: wait for structural confirmation before moving to break-even, and size partial splits around true expectancy. Includes interactive step/playback controls.",
+        "summary": "This motion study illustrates trade management strategies involving milestone partials versus premature break-even and swing trails. It walks through three stages: opening a full position with a hard structural stop, taking a 50 percent partial at a +1.5R intermediate high to lock in +0.75R while moving the stop to break-even, and holding through a routine pullback that tests the mid-range FVG cleanly above the entry price.",
         "keyElements": [
-          "Entry Price (0R)",
-          "Active Stop Level",
-          "Stop: -1.0R",
-          "0.0R Banked",
-          "1. Entry Armed With 1R Stop"
+          "Motion Study: Milestone Partials vs. Premature Break-Even & Swing Trail interface",
+          "Stage 1: Entry Armed With 1R Stop with a full 1.0 position and a hard structural stop at -1R and planned +1.5R partial",
+          "Stage 2: Hit +1.5R Partial + BE Move where 50 percent scales out (+0.75R banked) and stop moves to Break-Even",
+          "Stage 3: Retest Holds Above Entry showing a routine pullback testing the mid-range FVG cleanly above the entry price",
+          "Interactive controls including Play, Pause, Step, and mode selectors for 50% Partial + Runner, Premature BE Choke, and Structural Swing Trail"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Moving the stop to break-even prematurely before structural confirmation",
+          "Failing to size partial splits around true expectancy"
         ],
-        "verifiedAt": "2026-12-25T18:48:28.723Z"
+        "verifiedAt": "2026-12-31T11:16:13.163Z",
+        "source": "gemini"
       }
     },
     {
@@ -233,14 +226,25 @@
       "domHash": "2596a7e522650030",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-tm-figure-calculator on \"Trade Management: Partials, Break-Even, Trailing\".",
+        "summary": "The image shows a Live Partial Exit & Break-Even Impact Calculator tool used for trade management. It features input fields for partial scale-out percentage, partial exit level, runner target, runner BE scratch rate, and 1R dollar risk, alongside output metric boxes showing blended win, payoff given up versus hold, and BE-adjusted average winner.",
         "keyElements": [
-          "SVG element (figure[data-tm-figure=\"calculator\"])"
+          "Live Partial Exit & Break-Even Impact Calculator header",
+          "Partial Scale-Out (%) input set to 50",
+          "Partial Exit Level (R) input set to 1.5",
+          "Runner Target (R) input set to 3",
+          "Runner BE Scratch Rate (%) input set to 25",
+          "1R Dollar Risk ($) input set to 100",
+          "Blended Win (Full Target) output showing +2.25R",
+          "Payoff Given Up vs. Hold output showing -0.75R",
+          "BE-Adjusted Avg Winner ($) output showing $188",
+          "Management Posture text displaying balanced milestone partial and protected runner information"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to track both realized runner R and equity variance in a journal",
+          "Miscalculating the impact of partial scale-outs on full target payouts"
         ],
-        "verifiedAt": "2026-12-25T18:50:03.720Z"
+        "verifiedAt": "2026-12-31T11:16:17.047Z",
+        "source": "gemini"
       }
     },
     {
@@ -251,14 +255,21 @@
       "domHash": "5078901118f00703",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-tm-figure-sequence on \"Trade Management: Partials, Break-Even, Trailing\".",
+        "summary": "The image displays a four-step pre-committed trade management protocol workflow. Step 1 is highlighted, which focuses on freezing rules before entry by writing exact partial percentages, break-even trigger, and final liquidity target prior to opening the order.",
         "keyElements": [
-          "SVG element (figure[data-tm-figure=\"sequence\"])"
+          "Four-Step Pre-Committed Trade Management Protocol title",
+          "Step 1: Freeze Rules Before Entry (highlighted)",
+          "Step 2: Execute Milestone Partial",
+          "Step 3: Shift Stop After BOS",
+          "Step 4: Trail Confirmed Structure",
+          "Instruction text for Step 1 explaining to write exact partial percentages, break-even trigger, and final liquidity target prior to opening the order"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to freeze rules before entry",
+          "Opening orders without pre-committing exact partial percentages, break-even triggers, and final liquidity targets"
         ],
-        "verifiedAt": "2026-12-25T18:51:38.742Z"
+        "verifiedAt": "2026-12-31T11:16:21.757Z",
+        "source": "gemini"
       }
     },
     {
@@ -269,14 +280,22 @@
       "domHash": "da21cde75ee68c48",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-tm-figure-checklist on \"Trade Management: Partials, Break-Even, Trailing\".",
+        "summary": "The diagram displays a checklist of six discipline gates alongside three active-management traps for trade management regarding partials, break-evens, and trailing stops.",
         "keyElements": [
-          "SVG element (figure[data-tm-figure=\"checklist\"])"
+          "Partial percentages and milestone R-levels written before opening the position.",
+          "Break-even trigger requires intermediate BOS or cleared FVG—never arbitrary green P&L.",
+          "Commission/slippage buffer considered when shifting stops near entry price.",
+          "Trailing stop method fixed upfront (confirmed swing pivots or ATR multiple).",
+          "High-impact news and session/weekend close cutoffs respected for intraday runners.",
+          "Journal logs both actual exit R and unsplit baseline R to evaluate."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Over-Trimming at +0.5R",
+          "Knee-Jerk Break-Even",
+          "Wick-Chasing Trails"
         ],
-        "verifiedAt": "2026-12-25T18:53:14.543Z"
+        "verifiedAt": "2026-12-31T11:16:25.011Z",
+        "source": "gemini"
       }
     }
   ]

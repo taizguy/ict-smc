@@ -102,7 +102,7 @@ export function correctToolDocument(r:RouteMeta,path:string){
  if(!tool){
   r.heading='Practice Lab';r.subheading='Learn it. Observe it. Test it.';
   const cards=workbenchToolCatalog.map(item=>`<article><h3><a href="${e(item.url)}">${e(item.name)}</a></h3><p>${e(item.desc)}</p><ul>${item.features.map(feature=>`<li>${e(feature)}</li>`).join('')}</ul></article>`).join('');
-  r.bodyHtml=`<section><h2>Understand the idea. Put it to work.</h2><p>Ten tools for chart practice, concept reference and honest review. New here? Start by observing a chart.</p><a href="/tools/chartlab/">Open Chart Laboratory</a></section><section><h2>Study desk</h2><p>Select a tool to open it.</p>${cards}</section>`;
+  r.bodyHtml=`<section><h2>Understand the idea. Put it to work.</h2><p>Four tools for chart practice, replay execution and honest review. New here? Start by observing a chart.</p><a href="/tools/chartlab/">Open Chart Laboratory</a></section><section><h2>Study desk</h2><p>Select a tool to open it.</p>${cards}</section>`;
  }
  r.heading=r.heading.replace(/Certification Levels/g,'Practice Progress').replace(/Certification/g,'Practice').replace(/Certified Institutional Operator/g,'Curriculum Practice Learner');
  if (parts.length > 2) {

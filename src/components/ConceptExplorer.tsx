@@ -231,10 +231,10 @@ export const ConceptExplorer: React.FC<ConceptExplorerProps> = ({
       {/* Breadcrumb Hierarchy */}
       <div className="flex items-center gap-2 text-xs font-sans tabular-nums text-ink-secondary px-1">
         <a 
-          href="/tools/" 
+          href="/" 
           className="hover:text-ink transition-colors"
         >
-          Practice Lab
+          Home
         </a>
         <ChevronRight className="w-3.5 h-3.5 text-ink-muted" />
         <a 

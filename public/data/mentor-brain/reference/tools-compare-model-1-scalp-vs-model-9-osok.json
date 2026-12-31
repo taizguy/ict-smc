@@ -65,18 +65,20 @@
       "domHash": "1b7e6ef0890b286a",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Step 4-Stage IRL ↔ ERL Liquidity Loop on \"ICT Charter Model 1 (Intraday Scalp) vs. Charter Model 9 (One Shot One Kill)\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "summary": "The interactive microstructure lab diagram illustrates Step 2 of the 4-Stage IRL to ERL Liquidity Loop, focusing on the Internal Pullback Into Discount / Premium where price retraces into an internal FVG or sweeps minor IRL without breaking external structure.",
         "keyElements": [
-          "ERL · BUYSIDE (BSL)",
-          "HTF DISCOUNT / SSL",
-          "ERL",
-          "IRL",
-          "EXEC"
+          "Interactive Lab, Side-by-Side, and Bullish Context toggle buttons",
+          "Stage 2 / 4 indicator with stages: Stage 1 - ERL Anchor, Stage 2 - IRL Pullback, Stage 3 - IRL to ERL, and Stage 4 - ERL Sweep",
+          "Graphical diagram displaying ERL Buyside, IRL, EXEC, and HTF Discount / SSL levels",
+          "Live Structural State panel showing Internal Range (IRL) and Internal Pullback Into Discount / Premium",
+          "Phase Mechanism listed as Internal FVG / IDM, Liquidity Flow as Execution Fuel, and Operator Action as LTF Entry Window",
+          "Key Invalidation Rule stating that internal swing breaks during a pullback do not reverse the higher-timeframe dealing range"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming internal swing breaks during a pullback reverse the higher-timeframe dealing range"
         ],
-        "verifiedAt": "2026-12-25T23:28:03.940Z"
+        "verifiedAt": "2026-12-31T11:20:09.408Z",
+        "source": "gemini"
       }
     }
   ]

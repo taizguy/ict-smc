@@ -1,5 +1,3 @@
-import { chapterRoutes } from './routeCatalog.generated';
-import { masterclassIndex as masterclassCollection } from './masterclassIndex.generated';
 import type { WorkbenchToolId } from '../utils/workbenchToolRoutes';
 
 /** Shared facts for the interactive directory and its prerendered reading HTML. */
@@ -62,20 +60,6 @@ export const workbenchToolCatalog: WorkbenchToolData[] = [
     accentColor: 'var(--wb-ink)'
   },
   {
-    id: 'masterclass',
-    slug: 'masterclass',
-    url: '/tools/masterclass/',
-    name: 'Masterclass Hub',
-    category: 'reference',
-    categoryLabel: 'Curriculum & Models',
-    badge: `${masterclassCollection.length} Lessons`,
-    number: '04',
-    desc: 'Independent study lessons covering PD arrays, entry frameworks, opening ranges, invalidation and risk assumptions.',
-    features: ['PD array study lessons', '5 opening range setups', 'Turtle soup & unicorn execution models'],
-    icon: 'Flame',
-    accentColor: 'var(--wb-ink)'
-  },
-  {
     id: 'journal',
     slug: 'journal',
     url: '/tools/journal/',
@@ -83,66 +67,10 @@ export const workbenchToolCatalog: WorkbenchToolData[] = [
     category: 'performance',
     categoryLabel: 'Auditing & Log',
     badge: "Trader's Audit",
-    number: '05',
+    number: '04',
     desc: 'Institutional 7-point trade audit and rule validation logger. Keep track of setups, session timing, emotional adherence, and mistake patterns.',
     features: ['7-point execution audit', 'Local storage persistence', 'Editable execution notes'],
     icon: 'BookMarked',
-    accentColor: 'var(--wb-ink)'
-  },
-  {
-    id: 'graph',
-    slug: 'knowledge-graph',
-    url: '/tools/knowledge-graph/',
-    name: 'Knowledge Graph',
-    category: 'reference',
-    categoryLabel: 'Concept Map',
-    badge: '6-Stage Pipeline',
-    number: '06',
-    desc: 'Explore the 6-stage ICT and smart money curriculum map. Trace entry models, inspect dependencies, check recall, and open chapter lessons.',
-    features: ['6-stage trading pipeline', 'Trace Setup step-by-step', 'Unified study progress'],
-    icon: 'GitFork',
-    accentColor: 'var(--wb-ink)'
-  },
-  {
-    id: 'concepts',
-    slug: 'glossary',
-    url: '/tools/glossary/',
-    name: 'Glossary & Encyclopedia',
-    category: 'reference',
-    categoryLabel: 'Institutional Glossary',
-    badge: '41 Concepts',
-    number: '07',
-    desc: 'Comprehensive multi-tier dictionary of Fair Value Gaps, Order Blocks, Liquidity Pools, Time Sessions, and Algorithmic Mechanics.',
-    features: ['Multi-tier hierarchy with deep sub-concepts', 'Tripartite explanations & chart anatomy', 'Algorithmic invalidation rules'],
-    icon: 'Layers',
-    accentColor: 'var(--wb-ink)'
-  },
-  {
-    id: 'compare',
-    slug: 'compare',
-    url: '/tools/compare/',
-    name: 'Compare Matrix',
-    category: 'reference',
-    categoryLabel: 'Side-by-Side Analysis',
-    badge: 'Distinction Rules',
-    number: '08',
-    desc: 'Rigorous side-by-side contrast of commonly confused concepts: Order Block vs Breaker Block, FVG vs IFVG, MSS vs BOS, and Liquidity Sweeps.',
-    features: ['Direct criteria comparison table', 'The decisive separation rule', 'Common retail trap scenarios'],
-    icon: 'GitCompare',
-    accentColor: 'var(--wb-ink)'
-  },
-  {
-    id: 'dashboard',
-    slug: 'profile',
-    url: '/tools/profile/',
-    name: 'Mastery Profile',
-    category: 'performance',
-    categoryLabel: 'Diagnostics & Badges',
-    badge: 'Practice',
-    number: '09',
-    desc: 'View your saved lesson completion and take fixed practice quizzes with explanations. No professional credentials are awarded.',
-    features: [`${chapterRoutes.length}-lesson completion overview`, 'Knowledge quizzes & score diagnostics', 'Device-local practice results'],
-    icon: 'Award',
     accentColor: 'var(--wb-ink)'
   },
 

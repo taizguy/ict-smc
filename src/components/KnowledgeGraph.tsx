@@ -27,7 +27,7 @@ export function setKnowledgeGraphUrdu(bundle: KnowledgeGraphUrduBundle | null) {
 export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
   initialNodeId,
 }) => {
-  const { locale } = useTranslation();
+  const { t, href, locale } = useTranslation();
   const isUr = locale === 'ur';
 
   const [urdu, setUrdu] = useState<KnowledgeGraphUrduBundle | null>(() =>
@@ -306,6 +306,13 @@ export const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({
   return (
     <div className="kg-root">
       <header className="kg-masthead">
+        <nav aria-label={t('Breadcrumb')} className="wb-breadcrumb kg-breadcrumb">
+          <a href={href('/')}>{t('Home')}</a>
+          <span aria-hidden="true">/</span>
+          <a href={href('/curriculum/')}>{t('Curriculum')}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{t('Knowledge Graph')}</span>
+        </nav>
         <div className="kg-masthead-top">
           <div className="kg-title-wrap">
             <span className="kg-eyebrow">

@@ -79,17 +79,19 @@
       "domHash": "8b6767c91c107a36",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "One term, its meaning, its boundaries—and the ideas connected to it. on \"ICT & Smart Money Concepts Glossary\". One term, its meaning, its boundaries—and the ideas connected to it.",
+        "summary": "The image illustrates the ICT & Smart Money Concepts Glossary, featuring an open book graphic labeled with A-Z and ICT/SMC, connected to concepts such as Liquidity and Structure via dashed lines.",
         "keyElements": [
-          "Liquidity",
-          "Structure",
-          "A—Z",
-          "ICT / SMC"
+          "Open book icon with text A-Z and ICT / SMC",
+          "Connected text boxes for Liquidity and Structure",
+          "Dashed lines connecting the concepts to the central book graphic",
+          "Caption text stating: One term, its meaning, its boundaries—and the ideas connected to it."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming the glossary contains terms outside of ICT and Smart Money Concepts",
+          "Treating connected concepts as unrelated individual terms without context"
         ],
-        "verifiedAt": "2026-12-25T23:57:46.906Z"
+        "verifiedAt": "2026-12-31T11:21:58.697Z",
+        "source": "gemini"
       }
     }
   ]

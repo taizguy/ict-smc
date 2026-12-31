@@ -61,21 +61,21 @@
       "domHash": "c100c1f716104bf8",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Step Bar-by-Bar: Early Trigger vs. Swing MSS on \"Changing State of Delivery (CSoD) vs. Market Structure Shift (MSS)\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "summary": "The interactive microstructure lab interface illustrates a bar-by-bar playback comparing an early CSD trigger against a swing MSS, specifically showing Bar 5 where an early CISD is triggered 1-2 bars earlier than the swing MSS.",
         "keyElements": [
-          "CISD OPEN LINE (BAR 5)",
-          "MSS SWING LINE (BAR 6)",
-          "HL1",
-          "HH1",
-          "HL2",
-          "SWEEP",
-          "CISD"
+          "Interactive Lab controls including Play and Bullish Context buttons",
+          "Timing Race bar-by-bar playback showing candlesticks labeled HL1, HH1, HL2, SWEEP, and CISD",
+          "CISD Open Line (Bar 5) and MSS Swing Line (Bar 6) indicators",
+          "Live Structural State panel showing CISD Triggered (Bar 5) with a 10 pts stop distance and 1:4.2 R:R Potential",
+          "Key Invalidation Rule regarding strict stop placement above the Bar 4 sweep high",
+          "Timeline slider with steps for Bar 4 - Sweep, Bar 5 - Early CISD, Bar 6 - Swing MSS, and Bar 8 - Expansion"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to place strict stops above the Bar 4 sweep high when using early CISD/sweep triggers",
+          "Confusing the early CISD trigger on Bar 5 with the later swing MSS on Bar 6"
         ],
-        "verifiedAt": "2026-12-25T23:18:16.290Z"
+        "verifiedAt": "2026-12-31T11:19:32.285Z",
+        "source": "gemini"
       }
     }
   ]

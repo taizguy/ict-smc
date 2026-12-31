@@ -61,20 +61,18 @@
       "domHash": "641ab38f0a89b7f6",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Test Structural Preconditions Live on \"ICT Suspension Block vs. Propulsion Block vs. Standard Order Block\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "summary": "The interactive microstructure lab interface displays a live test of structural preconditions, showing a candlestick chart schematic with labeled elements such as H1, OB, LH, Break, and Retest, alongside a live structural state panel indicating a Mitigation Block setup.",
         "keyElements": [
-          "PRIOR HIGH (UNSWEPT)",
-          "MITIGATION ZONE",
-          "H1",
-          "OB",
-          "LH",
-          "BREAK",
-          "RETEST"
+          "Precondition Switchboard with toggle buttons for Prior Liquidity Sweep, Body Close Through, FVG Overlap, and Wick > 50%",
+          "Candlestick chart visualization featuring a mitigation zone, a prior high (unswept), and labels for H1, OB, LH, Break, and Retest",
+          "Live Structural State panel displaying Mitigation Block, Failure Swing (No Sweep) to Mitigation, Liquidity Precondition, Structural Result, and Setup Classification",
+          "Key Invalidation Rule panel describing classification when no liquidity sweep occurs before the block fails"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Classifying the failed block as a Breaker when no liquidity sweep occurred prior to failure instead of identifying it as a Mitigation Block"
         ],
-        "verifiedAt": "2026-12-25T23:01:56.376Z"
+        "verifiedAt": "2026-12-31T11:21:24.713Z",
+        "source": "gemini"
       }
     }
   ]

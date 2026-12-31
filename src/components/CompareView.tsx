@@ -304,8 +304,8 @@ export const CompareView: React.FC<CompareViewProps> = ({
         canonicalPath={canonicalPath}
         breadcrumbs={[
           { name: 'Home', path: '/' },
-          { name: 'Practice Lab', path: '/tools/' },
-          { name: 'Compare Matrix', path: '/tools/compare/' },
+          { name: 'Curriculum', path: '/curriculum/' },
+          { name: 'Compare Concepts', path: '/tools/compare/' },
           ...(isHubRoute ? [] : [{ name: comparison.title, path: canonicalPath }]),
         ]}
         schema={{
@@ -331,6 +331,23 @@ export const CompareView: React.FC<CompareViewProps> = ({
         activeTool="compare"
         heading=""
         hideHeading
+        breadcrumb={
+          <nav aria-label={t('Breadcrumb')} className="wb-breadcrumb">
+            <a href={href('/')}>{t('Home')}</a>
+            <span aria-hidden="true">/</span>
+            <a href={href('/curriculum/')}>{t('Curriculum')}</a>
+            <span aria-hidden="true">/</span>
+            {isHubRoute ? (
+              <span aria-current="page">{t('Compare Concepts')}</span>
+            ) : (
+              <>
+                <a href={href('/tools/compare/')}>{t('Compare Concepts')}</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">{t(comparison.title)}</span>
+              </>
+            )}
+          </nav>
+        }
         rightControls={
           <div className="flex items-center gap-2">
             <button
@@ -383,7 +400,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
               className="text-[0.6875rem] uppercase tracking-[0.08em] font-medium"
               style={{ color: 'var(--cmp-ink-3)' }}
             >
-              {t('Practice Lab · Microstructure Reference · 20 ICT Pairings')}
+              {t('Curriculum · Microstructure Reference · 20 ICT Pairings')}
             </p>
             <h1 className="cmp-h1">
               {isHubRoute ? t('ICT & Smart Money Concept Comparison Matrix') : t(comparison.title)}

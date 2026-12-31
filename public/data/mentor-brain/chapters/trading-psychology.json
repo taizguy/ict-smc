@@ -131,21 +131,20 @@
       "domHash": "164a4c01759ac946",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Every psychological label corresponds to an observable order-ticket distortion that can be measured and blocked mechanically. on \"Trading Psychology: Fear, Greed and FOMO\". Every psychological label corresponds to an observable order-ticket distortion that can be measured and blocked mechanically.",
+        "summary": "The figure illustrates the Five Emotional Traps and Their Mechanical Damage, displaying five distinct psychological labels and their corresponding order-ticket distortions.",
         "keyElements": [
-          "1. Fear",
-          "Early Exit / Hesitation",
-          "2. Greed",
-          "Deleted Target / Hope",
-          "3. FOMO",
-          "Late Candle Chase",
-          "4. Tilt",
-          "Cognitive Fog / Drift"
+          "1. Fear: Early Exit / Hesitation",
+          "2. Greed: Deleted Target / Hope",
+          "3. FOMO: Late Candle Chase",
+          "4. Tilt: Cognitive Fog / Drift",
+          "5. Revenge: Oversized Recovery Bet"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Viewing emotional trading labels as purely psychological rather than measurable order-ticket distortions",
+          "Failing to recognize that these traps can be mechanically blocked"
         ],
-        "verifiedAt": "2026-12-25T19:20:28.855Z"
+        "verifiedAt": "2026-12-31T11:17:13.019Z",
+        "source": "gemini"
       }
     },
     {
@@ -157,19 +156,19 @@
       "domHash": "d353ef7a02d687e2",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Inserting a timed pause between an emotional trigger and the next order click breaks the automatic stimulus-response chain. on \"Trading Psychology: Fear, Greed and FOMO\". Inserting a timed pause between an emotional trigger and the next order click breaks the automatic stimulus-response chain.",
+        "summary": "The diagram compares an Unguarded Tilt Spiral against a Circuit Breaker Cooldown, illustrating how inserting a timed pause breaks the automatic stimulus-response chain between an emotional trigger and the next order click.",
         "keyElements": [
-          "Unguarded Tilt Spiral",
-          "Stop-Out -> Frustration -> Larger Lot -> Deeper Loss",
-          "No pause between orders amplifies emotional cortisol",
-          "Circuit Breaker Cooldown",
-          "Stop-Out -> 30-Min Break -> Daily Cap Check -> Calm Pass",
-          "Mandatory time friction restores cold-state reasoning"
+          "Trigger Loop title: Emotional Impulse vs. Cooldown Circuit Breaker",
+          "Unguarded Tilt Spiral process: Stop-Out to Frustration to Larger Lot to Deeper Loss",
+          "Circuit Breaker Cooldown process: Stop-Out to 30-Min Break to Daily Cap Check to Calm Pass",
+          "Explanatory text stating that no pause amplifies emotional cortisol, while mandatory time friction restores cold-state reasoning"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to insert a timed pause between an emotional trigger and the next order click",
+          "Allowing an unguarded tilt spiral to lead from a stop-out directly to frustration, larger lots, and deeper losses"
         ],
-        "verifiedAt": "2026-12-25T19:22:04.199Z"
+        "verifiedAt": "2026-12-31T11:17:15.922Z",
+        "source": "gemini"
       }
     },
     {
@@ -181,21 +180,19 @@
       "domHash": "152deaccde208db5",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "A lucky C-grade profit reinforces reckless sizing, whereas a disciplined -1R loss proves your stop guardrail functioned properly. on \"Trading Psychology: Fear, Greed and FOMO\". A lucky C-grade profit reinforces reckless sizing, whereas a disciplined -1R loss proves your stop guardrail functioned properly.",
+        "summary": "The image shows a Process-vs-Outcome 2x2 Matrix designed to separate luck from skill in trading psychology, categorizing scenarios into good or bad processes paired with wins or losses.",
         "keyElements": [
-          "Good Process + Win",
-          "Deserved Edge (+R)",
-          "Good Process + Loss",
-          "Normal Variance (-1R)",
-          "Bad Process + Win",
-          "Dangerous Trap (Luck)",
-          "Bad Process + Loss",
-          "Self-Inflicted Leak"
+          "Good Process + Win: Deserved Edge (+R)",
+          "Good Process + Loss: Normal Variance (-1R)",
+          "Bad Process + Win: Dangerous Trap (Luck)",
+          "Bad Process + Loss: Self-Inflicted Leak"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Reinforcing reckless sizing due to a lucky C-grade profit",
+          "Failing to recognize that a disciplined -1R loss proves the stop guardrail functioned properly"
         ],
-        "verifiedAt": "2026-12-25T19:23:39.600Z"
+        "verifiedAt": "2026-12-31T11:17:19.675Z",
+        "source": "gemini"
       }
     },
     {
@@ -207,18 +204,20 @@
       "domHash": "db71cd4db09905f5",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic behavioral simulation: mechanical cooldowns and daily caps isolate normal variance from account-damaging revenge spirals. on \"Trading Psychology: Fear, Greed and FOMO\". Synthetic behavioral simulation: mechanical cooldowns and daily caps isolate normal variance from account-damaging revenge spirals. Includes interactive step/playback controls.",
+        "summary": "A synthetic behavioral simulation titled Motion Study: Calm 1R Execution vs. FOMO & Revenge Tilt, demonstrating how mechanical cooldowns and daily caps isolate normal variance from account-damaging revenge spirals.",
         "keyElements": [
-          "0.0R",
-          "-3.0R",
-          "1. Baseline (+0.0R)",
-          "Calm Ready"
+          "Motion Study: Calm 1R Execution vs. FOMO & Revenge Tilt interface with interactive playback controls",
+          "Stage 1 baseline tracking starting at +0.0R with fixed 1R risk",
+          "Stage 2 showing two routine -1R stops triggering a cooldown timer with no forced re-entry",
+          "Stage 4 concluding the sample at +2.5R with disciplined execution and zero impulse leaks"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Forcing urgent re-entry after valid setups hit stops",
+          "Falling into account-damaging revenge spirals and impulse leaks",
+          "Failing to utilize mechanical cooldowns and daily caps to isolate normal variance"
         ],
-        "verifiedAt": "2026-12-25T19:25:15.871Z"
+        "verifiedAt": "2026-12-31T11:17:24.843Z",
+        "source": "gemini"
       }
     },
     {
@@ -229,14 +228,25 @@
       "domHash": "9c7fd907daadaf45",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-tp-figure-calculator on \"Trading Psychology: Fear, Greed and FOMO\".",
+        "summary": "The image shows the Live Emotional Expectancy Drag Simulator, an interactive tool used to calculate how emotional trades like FOMO and revenge trading impact overall trading performance.",
         "keyElements": [
-          "SVG element (figure[data-tp-figure=\"calculator\"])"
+          "Compliant Trades / Month input set to 30",
+          "Base Setup Expectancy (R) input set to 0.3",
+          "FOMO / Impulse Trades input set to 4",
+          "Early Fear-Cut Loss (R) input set to 1.5",
+          "Revenge Oversize Trades input set to 2",
+          "Clean Baseline Net output showing +9.00R",
+          "Emotional Leak Cost output showing -7.70R (85.56%)",
+          "Realized Net R output showing +1.30R",
+          "Behavioral Audit text highlighting severe edge erosion from impulse and revenge trades"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Allowing revenge oversize trades to wipe out disciplined setups",
+          "Cutting winning or compliant plans early due to fear",
+          "Entering impulse or FOMO trades that degrade total profitability"
         ],
-        "verifiedAt": "2026-12-25T19:26:50.564Z"
+        "verifiedAt": "2026-12-31T11:17:29.734Z",
+        "source": "gemini"
       }
     },
     {
@@ -248,21 +258,19 @@
       "domHash": "b3b2b3b3466fb877",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Structuring order tickets and alerts before price moves removes the need to rely on live emotional willpower. on \"Trading Psychology: Fear, Greed and FOMO\". Structuring order tickets and alerts before price moves removes the need to rely on live emotional willpower.",
+        "summary": "The diagram displays four mechanical nervous-system guardrails designed to remove the need to rely on live emotional willpower by structuring order tickets and alerts before price moves.",
         "keyElements": [
-          "1. 0.5%–1.0% Risk",
-          "Keeps streaks tolerable",
-          "2. Bracket Orders",
-          "Locks SL & TP at fill",
-          "3. Daily -2R/-3R Lock",
-          "Halts revenge clicks",
-          "4. Price Alerts",
-          "Prevents boredom chop"
+          "1. 0.5%-1.0% Risk: Keeps streaks tolerable",
+          "2. Bracket Orders: Locks SL & TP at fill",
+          "3. Daily -2R/-3R Lock: Halts revenge clicks",
+          "4. Price Alerts: Prevents boredom chop"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Relying on live emotional willpower instead of mechanical guardrails",
+          "Failing to structure order tickets and alerts before price moves"
         ],
-        "verifiedAt": "2026-12-25T19:28:24.992Z"
+        "verifiedAt": "2026-12-31T11:17:32.188Z",
+        "source": "gemini"
       }
     },
     {
@@ -273,15 +281,20 @@
       "domHash": "343fc8bb50c819bd",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Visual data-tp-figure-sequence on \"Trading Psychology: Fear, Greed and FOMO\". Includes interactive step/playback controls.",
+        "summary": "The image shows a diagram titled 'Four-Step Post-Loss Emotional Reset Protocol' which outlines four sequential steps to manage emotions after a trading loss.",
         "keyElements": [
-          "INTERACTIVE element (figure[data-tp-figure=\"sequence\"])"
+          "1. Pause & Close Ticket",
+          "2. Audit Daily Cap",
+          "3. Grade the Setup",
+          "4. Re-Enter Cold State",
+          "Instruction to step away from live candlesticks for at least 30 minutes immediately after any stop-out or frustrated impulse"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to step away from live candlesticks after a stop-out or frustrated impulse",
+          "Proceeding without completing the emotional reset protocol"
         ],
-        "verifiedAt": "2026-12-25T19:29:59.685Z"
+        "verifiedAt": "2026-12-31T11:17:35.624Z",
+        "source": "gemini"
       }
     },
     {
@@ -292,14 +305,18 @@
       "domHash": "f0139854394ec097",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-tp-figure-checklist on \"Trading Psychology: Fear, Greed and FOMO\".",
+        "summary": "The diagram displays three psychological traps and a list of six pre-session mental gates designed to manage trading psychology regarding fear, greed, and FOMO.",
         "keyElements": [
-          "SVG element (figure[data-tp-figure=\"checklist\"])"
+          "Three Psychological Traps: Chasing Missed Candles, Widening Live Stops, and Mid-Session Rule Hopping",
+          "Six Pre-Session Mental Gates covering rested mental states, fixed fractional risk, daily drawdown caps, cooldown timers, bracket orders, and loss acceptance"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Chasing extended moves without structural invalidation due to FOMO",
+          "Moving stops further away to avoid feeling wrong, turning a fixed 1R loss into an unbounded account hit",
+          "Switching timeframes or entry triggers mid-session after two normal stops"
         ],
-        "verifiedAt": "2026-12-25T19:31:35.604Z"
+        "verifiedAt": "2026-12-31T11:17:40.257Z",
+        "source": "gemini"
       }
     }
   ]

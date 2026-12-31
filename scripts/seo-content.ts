@@ -346,9 +346,32 @@ export function enrichRoute(r: RouteMeta, routes: RouteMeta[]) {
   }
   const parentRoutes = routes.filter(c => c !== r && c.canonical !== 'https://learnsmc.xyz/' &&
     path.startsWith(new URL(c.canonical).pathname)).sort((a, b) => a.canonical.length - b.canonical.length);
-  const crumbs = chapter ? lessonBreadcrumbs(chapter).map(crumb => ({ name: crumb.name, url: `https://learnsmc.xyz${crumb.path}` })) : [{ name: 'Home', url: 'https://learnsmc.xyz/' },
-    ...parentRoutes.map(p => ({ name: new URL(p.canonical).pathname===masterclassHubPath?`Masterclass hub: ${masterclassHubLessons.length} lessons`:p.heading, url: p.canonical })),
-    ...(path === '/' ? [] : [{ name: r.heading, url: r.canonical }])];
+  const crumbs = chapter
+    ? lessonBreadcrumbs(chapter).map(crumb => ({ name: crumb.name, url: `https://learnsmc.xyz${crumb.path}` }))
+    : path.startsWith('/tools/compare/')
+      ? [
+          { name: 'Home', url: 'https://learnsmc.xyz/' },
+          { name: 'Curriculum', url: 'https://learnsmc.xyz/curriculum/' },
+          { name: 'Compare Concepts', url: 'https://learnsmc.xyz/tools/compare/' },
+          ...(path === '/tools/compare/' ? [] : [{ name: r.heading, url: r.canonical }]),
+        ]
+      : path === '/tools/knowledge-graph/'
+        ? [
+            { name: 'Home', url: 'https://learnsmc.xyz/' },
+            { name: 'Curriculum', url: 'https://learnsmc.xyz/curriculum/' },
+            { name: 'Knowledge Graph', url: 'https://learnsmc.xyz/tools/knowledge-graph/' },
+          ]
+        : path.startsWith('/tools/profile/')
+          ? [
+              { name: 'Home', url: 'https://learnsmc.xyz/' },
+              { name: 'Mastery Profile', url: 'https://learnsmc.xyz/tools/profile/' },
+              ...(path === '/tools/profile/'
+                ? []
+                : [{ name: path.startsWith('/tools/profile/roadmap/') ? 'Roadmap' : path === '/tools/profile/exams/' ? 'Practice Exams' : r.heading, url: r.canonical }]),
+            ]
+          : [{ name: 'Home', url: 'https://learnsmc.xyz/' },
+            ...parentRoutes.map(p => ({ name: new URL(p.canonical).pathname===masterclassHubPath?`Masterclass hub: ${masterclassHubLessons.length} lessons`:p.heading, url: p.canonical })),
+            ...(path === '/' ? [] : [{ name: r.heading, url: r.canonical }])];
   if (path !== '/' && !path.startsWith('/articles/')) r.bodyHtml = `<nav aria-label="Breadcrumb">${crumbs.map(c => link(new URL(c.url).pathname, c.name)).join(' / ')}</nav>` + r.bodyHtml;
   if (['/', '/curriculum/', '/about/', '/contact/'].includes(path) || path.startsWith('/tools/compare/')) {
     const revision = path === '/about/' ? authorProfileRevision : focusKind ? { iso: searchFocusRevision.iso, label: searchFocusRevision.iso } : path === '/curriculum/' || path === '/' ? chapterIllustrationRevision : publisherPageRevision;

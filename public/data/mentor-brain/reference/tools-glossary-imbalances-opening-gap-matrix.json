@@ -58,7 +58,7 @@
       "domHash": "1707c997259705e0",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: selected close 100 and reopen 104 define a 100–104 gap with 50% midpoint 102. A partial return to 102 differs from a full traversal or a close below 100 invalidating midpoint support. on \"NDOG & NWOG\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: selected close 100 and reopen 104 define a 100–104 gap with 50% mi",
+        "summary": "The schematic diagram illustrates NDOG and NWOG concepts by showing a gap formed between the prior close and session reopen prices, featuring a 50% midpoint test and full traversal tracking.",
         "keyElements": [
           "Prior Close",
           "Session Break",
@@ -68,9 +68,12 @@
           "Close beyond gap = full traversal"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing NDOG, NWOG, and RTH gaps with three-candle FVGs",
+          "Mistaking a partial return to the midpoint for a full traversal or invalidation",
+          "Failing to recognize a close below the gap as invalidating midpoint support"
         ],
-        "verifiedAt": "2026-12-26T00:55:02.312Z"
+        "verifiedAt": "2026-12-31T11:23:36.221Z",
+        "source": "gemini"
       }
     }
   ]

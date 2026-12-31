@@ -59,20 +59,22 @@
       "domHash": "23ebd95a592a0daf",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Test the Body-Close Threshold Live on \"Standard IFVG & Reaper: Definition and Source Context\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "summary": "The interactive microstructure lab screenshot illustrates testing the body-close threshold live, showing an imbalance zone with candles C1 through C4, where Candle 4 taps the 3-candle imbalance and closes respecting the zone boundary for a bullish context.",
         "keyElements": [
-          "IMBALANCE ZONE (FVG)",
-          "50% CE",
-          "C1",
-          "C2",
-          "C3",
-          "C4 (DRAG)",
-          "EXPANSION →"
+          "Interactive Microstructure Lab heading Test the Body-Close Threshold Live",
+          "Chart featuring candles C1, C2, C3, and C4 (DRAG)",
+          "Imbalance Zone (FVG) with a 50% CE line",
+          "Live Structural State displaying Active Bull FVG and Imbalance Respected - Continuation Valid",
+          "Reaction Candle Close Level slider showing 24% Inside / Respecting Zone",
+          "Control buttons for Respect (FVG), CE 50% Touch, Wick Breach Only, and Body Close Flip (IFVG)",
+          "Key Invalidation Rule regarding wick penetration vs. candle body close"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming a wick through the far edge is an inversion",
+          "Failing to wait for a decisive candle body close beyond the zone to flip polarity"
         ],
-        "verifiedAt": "2026-12-25T23:00:17.285Z"
+        "verifiedAt": "2026-12-31T11:21:16.305Z",
+        "source": "gemini"
       }
     }
   ]

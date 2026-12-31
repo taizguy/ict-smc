@@ -73,20 +73,20 @@
       "domHash": "23ebd95a592a0daf",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Test the Body-Close Threshold Live on \"Fair Value Gap (FVG) vs. Inverse Fair Value Gap (IFVG)\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "summary": "An interactive microstructure lab interface demonstrating the Body-Close Threshold Live for Fair Value Gaps (FVG) vs. Inverse Fair Value Gaps (IFVG). It shows candle charts labeled C1, C2, C3, and C4 with an active bull FVG imbalance zone, live structural state indicators, and controls for testing reaction candle close levels.",
         "keyElements": [
-          "IMBALANCE ZONE (FVG)",
-          "50% CE",
-          "C1",
-          "C2",
-          "C3",
-          "C4 (DRAG)",
-          "EXPANSION →"
+          "Interactive Microstructure Lab header with 'Test the Body-Close Threshold Live'",
+          "Candle chart area displaying C1, C2, C3, and C4 with an Imbalance Zone (FVG) and 50% CE line",
+          "Live Structural State panel showing 'Imbalance Respected — Continuation Valid' and active bull FVG status",
+          "Reaction Candle Close Level controls and preset buttons including Respect (FVG), CE 50% Touch, Wick Breach Only, and Body Close Flip (IFVG)",
+          "Key Invalidation Rule text explaining that a wick through the far edge is not an inversion and only a decisive candle body close beyond the zone flips polarity"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating a wick through the far edge as an inversion",
+          "Failing to wait for a decisive candle body close beyond the zone before assuming a polarity flip"
         ],
-        "verifiedAt": "2026-12-25T22:57:01.006Z"
+        "verifiedAt": "2026-12-31T11:19:43.858Z",
+        "source": "gemini"
       }
     }
   ]

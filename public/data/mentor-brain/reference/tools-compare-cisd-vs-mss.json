@@ -63,21 +63,20 @@
       "domHash": "c100c1f716104bf8",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Step Bar-by-Bar: Early Trigger vs. Swing MSS on \"CISD (Change in State of Delivery) vs. MSS (Market Structure Shift)\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "summary": "The image shows an interactive microstructure lab breaking down the step bar-by-bar difference between an early CISD trigger and a swing MSS, specifically highlighting Bar 5 with an early CISD active state.",
         "keyElements": [
-          "CISD OPEN LINE (BAR 5)",
-          "MSS SWING LINE (BAR 6)",
-          "HL1",
-          "HH1",
-          "HL2",
-          "SWEEP",
-          "CISD"
+          "Interactive Microstructure Lab title and controls for Bar-by-Bar Playback",
+          "Live Structural State showing CISD TRIGGERED (BAR 5)",
+          "Delivery Open Broken 1-2 Bars Early metric panel",
+          "Stop Distance of 10 pts (Tight Stop)",
+          "R:R Delta showing 1:4.2 R:R Potential",
+          "Key Invalidation Rule detailing strict stop placement above the Bar 4 sweep high"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to place strict stops above the Bar 4 sweep high when using early CISD/Sweep triggers"
         ],
-        "verifiedAt": "2026-12-25T23:31:19.840Z"
+        "verifiedAt": "2026-12-31T11:19:25.255Z",
+        "source": "gemini"
       }
     }
   ]

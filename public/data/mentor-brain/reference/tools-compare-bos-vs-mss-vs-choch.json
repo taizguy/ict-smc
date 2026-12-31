@@ -76,21 +76,22 @@
       "domHash": "c100c1f716104bf8",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Step Bar-by-Bar: Early Trigger vs. Swing MSS on \"BOS vs. MSS vs. CHoCH\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "summary": "The interactive microstructure lab screenshot illustrates a step bar-by-bar playback titled Early Trigger vs. Swing MSS, highlighting an Early CISD active signal on Bar 5 where delivery open is broken 1-2 bars early.",
         "keyElements": [
-          "CISD OPEN LINE (BAR 5)",
-          "MSS SWING LINE (BAR 6)",
-          "HL1",
-          "HH1",
-          "HL2",
-          "SWEEP",
-          "CISD"
+          "Timing Race - Bar-by-Bar Playback at Bar 5 / 8",
+          "CISD Open Line (Bar 5) and MSS Swing Line (Bar 6)",
+          "Live Structural State showing CISD Triggered (Bar 5)",
+          "Stop Distance of 10 pts (Tight Stop)",
+          "R:R Delta of 1:4.2 R:R Potential",
+          "Active Signal showing Early CISD Active",
+          "Key Invalidation Rule requiring strict stop placement above the Bar 4 sweep high"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to place strict stops above the Bar 4 sweep high when using early CISD/sweep triggers",
+          "Confusing early CISD triggers with swing MSS which occurs later on Bar 6"
         ],
-        "verifiedAt": "2026-12-25T23:13:21.402Z"
+        "verifiedAt": "2026-12-31T11:19:07.475Z",
+        "source": "gemini"
       }
     }
   ]

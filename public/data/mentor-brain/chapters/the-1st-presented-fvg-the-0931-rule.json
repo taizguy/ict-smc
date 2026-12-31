@@ -99,21 +99,18 @@
       "domHash": "06951cdc778f116c",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Write bar timestamps alongside recognition times so neither a 09:30 open candle nor a 10:20 high contaminates earlier plans. on \"ICT First Presented FVG and First-Hour Range\". Write bar timestamps alongside recognition times so neither a 09:30 open candle nor a 10:20 high contaminates earlier plans.",
+        "summary": "The figure illustrates the ICT First Presented FVG (09:31-10:00) alongside the First-Hour Dealing Range (09:30-10:30), showing specific criteria for candle closes, price balance departure, selection, entry, invalidation, and range levels.",
         "keyElements": [
-          "1st Presented FVG (09:31–10:00)",
-          "1. Wait for Candle 3 close (09:31+)",
-          "2. Depart prior balance (99–104 -> 104–106)",
-          "Separate Selection, Entry (105 CE), & Invalidation (<104)",
-          "First-Hour Range (09:30–10:30)",
-          "09:50 Running: 100–110 (Mid 105)",
-          "10:30 Frozen: 100–116 (D=16, Mid 108)",
-          "±0.5D: 92 / 124 | ±1.0D: 84 / 132"
+          "1st Presented FVG (09:31-10:00) with steps for waiting for Candle 3 close (09:31+) and departing prior balance (99-104 -> 104-106)",
+          "Separate Selection, Entry (105 CE), and Invalidation (<104)",
+          "First-Hour Range (09:30-10:30) displaying 09:50 Running and 10:30 Frozen values",
+          "Standard deviation levels including plus or minus 0.5D and plus or minus 1.0D"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Allowing a 09:30 open candle or a 10:20 high to contaminate earlier plans by failing to write bar timestamps alongside recognition times"
         ],
-        "verifiedAt": "2026-12-25T09:12:06.746Z"
+        "verifiedAt": "2026-12-31T11:12:19.409Z",
+        "source": "gemini"
       }
     },
     {
@@ -125,20 +122,21 @@
       "domHash": "118a6b7b5668f80d",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "If rejected Candidate A later bounces, log it honestly to measure the cost of your departure filter rather than changing rules mid-study. on \"ICT First Presented FVG and First-Hour Range\". If rejected Candidate A later bounces, log it honestly to measure the cost of your departure filter rather than changing rules mid-study.",
+        "summary": "The figure illustrates a worked selection demonstrating the rejection of Candidate A (101-102) because it is stuck inside balance, and the selection of Candidate B (104-106) which qualifies as a departure FVG.",
         "keyElements": [
-          "Candidate A: 101–102 (Rejected)",
-          "Prior Balanced Area (99–104)",
-          "Genuine FVG, yet stuck inside balance",
-          "Candidate B: 104–106 (Qualifies)",
-          "Departure FVG 104–106 | CE = 105",
+          "Worked Selection: Reject Candidate A (101-102), Select Candidate B (104-106)",
+          "Candidate A: 101-102 (Rejected) - Genuine FVG, yet stuck inside balance",
+          "Prior Balanced Area (99-104)",
+          "Candidate B: 104-106 (Qualifies)",
+          "Departure FVG 104-106 | CE = 105",
           "105.5 enters B without hitting 105 CE",
           "104.5 crosses CE; fill depends on order & liquidity"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Changing rules mid-study when rejected Candidate A later bounces instead of logging it honestly to measure the cost of the departure filter"
         ],
-        "verifiedAt": "2026-12-25T09:13:41.678Z"
+        "verifiedAt": "2026-12-31T11:12:22.676Z",
+        "source": "gemini"
       }
     },
     {
@@ -150,22 +148,20 @@
       "domHash": "2968d94c7627947e",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Compare CE retest fills, close-below-104 invalidations, and unfilled 105.5 misses under the same pre-declared rule. on \"ICT First Presented FVG and First-Hour Range\". Compare CE retest fills, close-below-104 invalidations, and unfilled 105.5 misses under the same pre-declared rule. Includes interactive step/playback controls.",
+        "summary": "The screenshots display an interactive tool demonstrating the ICT First Presented FVG (Fair Value Gap) concept for the 104-106 range. Stage 4 shows price rallying toward 116 by 10:30, freezing the 100-116 first-hour range under the 'CE 105 Retest Hold' scenario.",
         "keyElements": [
-          "CE 105 (FVG 104–106)",
-          "09:30",
-          "09:31",
-          "09:32",
-          "FVG 104–106 | CE 105",
-          "Confirmed at C3 close",
-          "09:32 Low: 106.0",
-          "Retest & hold"
+          "Interactive First Presented FVG (104-106) Outcome Stage (Synthetic)",
+          "Stage 4: Hold & 116 High with price rallying toward 116 by 10:30",
+          "FVG 104-106 | CE 105 Confirmed at C3 close",
+          "10:30 Low: 109.2 Retest & hold",
+          "First-hour range metrics (D=16, +0.5D=124)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Confusing CE retest fills with close-below-104 invalidations or unfilled 105.5 misses",
+          "Misinterpreting stage progression without following the step-by-step replay controls"
         ],
-        "verifiedAt": "2026-12-25T09:15:18.394Z"
+        "verifiedAt": "2026-12-31T11:12:27.227Z",
+        "source": "gemini"
       }
     },
     {
@@ -177,21 +173,17 @@
       "domHash": "277186d243824ca5",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Also record unfilled moves that leave 104–106 without returning to 105—never chase or log an unexecuted move as a win. on \"ICT First Presented FVG and First-Hour Range\". Also record unfilled moves that leave 104–106 without returning to 105—never chase or log an unexecuted move as a win.",
+        "summary": "The diagram illustrates three separate decisions involved in trading the first presented FVG: Selection, Entry Price, and Invalidation, accompanied by instructions to record unfilled moves and avoid logging unexecuted moves as wins.",
         "keyElements": [
-          "1. Selection",
-          "Bullish 104–106 / Bearish 106–108",
-          "Context + C3 close",
-          "2. Entry Price",
-          "Edge 106 vs. CE 105 vs. Deeper",
-          "Different fill statistics",
-          "3. Invalidation",
-          "Close < 104 vs. Swing Stop"
+          "1. Selection: Bullish 104-106 / Bearish 106-108, Context + C3 close",
+          "2. Entry Price: Edge 106 vs. CE 105 vs. Deeper, Different fill statistics",
+          "3. Invalidation: Close < 104 vs. Swing Stop, Never assume chart supplies it"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Never chase or log an unexecuted move as a win"
         ],
-        "verifiedAt": "2026-12-25T09:16:52.759Z"
+        "verifiedAt": "2026-12-31T11:12:30.406Z",
+        "source": "gemini"
       }
     },
     {
@@ -203,21 +195,22 @@
       "domHash": "a6ada2cba6ee63ea",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Arithmetic projections describe measured range multiples, not guaranteed targets or statistical confidence bounds. on \"ICT First Presented FVG and First-Hour Range\". Arithmetic projections describe measured range multiples, not guaranteed targets or statistical confidence bounds.",
+        "summary": "The diagram compares the First-Hour Range (09:30-10:30) using a running projection at 09:50 versus a frozen projection at the 10:30 close, showing that arithmetic projections describe measured range multiples rather than guaranteed targets or statistical confidence bounds.",
         "keyElements": [
-          "At 09:50 (Running)",
-          "100 – 110 (Mid: 105)",
-          "10:20 high (116) is NOT known yet",
-          "Keep screenshot separate",
-          "At 10:30 Close (Frozen: 09:30–10:29 Bars)",
-          "100 – 116 | D = 16 | Mid = 108",
-          "+0.5D = 124 | +1.0D = 132",
-          "-0.5D = 92 | -1.0D = 84"
+          "First-Hour Range (09:30-10:30): Running 09:50 vs. Frozen 10:30 Projections",
+          "At 09:50 (Running) showing range 100 - 110 with Mid 105, noting 10:20 high (116) is NOT known yet",
+          "At 10:30 Close (Frozen: 09:30-10:29 Bars) showing range 100 - 116, D = 16, Mid = 108",
+          "Positive arithmetic projections: +0.5D = 124 and +1.0D = 132",
+          "Negative arithmetic projections: -0.5D = 92 and -1.0D = 84",
+          "Note stating 123.75 is untouched vs. 124-log strictly",
+          "Caption explaining that arithmetic projections describe measured range multiples, not guaranteed targets or statistical confidence bounds"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating arithmetic projections as guaranteed targets or statistical confidence bounds",
+          "Assuming future high values are known during the running phase at 09:50"
         ],
-        "verifiedAt": "2026-12-25T09:18:28.233Z"
+        "verifiedAt": "2026-12-31T11:12:35.799Z",
+        "source": "gemini"
       }
     },
     {
@@ -229,14 +222,26 @@
       "domHash": "98eff83ca7c3a4d3",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Verify both bar recognition timestamps and order-fill assumptions before judging first-hour results. on \"ICT First Presented FVG and First-Hour Range\". Verify both bar recognition timestamps and order-fill assumptions before judging first-hour results.",
+        "summary": "The image shows the First Presented FVG (CE) & First-Hour Projection Calculator (Synthetic), detailing inputs for FVG Candle 1 High, FVG Candle 3 Low, First-Hour High, First-Hour Low, and Clock Time, along with calculated outputs such as FVG CE, 1H Midpoint, and projections.",
         "keyElements": [
-          "SVG element (figure[data-fpfvg-figure=\"calculator\"])"
+          "FVG Candle 1 High input set to 104",
+          "FVG Candle 3 Low input set to 106",
+          "First-Hour High (H) input set to 116",
+          "First-Hour Low (L) input set to 100",
+          "Clock Time dropdown set to 10:30+ ET (Range Frozen)",
+          "FVG CE (50%) calculated output as 105.00",
+          "1H Midpoint (D) calculated output as 108.00 (16.0)",
+          "Plus or minus 0.5D Projections calculated as 92.0 / 124.0",
+          "Plus or minus 1.0D Projections calculated as 84.0 / 132.0"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to keep Selection, Entry, and Invalidation distinct",
+          "Logging levels loosely instead of strictly as untouched, touched, or passed",
+          "Rounding prices like a 123.75 high into a 124 hit",
+          "Neglecting to verify bar recognition timestamps and order-fill assumptions before judging first-hour results"
         ],
-        "verifiedAt": "2026-12-25T09:20:04.869Z"
+        "verifiedAt": "2026-12-31T11:12:38.898Z",
+        "source": "gemini"
       }
     },
     {
@@ -248,15 +253,21 @@
       "domHash": "a1e31a0359260e42",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Recognition and participation are different results—never credit an unreturned order with a fictional fill. on \"ICT First Presented FVG and First-Hour Range\". Recognition and participation are different results—never credit an unreturned order with a fictional fill. Includes interactive step/playback controls.",
+        "summary": "An interactive 4-step sequence interface explaining the ICT First Presented FVG and First-Hour Range concept, focusing on Step 1: Mark Prior Balance Before 09:30 Bell.",
         "keyElements": [
-          "INTERACTIVE element (figure[data-fpfvg-figure=\"sequence\"])"
+          "Interactive 4-Step 09:31 FVG & 10:30 Range Sequence",
+          "Step 1 highlighted interface",
+          "Step 1 instruction to mark prior balance before 09:30 bell",
+          "Candidate A vs. B filtering objective",
+          "Caption regarding recognition and participation differences"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Crediting an unreturned order with a fictional fill",
+          "Failing to mark the pre-open balance before 09:30",
+          "Confusing recognition with participation"
         ],
-        "verifiedAt": "2026-12-25T09:21:41.207Z"
+        "verifiedAt": "2026-12-31T11:12:42.879Z",
+        "source": "gemini"
       }
     },
     {
@@ -268,14 +279,23 @@
       "domHash": "5dd12bd2c1f26c14",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "First presented means first qualified in context—not automatically best or guaranteed to fill. on \"ICT First Presented FVG and First-Hour Range\". First presented means first qualified in context—not automatically best or guaranteed to fill.",
+        "summary": "The image shows a 6-Gate First Presented FVG & First-Hour Checklist interface used in trading education. It outlines six specific conditions or gates involving balanced areas, candle timestamps, selection and entry rules, logging moves, keeping screenshots separate, and handling no-trade verdicts.",
         "keyElements": [
-          "SVG element (figure[data-fpfvg-figure=\"checklist\"])"
+          "Marking the preceding balanced area before 09:30",
+          "Recording candle bar timestamp and candle 3 close recognition time (09:31+)",
+          "Separating Selection, Entry, and Invalidation",
+          "Logging unfilled no-return moves and rejected inside-balance winners",
+          "Keeping the 09:50 running screenshot separate from the 10:30 frozen range",
+          "Allowing a no-trade verdict when neither acceptance nor failure is confirmed"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Drawing a balanced area around a winning FVG rather than marking the preceding balanced area before 09:30",
+          "Failing to separate selection, entry, and invalidation rules",
+          "Not keeping running screenshots separate from frozen ranges",
+          "Forcing a trade when neither upper acceptance nor lower failure is confirmed"
         ],
-        "verifiedAt": "2026-12-25T09:23:16.504Z"
+        "verifiedAt": "2026-12-31T11:12:46.724Z",
+        "source": "gemini"
       }
     }
   ]

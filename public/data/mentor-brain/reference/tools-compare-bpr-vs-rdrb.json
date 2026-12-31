@@ -61,20 +61,20 @@
       "domHash": "dae51f524a7bf4f0",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Test Balanced Price Range Overlap & Revisit on \"Balanced Price Range (BPR) vs. ICT RDRB (Redelivered BPR)\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "summary": "The image shows an interactive microstructure lab interface for testing balanced price range overlap and revisit concepts, displaying a chart with candles C1 through C4, structural state indicators, and evaluation metrics.",
         "keyElements": [
-          "BPR OVERLAP BAND",
-          "50% BPR",
-          "C1",
-          "C2",
-          "C3",
-          "C4 (DRAG)",
-          "EXPANSION →"
+          "Interactive Lab controls with Bullish Context and 50% BPR Midpoint toggles",
+          "Candlestick chart displaying C1, C2, C3, and C4 candles with a BPR Overlap Band",
+          "Live Structural State panel showing BPR HELD and Opposing Gap Overlap Respected",
+          "Metrics including Wick Penetration showing Shallow Entry, Body Close vs. Boundary as Respected, and Bullish Continuation bias",
+          "Key Invalidation Rule explaining that a wick through the far edge is not an inversion without a decisive candle body close beyond the zone"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating a wick through the far edge as an immediate zone inversion",
+          "Ignoring the 50% BPR midpoint and zone boundaries during a revisit test"
         ],
-        "verifiedAt": "2026-12-25T23:03:33.932Z"
+        "verifiedAt": "2026-12-31T11:19:15.085Z",
+        "source": "gemini"
       }
     }
   ]

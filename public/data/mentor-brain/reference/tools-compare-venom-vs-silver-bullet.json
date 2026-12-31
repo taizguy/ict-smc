@@ -61,21 +61,21 @@
       "domHash": "c100c1f716104bf8",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Step Bar-by-Bar: Early Trigger vs. Swing MSS on \"Venom Model vs. Silver Bullet\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "summary": "The image shows an interactive microstructure lab detailing a step bar-by-bar playback titled 'Early Trigger vs. Swing MSS' at Bar 5 out of 8. It highlights that the delivery open is broken 1-2 bars early when Bar 5 closes below the Bar 4 open (CISD), showing an active Early CISD signal with a tight stop distance of 10 pts and a 1:4.2 R:R Potential.",
         "keyElements": [
-          "CISD OPEN LINE (BAR 5)",
-          "MSS SWING LINE (BAR 6)",
-          "HL1",
-          "HH1",
-          "HL2",
-          "SWEEP",
-          "CISD"
+          "Interactive Microstructure Lab title: Step Bar-by-Bar: Early Trigger vs. Swing MSS",
+          "Playback showing Bar 5 / 8 with indicators for HL1, HH1, HL2, SWEEP, and CISD",
+          "CISD Open Line (Bar 5) and MSS Swing Line (Bar 6) labeled on the chart",
+          "Live Structural State showing CISD Triggered (Bar 5) with Delivery Open Broken 1-2 Bars Early",
+          "Stop Distance of 10 pts (Tight Stop) and R:R Delta of 1:4.2 R:R Potential",
+          "Key Invalidation Rule requiring strict stop placement above the Bar 4 sweep high for early CISD/Sweep triggers"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Failing to place strict stops above the Bar 4 sweep high when using early CISD/Sweep triggers",
+          "Confusing the early CISD trigger on Bar 5 with the later swing MSS on Bar 6"
         ],
-        "verifiedAt": "2026-12-25T23:36:12.252Z"
+        "verifiedAt": "2026-12-31T11:21:48.468Z",
+        "source": "gemini"
       }
     }
   ]

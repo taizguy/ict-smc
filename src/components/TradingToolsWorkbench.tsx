@@ -86,7 +86,7 @@ export const TradingToolsWorkbench: React.FC<TradingToolsWorkbenchProps> = ({
   profileExamSlug,
   deliveryModuleSlug
 }) => {
-  const { t, locale } = useTranslation();
+  const { t, href, locale } = useTranslation();
   const [activeTool, setActiveTool] = useState<TradingToolId | 'overview'>(initialTool);
   const [, setLoadTick] = useState(0);
 
@@ -204,7 +204,27 @@ export const TradingToolsWorkbench: React.FC<TradingToolsWorkbenchProps> = ({
   return (
     <div data-workbench-tool={activeTool} className="wb-suite workbench-pages academy-surface space-y-8 sm:space-y-12 pb-20 text-ink">
 
-      {activeTool !== 'compare' && activeTool !== 'graph' && <WorkbenchHeader activeTool={activeTool} heading={resolvedHeading} />}
+      {activeTool !== 'compare' && activeTool !== 'graph' && (
+        <WorkbenchHeader
+          activeTool={activeTool}
+          heading={resolvedHeading}
+          breadcrumb={activeTool === 'dashboard' ? (
+            <nav aria-label={t('Breadcrumb')} className="wb-breadcrumb">
+              <a href={href('/')}>{t('Home')}</a>
+              <span aria-hidden="true">/</span>
+              {profileSubTab && profileSubTab !== 'cockpit' ? (
+                <>
+                  <a href={href('/tools/profile/')}>{t('Mastery Profile')}</a>
+                  <span aria-hidden="true">/</span>
+                  <span aria-current="page">{t(profileSubTab === 'roadmap' ? 'Roadmap' : 'Practice Exams')}</span>
+                </>
+              ) : (
+                <span aria-current="page">{t('Mastery Profile')}</span>
+              )}
+            </nav>
+          ) : undefined}
+        />
+      )}
 
       {/* Render Active Tool Content */}
       <div className="workbench-content">

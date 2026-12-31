@@ -316,7 +316,7 @@ async function markChapterReadAndVerify(
         'critical',
         'state_sync',
         route,
-        `Missing "Mark this note as read" button (${CHAPTER_READ_BUTTON_SELECTOR})`,
+        `Missing "Mark this chapter as completed" button (${CHAPTER_READ_BUTTON_SELECTOR})`,
         undefined,
         screenshotPath,
       ),

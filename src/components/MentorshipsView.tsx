@@ -16,7 +16,7 @@ import { MentorshipsTeaser } from './MentorshipsTeaser';
 export { MentorshipsTeaser };
 
 export function MentorshipsView({ slug, embedded = false }: { slug?: string; embedded?: boolean }) {
-  const {message}=useTranslation();
+  const {t,message}=useTranslation();
   const [visibleCount,setVisibleCount]=useState(24);
   const track = mentorshipTracks.find(t => t.slug === slug);
   const [completed, setCompleted] = useState<number[]>([]);
@@ -80,7 +80,7 @@ export function MentorshipsView({ slug, embedded = false }: { slug?: string; emb
       <section className="mentorship-track-intro">
         <div className="mentorship-intro"><h2>What is different here?</h2><p>{track.difference}</p><h3>Who is this for?</h3><p>{track.audience}</p><h3>Before you start</h3><p>{track.prerequisite}</p></div>
         <aside className="mentorship-study-card"><p className="mentorship-eyebrow">Your next study step</p>
-          <p><bdi dir="ltr"><strong>{notes.filter(c => completed.includes(c.id)).length}</strong> / {notes.length}</bdi>{' '}<span>related notes completed</span></p>
+          <p><bdi dir="ltr"><strong>{notes.filter(c => completed.includes(c.id)).length}</strong> / {notes.length}</bdi>{' '}<span>{t('related chapters completed')}</span></p>
           {nextNote && <a className="mentorship-action" href={mentorshipLessonPath(nextNote.slug, track.slug)}>Continue the reading path →</a>}
           <p className="mentorship-small">Shared notes retain your existing chapter progress. The recording checklist is separate and saved on this device.</p>
           <a href="#source-recordings">Browse original recordings ↓</a>

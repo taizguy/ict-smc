@@ -60,21 +60,22 @@
       "domHash": "2902b66210d32dad",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: candle 1 high 100 and candle 3 low 102 define a bullish zone 100–102, midpoint 101. A third-candle low of 99.5 instead overlaps and leaves no bullish FVG. on \"Fair value gap\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: candle 1 high 100 and candle 3 low 102 define a bullish zone 100–102, midpoint 101. A third-",
+        "summary": "The diagram is a schematic representation of a bullish Fair Value Gap (FVG) defined across three consecutive candles, showing the relationship between Candle 1 high, Candle 2 displacement, and Candle 3 low along with the 50% CE midpoint and a Retest Hold scenario.",
         "keyElements": [
           "Candle 1",
-          "C1 High (Far Edge)",
           "C2 (Displacement)",
           "Candle 3",
           "C3 Low (Near Edge)",
           "50% CE Midpoint",
-          "Retest Hold",
-          "Close below C1 High invalidates"
+          "C1 High (Far Edge)",
+          "Retest Hold"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "A third-candle low overlapping and leaving no bullish FVG",
+          "Close below C1 High invalidates the pattern"
         ],
-        "verifiedAt": "2026-12-26T00:18:52.420Z"
+        "verifiedAt": "2026-12-31T11:22:48.182Z",
+        "source": "gemini"
       }
     }
   ]

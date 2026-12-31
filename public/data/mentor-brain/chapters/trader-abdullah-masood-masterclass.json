@@ -168,21 +168,18 @@
       "domHash": "5a76b0f89875e83e",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Treat the four pillars as falsifiable study questions rather than a guaranteed daily outcome machine. on \"Gold Trading: Daily Bias and Sessions\". Treat the four pillars as falsifiable study questions rather than a guaranteed daily outcome machine.",
+        "summary": "The image outlines the Four-Question Gold Daily Bias Architecture, detailing four structural pillars for gold trading study: Hypothesis, Liquidity Ref, Session Window, and Product & Entry.",
         "keyElements": [
-          "1. Hypothesis",
-          "HTF Draw & Invalidation",
-          "2. Liquidity Ref",
-          "PDH/PDL & Asian Bounds",
-          "3. Session Window",
-          "London 02–05 / NY 07–10",
-          "4. Product & Entry",
-          "Specs, Spread & Trigger"
+          "1. Hypothesis: HTF Draw & Invalidation",
+          "2. Liquidity Ref: PDH/PDL & Asian Bounds",
+          "3. Session Window: London 02-05 / NY 07-10",
+          "4. Product & Entry: Specs, Spread & Trigger"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Treating the four pillars as a guaranteed daily outcome machine rather than falsifiable study questions"
         ],
-        "verifiedAt": "2026-12-25T20:50:02.641Z"
+        "verifiedAt": "2026-12-31T11:16:34.981Z",
+        "source": "gemini"
       }
     },
     {
@@ -194,21 +191,18 @@
       "domHash": "468cd394eba8d4db",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Always verify exact symbol, quote increment, and dollar value per unit before transferring any stop distance across gold products. on \"Gold Trading: Daily Bias and Sessions\". Always verify exact symbol, quote increment, and dollar value per unit before transferring any stop distance across gold products.",
+        "summary": "The figure illustrates a comparison of gold contract multipliers across XAUUSD CFD, COMEX GC Futures, and COMEX MGC / 0.10 CFD, detailing contract sizes, move values, and specific product characteristics.",
         "keyElements": [
-          "XAUUSD 1.00 Lot CFD",
-          "100 troy oz | $100 per $1 move",
-          "Broker pip: $0.01 or $0.10",
-          "COMEX GC Futures",
-          "100 troy oz | $10 per $0.10 tick",
-          "Exchange book + expiry date",
-          "COMEX MGC / 0.10 CFD",
-          "10 troy oz | $10 per $1 move"
+          "XAUUSD 1.00 Lot CFD: 100 troy oz, $100 per $1 move, Broker pip: $0.01 or $0.10",
+          "COMEX GC Futures: 100 troy oz, $10 per $0.10 tick, Exchange book + expiry date",
+          "COMEX MGC / 0.10 CFD: 10 troy oz, $10 per $1 move, Granular micro risk scaling",
+          "Caption: Always verify exact symbol, quote increment, and dollar value per unit before transferring any stop distance across gold products."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to verify the exact symbol, quote increment, and dollar value per unit before transferring stop distances across different gold products"
         ],
-        "verifiedAt": "2026-12-25T20:51:38.896Z"
+        "verifiedAt": "2026-12-31T11:16:39.395Z",
+        "source": "gemini"
       }
     },
     {
@@ -220,21 +214,19 @@
       "domHash": "6710395842966679",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Plot sessions in America/New_York time and keep the 00:00 Midnight Open distinct from a named dealing range midpoint. on \"Gold Trading: Daily Bias and Sessions\". Plot sessions in America/New_York time and keep the 00:00 Midnight Open distinct from a named dealing range midpoint.",
+        "summary": "The chart illustrates the Gold Session Rhythm and Midnight Open Separation in America/New_York time, detailing four distinct blocks: Asian session for range accumulation, London session for Asian/PDL sweep test, NY session for 08:30 news and COMEX flow, and the distinction between 00:00 Midnight Open and the 50% midpoint.",
         "keyElements": [
-          "Asian 20:00–02:00",
-          "Range accumulation",
-          "London 02:00–05:00",
-          "Asian/PDL sweep test",
-          "NY 07:00–10:00",
-          "08:30 news + COMEX flow",
-          "00:00 vs 50% Mid",
-          "Distinct reference tools"
+          "Asian 20:00-02:00 (Range accumulation)",
+          "London 02:00-05:00 (Asian/PDL sweep test)",
+          "NY 07:00-10:00 (08:30 news + COMEX flow)",
+          "00:00 vs 50% Mid (Distinct reference tools)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing the 00:00 Midnight Open with a named dealing range midpoint",
+          "Failing to plot sessions in America/New_York time"
         ],
-        "verifiedAt": "2026-12-25T20:53:13.913Z"
+        "verifiedAt": "2026-12-31T11:16:44.222Z",
+        "source": "gemini"
       }
     },
     {
@@ -246,20 +238,19 @@
       "domHash": "387ce343ade67f53",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Pre-label nearer and farther zones before the pullback so first-zone reactions and full failures are recorded honestly. on \"Gold Trading: Daily Bias and Sessions\". Pre-label nearer and farther zones before the pullback so first-zone reactions and full failures are recorded honestly.",
+        "summary": "The chart illustrates a comparison between Inducement (Nearer Swing) and Deeper Structural POI, highlighting the necessity to pre-label nearer and farther zones before a pullback to honestly record first-zone reactions and full failures across four logged branches.",
         "keyElements": [
+          "Inducement (Nearer Swing) vs. Deeper Structural POI Comparison",
           "Nearer Swing (IDM Candidate)",
           "Farther POI (Deep FVG / OB)",
-          "Log All 4 Branches",
-          "1. First-POI direct continuation",
-          "2. Nearer sweep -> deeper bounce",
-          "3. Full invalidation through both",
-          "4. Sideways expiry (no fill)"
+          "Log All 4 Branches including First-POI direct continuation, Nearer sweep to deeper bounce, Full invalidation through both, and Sideways expiry (no fill)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to pre-label nearer and farther zones before the pullback",
+          "Not recording first-zone reactions and full failures honestly"
         ],
-        "verifiedAt": "2026-12-25T20:54:49.228Z"
+        "verifiedAt": "2026-12-31T11:16:46.154Z",
+        "source": "gemini"
       }
     },
     {
@@ -271,19 +262,18 @@
       "domHash": "54d4da6a2d542060",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Synthetic teaching values ($2,637–$2,660): comparing deeper FVG sweeps, direct first-POI runs, and 08:30 news spread expansion. on \"Gold Trading: Daily Bias and Sessions\". Synthetic teaching values ($2,637–$2,660): comparing deeper FVG sweeps, direct first-POI runs, and 08:30 news spread expansion. Includes interactive step/playback controls.",
+        "summary": "The images show a motion study of synthetic XAUUSD session paths and news slippage under the London Sweep -> Deeper FVG module, detailing price movements across three stages using specific synthetic values like PDH ($2,660), Midnight Open ($2,648), and PDL ($2,640).",
         "keyElements": [
-          "PDH $2,660",
-          "Midnight Open $2,648",
-          "PDL $2,640",
-          "1. Asian Range & PDL Marked",
-          "MO $2,648"
+          "Stage 1: Before London Killzone, PDH ($2,660), Midnight Open ($2,648), and PDL ($2,640) are marked.",
+          "Stage 2: Gold spikes below PDL ($2,640) to $2,637.50, then shifts structure up leaving a $2,641-$2,645 FVG.",
+          "Stage 3: Price taps the 50% FVG midpoint ($2,643) below Midnight Open ($2,648) with invalidation at $2,637."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Confusing the 50% FVG midpoint retest value with the initial London Judas Sweep price point.",
+          "Misinterpreting the sequence of the London Sweep -> Deeper FVG session path stages."
         ],
-        "verifiedAt": "2026-12-25T20:56:26.421Z"
+        "verifiedAt": "2026-12-31T11:16:51.229Z",
+        "source": "gemini"
       }
     },
     {
@@ -294,14 +284,26 @@
       "domHash": "ad3f92d1d09134fc",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-gt-figure-calculator on \"Gold Trading: Daily Bias and Sessions\".",
+        "summary": "The image shows the Gold Position Size, Tick-Value & Spread-Drag Calculator tool from a trading education masterclass page, featuring input fields for trading parameters and output fields showing risk calculations, recommended size, and sizing audit status.",
         "keyElements": [
-          "SVG element (figure[data-gt-figure=\"calculator\"])"
+          "Gold Instrument selection set to XAUUSD Standard C...",
+          "Account Equity input set to 10000",
+          "Risk Budget input set to 1%",
+          "Structural Stop input set to 6 ($ Move)",
+          "Spread + Slippage input set to 0.35",
+          "Max Risk Allowance output showing $100.00",
+          "Recommended Size output showing 0.15 lots (100 oz/lot)",
+          "Effective Risk output showing $95.25 (5.5%)",
+          "Sizing Audit Status showing Aligned Within Budget",
+          "Sizing Guidance text providing instructions on contract size and risk ceiling"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Ignoring the spread and slippage cost when calculating total position risk",
+          "Exceeding the defined risk budget percentage for the trading account equity",
+          "Incorrectly inputting the structural stop or account equity values"
         ],
-        "verifiedAt": "2026-12-25T20:58:00.860Z"
+        "verifiedAt": "2026-12-31T11:16:55.189Z",
+        "source": "gemini"
       }
     },
     {
@@ -312,14 +314,21 @@
       "domHash": "163533cd84cf6eff",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-gt-figure-sequence on \"Gold Trading: Daily Bias and Sessions\".",
+        "summary": "The image shows a diagram titled 'Four-Step Gold Pre-Session Study Routine' with four distinct steps, highlighting step one regarding product specifications.",
         "keyElements": [
-          "SVG element (figure[data-gt-figure=\"sequence\"])"
+          "Four-Step Gold Pre-Session Study Routine",
+          "1. Verify Product Specs",
+          "2. Mark NY Session Refs",
+          "3. Check 08:30 News & Spread",
+          "4. Log All Outcomes",
+          "Record exact gold symbol (XAUUSD CFD vs COMEX GC/MGC), tick step, and dollar value per $1.00 move."
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Skipping the verification of exact gold symbols, tick steps, and dollar values",
+          "Not following the structured pre-session routine sequentially"
         ],
-        "verifiedAt": "2026-12-25T20:59:35.056Z"
+        "verifiedAt": "2026-12-31T11:16:58.572Z",
+        "source": "gemini"
       }
     },
     {
@@ -330,14 +339,22 @@
       "domHash": "8db8165c8925ae6b",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Visual data-gt-figure-checklist on \"Gold Trading: Daily Bias and Sessions\".",
+        "summary": "The figure illustrates three gold study traps and six session execution gates for gold trading, highlighting common pitfalls and verification steps such as checking quote increments, daily bias, opening ranges, and macro schedules.",
         "keyElements": [
-          "SVG element (figure[data-gt-figure=\"checklist\"])"
+          "Exact gold symbol, quote increment, and dollar-per-$1 move verified on chart",
+          "Daily bias written as hypothesis, liquidity target, window, and invalidation",
+          "00:00 NY Midnight Open and named range 50% equilibrium plotted separately",
+          "Asian Range (20:00-02:00 NY) and PDH/PDL marked prior to London Killzone",
+          "High-impact 08:30 NY macro schedule checked before placing limit orders",
+          "Unfilled 50% FVG pullbacks and invalidations logged beside filled setups"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Pip-Label Confusion",
+          "Dogmatic IDM Rule",
+          "Unhedged 08:30 News Gambling"
         ],
-        "verifiedAt": "2026-12-25T21:01:11.099Z"
+        "verifiedAt": "2026-12-31T11:17:02.464Z",
+        "source": "gemini"
       }
     }
   ]

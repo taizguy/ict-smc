@@ -73,20 +73,18 @@
       "domHash": "ddde9d68134756b3",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Test Structural Preconditions Live on \"Order Block (OB) vs. Breaker Block\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "summary": "The image shows an interactive microstructure lab for testing structural preconditions of an Order Block versus a Breaker Block, displaying a chart schematic and live structural state data.",
         "keyElements": [
-          "PRIOR HIGH (SWEPT)",
-          "BREAKER ZONE",
-          "H1",
-          "OB",
-          "SWEEP",
-          "BREAK",
-          "RETEST"
+          "Precondition Switchboard with toggles for Prior Liquidity Sweep, Body Close Through, FVG Overlap, and Wick > 50%",
+          "Live Structural State showing Breaker Block classification and Swept OB Overrun leading to a Breaker Flipped status",
+          "Chart graphic showing candlestick patterns labeled with H1, OB, SWEEP, BREAK, and RETEST alongside a Breaker Zone and Prior High (Swept)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to confirm a liquidity sweep prior to structural violation",
+          "Not recognizing a breaker block without a body close through the zone"
         ],
-        "verifiedAt": "2026-12-25T22:55:24.128Z"
+        "verifiedAt": "2026-12-31T11:20:34.214Z",
+        "source": "gemini"
       }
     }
   ]

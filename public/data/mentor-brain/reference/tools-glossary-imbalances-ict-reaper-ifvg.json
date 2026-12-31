@@ -58,18 +58,20 @@
       "domHash": "69bca6abf1408efe",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: an invalidated FVG at 100–105 overlaps an opposing active FVG at 102–104 inside a swept Breaker range. Crossing 102 differs from closing beyond the outer boundary at 100. on \"Reaper FVG\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: an invalidated FVG at 100–105 overlaps an opposing active FVG at 102–104 inside ",
+        "summary": "The diagram illustrates a schematic Reaper FVG setup, showing a Flipped IFVG overlapping an Active FVG inside a swept Breaker range, highlighting concepts like Reaper Overlap and rule invalidation on a close beyond the outer boundary.",
         "keyElements": [
           "Flipped IFVG",
           "Swept High",
-          "Active FVG 2",
           "Reaper Overlap",
-          "Close > Outer IFVG invalidates"
+          "Active FVG 2",
+          "Close > Outer IFGV invalidates rule"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Confusing crossing a level (such as 102) with closing beyond the outer boundary (such as 100)",
+          "Applying the Reaper FVG concept to any failed IFVG instead of strictly pairing a flipped IFVG and an overlapping opposing FVG inside a swept Breaker swing"
         ],
-        "verifiedAt": "2026-12-26T01:03:15.203Z"
+        "verifiedAt": "2026-12-31T11:23:07.456Z",
+        "source": "gemini"
       }
     }
   ]

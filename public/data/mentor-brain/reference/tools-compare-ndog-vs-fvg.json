@@ -63,20 +63,20 @@
       "domHash": "b9e3f6b5ec220834",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Test Settlement Gap Equilibrium vs. Reprice on \"New Day Opening Gap (NDOG) vs. Regular Fair Value Gap (FVG)\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "summary": "The image shows an interactive microstructure lab interface for testing settlement gap equilibrium versus reprice, comparing New Day Opening Gap (NDOG) and Fair Value Gap (FVG) concepts in a bullish context.",
         "keyElements": [
-          "17:00-18:00 NDOG",
-          "50% CE",
-          "C1",
-          "C2",
-          "C3",
-          "C4 (DRAG)",
-          "EXPANSION →"
+          "Interactive Lab, Side-by-Side, Bullish Context, and 50% CE Midpoint tabs",
+          "Chart area showing NQ=F candlesticks (C1, C2, C3, C4) with a highlighted 50% CE zone and expansion projection",
+          "Live Structural State panel displaying 'GAP SUPPORT ACTIVE' and Settlement Gap Anchors Price details",
+          "Metrics for Opening Retest Depth showing 24% Inside / Respecting Zone with a scrubber control",
+          "Key Invalidation Rule panel explaining candle body close behavior"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming a wick through the far edge constitutes an inversion",
+          "Failing to wait for a decisive candle body close beyond the zone to flip polarity"
         ],
-        "verifiedAt": "2026-12-25T23:44:18.867Z"
+        "verifiedAt": "2026-12-31T11:20:25.782Z",
+        "source": "gemini"
       }
     }
   ]

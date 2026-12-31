@@ -46,22 +46,21 @@
       "domHash": "9d42f1dd23234848",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Scrub NY-ET Session Clock & Forming AMD Candle on \"Silver Bullet 60-Minute Window vs. 3 AM London Open Execution\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "summary": "The interactive microstructure lab interface displays the Scrub NY-ET Session Clock & Forming AMD Candle, comparing the Silver Bullet 60-Minute Window against the 3 AM London Open Execution using a synthetic 0px Sharp SVG schematic.",
         "keyElements": [
-          "ASIA",
-          "LONDON",
-          "NY AM",
-          "NY PM",
-          "DAILY AMD",
-          "PO3",
-          "00:00",
-          "05:00"
+          "Interactive lab controls including Interactive Lab, Side-by-Side, Play Session, 20m Macros, and Bullish Context buttons",
+          "NY-ET Session Clock showing Asia, London, NY AM, NY PM, and Daily AMD sessions with a scrub slider set to London Judas",
+          "Live Structural State panel displaying London Manipulation & Daily Low Probe",
+          "Metrics including NY Local Time at 02:50 ET, AMD / Quarter Phase as Manipulation (Q2), and Active Window at 03:00-04:00 Silver Bullet",
+          "Key Invalidation Rule stating London Judas swings are invalidated if price accepts with displacement beyond the opposite bias"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Confusing the London Judas manipulation phase with the final distribution or expansion leg",
+          "Failing to observe the key invalidation rule when price accepts with displacement beyond the opposite bias",
+          "Misinterpreting the active Silver Bullet window timing relative to the NY local time clock"
         ],
-        "verifiedAt": "2026-12-25T23:32:57.497Z"
+        "verifiedAt": "2026-12-31T11:21:00.600Z",
+        "source": "gemini"
       }
     }
   ]

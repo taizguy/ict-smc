@@ -61,22 +61,20 @@
       "domHash": "9d42f1dd23234848",
       "hasStepControls": true,
       "wave2Explanation": {
-        "summary": "Scrub NY-ET Session Clock & Forming AMD Candle on \"ICT 2022 Mentorship vs. Silver Bullet: Study Variants\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously. Includes interactive step/playback controls.",
+        "summary": "The interactive microstructure lab screenshot displays the Scrub NY-ET Session Clock and Forming AMD Candle with various interactive options and live structural states like London Manipulation and Daily Low Probe.",
         "keyElements": [
-          "ASIA",
-          "LONDON",
-          "NY AM",
-          "NY PM",
-          "DAILY AMD",
-          "PO3",
-          "00:00",
-          "05:00"
+          "Interactive Lab, Side-by-Side, Play Session, 20m Macros, and Bullish Context buttons",
+          "NY-ET Session Clock SVG schematic tracking Asia, London, NY AM, NY PM, and Daily AMD phases",
+          "Scrubber slider with buttons for Asia Box, London Judas, NY Macro, Silver Bullet, and PM Distribution",
+          "Live Structural State panel showing London / Q2 - Judas and London Manipulation & Daily Low Probe",
+          "Key Invalidation Rule panel noting London Judas swings invalidation conditions"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations.",
-          "Evaluating the final step without stepping through the preceding sequence states."
+          "Assuming external trading models apply without checking the specific page text",
+          "Confusing the NY Local Time 02:50 ET with other session times shown in the diagram"
         ],
-        "verifiedAt": "2026-12-25T23:29:41.502Z"
+        "verifiedAt": "2026-12-31T11:20:17.330Z",
+        "source": "gemini"
       }
     }
   ]

@@ -61,20 +61,20 @@
       "domHash": "216e5a73f60e2601",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "Test OTE 70.5% Fib Zone vs. FVG Confluence on \"Optimal Trade Entry (OTE) vs. Fair Value Gap (FVG)\". Synthetic 0px Sharp SVG schematic for educational structure study. Switch to Side-by-Side to inspect Concept A and Concept B plates simultaneously.",
+        "summary": "The interactive microstructure lab screenshot demonstrates testing the OTE 70.5% Fib Zone against FVG confluence, showing candlestick charts, live structural states, retracement depth controls, and invalidation rules.",
         "keyElements": [
-          "OTE 62% - 79% BAND",
-          "70.5% OTE",
-          "C1",
-          "C2",
-          "C3",
-          "C4 (DRAG)",
-          "EXPANSION →"
+          "Interactive Lab and Bullish Context tabs",
+          "Candlestick chart representing C1 through C4 with OTE 62%-79% band and 70.5% OTE level",
+          "Live Structural State displaying DISCOUNT OTE ZONE and 70.5% OTE + FVG Aligned",
+          "Retracement Depth in Leg slider set to 24% Inside / Respecting Zone",
+          "Key Invalidation Rule regarding candle body close beyond the zone"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Assuming a wick through the far edge is an inversion",
+          "Treating shallow entry or improper retracement depths as valid OTE zones without FVG confluence"
         ],
-        "verifiedAt": "2026-12-25T23:08:28.134Z"
+        "verifiedAt": "2026-12-31T11:20:50.215Z",
+        "source": "gemini"
       }
     }
   ]

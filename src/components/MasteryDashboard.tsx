@@ -17,10 +17,10 @@ export interface MasteryDashboardProps {
 type PartFilter = 'all' | 'in_progress' | 'completed' | 'not_started' | 'exam_ready';
 const TIER_MINS = [0, 10, 25, 45, 70, 90] as const;
 const B = ({ c }: { c: React.ReactNode }) => <bdi dir="ltr">{c}</bdi>;
-const AR = <span aria-hidden="true">↗</span>;
+const AR = <span className="op-sym" aria-hidden="true">↗</span>;
 
 export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTab = 'cockpit', initialExamSlug }) => {
-  const { href, locale } = useTranslation();
+  const { t, href, locale } = useTranslation();
   const L = getMpStrings(locale);
   const op = useOperatorProgress();
   const { partSummaries: parts, examSummaries: exams, telemetry: tel } = op;
@@ -62,18 +62,19 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
     if (ex.submitted && !ex.passed && ex.score !== null) pushD(ex.meta.id, L[`x${ex.idx}`], `${L.rr} (${ex.score.toFixed(0)}%)`, ex.route);
   });
   parts.forEach((p) => {
-    if (p.status === 'completed' && !p.examPassed) pushD(`r-${p.slug}`, p.part, L.rx, p.mappedExam.route);
-    else if (p.status === 'in_progress' && p.nextUnfinishedChapter) pushD(`n-${p.slug}`, p.part, `${L.nm}: ${p.nextUnfinishedChapter.title}`, `/learn/${p.nextUnfinishedChapter.slug}/`);
+    if (p.status === 'completed' && !p.examPassed) pushD(`r-${p.slug}`, t(p.part), L.rx, p.mappedExam.route);
+    else if (p.status === 'in_progress' && p.nextUnfinishedChapter) pushD(`n-${p.slug}`, t(p.part), `${L.nm}: ${t(p.nextUnfinishedChapter.title)}`, `/learn/${p.nextUnfinishedChapter.slug}/`);
   });
   const nxtCh = op.nextUnfinishedChapter;
-  if (nxtCh && !diagnostics.some((d) => d.id[0] === 'n')) pushD('d-ch', nxtCh.title, L.nm, `/learn/${nxtCh.slug}/`);
+  if (nxtCh && !diagnostics.some((d) => d.id[0] === 'n')) pushD('d-ch', t(nxtCh.title), L.nm, `/learn/${nxtCh.slug}/`);
   if (!diagnostics.length && op.passedExamsCount < exams.length) {
     const nextExam = exams.find((e) => !e.passed);
     if (nextExam) pushD('d-ex', L[`x${nextExam.idx}`], L.st, nextExam.route);
   }
 
   const ctaHref = nxtCh ? href(`/learn/${nxtCh.slug}/`) : href('/tools/profile/exams/foundations-mechanics/');
-  const ctaLabel = op.isZeroState ? L.c1 : nxtCh ? `${L.rs}: ${nxtCh.title}` : L.fn;
+  const ctaLabel = op.isZeroState ? L.c1 : nxtCh ? `${L.rs}: ${t(nxtCh.title)}` : L.fn;
+  const canResetAllProgress = op.completedChaptersCount > 0 || exams.some((ex) => Boolean(ex.attempt && (ex.submitted || Object.keys(ex.attempt.answers).length > 0)));
   const ar = locale === 'ur' ? '←' : '→';
   const { chartLab: cL, knowledgeGraph: kG, backtestLab: bT } = tel;
   const crossLabs = [
@@ -195,19 +196,19 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
                             <span className={`op-badge op-badge--${sc}`}>{sl}</span>
                             {eb(part.examScore, part.examPassed, L.nt)}
                           </div>
-                          <h4 className="op-h3">{part.part}</h4>
+                          <h4 className="op-h3">{t(part.part)}</h4>
                           <p className="op-m op-num"><B c={`${part.completedCount}/${part.totalCount}`} /> {L.ld} (<B c={`${part.percent}%`} />)</p>
-                          <div className="op-progress-track" role="progressbar" aria-label={part.part} aria-valuemin={0} aria-valuemax={part.totalCount} aria-valuenow={part.completedCount}>
+                          <div className="op-progress-track" role="progressbar" aria-label={t(part.part)} aria-valuemin={0} aria-valuemax={part.totalCount} aria-valuenow={part.completedCount}>
                             <div className={`op-progress-fill ${part.status === 'completed' ? 'op-progress-fill--complete' : ''}`} data-nz={part.completedCount > 0} style={{ width: `${part.completedCount > 0 ? Math.max(4, part.percent) : 0}%` }} />
                             {part.percent > 0 && part.percent < 100 && <span className="op-progress-stop" aria-hidden="true" />}
                           </div>
                         </div>
                         <div className="op-sp2">
-                          {nxt && <p className="op-xs-m op-trunc"><B c={nxt.title} /></p>}
+                          {nxt && <p className="op-xs-m op-trunc">{locale === 'en' ? <B c={nxt.title} /> : t(nxt.title)}</p>}
                           <div className="op-part-foot">
                             <a className="op-link op-link-sm" href={nxt ? href(`/learn/${nxt.slug}/`) : href(`/curriculum/${part.slug}/`)}>
-                              <span>{nxt ? `${part.completedCount ? L.cn : L.st} ${part.part.split(' - ')[0]}` : L.rv}</span>
-                              <span aria-hidden="true">{ar}</span>
+                              <span>{nxt ? `${part.completedCount ? L.cn : L.st} ${t(part.part.split(' - ')[0])}` : L.rv}</span>
+                              <span className="op-sym" aria-hidden="true">{ar}</span>
                             </a>
                             <a className="op-link op-link-sm" href={href(part.mappedExam.route)}>
                               <span>{L[`x${part.examIndex}`]}</span>
@@ -247,7 +248,7 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
                     return (
                       <li key={level} className={`op-tier-row ${op.operatorTierLevel === level ? 'op-tier-row--current' : ''}`}>
                         <span className="op-flex-min">
-                          <span aria-hidden="true" className={unlocked ? 'op-ok' : 'op-dim'}>{unlocked ? '✓' : '○'}</span>
+                          <span aria-hidden="true" className={`op-sym ${unlocked ? 'op-ok' : 'op-dim'}`}>{unlocked ? '✓' : '○'}</span>
                           <span className="op-trunc">{L[`t${level}` as keyof MpStrings]}</span>
                         </span>
                         <span className="op-num op-xs-m shrink-0"><B c={`${minPct}%+`} /></span>
@@ -257,7 +258,7 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
                 </ol>
               </section>
 
-              <DataPortabilityPanel L={L} onDownload={op.downloadBackup} onCopy={op.copyBackup} onImport={op.importBackup} onResetAll={op.resetAllProgress} />
+              <DataPortabilityPanel L={L} canReset={canResetAllProgress} onDownload={op.downloadBackup} onCopy={op.copyBackup} onImport={op.importBackup} onResetAll={op.resetAllProgress} />
             </aside>
           </div>
         </>
@@ -273,14 +274,14 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
             <React.Fragment key={part.slug}>
               <article className="op-card">
                 <div className="op-row-between">
-                  <h4 className="op-h3">{part.part}</h4>
+                  <h4 className="op-h3">{t(part.part)}</h4>
                   <span className="op-badge op-badge--neutral"><B c={`${part.completedCount}/${part.totalCount}`} /> {L.cw}</span>
                 </div>
                 <ol className="op-grid-2">
                   {part.chapters.map((ch, chIdx) => (
                     <li key={ch.id} className="op-row-link op-sm">
-                      <a href={href(`/learn/${ch.slug}/`)} className="op-link op-trunc"><B c={`${chIdx + 1}.`} /> {ch.title}</a>
-                      {op.completedSet.has(ch.id) && <span aria-label={L.cm} className="op-ok">✓</span>}
+                      <a href={href(`/learn/${ch.slug}/`)} className="op-link op-trunc"><B c={`${chIdx + 1}.`} /> {t(ch.title)}</a>
+                      {op.completedSet.has(ch.id) && <span aria-label={L.cm} className="op-sym op-ok">✓</span>}
                     </li>
                   ))}
                 </ol>
@@ -338,7 +339,7 @@ export const MasteryDashboard: React.FC<MasteryDashboardProps> = ({ initialSubTa
                       const st = submitted ? (q.correctIndex === j ? 'correct' : isSel ? 'wrong' : '') : isSel ? 'selected' : '';
                       return (
                         <label key={j} className={`op-option-card ${st ? `op-option-card--${st}` : ''}`}>
-                          <input type="radio" name={q.id} value={j} checked={isSel} readOnly={submitted} onChange={() => {
+                          <input type="radio" name={q.id} value={j} checked={isSel} disabled={submitted} readOnly={submitted} onChange={() => {
                             if (submitted) return;
                             const next = { ...answers, [q.id]: j };
                             setAnswers(next);

@@ -57,7 +57,7 @@
       "domHash": "65b0f13836b9d048",
       "hasStepControls": false,
       "wave2Explanation": {
-        "summary": "The diagram is schematic; the numerical example is a separate invented case. Illustrative: wick boundaries 100–104 and body boundaries 101–103 give different widths. Extending one width by 1.25 must name the chosen anchors; swapping them changes the result. on \"Enigma FVG\". The diagram is schematic; the numerical example is a separate invented case. Illustrative: wick boundaries 100–104 and body boundaries 101–103 give different widths. Extending",
+        "summary": "The diagram displays a schematic of an Enigma Fair Value Gap (FVG), illustrating the distinction between wick-based and body-based FVG anchors and projecting range widths into an untraded zone.",
         "keyElements": [
           "Wick FVG",
           "Body Anchor Top",
@@ -67,9 +67,11 @@
           "Untraded Range (Proposed)"
         ],
         "commonMistakes": [
-          "Treating schematic examples as live market signals rather than structural illustrations."
+          "Failing to name the chosen anchors when extending width by 1.25",
+          "Swapping anchors, which alters the resulting target"
         ],
-        "verifiedAt": "2026-12-26T01:14:47.437Z"
+        "verifiedAt": "2026-12-31T11:22:57.677Z",
+        "source": "gemini"
       }
     }
   ]

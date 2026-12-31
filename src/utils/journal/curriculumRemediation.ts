@@ -5,6 +5,21 @@ export interface RemediationChapter {
 }
 
 const PLAYBOOK_REMEDIATION: Record<string, RemediationChapter> = {
+  'htf bias & daily dol': {
+    slug: 'daily-bias',
+    title: 'Daily Bias: Building a Directional Plan',
+    path: '/learn/daily-bias/',
+  },
+  'opening range & judas': {
+    slug: 'judas-swing',
+    title: 'Judas Swing & Market Maker Models',
+    path: '/learn/judas-swing/',
+  },
+  '2022 mentorship model': {
+    slug: 'ict-charter-model-13-2022-youtube-model',
+    title: 'ICT 2022 Model: Sweep, MSS & FVG',
+    path: '/learn/ict-charter-model-13-2022-youtube-model/',
+  },
   '2022 model': {
     slug: 'ict-charter-model-13-2022-youtube-model',
     title: 'ICT 2022 Model: Sweep, MSS & FVG',
@@ -14,6 +29,11 @@ const PLAYBOOK_REMEDIATION: Record<string, RemediationChapter> = {
     slug: 'ict-charter-model-13-2022-youtube-model',
     title: 'ICT 2022 Model: Sweep, MSS & FVG',
     path: '/learn/ict-charter-model-13-2022-youtube-model/',
+  },
+  'ict silver bullet': {
+    slug: 'silver-bullet-model',
+    title: 'ICT Silver Bullet Model',
+    path: '/learn/silver-bullet-model/',
   },
   'silver bullet': {
     slug: 'silver-bullet-model',
@@ -25,10 +45,30 @@ const PLAYBOOK_REMEDIATION: Record<string, RemediationChapter> = {
     title: 'ICT Silver Bullet Model',
     path: '/learn/silver-bullet-model/',
   },
+  'ote pullback continuation': {
+    slug: 'ict-charter-models-8-and-9-precision-and-osok',
+    title: 'Precision & OSOK Expansion',
+    path: '/learn/ict-charter-models-8-and-9-precision-and-osok/',
+  },
+  'breaker & ifvg reversal': {
+    slug: 'breaker-blocks-trading-failed-order-blocks',
+    title: 'Breaker Blocks & Unicorn Model',
+    path: '/learn/breaker-blocks-trading-failed-order-blocks/',
+  },
   'breaker & unicorn': {
     slug: 'breaker-blocks-trading-failed-order-blocks',
     title: 'Breaker Blocks & Unicorn Model',
     path: '/learn/breaker-blocks-trading-failed-order-blocks/',
+  },
+  'smt & session sweep': {
+    slug: 'smt-divergence',
+    title: 'SMT Divergence & Session Sweeps',
+    path: '/learn/smt-divergence/',
+  },
+  'trade management & partials': {
+    slug: 'risk-management-basics',
+    title: 'Risk Management Basics',
+    path: '/learn/risk-management-basics/',
   },
   'failed order block & breaker': {
     slug: 'breaker-blocks-trading-failed-order-blocks',

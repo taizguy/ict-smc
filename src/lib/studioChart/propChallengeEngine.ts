@@ -199,6 +199,7 @@ export interface PropAttemptState {
   lastEventHash: string;
   events: PropReplayEvent[];
   autopsy: PropViolationAutopsy | null;
+  abandoned?: boolean;
 }
 
 export function createPropAttempt(

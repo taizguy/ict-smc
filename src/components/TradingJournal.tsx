@@ -100,12 +100,22 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
 
   const hydratedEditRef = useRef<string | null>(null);
   const hydratedDraftRef = useRef(false);
+  const autoSyncedRef = useRef(false);
   const restoreInputRef = useRef<HTMLInputElement>(null);
   const csvInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setDeliveryPlan(readDeliverySuitePlan());
   }, []);
+
+  useEffect(() => {
+    if (records.status !== 'ready' || autoSyncedRef.current) return;
+    autoSyncedRef.current = true;
+    const { importedEntries, importedCount } = syncFromBacktestLab(records.entries);
+    if (importedCount > 0) {
+      records.mergeEntries(importedEntries);
+    }
+  }, [records.status, records.entries, records.mergeEntries]);
 
   useEffect(() => {
     if (!toast) return;
@@ -695,6 +705,7 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
                     <th>{t('Asset')}</th>
                     <th>{t('Dir')}</th>
                     <th>{t('Playbook')}</th>
+                    <th>{t('Entry → Exit')}</th>
                     <th>{t('Killzone')}</th>
                     <th>R</th>
                     <th>{t('Net $')}</th>
@@ -711,6 +722,15 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
                       </td>
                       <td>{trade.direction}</td>
                       <td>{t(trade.playbook || trade.modelUsed || 'Manual')}</td>
+                      <td>
+                        {trade.entryPrice !== undefined && trade.exitPrice !== undefined ? (
+                          <bdi dir="ltr">{trade.entryPrice.toFixed(2)} → {trade.exitPrice.toFixed(2)}</bdi>
+                        ) : trade.entryPrice !== undefined ? (
+                          <bdi dir="ltr">{trade.entryPrice.toFixed(2)}</bdi>
+                        ) : (
+                          '—'
+                        )}
+                      </td>
                       <td>{trade.killzone ? t(trade.killzone) : '—'}</td>
                       <td className={trade.rRealized > 0 ? 'jrn-text-win' : trade.rRealized < 0 ? 'jrn-text-loss' : ''}>
                         <bdi dir="ltr">{formatSignedR(trade.rRealized)}</bdi>

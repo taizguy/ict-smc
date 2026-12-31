@@ -110,7 +110,15 @@ export async function loadActivePropAttempt(): Promise<PropAttemptState | null> 
       return await new Promise<PropAttemptState | null>((resolve) => {
         const tx = db.transaction(PROP_STORE_NAME, 'readonly');
         const req = tx.objectStore(PROP_STORE_NAME).get(activeId);
-        req.onsuccess = () => resolve((req.result as PropAttemptState | undefined) ?? null);
+        req.onsuccess = () => {
+          const found = (req.result as PropAttemptState | undefined) ?? null;
+          if (found?.abandoned) {
+            clearActivePropAttemptPointer();
+            resolve(null);
+            return;
+          }
+          resolve(found);
+        };
         req.onerror = () => resolve(null);
       });
     } finally {
@@ -127,5 +135,33 @@ export function clearActivePropAttemptPointer(): void {
     window.localStorage.removeItem(PROP_ACTIVE_KEY);
   } catch {
     // Ignore
+  }
+}
+
+export async function abandonPropAttempt(attemptId?: string): Promise<void> {
+  clearActivePropAttemptPointer();
+  if (!attemptId) return;
+  try {
+    const db = await openPropDb();
+    try {
+      await new Promise<void>((resolve) => {
+        const tx = db.transaction(PROP_STORE_NAME, 'readwrite');
+        const store = tx.objectStore(PROP_STORE_NAME);
+        const getReq = store.get(attemptId);
+        getReq.onsuccess = () => {
+          const existing = getReq.result as PropAttemptState | undefined;
+          if (existing) {
+            store.put({ ...existing, abandoned: true });
+          }
+        };
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+        tx.onabort = () => resolve();
+      });
+    } finally {
+      db.close();
+    }
+  } catch {
+    // Ignore IndexedDB failures
   }
 }

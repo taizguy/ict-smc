@@ -67,6 +67,7 @@ export function isJournalTrade(v: unknown): v is JournalTrade {
   if (e.killzone !== undefined && (typeof e.killzone !== 'string' || !VALID_KILLZONES.has(e.killzone))) return false;
   if (e.maeR !== undefined && (typeof e.maeR !== 'number' || !Number.isFinite(e.maeR))) return false;
   if (e.mfeR !== undefined && (typeof e.mfeR !== 'number' || !Number.isFinite(e.mfeR))) return false;
+  if (e.exitPrice !== undefined && (typeof e.exitPrice !== 'number' || !Number.isFinite(e.exitPrice))) return false;
   if (e.setupQuality !== undefined && (typeof e.setupQuality !== 'string' || !VALID_QUALITIES.has(e.setupQuality))) {
     return false;
   }
@@ -93,11 +94,49 @@ export function isJournalTrades(v: unknown): v is JournalTrade[] {
   return true;
 }
 
+const CANONICAL_PLAYBOOK_MAP: Record<string, string> = {
+  'htf-bias-daily-dol': 'HTF Bias & Daily DOL',
+  'htf bias & dol': 'HTF Bias & Daily DOL',
+  'htf bias & daily dol': 'HTF Bias & Daily DOL',
+  'opening-range-judas': 'Opening Range & Judas',
+  'or & judas swing': 'Opening Range & Judas',
+  'opening range & judas': 'Opening Range & Judas',
+  'judas & mmxm': 'Opening Range & Judas',
+  'judas-venom-mmxm': 'Opening Range & Judas',
+  'london judas swing': 'Opening Range & Judas',
+  'ict-2022-model': '2022 Mentorship Model',
+  '2022 model': '2022 Mentorship Model',
+  'ict 2022 model': '2022 Mentorship Model',
+  'ict 2022 mentorship model': '2022 Mentorship Model',
+  '2022 mentorship model': '2022 Mentorship Model',
+  'silver-bullet': 'ICT Silver Bullet',
+  'silver bullet': 'ICT Silver Bullet',
+  'silver bullet short': 'ICT Silver Bullet',
+  'ict silver bullet': 'ICT Silver Bullet',
+  'ote-pullback': 'OTE Pullback Continuation',
+  'ote pullback continuation': 'OTE Pullback Continuation',
+  'osok & expansion': 'OTE Pullback Continuation',
+  'precision-osok-expansion': 'OTE Pullback Continuation',
+  'optimal trade entry (ote)': 'OTE Pullback Continuation',
+  'breaker-ifvg': 'Breaker & IFVG Reversal',
+  'breaker & ifvg reversal': 'Breaker & IFVG Reversal',
+  'breaker & unicorn': 'Breaker & IFVG Reversal',
+  'breaker-unicorn': 'Breaker & IFVG Reversal',
+  'failed order block & breaker': 'Breaker & IFVG Reversal',
+  'smt-multi-session': 'SMT & Session Sweep',
+  'smt & session sweep': 'SMT & Session Sweep',
+  'trade-management-partials': 'Trade Management & Partials',
+  'trade management & partials': 'Trade Management & Partials',
+  'prop risk & log': 'Trade Management & Partials',
+  'risk-prop-journaling': 'Trade Management & Partials',
+  'discretionary': 'Discretionary / Other',
+  'discretionary / other': 'Discretionary / Other',
+};
+
 export function normalizePlaybookName(name?: string): string {
   const trimmed = (name || '').trim();
-  if (!trimmed) return '2022 Model';
-  if (trimmed.toLowerCase() === 'ict 2022 model') return '2022 Model';
-  return trimmed;
+  if (!trimmed) return '2022 Mentorship Model';
+  return CANONICAL_PLAYBOOK_MAP[trimmed.toLowerCase()] ?? trimmed;
 }
 
 export function migrateV1EntryToV2(entry: JournalEntry): JournalTrade {

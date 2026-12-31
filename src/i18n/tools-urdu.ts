@@ -818,4 +818,9 @@ export const toolsUrdu: Record<string, string> = {
   'Start Phase 2': 'فیز 2 شروع کریں',
   'Enter Funded Sim': 'فنڈڈ سم شروع کریں',
   'Claim Simulated Payout': 'نقلی پے آؤٹ حاصل کریں',
+  'Entry → Exit': 'انٹری ← ایگزٹ',
+  'HTF Bias & Daily DOL': 'HTF بائیس اور یومیہ DOL',
+  'Opening Range & Judas': 'اوپننگ رینج اور جوڈاس',
+  '2022 Mentorship Model': '2022 مینٹرشپ ماڈل',
+  'ICT Silver Bullet': 'ICT سلور بُلٹ',
 };

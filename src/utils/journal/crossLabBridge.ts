@@ -1,3 +1,4 @@
+import { normalizePlaybookName } from './journalStorage';
 import type {
   DeliverySuitePlan,
   JournalKillzone,
@@ -14,7 +15,7 @@ interface RawBacktestClosedTrade {
   id: string;
   direction: 'LONG' | 'SHORT';
   playbookId: string;
-  instrument: 'MNQ' | 'NQ';
+  instrument: string;
   contracts: number;
   entryPrice: number;
   exitPrice: number;
@@ -22,6 +23,9 @@ interface RawBacktestClosedTrade {
   entryBarIdx: number;
   exitReason: 'TP' | 'SL' | 'Partial' | 'Manual';
   rMultiple: number;
+  netR?: number;
+  grossR?: number;
+  timeframe?: string;
   netPnl: number;
   maeR?: number;
   mfeR?: number;
@@ -149,8 +153,10 @@ export function syncFromBacktestLab(existingEntries: JournalTrade[]): {
     }
 
     const { date, time } = formatNyDateAndTime(item.entryEpoch);
-    const playbook = PLAYBOOK_MAP[item.playbookId] || item.playbookId || '2022 Model';
-    const rRounded = Math.round(item.rMultiple * 100) / 100;
+    const playbook = normalizePlaybookName(PLAYBOOK_MAP[item.playbookId] || item.playbookId);
+    const rawR =
+      typeof item.netR === 'number' && Number.isFinite(item.netR) ? item.netR : item.rMultiple;
+    const rRounded = Math.round(rawR * 100) / 100;
     const result: 'WIN' | 'LOSS' | 'BE' = rRounded > 0 ? 'WIN' : rRounded < 0 ? 'LOSS' : 'BE';
     const killzone = classifyKillzoneEt(item.entryEpoch);
 
@@ -162,7 +168,7 @@ export function syncFromBacktestLab(existingEntries: JournalTrade[]): {
       date,
       time,
       asset: item.instrument,
-      timeframe: '5m',
+      timeframe: typeof item.timeframe === 'string' && item.timeframe.trim() ? item.timeframe : '5m',
       direction: item.direction,
       modelUsed: playbook,
       playbook,
@@ -172,6 +178,10 @@ export function syncFromBacktestLab(existingEntries: JournalTrade[]): {
       rMultiple: rRounded,
       pnl: Math.round(item.netPnl * 100) / 100,
       entryPrice: item.entryPrice,
+      exitPrice:
+        typeof item.exitPrice === 'number' && Number.isFinite(item.exitPrice)
+          ? item.exitPrice
+          : undefined,
       maeR: item.maeR,
       mfeR: item.mfeR,
       setupQuality: item.quality,

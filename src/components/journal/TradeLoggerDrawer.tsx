@@ -28,12 +28,14 @@ export const SEVEN_POINT_CHECKS = [
 ] as const;
 
 const PLAYBOOK_TEMPLATES: readonly JournalPlaybook[] = [
-  '2022 Model',
-  'Silver Bullet',
-  'Breaker & Unicorn',
-  'Judas & MMXM',
-  'OSOK & Expansion',
-  'Prop Risk & Log',
+  '2022 Mentorship Model',
+  'ICT Silver Bullet',
+  'Breaker & IFVG Reversal',
+  'Opening Range & Judas',
+  'OTE Pullback Continuation',
+  'HTF Bias & Daily DOL',
+  'SMT & Session Sweep',
+  'Trade Management & Partials',
 ];
 
 const KILLZONES: readonly JournalKillzone[] = [
@@ -95,7 +97,7 @@ export function createFreshLoggerForm(): TradeLoggerFormState {
     asset: '',
     direction: 'LONG',
     accountType: 'live',
-    playbook: '2022 Model',
+    playbook: '2022 Mentorship Model',
     killzone: 'NY AM',
     date: typeof window !== 'undefined' ? new Date().toLocaleDateString('en-CA') : '2026-01-01',
     time: '',

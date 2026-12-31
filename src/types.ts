@@ -314,6 +314,7 @@ export interface JournalEntry {
   entryArray: string;
   entryPdArray?: string;
   entryPrice?: number;
+  exitPrice?: number;
   stopPrice?: number;
   stopPlacement?: string;
   target?: string;

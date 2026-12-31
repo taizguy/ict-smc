@@ -150,6 +150,10 @@ export function computeJournalMetrics(trades: JournalTrade[]): JournalMetrics {
   const sumLossAbsR = lossTrades.reduce((acc, t) => acc + Math.abs(t.rRealized), 0);
   const sumWinUsd = winTrades.reduce((acc, t) => acc + (t.pnl ?? 0), 0);
   const sumLossAbsUsd = lossTrades.reduce((acc, t) => acc + Math.abs(t.pnl ?? 0), 0);
+  const sumWinPnl = trades.reduce((acc, t) => acc + ((t.pnl ?? 0) > 0 ? (t.pnl ?? 0) : 0), 0);
+  const sumLossAbsPnl = Math.abs(
+    trades.reduce((acc, t) => acc + ((t.pnl ?? 0) < 0 ? (t.pnl ?? 0) : 0), 0),
+  );
 
   const series = computeEquitySeries(trades);
   const maxDrawdownR = series.reduce((min, p) => Math.min(min, p.ddR), 0);
@@ -178,7 +182,17 @@ export function computeJournalMetrics(trades: JournalTrade[]): JournalMetrics {
     avgWinUsd: winTrades.length ? sumWinUsd / winTrades.length : 0,
     avgLossUsd: lossTrades.length ? -(sumLossAbsUsd / lossTrades.length) : 0,
     expectancyR: netR / totalTrades,
-    profitFactor: sumLossAbsR > 0 ? sumWinR / sumLossAbsR : winTrades.length > 0 ? Infinity : null,
+    profitFactor: hasUsd
+      ? sumLossAbsPnl > 0
+        ? sumWinPnl / sumLossAbsPnl
+        : sumWinPnl > 0
+          ? Infinity
+          : null
+      : sumLossAbsR > 0
+        ? sumWinR / sumLossAbsR
+        : winTrades.length > 0
+          ? Infinity
+          : null,
     maxDrawdownR,
     maxDrawdownUsd,
     stopWideningCount,

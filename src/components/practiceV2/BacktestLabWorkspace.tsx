@@ -61,6 +61,7 @@ import {
   type PropTrackId,
 } from '../../lib/studioChart/propChallengeEngine';
 import {
+  abandonPropAttempt,
   appendPropEvent,
   clearActivePropAttemptPointer,
   loadActivePropAttempt,
@@ -154,6 +155,7 @@ interface ClosedTrade {
   entryEpoch: number;
   entryBarIdx: number;
   exitReason: 'TP' | 'SL' | 'Partial' | 'Manual';
+  timeframe?: string;
   rMultiple: number;
   netPnl: number;
   grossPnl?: number;
@@ -233,7 +235,9 @@ function formatUsd(val: number, decimals = 0): string {
 }
 
 function renderBidiText(text: string): React.ReactNode {
-  const parts = text.split(/(\b\d{1,2}:\d{2}(?:[–-]\d{1,2}:\d{2})?\s*ET\b|\b\d+[mMhHdD](?:\/\d+[mMhHdD])*\b|>=\s*\d+(?:\.\d+)?R)/g);
+  const parts = text.split(
+    /((?:\b(?:NY\s+)?(?:AM|PM)\s+)?\b\d{1,2}:\d{2}(?:[–-]\d{1,2}:\d{2})?(?:\s*ET)?\b|\b\d+[mMhHdD](?:\/\d+[mMhHdD])*\b|>=\s*\d+(?:\.\d+)?R)/g,
+  );
   return parts.map((part, idx) =>
     idx % 2 === 1 ? (
       <bdi key={idx} dir="ltr" className="bt-rtl-bdi">
@@ -346,6 +350,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   const [autoPause, setAutoPause] = useState<boolean>(true);
   const [goToOpen, setGoToOpen] = useState<boolean>(false);
   const [propAttempt, setPropAttempt] = useState<PropAttemptState | null>(null);
+  const propSessionGenRef = useRef(0);
   const goToBtnRef = useRef<HTMLButtonElement>(null);
   const importFileRef = useRef<HTMLInputElement>(null);
   const preBlindSessionDateRef = useRef<string>('');
@@ -456,8 +461,11 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
   useEffect(() => {
     let alive = true;
+    const gen = propSessionGenRef.current;
     void loadActivePropAttempt().then((loaded) => {
-      if (alive && loaded) setPropAttempt(loaded);
+      if (alive && loaded && !loaded.abandoned && propSessionGenRef.current === gen) {
+        setPropAttempt(loaded);
+      }
     });
     return () => {
       alive = false;
@@ -614,6 +622,10 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     [baseBars, cursorTs],
   );
   const currentBaseBar = cursorIdx >= 0 ? baseBars[cursorIdx] : null;
+  const displaySessionDate = useMemo(
+    () => (currentBaseBar ? getNyDateIso(currentBaseBar.time) : sessionDate),
+    [currentBaseBar, sessionDate],
+  );
 
   const spec = CONTRACT_SPECS[instrument];
   const activePointValue = activeCustomDataset ? activeCustomDataset.pointValue : spec.pointValue;
@@ -701,6 +713,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           entryEpoch: trade.entryEpoch,
           entryBarIdx: trade.entryBarIdx,
           exitReason: reason,
+          timeframe: mtfResult.effectiveTf,
           rMultiple,
           netPnl: net,
           grossPnl,
@@ -724,6 +737,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         }
       }
       if (labMode === 'prop' && propAttempt) {
+        const gen = propSessionGenRef.current;
         const updated = recordPropTradeClose(propAttempt, {
           netPnl: net,
           entryEpoch: trade.entryEpoch,
@@ -733,10 +747,12 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           type: 'TRADE_CLOSE',
           note: `${trade.direction} ${reason} ${net >= 0 ? '+' : ''}$${net.toFixed(2)}`,
           equity: updated.closedBalance,
-        }).then((withHash) => setPropAttempt(withHash));
+        }).then((withHash) => {
+          if (propSessionGenRef.current === gen) setPropAttempt(withHash);
+        });
       }
     },
-    [oneTradePerSession, commissionRt, sessionStore.rulesFrozenAt, activePointValue, activeRtCommission, labMode, propAttempt, currentBaseBar],
+    [oneTradePerSession, commissionRt, sessionStore.rulesFrozenAt, activePointValue, activeRtCommission, labMode, propAttempt, currentBaseBar, mtfResult.effectiveTf],
   );
 
   const advanceExecutionBars = useCallback(
@@ -1358,7 +1374,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     const losses = closedTrades.filter((t) => t.netPnl < 0);
     const grossWin = wins.reduce((a, t) => a + t.netPnl, 0);
     const grossLoss = Math.abs(losses.reduce((a, t) => a + t.netPnl, 0));
-    const sumR = closedTrades.reduce((a, t) => a + t.rMultiple, 0);
+    const sumR = closedTrades.reduce((a, t) => a + (t.netR ?? t.rMultiple), 0);
     return {
       winRate: (wins.length / n) * 100,
       pf: grossLoss > 0 ? grossWin / grossLoss : grossWin > 0 ? 99 : 0,
@@ -2326,6 +2342,12 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
                 </strong>
               </button>
 
+              <div className="studio-num bt-muted" style={{ fontSize: 10 }}>
+                <bdi dir="ltr">
+                  {trade.contracts} {trade.instrument} · {trade.entryPrice.toFixed(2)} → {trade.exitPrice.toFixed(2)}
+                </bdi>
+              </div>
+
               <div className="studio-num bt-muted" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 10 }}>
                 <span>MAE -{maeVal.toFixed(1)}R</span>
                 <div style={{ flex: 1, height: 5, background: 'var(--studio-surface-subtle)', borderRadius: 3, overflow: 'hidden', display: 'flex' }}>
@@ -2503,6 +2525,8 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
             attempt={propAttempt}
             unrealizedPnl={unrealizedPnl}
             onStartChallenge={(trackId: PropTrackId, opts) => {
+              propSessionGenRef.current += 1;
+              const gen = propSessionGenRef.current;
               const startTs = currentBaseBar?.time ?? Math.floor(Date.now() / 1000);
               const fresh = createPropAttempt(trackId, {
                 startEpoch: startTs,
@@ -2520,7 +2544,9 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
                 type: 'START',
                 note: trackId,
                 equity: fresh.closedBalance,
-              }).then((withHash) => setPropAttempt(withHash));
+              }).then((withHash) => {
+                if (propSessionGenRef.current === gen) setPropAttempt(withHash);
+              });
             }}
             onSkipNextTradingDay={() => jumpToNextEtWindow(8 * 60 + 30, true)}
             onReviewBreachCandle={(ts) => {
@@ -2532,8 +2558,14 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
               }
             }}
             onResetChallenge={() => {
+              propSessionGenRef.current += 1;
+              const prevId = propAttempt?.id;
               clearActivePropAttemptPointer();
+              void abandonPropAttempt(prevId);
               setPropAttempt(null);
+              setOpenTrade(null);
+              setPendingOrder(null);
+              setReplayMode('free');
             }}
             onAdvancePhase2={() => {
               if (!propAttempt) return;
@@ -2562,7 +2594,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
             <strong>{t('Scenario Goal')}:</strong> {t(activeGuide.missionBarText)}
           </span>
           <span className="studio-num" style={{ fontSize: 11, opacity: 0.75 }}>
-            <bdi dir="ltr">{sessionDate}</bdi>
+            <bdi dir="ltr">{displaySessionDate}</bdi>
           </span>
         </div>
       )}
@@ -2572,7 +2604,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         onModeChange={handleModeChange}
         timeframe={mtfResult.effectiveTf}
         onTimeframeChange={setTf}
-        sessionDateIso={blindMode ? `Blind #${sessionStore.blindSessionCount}` : sessionDate}
+        sessionDateIso={blindMode ? `Blind #${sessionStore.blindSessionCount}` : displaySessionDate}
         onSessionDateChange={setSessionDate}
         symbolLabel={
           blindMode
@@ -2700,8 +2732,10 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           document.body,
         )}
 
-      {lessonDrawerOpen && (
-        <aside className="bt-lesson-drawer" aria-label={t('Lesson Drawer')}>
+      {lessonDrawerOpen &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <aside className="bt-lesson-drawer" aria-label={t('Lesson Drawer')}>
           <div className="bt-lesson-drawer-head">
             <div className="bt-lesson-drawer-head-text">
               <h2 className="bt-lesson-drawer-title">{t(activeGuide.title)}</h2>
@@ -2791,8 +2825,9 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
               </div>
             </div>
           </div>
-        </aside>
-      )}
+        </aside>,
+          document.body,
+        )}
     </>
   );
 };

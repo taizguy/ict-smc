@@ -683,25 +683,6 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
             <span className="studio-brand-dot" aria-hidden="true" />
             LearnSMC Studio
           </span>
-          <div className="studio-mode-tabs" role="group" aria-label={T('Studio workspace mode', 'اسٹوڈیو ورک اسپیس موڈ')}>
-            {(
-              [
-                ['chartlab', T('Chart Lab', 'چارٹ لیب')],
-                ['delivery', T('ICT Delivery Suite', 'ICT ڈیلیوری سوٹ')],
-                ['backtest', T('Backtest Lab', 'بیک ٹیسٹ لیب')],
-              ] as Array<[StudioMode, string]>
-            ).map(([mId, label]) => (
-              <button
-                key={mId}
-                type="button"
-                className="studio-mode-tab"
-                aria-pressed={mode === mId}
-                onClick={() => onModeChange?.(mId)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
           {headerMetricsSlot}
         </div>
 

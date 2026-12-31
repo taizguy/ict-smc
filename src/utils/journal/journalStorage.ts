@@ -29,6 +29,7 @@ const VALID_MISTAKES = new Set([
   'Overtraded',
   'FOMO',
   'Revenge',
+  'Rule Break: Unchecked',
 ]);
 
 export function isJournalTrade(v: unknown): v is JournalTrade {
@@ -92,6 +93,97 @@ export function isJournalTrades(v: unknown): v is JournalTrade[] {
     ids.add(item.id);
   }
   return true;
+}
+
+export function sanitizeJournalTrade(v: unknown): JournalTrade | null {
+  if (!v || typeof v !== 'object') return null;
+  const e = v as Record<string, unknown>;
+  if (typeof e.id !== 'string' || !e.id.trim()) return null;
+  if (typeof e.asset !== 'string' || !e.asset.trim()) return null;
+  if (typeof e.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(e.date)) return null;
+  if (e.direction !== 'LONG' && e.direction !== 'SHORT') return null;
+
+  const rawR =
+    typeof e.rRealized === 'number' && Number.isFinite(e.rRealized)
+      ? e.rRealized
+      : typeof e.rMultiple === 'number' && Number.isFinite(e.rMultiple)
+        ? e.rMultiple
+        : null;
+  if (rawR === null) return null;
+
+  const rRealized = Math.round(rawR * 100) / 100;
+  const result: 'WIN' | 'LOSS' | 'BE' = rRealized > 0 ? 'WIN' : rRealized < 0 ? 'LOSS' : 'BE';
+  const playbook = normalizePlaybookName(
+    (typeof e.playbook === 'string' ? e.playbook : undefined) ||
+      (typeof e.modelUsed === 'string' ? e.modelUsed : undefined),
+  );
+  const rawScore = typeof e.checklistScore === 'number' && Number.isFinite(e.checklistScore) ? Math.round(e.checklistScore) : 0;
+  const checklistScore = Math.max(0, Math.min(7, rawScore));
+  const checklistPassed = Array.isArray(e.checklistPassed)
+    ? e.checklistPassed.filter((c): c is string => typeof c === 'string').slice(0, 7)
+    : [];
+
+  return {
+    ...(e as unknown as JournalTrade),
+    id: e.id.trim(),
+    asset: e.asset.trim(),
+    date: e.date,
+    timeframe: typeof e.timeframe === 'string' && e.timeframe.trim() ? e.timeframe : '5m',
+    direction: e.direction,
+    result,
+    rRealized,
+    rMultiple: rRealized,
+    playbook,
+    modelUsed: playbook,
+    pnl: typeof e.pnl === 'number' && Number.isFinite(e.pnl) ? e.pnl : undefined,
+    entryPrice: typeof e.entryPrice === 'number' && Number.isFinite(e.entryPrice) ? e.entryPrice : undefined,
+    exitPrice: typeof e.exitPrice === 'number' && Number.isFinite(e.exitPrice) ? e.exitPrice : undefined,
+    stopPrice: typeof e.stopPrice === 'number' && Number.isFinite(e.stopPrice) ? e.stopPrice : undefined,
+    maeR: typeof e.maeR === 'number' && Number.isFinite(e.maeR) ? e.maeR : undefined,
+    mfeR: typeof e.mfeR === 'number' && Number.isFinite(e.mfeR) ? e.mfeR : undefined,
+    checklistScore,
+    checklistPassed,
+    accountType:
+      typeof e.accountType === 'string' && VALID_ACCOUNT_TYPES.has(e.accountType)
+        ? (e.accountType as JournalTrade['accountType'])
+        : undefined,
+    source:
+      typeof e.source === 'string' && VALID_SOURCES.has(e.source)
+        ? (e.source as JournalTrade['source'])
+        : undefined,
+    sourceRefId: typeof e.sourceRefId === 'string' ? e.sourceRefId : undefined,
+    killzone:
+      typeof e.killzone === 'string' && VALID_KILLZONES.has(e.killzone)
+        ? (e.killzone as JournalTrade['killzone'])
+        : undefined,
+    setupQuality:
+      typeof e.setupQuality === 'string' && VALID_QUALITIES.has(e.setupQuality)
+        ? (e.setupQuality as JournalTrade['setupQuality'])
+        : undefined,
+    mistakeTag:
+      typeof e.mistakeTag === 'string' && VALID_MISTAKES.has(e.mistakeTag)
+        ? (e.mistakeTag as JournalTrade['mistakeTag'])
+        : undefined,
+    screenshotIds: Array.isArray(e.screenshotIds)
+      ? e.screenshotIds.filter((s): s is string => typeof s === 'string')
+      : undefined,
+    htfBias: typeof e.htfBias === 'string' ? e.htfBias : '',
+    liquiditySwept: typeof e.liquiditySwept === 'string' ? e.liquiditySwept : '',
+    entryArray: typeof e.entryArray === 'string' ? e.entryArray : '',
+  };
+}
+
+function sanitizeJournalTrades(raw: unknown): JournalTrade[] | null {
+  if (!Array.isArray(raw)) return null;
+  const out: JournalTrade[] = [];
+  const seen = new Set<string>();
+  for (const item of raw) {
+    const clean = sanitizeJournalTrade(item);
+    if (!clean || seen.has(clean.id)) continue;
+    seen.add(clean.id);
+    out.push(clean);
+  }
+  return out;
 }
 
 const CANONICAL_PLAYBOOK_MAP: Record<string, string> = {
@@ -184,16 +276,11 @@ export function useJournalStore() {
     if (rawV2 && rawV2.trim()) {
       try {
         const envelope = JSON.parse(rawV2) as Partial<JournalV2Envelope>;
-        if (envelope?.version !== 2 || !isJournalTrades(envelope.entries)) {
+        const sanitized = envelope?.version === 2 ? sanitizeJournalTrades(envelope.entries) : null;
+        if (!sanitized) {
           throw new Error('invalid v2');
         }
-        const normalizedEntries = envelope.entries.map((entry) => {
-          const playbook = normalizePlaybookName(entry.playbook || entry.modelUsed);
-          return playbook !== entry.playbook || playbook !== entry.modelUsed
-            ? { ...entry, playbook, modelUsed: playbook }
-            : entry;
-        });
-        setEntries(normalizedEntries);
+        setEntries(sanitized);
         setError('');
         lastRaw.current = rawV2;
         corruptKey.current = null;
@@ -230,10 +317,11 @@ export function useJournalStore() {
 
     try {
       const envelopeV1 = JSON.parse(rawV1) as { version?: unknown; value?: unknown };
-      if (envelopeV1?.version !== 1 || !isJournalTrades(envelopeV1.value)) {
+      const sanitizedV1 = envelopeV1?.version === 1 ? sanitizeJournalTrades(envelopeV1.value) : null;
+      if (!sanitizedV1) {
         throw new Error('invalid v1');
       }
-      const migrated = envelopeV1.value.map(migrateV1EntryToV2);
+      const migrated = sanitizedV1.map(migrateV1EntryToV2);
       const nextEnvelope: JournalV2Envelope = {
         version: 2,
         updatedAt: new Date().toISOString(),
@@ -395,19 +483,18 @@ export function getJournalReadinessSummary(): JournalReadinessSummary {
     const rawV2 = window.localStorage.getItem(JOURNAL_V2_KEY);
     if (rawV2 && rawV2.trim()) {
       const env = JSON.parse(rawV2) as Partial<JournalV2Envelope>;
-      if (env?.version === 2 && isJournalTrades(env.entries)) {
-        entries = env.entries.map((entry) => {
-          const playbook = normalizePlaybookName(entry.playbook || entry.modelUsed);
-          return { ...entry, playbook, modelUsed: playbook };
-        });
+      const sanitized = env?.version === 2 ? sanitizeJournalTrades(env.entries) : null;
+      if (sanitized) {
+        entries = sanitized;
         updatedAt = typeof env.updatedAt === 'string' ? env.updatedAt : null;
       }
     } else {
       const rawV1 = window.localStorage.getItem(JOURNAL_V1_KEY);
       if (rawV1 && rawV1.trim()) {
         const envV1 = JSON.parse(rawV1) as { version?: unknown; value?: unknown };
-        if (envV1?.version === 1 && isJournalTrades(envV1.value)) {
-          entries = envV1.value.map(migrateV1EntryToV2);
+        const sanitizedV1 = envV1?.version === 1 ? sanitizeJournalTrades(envV1.value) : null;
+        if (sanitizedV1) {
+          entries = sanitizedV1.map(migrateV1EntryToV2);
         }
       }
     }

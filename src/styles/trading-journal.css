@@ -363,8 +363,10 @@ html[data-theme="dark"] .wb-suite.workbench-pages.academy-surface .journal-v2-sh
 }
 
 .jrn-canvas-title {
-  font-size: 1rem;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--jrn-ink);
   margin: 0;
 }
@@ -570,6 +572,14 @@ html[dir="rtl"] .jrn-drawer {
   gap: 12px;
   padding: 16px 20px;
   border-bottom: 1px solid var(--jrn-divider);
+}
+
+.jrn-drawer-head h2 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .jrn-drawer-body {

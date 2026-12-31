@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowLeft,
   ArrowRight,
   Calculator,
   Check,
@@ -986,7 +987,11 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = () 
               href={`${href('/tools/backtest/')}?playbook=${encodeURIComponent(plan.playbookId)}&from=desk`}
             >
               <span>{t('Practice in Backtest Lab')}</span>
-              <ArrowRight size={16} aria-hidden="true" />
+              {locale === 'ur' ? (
+                <ArrowLeft size={16} aria-hidden="true" />
+              ) : (
+                <ArrowRight size={16} aria-hidden="true" />
+              )}
             </a>
           </div>
         </section>

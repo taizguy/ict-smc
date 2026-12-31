@@ -64,6 +64,7 @@
   --md-ref-typeface-plain: "Source Sans 3", "Source Sans 3 Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   --md-ref-typeface-hand: "Patrick Hand", "Source Sans 3", "Source Sans 3 Fallback", sans-serif;
   --md-ref-typeface-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  --font-serif: var(--md-ref-typeface-brand);
 
   /* Material Design 3 System Typescale: Display (Lora) */
   --md-sys-typescale-display-large-font: var(--md-ref-typeface-brand);

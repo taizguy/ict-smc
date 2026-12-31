@@ -3,6 +3,7 @@ import type { PropAttemptState, PropReplayEvent } from '../../lib/studioChart/pr
 const PROP_DB_NAME = 'learnsmc_prop_sim_db';
 const PROP_STORE_NAME = 'attempts';
 const PROP_ACTIVE_KEY = 'learnsmc_prop_active_attempt_v1';
+const abandonedAttemptIds = new Set<string>();
 
 export async function computePropEventHash(
   prevHash: string,
@@ -70,6 +71,7 @@ function openPropDb(): Promise<IDBDatabase> {
 }
 
 export async function savePropAttempt(attempt: PropAttemptState): Promise<void> {
+  if (attempt.abandoned || abandonedAttemptIds.has(attempt.id)) return;
   if (typeof window !== 'undefined') {
     try {
       window.localStorage.setItem(PROP_ACTIVE_KEY, attempt.id);
@@ -103,7 +105,10 @@ export async function loadActivePropAttempt(): Promise<PropAttemptState | null> 
   } catch {
     return null;
   }
-  if (!activeId) return null;
+  if (!activeId || abandonedAttemptIds.has(activeId)) {
+    if (activeId && abandonedAttemptIds.has(activeId)) clearActivePropAttemptPointer();
+    return null;
+  }
   try {
     const db = await openPropDb();
     try {
@@ -139,6 +144,7 @@ export function clearActivePropAttemptPointer(): void {
 }
 
 export async function abandonPropAttempt(attemptId?: string): Promise<void> {
+  if (attemptId) abandonedAttemptIds.add(attemptId);
   clearActivePropAttemptPointer();
   if (!attemptId) return;
   try {

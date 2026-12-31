@@ -349,9 +349,11 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   const [guidedDatesByPlaybook, setGuidedDatesByPlaybook] = useState<Partial<Record<BacktestPlaybookId, string>>>({});
   const [autoPause, setAutoPause] = useState<boolean>(true);
   const [goToOpen, setGoToOpen] = useState<boolean>(false);
+  const [dataMenuOpen, setDataMenuOpen] = useState<boolean>(false);
   const [propAttempt, setPropAttempt] = useState<PropAttemptState | null>(null);
   const propSessionGenRef = useRef(0);
   const goToBtnRef = useRef<HTMLButtonElement>(null);
+  const dataMenuBtnRef = useRef<HTMLButtonElement>(null);
   const importFileRef = useRef<HTMLInputElement>(null);
   const preBlindSessionDateRef = useRef<string>('');
 
@@ -963,6 +965,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (goToOpen) setGoToOpen(false);
+        if (dataMenuOpen) setDataMenuOpen(false);
         if (lessonDrawerOpen) setLessonDrawerOpen(false);
         return;
       }
@@ -1000,15 +1003,18 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   });
 
   useEffect(() => {
-    if (!goToOpen) return;
-    const closeGoTo = () => setGoToOpen(false);
-    window.addEventListener('scroll', closeGoTo, true);
-    window.addEventListener('resize', closeGoTo);
-    return () => {
-      window.removeEventListener('scroll', closeGoTo, true);
-      window.removeEventListener('resize', closeGoTo);
+    if (!goToOpen && !dataMenuOpen) return;
+    const closeMenus = () => {
+      setGoToOpen(false);
+      setDataMenuOpen(false);
     };
-  }, [goToOpen]);
+    window.addEventListener('scroll', closeMenus, true);
+    window.addEventListener('resize', closeMenus);
+    return () => {
+      window.removeEventListener('scroll', closeMenus, true);
+      window.removeEventListener('resize', closeMenus);
+    };
+  }, [goToOpen, dataMenuOpen]);
 
   useEffect(() => {
     if (labMode !== 'prop' || !propAttempt || !currentBaseBar) return;
@@ -1536,52 +1542,6 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
             {t('Prop Challenge')}
           </button>
         </div>
-        <button
-          type="button"
-          className="studio-btn studio-num"
-          style={{ height: 24, fontSize: 11, padding: '0 7px' }}
-          onClick={() => jumpToEtTime(2 * 60)}
-          title="Jump to London Killzone (02:00 ET)"
-        >
-          {t('London')} (<bdi dir="ltr">02:00 ET</bdi>)
-        </button>
-        <button
-          type="button"
-          className="studio-btn studio-num"
-          style={{ height: 24, fontSize: 11, padding: '0 7px' }}
-          onClick={() => jumpToEtTime(8 * 60 + 30)}
-          title="Jump to NY AM Killzone (08:30 ET)"
-        >
-          <bdi dir="ltr">NY AM</bdi> (<bdi dir="ltr">08:30 ET</bdi>)
-        </button>
-        <button
-          type="button"
-          className="studio-btn studio-num"
-          style={{ height: 24, fontSize: 11, padding: '0 7px' }}
-          onClick={() => jumpToEtTime(9 * 60 + 30)}
-          title="Jump to Equity Open (09:30 ET)"
-        >
-          <bdi dir="ltr">09:30</bdi> {t('Open')}
-        </button>
-        <button
-          type="button"
-          className="studio-btn studio-num"
-          style={{ height: 24, fontSize: 11, padding: '0 7px' }}
-          onClick={() => jumpToEtTime(10 * 60)}
-          title="Jump to Silver Bullet Window (10:00 ET)"
-        >
-          {t('Silver Bullet')} (<bdi dir="ltr">10:00 ET</bdi>)
-        </button>
-        <button
-          type="button"
-          className="studio-btn studio-num"
-          style={{ height: 24, fontSize: 11, padding: '0 7px' }}
-          disabled={!openTrade && !pendingOrder}
-          onClick={jumpToNextFillOrExit}
-          title="Advance base bars until pending fill or SL/TP hit"
-        >
-          {t('Next Fill / Exit')}
-        </button>
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
@@ -1612,54 +1572,21 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           {t('Blind Mode')}
         </button>
         <span
-          className="studio-num"
-          style={{
-            fontSize: 11,
-            fontWeight: 600,
-            padding: '2px 7px',
-            borderRadius: 999,
-            background: maturity.bg,
-            color: maturity.color,
-            border: `1px solid ${maturity.border}`,
-          }}
+          className={`studio-num bt-maturity-badge is-${
+            maturity.tier === 'credible' ? 'credible' : maturity.tier === 'developing' ? 'developing' : 'noise'
+          }`}
         >
           <bdi dir="ltr">{closedTrades.length}/100</bdi> · {t(maturity.tier === 'credible' ? 'Credible Floor' : maturity.tier === 'developing' ? 'Developing' : 'High Noise')}
         </span>
         <button
+          ref={dataMenuBtnRef}
           type="button"
-          className="studio-btn"
-          style={{ height: 24, fontSize: 11, padding: '0 7px' }}
-          onClick={() =>
-            triggerFileDownload(
-              `learnsmc-backtest-${new Date().toISOString().slice(0, 10)}.json`,
-              buildBacktestExportJson(closedTrades, sessionStore),
-              'application/json',
-            )
-          }
+          className={`studio-btn${dataMenuOpen ? ' is-active' : ''}`}
+          style={{ height: 24, fontSize: 11, padding: '0 8px' }}
+          aria-expanded={dataMenuOpen}
+          onClick={() => setDataMenuOpen((v) => !v)}
         >
-          <Download size={11} /> {t('Export JSON')}
-        </button>
-        <button
-          type="button"
-          className="studio-btn"
-          style={{ height: 24, fontSize: 11, padding: '0 7px' }}
-          onClick={() =>
-            triggerFileDownload(
-              `learnsmc-backtest-${new Date().toISOString().slice(0, 10)}.csv`,
-              buildBacktestExportCsv(closedTrades as unknown as Record<string, unknown>[]),
-              'text/csv;charset=utf-8',
-            )
-          }
-        >
-          <Download size={11} /> {t('Export CSV')}
-        </button>
-        <button
-          type="button"
-          className="studio-btn"
-          style={{ height: 24, fontSize: 11, padding: '0 7px' }}
-          onClick={() => importFileRef.current?.click()}
-        >
-          <Upload size={11} /> {t('Import JSON')}
+          <Download size={11} /> {t('Data / Export')} ▾
         </button>
         <input
           ref={importFileRef}
@@ -1669,7 +1596,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           onChange={(e) => void handleImportJsonFile(e)}
         />
         {importStatus && (
-          <span style={{ fontSize: 11, fontWeight: 600, color: '#2563eb' }}>{importStatus}</span>
+          <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--studio-accent)' }}>{importStatus}</span>
         )}
       </div>
     </div>
@@ -2683,6 +2610,72 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         </Suspense>
       )}
 
+      {dataMenuOpen &&
+        dataMenuBtnRef.current &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <>
+            <div
+              style={{ position: 'fixed', inset: 0, zIndex: 9998 }}
+              onClick={() => setDataMenuOpen(false)}
+            />
+            <div
+              className="studio-portal-popover bt-goto-menu"
+              style={{
+                top: Math.min(window.innerHeight - 140, dataMenuBtnRef.current.getBoundingClientRect().bottom + 6),
+                left: Math.min(window.innerWidth - 220, Math.max(8, dataMenuBtnRef.current.getBoundingClientRect().left)),
+                minWidth: 190,
+              }}
+            >
+              <button
+                type="button"
+                className="bt-goto-item"
+                onClick={() => {
+                  setDataMenuOpen(false);
+                  triggerFileDownload(
+                    `learnsmc-backtest-${new Date().toISOString().slice(0, 10)}.json`,
+                    buildBacktestExportJson(closedTrades, sessionStore),
+                    'application/json',
+                  );
+                }}
+              >
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <Download size={12} /> {t('Export JSON')}
+                </span>
+              </button>
+              <button
+                type="button"
+                className="bt-goto-item"
+                onClick={() => {
+                  setDataMenuOpen(false);
+                  triggerFileDownload(
+                    `learnsmc-backtest-${new Date().toISOString().slice(0, 10)}.csv`,
+                    buildBacktestExportCsv(closedTrades as unknown as Record<string, unknown>[]),
+                    'text/csv;charset=utf-8',
+                  );
+                }}
+              >
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <Download size={12} /> {t('Export CSV')}
+                </span>
+              </button>
+              <button
+                type="button"
+                className="bt-goto-item"
+                onClick={() => {
+                  setDataMenuOpen(false);
+                  importFileRef.current?.click();
+                }}
+              >
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <Upload size={12} /> {t('Import JSON')}
+                </span>
+              </button>
+            </div>
+          </>,
+          document.body,
+        )}
+
       {goToOpen &&
         goToBtnRef.current &&
         typeof document !== 'undefined' &&
@@ -2784,7 +2777,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
                         setChecklistState((prev) => prev.map((v, idx) => (idx === i ? e.target.checked : v)))
                       }
                     />
-                    <span>{t(step)}</span>
+                    <span>{renderBidiText(t(step))}</span>
                   </label>
                 ))}
               </div>

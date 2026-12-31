@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   Award,
@@ -52,6 +52,10 @@ export const BacktestPropChallenge: React.FC<BacktestPropChallengeProps> = ({
   const [softDllOpt, setSoftDllOpt] = useState<boolean>(true);
   const [blindOpt, setBlindOpt] = useState<boolean>(false);
   const [confirmEnd, setConfirmEnd] = useState<boolean>(false);
+
+  useEffect(() => {
+    setConfirmEnd(false);
+  }, [attempt?.id]);
 
   if (!attempt) {
     return (

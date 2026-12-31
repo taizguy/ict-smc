@@ -823,4 +823,5 @@ export const toolsUrdu: Record<string, string> = {
   'Opening Range & Judas': 'اوپننگ رینج اور جوڈاس',
   '2022 Mentorship Model': '2022 مینٹرشپ ماڈل',
   'ICT Silver Bullet': 'ICT سلور بُلٹ',
+  'Data / Export': 'ڈیٹا / ایکسپورٹ',
 };

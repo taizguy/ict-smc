@@ -29,7 +29,8 @@ export type JournalMistakeTag =
   | 'Moved SL'
   | 'Overtraded'
   | 'FOMO'
-  | 'Revenge';
+  | 'Revenge'
+  | 'Rule Break: Unchecked';
 
 export interface JournalTrade extends JournalEntry {
   accountType?: JournalAccountType;

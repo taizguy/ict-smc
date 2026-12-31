@@ -71,9 +71,10 @@ html[data-theme='dark'] .bt-w2-kicker {
 
 .bt-w2-shell h2.bt-w2-title {
   margin: 0;
-  font-family: inherit;
-  font-size: 20px;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 1.35;
   color: #1d1d1f;
 }
@@ -380,7 +381,7 @@ html[data-theme='dark'] .bt-w2-kpi-label {
 
 .bt-w2-kpi-val {
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 

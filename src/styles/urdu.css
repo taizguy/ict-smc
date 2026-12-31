@@ -66,6 +66,7 @@ html:lang(ur) {
 
   --font-sans: var(--font-urdu);
   --font-editorial: var(--font-urdu);
+  --font-serif: var(--font-urdu);
   --font-display: var(--font-urdu);
   --font-hand: var(--font-urdu);
   --wb-font: var(--font-urdu);
@@ -78,6 +79,12 @@ html:lang(ur) svg { direction: ltr; }
 html:lang(ur) :is(p, li, label, button, a, blockquote, span, dt, dd, figcaption) { letter-spacing: 0; }
 html:lang(ur) :is(p, li, blockquote) { line-height: 1.85; }
 html:lang(ur) :is(h1, h2, h3, h4, h5, h6) { letter-spacing: 0; line-height: 1.4; }
+html:lang(ur) :is(h1, h2, h3, .dd-card-title, .wb-header-title, .jrn-canvas-title, .bt-w2-title) {
+  font-family: var(--font-urdu) !important;
+  letter-spacing: 0;
+}
+html:lang(ur) :is(h1, h2, .wb-header-title) { font-weight: 500 !important; }
+html:lang(ur) :is(h3, .dd-card-title, .jrn-canvas-title, .bt-w2-title) { font-weight: 600 !important; }
 html:lang(ur) :is(input[type=email], input[type=number], input[type=tel], input[type=url], code, pre, kbd) { direction: ltr; unicode-bidi: isolate; }
 html:lang(ur) :is(input, textarea) { text-align: start; }
 html:lang(ur) a:is([href^="tel:"], [href^="mailto:"]) { direction: ltr; unicode-bidi: isolate; display: inline-block; }

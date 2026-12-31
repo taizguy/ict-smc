@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useTranslation } from '../../i18n/TranslationProvider';
 
 export type LabHeroVariant = 'chartlab' | 'delivery' | 'backtest';
@@ -48,7 +48,11 @@ export function LabHero({
         <div className="lab-hero-actions">
           <a className="lab-hero-primary" href={primaryHref}>
             <span>{primaryLabel}</span>
-            <ArrowRight size={16} aria-hidden="true" />
+            {ur ? (
+              <ArrowLeft size={16} aria-hidden="true" />
+            ) : (
+              <ArrowRight size={16} aria-hidden="true" />
+            )}
           </a>
           <a className="lab-hero-secondary" href={secondaryHref}>
             <span>{secondaryLabel}</span>

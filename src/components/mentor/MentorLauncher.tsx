@@ -44,7 +44,7 @@ export const MentorLauncher: React.FC<{ staticOnly?: boolean }> = ({ staticOnly 
 
   if (staticOnly || typeof window === 'undefined') return null;
 
-  const isStudioRoute = /^\/(?:ur\/)?tools\/(?:chartlab|backtest|journal)(?:\/|$)/.test(
+  const isStudioRoute = /^\/(?:ur\/)?tools\/(?:chartlab|backtest|journal|delivery-suite)(?:\/|$)/.test(
     window.location.pathname,
   );
 

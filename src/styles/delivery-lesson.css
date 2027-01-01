@@ -44,9 +44,9 @@ html[data-theme=dark] .reading-room .delivery-figure{--delivery-accent:#bca5ef;-
 
 .reading-room .delivery-candle rect.delivery-reference-frame{fill:none;stroke:var(--delivery-accent);stroke-width:1.5;stroke-dasharray:3 3}
 .reading-room .delivery-reference { margin-block:3rem; min-width:0; scroll-margin-top:7rem; }
-.reading-room .delivery-reference h2 { margin-block:0 1.3rem; font:400 clamp(25px,3vw,30px)/1.4 Lora,Georgia,serif; color:var(--rr-ink); text-wrap:pretty; }
-.reading-room .delivery-reference h3 { margin-block:1.5rem 1rem; font:500 clamp(21px,2.5vw,25px)/1.5 Lora,Georgia,serif; }
-.reading-room .delivery-reference p { margin-block:1rem; font:400 var(--rr-size,21px)/1.85 Lora,Georgia,serif; }
+.reading-room .delivery-reference h2 { margin-block:0 1.3rem; font:550 clamp(25px,3vw,30px)/1.35 var(--font-sans); color:var(--rr-ink); text-wrap:pretty; }
+.reading-room .delivery-reference h3 { margin-block:1.5rem 1rem; font:550 clamp(21px,2.5vw,25px)/1.4 var(--font-sans); }
+.reading-room .delivery-reference p { margin-block:1rem; font:400 var(--rr-size,1rem)/1.8 var(--font-sans); }
 .reading-room .delivery-reference a { color:var(--rr-accent); text-decoration:underline; text-underline-offset:.2em; }
 .reading-room .delivery-reference figcaption a { color:var(--rr-muted); }
 .reading-room .delivery-table-scroll { max-width:100%; overflow-x:auto; border:1px solid var(--rr-line); border-radius:12px; }

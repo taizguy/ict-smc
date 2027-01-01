@@ -26,7 +26,7 @@ html[data-theme=dark] .ms-collection{--ms-bg:#1b1d1c;--ms-surface:#242824;--ms-i
 .ms-text-link:hover{text-decoration:underline;text-underline-offset:5px}
 .ms-text-link svg{flex-shrink:0}
 .ms-hero-meta-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
-.ms-tribute-link{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 14px;border:1px solid var(--ms-line);border-radius:999px;background:var(--ms-surface);color:var(--ms-muted);font-family:var(--font-editorial);font-style:italic;font-size:.875rem;line-height:1.4;transition:border-color .18s ease,color .18s ease,background-color .18s ease}
+.ms-tribute-link{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 14px;border:1px solid var(--ms-line);border-radius:999px;background:var(--ms-surface);color:var(--ms-muted);font-family:var(--font-editorial);font-size:.875rem;line-height:1.4;transition:border-color .18s ease,color .18s ease,background-color .18s ease}
 .ms-tribute-link svg{color:var(--ms-accent);opacity:.82;transition:transform .18s ease,opacity .18s ease}
 .ms-tribute-link:hover{border-color:var(--ms-link-line);color:var(--ms-accent);background:var(--ms-bg)}
 .ms-tribute-link:hover svg{opacity:1;transform:scale(1.08)}

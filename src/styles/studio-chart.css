@@ -677,6 +677,8 @@ html:lang(ur) .studio-num bdi[dir='ltr'] {
 }
 
 .studio-status-ohlc {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
@@ -737,6 +739,8 @@ html:lang(ur) .studio-num bdi[dir='ltr'] {
 }
 
 .studio-ohlc-popover-vals {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   display: flex;
   align-items: center;
   justify-content: space-between;

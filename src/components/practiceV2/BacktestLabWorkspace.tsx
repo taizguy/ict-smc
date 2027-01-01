@@ -361,8 +361,19 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   const startMinEtRef = useRef<number>(activeGuide.startMinEt);
   startMinEtRef.current = activeGuide.startMinEt;
 
+  const isOosActive = Boolean(sessionStore.rulesFrozenAt);
+  const oosLockTooltip = t('Playbook switching is locked during Out-of-Sample validation');
+
+  const handleToggleFreezeRules = useCallback(() => {
+    setSessionStore((prev) => ({
+      ...prev,
+      rulesFrozenAt: prev.rulesFrozenAt ? null : Date.now(),
+    }));
+  }, []);
+
   const handleSelectPlaybook = useCallback(
     (nextId: BacktestPlaybookId) => {
+      if (sessionStore.rulesFrozenAt) return;
       const nextGuide = getPlaybookGuide(nextId);
       setPlaybookId(nextId);
       setTradePlaybookTag(nextId);
@@ -384,7 +395,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         setCursorTs(baseBars[Math.max(0, initIdx - 1)].time);
       }
     },
-    [tf, labMode, guidedDatesByPlaybook, baseBars, sessionDate, openTrade, pendingOrder],
+    [sessionStore.rulesFrozenAt, tf, labMode, guidedDatesByPlaybook, baseBars, sessionDate, openTrade, pendingOrder],
   );
 
   const handleModeSwitch = useCallback(
@@ -1605,9 +1616,12 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   const headerMetricsSlot = (
     <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
       <select
-        aria-label={t('Select Execution Playbook')}
+        aria-label={isOosActive ? oosLockTooltip : t('Select Execution Playbook')}
+        title={isOosActive ? oosLockTooltip : undefined}
+        disabled={isOosActive}
         value={labMode === 'open' ? 'open-scan' : playbookId}
         onChange={(e) => {
+          if (isOosActive) return;
           const val = e.target.value;
           if (val === 'open-scan') {
             handleModeSwitch('open');
@@ -1626,6 +1640,8 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           background: '#f8fafc',
           color: '#0f172a',
           maxWidth: 210,
+          opacity: isOosActive ? 0.58 : 1,
+          cursor: isOosActive ? 'not-allowed' : 'pointer',
         }}
       >
         <option value="open-scan">{t('Open Scan (Tag on Entry)')}</option>
@@ -1653,7 +1669,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       </a>
 
       <span className="studio-num bt-metric-pill">
-        BAL <strong>{formatUsd(balance, 0)}</strong>
+        BAL <strong><bdi dir="ltr">{formatUsd(balance, 0)}</bdi></strong>
       </span>
       <span className={`studio-num bt-metric-pill ${realizedPnl >= 0 ? 'bt-metric-pill--pos' : 'bt-metric-pill--neg'}`}>
         RP&amp;L <bdi dir="ltr">{formatSignedUsd(realizedPnl, 0)}</bdi>
@@ -1943,16 +1959,28 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       <label style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: 11 }}>
         <span>{t('Playbook Tag')}</span>
         <select
-          aria-label={t('Playbook Tag')}
+          aria-label={isOosActive ? oosLockTooltip : t('Playbook Tag')}
+          title={isOosActive ? oosLockTooltip : undefined}
+          disabled={isOosActive}
           value={labMode === 'open' ? tradePlaybookTag : playbookId}
           onChange={(e) => {
+            if (isOosActive) return;
             const val = e.target.value as TradePlaybookTag;
             setTradePlaybookTag(val);
             if (labMode === 'guided' && val !== 'discretionary') {
               handleSelectPlaybook(val);
             }
           }}
-          style={{ width: '100%', padding: '4px 6px', border: '1px solid #cbd5e1', borderRadius: 4, background: '#ffffff', fontSize: 11.5 }}
+          style={{
+            width: '100%',
+            padding: '4px 6px',
+            border: '1px solid #cbd5e1',
+            borderRadius: 4,
+            background: '#ffffff',
+            fontSize: 11.5,
+            opacity: isOosActive ? 0.58 : 1,
+            cursor: isOosActive ? 'not-allowed' : 'pointer',
+          }}
         >
           {BACKTEST_PLAYBOOKS.map((p) => (
             <option key={p.id} value={p.id}>
@@ -2209,7 +2237,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
             style={{ height: 22, fontSize: 10.5 }}
             onClick={() => setClosedTrades([])}
           >
-            <Trash2 size={11} /> {t('Clear')}
+            <Trash2 size={11} /> {t('Clear Trades')}
           </button>
         )}
       </div>
@@ -2412,7 +2440,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
                   {t('DOL')}: <strong>{deskPlan.dol === 'Prior Day High / ERL' ? t('Prior Day High / ERL') : deskPlan.dol}</strong>
                 </span>
                 <span>
-                  {t('Watch Level')}: <strong>{t(deskPlan.watchLevel)}</strong>
+                  {t('Watch Level')}: <strong><bdi dir="ltr">{t(deskPlan.watchLevel)}</bdi></strong>
                 </span>
                 <span
                   className={`bt-desk-handoff-pill ${
@@ -2584,12 +2612,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         <BacktestWave2Analytics
           closedTrades={closedTrades}
           rulesFrozenAt={sessionStore.rulesFrozenAt ?? null}
-          onToggleFreezeRules={() =>
-            setSessionStore((prev) => ({
-              ...prev,
-              rulesFrozenAt: prev.rulesFrozenAt ? null : Date.now(),
-            }))
-          }
+          onToggleFreezeRules={handleToggleFreezeRules}
           startBalance={EVAL_START_BALANCE}
           defaultRiskPct={Math.round((riskBudget / EVAL_START_BALANCE) * 1000) / 10}
           defaultMllPct={Math.round((EVAL_TRAIL_OFFSET / EVAL_START_BALANCE) * 1000) / 10}

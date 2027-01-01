@@ -12,6 +12,7 @@ import {
 import { useTranslation } from '../../i18n/TranslationProvider';
 import {
   computeMaeMfeOptimizer,
+  computeMistakeCostBreakdown,
   computeOosSplit,
   computeSessionHeatmap,
   generateSampleAnalyticsTrades,
@@ -145,6 +146,7 @@ export const BacktestWave2Analytics: React.FC<BacktestWave2AnalyticsProps> = ({
 
   const maeResult = useMemo(() => computeMaeMfeOptimizer(activeTrades), [activeTrades]);
   const heatmapResult = useMemo(() => computeSessionHeatmap(activeTrades), [activeTrades]);
+  const mistakeCostRows = useMemo(() => computeMistakeCostBreakdown(activeTrades), [activeTrades]);
   const oosResult = useMemo(
     () => computeOosSplit(activeTrades, rulesFrozenAt),
     [activeTrades, rulesFrozenAt],
@@ -334,10 +336,14 @@ export const BacktestWave2Analytics: React.FC<BacktestWave2AnalyticsProps> = ({
           </span>
           <button
             type="button"
+            aria-pressed={Boolean(rulesFrozenAt)}
             className={`bt-w2-btn-secondary${rulesFrozenAt ? ' is-active' : ''}`}
-            onClick={onToggleFreezeRules}
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleFreezeRules();
+            }}
           >
-            {rulesFrozenAt ? <Lock size={14} /> : <Unlock size={14} />}
+            {rulesFrozenAt ? <Lock size={14} aria-hidden="true" /> : <Unlock size={14} aria-hidden="true" />}
             <span>
               {rulesFrozenAt ? t('OOS Active · Unfreeze') : t('Freeze Rules & Start OOS')}
             </span>
@@ -485,6 +491,20 @@ export const BacktestWave2Analytics: React.FC<BacktestWave2AnalyticsProps> = ({
                       <bdi dir="ltr">{mcResult.ruinProbPct.toFixed(1)}%</bdi>
                     </span>
                   </div>
+                  <div className="bt-w2-kpi">
+                    <span className="bt-w2-kpi-label">{t('Worst Losing Streak')}</span>
+                    <span className="bt-w2-kpi-val">
+                      <bdi dir="ltr">
+                        P95 {mcResult.p95WorstLosingStreak} · Max {mcResult.maxWorstLosingStreak}
+                      </bdi>
+                    </span>
+                  </div>
+                  <div className="bt-w2-kpi">
+                    <span className="bt-w2-kpi-label">{t('$50k Prop Pass Odds')}</span>
+                    <span className="bt-w2-kpi-val">
+                      <bdi dir="ltr">{mcResult.propPassOddsPct.toFixed(1)}%</bdi>
+                    </span>
+                  </div>
                 </div>
 
                 <div className="bt-w2-canvas-wrap">
@@ -609,6 +629,29 @@ export const BacktestWave2Analytics: React.FC<BacktestWave2AnalyticsProps> = ({
                           <th>
                             <bdi dir="ltr">{row.stopR.toFixed(2)}R</bdi>
                           </th>
+                          <td>
+                            <bdi dir="ltr">{row.targetR.toFixed(1)}R</bdi>
+                          </td>
+                          <td>
+                            <bdi dir="ltr">{row.winRatePct.toFixed(1)}%</bdi>
+                          </td>
+                          <td>
+                            <bdi dir="ltr">
+                              {row.expectancyR >= 0 ? '+' : ''}
+                              {row.expectancyR.toFixed(2)}R
+                            </bdi>
+                          </td>
+                          <td>
+                            <bdi dir="ltr">
+                              {row.totalNetR >= 0 ? '+' : ''}
+                              {row.totalNetR.toFixed(2)}R
+                            </bdi>
+                          </td>
+                        </tr>
+                      ))}
+                      {maeResult.autoBeRows.map((row) => (
+                        <tr key={`auto_be_${row.targetR}`} className="bt-w2-row-whatif">
+                          <th>{t('Auto-BE at +1R')}</th>
                           <td>
                             <bdi dir="ltr">{row.targetR.toFixed(1)}R</bdi>
                           </td>
@@ -759,6 +802,57 @@ export const BacktestWave2Analytics: React.FC<BacktestWave2AnalyticsProps> = ({
                     </tbody>
                   </table>
                 </div>
+
+                {mistakeCostRows.length > 0 && (
+                  <>
+                    <h3 className="bt-w2-subhead">{t('Mistake-Cost Breakdown')}</h3>
+                    <div
+                      className="bt-w2-table-wrap"
+                      tabIndex={0}
+                      role="region"
+                      aria-label={t('Mistake-Cost Breakdown')}
+                    >
+                      <table className="bt-w2-table">
+                        <thead>
+                          <tr>
+                            <th>{t('Mistake')}</th>
+                            <th>{t('Trades')}</th>
+                            <th>{t('Win Rate')}</th>
+                            <th>{t('Net R')}</th>
+                            <th>{t('Net $')}</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {mistakeCostRows.map((row) => (
+                            <tr key={row.mistakeTag}>
+                              <th>{t(row.mistakeTag)}</th>
+                              <td>
+                                <bdi dir="ltr">{row.trades}</bdi>
+                              </td>
+                              <td>
+                                <bdi dir="ltr">{row.winRatePct.toFixed(1)}%</bdi>
+                              </td>
+                              <td>
+                                <bdi dir="ltr">
+                                  {row.netR >= 0 ? '+' : ''}
+                                  {row.netR.toFixed(2)}R
+                                </bdi>
+                              </td>
+                              <td>
+                                <bdi dir="ltr">
+                                  {row.netPnl < 0 ? '-' : '+'}$
+                                  {Math.abs(row.netPnl).toLocaleString('en-US', {
+                                    maximumFractionDigits: 0,
+                                  })}
+                                </bdi>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </>
+                )}
               </>
             )}
           </div>

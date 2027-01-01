@@ -2342,3 +2342,14 @@ html[data-theme='dark'] .bt-goto-kbd {
   background: #1f1f1f;
   color: #a1a1aa;
 }
+
+.studio-shell select:disabled {
+  opacity: 0.58;
+  cursor: not-allowed !important;
+}
+
+.bt-lesson-drawer-kz bdi {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}

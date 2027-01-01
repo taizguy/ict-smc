@@ -59,6 +59,9 @@ export interface MonteCarloResult {
   p95FinalEquity: number;
   p95MaxDrawdownPct: number;
   ruinProbPct: number;
+  p95WorstLosingStreak: number;
+  maxWorstLosingStreak: number;
+  propPassOddsPct: number;
 }
 
 function quantileSorted(sorted: number[], q: number): number {
@@ -100,34 +103,56 @@ export function runMonteCarloSimulation(
       p95FinalEquity: startBalance,
       p95MaxDrawdownPct: 0,
       ruinProbPct: 0,
+      p95WorstLosingStreak: 0,
+      maxWorstLosingStreak: 0,
+      propPassOddsPct: 0,
     };
   }
 
   const rng = mulberry32(seed);
   const stepBuckets: number[][] = Array.from({ length: horizon + 1 }, () => new Array(runs));
   const maxDrawdowns = new Array<number>(runs);
+  const losingStreaks = new Array<number>(runs);
+  const propTargetEquity = startBalance * 1.06;
   let ruinCount = 0;
+  let propPassCount = 0;
+  let maxWorstLosingStreak = 0;
 
   for (let r = 0; r < runs; r++) {
     let eq = startBalance;
     let peak = startBalance;
     let maxDdPct = 0;
     let breached = false;
+    let curLoseStreak = 0;
+    let maxLoseStreak = 0;
+    let passedPropBeforeBreach = false;
     stepBuckets[0][r] = eq;
 
     for (let step = 1; step <= horizon; step++) {
       const pick = netRs[Math.floor(rng() * netRs.length)];
+      if (pick < 0) {
+        curLoseStreak += 1;
+        if (curLoseStreak > maxLoseStreak) maxLoseStreak = curLoseStreak;
+      } else {
+        curLoseStreak = 0;
+      }
       const riskUsd = eq * (riskPct / 100);
       eq = Math.max(0, eq + riskUsd * pick);
       if (eq > peak) peak = eq;
       const ddPct = peak > 0 ? ((peak - eq) / peak) * 100 : 0;
       if (ddPct > maxDdPct) maxDdPct = ddPct;
       if (ddPct >= mllDrawdownPct || eq <= 0) breached = true;
+      if (!breached && !passedPropBeforeBreach && eq >= propTargetEquity) {
+        passedPropBeforeBreach = true;
+      }
       stepBuckets[step][r] = eq;
     }
 
     maxDrawdowns[r] = maxDdPct;
+    losingStreaks[r] = maxLoseStreak;
+    if (maxLoseStreak > maxWorstLosingStreak) maxWorstLosingStreak = maxLoseStreak;
     if (breached) ruinCount += 1;
+    if (passedPropBeforeBreach) propPassCount += 1;
   }
 
   const p5 = new Array<number>(horizon + 1);
@@ -147,6 +172,8 @@ export function runMonteCarloSimulation(
 
   maxDrawdowns.sort((a, b) => a - b);
   const p95MaxDrawdownPct = Math.round(quantileSorted(maxDrawdowns, 0.95) * 10) / 10;
+  losingStreaks.sort((a, b) => a - b);
+  const p95WorstLosingStreak = Math.round(quantileSorted(losingStreaks, 0.95));
 
   return {
     runs,
@@ -164,6 +191,9 @@ export function runMonteCarloSimulation(
     p95FinalEquity: p95[horizon],
     p95MaxDrawdownPct,
     ruinProbPct: Math.round((ruinCount / runs) * 1000) / 10,
+    p95WorstLosingStreak,
+    maxWorstLosingStreak,
+    propPassOddsPct: Math.round((propPassCount / runs) * 1000) / 10,
   };
 }
 
@@ -187,6 +217,13 @@ export interface CounterfactualCombo {
   isBest: boolean;
 }
 
+export interface AutoBeRow {
+  targetR: number;
+  expectancyR: number;
+  winRatePct: number;
+  totalNetR: number;
+}
+
 export interface MaeMfeOptimizerResult {
   points: MaeMfeScatterPoint[];
   avgMaeR: number;
@@ -195,6 +232,7 @@ export interface MaeMfeOptimizerResult {
   actualExpectancyR: number;
   combos: CounterfactualCombo[];
   bestCombo: CounterfactualCombo | null;
+  autoBeRows: AutoBeRow[];
 }
 
 export function computeMaeMfeOptimizer(
@@ -209,6 +247,7 @@ export function computeMaeMfeOptimizer(
       actualExpectancyR: 0,
       combos: [],
       bestCombo: null,
+      autoBeRows: [],
     };
   }
 
@@ -277,6 +316,37 @@ export function computeMaeMfeOptimizer(
   }
   if (combos.length) combos[bestIdx].isBest = true;
 
+  const autoBeRows: AutoBeRow[] = [2.0, 2.5].map((targetR) => {
+    let totalR = 0;
+    let wins = 0;
+    for (const p of points) {
+      let simulatedR: number;
+      if (p.mfeR >= 1) {
+        if (p.mfeR >= targetR) {
+          simulatedR = targetR;
+          wins += 1;
+        } else {
+          simulatedR = Math.max(0, Math.min(targetR, p.netR));
+          if (simulatedR > 0) wins += 1;
+        }
+      } else {
+        if (p.maeR >= 1.0) {
+          simulatedR = -1.0;
+        } else {
+          simulatedR = Math.max(-1.0, Math.min(targetR, p.netR));
+          if (simulatedR > 0) wins += 1;
+        }
+      }
+      totalR += simulatedR;
+    }
+    return {
+      targetR,
+      expectancyR: Math.round((totalR / points.length) * 100) / 100,
+      winRatePct: Math.round((wins / points.length) * 1000) / 10,
+      totalNetR: Math.round(totalR * 100) / 100,
+    };
+  });
+
   return {
     points,
     avgMaeR: Math.round((sumMae / points.length) * 100) / 100,
@@ -285,6 +355,7 @@ export function computeMaeMfeOptimizer(
     actualExpectancyR: Math.round((sumNetR / points.length) * 100) / 100,
     combos,
     bestCombo: combos[bestIdx] ?? null,
+    autoBeRows,
   };
 }
 
@@ -429,6 +500,43 @@ export function computeSessionHeatmap(
   };
 }
 
+export interface MistakeCostRow {
+  mistakeTag: string;
+  trades: number;
+  wins: number;
+  winRatePct: number;
+  netR: number;
+  netPnl: number;
+}
+
+export function computeMistakeCostBreakdown(
+  trades: readonly AnalyticsTrade[],
+): MistakeCostRow[] {
+  const buckets = new Map<string, { trades: number; wins: number; sumR: number; sumPnl: number }>();
+
+  for (const t of trades) {
+    const tag = t.mistake && t.mistake.trim() ? t.mistake.trim() : 'None';
+    const cur = buckets.get(tag) ?? { trades: 0, wins: 0, sumR: 0, sumPnl: 0 };
+    const netR = getTradeNetR(t);
+    cur.trades += 1;
+    if (netR > 0) cur.wins += 1;
+    cur.sumR += netR;
+    cur.sumPnl += Number.isFinite(t.netPnl) ? t.netPnl : 0;
+    buckets.set(tag, cur);
+  }
+
+  return Array.from(buckets.entries())
+    .map(([mistakeTag, b]) => ({
+      mistakeTag,
+      trades: b.trades,
+      wins: b.wins,
+      winRatePct: b.trades > 0 ? Math.round((b.wins / b.trades) * 1000) / 10 : 0,
+      netR: Math.round(b.sumR * 100) / 100,
+      netPnl: Math.round(b.sumPnl * 100) / 100,
+    }))
+    .sort((a, b) => a.netR - b.netR || a.netPnl - b.netPnl);
+}
+
 export interface SplitBucketStats {
   trades: number;
   winRatePct: number;
@@ -566,6 +674,12 @@ export function generateSampleAnalyticsTrades(): AnalyticsTrade[] {
       ? Math.round((netR + 0.2 + rng() * 0.9) * 100) / 100
       : Math.round((0.15 + rng() * 0.7) * 100) / 100;
     const oos = i >= 32;
+    const mistakePool = ['Early Entry', 'Chased', 'Moved SL', 'Overtraded'] as const;
+    const mistake = !isWin
+      ? mistakePool[i % mistakePool.length]
+      : i % 11 === 0
+        ? 'Early Entry'
+        : 'None';
 
     out.push({
       id: `sample_${i + 1}`,
@@ -578,7 +692,7 @@ export function generateSampleAnalyticsTrades(): AnalyticsTrade[] {
       maeR,
       mfeR,
       quality: i % 7 === 0 ? 'B' : 'A+',
-      mistake: i % 11 === 0 ? 'Early Entry' : 'None',
+      mistake,
       oos,
     });
   }

@@ -784,10 +784,13 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = () 
                   <div className="dd-output-row">
                     <span>{t('Effective Risk Budget')}</span>
                     <strong>
-                      <bdi dir="ltr">
-                        ${effectiveRiskBudget.toFixed(2)}
-                        {oteCalc.contracts > 0 ? ` (${t('Est.')} $${oteCalc.totalRisk.toFixed(2)})` : ''}
-                      </bdi>
+                      <bdi dir="ltr">${effectiveRiskBudget.toFixed(2)}</bdi>
+                      {oteCalc.contracts > 0 && (
+                        <>
+                          {' '}
+                          ({t('Est.')} <bdi dir="ltr">${oteCalc.totalRisk.toFixed(2)}</bdi>)
+                        </>
+                      )}
                     </strong>
                   </div>
                   <div className="dd-output-row">
@@ -912,7 +915,9 @@ export const DeliverySuiteWorkspace: React.FC<DeliverySuiteWorkspaceProps> = () 
                   }))
                 }
               >
-                <option value="09:30–10:00 OR">{t('09:30–10:00 OR')}</option>
+                <option value="09:30–10:00 OR" dir="ltr">
+                  {'\u206609:30–10:00 OR\u2069'}
+                </option>
                 <option value="NDOG/NWOG">{t('NDOG/NWOG')}</option>
                 <option value="Asia/London H/L">{t('Asia/London H/L')}</option>
               </select>

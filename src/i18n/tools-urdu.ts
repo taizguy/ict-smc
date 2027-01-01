@@ -439,7 +439,8 @@ export const toolsUrdu: Record<string, string> = {
   'Win Rate': 'جیت کی شرح',
   'Net P&L': 'خالص منافع/نقصان',
   'Execution Log': 'ایگزیکیوشن لاگ',
-  'Clear': 'صاف کریں',
+  'Clear': 'واضح',
+  'Clear Trades': 'ٹریڈز صاف کریں',
   'BE': 'بریک ایون (BE)',
   '50% Partial': '50% جزوی',
   'Close': 'بند کریں',
@@ -824,4 +825,13 @@ export const toolsUrdu: Record<string, string> = {
   '2022 Mentorship Model': '2022 مینٹرشپ ماڈل',
   'ICT Silver Bullet': 'ICT سلور بُلٹ',
   'Data / Export': 'ڈیٹا / ایکسپورٹ',
+  // Wave 2B Polish — OOS Lock & Edge Suite Metrics
+  'Playbook switching is locked during Out-of-Sample validation': 'آؤٹ آف سیمپل توثیق کے دوران پلے بُک تبدیل کرنا مقفل ہے',
+  'Worst Losing Streak': 'بدترین مسلسل نقصان',
+  '$50k Prop Pass Odds': '$50k پراپ پاس امکان',
+  'Auto-BE at +1R': '+1R پر آٹو بریک ایون',
+  'Mistake-Cost Breakdown': 'غلطی کی لاگت کا تفصیلی تجزیہ',
+  'Mistake': 'غلطی',
+  'Net R': 'خالص R',
+  'Rule Break: Unchecked': 'اصول کی خلاف ورزی: غیر چیک شدہ',
 };

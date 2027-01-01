@@ -35,9 +35,10 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
   onTabChange,
   onBackToCurriculum
 }) => {
-  const { href } = useTranslation();
+  const { t, href } = useTranslation();
   const isPlainLeftClick = (e: React.MouseEvent) => !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && e.button === 0;
   const [copiedAdsTxt, setCopiedAdsTxt] = useState(false);
+  const [cmpStatus, setCmpStatus] = useState<string | null>(null);
   const [contactSubmitted, setContactSubmitted] = useState(false);
   const [contactError, setContactError] = useState<string | null>(null);
   const [contactForm, setContactForm] = useState({
@@ -234,7 +235,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
                 Google AdSense, Third-Party Cookies &amp; Consent Management
               </h3>
               <p className="text-xs text-ink-secondary leading-relaxed">
-                We use Google AdSense (Publisher ID: ca-pub-6985025314302607) and Google&apos;s certified Consent Management Platform (Funding Choices / IAB TCF) to display advertising and manage regional consent choices:
+                {t('LearnSMC has applied for Google AdSense (Publisher ID: ca-pub-6985025314302607). If and when advertising is enabled, third-party vendors including Google may use cookies to serve ads and Google\'s certified Consent Management Platform (Funding Choices / IAB TCF) will manage regional consent choices. In accordance with Google\'s privacy-page requirements, this Privacy Policy page does not load advertising or consent scripts:')}
               </p>
               <ul className="text-xs text-ink-secondary space-y-2 list-disc pl-5">
                 <li>
@@ -244,7 +245,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
                   Google&apos;s use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.
                 </li>
                 <li>
-                  Visitors in the European Economic Area (EEA), the United Kingdom, and Switzerland can choose between personalized or non-personalized advertising and can review or revoke consent at any time using the Privacy &amp; Cookie Settings control in the footer or the button below.
+                  {t('When advertising is active, visitors in the European Economic Area (EEA), the United Kingdom, and Switzerland will be able to choose between personalized or non-personalized advertising and review or revoke consent at any time using the Privacy & Cookie Settings control in the footer or the button below.')}
                 </li>
                 <li>
                   Users may opt out of personalized advertising by visiting{' '}
@@ -272,11 +273,23 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
               <div className="pt-1">
                 <button
                   type="button"
-                  onClick={() => { tryOpenGoogleCmp(); }}
+                  onClick={() => {
+                    const opened = tryOpenGoogleCmp();
+                    setCmpStatus(
+                      opened
+                        ? null
+                        : t('No advertising consent dialog is active on this page right now. When Google AdSense and its certified CMP are enabled, your regional consent options will open here.')
+                    );
+                  }}
                   className="btn-predikt-secondary text-xs py-2 px-3"
                 >
-                  Manage Privacy &amp; Cookie Settings
+                  {t('Manage Privacy & Cookie Settings')}
                 </button>
+                {cmpStatus && (
+                  <p role="status" aria-live="polite" className="text-xs text-ink-secondary mt-2">
+                    {cmpStatus}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -361,7 +374,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
             <p>Study calculators and example setups display their inputs, arithmetic formulas (such as signed R-multiple, net expectancy, and range-midpoint calculations), and explicit invalidation boundaries so readers can verify every calculation independently.</p>
             <h3 id="editorial-policy" className="text-xl font-semibold">Editorial policy</h3>
             <p>Lessons explain the frameworks, definitions, examples and practice rules used in this curriculum. A trading framework is not proof of future results. Check the source material, test assumptions in a demo account and examine cases where a setup fails. Independent expert or peer review is not claimed.</p>
-            <p>To contact the publisher, visit the <a className="underline text-teal" href={href('/contact/')}>contact page</a>.</p>
+            <p>{t('To contact the publisher, visit the')} <a className="underline text-teal" href={href('/contact/')}>{t('contact page')}</a>.</p>
           </section>
         )}
 

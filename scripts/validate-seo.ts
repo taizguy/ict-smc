@@ -144,19 +144,19 @@ for (const ch of textbookChapters.filter(c=>c.status==='published')) {
 }
 assert(missingSitemapChapters === 0, `All ${textbookChapters.filter(c=>c.status==='published').length} published chapters present in sitemap with canonical trailing slashes`);
 
-// Verify all primary glossary concepts are present in sitemap.xml (category hubs are 301-redirected)
-let missingGlossaryEntries = 0;
+// Verify primary glossary concepts are noindex and excluded from sitemap.xml (hub /tools/glossary/ remains indexed)
+let leakedGlossaryEntries = 0;
 for (const concept of ictConcepts) {
   const mapping = CONCEPT_SLUG_MAP[concept.id];
   const catSlug = mapping?.categorySlug || 'foundations';
   const cSlug = mapping?.slug || concept.id.replace(/_/g, '-');
   const expectedLoc = `<loc>https://learnsmc.xyz/tools/glossary/${catSlug}/${cSlug}/</loc>`;
-  if (!sitemapContent.includes(expectedLoc)) {
-    missingGlossaryEntries++;
-    console.error(`Missing concept from sitemap.xml: ${expectedLoc}`);
+  if (sitemapContent.includes(expectedLoc)) {
+    leakedGlossaryEntries++;
+    console.error(`Noindex glossary concept still in sitemap.xml: ${expectedLoc}`);
   }
 }
-assert(missingGlossaryEntries === 0, `All primary glossary concepts present in sitemap.xml`);
+assert(leakedGlossaryEntries === 0, `Individual glossary concept stubs excluded from sitemap.xml`);
 let leakedSubConcepts = 0;
 for (const subPath of Object.keys(GLOSSARY_SUBCONCEPT_REDIRECTS)) {
   if (sitemapContent.includes(`<loc>https://learnsmc.xyz${subPath}</loc>`) || sitemapContent.includes(`<loc>https://learnsmc.xyz/ur${subPath}</loc>`)) {
@@ -183,7 +183,7 @@ console.log('\n[Suite 4] Testing HTML Pre-rendered Pages & Canonical Tags...');
 const titlesMap = new Map<string, string>();
 const canonicalsMap = new Map<string, string>();
 
-function auditHtmlFile(relPath: string, expectedCanonical: string, isRedirect = false) {
+function auditHtmlFile(relPath: string, expectedCanonical: string, isRedirect = false, isNoindex = false) {
   const filePath = path.resolve(distDir, relPath);
   assert(fs.existsSync(filePath), `HTML file exists: ${relPath}`);
   if (!fs.existsSync(filePath)) return;
@@ -201,6 +201,13 @@ function auditHtmlFile(relPath: string, expectedCanonical: string, isRedirect = 
       `${relPath} has instant meta refresh fallback`
     );
     return;
+  }
+
+  if (isNoindex) {
+    assert(
+      content.includes('noindex'),
+      `${relPath} has robots noindex`
+    );
   }
 
   // Canonical tag check
@@ -256,12 +263,12 @@ auditHtmlFile('tools/glossary/index.html', 'https://learnsmc.xyz/tools/glossary/
 auditHtmlFile('tools/concepts/index.html', 'https://learnsmc.xyz/tools/glossary/', true);
 auditHtmlFile('workbench/index.html', 'https://learnsmc.xyz/tools/', true);
 
-// Audit all 41 concepts
+// Audit all 41 concepts (noindex, follow; excluded from sitemap.xml)
 for (const concept of ictConcepts) {
   const mapping = CONCEPT_SLUG_MAP[concept.id];
   const catSlug = mapping?.categorySlug || 'foundations';
   const cSlug = mapping?.slug || concept.id.replace(/_/g, '-');
-  auditHtmlFile(`tools/glossary/${catSlug}/${cSlug}/index.html`, `https://learnsmc.xyz/tools/glossary/${catSlug}/${cSlug}/`);
+  auditHtmlFile(`tools/glossary/${catSlug}/${cSlug}/index.html`, `https://learnsmc.xyz/tools/glossary/${catSlug}/${cSlug}/`, false, true);
 }
 
 // Consolidated sub-concepts are 301-redirected in _redirects, worker.ts, and vercel.json (not prerendered as HTML).

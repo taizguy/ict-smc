@@ -97,3 +97,9 @@ html:lang(ur) .fieldnotes :is(p, li) { font-size: clamp(1.125rem, 1.05rem + .3vw
 html:lang(ur) :is(.chartlab-drill-meta, .chartlab-drill-tag, .chartlab-drill-modes) { font-family: var(--font-urdu) !important; }
 html:lang(ur) .studio-num { font-family: var(--font-urdu), var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
 html:lang(ur) .studio-num bdi[dir='ltr'] { font-family: var(--font-mono); }
+
+.bidi-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}

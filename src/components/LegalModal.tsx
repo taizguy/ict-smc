@@ -226,7 +226,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
 
                 <h4 className="font-semibold text-ink text-sm pt-2">2. Google AdSense &amp; Third-Party Advertising Cookies</h4>
                 <p>
-                  This website displays advertisements served by <strong>Google AdSense</strong> and uses Google&apos;s certified Consent Management Platform (Funding Choices / IAB TCF) for regional consent choices. Google uses cookies to serve ads based on your visits to this site and other sites on the Internet:
+                  LearnSMC has applied for <strong>Google AdSense</strong> (Publisher ID: ca-pub-6985025314302607). If and when advertising is enabled, Google will use cookies to serve ads and Google&apos;s certified Consent Management Platform (Funding Choices / IAB TCF) will manage regional consent choices. In accordance with Google&apos;s privacy-page requirements, the Privacy Policy page does not load advertising or consent scripts:
                 </p>
                 <ul className="list-disc pl-5 space-y-1.5 text-ink-secondary">
                   <li>

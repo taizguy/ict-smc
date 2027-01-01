@@ -116,7 +116,7 @@ html[data-theme='dark'] #static-content a.rr-primary {
 .fvg-table-scroll tbody th{font-weight:600;color:var(--rr-ink)}
 .fvg-table-scroll tbody tr:last-child>*{border-bottom:0}
 .fvg-table-scroll tbody tr:hover>*{background:color-mix(in srgb,var(--rr-accent) 5%,var(--rr-paper))}
-@media(max-width:640px){.fvg-table-scroll table{font-size:14px}.fvg-table-scroll :is(th,td){padding:11px 13px}}
+@media(max-width:640px){.fvg-table-scroll table{font-size:14px}.fvg-table-scroll :is(th,td){padding:11px 13px}.reading-room :where(.rr-page,.rr-chapter-body,.pm-content,.fvg-document,.lesson-extract){max-width:100%;min-width:0}.reading-room table:not(.fvg-table-scroll table){display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 
 /* Shared Key Takeaways card styling across all 97 chapters */
 .fvg-takeaways{padding:1.45rem 1.65rem;border:1px solid var(--rr-line);border-inline-start:3px solid var(--rr-accent);border-radius:8px;background:color-mix(in srgb,var(--rr-accent) 4%,var(--rr-paper));margin:1.4rem 0 2.4rem}

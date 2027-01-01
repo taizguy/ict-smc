@@ -154,5 +154,9 @@ enDoc.faqs.forEach((faq, fi) => {
   }
 });
 // quizzes & sources translated above in quizUr
+pairs.push([
+  'Pre-Replay Sweep Verification 6-Gate Checklist',
+  'ری پلے سے پہلے سویپ کی تصدیق کی 6-گیٹ چیک لسٹ',
+]);
 
 export const sweepHuntTranslations: Record<string, string> = Object.fromEntries(pairs);

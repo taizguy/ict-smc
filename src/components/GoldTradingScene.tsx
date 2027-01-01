@@ -223,11 +223,11 @@ export const GoldTradingScene: React.FC<{ staticOnly?: boolean }> = ({ staticOnl
       >
         <rect x="10" y="10" width="700" height="200" rx="10" fill="var(--rr-paper)" stroke="var(--gt-border)" />
         <line x1="48" y1={mapY(2660)} x2="665" y2={mapY(2660)} stroke="#05966955" strokeDasharray="4 4" />
-        <text x="52" y={mapY(2660) - 5} fill="#059669" fontSize="8.4" className="mono">{t('PDH $2,660')}</text>
+        <text x="52" y={mapY(2660) - 5} fill="#059669" fontSize="8.4" className="mono" direction="ltr" unicodeBidi="isolate">{t('PDH $2,660')}</text>
         <line x1="48" y1={mapY(2648)} x2="665" y2={mapY(2648)} stroke="#4f46e555" strokeDasharray="3 3" />
-        <text x="52" y={mapY(2648) - 5} fill="#4f46e5" fontSize="8.4" className="mono">{t('Midnight Open $2,648')}</text>
+        <text x="52" y={mapY(2648) - 5} fill="#4f46e5" fontSize="8.4" className="mono" direction="ltr" unicodeBidi="isolate">{t('Midnight Open $2,648')}</text>
         <line x1="48" y1={mapY(2640)} x2="665" y2={mapY(2640)} stroke="#b4530966" strokeDasharray="4 4" />
-        <text x="52" y={mapY(2640) - 5} fill="#b45309" fontSize="8.4" className="mono">{t('PDL $2,640')}</text>
+        <text x="52" y={mapY(2640) - 5} fill="#b45309" fontSize="8.4" className="mono" direction="ltr" unicodeBidi="isolate">{t('PDL $2,640')}</text>
 
         <polyline points={points} fill="none" stroke={strokeColor} strokeWidth="3" strokeLinejoin="round" />
         {current.prices.map((val, idx) => (
@@ -238,7 +238,7 @@ export const GoldTradingScene: React.FC<{ staticOnly?: boolean }> = ({ staticOnl
           {t(current.tag)}
         </text>
         <rect x="525" y="18" width="168" height="24" rx="6" fill="var(--gt-surface)" stroke="var(--gt-border)" />
-        <text x="609" y="34" textAnchor="middle" fill={strokeColor} fontSize="9" fontWeight="700" className="mono">
+        <text x="609" y="34" textAnchor="middle" fill={strokeColor} fontSize="9" fontWeight="700" className="mono" direction="ltr" unicodeBidi="isolate">
           {t(current.badge)}
         </text>
       </svg>

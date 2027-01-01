@@ -612,12 +612,10 @@ const legalPages: RouteMeta[] = [
       <section id="advertising-choices" style="margin-bottom: 2rem;">
         <h2 style="font-size: 1.4rem; color: #121c32; margin-bottom: 0.75rem;">2. Google AdSense, Third-Party Cookies &amp; Consent Management</h2>
         <p style="line-height: 1.7; color: #435b50; margin-bottom: 1rem;">
-          We use Google AdSense (Publisher ID: ca-pub-6985025314302607) and Google's certified Consent Management Platform (Funding Choices / IAB TCF) to display advertising and manage regional consent choices.
-          Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites on the Internet.
-          Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.
+          LearnSMC has applied for Google AdSense (Publisher ID: ca-pub-6985025314302607). If and when advertising is enabled, third-party vendors including Google may use cookies to serve ads and Google's certified Consent Management Platform (Funding Choices / IAB TCF) will manage regional consent choices. In accordance with Google's privacy-page requirements, this Privacy Policy page does not load advertising or consent scripts.
         </p>
         <p style="line-height: 1.7; color: #435b50;">
-          Visitors in the EEA, United Kingdom, and Switzerland can choose personalized or non-personalized ads and review or revoke consent at any time via Privacy &amp; Cookie Settings in the footer. Users may also opt out of personalized advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style="color: #23796d;">Google Ads Settings</a> or the <a href="https://thenai.org/how-to-opt-out/" target="_blank" rel="noopener noreferrer" style="color: #23796d;">Network Advertising Initiative opt-out guide</a>.
+          When advertising is active, visitors in the EEA, United Kingdom, and Switzerland will be able to choose personalized or non-personalized ads and review or revoke consent at any time via Privacy &amp; Cookie Settings in the footer. Users may also opt out of personalized advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style="color: #23796d;">Google Ads Settings</a> or the <a href="https://thenai.org/how-to-opt-out/" target="_blank" rel="noopener noreferrer" style="color: #23796d;">Network Advertising Initiative opt-out guide</a>.
         </p>
       </section>
       <section style="margin-bottom: 2rem;">
@@ -1426,6 +1424,7 @@ const glossaryConceptRoutes: RouteMeta[] = ictConcepts.map(c => {
   return {
     url: canonicalUrl,
     outputPath: `tools/glossary/${catSlug}/${cSlug}/index.html`,
+    isNoindex: true,
     title: mapping?.metaTitle || `${c.name} — ICT Institutional Glossary | LearnSMC`,
     description: mapping?.metaDescription || c.shortDefinition,
     canonical: canonicalUrl,

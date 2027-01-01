@@ -987,6 +987,63 @@ html:lang(ur) .studio-guide-body {
   }
 }
 
+@media (max-width: 640px) {
+  .studio-shell {
+    height: auto;
+    min-height: 0;
+  }
+  .chart-toolbar,
+  .chart-toolbar-group {
+    max-width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  .studio-body {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  .tool-rail {
+    width: 100%;
+    flex: 0 0 auto;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-right: 0;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 4px 6px;
+  }
+  .tool-rail-item {
+    width: auto;
+    flex: 0 0 auto;
+  }
+  .studio-canvas-wrap {
+    width: 100%;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 280px;
+    height: 320px;
+  }
+  .studio-canvas-wrap canvas {
+    flex: 1 1 auto;
+    min-height: 220px;
+  }
+  .fav-toolbar {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 auto;
+    overflow-x: auto;
+    border-radius: 0;
+    border-inline: 0;
+    box-shadow: none;
+    order: -1;
+  }
+}
+
 /* Bottom Bar (38px) */
 .studio-bottom-bar {
   height: 38px;

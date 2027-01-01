@@ -588,5 +588,6 @@ Object.assign(urdu, {
   'NUPL = 0.5': 'NUPL = 0.5',
   'Time and Sessions | LearnSMC': 'وقت اور سیشنز — ICT نصاب | LearnSMC',
   'Risk Management | LearnSMC': 'رسک مینجمنٹ — ICT نصاب | LearnSMC',
+  '{count} of {total} tools': '{total} میں سے {count} ٹولز',
   ...compareUrdu,
 });

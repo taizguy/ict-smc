@@ -40,7 +40,7 @@ export const GoldTradingHeroDiagram: React.FC = () => {
           <g key={p.title}>
             <rect x={p.x} y="28" width="160" height="122" rx="8" fill={`${p.color}12`} stroke={p.color} />
             <text x={p.x + 80} y="68" textAnchor="middle" fill={p.color} fontSize="10" fontWeight="700">{t(p.title)}</text>
-            <text x={p.x + 80} y="106" textAnchor="middle" fill="var(--gt-ink)" fontSize="8.6">{t(p.sub)}</text>
+            <text x={p.x + 80} y="106" textAnchor="middle" fill="var(--gt-ink)" fontSize="8.6" direction="ltr" unicodeBidi="isolate">{t(p.sub)}</text>
           </g>
         ))}
       </svg>
@@ -117,7 +117,7 @@ export const GoldTradingSessionsDiagram: React.FC = () => {
         {blocks.map((b) => (
           <g key={b.title}>
             <rect x={b.x} y="28" width={b.w} height="124" rx="8" fill={`${b.color}12`} stroke={b.color} />
-            <text x={b.x + b.w / 2} y="68" textAnchor="middle" fill={b.color} fontSize="9.4" fontWeight="700" className="mono">{t(b.title)}</text>
+            <text x={b.x + b.w / 2} y="68" textAnchor="middle" fill={b.color} fontSize="9.4" fontWeight="700" className="mono" direction="ltr" unicodeBidi="isolate">{t(b.title)}</text>
             <text x={b.x + b.w / 2} y="106" textAnchor="middle" fill="var(--gt-ink)" fontSize="8.5">{t(b.sub)}</text>
           </g>
         ))}

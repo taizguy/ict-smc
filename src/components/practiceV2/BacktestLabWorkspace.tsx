@@ -2449,6 +2449,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       {labMode === 'prop' && (
         <Suspense fallback={<div className="bt-w2-skeleton" style={{ minHeight: 140 }}>{t('Loading Prop Challenge…')}</div>}>
           <BacktestPropChallenge
+            key={propAttempt ? `active-${propAttempt.id}` : 'setup'}
             attempt={propAttempt}
             unrealizedPnl={unrealizedPnl}
             onStartChallenge={(trackId: PropTrackId, opts) => {
@@ -2489,9 +2490,11 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
               const prevId = propAttempt?.id;
               clearActivePropAttemptPointer();
               void abandonPropAttempt(prevId);
+              setIsPlaying(false);
               setPropAttempt(null);
               setOpenTrade(null);
               setPendingOrder(null);
+              setSessionOutcome(null);
               setReplayMode('free');
             }}
             onAdvancePhase2={() => {

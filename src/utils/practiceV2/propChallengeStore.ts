@@ -82,6 +82,7 @@ export async function savePropAttempt(attempt: PropAttemptState): Promise<void> 
   try {
     const db = await openPropDb();
     try {
+      if (attempt.abandoned || abandonedAttemptIds.has(attempt.id)) return;
       await new Promise<void>((resolve, reject) => {
         const tx = db.transaction(PROP_STORE_NAME, 'readwrite');
         tx.objectStore(PROP_STORE_NAME).put(attempt);

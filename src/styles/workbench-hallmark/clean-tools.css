@@ -46,14 +46,14 @@ html[data-theme="dark"] .wb-suite:is([data-workbench-tool="journal"], [data-work
   padding: 0 0 20px;
 }
 
-.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) .workbench-header nav,
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) .workbench-header nav:not(.practice-loop),
 .wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) .workbench-switcher > nav {
   background: var(--wb-surface-float);
   border: 1px solid var(--wb-rule);
   box-shadow: 0 12px 28px rgb(0 0 0 / 0.12);
 }
 
-.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) .workbench-header nav a[aria-current="page"] {
+.wb-suite:is([data-workbench-tool="journal"], [data-workbench-tool="graph"], [data-workbench-tool="compare"], [data-workbench-tool="dashboard"]) .workbench-header nav:not(.practice-loop) a[aria-current="page"] {
   background: var(--wb-active-tint);
   color: var(--wb-link);
 }
@@ -116,7 +116,7 @@ html[data-theme="dark"] .wb-suite:is([data-workbench-tool="journal"], [data-work
 }
 
 /* 1. Trading Journal */
-.wb-suite[data-workbench-tool="journal"] nav a[aria-current="page"]:not(.guided-desk *) {
+.wb-suite[data-workbench-tool="journal"] nav:not(.practice-loop) a[aria-current="page"]:not(.guided-desk *) {
   background: var(--wb-active-tint);
   border-color: var(--wb-link);
   color: var(--wb-link);

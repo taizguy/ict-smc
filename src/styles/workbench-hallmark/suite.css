@@ -35,8 +35,8 @@ main:has(.wb-suite[data-workbench-tool=chartlab]) {
 .wb-suite .workbench-switcher > nav { z-index: 1; padding: 10px; box-shadow: 0 12px 32px var(--wb-shadow); }
 .wb-suite .workbench-switcher > nav a { display: flex; align-items: center; min-height: 44px; padding: 10px 14px; border: 0; box-shadow: none; }
 .wb-suite .workbench-switcher > nav a[aria-current=page] { box-shadow: inset 3px 0 0 var(--wb-link); }
-.wb-suite .workbench-header nav { background: var(--wb-card); color: var(--wb-ink); border-color: var(--wb-rule); z-index: 100; }
-.wb-suite .workbench-header nav a[aria-current=page] { background: var(--wb-current); color: var(--wb-ink); }
+.wb-suite .workbench-header nav:not(.practice-loop) { background: var(--wb-card); color: var(--wb-ink); border-color: var(--wb-rule); z-index: 100; }
+.wb-suite .workbench-header nav:not(.practice-loop) a[aria-current=page] { background: var(--wb-current); color: var(--wb-ink); }
 .wb-suite :is(button,summary,input,select,textarea) { font-family: var(--wb-font); }
 .wb-suite button:not(.market-price-handle),.wb-suite .study-button,.wb-suite summary {
  min-height: 44px; border-radius: var(--wb-control); color: var(--wb-ink); border-color: var(--wb-rule);

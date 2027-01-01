@@ -193,7 +193,8 @@ export const BacktestPropChallenge: React.FC<BacktestPropChallengeProps> = ({
             <button
               type="button"
               className="bt-prop-btn-primary"
-              onClick={() => {
+              onClick={(e) => {
+                e.stopPropagation();
                 setConfirmEnd(false);
                 onResetChallenge();
               }}
@@ -203,7 +204,10 @@ export const BacktestPropChallenge: React.FC<BacktestPropChallengeProps> = ({
             <button
               type="button"
               className="bt-prop-btn-secondary"
-              onClick={() => setConfirmEnd(false)}
+              onClick={(e) => {
+                e.stopPropagation();
+                setConfirmEnd(false);
+              }}
             >
               <span>{t('Cancel')}</span>
             </button>
@@ -212,7 +216,10 @@ export const BacktestPropChallenge: React.FC<BacktestPropChallengeProps> = ({
           <button
             type="button"
             className="bt-prop-btn-secondary"
-            onClick={() => setConfirmEnd(true)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setConfirmEnd(true);
+            }}
           >
             <RotateCcw size={13} aria-hidden="true" />
             <span>{t('End / Switch Track')}</span>

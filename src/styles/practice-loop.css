@@ -71,7 +71,8 @@ html[data-theme=dark] .wb-suite:is([data-workbench-tool=chartlab],[data-workbenc
 .wb-suite:is([data-workbench-tool=chartlab],[data-workbench-tool=journal]) .wb-header-title{font-family:var(--font-editorial)!important;font-size:clamp(1.85rem,2.5vw,2.2rem)!important;font-weight:500!important;letter-spacing:-0.02em!important;line-height:1.2!important;margin:0 0 6px!important;color:#1D1D1F}
 html[data-theme=dark] .wb-suite:is([data-workbench-tool=chartlab],[data-workbench-tool=journal]) .wb-header-title{color:#F5F5F7}
 .wb-suite:is([data-workbench-tool=chartlab],[data-workbench-tool=journal])>.workbench-header>.practice-role{grid-column:1/-1;grid-row:auto;margin:0 0 14px}
-.wb-suite:is([data-workbench-tool=chartlab],[data-workbench-tool=journal])>.workbench-header>.practice-loop{position:static;grid-column:1/-1;grid-row:auto;display:block;width:100%;max-width:none;inset:auto;transform:none;padding:0;margin:0}
+.wb-suite:is([data-workbench-tool=chartlab],[data-workbench-tool=journal])>.workbench-header>.practice-loop{position:static;grid-column:1/-1;grid-row:auto;display:block;width:100%;max-width:none;inset:auto;transform:none;padding:0;margin:0;background:transparent;border:0;border-bottom:1px solid #E5E5EA;border-radius:0;box-shadow:none}
+html[data-theme=dark] .wb-suite:is([data-workbench-tool=chartlab],[data-workbench-tool=journal])>.workbench-header>.practice-loop{background:transparent;border-bottom-color:#2A2A2A;box-shadow:none}
 .wb-suite:is([data-workbench-tool=chartlab],[data-workbench-tool=journal]) .practice-loop a{text-decoration:none;min-height:34px;display:inline-flex;align-items:center}
 .practice-page .guided-workspace{min-width:0;width:100%}
 .practice-page button.market-price-handle{color:var(--color-ink)!important;background:var(--wb-chart-paper)}

@@ -10,11 +10,11 @@
   line-height: 1.2;
   text-wrap: balance;
 }
-.wb-suite:is([data-workbench-tool="journal"],[data-workbench-tool="dashboard"],[data-workbench-tool="ict_suite"]) nav[aria-label]:not(.guided-desk *) {
+.wb-suite:is([data-workbench-tool="journal"],[data-workbench-tool="dashboard"],[data-workbench-tool="ict_suite"]) nav[aria-label]:not(.practice-loop):not(.guided-desk *) {
   padding-block: 8px;
   gap: 8px;
 }
-.wb-suite:is([data-workbench-tool="journal"],[data-workbench-tool="dashboard"],[data-workbench-tool="ict_suite"]) nav a[aria-current="page"]:not(.guided-desk *) {
+.wb-suite:is([data-workbench-tool="journal"],[data-workbench-tool="dashboard"],[data-workbench-tool="ict_suite"]) nav:not(.practice-loop) a[aria-current="page"]:not(.guided-desk *) {
   background: var(--wb-pear);
   border-color: var(--wb-pear-edge);
   color: var(--wb-ink);

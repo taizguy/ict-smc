@@ -44,6 +44,7 @@ export interface DrawingObject {
   lineWidth: 1 | 2 | 3;
   lineStyle: LineStyle;
   showMidline?: boolean;
+  extendRight?: boolean;
   label?: string;
   locked?: boolean;
   hidden?: boolean;
@@ -112,6 +113,7 @@ export interface PositionBracket {
   orderType?: 'LIMIT' | 'STOP' | 'MARKET';
   draggable?: boolean;
   tickSize?: number;
+  accountEquity?: number;
 }
 
 export interface CanvasContextMenuPayload {
@@ -211,6 +213,16 @@ export interface VisibleChartRange {
   endEpoch: number;
 }
 
+export interface PracticeCommandItem {
+  id: string;
+  group: 'Timeframes' | 'Drawing Tools' | 'Backtest Replay' | 'Workspace';
+  label: string;
+  keywords?: string[];
+  shortcut?: string;
+  disabled?: boolean;
+  run: () => void;
+}
+
 export interface AlltraChartShellProps {
   mode: StudioMode;
   onModeChange?: (mode: StudioMode) => void;
@@ -244,6 +256,9 @@ export interface AlltraChartShellProps {
   recommendedTool?: DrawingToolId;
   symbolLabel?: string;
   blindMode?: boolean;
+  blindPriceOffset?: number;
+  hideDollars?: boolean;
+  extraCommands?: PracticeCommandItem[];
   drillMode?: boolean;
   drillCompleted?: boolean;
 }

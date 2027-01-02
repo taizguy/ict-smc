@@ -52,10 +52,13 @@ import {
 } from '../../data/marketData/ndx100Store';
 import {
   formatCrosshairTimestamp,
+  formatEpochInTz,
+  getNyDateIso,
   type DisplayTimezone,
 } from '../../data/marketData/sessionWindows';
 import { useTranslation } from '../../i18n/TranslationProvider';
 import { CanvasChartEngine } from './CanvasChartEngine';
+import { PracticeCommandPalette } from './PracticeCommandPalette';
 import {
   SMC_PRESETS,
   type AlltraChartShellProps,
@@ -67,6 +70,7 @@ import {
   type IndicatorState,
   type LineStyle,
   type MagnetMode,
+  type PracticeCommandItem,
   type StudioMode,
 } from './types';
 
@@ -210,10 +214,13 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   recommendedTool,
   symbolLabel = 'NQ=F',
   blindMode = false,
+  blindPriceOffset = 0,
+  hideDollars = false,
+  extraCommands,
   drillMode = false,
   drillCompleted = false,
 }) => {
-  const { locale } = useTranslation();
+  const { locale, t } = useTranslation();
   const ur = locale === 'ur';
   const T = (en: string, u: string) => (ur ? u : en);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -282,6 +289,8 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   const [showFavoritesBar, setShowFavoritesBar] = useState(true);
   const [favPos, setFavPos] = useState({ left: 14, bottom: 34 });
   const [objPos, setObjPos] = useState({ left: 120, top: 46 });
+  const objToolbarRef = useRef<HTMLDivElement>(null);
+  const objManuallyDraggedIdRef = useRef<string | null>(null);
 
   const [drawings, setDrawings] = useState<DrawingObject[]>(controlledDrawings ?? []);
   const drawingsRef = useRef<DrawingObject[]>(drawings);
@@ -300,6 +309,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
   } | null>(null);
   const [showGuide, setShowGuide] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [contextMenu, setContextMenu] = useState<CanvasContextMenuPayload | null>(null);
   const [editingLabelId, setEditingLabelId] = useState<string | null>(null);
@@ -369,7 +379,10 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
           if (!nextIds.has(old.id)) callbacksRef.current.onDrawingDeleted?.(old.id);
         }
       },
-      onSelectionChange: (id) => setSelectedId(id),
+      onSelectionChange: (id) => {
+        setSelectedId(id);
+        if (id) setClickedCandle(null);
+      },
       onToolChange: (t) => setActiveTool(t),
       onHistoryChange: (u, r) => {
         setCanUndo(u);
@@ -394,6 +407,8 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
     });
     engine.setSymbolLabel(symbolLabel);
     engine.setBlindMode(blindMode);
+    engine.setBlindPriceOffset(blindMode ? blindPriceOffset : 0);
+    engine.setHideDollars(hideDollars);
     engine.setDrillMode(drillMode);
     engine.setTool('cursor');
     const syncTheme = () => {
@@ -443,7 +458,12 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
 
   useEffect(() => {
     engineRef.current?.setBlindMode(blindMode);
-  }, [blindMode]);
+    engineRef.current?.setBlindPriceOffset(blindMode ? blindPriceOffset : 0);
+  }, [blindMode, blindPriceOffset]);
+
+  useEffect(() => {
+    engineRef.current?.setHideDollars(hideDollars);
+  }, [hideDollars]);
 
   useEffect(() => {
     engineRef.current?.setDrillMode(drillMode);
@@ -521,7 +541,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
     if (!openMenu && !contextMenu && !openFlyout) return;
     const onDocDown = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target?.closest('.studio-portal-popover,[data-popover-trigger="true"],[data-flyout-trigger="true"]')) return;
+      if (target?.closest('.studio-portal-popover,[data-popover-trigger="true"],[data-flyout-trigger="true"],.studio-cmd-palette,.studio-cmd-backdrop')) return;
       setOpenMenu(null);
       setContextMenu(null);
       setOpenFlyout(null);
@@ -537,6 +557,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
         setOpenMenu(null);
         setOpenFlyout(null);
         setContextMenu(null);
+        setClickedCandle(null);
         setEditingLabelId(null);
         setShowShortcuts(false);
         return;
@@ -609,10 +630,82 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
     setFavorites((prev) => (prev.includes(toolId) ? prev.filter((t) => t !== toolId) : [...prev, toolId]));
   };
 
-  const handleTfClick = (nextTf: NdxTimeframe) => {
-    setTf(nextTf);
-    onTimeframeChange?.(nextTf);
-  };
+  const handleTfClick = useCallback(
+    (nextTf: NdxTimeframe) => {
+      setTf(nextTf);
+      onTimeframeChange?.(nextTf);
+    },
+    [onTimeframeChange],
+  );
+
+  const paletteCommands = useMemo<PracticeCommandItem[]>(() => {
+    const tfItems: PracticeCommandItem[] = [
+      { id: 'tf-1m', group: 'Timeframes', label: 'Switch to 1m', keywords: ['1m', 'timeframe'], run: () => handleTfClick('1m') },
+      { id: 'tf-5m', group: 'Timeframes', label: 'Switch to 5m', keywords: ['5m', 'timeframe'], run: () => handleTfClick('5m') },
+      { id: 'tf-15m', group: 'Timeframes', label: 'Switch to 15m', keywords: ['15m', 'timeframe'], run: () => handleTfClick('15m') },
+      { id: 'tf-1h', group: 'Timeframes', label: 'Switch to 1H', keywords: ['1h', '60m', 'timeframe'], run: () => handleTfClick('1h') },
+      { id: 'tf-4h', group: 'Timeframes', label: 'Switch to 4H', keywords: ['4h', 'timeframe'], run: () => handleTfClick('4h') },
+      { id: 'tf-1d', group: 'Timeframes', label: 'Switch to 1D', keywords: ['1d', 'daily', 'timeframe'], run: () => handleTfClick('1d') },
+    ];
+
+    const toolItems: PracticeCommandItem[] = [
+      { id: 'tool-cursor', group: 'Drawing Tools', label: 'Cursor', keywords: ['pointer', 'select'], shortcut: 'Esc', run: () => selectTool('cursor') },
+      { id: 'tool-trend', group: 'Drawing Tools', label: 'Trendline', keywords: ['trend', 'line'], shortcut: 'Alt+T', run: () => selectTool('trend', 'lines') },
+      { id: 'tool-hline', group: 'Drawing Tools', label: 'Horizontal Line', keywords: ['hline', 'level'], shortcut: 'Alt+H', run: () => selectTool('hline', 'lines') },
+      { id: 'tool-rect', group: 'Drawing Tools', label: 'FVG / OB Box', keywords: ['rect', 'box', 'fvg', 'ob'], shortcut: 'Alt+R', run: () => selectTool('rect', 'shapes') },
+      { id: 'tool-fib', group: 'Drawing Tools', label: 'Fibonacci Retracement', keywords: ['fib', 'ote'], shortcut: 'Alt+F', run: () => selectTool('fib', 'fib') },
+      { id: 'tool-longpos', group: 'Drawing Tools', label: 'Long Position', keywords: ['long', 'buy'], shortcut: 'Alt+L', run: () => selectTool('longpos', 'forecast') },
+      { id: 'tool-shortpos', group: 'Drawing Tools', label: 'Short Position', keywords: ['short', 'sell'], shortcut: 'Alt+S', run: () => selectTool('shortpos', 'forecast') },
+    ];
+
+    const sessionTintsItem: PracticeCommandItem = {
+      id: 'toggle-session-tints',
+      group: mode === 'backtest' ? 'Backtest Replay' : 'Workspace',
+      label: 'Toggle Session Tints',
+      keywords: ['killzone', 'session', 'tint'],
+      run: () => setIndicators((p) => ({ ...p, killzones: !p.killzones })),
+    };
+
+    const workspaceItems: PracticeCommandItem[] = [
+      {
+        id: 'ws-theme',
+        group: 'Workspace',
+        label: 'Toggle Theme (Light / Dark)',
+        keywords: ['dark', 'light', 'theme', 'appearance'],
+        run: () => {
+          const isDark = document.documentElement.dataset.theme === 'dark';
+          const next = isDark ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          document.documentElement.style.colorScheme = next;
+          document.querySelectorAll('meta[name="theme-color"]').forEach((m) =>
+            m.setAttribute('content', next === 'dark' ? '#101625' : '#ffffff'),
+          );
+          try {
+            localStorage.setItem('learnsmc-theme', next);
+          } catch {
+            // Ignore storage errors
+          }
+        },
+      },
+      {
+        id: 'ws-fullscreen',
+        group: 'Workspace',
+        label: 'Toggle Fullscreen',
+        keywords: ['fullscreen', 'expand'],
+        shortcut: 'Alt+Enter',
+        run: () => setIsFullscreen((v) => !v),
+      },
+      {
+        id: 'ws-reset-zoom',
+        group: 'Workspace',
+        label: 'Reset Chart Zoom',
+        keywords: ['fit', 'reset', 'zoom'],
+        run: () => engineRef.current?.fitContent(),
+      },
+    ];
+
+    return [...(extraCommands ?? []), sessionTintsItem, ...tfItems, ...toolItems, ...workspaceItems];
+  }, [extraCommands, handleTfClick, mode, selectTool]);
 
   const handleDateSelect = (nextDate: string) => {
     setSessionDate(nextDate);
@@ -642,6 +735,9 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
 
   const startDragPos = (e: React.MouseEvent, kind: 'fav' | 'obj') => {
     e.preventDefault();
+    if (kind === 'obj' && selectedId) {
+      objManuallyDraggedIdRef.current = selectedId;
+    }
     const startX = e.clientX;
     const startY = e.clientY;
     const origFav = { ...favPos };
@@ -668,9 +764,61 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
     [drawings, selectedId],
   );
 
+  useEffect(() => {
+    if (!selectedId) {
+      objManuallyDraggedIdRef.current = null;
+      return;
+    }
+    if (objManuallyDraggedIdRef.current === selectedId) return;
+    const raf = window.requestAnimationFrame(() => {
+      const bounds = engineRef.current?.getDrawingBounds(selectedId);
+      const stageEl = stageRef.current;
+      if (!bounds || !stageEl) return;
+      const stageW = stageEl.clientWidth || 680;
+      const stageH = stageEl.clientHeight || 420;
+      const tbEl = objToolbarRef.current;
+      const toolbarW = tbEl ? tbEl.offsetWidth : Math.min(360, stageW - 16);
+      const toolbarH = tbEl ? tbEl.offsetHeight : 38;
+
+      let top = bounds.y - toolbarH - 8;
+      if (top < 42) {
+        top = bounds.y + bounds.height + 8;
+      }
+      top = Math.max(8, Math.min(top, Math.max(8, stageH - toolbarH - 8)));
+      const left = Math.max(
+        8,
+        Math.min(
+          bounds.x + bounds.width / 2 - toolbarW / 2,
+          Math.max(8, stageW - toolbarW - 8),
+        ),
+      );
+      setObjPos({ left: Math.round(left), top: Math.round(top) });
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [selectedId]);
+
   const statusBar = hoverBar ?? activeBars[activeBars.length - 1] ?? null;
   const changePts = statusBar ? statusBar.close - statusBar.open : 0;
   const changePct = statusBar && statusBar.open ? (changePts / statusBar.open) * 100 : 0;
+  const priceOffset = blindMode ? blindPriceOffset : 0;
+  const getBlindDayNumber = useCallback(
+    (epoch: number): number => {
+      if (!activeBars.length) return 1;
+      const targetDate = getNyDateIso(epoch);
+      let dayNum = 0;
+      let prevDate = '';
+      for (let i = 0; i < activeBars.length; i++) {
+        const d = getNyDateIso(activeBars[i].time);
+        if (d !== prevDate) {
+          dayNum += 1;
+          prevDate = d;
+        }
+        if (d === targetDate) return dayNum;
+      }
+      return Math.max(1, dayNum);
+    },
+    [activeBars],
+  );
 
   const canPortal = typeof document !== 'undefined';
 
@@ -974,10 +1122,10 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
               <strong>{symbolLabel} · {tf.toUpperCase()}</strong>
               {statusBar && (
                 <>
-                  <span>O {statusBar.open.toFixed(2)}</span>
-                  <span>H {statusBar.high.toFixed(2)}</span>
-                  <span>L {statusBar.low.toFixed(2)}</span>
-                  <span>C {statusBar.close.toFixed(2)}</span>
+                  <span>O {(statusBar.open + priceOffset).toFixed(2)}</span>
+                  <span>H {(statusBar.high + priceOffset).toFixed(2)}</span>
+                  <span>L {(statusBar.low + priceOffset).toFixed(2)}</span>
+                  <span>C {(statusBar.close + priceOffset).toFixed(2)}</span>
                   <span style={{ color: changePts >= 0 ? 'var(--studio-green)' : 'var(--studio-red)' }}>
                     {changePts >= 0 ? '+' : ''}
                     {changePts.toFixed(2)} ({changePct >= 0 ? '+' : ''}
@@ -1040,7 +1188,11 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
                 onMouseDown={(e) => e.stopPropagation()}
               >
                 <div className="studio-ohlc-popover-head">
-                  <span>{formatCrosshairTimestamp(bar.time, settings.tz, tf)}</span>
+                  <span>
+                    {blindMode
+                      ? `Day ${getBlindDayNumber(bar.time)} · ${formatEpochInTz(bar.time, settings.tz, false)} ${settings.tz}`
+                      : formatCrosshairTimestamp(bar.time, settings.tz, tf)}
+                  </span>
                   <span style={{ color: isUp ? 'var(--studio-green)' : 'var(--studio-red)', fontWeight: 700 }}>
                     {pct >= 0 ? '+' : ''}{pct.toFixed(2)}%
                   </span>
@@ -1054,10 +1206,10 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
                   </button>
                 </div>
                 <div className="studio-ohlc-popover-vals">
-                  <span>O {bar.open.toFixed(2)}</span>
-                  <span>H {bar.high.toFixed(2)}</span>
-                  <span>L {bar.low.toFixed(2)}</span>
-                  <span>C {bar.close.toFixed(2)}</span>
+                  <span>O {(bar.open + priceOffset).toFixed(2)}</span>
+                  <span>H {(bar.high + priceOffset).toFixed(2)}</span>
+                  <span>L {(bar.low + priceOffset).toFixed(2)}</span>
+                  <span>C {(bar.close + priceOffset).toFixed(2)}</span>
                 </div>
               </div>
             );
@@ -1090,7 +1242,7 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
 
           {/* Draggable Floating Object Toolbar */}
           {selectedDrawing && (
-            <div className="obj-toolbar" style={{ left: objPos.left, top: objPos.top }}>
+            <div ref={objToolbarRef} className="obj-toolbar" style={{ left: objPos.left, top: objPos.top }}>
               <span className="drag-grip" title="Drag object toolbar" onMouseDown={(e) => startDragPos(e, 'obj')}>
                 <GripVertical size={13} />
               </span>
@@ -1171,6 +1323,24 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
                   }
                 >
                   50%
+                </button>
+              )}
+
+              {(selectedDrawing.tool === 'rect' ||
+                selectedDrawing.tool === 'pdarray' ||
+                selectedDrawing.tool === 'trend') && (
+                <button
+                  type="button"
+                  className={`studio-icon-btn studio-num${selectedDrawing.extendRight ? ' is-active' : ''}`}
+                  style={{ width: 'auto', padding: '0 6px', fontSize: 11 }}
+                  title={t('Extend Right')}
+                  onClick={() =>
+                    engineRef.current?.updateDrawing(selectedDrawing.id, {
+                      extendRight: !selectedDrawing.extendRight,
+                    })
+                  }
+                >
+                  {t('Extend →')}
                 </button>
               )}
 
@@ -1708,6 +1878,12 @@ export const AlltraChartShell: React.FC<AlltraChartShellProps> = ({
           </div>,
           document.body,
         )}
+
+      <PracticeCommandPalette
+        commands={paletteCommands}
+        isOpen={cmdOpen}
+        onOpenChange={setCmdOpen}
+      />
     </div>
   );
 };

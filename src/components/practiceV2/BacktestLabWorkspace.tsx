@@ -10,6 +10,7 @@ import {
   ChevronRight,
   Database,
   Download,
+  Eye,
   EyeOff,
   FastForward,
   Pause,
@@ -80,7 +81,14 @@ import {
   type BacktestSessionStoreData,
   type SkipReasonTag,
 } from '../../utils/practiceV2/backtestSessionStore';
-import { getNyDateIso, getNyMinutesOfDay } from '../../data/marketData/sessionWindows';
+import {
+  getNyDateIso,
+  getNyMinutesOfDay,
+  ICT_MACRO_WINDOWS,
+  INDICES_SESSION_WINDOWS,
+  type SessionId,
+} from '../../data/marketData/sessionWindows';
+import { ReplayEventFilmstrip, type FilmstripTradeMarker } from './ReplayEventFilmstrip';
 import {
   BACKTEST_PLAYBOOKS,
   getPlaybookGuide,
@@ -92,6 +100,7 @@ import type {
   CanvasContextMenuPayload,
   DrawingObject,
   PositionBracket,
+  PracticeCommandItem,
   StudioMode,
 } from '../studioChart/types';
 
@@ -120,6 +129,7 @@ interface OpenTrade {
   stopPrice: number;
   targetPrice: number;
   entryEpoch: number;
+  exitEpoch?: number;
   entryBarIdx: number;
   entrySlippagePts: number;
   initialRiskDist: number;
@@ -153,6 +163,7 @@ interface ClosedTrade {
   entryPrice: number;
   exitPrice: number;
   entryEpoch: number;
+  exitEpoch?: number;
   entryBarIdx: number;
   exitReason: 'TP' | 'SL' | 'Partial' | 'Manual';
   timeframe?: string;
@@ -286,6 +297,22 @@ function findReplayIndexForEtMinutes(
 
 const EVAL_START_BALANCE = 50000;
 const EVAL_TRAIL_OFFSET = 2000;
+const PRIVACY_EYE_KEY = 'learnsmc_bt_privacy_eye';
+const BLIND_PRICE_OFFSETS = [-800, -700, -600, -500, -400, -300, -200, 200, 300, 400, 500, 600, 700, 800] as const;
+
+function pickBlindPriceOffset(seedStr: string): number {
+  let hash = 2166136261;
+  for (let i = 0; i < seedStr.length; i++) {
+    hash ^= seedStr.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  const idx = (hash >>> 0) % BLIND_PRICE_OFFSETS.length;
+  return BLIND_PRICE_OFFSETS[idx];
+}
+
+function getSessionStartMin(id: SessionId, fallbackMin: number): number {
+  return INDICES_SESSION_WINDOWS.find((w) => w.id === id)?.startMin ?? fallbackMin;
+}
 const CONTRACT_SPECS = {
   MNQ: { label: 'MNQ ($2/pt · $1.24 RT)', pointValue: 2, rtFee: DEFAULT_COMMISSION_RT.MNQ },
   NQ: { label: 'NQ ($20/pt · $4.50 RT)', pointValue: 20, rtFee: DEFAULT_COMMISSION_RT.NQ },
@@ -333,6 +360,15 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   const [peakBalance, setPeakBalance] = useState<number>(EVAL_START_BALANCE);
   const [drawings, setDrawings] = useState<DrawingObject[]>([]);
   const [blindMode, setBlindMode] = useState<boolean>(false);
+  const [blindPriceOffset, setBlindPriceOffset] = useState<number>(0);
+  const [hideDollars, setHideDollars] = useState<boolean>(() => {
+    try {
+      return typeof window !== 'undefined' && window.localStorage.getItem(PRIVACY_EYE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [focusEpoch, setFocusEpoch] = useState<{ epoch: number; nonce: number } | null>(null);
   const [sessionStore, setSessionStore] = useState<BacktestSessionStoreData>(() =>
     loadBacktestSessionStore(),
   );
@@ -671,6 +707,14 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   }, [openTrade, currentBaseBar, activePointValue]);
 
   useEffect(() => {
+    try {
+      window.localStorage.setItem(PRIVACY_EYE_KEY, hideDollars ? '1' : '0');
+    } catch {
+      // Ignore storage errors
+    }
+  }, [hideDollars]);
+
+  useEffect(() => {
     if (balance > peakBalance) setPeakBalance(balance);
   }, [balance, peakBalance]);
 
@@ -724,6 +768,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           entryPrice: trade.entryPrice,
           exitPrice,
           entryEpoch: trade.entryEpoch,
+          exitEpoch: currentBaseBar?.time ?? trade.entryEpoch,
           entryBarIdx: trade.entryBarIdx,
           exitReason: reason,
           timeframe: mtfResult.effectiveTf,
@@ -970,6 +1015,45 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
     },
     [baseBars, cursorTs, openTrade, pendingOrder, advanceExecutionBars],
   );
+
+  const jumpToNextMacro = useCallback(() => {
+    if (!baseBars.length) return;
+    const curIdx = Math.max(0, findCursorIndexAtOrBefore(baseBars, cursorTs));
+    let foundIdx = -1;
+
+    for (let i = curIdx + 1; i < baseBars.length; i++) {
+      const b = baseBars[i];
+      if (isNyWeekend(b.time)) continue;
+      const d = getNyDateIso(b.time);
+      const min = getNyMinutesOfDay(b.time);
+      const prevMin = getNyMinutesOfDay(baseBars[i - 1].time);
+      const prevDate = getNyDateIso(baseBars[i - 1].time);
+
+      const hitsMacro = ICT_MACRO_WINDOWS.some(
+        (m) =>
+          (d === prevDate && prevMin < m.startMin && min >= m.startMin) ||
+          (d !== prevDate && min >= m.startMin),
+      );
+      if (hitsMacro) {
+        foundIdx = i;
+        break;
+      }
+    }
+
+    if (foundIdx < 0) {
+      void handleNextSession();
+      return;
+    }
+
+    const targetTs = baseBars[foundIdx].time;
+    setIsPlaying(false);
+    setGoToOpen(false);
+    if (targetTs > cursorTs && (openTrade || pendingOrder)) {
+      const stepBars = getBaseBarsInWindow(baseBars, cursorTs, targetTs);
+      advanceExecutionBars(stepBars, false);
+    }
+    setCursorTs(targetTs);
+  }, [baseBars, cursorTs, openTrade, pendingOrder, advanceExecutionBars]);
 
   // Input-safe keyboard shortcuts + Escape dismissal for Go To & Lesson Drawer
   useEffect(() => {
@@ -1253,6 +1337,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   const handleToggleBlindMode = async () => {
     if (blindMode) {
       setBlindMode(false);
+      setBlindPriceOffset(0);
       const restoreDate = preBlindSessionDateRef.current || manifest?.bookmarks[0]?.dateIso || '';
       if (restoreDate && restoreDate !== sessionDate) {
         setSessionDate(restoreDate);
@@ -1263,7 +1348,9 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       preBlindSessionDateRef.current = sessionDate;
     }
     const nextDate = await pickRandomIntradayDate(sessionDate);
-    setSessionStore((prev) => ({ ...prev, blindSessionCount: prev.blindSessionCount + 1 }));
+    const nextCount = sessionStore.blindSessionCount + 1;
+    setSessionStore((prev) => ({ ...prev, blindSessionCount: nextCount }));
+    setBlindPriceOffset(pickBlindPriceOffset(`${nextDate || sessionDate}_${nextCount}`));
     setBlindMode(true);
     if (nextDate) setSessionDate(nextDate);
   };
@@ -1402,6 +1489,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
   const activeBrackets: PositionBracket[] = useMemo(() => {
     const out: PositionBracket[] = [];
+    const accountEquity = balance + unrealizedPnl;
     if (pendingOrder) {
       out.push({
         id: pendingOrder.id,
@@ -1417,6 +1505,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         orderType: pendingOrder.orderType,
         draggable: true,
         tickSize: activeTickSize,
+        accountEquity,
       });
     }
     if (openTrade) {
@@ -1433,10 +1522,69 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         isPending: false,
         draggable: true,
         tickSize: activeTickSize,
+        accountEquity,
       });
     }
     return out;
-  }, [pendingOrder, openTrade, activePointValue, activeTickSize]);
+  }, [pendingOrder, openTrade, activePointValue, activeTickSize, balance, unrealizedPnl]);
+
+  const backtestCommands = useMemo<PracticeCommandItem[]>(
+    () => [
+      {
+        id: 'bt-jump-nyam',
+        group: 'Backtest Replay',
+        label: 'Jump to NY AM',
+        keywords: ['ny am', '08:30', 'killzone'],
+        shortcut: 'Shift+L',
+        run: () => jumpToNextEtWindow(getSessionStartMin('ny-am', 8 * 60 + 30), false),
+      },
+      {
+        id: 'bt-jump-sb',
+        group: 'Backtest Replay',
+        label: 'Jump to Silver Bullet',
+        keywords: ['silver bullet', '10:00', 'sb'],
+        shortcut: 'Shift+N',
+        run: () => jumpToNextEtWindow(getSessionStartMin('ny-sb-am', 10 * 60), false),
+      },
+      {
+        id: 'bt-jump-nypm',
+        group: 'Backtest Replay',
+        label: 'Jump to NY PM',
+        keywords: ['ny pm', '13:30', 'killzone'],
+        run: () => jumpToNextEtWindow(getSessionStartMin('ny-pm', 13 * 60 + 30), false),
+      },
+      {
+        id: 'bt-jump-macro',
+        group: 'Backtest Replay',
+        label: 'Next ICT Macro',
+        keywords: ['macro', 'window'],
+        run: jumpToNextMacro,
+      },
+      {
+        id: 'bt-jump-fill',
+        group: 'Backtest Replay',
+        label: 'Next Order Fill / SL / TP',
+        keywords: ['fill', 'sl', 'tp', 'exit'],
+        disabled: !openTrade && !pendingOrder,
+        run: jumpToNextFillOrExit,
+      },
+      {
+        id: 'bt-toggle-blind',
+        group: 'Backtest Replay',
+        label: 'Toggle Blind Mode',
+        keywords: ['blind', 'fto', 'offset'],
+        run: () => void handleToggleBlindMode(),
+      },
+      {
+        id: 'bt-toggle-privacy',
+        group: 'Backtest Replay',
+        label: 'Toggle Privacy Eye',
+        keywords: ['privacy', 'eye', 'hide', 'dollars'],
+        run: () => setHideDollars((v) => !v),
+      },
+    ],
+    [jumpToNextEtWindow, jumpToNextMacro, openTrade, pendingOrder, jumpToNextFillOrExit, handleToggleBlindMode],
+  );
 
   const equityCurveSvg = useMemo(() => {
     if (closedTrades.length < 1) return null;
@@ -1669,17 +1817,42 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       </a>
 
       <span className="studio-num bt-metric-pill">
-        BAL <strong><bdi dir="ltr">{formatUsd(balance, 0)}</bdi></strong>
+        BAL{' '}
+        <strong>
+          <bdi dir="ltr" style={{ display: 'inline-block', minWidth: '5.5ch', textAlign: 'end' }}>
+            {hideDollars ? '••••' : formatUsd(balance, 0)}
+          </bdi>
+        </strong>
       </span>
-      <span className={`studio-num bt-metric-pill ${realizedPnl >= 0 ? 'bt-metric-pill--pos' : 'bt-metric-pill--neg'}`}>
-        RP&amp;L <bdi dir="ltr">{formatSignedUsd(realizedPnl, 0)}</bdi>
+      <span className={`studio-num bt-metric-pill ${hideDollars ? '' : realizedPnl >= 0 ? 'bt-metric-pill--pos' : 'bt-metric-pill--neg'}`}>
+        RP&amp;L{' '}
+        <bdi dir="ltr" style={{ display: 'inline-block', minWidth: '5ch', textAlign: 'end' }}>
+          {hideDollars ? '••••' : formatSignedUsd(realizedPnl, 0)}
+        </bdi>
       </span>
-      <span className={`studio-num bt-metric-pill ${unrealizedPnl >= 0 ? 'bt-metric-pill--pos' : 'bt-metric-pill--neg'}`}>
-        UP&amp;L <bdi dir="ltr">{formatSignedUsd(unrealizedPnl, 0)}</bdi>
+      <span className={`studio-num bt-metric-pill ${hideDollars ? '' : unrealizedPnl >= 0 ? 'bt-metric-pill--pos' : 'bt-metric-pill--neg'}`}>
+        UP&amp;L{' '}
+        <bdi dir="ltr" style={{ display: 'inline-block', minWidth: '5ch', textAlign: 'end' }}>
+          {hideDollars ? '••••' : formatSignedUsd(unrealizedPnl, 0)}
+        </bdi>
       </span>
       <span className="studio-num bt-metric-pill bt-muted">
-        MLL <bdi dir="ltr">{formatUsd(mllFloor, 0)}</bdi>
+        MLL{' '}
+        <bdi dir="ltr" style={{ display: 'inline-block', minWidth: '5.5ch', textAlign: 'end' }}>
+          {hideDollars ? '••••' : formatUsd(mllFloor, 0)}
+        </bdi>
       </span>
+      <button
+        type="button"
+        className={`studio-icon-btn${hideDollars ? ' is-active' : ''}`}
+        style={{ width: 26, height: 26, minWidth: 26, minHeight: 26 }}
+        aria-pressed={hideDollars}
+        aria-label={hideDollars ? t('Show dollar amounts') : t('Hide dollar amounts')}
+        title={hideDollars ? t('Show dollar amounts') : t('Hide dollar amounts')}
+        onClick={() => setHideDollars((v) => !v)}
+      >
+        {hideDollars ? <EyeOff size={13} /> : <Eye size={13} />}
+      </button>
       <span
         className={`studio-num bt-metric-pill ${processScore.score >= 85 ? 'bt-metric-pill--pos' : processScore.score >= 65 ? 'bt-metric-pill--warn' : 'bt-metric-pill--neg'}`}
         title="Process adherence score (0-100)"
@@ -2573,12 +2746,13 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
               : 'NQ=F'
         }
         blindMode={blindMode}
+        blindPriceOffset={blindMode ? blindPriceOffset : 0}
+        hideDollars={hideDollars}
+        extraCommands={backtestCommands}
+        focusEpoch={focusEpoch}
         bars={visibleBars}
         brackets={activeBrackets}
         onBracketUpdated={handleBracketUpdated}
-        onModifyPositionLevels={({ id, sl, tp }) =>
-          handleBracketUpdated(id, { stopPrice: sl, targetPrice: tp })
-        }
         canvasContextMenuItems={canvasContextMenuItems}
         drawings={drawings}
         onDrawingCreated={(d) => setDrawings((prev) => [...prev, d])}
@@ -2601,6 +2775,37 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         headerActionSlot={headerActionSlot}
         replayControlsSlot={replayControlsSlot}
         rightDockSlot={rightDockSlot}
+      />
+
+      <ReplayEventFilmstrip
+        bars={baseBars}
+        cursorIdx={cursorIdx}
+        cursorTs={cursorTs}
+        blindMode={blindMode}
+        hideDollars={hideDollars}
+        trades={[
+          ...closedTrades.map(
+            (tr): FilmstripTradeMarker => ({
+              id: tr.id,
+              direction: tr.direction,
+              entryEpoch: tr.entryEpoch,
+              exitEpoch: tr.exitEpoch,
+              netPnl: tr.netPnl,
+              isOpen: false,
+            }),
+          ),
+          ...(openTrade
+            ? [
+                {
+                  id: openTrade.id,
+                  direction: openTrade.direction,
+                  entryEpoch: openTrade.entryEpoch,
+                  isOpen: true,
+                } satisfies FilmstripTradeMarker,
+              ]
+            : []),
+        ]}
+        onFocusEpoch={(epoch) => setFocusEpoch({ epoch, nonce: Date.now() })}
       />
 
       <Suspense
@@ -2719,23 +2924,29 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
                 left: Math.min(window.innerWidth - 260, Math.max(8, goToBtnRef.current.getBoundingClientRect().left)),
               }}
             >
-              <button type="button" className="bt-goto-item" onClick={() => jumpToNextEtWindow(20 * 60, false)}>
+              <button type="button" className="bt-goto-item" onClick={() => jumpToNextEtWindow(getSessionStartMin('asia', 20 * 60), false)}>
                 <span>{t('Next Asia Open')} (<bdi dir="ltr">20:00 ET</bdi>)</span>
                 <kbd className="bt-goto-kbd"><bdi dir="ltr">Shift+Z</bdi></kbd>
               </button>
-              <button type="button" className="bt-goto-item" onClick={() => jumpToNextEtWindow(2 * 60, false)}>
+              <button type="button" className="bt-goto-item" onClick={() => jumpToNextEtWindow(getSessionStartMin('london', 2 * 60), false)}>
                 <span>{t('Next London Open')} (<bdi dir="ltr">02:00 ET</bdi>)</span>
                 <kbd className="bt-goto-kbd"><bdi dir="ltr">Shift+I</bdi></kbd>
               </button>
-              <button type="button" className="bt-goto-item" onClick={() => jumpToNextEtWindow(8 * 60 + 30, false)}>
+              <button type="button" className="bt-goto-item" onClick={() => jumpToNextEtWindow(getSessionStartMin('ny-am', 8 * 60 + 30), false)}>
                 <span>{t('Next NY AM Open')} (<bdi dir="ltr">08:30 ET</bdi>)</span>
                 <kbd className="bt-goto-kbd"><bdi dir="ltr">Shift+L</bdi></kbd>
               </button>
-              <button type="button" className="bt-goto-item" onClick={() => jumpToNextEtWindow(10 * 60, false)}>
+              <button type="button" className="bt-goto-item" onClick={() => jumpToNextEtWindow(getSessionStartMin('ny-sb-am', 10 * 60), false)}>
                 <span>{t('Next Silver Bullet')} (<bdi dir="ltr">10:00 ET</bdi>)</span>
                 <kbd className="bt-goto-kbd"><bdi dir="ltr">Shift+N</bdi></kbd>
               </button>
-              <button type="button" className="bt-goto-item" onClick={() => jumpToNextEtWindow(8 * 60 + 30, true)}>
+              <button type="button" className="bt-goto-item" onClick={() => jumpToNextEtWindow(getSessionStartMin('ny-pm', 13 * 60 + 30), false)}>
+                <span>{t('Next NY PM Open')} (<bdi dir="ltr">13:30 ET</bdi>)</span>
+              </button>
+              <button type="button" className="bt-goto-item" onClick={jumpToNextMacro}>
+                <span>{t('Next ICT Macro')}</span>
+              </button>
+              <button type="button" className="bt-goto-item" onClick={() => jumpToNextEtWindow(getSessionStartMin('ny-am', 8 * 60 + 30), true)}>
                 <span>{t('Next Trading Day')} (<bdi dir="ltr">08:30 ET</bdi>)</span>
                 <kbd className="bt-goto-kbd"><bdi dir="ltr">Shift+W</bdi></kbd>
               </button>

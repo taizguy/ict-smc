@@ -225,6 +225,8 @@ export class CanvasChartEngine {
   // Interaction state
   private symbolLabel = 'NQ=F';
   private blindMode = false;
+  private blindPriceOffset = 0;
+  private hideDollars = false;
   private drillMode = false;
   private panAnimId = 0;
   private activeTool: DrawingToolId = 'cursor';
@@ -280,7 +282,7 @@ export class CanvasChartEngine {
   private measureEnd: DrawingPoint | null = null;
 
   private activeHandle: { id: string; handle: HandleId; startPt: DrawingPoint; orig: DrawingObject } | null = null;
-  private activeBracketDrag: { id: string; part: 'entry' | 'stop' | 'target' } | null = null;
+  private activeBracketDrag: { id: string; part: 'entry' | 'stop' | 'target'; dragPrice: number } | null = null;
 
   constructor(container: HTMLElement, callbacks: EngineCallbacks = {}) {
     this.container = container;
@@ -527,6 +529,102 @@ export class CanvasChartEngine {
     if (this.blindMode === blind) return;
     this.blindMode = blind;
     this.scheduleRender();
+  }
+
+  public setBlindPriceOffset(offset: number) {
+    const next = Number.isFinite(offset) ? offset : 0;
+    if (this.blindPriceOffset === next) return;
+    this.blindPriceOffset = next;
+    this.scheduleRender({ base: true, data: true, ui: true });
+  }
+
+  private formatDisplayPrice(rawPrice: number, decimals = 2): string {
+    return (rawPrice + this.blindPriceOffset).toFixed(decimals);
+  }
+
+  public setHideDollars(hide: boolean) {
+    if (this.hideDollars === hide) return;
+    this.hideDollars = hide;
+    this.scheduleRender({ base: false, data: true, ui: true });
+  }
+
+  public getDrawingBounds(id: string): { x: number; y: number; width: number; height: number } | null {
+    const d = this.drawings.find((item) => item.id === id);
+    if (!d || d.hidden || !d.points.length) return null;
+    const pts = d.points.map((p) => this.pointToXY(p));
+    const pw = this.plotWidth;
+    const ph = this.plotHeight;
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+
+    if (d.tool === 'hline') {
+      minX = 0;
+      maxX = pw;
+      minY = pts[0].y - 6;
+      maxY = pts[0].y + 6;
+    } else if (d.tool === 'ray') {
+      minX = pts[0].x;
+      maxX = pw;
+      minY = pts[0].y - 6;
+      maxY = pts[0].y + 6;
+    } else if (d.tool === 'vline') {
+      minX = pts[0].x - 6;
+      maxX = pts[0].x + 6;
+      minY = 0;
+      maxY = ph;
+    } else if ((d.tool === 'rect' || d.tool === 'pdarray') && pts.length >= 2) {
+      minX = Math.min(pts[0].x, pts[1].x);
+      maxX = d.extendRight ? pw : Math.max(pts[0].x, pts[1].x);
+      minY = Math.min(pts[0].y, pts[1].y);
+      maxY = Math.max(pts[0].y, pts[1].y);
+    } else if ((d.tool === 'longpos' || d.tool === 'shortpos') && pts.length >= 2) {
+      const x1 = Math.min(pts[0].x, pts[1].x);
+      const x2 = Math.max(pts[0].x, pts[1].x);
+      const entryP = d.points[0].price;
+      const isLong = d.tool === 'longpos';
+      const tpP = d.tpPrice ?? (isLong ? entryP + Math.abs(entryP - d.points[1].price) * 2 : entryP - Math.abs(entryP - d.points[1].price) * 2);
+      const slP = d.slPrice ?? d.points[1].price;
+      minX = x1;
+      maxX = Math.max(x2, x1 + 40);
+      minY = Math.min(this.priceToY(tpP), this.priceToY(slP), this.priceToY(entryP));
+      maxY = Math.max(this.priceToY(tpP), this.priceToY(slP), this.priceToY(entryP));
+    } else if (d.tool === 'text' || d.tool === 'pricelabel') {
+      minX = pts[0].x;
+      maxX = pts[0].x + 96;
+      minY = pts[0].y - 14;
+      maxY = pts[0].y + 8;
+    } else {
+      for (const p of pts) {
+        if (p.x < minX) minX = p.x;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.y > maxY) maxY = p.y;
+      }
+      if (d.tool === 'trend' && d.extendRight && pts.length >= 2) {
+        const dx = pts[1].x - pts[0].x;
+        const dy = pts[1].y - pts[0].y;
+        if (dx !== 0) {
+          const t = pts[1].x >= pts[0].x ? (pw - pts[0].x) / dx : (pw - pts[1].x) / (pts[0].x - pts[1].x);
+          const ey = pts[1].x >= pts[0].x ? pts[0].y + dy * t : pts[1].y + (pts[0].y - pts[1].y) * t;
+          maxX = Math.max(maxX, pw);
+          minY = Math.min(minY, ey);
+          maxY = Math.max(maxY, ey);
+        }
+      }
+    }
+
+    const x = clamp(minX, 0, pw);
+    const y = clamp(minY, 0, ph);
+    const right = clamp(maxX, x, pw);
+    const bottom = clamp(maxY, y, ph);
+    return {
+      x,
+      y,
+      width: Math.max(12, right - x),
+      height: Math.max(12, bottom - y),
+    };
   }
 
   private getBlindDayNumber(epoch: number): number {
@@ -873,10 +971,10 @@ export class CanvasChartEngine {
         if (Math.abs(x - barX) <= Math.max(10, this.barSpacing * 0.6)) {
           const atrTol = this.computeLocalAtr14(barIdx) * 0.12;
           const candidates: Array<{ price: number; tag: string }> = [
-            { price: bar.high, tag: `H ${bar.high.toFixed(2)} · Wick` },
-            { price: bar.low, tag: `L ${bar.low.toFixed(2)} · Wick` },
-            { price: bar.open, tag: `O ${bar.open.toFixed(2)} · Open` },
-            { price: bar.close, tag: `C ${bar.close.toFixed(2)} · Close` },
+            { price: bar.high, tag: `H ${this.formatDisplayPrice(bar.high)} · Wick` },
+            { price: bar.low, tag: `L ${this.formatDisplayPrice(bar.low)} · Wick` },
+            { price: bar.open, tag: `O ${this.formatDisplayPrice(bar.open)} · Open` },
+            { price: bar.close, tag: `C ${this.formatDisplayPrice(bar.close)} · Close` },
           ];
           let best: { price: number; tag: string } | null = null;
           let bestDy = Infinity;
@@ -912,10 +1010,10 @@ export class CanvasChartEngine {
     const bar = this.bars[barIdx];
     const barX = this.indexToX(barIdx);
     const candidates: Array<{ price: number; tag: string }> = [
-      { price: bar.open, tag: `O ${bar.open.toFixed(2)} · Open` },
-      { price: bar.high, tag: `H ${bar.high.toFixed(2)} · Wick` },
-      { price: bar.low, tag: `L ${bar.low.toFixed(2)} · Wick` },
-      { price: bar.close, tag: `C ${bar.close.toFixed(2)} · Close` },
+      { price: bar.open, tag: `O ${this.formatDisplayPrice(bar.open)} · Open` },
+      { price: bar.high, tag: `H ${this.formatDisplayPrice(bar.high)} · Wick` },
+      { price: bar.low, tag: `L ${this.formatDisplayPrice(bar.low)} · Wick` },
+      { price: bar.close, tag: `C ${this.formatDisplayPrice(bar.close)} · Close` },
     ];
 
     let best = candidates[0];
@@ -1145,6 +1243,10 @@ export class CanvasChartEngine {
       this.drawMeasureBox(ctx, this.measureStart, this.measureEnd);
     }
 
+    if (this.activeBracketDrag) {
+      this.drawActiveBracketDragGhost(ctx, pw);
+    }
+
     const crosshair = this.getCrosshairTarget();
     if (crosshair) {
       const { cx, cy } = crosshair;
@@ -1189,6 +1291,25 @@ export class CanvasChartEngine {
 
     ctx.restore();
     this.drawCrosshairPills(ctx, pw, ph);
+    if (this.activeBracketDrag) {
+      const dragP = this.activeBracketDrag.dragPrice;
+      const cy = clamp(this.priceToY(dragP), 10, ph - 10);
+      const partColor =
+        this.activeBracketDrag.part === 'target'
+          ? this.palette.green
+          : this.activeBracketDrag.part === 'stop'
+            ? this.palette.red
+            : this.palette.blue;
+      ctx.save();
+      ctx.fillStyle = partColor;
+      ctx.fillRect(pw + 2, cy - 9, RIGHT_GUTTER - 4, 18);
+      ctx.fillStyle = this.palette.badgeTextOnColor;
+      ctx.font = `600 10.5px ${this.fontMono}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(this.formatDisplayPrice(dragP), pw + RIGHT_GUTTER / 2, cy);
+      ctx.restore();
+    }
     ctx.restore();
   }
 
@@ -1287,7 +1408,7 @@ export class CanvasChartEngine {
     ctx.lineTo(pw, yH);
     ctx.stroke();
     ctx.fillStyle = this.palette.blue;
-    ctx.fillText(`PDH ${pdh.toFixed(2)}`, pw - 8, yH - 3);
+    ctx.fillText(`PDH ${this.formatDisplayPrice(pdh)}`, pw - 8, yH - 3);
 
     const yL = this.priceToY(pdl);
     ctx.strokeStyle = this.palette.amber;
@@ -1296,7 +1417,7 @@ export class CanvasChartEngine {
     ctx.lineTo(pw, yL);
     ctx.stroke();
     ctx.fillStyle = this.palette.amber;
-    ctx.fillText(`PDL ${pdl.toFixed(2)}`, pw - 8, yL - 3);
+    ctx.fillText(`PDL ${this.formatDisplayPrice(pdl)}`, pw - 8, yL - 3);
     ctx.restore();
   }
 
@@ -1627,6 +1748,115 @@ export class CanvasChartEngine {
     }
   }
 
+  private clampBracketPrice(
+    br: PositionBracket,
+    part: 'entry' | 'stop' | 'target',
+    rawPrice: number,
+  ): number {
+    const tick = br.tickSize ?? 0.25;
+    let p = Math.round(rawPrice / tick) * tick;
+    if (br.direction === 'LONG') {
+      if (part === 'stop') p = Math.min(p, br.entryPrice - tick);
+      else if (part === 'target') p = Math.max(p, br.entryPrice + tick);
+      else if (br.stopPrice < br.targetPrice) {
+        p = clamp(p, br.stopPrice + tick, br.targetPrice - tick);
+      }
+    } else {
+      if (part === 'stop') p = Math.max(p, br.entryPrice + tick);
+      else if (part === 'target') p = Math.min(p, br.entryPrice - tick);
+      else if (br.targetPrice < br.stopPrice) {
+        p = clamp(p, br.targetPrice + tick, br.stopPrice - tick);
+      }
+    }
+    return p;
+  }
+
+  private formatBracketHudLabel(
+    br: PositionBracket,
+    part: 'entry' | 'stop' | 'target',
+    overridePrice?: number,
+  ): string {
+    const entry = part === 'entry' && overridePrice !== undefined ? overridePrice : br.entryPrice;
+    const stop = part === 'stop' && overridePrice !== undefined ? overridePrice : br.stopPrice;
+    const target = part === 'target' && overridePrice !== undefined ? overridePrice : br.targetPrice;
+
+    if (part === 'entry') {
+      return br.isPending
+        ? `${br.direction === 'LONG' ? 'BUY' : 'SELL'} ${br.orderType ?? 'LIMIT'} ${br.label || ''} @ ${this.formatDisplayPrice(entry)}`
+        : `${br.label || br.direction} Entry ${this.formatDisplayPrice(entry)}`;
+    }
+
+    const riskPts = Math.max(0.25, Math.abs(entry - stop));
+    const rewardPts = Math.abs(target - entry);
+    const rr = rewardPts / riskPts;
+    const mult = (br.pointValue ?? 0) * (br.contracts ?? 0);
+    const tpUsd = rewardPts * mult;
+    const slUsd = riskPts * mult;
+    const eq = br.accountEquity ?? 0;
+
+    if (part === 'target') {
+      const pctTxt = eq > 0 && mult > 0 ? ` (+${((tpUsd / eq) * 100).toFixed(2)}%)` : '';
+      if (mult > 0) {
+        return this.hideDollars
+          ? `TP${pctTxt} · +${rr.toFixed(2)}R`
+          : `TP +$${tpUsd.toFixed(0)}${pctTxt} · +${rr.toFixed(2)}R`;
+      }
+      return `TP ${this.formatDisplayPrice(target)} · +${rr.toFixed(2)}R`;
+    }
+
+    const pctTxt = eq > 0 && mult > 0 ? ` (-${((slUsd / eq) * 100).toFixed(2)}%)` : '';
+    if (mult > 0) {
+      return this.hideDollars
+        ? `SL${pctTxt} · -1.00R`
+        : `SL -$${slUsd.toFixed(0)}${pctTxt} · -1.00R`;
+    }
+    return `SL ${this.formatDisplayPrice(stop)} · -1.00R`;
+  }
+
+  private drawActiveBracketDragGhost(ctx: CanvasRenderingContext2D, pw: number) {
+    if (!this.activeBracketDrag) return;
+    const { id, part, dragPrice } = this.activeBracketDrag;
+    const br = this.brackets.find((b) => b.id === id);
+    if (!br) return;
+    const xStart = br.entryEpoch !== undefined ? Math.max(0, this.epochToX(br.entryEpoch)) : 0;
+    const y = this.priceToY(dragPrice);
+    const color =
+      part === 'target' ? this.palette.green : part === 'stop' ? this.palette.red : this.palette.blue;
+    const label = this.formatBracketHudLabel(br, part, dragPrice);
+
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath();
+    ctx.moveTo(xStart, y);
+    ctx.lineTo(pw, y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = this.palette.handleFill;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    ctx.fillRect(pw - 18, y - 4, 12, 8);
+    ctx.strokeRect(pw - 18, y - 4, 12, 8);
+
+    ctx.font = `600 10.5px ${this.fontMono}`;
+    const tw = ctx.measureText(label).width;
+    const pillW = tw + 14;
+    const pillH = 19;
+    const px = clamp(xStart + 12, 6, Math.max(6, pw - pillW - 24));
+    const py = clamp(y - pillH - 4, 6, Math.max(6, this.plotHeight - pillH - 6));
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.roundRect(px, py, pillW, pillH, 4);
+    ctx.fill();
+    ctx.fillStyle = this.palette.badgeTextOnColor;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, px + 7, py + pillH / 2);
+    ctx.restore();
+  }
+
   private drawBrackets(ctx: CanvasRenderingContext2D, pw: number) {
     for (const br of this.brackets) {
       const xStart = br.entryEpoch !== undefined ? Math.max(0, this.epochToX(br.entryEpoch)) : 0;
@@ -1642,37 +1872,25 @@ export class CanvasChartEngine {
       ctx.fillStyle = hexToRgba(this.palette.red, br.isPending ? 0.08 : this.palette.zoneFillAlpha);
       ctx.fillRect(xStart, Math.min(yEntry, yStop), pw - xStart, Math.abs(yStop - yEntry));
 
-      const riskPts = Math.max(0.25, Math.abs(br.entryPrice - br.stopPrice));
-      const rewardPts = Math.abs(br.targetPrice - br.entryPrice);
-      const rr = rewardPts / riskPts;
-      const mult = (br.pointValue ?? 0) * (br.contracts ?? 0);
-      const tpDollar = mult > 0 ? `+$${(rewardPts * mult).toFixed(0)} / ` : '';
-      const slDollar = mult > 0 ? `-$${(riskPts * mult).toFixed(0)} / ` : '';
-
       const drawLevel = (
         y: number,
         color: string,
         text: string,
         dashed: boolean,
         showDragPill: boolean,
-        isDraggingLevel = false,
       ) => {
         ctx.save();
         ctx.strokeStyle = color;
-        ctx.lineWidth = isDraggingLevel ? 2 : 1.25;
+        ctx.lineWidth = 1.25;
         if (dashed) ctx.setLineDash([5, 4]);
         ctx.beginPath();
         ctx.moveTo(xStart, y);
         ctx.lineTo(pw, y);
         ctx.stroke();
         ctx.setLineDash([]);
-        if (isDraggingLevel) {
-          this.drawPillBadge(ctx, text, Math.min(pw - 90, xStart + 96), y - 12, color, this.palette.badgeTextOnColor);
-        } else {
-          ctx.fillStyle = color;
-          ctx.font = `600 10px ${this.fontMono}`;
-          ctx.fillText(text, xStart + 6, y - 4);
-        }
+        ctx.fillStyle = color;
+        ctx.font = `600 10px ${this.fontMono}`;
+        ctx.fillText(text, xStart + 6, y - 4);
         if (showDragPill) {
           ctx.fillStyle = this.palette.handleFill;
           ctx.strokeStyle = color;
@@ -1683,33 +1901,26 @@ export class CanvasChartEngine {
         ctx.restore();
       };
 
-      const isDraggingThis = this.activeBracketDrag?.id === br.id;
-      const entryText = br.isPending
-        ? `${br.direction === 'LONG' ? 'BUY' : 'SELL'} ${br.orderType ?? 'LIMIT'} ${br.label || ''} @ ${br.entryPrice.toFixed(2)}`
-        : `${br.label || br.direction} Entry ${br.entryPrice.toFixed(2)}`;
       drawLevel(
         yEntry,
         this.palette.blue,
-        entryText,
+        this.formatBracketHudLabel(br, 'entry'),
         Boolean(br.isPending),
         Boolean(br.draggable && br.isPending),
-        isDraggingThis && this.activeBracketDrag?.part === 'entry',
       );
       drawLevel(
         yTarget,
         this.palette.green,
-        `TP ${br.targetPrice.toFixed(2)} (${tpDollar}+${rr.toFixed(1)}R)`,
+        this.formatBracketHudLabel(br, 'target'),
         Boolean(br.isPending),
         Boolean(br.draggable),
-        isDraggingThis && this.activeBracketDrag?.part === 'target',
       );
       drawLevel(
         yStop,
         this.palette.red,
-        `SL ${br.stopPrice.toFixed(2)} (${slDollar}-1.0R)`,
+        this.formatBracketHudLabel(br, 'stop'),
         Boolean(br.isPending),
         Boolean(br.draggable),
-        isDraggingThis && this.activeBracketDrag?.part === 'stop',
       );
       ctx.restore();
     }
@@ -1847,14 +2058,14 @@ export class CanvasChartEngine {
     ctx.textAlign = 'center';
 
     const hiBar = this.bars[hiIdx];
-    const hiTxt = `H ${hiBar.high.toFixed(2)}`;
+    const hiTxt = `H ${this.formatDisplayPrice(hiBar.high)}`;
     const hiW = ctx.measureText(hiTxt).width;
     ctx.fillStyle = this.palette.primaryText;
     ctx.textBaseline = 'bottom';
     ctx.fillText(hiTxt, clamp(this.indexToX(hiIdx), hiW / 2 + 8, this.plotWidth - hiW / 2 - 8), this.priceToY(hiBar.high) - 4);
 
     const loBar = this.bars[loIdx];
-    const loTxt = `L ${loBar.low.toFixed(2)}`;
+    const loTxt = `L ${this.formatDisplayPrice(loBar.low)}`;
     const loW = ctx.measureText(loTxt).width;
     ctx.fillStyle = this.palette.primaryText;
     ctx.textBaseline = 'top';
@@ -1893,7 +2104,7 @@ export class CanvasChartEngine {
     ctx.font = `600 10.5px ${this.fontMono}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(last.close.toFixed(2), pw + RIGHT_GUTTER / 2, this.settings.countdown ? y - 5 : y);
+    ctx.fillText(this.formatDisplayPrice(last.close), pw + RIGHT_GUTTER / 2, this.settings.countdown ? y - 5 : y);
 
     if (this.settings.countdown) {
       const tfSec = tfToSeconds(this.timeframe);
@@ -1940,7 +2151,8 @@ export class CanvasChartEngine {
     for (let p = first; p <= this.viewPriceMax && count < 40; p += step, count++) {
       const y = this.priceToY(p);
       if (y < 10 || y > ph - 10) continue;
-      ctx.fillText(p >= 1000 && step >= 100 ? p.toFixed(0) : p.toFixed(2), pw + RIGHT_GUTTER - 6, y);
+      const dispP = p + this.blindPriceOffset;
+      ctx.fillText(dispP >= 1000 && step >= 100 ? dispP.toFixed(0) : dispP.toFixed(2), pw + RIGHT_GUTTER - 6, y);
     }
     ctx.restore();
   }
@@ -2167,7 +2379,7 @@ export class CanvasChartEngine {
     ctx.font = `600 10.5px ${this.fontMono}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(price.toFixed(2), pw + RIGHT_GUTTER / 2, cy);
+    ctx.fillText(this.formatDisplayPrice(price), pw + RIGHT_GUTTER / 2, cy);
 
     // Time pill
     const timePill = this.getCrosshairTimePill(ctx, pw);
@@ -2218,6 +2430,16 @@ export class CanvasChartEngine {
           y1 = p0.y - dy * scale;
           x2 = p0.x + dx * scale;
           y2 = p0.y + dy * scale;
+        } else if (d.tool === 'trend' && d.extendRight && dx !== 0) {
+          if (p1.x >= p0.x) {
+            const t = (pw - p0.x) / dx;
+            x2 = pw;
+            y2 = p0.y + dy * t;
+          } else {
+            const t = (pw - p1.x) / (p0.x - p1.x);
+            x1 = pw;
+            y1 = p1.y + (p0.y - p1.y) * t;
+          }
         }
         ctx.beginPath();
         ctx.moveTo(x1, y1);
@@ -2263,7 +2485,7 @@ export class CanvasChartEngine {
         ctx.fill();
         if (d.label) {
           ctx.font = `600 11px ${this.fontSans}`;
-          ctx.fillText(`${d.label} (${d.points[0].price.toFixed(2)})`, Math.max(10, x + 6), y - 5);
+          ctx.fillText(`${d.label} (${this.formatDisplayPrice(d.points[0].price)})`, Math.max(10, x + 6), y - 5);
         }
         break;
       }
@@ -2277,7 +2499,7 @@ export class CanvasChartEngine {
         if (d.label) {
           ctx.fillStyle = this.adaptColor(d.borderColor);
           ctx.font = `600 11px ${this.fontSans}`;
-          ctx.fillText(`${d.label} (${d.points[0].price.toFixed(2)})`, 10, y - 5);
+          ctx.fillText(`${d.label} (${this.formatDisplayPrice(d.points[0].price)})`, 10, y - 5);
         }
         break;
       }
@@ -2312,7 +2534,7 @@ export class CanvasChartEngine {
         if (pts.length < 2) break;
         const x = Math.min(pts[0].x, pts[1].x);
         const y = Math.min(pts[0].y, pts[1].y);
-        const w = Math.abs(pts[1].x - pts[0].x);
+        const w = d.extendRight ? Math.max(0, pw - x) : Math.abs(pts[1].x - pts[0].x);
         const h = Math.abs(pts[1].y - pts[0].y);
         ctx.fillStyle = hexToRgba(this.adaptColor(d.fillColor), this.themeMode === 'dark' ? Math.max(d.fillOpacity, this.palette.zoneFillAlpha) : d.fillOpacity);
         ctx.fillRect(x, y, w, h);
@@ -2368,7 +2590,7 @@ export class CanvasChartEngine {
           ctx.lineTo(x2, y);
           ctx.stroke();
           ctx.fillStyle = isOte ? this.palette.blue : adaptedBorder;
-          ctx.fillText(`${(r * 100).toFixed(1)}% (${price.toFixed(2)})`, x1 + 4, y - 3);
+          ctx.fillText(`${(r * 100).toFixed(1)}% (${this.formatDisplayPrice(price)})`, x1 + 4, y - 3);
         }
         break;
       }
@@ -2435,7 +2657,7 @@ export class CanvasChartEngine {
 
       case 'pricelabel': {
         const { x, y } = pts[0];
-        const txt = `${d.label ? d.label + ' ' : ''}${d.points[0].price.toFixed(2)}`;
+        const txt = `${d.label ? d.label + ' ' : ''}${this.formatDisplayPrice(d.points[0].price)}`;
         ctx.font = `600 11px ${this.fontMono}`;
         const tw = ctx.measureText(txt).width + 12;
         const bg = this.adaptColor(d.borderColor);
@@ -2586,7 +2808,7 @@ export class CanvasChartEngine {
 
       if ((d.tool === 'rect' || d.tool === 'pdarray' || d.tool === 'circle' || d.tool === 'fib') && pts.length >= 2) {
         const x1 = Math.min(pts[0].x, pts[1].x) - 4;
-        const x2 = Math.max(pts[0].x, pts[1].x) + 4;
+        const x2 = (d.extendRight && (d.tool === 'rect' || d.tool === 'pdarray') ? this.plotWidth : Math.max(pts[0].x, pts[1].x)) + 4;
         const y1 = Math.min(pts[0].y, pts[1].y) - 4;
         const y2 = Math.max(pts[0].y, pts[1].y) + 4;
         if (x >= x1 && x <= x2 && y >= y1 && y <= y2) return d;
@@ -2602,6 +2824,28 @@ export class CanvasChartEngine {
         const yTop = Math.min(this.priceToY(tpP), this.priceToY(slP), this.priceToY(entryP)) - 4;
         const yBot = Math.max(this.priceToY(tpP), this.priceToY(slP), this.priceToY(entryP)) + 4;
         if (x >= x1 && x <= Math.max(x2, x1 + 40) && y >= yTop && y <= yBot) return d;
+      }
+
+      if (d.tool === 'trend' && d.extendRight && pts.length >= 2) {
+        const [p0, p1] = pts;
+        const dx = p1.x - p0.x;
+        const dy = p1.y - p0.y;
+        if (dx !== 0) {
+          let ex1 = p0.x;
+          let ey1 = p0.y;
+          let ex2 = p1.x;
+          let ey2 = p1.y;
+          if (p1.x >= p0.x) {
+            const t = (this.plotWidth - p0.x) / dx;
+            ex2 = this.plotWidth;
+            ey2 = p0.y + dy * t;
+          } else {
+            const t = (this.plotWidth - p1.x) / (p0.x - p1.x);
+            ex1 = this.plotWidth;
+            ey1 = p1.y + (p0.y - p1.y) * t;
+          }
+          if (distToSegment(x, y, ex1, ey1, ex2, ey2) <= 6) return d;
+        }
       }
 
       if (pts.length >= 2) {
@@ -2705,10 +2949,19 @@ export class CanvasChartEngine {
     }
 
     if (this.activeTool === 'cursor') {
-      const brHit = this.hitTestBracket(x, y);
+      const brHit = this.hitTestBracket(x, y, e.pointerType === 'touch');
       if (brHit) {
-        this.activeBracketDrag = brHit;
+        const br = this.brackets.find((b) => b.id === brHit.id);
+        const initPrice = br
+          ? brHit.part === 'entry'
+            ? br.entryPrice
+            : brHit.part === 'stop'
+              ? br.stopPrice
+              : br.targetPrice
+          : this.yToPrice(y);
+        this.activeBracketDrag = { ...brHit, dragPrice: initPrice };
         this.canvasCursor('ns-resize');
+        this.scheduleRender({ base: false, data: false, ui: true });
         return;
       }
 
@@ -2853,16 +3106,11 @@ export class CanvasChartEngine {
 
     if (this.activeBracketDrag) {
       const { id, part } = this.activeBracketDrag;
-      const rawPrice = this.yToPrice(y);
-      this.brackets = this.brackets.map((b) => {
-        if (b.id !== id) return b;
-        const tick = b.tickSize ?? 0.25;
-        const snappedP = Math.round(rawPrice / tick) * tick;
-        if (part === 'entry') return { ...b, entryPrice: snappedP };
-        if (part === 'stop') return { ...b, stopPrice: snappedP };
-        return { ...b, targetPrice: snappedP };
-      });
-      this.scheduleRender({ base: false, data: true, ui: true });
+      const br = this.brackets.find((b) => b.id === id);
+      if (br) {
+        this.activeBracketDrag.dragPrice = this.clampBracketPrice(br, part, this.yToPrice(y));
+      }
+      this.scheduleRender({ base: false, data: false, ui: true });
       return;
     }
 
@@ -2933,7 +3181,7 @@ export class CanvasChartEngine {
         this.canvasCursor('ew-resize');
       } else if (x > this.plotWidth && y < this.plotHeight) {
         this.canvasCursor('ns-resize');
-      } else if (this.activeTool === 'cursor' && this.hitTestBracket(x, y)) {
+      } else if (this.activeTool === 'cursor' && this.hitTestBracket(x, y, e.pointerType === 'touch')) {
         this.canvasCursor('ns-resize');
       } else {
         this.canvasCursor(this.selectBarCutMode ? 'col-resize' : this.spaceHeld ? 'grab' : 'crosshair');
@@ -3002,19 +3250,33 @@ export class CanvasChartEngine {
       return;
     }
     if (this.activeBracketDrag) {
-      const { id, part } = this.activeBracketDrag;
-      const br = this.brackets.find((b) => b.id === id);
+      const { id, part, dragPrice } = this.activeBracketDrag;
       this.activeBracketDrag = null;
       this.canvasCursor(this.selectBarCutMode ? 'col-resize' : 'crosshair');
-      if (br) {
-        if (part === 'entry') this.callbacks.onBracketUpdated?.(id, { entryPrice: br.entryPrice });
-        else if (part === 'stop') this.callbacks.onBracketUpdated?.(id, { stopPrice: br.stopPrice });
-        else this.callbacks.onBracketUpdated?.(id, { targetPrice: br.targetPrice });
-        this.callbacks.onModifyPositionLevels?.({
-          id: br.id,
-          sl: br.stopPrice,
-          tp: br.targetPrice,
-        });
+      let updatedBr: PositionBracket | undefined;
+      this.brackets = this.brackets.map((b) => {
+        if (b.id !== id) return b;
+        updatedBr =
+          part === 'entry'
+            ? { ...b, entryPrice: dragPrice }
+            : part === 'stop'
+              ? { ...b, stopPrice: dragPrice }
+              : { ...b, targetPrice: dragPrice };
+        return updatedBr;
+      });
+      this.scheduleRender({ base: false, data: true, ui: true });
+      if (updatedBr) {
+        if (this.callbacks.onBracketUpdated) {
+          if (part === 'entry') this.callbacks.onBracketUpdated(id, { entryPrice: dragPrice });
+          else if (part === 'stop') this.callbacks.onBracketUpdated(id, { stopPrice: dragPrice });
+          else this.callbacks.onBracketUpdated(id, { targetPrice: dragPrice });
+        } else if (this.callbacks.onModifyPositionLevels) {
+          this.callbacks.onModifyPositionLevels({
+            id: updatedBr.id,
+            sl: updatedBr.stopPrice,
+            tp: updatedBr.targetPrice,
+          });
+        }
       }
       return;
     }
@@ -3103,16 +3365,17 @@ export class CanvasChartEngine {
     return { bar: best.bar, barIndex: best.barIndex, x: best.x, y: best.y };
   }
 
-  private hitTestBracket(x: number, y: number): { id: string; part: 'entry' | 'stop' | 'target' } | null {
+  private hitTestBracket(x: number, y: number, isTouch = false): { id: string; part: 'entry' | 'stop' | 'target' } | null {
     if (x > this.plotWidth) return null;
+    const tol = isTouch ? 18 : 6;
     for (let i = this.brackets.length - 1; i >= 0; i--) {
       const br = this.brackets[i];
       if (!br.draggable) continue;
       const xStart = br.entryEpoch !== undefined ? Math.max(0, this.epochToX(br.entryEpoch)) : 0;
       if (x < xStart) continue;
-      if (Math.abs(y - this.priceToY(br.stopPrice)) <= 6) return { id: br.id, part: 'stop' };
-      if (Math.abs(y - this.priceToY(br.targetPrice)) <= 6) return { id: br.id, part: 'target' };
-      if (br.isPending && Math.abs(y - this.priceToY(br.entryPrice)) <= 6) return { id: br.id, part: 'entry' };
+      if (Math.abs(y - this.priceToY(br.stopPrice)) <= tol) return { id: br.id, part: 'stop' };
+      if (Math.abs(y - this.priceToY(br.targetPrice)) <= tol) return { id: br.id, part: 'target' };
+      if (br.isPending && Math.abs(y - this.priceToY(br.entryPrice)) <= tol) return { id: br.id, part: 'entry' };
     }
     return null;
   }
@@ -3140,7 +3403,7 @@ export class CanvasChartEngine {
     const el = target instanceof Element ? target : null;
     return Boolean(
       el?.closest(
-        '.studio-guide-drawer, .studio-portal-popover, .studio-tracks-popover, .studio-modal-backdrop, .fav-toolbar, .obj-toolbar',
+        '.studio-guide-drawer, .studio-portal-popover, .studio-tracks-popover, .studio-modal-backdrop, .fav-toolbar, .obj-toolbar, .studio-cmd-palette, .studio-cmd-backdrop',
       ),
     );
   }

@@ -44,6 +44,7 @@ export interface JournalTrade extends JournalEntry {
   oteLevel?: string;
   maeR?: number;
   mfeR?: number;
+  entryEpoch?: number;
   setupQuality?: JournalSetupQuality;
   mistakeTag?: JournalMistakeTag;
   screenshotIds?: string[];

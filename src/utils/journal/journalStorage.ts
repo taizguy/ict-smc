@@ -68,6 +68,7 @@ export function isJournalTrade(v: unknown): v is JournalTrade {
   if (e.killzone !== undefined && (typeof e.killzone !== 'string' || !VALID_KILLZONES.has(e.killzone))) return false;
   if (e.maeR !== undefined && (typeof e.maeR !== 'number' || !Number.isFinite(e.maeR))) return false;
   if (e.mfeR !== undefined && (typeof e.mfeR !== 'number' || !Number.isFinite(e.mfeR))) return false;
+  if (e.entryEpoch !== undefined && (typeof e.entryEpoch !== 'number' || !Number.isFinite(e.entryEpoch))) return false;
   if (e.exitPrice !== undefined && (typeof e.exitPrice !== 'number' || !Number.isFinite(e.exitPrice))) return false;
   if (e.setupQuality !== undefined && (typeof e.setupQuality !== 'string' || !VALID_QUALITIES.has(e.setupQuality))) {
     return false;
@@ -141,6 +142,7 @@ export function sanitizeJournalTrade(v: unknown): JournalTrade | null {
     stopPrice: typeof e.stopPrice === 'number' && Number.isFinite(e.stopPrice) ? e.stopPrice : undefined,
     maeR: typeof e.maeR === 'number' && Number.isFinite(e.maeR) ? e.maeR : undefined,
     mfeR: typeof e.mfeR === 'number' && Number.isFinite(e.mfeR) ? e.mfeR : undefined,
+    entryEpoch: typeof e.entryEpoch === 'number' && Number.isFinite(e.entryEpoch) ? e.entryEpoch : undefined,
     checklistScore,
     checklistPassed,
     accountType:

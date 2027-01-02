@@ -202,6 +202,7 @@ export const TARGET_R_LEVELS = [1.5, 2.0, 2.5, 3.0] as const;
 
 export interface MaeMfeScatterPoint {
   id: string;
+  entryEpoch?: number;
   maeR: number;
   mfeR: number;
   netR: number;
@@ -270,6 +271,7 @@ export function computeMaeMfeOptimizer(
     }
     return {
       id: t.id,
+      entryEpoch: t.entryEpoch,
       maeR: Math.round(maeR * 100) / 100,
       mfeR: Math.round(mfeR * 100) / 100,
       netR: Math.round(netR * 100) / 100,

@@ -74,6 +74,8 @@ export interface GradeFeedback {
   status: GradeStatus;
   matchedId?: string;
   reason: string;
+  zoneOverlapPct?: number;
+  timingDeltaBars?: number;
   snapTarget?: {
     startEpoch: number;
     endEpoch: number;
@@ -1904,12 +1906,14 @@ export function gradeUserDrawing(
       const midErr = Math.abs(userMidP - (pat.high + pat.low) / 2);
       const patSpan = Math.max(1, pat.high - pat.low);
       const spanDiffRatio = Math.abs((userMaxP - userMinP) - patSpan) / patSpan;
+      const leftEdgeErrBars = Math.abs(userMinE - pat.startEpoch) / barIntervalSec;
       const score = iou * 100 - midErr * 0.05;
-      if (!best || score > best.score) best = { pat, score, iou, hIou: 1, dist: midErr, overshoot: spanDiffRatio, spanBarsErr: 0, leftEdgeErrBars: 0 };
+      if (!best || score > best.score) best = { pat, score, iou, hIou: 1, dist: midErr, overshoot: spanDiffRatio, spanBarsErr: 0, leftEdgeErrBars };
     } else {
       const dist = Math.abs(userMidP - pat.price);
+      const leftEdgeErrBars = Math.abs(userMinE - pat.startEpoch) / barIntervalSec;
       const score = -dist;
-      if (!best || score > best.score) best = { pat, score, iou: 0, hIou: 1, dist, overshoot: 0, spanBarsErr: 0, leftEdgeErrBars: 0 };
+      if (!best || score > best.score) best = { pat, score, iou: 0, hIou: 1, dist, overshoot: 0, spanBarsErr: 0, leftEdgeErrBars };
     }
   }
 
@@ -1953,6 +1957,12 @@ export function gradeUserDrawing(
 
   const { pat, iou, hIou, dist, overshoot, spanBarsErr, leftEdgeErrBars } = best;
 
+  const zoneOverlapPct =
+    pat.kind === 'box' || pat.kind === 'fib'
+      ? Math.max(0, Math.min(100, Math.round(iou * 100)))
+      : Math.max(0, Math.min(100, Math.round(Math.max(0, 1 - dist / Math.max(closeTol, 0.25)) * 100)));
+  const timingDeltaBars = Math.round(leftEdgeErrBars * 10) / 10;
+
   const makeSnap = (p: DetectedPattern) => ({
     startEpoch: p.startEpoch,
     endEpoch: p.endEpoch,
@@ -1968,6 +1978,8 @@ export function gradeUserDrawing(
           status: 'EXACT_MATCH',
           matchedId: pat.id,
           reason: `✓ Valid ${meta.title} · ${pat.detail} (${formatEpochInTz(pat.startEpoch, 'ET')} ET)`,
+          zoneOverlapPct,
+          timingDeltaBars,
         };
       }
       if (iou >= 0.45 && hIou >= 0.25) {
@@ -1975,12 +1987,16 @@ export function gradeUserDrawing(
           status: 'CLOSE_EDGES',
           matchedId: pat.id,
           reason: hIou < 0.55 ? 'Align left and right box edges strictly to the session time window.' : 'Tighten top and bottom edges to the session High and Low.',
+          zoneOverlapPct,
+          timingDeltaBars,
           snapTarget: makeSnap(pat),
         };
       }
       return {
         status: 'MISSING_PREREQUISITE',
         reason: 'Box time span does not match the required session window.',
+        zoneOverlapPct,
+        timingDeltaBars,
       };
     }
 
@@ -1990,6 +2006,8 @@ export function gradeUserDrawing(
       return {
         status: 'MISSING_PREREQUISITE',
         reason: 'Box is far too wide horizontally — frame only the specific pattern candles.',
+        zoneOverlapPct,
+        timingDeltaBars,
       };
     }
     if (iou >= 0.65 && overshoot <= 0.2 && leftEdgeErrBars <= 3 && userSpanBars <= Math.max(patSpanBars + 20, 28)) {
@@ -1997,6 +2015,8 @@ export function gradeUserDrawing(
         status: 'EXACT_MATCH',
         matchedId: pat.id,
         reason: `✓ Valid ${meta.title} · ${pat.detail} (${formatEpochInTz(pat.startEpoch, 'ET')} ET)`,
+        zoneOverlapPct,
+        timingDeltaBars,
       };
     }
     if (iou >= 0.25) {
@@ -2010,7 +2030,7 @@ export function gradeUserDrawing(
               : userMaxP > pat.high + 0.5
                 ? 'Right leg, but tighten the top edge down to the exact wick boundary.'
                 : 'Right leg, but align the bottom edge to the exact wick boundary.';
-      return { status: 'CLOSE_EDGES', matchedId: pat.id, reason: edgeHint, snapTarget: makeSnap(pat) };
+      return { status: 'CLOSE_EDGES', matchedId: pat.id, reason: edgeHint, zoneOverlapPct, timingDeltaBars, snapTarget: makeSnap(pat) };
     }
   } else if (pat.kind === 'fib') {
     if (iou >= 0.6 || (dist <= Math.max(0.25 * atr, 2) && overshoot <= 0.35)) {
@@ -2018,10 +2038,12 @@ export function gradeUserDrawing(
         status: 'EXACT_MATCH',
         matchedId: pat.id,
         reason: `✓ Valid ${meta.title} · ${pat.detail} (${formatEpochInTz(pat.startEpoch, 'ET')} ET)`,
+        zoneOverlapPct,
+        timingDeltaBars,
       };
     }
     if (iou >= 0.3) {
-      return { status: 'CLOSE_EDGES', matchedId: pat.id, reason: `Close to ${pat.label} — snap to ${pat.low.toFixed(2)}–${pat.high.toFixed(2)}.`, snapTarget: makeSnap(pat) };
+      return { status: 'CLOSE_EDGES', matchedId: pat.id, reason: `Close to ${pat.label} — snap to ${pat.low.toFixed(2)}–${pat.high.toFixed(2)}.`, zoneOverlapPct, timingDeltaBars, snapTarget: makeSnap(pat) };
     }
   } else {
     if (dist <= exactTol) {
@@ -2029,16 +2051,20 @@ export function gradeUserDrawing(
         status: 'EXACT_MATCH',
         matchedId: pat.id,
         reason: `✓ Valid ${meta.title} · ${pat.detail} (${formatEpochInTz(pat.startEpoch, 'ET')} ET)`,
+        zoneOverlapPct,
+        timingDeltaBars,
       };
     }
     if (dist <= closeTol) {
-      return { status: 'CLOSE_EDGES', matchedId: pat.id, reason: `Close to ${pat.label} — snap to ${pat.price.toFixed(2)}.`, snapTarget: makeSnap(pat) };
+      return { status: 'CLOSE_EDGES', matchedId: pat.id, reason: `Close to ${pat.label} — snap to ${pat.price.toFixed(2)}.`, zoneOverlapPct, timingDeltaBars, snapTarget: makeSnap(pat) };
     }
   }
 
   return {
     status: 'MISSING_PREREQUISITE',
     reason: `No qualifying ${meta.title} target at that price. Use "1 Example" or check the Lesson Guide.`,
+    zoneOverlapPct,
+    timingDeltaBars,
   };
 }
 

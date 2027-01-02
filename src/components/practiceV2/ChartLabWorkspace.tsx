@@ -8,9 +8,12 @@ import {
   ChevronRight,
   Eye,
   EyeOff,
+  Flame,
   Hand,
+  Layers,
   Lightbulb,
   Play,
+  RotateCcw,
   Shuffle,
   Sparkles,
   StepForward,
@@ -55,6 +58,15 @@ import {
   type StoryboardModelId,
   type StoryboardVariant,
 } from '../../data/studioChart/entryModelStoryboards';
+import {
+  getDueFsrsCards,
+  intervalForRetention,
+  loadFsrsTrapState,
+  recordFsrsTrapReview,
+  reviewFsrsCard,
+  type FsrsRating,
+  type FsrsStoreState,
+} from '../../lib/practiceV2/fsrsScheduler';
 
 export interface ChartLabWorkspaceProps {
   slug: string;
@@ -141,7 +153,28 @@ interface WorkspaceFeedback {
   status: WorkspaceFeedbackStatus;
   matchedId?: string;
   reason: string;
+  zoneOverlapPct?: number;
+  timingDeltaBars?: number;
   snapTarget?: GradeFeedback['snapTarget'];
+}
+
+const STORM_SETUP_SLUGS: readonly DrillSlug[] = [
+  'fvg-ce',
+  'bearish-fvg-ce',
+  'bos-close',
+  'mss-choch',
+  'sweep-vs-breakout',
+  'order-block',
+  'breaker-block',
+  'model-2022',
+];
+
+function formatFsrsInterval(days: number): string {
+  if (days < 1) {
+    const mins = Math.round(days * 24 * 60);
+    return mins < 60 ? `${Math.max(10, mins)}m` : `${Math.round(days * 24)}h`;
+  }
+  return `${Math.round(days)}d`;
 }
 
 function formatEtTime(epochSec: number): string {
@@ -209,6 +242,8 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
   const [blindCount, setBlindCount] = useState(0);
   const [xrayOn, setXrayOn] = useState(false);
   const [ghostExample, setGhostExample] = useState<{ overlay: ChartOverlay | null; note: string } | null>(null);
+  const [canonicalGhostOverlay, setCanonicalGhostOverlay] = useState<ChartOverlay | null>(null);
+  const ghostCompareDrawingIdRef = useRef<string | null>(null);
 
   const [drawings, setDrawings] = useState<DrawingObject[]>([]);
   const [caughtIds, setCaughtIds] = useState<Set<string>>(() => new Set());
@@ -219,6 +254,28 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
   const failedTimersRef = useRef<Map<string, number>>(new Map());
   const passedDrawingIdsRef = useRef<Set<string>>(new Set());
   const [mastery, setMastery] = useState<MasteryState>(() => readMastery());
+
+  // Pattern Storm Mode
+  const [stormActive, setStormActive] = useState(false);
+  const [stormSecondsLeft, setStormSecondsLeft] = useState(180);
+  const [stormStreak, setStormStreak] = useState(0);
+  const [stormSolved, setStormSolved] = useState(0);
+  const [stormAttempts, setStormAttempts] = useState(0);
+  const [stormTrapAttempts, setStormTrapAttempts] = useState(0);
+  const [stormTrapCorrect, setStormTrapCorrect] = useState(0);
+  const [stormTtiSumSec, setStormTtiSumSec] = useState(0);
+  const [stormRoundStartMs, setStormRoundStartMs] = useState(0);
+  const [stormIsDecoy, setStormIsDecoy] = useState(false);
+  const [stormBonusTag, setStormBonusTag] = useState<string | null>(null);
+  const [stormFinished, setStormFinished] = useState(false);
+
+  // FSRS Liquidity-Trap Deck
+  const [fsrsState, setFsrsState] = useState<FsrsStoreState>(() => loadFsrsTrapState());
+  const [fsrsDrawerOpen, setFsrsDrawerOpen] = useState(false);
+  const [activeFsrsCardId, setActiveFsrsCardId] = useState<string | null>(null);
+  const [fsrsAwaitingRating, setFsrsAwaitingRating] = useState(false);
+  const fsrsBtnRef = useRef<HTMLButtonElement>(null);
+  const fsrsPopoverRef = useRef<HTMLDivElement>(null);
 
   // Watch Example (Storyboard) mode
   const initialSb = useMemo(() => readInitialStoryboardParam(), []);
@@ -241,6 +298,8 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     setCaughtIds(new Set());
     setLastFeedback(null);
     setGhostExample(null);
+    setCanonicalGhostOverlay(null);
+    ghostCompareDrawingIdRef.current = null;
     setBlindMode(false);
     setXrayOn(false);
     setWindowPickIdx(0);
@@ -250,6 +309,20 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     failedTimersRef.current.clear();
     passedDrawingIdsRef.current.clear();
   }, [activeSlug, drill.recommendedTf, drill.storyboardId]);
+
+  useEffect(() => {
+    if (!stormActive || stormFinished) return;
+    const id = window.setInterval(() => {
+      setStormSecondsLeft((prev) => {
+        if (prev <= 1) {
+          setStormFinished(true);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [stormActive, stormFinished]);
 
   useEffect(() => {
     return () => {
@@ -517,9 +590,82 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     }
   }, []);
 
+  const selectDrillSlug = useCallback((next: string) => {
+    setTracksOpen(false);
+    setWatchExampleMode(false);
+    if (onSelectDrill) onSelectDrill(next);
+    else {
+      const url = new URL(window.location.href);
+      url.searchParams.set('drill', next);
+      window.history.pushState({}, '', url.toString());
+    }
+  }, [onSelectDrill]);
+
+  const advanceStormRound = useCallback(
+    (roundIdx: number) => {
+      const isDecoy = roundIdx % 3 === 2;
+      const nextSlug: DrillSlug = isDecoy
+        ? 'no-trade-trap'
+        : STORM_SETUP_SLUGS[(roundIdx + Math.floor(roundIdx / 3)) % STORM_SETUP_SLUGS.length];
+      setStormIsDecoy(isDecoy);
+      setStormRoundStartMs(Date.now());
+      for (const timer of failedTimersRef.current.values()) {
+        window.clearTimeout(timer);
+      }
+      failedTimersRef.current.clear();
+      passedDrawingIdsRef.current.clear();
+      setDrawings([]);
+      setCaughtIds(new Set());
+      setLastFeedback(null);
+      setCanonicalGhostOverlay(null);
+      ghostCompareDrawingIdRef.current = null;
+      setWindowPickIdx((i) => i + 1);
+      if (nextSlug !== activeSlug) {
+        selectDrillSlug(nextSlug);
+      }
+    },
+    [activeSlug, selectDrillSlug],
+  );
+
+  const recordStormOutcome = useCallback(
+    (isCorrect: boolean, wasTrap: boolean) => {
+      if (!stormActive || stormFinished) return;
+      const elapsedSec = stormRoundStartMs > 0 ? Math.max(0.4, (Date.now() - stormRoundStartMs) / 1000) : 5;
+      setStormTtiSumSec((s) => s + elapsedSec);
+      setStormAttempts((a) => a + 1);
+      if (wasTrap) {
+        setStormTrapAttempts((a) => a + 1);
+        if (isCorrect) setStormTrapCorrect((c) => c + 1);
+      }
+      if (isCorrect) {
+        const nextStreak = stormStreak + 1;
+        setStormStreak(nextStreak);
+        setStormSolved((s) => s + 1);
+        if (nextStreak >= 5) {
+          setStormSecondsLeft((sec) => sec + 10);
+          setStormBonusTag('+10s');
+        } else if (nextStreak >= 3) {
+          setStormSecondsLeft((sec) => sec + 3);
+          setStormBonusTag('+3s');
+        } else {
+          setStormBonusTag(null);
+        }
+        window.setTimeout(() => {
+          advanceStormRound(stormAttempts + 1);
+        }, 450);
+      } else {
+        setStormStreak(0);
+        setStormBonusTag(null);
+      }
+    },
+    [stormActive, stormFinished, stormRoundStartMs, stormStreak, stormAttempts, advanceStormRound],
+  );
+
   const evaluateDrawing = useCallback(
     (d: DrawingObject) => {
       clearFailedTimer(d.id);
+      setCanonicalGhostOverlay(null);
+      ghostCompareDrawingIdRef.current = null;
       const snap = liveEvalRef.current;
       const fb = evaluateDrawingOnChart(
         snap.activeSlug,
@@ -531,20 +677,42 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
       if (fb.status === 'WRONG_TOOL') {
         setLastFeedback({
           drawingId: d.id,
-          feedback: { ...fb, reason: sanitizeFeedbackText(fb.reason) },
+          feedback: {
+            ...fb,
+            reason: sanitizeFeedbackText(fb.reason),
+            zoneOverlapPct: fb.zoneOverlapPct,
+            timingDeltaBars: fb.timingDeltaBars,
+          },
         });
         setDrawings((prev) => prev.filter((x) => x.id !== d.id));
         return;
       }
       if (fb.status === 'EXACT_MATCH') {
         passedDrawingIdsRef.current.add(d.id);
-        setLastFeedback({
-          drawingId: d.id,
-          feedback: { ...fb, reason: sanitizeFeedbackText(fb.reason) },
-        });
         const matchedPattern = fb.matchedId
           ? snap.detected.find((p) => p.id === fb.matchedId)
           : undefined;
+        const resolvedSnap =
+          fb.snapTarget ??
+          (matchedPattern
+            ? {
+                startEpoch: matchedPattern.startEpoch,
+                endEpoch: matchedPattern.endEpoch,
+                high: matchedPattern.high,
+                low: matchedPattern.low,
+                price: matchedPattern.price,
+              }
+            : undefined);
+        setLastFeedback({
+          drawingId: d.id,
+          feedback: {
+            ...fb,
+            reason: sanitizeFeedbackText(fb.reason),
+            zoneOverlapPct: fb.zoneOverlapPct,
+            timingDeltaBars: fb.timingDeltaBars,
+            snapTarget: resolvedSnap,
+          },
+        });
         const shouldClamp = FINITE_CLAMP_DRILLS.has(snap.activeSlug) && matchedPattern;
         const semColor = matchedPattern?.direction === 'bear' ? '#dc2626' : '#16a34a';
         setDrawings((prev) =>
@@ -578,6 +746,8 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
             return next;
           });
         }
+        if (activeFsrsCardId) setFsrsAwaitingRating(true);
+        if (stormActive && !stormFinished) recordStormOutcome(true, false);
         return;
       }
 
@@ -611,8 +781,14 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
 
       setLastFeedback({
         drawingId: d.id,
-        feedback: { ...fb, reason: fullReason },
+        feedback: {
+          ...fb,
+          reason: fullReason,
+          zoneOverlapPct: fb.zoneOverlapPct,
+          timingDeltaBars: fb.timingDeltaBars,
+        },
       });
+      if (stormActive && !stormFinished) recordStormOutcome(false, stormIsDecoy);
       setDrawings((prev) =>
         prev.map((x) =>
           x.id === d.id
@@ -628,13 +804,13 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
       );
       const timer = window.setTimeout(() => {
         failedTimersRef.current.delete(d.id);
-        if (!passedDrawingIdsRef.current.has(d.id)) {
+        if (!passedDrawingIdsRef.current.has(d.id) && ghostCompareDrawingIdRef.current !== d.id) {
           setDrawings((prev) => prev.filter((x) => x.id !== d.id));
         }
       }, 1500);
       failedTimersRef.current.set(d.id, timer);
     },
-    [clearFailedTimer],
+    [clearFailedTimer, activeFsrsCardId, stormActive, stormFinished, stormIsDecoy, recordStormOutcome],
   );
 
   const handleDrawingCreated = useCallback(
@@ -734,6 +910,37 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     });
   };
 
+  const handleToggleCanonicalGhost = () => {
+    if (canonicalGhostOverlay) {
+      setCanonicalGhostOverlay(null);
+      ghostCompareDrawingIdRef.current = null;
+      return;
+    }
+    const snap = lastFeedback?.feedback.snapTarget;
+    if (!snap || !lastFeedback) return;
+    clearFailedTimer(lastFeedback.drawingId);
+    ghostCompareDrawingIdRef.current = lastFeedback.drawingId;
+    const isDark =
+      typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-theme') === 'dark';
+    const ghostColor = isDark ? '#ffffff' : '#0071e3';
+    const isBox = snap.high > snap.low;
+    setCanonicalGhostOverlay({
+      id: `canonical_ghost_${lastFeedback.drawingId}`,
+      kind: isBox ? 'box' : 'hline',
+      startEpoch: snap.startEpoch,
+      endEpoch: snap.endEpoch,
+      high: snap.high,
+      low: snap.low,
+      price: snap.price,
+      label: ur ? CHART_LAB_UI_URDU.canonicalTarget : 'Canonical Target',
+      color: ghostColor,
+      fill: 'transparent',
+      dashed: true,
+      showMidline: isBox,
+    });
+  };
+
   const handleNoTradeDecision = () => {
     if (isNoTradeSession || detected.length === 0) {
       setCaughtIds(new Set(['no_trade_pass']));
@@ -747,6 +954,8 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
             : 'Correct No Trade decision: no valid Killzone sweep + MSS setup exists on this slice.',
         },
       });
+      if (activeFsrsCardId) setFsrsAwaitingRating(true);
+      if (stormActive && !stormFinished) recordStormOutcome(true, true);
     } else {
       setLastFeedback({
         drawingId: 'no_trade',
@@ -757,6 +966,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
             : `${detected.length} qualifying target(s) exist here — use "1 Example" or X-Ray [X] to inspect.`,
         },
       });
+      if (stormActive && !stormFinished) recordStormOutcome(false, false);
     }
   };
 
@@ -770,7 +980,62 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     setCaughtIds(new Set());
     setLastFeedback(null);
     setGhostExample(null);
+    setCanonicalGhostOverlay(null);
+    ghostCompareDrawingIdRef.current = null;
     setWindowPickIdx((i) => i + 1);
+  };
+
+  const handleStartStorm = () => {
+    if (stormActive) {
+      setStormActive(false);
+      setStormFinished(false);
+      return;
+    }
+    setWatchExampleMode(false);
+    setXrayOn(false);
+    setGhostExample(null);
+    setStormSecondsLeft(180);
+    setStormStreak(0);
+    setStormSolved(0);
+    setStormAttempts(0);
+    setStormTrapAttempts(0);
+    setStormTrapCorrect(0);
+    setStormTtiSumSec(0);
+    setStormBonusTag(null);
+    setStormFinished(false);
+    setStormActive(true);
+    advanceStormRound(0);
+  };
+
+  const dueFsrsCards = useMemo(() => getDueFsrsCards(fsrsState), [fsrsState]);
+  const activeFsrsCard = useMemo(
+    () => (activeFsrsCardId ? fsrsState.cards.find((c) => c.id === activeFsrsCardId) ?? null : null),
+    [activeFsrsCardId, fsrsState.cards],
+  );
+
+  const handleSelectFsrsCard = (cardId: string) => {
+    const card = fsrsState.cards.find((c) => c.id === cardId);
+    if (!card) return;
+    setFsrsDrawerOpen(false);
+    setActiveFsrsCardId(card.id);
+    setFsrsAwaitingRating(false);
+    setStormActive(false);
+    setWindowPickIdx((i) => i + 1);
+    selectDrillSlug(card.drillSlug);
+  };
+
+  const handleRateFsrsCard = (rating: FsrsRating) => {
+    if (!activeFsrsCard) return;
+    const nextState = recordFsrsTrapReview(activeFsrsCard.id, rating);
+    setFsrsState(nextState);
+    setFsrsAwaitingRating(false);
+    const nextDue = getDueFsrsCards(nextState);
+    if (nextDue.length > 0) {
+      setActiveFsrsCardId(nextDue[0].id);
+      selectDrillSlug(nextDue[0].drillSlug);
+    } else {
+      setActiveFsrsCardId(null);
+    }
   };
 
   const handleModeChange = (nextMode: StudioMode) => {
@@ -784,8 +1049,9 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
     if (storyboardVisuals) return storyboardVisuals.overlays;
     const list = [...xrayResult.overlays];
     if (ghostExample?.overlay) list.push(ghostExample.overlay);
+    if (canonicalGhostOverlay) list.push(canonicalGhostOverlay);
     return list;
-  }, [storyboardVisuals, xrayResult.overlays, ghostExample]);
+  }, [storyboardVisuals, xrayResult.overlays, ghostExample, canonicalGhostOverlay]);
 
   const [tracksOpen, setTracksOpen] = useState(false);
   const [tracksPos, setTracksPos] = useState<{ left: number; top: number }>({ left: 16, top: 64 });
@@ -832,17 +1098,6 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
       });
     }
     setTracksOpen(true);
-  };
-
-  const selectDrillSlug = (next: string) => {
-    setTracksOpen(false);
-    setWatchExampleMode(false);
-    if (onSelectDrill) onSelectDrill(next);
-    else {
-      const url = new URL(window.location.href);
-      url.searchParams.set('drill', next);
-      window.history.pushState({}, '', url.toString());
-    }
   };
 
   const activeDrillTitle = ur && catalogEntry ? catalogEntry.title[1] : drill.title;
@@ -1176,7 +1431,7 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
               <Lightbulb size={11} />
               {ur ? <bdi dir="ltr">{CHART_LAB_UI_URDU.oneExample}</bdi> : '1 Example'}
             </button>
-            {(drill.track === 4 || drill.isTrapDrill) && (
+            {(drill.track === 4 || drill.isTrapDrill || stormActive) && (
               <button
                 type="button"
                 className="cl-pill"
@@ -1184,9 +1439,37 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
                 title={ur ? CHART_LAB_UI_URDU.noTradeTitle : 'Identify session with no valid sweep + displacement'}
               >
                 <Hand size={11} />
-                {ur ? CHART_LAB_UI_URDU.noTrade : 'No Trade'}
+                {stormActive
+                  ? ur
+                    ? CHART_LAB_UI_URDU.noTradePassBtn
+                    : 'NO TRADE (Pass)'
+                  : ur
+                    ? CHART_LAB_UI_URDU.noTrade
+                    : 'No Trade'}
               </button>
             )}
+            <button
+              type="button"
+              className={`cl-pill${stormActive ? ' is-active' : ''}`}
+              onClick={handleStartStorm}
+              title={ur ? CHART_LAB_UI_URDU.patternStormTitle : '3-minute Pattern Storm speed + restraint drill'}
+            >
+              <Flame size={11} />
+              {ur ? CHART_LAB_UI_URDU.patternStorm : 'Pattern Storm'}
+            </button>
+            <button
+              ref={fsrsBtnRef}
+              type="button"
+              className={`cl-pill${fsrsDrawerOpen || activeFsrsCardId ? ' is-active' : ''}`}
+              onClick={() => setFsrsDrawerOpen((v) => !v)}
+              title={ur ? CHART_LAB_UI_URDU.fsrsDeckTitle : 'Open Anki FSRS Liquidity-Trap Deck'}
+            >
+              <Layers size={11} />
+              <span>{ur ? CHART_LAB_UI_URDU.fsrsDeck : 'FSRS Trap Deck'}</span>
+              <span className="studio-num" dir="ltr">
+                ({ur ? CHART_LAB_UI_URDU.fsrsDue : 'Due'}: {dueFsrsCards.length})
+              </span>
+            </button>
             <button
               type="button"
               className={`cl-pill${xrayOn ? ' is-active' : ''}`}
@@ -1240,8 +1523,180 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
         </div>
       )}
 
+      {fsrsDrawerOpen &&
+        fsrsBtnRef.current &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <>
+            <div
+              style={{ position: 'fixed', inset: 0, zIndex: 9998 }}
+              onClick={() => setFsrsDrawerOpen(false)}
+            />
+            <div
+              ref={fsrsPopoverRef}
+              className="studio-tracks-popover cl-fsrs-popover"
+              dir={ur ? 'rtl' : 'ltr'}
+              style={{
+                left: Math.min(
+                  Math.max(8, fsrsBtnRef.current.getBoundingClientRect().left),
+                  Math.max(8, window.innerWidth - 356),
+                ),
+                top: Math.min(
+                  fsrsBtnRef.current.getBoundingClientRect().bottom + 6,
+                  Math.max(8, window.innerHeight - 340),
+                ),
+                zIndex: 9999,
+              }}
+              onWheel={(e) => e.stopPropagation()}
+            >
+              <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--studio-text-muted)' }}>
+                {ur ? CHART_LAB_UI_URDU.fsrsDeck : 'FSRS Liquidity-Trap Deck'} ·{' '}
+                <bdi dir="ltr" className="studio-num">
+                  {dueFsrsCards.length} / {fsrsState.cards.length}
+                </bdi>
+              </div>
+              {dueFsrsCards.length === 0 ? (
+                <div style={{ fontSize: 12, padding: '8px 4px', color: 'var(--studio-text-muted)' }}>
+                  {ur ? CHART_LAB_UI_URDU.fsrsAllCaughtUp : 'All trap cards reviewed for now.'}
+                </div>
+              ) : (
+                dueFsrsCards.slice(0, 8).map((card) => (
+                  <button
+                    key={card.id}
+                    type="button"
+                    className={`studio-tracks-option${activeFsrsCardId === card.id ? ' is-active' : ''}`}
+                    onClick={() => handleSelectFsrsCard(card.id)}
+                  >
+                    <span className="studio-tracks-option-title" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2 }}>
+                      <span>{card.title}</span>
+                      <span style={{ fontSize: 10.5, color: 'var(--studio-text-muted)', fontWeight: 400 }}>
+                        {card.trapPrompt}
+                      </span>
+                    </span>
+                    <span className="cl-fsrs-ivl">R:{Math.round(card.retrievability * 100)}%</span>
+                  </button>
+                ))
+              )}
+            </div>
+          </>,
+          document.body,
+        )}
+
+      {stormActive && !stormFinished && (
+        <div className="cl-storm-bar" dir={ur ? 'rtl' : 'ltr'}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <span className="studio-num" dir="ltr" style={{ fontWeight: 700, fontSize: 13 }}>
+              {String(Math.floor(stormSecondsLeft / 60)).padStart(2, '0')}:
+              {String(stormSecondsLeft % 60).padStart(2, '0')}
+            </span>
+            <span className="studio-num">
+              {ur ? CHART_LAB_UI_URDU.stormStreak : 'Streak'}:{' '}
+              <bdi dir="ltr">{stormStreak}</bdi>
+              {stormBonusTag ? ` (${stormBonusTag})` : ''}
+            </span>
+            <span className="studio-num">
+              {ur ? CHART_LAB_UI_URDU.stormSolved : 'Solved'}:{' '}
+              <bdi dir="ltr">{stormSolved}</bdi>
+            </span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <button type="button" className="cl-pill" onClick={handleNoTradeDecision}>
+              <Hand size={11} />
+              {ur ? CHART_LAB_UI_URDU.noTradePassBtn : 'NO TRADE (Pass)'}
+            </button>
+            <button type="button" className="cl-pill" onClick={() => setStormActive(false)}>
+              <X size={11} />
+              {ur ? CHART_LAB_UI_URDU.stormExit : 'Exit'}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {stormActive && stormFinished && (
+        <div className="cl-storm-summary" dir={ur ? 'rtl' : 'ltr'}>
+          <div className="studio-num" style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', fontWeight: 600 }}>
+            <span>
+              {ur ? CHART_LAB_UI_URDU.stormSolved : 'Solved'}: <bdi dir="ltr">{stormSolved}</bdi>
+            </span>
+            <span>
+              {ur ? CHART_LAB_UI_URDU.stormAccuracy : 'Accuracy'}:{' '}
+              <bdi dir="ltr">
+                {stormAttempts > 0 ? Math.round((stormSolved / stormAttempts) * 100) : 0}%
+              </bdi>
+            </span>
+            <span>
+              {ur ? CHART_LAB_UI_URDU.stormAvgTti : 'Avg TTI'}:{' '}
+              <bdi dir="ltr">
+                {stormAttempts > 0 ? (stormTtiSumSec / stormAttempts).toFixed(1) : '0.0'}s
+              </bdi>
+            </span>
+            <span>
+              {ur ? CHART_LAB_UI_URDU.stormTrapRestraint : 'Trap Restraint'}:{' '}
+              <bdi dir="ltr">
+                {stormTrapAttempts > 0
+                  ? `${Math.round((stormTrapCorrect / stormTrapAttempts) * 100)}%`
+                  : '—'}
+              </bdi>
+            </span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <button
+              type="button"
+              className="cl-pill is-active"
+              onClick={() => {
+                setStormActive(false);
+                window.setTimeout(handleStartStorm, 0);
+              }}
+            >
+              <RotateCcw size={11} />
+              {ur ? CHART_LAB_UI_URDU.stormRestart : 'Restart'}
+            </button>
+            <button type="button" className="cl-pill" onClick={() => setStormActive(false)}>
+              {ur ? CHART_LAB_UI_URDU.stormExit : 'Exit'}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {fsrsAwaitingRating && activeFsrsCard && (
+        <div className="cl-fsrs-bar" dir={ur ? 'rtl' : 'ltr'}>
+          <span style={{ fontWeight: 600 }}>
+            {ur ? CHART_LAB_UI_URDU.fsrsRatePrompt : 'Rate recall:'} {activeFsrsCard.title}
+          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+            {(
+              [
+                [1, ur ? CHART_LAB_UI_URDU.fsrsAgain : 'Again'],
+                [2, ur ? CHART_LAB_UI_URDU.fsrsHard : 'Hard'],
+                [3, ur ? CHART_LAB_UI_URDU.fsrsGood : 'Good'],
+                [4, ur ? CHART_LAB_UI_URDU.fsrsEasy : 'Easy'],
+              ] as const
+            ).map(([rating, label]) => {
+              const preview = reviewFsrsCard(activeFsrsCard, rating);
+              const ivlDays = rating === 1 ? 0.007 : intervalForRetention(preview.stability);
+              return (
+                <button
+                  key={rating}
+                  type="button"
+                  className="cl-fsrs-btn"
+                  onClick={() => handleRateFsrsCard(rating)}
+                >
+                  <span>{label}</span>
+                  <span className="cl-fsrs-ivl">{formatFsrsInterval(ivlDays)}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {lastFeedback && !watchExampleMode && (() => {
         const st = feedbackStyle(lastFeedback.feedback.status);
+        const canRevealGhost =
+          (lastFeedback.feedback.status === 'CLOSE_EDGES' ||
+            lastFeedback.feedback.status === 'WRONG_DIRECTION' ||
+            lastFeedback.feedback.status === 'EXACT_MATCH') &&
+          Boolean(lastFeedback.feedback.snapTarget);
         return (
           <div
             role="status"
@@ -1250,6 +1705,22 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
           >
             <span style={{ whiteSpace: 'nowrap' }}>{st.tag}</span>
             <span style={{ fontWeight: 500 }}>{lastFeedback.feedback.reason}</span>
+            {lastFeedback.feedback.zoneOverlapPct !== undefined && (
+              <span className="cl-grade-metrics">
+                {ur ? (
+                  <>
+                    {CHART_LAB_UI_URDU.zoneOverlap}:{' '}
+                    <bdi dir="ltr">{lastFeedback.feedback.zoneOverlapPct}%</bdi> ·{' '}
+                    {CHART_LAB_UI_URDU.timingDelta}:{' '}
+                    <bdi dir="ltr">
+                      {lastFeedback.feedback.timingDeltaBars ?? 0} {CHART_LAB_UI_URDU.barsUnit}
+                    </bdi>
+                  </>
+                ) : (
+                  `Zone Overlap: ${lastFeedback.feedback.zoneOverlapPct}% · Timing Δ: ${lastFeedback.feedback.timingDeltaBars ?? 0} bar`
+                )}
+              </span>
+            )}
             {lastFeedback.feedback.status === 'CLOSE_EDGES' && lastFeedback.feedback.snapTarget && (
               <button
                 type="button"
@@ -1267,6 +1738,31 @@ export const ChartLabWorkspace: React.FC<ChartLabWorkspaceProps> = ({
                 }}
               >
                 {ur ? CHART_LAB_UI_URDU.snapExact : 'Snap Exact'}
+              </button>
+            )}
+            {canRevealGhost && (
+              <button
+                type="button"
+                onClick={handleToggleCanonicalGhost}
+                style={{
+                  border: '1px solid currentColor',
+                  background: canonicalGhostOverlay ? 'currentColor' : 'var(--studio-surface)',
+                  color: canonicalGhostOverlay ? 'var(--studio-surface)' : 'currentColor',
+                  borderRadius: 5,
+                  padding: '2px 7px',
+                  fontSize: 11,
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {canonicalGhostOverlay
+                  ? ur
+                    ? CHART_LAB_UI_URDU.hideGhost
+                    : 'Hide Ghost'
+                  : ur
+                    ? CHART_LAB_UI_URDU.revealGhost
+                    : 'Reveal Canonical Ghost'}
               </button>
             )}
             <button

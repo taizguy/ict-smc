@@ -4,6 +4,7 @@ import {
   computeEquitySeries,
   formatSignedR,
   formatSignedUsd,
+  sortTradesChronological,
   type EquityPoint,
 } from '../../utils/journal/analyticsMath';
 import type { JournalTrade } from '../../utils/journal/types';
@@ -23,9 +24,41 @@ export const JournalEquityCanvas: React.FC<JournalEquityCanvasProps> = ({
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
+  const [showTiltmeter, setShowTiltmeter] = useState<boolean>(false);
   const [themeTick, setThemeTick] = useState(0);
 
+  const orderedTrades = useMemo(() => sortTradesChronological(trades), [trades]);
   const series = useMemo(() => computeEquitySeries(trades), [trades]);
+  const tiltSeries = useMemo(() => {
+    const rawScores = orderedTrades.map((tr) => {
+      let score = 100;
+      if (
+        tr.mistakeTag === 'Rule Break: Unchecked' ||
+        tr.mistakeTag === 'Moved SL' ||
+        tr.mistakeTag === 'Revenge' ||
+        tr.mistakeTag === 'FOMO'
+      ) {
+        score -= 30;
+      } else if (
+        tr.mistakeTag === 'Early Entry' ||
+        tr.mistakeTag === 'Chased' ||
+        tr.mistakeTag === 'Overtraded'
+      ) {
+        score -= 20;
+      }
+      if (tr.setupQuality === 'C') score -= 15;
+      else if (tr.setupQuality === 'B') score -= 5;
+      if (tr.checklistScore > 0) {
+        score = Math.round(score * 0.65 + (tr.checklistScore / 7) * 100 * 0.35);
+      }
+      return Math.max(0, Math.min(100, score));
+    });
+    return rawScores.map((_, idx) => {
+      const start = Math.max(0, idx - 2);
+      const slice = rawScores.slice(start, idx + 1);
+      return Math.round(slice.reduce((a, b) => a + b, 0) / slice.length);
+    });
+  }, [orderedTrades]);
 
   useEffect(() => {
     if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') return;
@@ -67,7 +100,7 @@ export const JournalEquityCanvas: React.FC<JournalEquityCanvasProps> = ({
       const fontSans = cs.getPropertyValue('--font-sans').trim() || 'sans-serif';
 
       const padL = 56;
-      const padR = 16;
+      const padR = showTiltmeter ? 44 : 16;
       const padT = 18;
       const padB = 28;
       const plotW = Math.max(40, width - padL - padR);
@@ -182,6 +215,34 @@ export const JournalEquityCanvas: React.FC<JournalEquityCanvasProps> = ({
         ctx.fill();
       }
 
+      // Edgewonk Tiltmeter secondary dashed curve (0-100% discipline)
+      if (showTiltmeter && tiltSeries.length > 0) {
+        const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark';
+        const tiltColor = isDarkTheme ? '#FFFFFF' : '#0071E3';
+        const yTilt = (pct: number) => padT + ((100 - pct) / 100) * plotH;
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = tiltColor;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        for (let i = 0; i < tiltSeries.length; i++) {
+          const x = xFor(i + 1);
+          const y = yTilt(tiltSeries[i]);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = ink2;
+        ctx.font = `500 10px ${fontSans}`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        for (const pct of [0, 50, 100]) {
+          ctx.fillText(`\u2066${pct}%\u2069`, width - padR + 6, yTilt(pct));
+        }
+      }
+
       // Hover crosshair
       if (hoverIdx !== null && series[hoverIdx]) {
         const i = hoverIdx + 1;
@@ -211,14 +272,14 @@ export const JournalEquityCanvas: React.FC<JournalEquityCanvasProps> = ({
     const ro = new ResizeObserver(draw);
     ro.observe(host);
     return () => ro.disconnect();
-  }, [series, unit, privacyMode, hoverIdx, themeTick]);
+  }, [series, tiltSeries, showTiltmeter, unit, privacyMode, hoverIdx, themeTick]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (series.length === 0 || !hostRef.current) return;
     const rect = hostRef.current.getBoundingClientRect();
     const relX = e.clientX - rect.left;
     const padL = 56;
-    const padR = 16;
+    const padR = showTiltmeter ? 44 : 16;
     const plotW = Math.max(40, rect.width - padL - padR);
     const ratio = Math.max(0, Math.min(1, (relX - padL) / plotW));
     const idx = Math.max(0, Math.min(series.length - 1, Math.round(ratio * series.length) - 1));
@@ -233,18 +294,28 @@ export const JournalEquityCanvas: React.FC<JournalEquityCanvasProps> = ({
     <figure className="jrn-card" style={{ margin: 0 }}>
       <div className="jrn-canvas-header">
         <h2 className="jrn-canvas-title">{t('Cumulative Equity & Underwater Drawdown')}</h2>
-        <span className="jrn-prop-sub jrn-tabular">
-          <bdi dir="ltr">{series.length}</bdi> {t(series.length === 1 ? 'execution' : 'executions')} ·{' '}
-          {unit === 'usd' ? (
-            <span className={privacyMode ? 'jrn-blur-usd' : undefined}>
-              {t('Net')} <bdi dir="ltr">{lastPoint ? formatSignedUsd(lastPoint.cumUsd) : '$0.00'}</bdi>
-            </span>
-          ) : (
-            <>
-              {t('Net')} <bdi dir="ltr">{lastPoint ? formatSignedR(lastPoint.cumR) : '+0.00R'}</bdi>
-            </>
-          )}
-        </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className="jrn-pill"
+            aria-pressed={showTiltmeter}
+            onClick={() => setShowTiltmeter((v) => !v)}
+          >
+            {t('Tiltmeter')}
+          </button>
+          <span className="jrn-prop-sub jrn-tabular">
+            <bdi dir="ltr">{series.length}</bdi> {t(series.length === 1 ? 'execution' : 'executions')} ·{' '}
+            {unit === 'usd' ? (
+              <span className={privacyMode ? 'jrn-blur-usd' : undefined}>
+                {t('Net')} <bdi dir="ltr">{lastPoint ? formatSignedUsd(lastPoint.cumUsd) : '$0.00'}</bdi>
+              </span>
+            ) : (
+              <>
+                {t('Net')} <bdi dir="ltr">{lastPoint ? formatSignedR(lastPoint.cumR) : '+0.00R'}</bdi>
+              </>
+            )}
+          </span>
+        </div>
       </div>
 
       <div ref={hostRef} className="jrn-canvas-wrap">
@@ -280,6 +351,11 @@ export const JournalEquityCanvas: React.FC<JournalEquityCanvasProps> = ({
                 <bdi dir="ltr">{formatSignedR(activePoint.ddR)}</bdi>
               )}
             </span>
+            {showTiltmeter && hoverIdx !== null && tiltSeries[hoverIdx] !== undefined && (
+              <span>
+                {t('Tiltmeter')}: <bdi dir="ltr">{tiltSeries[hoverIdx]}%</bdi>
+              </span>
+            )}
           </div>
         )}
       </div>

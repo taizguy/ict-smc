@@ -51,6 +51,11 @@ import {
   type ReplayStepMode,
 } from '../../utils/practiceV2/mtfReplay';
 import type { StoredCustomDataset } from '../../lib/studioChart/customOhlcvStore';
+import type { AnalyticsTrade } from '../../lib/studioChart/backtestAnalytics';
+import {
+  recordBlunderRetry,
+  type BlunderRetryRecord,
+} from '../../lib/practiceV2/blunderQueueStore';
 import {
   advanceToPhase2,
   claimSimulatedPayout,
@@ -388,6 +393,14 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   const [dataMenuOpen, setDataMenuOpen] = useState<boolean>(false);
   const [propAttempt, setPropAttempt] = useState<PropAttemptState | null>(null);
   const propSessionGenRef = useRef(0);
+  const [blunderRetry, setBlunderRetry] = useState<{
+    originalTradeId: string;
+    entryEpoch: number;
+    playbookId: string;
+    originalR: number;
+  } | null>(null);
+  const pendingRetryEpochRef = useRef<number | null>(null);
+  const [lastRetryComparison, setLastRetryComparison] = useState<BlunderRetryRecord | null>(null);
   const goToBtnRef = useRef<HTMLButtonElement>(null);
   const dataMenuBtnRef = useRef<HTMLButtonElement>(null);
   const importFileRef = useRef<HTMLInputElement>(null);
@@ -460,6 +473,16 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   }, [initialPresetSlug]);
 
   useEffect(() => {
+    if (pendingRetryEpochRef.current === null || !baseBars.length) return;
+    const targetIdx = findCursorIndexAtOrBefore(baseBars, pendingRetryEpochRef.current);
+    const rewindIdx = Math.max(10, targetIdx - 10);
+    const rewindTs = baseBars[rewindIdx].time;
+    setCursorTs(rewindTs);
+    setFocusEpoch({ epoch: rewindTs, nonce: Date.now() });
+    pendingRetryEpochRef.current = null;
+  }, [baseBars, blunderRetry]);
+
+  useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
     const pbParam = params.get('playbook');
@@ -471,6 +494,22 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       setChecklistState([false, false, false]);
       startMinEtRef.current = guide.startMinEt;
       setTf(guide.defaultTf);
+    }
+    const retryEpochRaw = Number(params.get('retryEpoch'));
+    if (Number.isFinite(retryEpochRaw) && retryEpochRaw > 0) {
+      const tradeId = params.get('tradeId') || 'journal_trade';
+      const origR = Number(params.get('origR'));
+      const retryPb = pbParam && BACKTEST_PLAYBOOKS.some((p) => p.id === pbParam) ? pbParam : initialPlaybookId;
+      pendingRetryEpochRef.current = retryEpochRaw;
+      setBlunderRetry({
+        originalTradeId: tradeId,
+        entryEpoch: retryEpochRaw,
+        playbookId: retryPb,
+        originalR: Number.isFinite(origR) ? origR : -1,
+      });
+      setSessionDate(getNyDateIso(retryEpochRaw));
+      setBlindMode(true);
+      setIsPlaying(false);
     }
     if (params.get('from') === 'desk') {
       try {
@@ -494,6 +533,16 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       }
     }
   }, []);
+
+  useEffect(() => {
+    if (pendingRetryEpochRef.current === null || !baseBars.length) return;
+    const targetIdx = findCursorIndexAtOrBefore(baseBars, pendingRetryEpochRef.current);
+    const rewindIdx = Math.max(10, targetIdx - 10);
+    const rewindTs = baseBars[rewindIdx].time;
+    setCursorTs(rewindTs);
+    setFocusEpoch({ epoch: rewindTs, nonce: Date.now() });
+    pendingRetryEpochRef.current = null;
+  }, [baseBars, blunderRetry]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -758,6 +807,19 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       const grossR = riskUsd > 0 ? Math.round((grossPnl / riskUsd) * 100) / 100 : rMultiple;
       const maeR = Math.round((trade.maePts / riskDist) * 100) / 100;
       const mfeR = Math.round((trade.mfePts / riskDist) * 100) / 100;
+      if (blunderRetry) {
+        const nextStore = recordBlunderRetry({
+          originalTradeId: blunderRetry.originalTradeId,
+          entryEpoch: blunderRetry.entryEpoch,
+          playbookId: blunderRetry.playbookId,
+          originalR: blunderRetry.originalR,
+          alternateR: netR,
+        });
+        setLastRetryComparison(nextStore.records[0] ?? null);
+        setBlunderRetry(null);
+        setOpenTrade(null);
+        return;
+      }
       setClosedTrades((prev) => [
         {
           id: `${trade.id}_${reason}_${Date.now()}`,
@@ -810,7 +872,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         });
       }
     },
-    [oneTradePerSession, commissionRt, sessionStore.rulesFrozenAt, activePointValue, activeRtCommission, labMode, propAttempt, currentBaseBar, mtfResult.effectiveTf],
+    [oneTradePerSession, commissionRt, sessionStore.rulesFrozenAt, activePointValue, activeRtCommission, labMode, propAttempt, currentBaseBar, mtfResult.effectiveTf, blunderRetry],
   );
 
   const advanceExecutionBars = useCallback(
@@ -1356,6 +1418,18 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
   };
 
   const handleLogSkippedSetup = (isNoTradeDay: boolean) => {
+    if (blunderRetry) {
+      const nextStore = recordBlunderRetry({
+        originalTradeId: blunderRetry.originalTradeId,
+        entryEpoch: blunderRetry.entryEpoch,
+        playbookId: blunderRetry.playbookId,
+        originalR: blunderRetry.originalR,
+        alternateR: 0,
+      });
+      setLastRetryComparison(nextStore.records[0] ?? null);
+      setBlunderRetry(null);
+      return;
+    }
     const entry = {
       id: `skip_${Date.now()}`,
       sessionDate: sessionDate || 'unknown',
@@ -1369,6 +1443,25 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       skippedSetups: [entry, ...prev.skippedSetups].slice(0, 200),
     }));
   };
+
+  const handleStartBlunderRetry = useCallback((trade: AnalyticsTrade) => {
+    setBlunderRetry({
+      originalTradeId: trade.id,
+      entryEpoch: trade.entryEpoch,
+      playbookId: trade.playbookId,
+      originalR: trade.netR ?? trade.rMultiple,
+    });
+    setLastRetryComparison(null);
+    pendingRetryEpochRef.current = trade.entryEpoch;
+    setSessionDate(getNyDateIso(trade.entryEpoch));
+    setBlindMode(true);
+    setIsPlaying(false);
+    setOpenTrade(null);
+    setPendingOrder(null);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
 
   const handleImportJsonFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -2720,6 +2813,54 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
         </Suspense>
       )}
 
+      {blunderRetry && (
+        <div className="bt-scenario-banner" role="status">
+          <span>
+            <strong>{t('Blunder Retry')}</strong> · {t('Original')}:{' '}
+            <bdi dir="ltr">
+              {blunderRetry.originalR >= 0 ? '+' : ''}
+              {blunderRetry.originalR.toFixed(2)}R
+            </bdi>{' '}
+            — {t('Rewound 10 bars prior. Place a fresh trade or click Log Skipped Setup.')}
+          </span>
+          <button
+            type="button"
+            className="studio-btn"
+            onClick={() => setBlunderRetry(null)}
+          >
+            {t('Exit Retry')}
+          </button>
+        </div>
+      )}
+
+      {lastRetryComparison && !blunderRetry && (
+        <div className="bt-scenario-banner" role="status">
+          <span className="studio-num">
+            <strong>{t('Retry Result')}:</strong>{' '}
+            {t('Original')}{' '}
+            <bdi dir="ltr">
+              {lastRetryComparison.originalR >= 0 ? '+' : ''}
+              {lastRetryComparison.originalR.toFixed(2)}R
+            </bdi>{' '}
+            → {t('Alternate')}{' '}
+            <bdi dir="ltr">
+              {lastRetryComparison.alternateR >= 0 ? '+' : ''}
+              {lastRetryComparison.alternateR.toFixed(2)}R (
+              {lastRetryComparison.deltaR >= 0 ? '+' : ''}
+              {lastRetryComparison.deltaR.toFixed(2)}R Δ)
+            </bdi>
+          </span>
+          <button
+            type="button"
+            className="studio-btn"
+            onClick={() => setLastRetryComparison(null)}
+            aria-label={t('Dismiss')}
+          >
+            <X size={12} />
+          </button>
+        </div>
+      )}
+
       {labMode === 'guided' && (
         <div className="bt-scenario-banner" role="status">
           <span>
@@ -2819,6 +2960,8 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
           closedTrades={closedTrades}
           rulesFrozenAt={sessionStore.rulesFrozenAt ?? null}
           onToggleFreezeRules={handleToggleFreezeRules}
+          onJumpToEpoch={(epoch) => setFocusEpoch({ epoch, nonce: Date.now() })}
+          onRetryBlunder={handleStartBlunderRetry}
           startBalance={EVAL_START_BALANCE}
           defaultRiskPct={Math.round((riskBudget / EVAL_START_BALANCE) * 1000) / 10}
           defaultMllPct={Math.round((EVAL_TRAIL_OFFSET / EVAL_START_BALANCE) * 1000) / 10}

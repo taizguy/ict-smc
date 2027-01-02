@@ -741,6 +741,16 @@ export const TradingJournal: React.FC<TradingJournalProps> = ({
                       <td><bdi dir="ltr">{trade.checklistScore}/7</bdi></td>
                       <td>
                         <div className="flex items-center gap-1.5">
+                          {trade.source === 'backtest_sync' &&
+                            trade.entryEpoch &&
+                            (trade.rRealized < 0 || (trade.mistakeTag && trade.mistakeTag !== 'None')) && (
+                              <a
+                                href={`${currentDocumentHref('/tools/backtest/')}?retryEpoch=${trade.entryEpoch}&tradeId=${encodeURIComponent(trade.id)}&origR=${trade.rRealized}`}
+                                className="jrn-pill"
+                              >
+                                {t('Retry Blunder →')}
+                              </a>
+                            )}
                           <button type="button" className="jrn-pill" onClick={() => openEditDrawer(trade)}>
                             <Pencil size={12} aria-hidden="true" />
                             {t('Edit')}

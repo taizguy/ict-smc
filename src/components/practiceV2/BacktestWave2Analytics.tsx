@@ -6,10 +6,12 @@ import {
   Flame,
   Lock,
   RefreshCw,
+  RotateCcw,
   ShieldCheck,
   Unlock,
 } from 'lucide-react';
 import { useTranslation } from '../../i18n/TranslationProvider';
+import { analyzeGtoLeaks } from '../../lib/practiceV2/gtoLeakEngine';
 import {
   computeMaeMfeOptimizer,
   computeMistakeCostBreakdown,
@@ -20,6 +22,7 @@ import {
   HEATMAP_SESSIONS,
   runMonteCarloSimulation,
   type AnalyticsTrade,
+  type MaeMfeScatterPoint,
 } from '../../lib/studioChart/backtestAnalytics';
 import '../../styles/backtest-wave2.css';
 
@@ -27,17 +30,20 @@ export interface BacktestWave2AnalyticsProps {
   closedTrades: readonly AnalyticsTrade[];
   rulesFrozenAt: number | null;
   onToggleFreezeRules: () => void;
+  onJumpToEpoch?: (epoch: number) => void;
+  onRetryBlunder?: (trade: AnalyticsTrade) => void;
   startBalance?: number;
   defaultRiskPct?: number;
   defaultMllPct?: number;
 }
 
-type Wave2Tab = 'monte-carlo' | 'mae-mfe' | 'heatmap' | 'oos-split';
+type Wave2Tab = 'monte-carlo' | 'mae-mfe' | 'heatmap' | 'gto-leaks' | 'oos-split';
 
 const TABS: readonly { id: Wave2Tab; label: string; icon: React.ComponentType<{ size?: number }> }[] = [
   { id: 'monte-carlo', label: 'Monte Carlo (1,000 Runs)', icon: Activity },
   { id: 'mae-mfe', label: 'MAE / MFE Exit Optimizer', icon: BarChart3 },
   { id: 'heatmap', label: 'Session & Killzone Heatmap', icon: Flame },
+  { id: 'gto-leaks', label: 'GTO 5-Node Leaks', icon: AlertTriangle },
   { id: 'oos-split', label: 'In-Sample vs. OOS', icon: ShieldCheck },
 ];
 
@@ -104,6 +110,8 @@ export const BacktestWave2Analytics: React.FC<BacktestWave2AnalyticsProps> = ({
   closedTrades,
   rulesFrozenAt,
   onToggleFreezeRules,
+  onJumpToEpoch,
+  onRetryBlunder,
   startBalance = 50000,
   defaultRiskPct = 0.5,
   defaultMllPct = 4.0,
@@ -120,10 +128,26 @@ export const BacktestWave2Analytics: React.FC<BacktestWave2AnalyticsProps> = ({
 
   const mcCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const maeCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const maeLayoutRef = useRef<Array<{ x: number; y: number; point: MaeMfeScatterPoint }>>([]);
+  const [hoveredMaePt, setHoveredMaePt] = useState<{
+    x: number;
+    y: number;
+    point: MaeMfeScatterPoint;
+  } | null>(null);
 
   const lowSample = closedTrades.length < 10;
   const sampleTrades = useMemo(() => generateSampleAnalyticsTrades(), []);
   const activeTrades = lowSample && useSamplePreview ? sampleTrades : closedTrades;
+
+  const gtoReport = useMemo(() => analyzeGtoLeaks(activeTrades), [activeTrades]);
+  const topBlunderTrade = useMemo(() => {
+    if (!activeTrades.length) return null;
+    const worstAudit = [...gtoReport.audits].sort((a, b) => a.processScore - b.processScore)[0];
+    if (worstAudit && worstAudit.processScore < 100) {
+      return activeTrades.find((tr) => tr.id === worstAudit.tradeId) ?? null;
+    }
+    return [...activeTrades].sort((a, b) => (a.netR ?? a.rMultiple) - (b.netR ?? b.rMultiple))[0] ?? null;
+  }, [activeTrades, gtoReport.audits]);
 
   useEffect(() => {
     if (!lowSample && useSamplePreview) {
@@ -296,15 +320,49 @@ export const BacktestWave2Analytics: React.FC<BacktestWave2AnalyticsProps> = ({
       ctx.fillText(`-${val.toFixed(1)}R`, xOf(val), h - pad.bottom + 8);
     }
 
+    const plotted: Array<{ x: number; y: number; point: MaeMfeScatterPoint }> = [];
     for (const pt of maeResult.points) {
+      const px = xOf(pt.maeR);
+      const py = yOf(pt.mfeR);
+      plotted.push({ x: px, y: py, point: pt });
       ctx.beginPath();
-      ctx.arc(xOf(pt.maeR), yOf(pt.mfeR), 4.5, 0, Math.PI * 2);
+      ctx.arc(px, py, hoveredMaePt?.point.id === pt.id ? 6 : 4.5, 0, Math.PI * 2);
       ctx.fillStyle = pt.isWin ? c.win : c.loss;
-      ctx.globalAlpha = 0.85;
+      ctx.globalAlpha = 0.88;
       ctx.fill();
       ctx.globalAlpha = 1;
+      if (hoveredMaePt?.point.id === pt.id) {
+        ctx.beginPath();
+        ctx.arc(px, py, 8.5, 0, Math.PI * 2);
+        ctx.strokeStyle = c.p50;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+      }
     }
-  }, [activeTab, maeResult.points]);
+    maeLayoutRef.current = plotted;
+  }, [activeTab, maeResult.points, hoveredMaePt?.point.id]);
+
+  const handleMaePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const canvas = maeCanvasRef.current;
+    if (!canvas || !maeLayoutRef.current.length) return;
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    let best: { x: number; y: number; point: MaeMfeScatterPoint; dist: number } | null = null;
+    for (const item of maeLayoutRef.current) {
+      const d = Math.hypot(mx - item.x, my - item.y);
+      if (d <= 14 && (!best || d < best.dist)) {
+        best = { ...item, dist: d };
+      }
+    }
+    setHoveredMaePt(best ? { x: best.x, y: best.y, point: best.point } : null);
+  };
+
+  const handleMaeClick = () => {
+    if (hoveredMaePt?.point.entryEpoch && onJumpToEpoch) {
+      onJumpToEpoch(hoveredMaePt.point.entryEpoch);
+    }
+  };
 
   const handleTabKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     const idx = TABS.findIndex((tb) => tb.id === activeTab);
@@ -591,12 +649,40 @@ export const BacktestWave2Analytics: React.FC<BacktestWave2AnalyticsProps> = ({
                   )}
                 </div>
 
-                <div className="bt-w2-canvas-wrap">
+                <div className="bt-w2-canvas-wrap" style={{ position: 'relative' }}>
                   <canvas
                     ref={maeCanvasRef}
                     className="bt-w2-canvas"
+                    style={{ cursor: hoveredMaePt?.point.entryEpoch && onJumpToEpoch ? 'pointer' : 'default' }}
+                    onPointerMove={handleMaePointerMove}
+                    onPointerLeave={() => setHoveredMaePt(null)}
+                    onClick={handleMaeClick}
                     aria-label={t('MAE versus MFE scatter plot')}
                   />
+                  {hoveredMaePt && (
+                    <div
+                      className="bt-w2-scatter-tooltip"
+                      style={{
+                        left: Math.min(Math.max(8, hoveredMaePt.x + 12), 260),
+                        top: Math.max(8, hoveredMaePt.y - 12),
+                      }}
+                    >
+                      <span>
+                        MAE: <bdi dir="ltr">-{hoveredMaePt.point.maeR.toFixed(2)}R</bdi> · MFE:{' '}
+                        <bdi dir="ltr">+{hoveredMaePt.point.mfeR.toFixed(2)}R</bdi>
+                      </span>
+                      <span>
+                        Net:{' '}
+                        <bdi dir="ltr">
+                          {hoveredMaePt.point.netR >= 0 ? '+' : ''}
+                          {hoveredMaePt.point.netR.toFixed(2)}R
+                        </bdi>
+                      </span>
+                      {hoveredMaePt.point.entryEpoch && onJumpToEpoch && (
+                        <span style={{ opacity: 0.75 }}>{t('Click to inspect')}</span>
+                      )}
+                    </div>
+                  )}
                   <div className="bt-w2-legend">
                     <span className="bt-w2-legend-item">
                       <span className="bt-w2-swatch" style={{ background: '#34c759' }} />
@@ -608,6 +694,15 @@ export const BacktestWave2Analytics: React.FC<BacktestWave2AnalyticsProps> = ({
                     </span>
                   </div>
                 </div>
+
+                {closedTrades.length < 30 && (
+                  <div className="bt-w2-sample-guard" role="status">
+                    <span>
+                      <bdi dir="ltr">n = {closedTrades.length} / 30 min</bdi> —{' '}
+                      {t('Collect 30+ trades before optimizing stop/target rules.')}
+                    </span>
+                  </div>
+                )}
 
                 <div className="bt-w2-table-wrap" tabIndex={0} role="region" aria-label={t('Counterfactual Stop and Target Grid')}>
                   <table className="bt-w2-table">
@@ -858,7 +953,99 @@ export const BacktestWave2Analytics: React.FC<BacktestWave2AnalyticsProps> = ({
           </div>
         )}
 
-        {/* TAB 4: In-Sample vs. Out-of-Sample Rule-Freeze Split */}
+        {/* TAB 4: GTO 5-Node Process Leak Breakdown */}
+        {activeTab === 'gto-leaks' && (
+          <div>
+            {!activeTrades.length ? (
+              <div className="bt-w2-banner" role="status">
+                <span>{t('Log closed trades or preview sample data to inspect 5-node process leaks.')}</span>
+                <button
+                  type="button"
+                  className="bt-w2-btn-primary"
+                  onClick={() => setUseSamplePreview(true)}
+                >
+                  {t('Preview with Sample Data')}
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="bt-w2-kpi-grid">
+                  <div className="bt-w2-kpi">
+                    <span className="bt-w2-kpi-label">{t('5-Node Process Score')}</span>
+                    <span className="bt-w2-kpi-val">
+                      <bdi dir="ltr">{gtoReport.avgProcessScore}/100</bdi>
+                    </span>
+                  </div>
+                  <div className="bt-w2-kpi">
+                    <span className="bt-w2-kpi-label">{t('Ranked Leaks Detected')}</span>
+                    <span className="bt-w2-kpi-val">
+                      <bdi dir="ltr">{gtoReport.rankedLeaks.length}</bdi>
+                    </span>
+                  </div>
+                  {topBlunderTrade && onRetryBlunder && (
+                    <div className="bt-w2-kpi" style={{ justifyContent: 'center' }}>
+                      <button
+                        type="button"
+                        className="bt-w2-btn-primary"
+                        onClick={() => onRetryBlunder(topBlunderTrade)}
+                      >
+                        <RotateCcw size={13} aria-hidden="true" />
+                        <span>{t('Retry Top Blunder')}</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {gtoReport.rankedLeaks.length === 0 ? (
+                  <div className="bt-w2-banner bt-w2-banner--ok" role="status">
+                    <span>{t('Zero rule-break leaks detected across all 5 ICT decision nodes.')}</span>
+                  </div>
+                ) : (
+                  <div className="bt-w2-table-wrap" tabIndex={0} role="region" aria-label={t('5-Node Process Leak Breakdown')}>
+                    <table className="bt-w2-table">
+                      <thead>
+                        <tr>
+                          <th>{t('ICT Decision Node')}</th>
+                          <th>{t('Severity')}</th>
+                          <th>{t('Freq')}</th>
+                          <th>{t('Expected R-Loss × Freq')}</th>
+                          <th>{t('Cause')}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {gtoReport.rankedLeaks.map((leak) => (
+                          <tr key={leak.key}>
+                            <th>{t(leak.nodeLabel)}</th>
+                            <td>{t(leak.grade)}</td>
+                            <td>
+                              <bdi dir="ltr">
+                                {leak.occurrences}t ({leak.frequencyPct.toFixed(0)}%)
+                              </bdi>
+                            </td>
+                            <td>
+                              <bdi dir="ltr">-{leak.impactScore.toFixed(3)}R</bdi>
+                            </td>
+                            <td>
+                              <span
+                                className={`bt-w2-cause-tag ${
+                                  leak.causeTag === 'Canonical rule break' ? 'is-rule' : 'is-variance'
+                                }`}
+                              >
+                                {t(leak.causeTag)}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        )}
+
+        {/* TAB 5: In-Sample vs. Out-of-Sample Rule-Freeze Split */}
         {activeTab === 'oos-split' && (
           <div>
             {oosResult.decayStatus === 'warning' && (

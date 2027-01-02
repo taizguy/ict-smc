@@ -184,6 +184,7 @@ export function syncFromBacktestLab(existingEntries: JournalTrade[]): {
           : undefined,
       maeR: item.maeR,
       mfeR: item.mfeR,
+      entryEpoch: item.entryEpoch,
       setupQuality: item.quality,
       mistakeTag: item.mistake,
       checklistScore: 0,

@@ -94,7 +94,8 @@
 }
 .wb-suite:is([data-workbench-tool="masterclass"], [data-workbench-tool="concepts"], [data-workbench-tool="compare"]) :is(.masterclass-pages, .glossary-pages, .compare-pages) :is(a,button).border:hover { transform: translateY(-1px); }
 .wb-suite:is([data-workbench-tool="masterclass"], [data-workbench-tool="concepts"], [data-workbench-tool="compare"]) :is(.masterclass-pages, .glossary-pages, .compare-pages) :is(a,button).border:active { transform: translateY(2px); }
-.wb-suite:is([data-workbench-tool="masterclass"], [data-workbench-tool="concepts"], [data-workbench-tool="compare"]) :is(a,button,input,select,[tabindex]):focus-visible { outline: 3px solid var(--wb-focus); outline-offset: 4px; }
+.wb-suite:is([data-workbench-tool="masterclass"], [data-workbench-tool="concepts"], [data-workbench-tool="compare"]) :is(a,button,[tabindex]):focus-visible { outline: 2px solid var(--focus-ring-color, var(--wb-focus)); outline-offset: 2px; }
+.wb-suite:is([data-workbench-tool="masterclass"], [data-workbench-tool="concepts"], [data-workbench-tool="compare"]) :is(input:not([type="range"],[type="checkbox"],[type="radio"],[type="hidden"]),select):focus-visible { outline: none; outline-offset: 0; border-color: var(--focus-ring-color, var(--wb-focus)); box-shadow: var(--focus-ring-shadow); }
 .wb-suite:is([data-workbench-tool="masterclass"], [data-workbench-tool="concepts"], [data-workbench-tool="compare"]) :is(button:disabled,[aria-disabled="true"]) { cursor: not-allowed; opacity: .55; transform: none; }
 
 .wb-suite:is([data-workbench-tool="masterclass"], [data-workbench-tool="concepts"]) .modal-scrollable { padding: 0px 8px 8px 0px; scrollbar-color: var(--wb-edge) var(--wb-paper); scrollbar-width: thin; }

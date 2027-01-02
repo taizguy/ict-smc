@@ -47,7 +47,8 @@ main:has(.wb-suite[data-workbench-tool=chartlab]) {
 .wb-suite :is(button,.study-button):hover:not(:disabled):not(.market-price-handle) { transform: translateY(-1px); }
 .wb-suite :is(button,.study-button):active:not(:disabled):not(.market-price-handle) { transform: translateY(2px); box-shadow: none; }
 .wb-suite :is(button:disabled,[aria-disabled=true]) { opacity: .5; cursor: not-allowed; transform: none; }
-.wb-suite :is(a,button,input,select,textarea,summary):focus-visible { outline: 3px solid var(--wb-focus); outline-offset: 4px; }
+.wb-suite :is(a,button,summary):focus-visible { outline: 2px solid var(--focus-ring-color, var(--wb-focus)); outline-offset: 2px; }
+.wb-suite :is(input:not([type=range],[type=checkbox],[type=radio],[type=hidden]),select,textarea):focus-visible { outline: none; outline-offset: 0; border-color: var(--focus-ring-color, var(--wb-focus)); box-shadow: var(--focus-ring-shadow); }
 .wb-suite :is(button,a)[aria-pressed=true],.wb-suite .study-button[aria-current],.wb-suite :is(button,a)[aria-selected=true] { background: var(--wb-current); color: var(--wb-ink); border-color: var(--wb-current-edge); box-shadow: 0 3px 0 var(--wb-current-edge); }
 .wb-suite :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea) { background: var(--wb-card); color: var(--wb-ink); border: 1px solid var(--wb-rule); border-radius: var(--wb-control); padding: 12px; font-size: 1rem; caret-color: var(--wb-link); }
 .wb-suite :is(input[type=checkbox],input[type=radio],input[type=range]) { accent-color: var(--wb-link); }

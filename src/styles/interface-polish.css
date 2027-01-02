@@ -5,6 +5,9 @@
   --detail-shadow: 0 0 0 1px var(--detail-ring), 0 2px 3px -2px oklch(0 0 0 / .08), 0 10px 28px -18px oklch(0 0 0 / .12);
   --detail-shadow-hover: 0 0 0 1px color-mix(in srgb, var(--color-brand) 24%, transparent), 0 4px 8px -4px oklch(0 0 0 / .08), 0 14px 32px -20px oklch(0 0 0 / .16);
   --detail-popover: 0 0 0 1px var(--detail-ring), 0 8px 12px -8px oklch(0 0 0 / .12), 0 24px 64px -24px oklch(0 0 0 / .2);
+  --focus-ring-color: #0071E3;
+  --focus-ring-shadow: 0 0 0 2px color-mix(in srgb, #0071E3 28%, transparent);
+  --focus-ring-shadow-strong: 0 0 0 2px color-mix(in srgb, #0071E3 48%, transparent);
 }
 html[data-theme=dark] {
   --detail-ring: oklch(1 0 0 / .1);
@@ -12,6 +15,9 @@ html[data-theme=dark] {
   --detail-shadow: 0 0 0 1px var(--detail-ring);
   --detail-shadow-hover: 0 0 0 1px color-mix(in srgb, var(--color-brand) 45%, transparent);
   --detail-popover: 0 0 0 1px oklch(1 0 0 / .14), 0 20px 60px -20px oklch(0 0 0 / .6);
+  --focus-ring-color: #2997FF;
+  --focus-ring-shadow: 0 0 0 2px color-mix(in srgb, #2997FF 34%, transparent);
+  --focus-ring-shadow-strong: 0 0 0 2px color-mix(in srgb, #2997FF 54%, transparent);
 }
 
 /* Typography: comfortable reading, stable changing values, no new font downloads. */
@@ -77,10 +83,23 @@ html :is(.lab-primary,.btn-predikt-primary,.btn-predikt-blue):disabled:hover { b
 html :is(button,summary,select) { touch-action: manipulation; }
 html :is(.lab-actions button,.diagram-controls button,.diagram-steps button,.chapter-quiz-option):active { transform: none; }
 
-/* Strong enough to find on either theme; the ring never changes layout. */
-html :is(button,a,summary,input,select,textarea,[tabindex]):focus-visible {
-  outline: 2px solid var(--color-brand) !important;
-  outline-offset: 4px !important;
+/* Unified focus contract: keyboard-only outlines, flush rings for form controls. */
+html :focus:not(:focus-visible) {
+  outline: none;
+}
+html :is(button,a,summary,[tabindex],input[type=checkbox],input[type=radio],input[type=range]):focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+html :is(
+  select,
+  input:not([type=range],[type=checkbox],[type=radio],[type=hidden]),
+  textarea
+):focus-visible {
+  outline: none;
+  outline-offset: 0;
+  border-color: var(--focus-ring-color);
+  box-shadow: var(--focus-ring-shadow);
 }
 html .skip-link { background: var(--color-brand); color: var(--color-on-brand); z-index: 100; }
 html :is(input:not([type=range],[type=checkbox],[type=radio],[type=hidden]),select,textarea) {
@@ -207,6 +226,10 @@ html .article-sidebar { border-radius: 0; box-shadow: none; }
 @media (forced-colors:active) {
   html :is(.predikt-card,.tool-surface,.home-lab-card,.studio-path-card,.theme-panel,.search-dialog) { border: 1px solid CanvasText; }
   .language-toggle-thumb { border: 1px solid Highlight; }
+  html :is(button,a,summary,input,select,textarea,[tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 0;
+  }
 }
 @media print {
   html :is(.predikt-card,.tool-surface,.home-lab-card,.studio-path-card) { border-color: var(--color-line); box-shadow: none; }

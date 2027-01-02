@@ -2129,7 +2129,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
 
       <div style={{ fontWeight: 700, fontSize: 13, color: 'var(--studio-text)' }}>{t('Execution Ticket')}</div>
 
-      <label style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: 11 }}>
+      <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 11, lineHeight: 1.4 }}>
         <span>{t('Playbook Tag')}</span>
         <select
           aria-label={isOosActive ? oosLockTooltip : t('Playbook Tag')}
@@ -2195,19 +2195,19 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
       )}
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6 }}>
-        <label style={{ fontSize: 11 }}>{t('Risk ($)')}
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 11, lineHeight: 1.4 }}>{t('Risk ($)')}
           <input type="number" min={25} step={25} value={riskBudget} onChange={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) setRiskBudget(Math.max(0, v)); }} onBlur={() => setRiskBudget((v) => (Number.isFinite(v) ? Math.max(25, v) : 25))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4, background: '#ffffff' }} />
         </label>
-        <label style={{ fontSize: 11 }}>{t('Stop (pts)')}
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 11, lineHeight: 1.4 }}>{t('Stop (pts)')}
           <input type="number" min={2} step={1} value={stopPts} onChange={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) setStopPts(Math.max(0, v)); }} onBlur={() => setStopPts((v) => (Number.isFinite(v) ? Math.max(2, v) : 2))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4, background: '#ffffff' }} />
         </label>
-        <label style={{ fontSize: 11 }}>{t('Target (R)')}
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 11, lineHeight: 1.4 }}>{t('Target (R)')}
           <input type="number" min={1} max={5} step={0.5} value={rrRatio} onChange={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) setRrRatio(Math.min(5, Math.max(0, v))); }} onBlur={() => setRrRatio((v) => (Number.isFinite(v) ? Math.min(5, Math.max(1, v)) : 1))} style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4, background: '#ffffff' }} />
         </label>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-        <label style={{ fontSize: 11 }}>{t('Comm ($ RT)')}
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 11, lineHeight: 1.4 }}>{t('Comm ($ RT)')}
           <input
             type="number"
             min={0}
@@ -2224,7 +2224,7 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
             style={{ width: '100%', padding: 4, border: '1px solid #cbd5e1', borderRadius: 4, background: '#ffffff' }}
           />
         </label>
-        <label style={{ fontSize: 11 }}>{t('Slip (ticks)')}
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 11, lineHeight: 1.4 }}>{t('Slip (ticks)')}
           <input
             type="number"
             min={0}

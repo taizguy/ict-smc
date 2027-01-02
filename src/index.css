@@ -401,18 +401,13 @@
 /* ========================================================
    WCAG 2.2 AA Accessibility & Focus Visible Indicators
    ======================================================== */
-:focus-visible {
-  outline: 2px solid #2453ef !important;
-  outline-offset: 2px !important;
+:focus:not(:focus-visible) {
+  outline: none;
 }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid #2453ef !important;
-  outline-offset: 2px !important;
+:focus-visible {
+  outline: 2px solid var(--focus-ring-color, #0071E3);
+  outline-offset: 2px;
 }
 
 /* ========================================================
@@ -447,5 +442,4 @@ textarea:focus-visible {
 .predikt-workbench-body button, nav[aria-label="Switch tool"] a { min-height: 44px; }
 [aria-current="page"], [aria-current="step"], [aria-pressed="true"] { border-color: #2453ef; }
 html:lang(ur) .language-switcher a[lang="ur"], html:lang(ur) .language-toggle a[lang="ur"], html:lang(ur) [lang="ur"] { font-family: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Urdu Typesetting', 'Noto Nastaliq Urdu', 'Geeza Pro', 'DejaVu Sans', 'Segoe UI', Tahoma, Arial, sans-serif !important; letter-spacing: 0 !important; font-style: normal; }
-button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #2453ef; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }

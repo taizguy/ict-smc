@@ -112,6 +112,13 @@ html[data-theme='dark'] .pv2-terminal {
   background: var(--pv2-wash);
 }
 
+.pv2-topbar :is(button, select, input):focus-visible {
+  outline: none;
+  outline-offset: 0;
+  border-color: var(--focus-ring-color, #0071E3);
+  box-shadow: var(--focus-ring-shadow-strong, 0 0 0 2px color-mix(in srgb, #0071E3 48%, transparent));
+}
+
 .pv2-top-left {
   display: flex;
   flex-wrap: wrap;
@@ -675,13 +682,14 @@ html[data-theme='dark'] .pv2-feedback-drawer {
 .pv2-delivery-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .pv2-delivery-field label,
 .pv2-delivery-field > span {
   font-size: 0.75rem;
   font-weight: 600;
+  line-height: 1.4;
   color: var(--pv2-muted);
 }
 
@@ -1062,12 +1070,13 @@ html[data-theme='dark'] .pv2-feedback-drawer {
 .pv2-sim-price-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .pv2-sim-price-field label {
   font-size: 0.75rem;
   font-weight: 600;
+  line-height: 1.4;
   color: var(--pv2-muted);
 }
 
@@ -1165,8 +1174,9 @@ html[data-theme='dark'] .pv2-feedback-drawer {
 .pv2-sim-adjust label {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 6px;
   font-size: 0.75rem;
+  line-height: 1.4;
   color: var(--pv2-muted);
 }
 

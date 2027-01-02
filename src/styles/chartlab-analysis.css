@@ -55,7 +55,8 @@ html[data-theme=dark] .wb-suite[data-workbench-tool=chartlab] {
   display: none; content: "";
 }
 .wb-suite[data-workbench-tool=chartlab] :is(button,summary):hover { background: var(--lab-soft); color:var(--lab-ink); transform:none; }
-.wb-suite[data-workbench-tool=chartlab] :focus-visible { outline:2px solid var(--lab-accent); outline-offset:3px; }
+.wb-suite[data-workbench-tool=chartlab] :is(button,a,summary,[tabindex],input[type=checkbox],input[type=radio],input[type=range]):focus-visible { outline:2px solid var(--focus-ring-color, var(--lab-accent)); outline-offset:2px; }
+.wb-suite[data-workbench-tool=chartlab] :is(input:not([type=checkbox],[type=radio],[type=range],[type=hidden]),select,textarea):focus-visible { outline:none; outline-offset:0; border-color:var(--focus-ring-color, var(--lab-accent)); box-shadow:var(--focus-ring-shadow); }
 .wb-suite[data-workbench-tool=chartlab] a { color: var(--lab-accent); text-underline-offset: 4px; }
 .wb-suite[data-workbench-tool=chartlab] .chartlab-analysis { display:grid; gap:64px; min-width:0; }
 .wb-suite[data-workbench-tool=chartlab] .guided-desk {

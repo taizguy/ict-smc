@@ -348,7 +348,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
 
           {/* Core Execution Grid */}
           <div className="grid sm:grid-cols-2 gap-3">
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Symbol / Asset *')}</span>
               <input
                 name="asset"
@@ -358,7 +358,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
                 onChange={(e) => update('asset', e.target.value)}
               />
             </label>
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Account')}</span>
               <select
                 value={form.accountType}
@@ -369,7 +369,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
                 <option value="backtest">{t('Backtest')}</option>
               </select>
             </label>
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Date *')}</span>
               <input
                 name="date"
@@ -379,7 +379,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
                 onChange={(e) => update('date', e.target.value)}
               />
             </label>
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Execution Time *')}</span>
               <input
                 name="time"
@@ -389,7 +389,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
                 onChange={(e) => update('time', e.target.value)}
               />
             </label>
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Direction')}</span>
               <select
                 value={form.direction}
@@ -399,7 +399,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
                 <option value="SHORT">SHORT</option>
               </select>
             </label>
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Killzone')}</span>
               <select
                 value={form.killzone}
@@ -412,7 +412,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
                 ))}
               </select>
             </label>
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Timeframe *')}</span>
               <input
                 name="timeframe"
@@ -421,7 +421,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
                 onChange={(e) => update('timeframe', e.target.value)}
               />
             </label>
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Timezone *')}</span>
               <input
                 name="timezone"
@@ -434,7 +434,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
 
           {/* Live R-Multiple Auto-Calculator */}
           <div className="grid grid-cols-3 gap-2">
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Entry Price')}</span>
               <input
                 type="number"
@@ -444,7 +444,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
                 onChange={(e) => update('entryPrice', e.target.value)}
               />
             </label>
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Stop Price')}</span>
               <input
                 type="number"
@@ -454,7 +454,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
                 onChange={(e) => update('stopPrice', e.target.value)}
               />
             </label>
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Exit Price')}</span>
               <input
                 type="number"
@@ -467,7 +467,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
           </div>
 
           <div className="grid grid-cols-3 gap-2">
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Result')}</span>
               <select
                 value={form.result}
@@ -478,7 +478,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
                 <option value="BE">BE</option>
               </select>
             </label>
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Realized R *')}</span>
               <input
                 name="r"
@@ -489,7 +489,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
                 onChange={(e) => update('r', e.target.value)}
               />
             </label>
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Net USD ($)')}</span>
               <input
                 name="pnl"
@@ -526,7 +526,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
                 ))}
               </div>
             </div>
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Mistake Tag')}</span>
               <select
                 value={form.mistakeTag}
@@ -539,7 +539,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
                 ))}
               </select>
             </label>
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('MAE (R)')}</span>
               <input
                 type="number"
@@ -549,7 +549,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
                 onChange={(e) => update('maeR', e.target.value)}
               />
             </label>
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('MFE (R)')}</span>
               <input
                 type="number"
@@ -563,28 +563,28 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
 
           {/* ICT Context */}
           <div className="grid sm:grid-cols-2 gap-3">
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Higher Timeframe Bias')}</span>
               <input
                 value={form.bias}
                 onChange={(e) => update('bias', e.target.value)}
               />
             </label>
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Liquidity / DOL')}</span>
               <input
                 value={form.liquidity}
                 onChange={(e) => update('liquidity', e.target.value)}
               />
             </label>
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Entry Array / OTE')}</span>
               <input
                 value={form.entry}
                 onChange={(e) => update('entry', e.target.value)}
               />
             </label>
-            <label className="space-y-1 text-xs">
+            <label className="flex flex-col gap-1.5 text-xs">
               <span className="jrn-prop-label">{t('Stop / Invalidation')}</span>
               <input
                 value={form.stop}
@@ -616,7 +616,7 @@ export const TradeLoggerDrawer: React.FC<TradeLoggerDrawerProps> = ({
           </fieldset>
 
           {/* Notes */}
-          <label className="space-y-1 text-xs">
+          <label className="flex flex-col gap-1.5 text-xs">
             <span className="jrn-prop-label">{t('Execution Notes & Lessons')}</span>
             <textarea
               rows={3}

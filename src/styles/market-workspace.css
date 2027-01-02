@@ -59,9 +59,15 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
-.market-workspace :focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 3px;
+.market-workspace :is(button, a, summary, [tabindex], input[type="checkbox"], input[type="radio"], input[type="range"]):focus-visible {
+  outline: 2px solid var(--focus-ring-color, var(--color-brand));
+  outline-offset: 2px;
+}
+.market-workspace :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]), select, textarea):focus-visible {
+  outline: none;
+  outline-offset: 0;
+  border-color: var(--focus-ring-color, var(--color-brand));
+  box-shadow: var(--focus-ring-shadow);
 }
 .market-workspace [aria-pressed="true"] {
   background: var(--color-surface-muted);

@@ -1,4 +1,6 @@
 import { getNyDateIso, getNyMinutesOfDay } from './sessionWindows';
+import { toOhlcvBars, type LsmcColumnarBars } from '../../lib/market-data/lsmcDecoder';
+import type { PracticeDataRequest, PracticeDataResponse } from '../../lib/market-data/practiceData.worker';
 
 export type OhlcvTuple = [number, number, number, number, number, number];
 
@@ -57,6 +59,60 @@ let manifestCache: NdxManifest | null = null;
 let dbPromise: Promise<IDBDatabase | null> | null = null;
 let usingFallback = false;
 const fallbackDatasets: Partial<Record<NdxTimeframe, OhlcvBar[]>> = {};
+const columnarDatasets: Partial<Record<NdxTimeframe, LsmcColumnarBars>> = {};
+
+let practiceWorker: Worker | null = null;
+let nextWorkerReqId = 1;
+const pendingWorkerReqs = new Map<
+  number,
+  { resolve: (res: PracticeDataResponse) => void; reject: (err: Error) => void }
+>();
+
+function getPracticeWorker(): Worker | null {
+  if (
+    typeof window === 'undefined' ||
+    typeof Worker === 'undefined' ||
+    typeof DecompressionStream === 'undefined'
+  ) {
+    return null;
+  }
+  if (!practiceWorker) {
+    practiceWorker = new Worker(
+      new URL('../../lib/market-data/practiceData.worker.ts', import.meta.url),
+      { type: 'module' },
+    );
+    practiceWorker.onmessage = (ev: MessageEvent<PracticeDataResponse>) => {
+      const msg = ev.data;
+      const pending = pendingWorkerReqs.get(msg.id);
+      if (!pending) return;
+      pendingWorkerReqs.delete(msg.id);
+      if (msg.ok) pending.resolve(msg);
+      else pending.reject(new Error('error' in msg ? msg.error : 'Worker request failed'));
+    };
+    practiceWorker.onerror = (ev) => {
+      const err = new Error(ev.message || 'Practice data worker error');
+      for (const p of pendingWorkerReqs.values()) p.reject(err);
+      pendingWorkerReqs.clear();
+      practiceWorker = null;
+    };
+  }
+  return practiceWorker;
+}
+
+function callPracticeWorker(req: { type: 'loadTimeframe'; tf: NdxTimeframe }): Promise<PracticeDataResponse> {
+  const w = getPracticeWorker();
+  if (!w) return Promise.reject(new Error('Practice worker unavailable'));
+  const id = nextWorkerReqId++;
+  return new Promise<PracticeDataResponse>((resolve, reject) => {
+    pendingWorkerReqs.set(id, { resolve, reject });
+    const payload: PracticeDataRequest = { id, ...req };
+    w.postMessage(payload);
+  });
+}
+
+export function getCachedNdxColumnar(tf: NdxTimeframe): LsmcColumnarBars | null {
+  return columnarDatasets[tf] ?? null;
+}
 
 function openChunkDb(): Promise<IDBDatabase | null> {
   if (typeof indexedDB === 'undefined') return Promise.resolve(null);
@@ -356,36 +412,65 @@ function buildFallbackBookmarks(bars: readonly OhlcvBar[], limit = 12): SessionB
   return list.slice(0, limit);
 }
 
-async function buildFallbackManifest(): Promise<NdxManifest> {
-  const fetchDataset = async (url: string): Promise<OhlcvBar[]> => {
-    try {
-      const r = await fetch(url);
-      if (!r.ok) return [];
-      const json = (await r.json()) as PracticeDatasetJson;
-      return normalizeDatasetBars(json.bars || []);
-    } catch {
-      return [];
+async function loadLsmcV2Datasets(): Promise<boolean> {
+  if (!getPracticeWorker()) return false;
+  try {
+    const tfs: NdxTimeframe[] = ['1m', '5m', '15m', '1h', '4h', '1d'];
+    const responses = await Promise.all(
+      tfs.map((tf) => callPracticeWorker({ type: 'loadTimeframe', tf })),
+    );
+    for (let i = 0; i < tfs.length; i++) {
+      const res = responses[i];
+      if (!res.ok || res.type !== 'loadTimeframe' || res.data.barCount === 0) {
+        return false;
+      }
+      columnarDatasets[tfs[i]] = res.data;
+      fallbackDatasets[tfs[i]] = toOhlcvBars(res.data);
     }
-  };
+    return true;
+  } catch {
+    return false;
+  }
+}
 
-  const [bars1m, bars5m, bars15m, bars1d4y] = await Promise.all([
-    fetchDataset('/data/practice-v2/datasets/nq-1m-7d.json'),
-    fetchDataset('/data/practice-v2/datasets/nq-5m-60d.json'),
-    fetchDataset('/data/practice-v2/datasets/nq-15m-60d.json'),
-    fetchDataset('/data/practice-v2/datasets/nq-1d-4y.json'),
-  ]);
+async function buildFallbackManifest(): Promise<NdxManifest> {
+  let usedLsmcV2 = await loadLsmcV2Datasets();
 
-  const bars1h = aggregate1mBars(bars15m, 60);
-  const bars4h = aggregate1mBars(bars15m, 240);
-  const bars1d = bars1d4y.length ? bars1d4y : aggregate1mBars(bars15m, 1440);
+  if (!usedLsmcV2) {
+    const fetchDataset = async (url: string): Promise<OhlcvBar[]> => {
+      try {
+        const r = await fetch(url);
+        if (!r.ok) return [];
+        const json = (await r.json()) as PracticeDatasetJson;
+        return normalizeDatasetBars(json.bars || []);
+      } catch {
+        return [];
+      }
+    };
 
-  fallbackDatasets['1m'] = bars1m;
-  fallbackDatasets['5m'] = bars5m;
-  fallbackDatasets['15m'] = bars15m;
-  fallbackDatasets['1h'] = bars1h;
-  fallbackDatasets['4h'] = bars4h;
-  fallbackDatasets['1d'] = bars1d;
+    const [bars1m, bars5m, bars15m, bars1d4y] = await Promise.all([
+      fetchDataset('/data/practice-v2/datasets/nq-1m-7d.json'),
+      fetchDataset('/data/practice-v2/datasets/nq-5m-60d.json'),
+      fetchDataset('/data/practice-v2/datasets/nq-15m-60d.json'),
+      fetchDataset('/data/practice-v2/datasets/nq-1d-4y.json'),
+    ]);
+
+    const bars1h = aggregate1mBars(bars15m, 60);
+    const bars4h = aggregate1mBars(bars15m, 240);
+    const bars1d = bars1d4y.length ? bars1d4y : aggregate1mBars(bars15m, 1440);
+
+    fallbackDatasets['1m'] = bars1m;
+    fallbackDatasets['5m'] = bars5m;
+    fallbackDatasets['15m'] = bars15m;
+    fallbackDatasets['1h'] = bars1h;
+    fallbackDatasets['4h'] = bars4h;
+    fallbackDatasets['1d'] = bars1d;
+  }
+
   usingFallback = true;
+  const bars1m = fallbackDatasets['1m'] ?? [];
+  const bars5m = fallbackDatasets['5m'] ?? [];
+  const bars15m = fallbackDatasets['15m'] ?? [];
 
   const refBars = bars5m.length ? bars5m : bars15m.length ? bars15m : bars1m;
   const monthMap = new Map<string, { bars: number; low: number; high: number; firstEpoch: number; lastEpoch: number }>();
@@ -410,8 +495,10 @@ async function buildFallbackManifest(): Promise<NdxManifest> {
   const lastTime = refBars[refBars.length - 1]?.time ?? 0;
   return {
     symbol: 'NQ=F',
-    feedSymbol: 'NQ=F (Dev Seed)',
-    source: 'Yahoo Finance NQ=F practice-v2 datasets (dev fallback)',
+    feedSymbol: usedLsmcV2 ? 'NQ=F (LSMC v2)' : 'NQ=F (Dev Seed)',
+    source: usedLsmcV2
+      ? 'LSMC v2 binary NQ=F practice-v2 datasets'
+      : 'Yahoo Finance NQ=F practice-v2 datasets (dev fallback)',
     generatedAt: new Date().toISOString(),
     total1mBars: bars1m.length,
     dateRange: {

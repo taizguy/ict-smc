@@ -36,7 +36,8 @@ const canonicalCase=(v:any):any=>Array.isArray(v)?v.map(canonicalCase):v&&typeof
 for(const [key,expected]of Object.entries(caseBaseline.hashes)){const row=JSON.parse(fs.readFileSync('src/data/runtime/practice-cases/'+key+'.json','utf8'));assert.equal(createHash('sha256').update(JSON.stringify(canonicalCase(row))).digest('hex'),expected,'Pre-split case data changed: '+key);}
 const bundle=JSON.parse(fs.readFileSync('outputs/practice-performance/latest/bundle.json','utf8'));
 assert.equal(bundle.flatMap((c:any)=>c.modules).filter((m:any)=>/chartLabRemainingCases.json|silverBulletCases.json|learningCaseSource.ts|breakerCaseSource.ts/.test(m.id)).length,0,'Full authored case sources must be build-only');
-assert.equal(bundle.flatMap((c:any)=>c.modules).filter((m:any)=>m.id.includes('/runtime/practice-cases/')).length,35);
+assert.equal(bundle.flatMap((c:any)=>c.modules).filter((m:any)=>m.id.includes('/runtime/practice-cases/')).length,0,'Practice case chunks must be externalized to public/data/practice-v2/cases/');
+for(const [key,expected]of Object.entries(caseBaseline.hashes)){const row=JSON.parse(fs.readFileSync('public/data/practice-v2/cases/'+key+'.json','utf8'));assert.equal(createHash('sha256').update(JSON.stringify(canonicalCase(row))).digest('hex'),expected,'Externalized public case data changed: '+key);}
 const manifest=JSON.parse(fs.readFileSync('dist/seo-manifest.json','utf8'));
 // Existing native Urdu editorial budget is 90 Unicode characters. It is a
 // documented language exception, not an indexing rule or an English exemption.

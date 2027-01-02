@@ -1,0 +1,635 @@
+{
+  "version": 2,
+  "tickScale": 4,
+  "generatedAt": "2027-01-02T07:21:39.940Z",
+  "datasets": {
+    "nq-1m-7d": {
+      "url": "/data/practice-v2/v2/nq/nq-1m-7d.lsmc.bin.gz",
+      "tickScale": 4,
+      "startTs": 1796014800,
+      "endTs": 1796630040,
+      "barCount": 7002,
+      "rawBytes": 43075,
+      "gzBytes": 21925,
+      "sha256": "3f46275b4559112288807ece5700073e1593ad5ed4ba508684cb820c46dedd1e",
+      "shards": [
+        {
+          "month": "2026-11",
+          "url": "/data/practice-v2/v2/nq/nq-1m-7d/2026-11.lsmc.bin.gz",
+          "startTs": 1796014800,
+          "endTs": 1796083140,
+          "barCount": 1080,
+          "rawBytes": 6670,
+          "gzBytes": 3554,
+          "sha256": "d73c9975f99d4a61939c01f8c783bd24e3514fcb46538cd2464888944e206c22"
+        },
+        {
+          "month": "2026-12",
+          "url": "/data/practice-v2/v2/nq/nq-1m-7d/2026-12.lsmc.bin.gz",
+          "startTs": 1796083200,
+          "endTs": 1796630040,
+          "barCount": 5922,
+          "rawBytes": 36423,
+          "gzBytes": 18384,
+          "sha256": "5832e32417c4d11f8a204a20d9d3c6311af7c518018f7218107151f8f54bdd33"
+        }
+      ]
+    },
+    "nq-5m-60d": {
+      "url": "/data/practice-v2/v2/nq/nq-5m-60d.lsmc.bin.gz",
+      "tickScale": 4,
+      "startTs": 1790568000,
+      "endTs": 1796629800,
+      "barCount": 13330,
+      "rawBytes": 99865,
+      "gzBytes": 48471,
+      "sha256": "53a64b8689262b4128807a2f90a4f43395497d27b456457aa2f9677ce574c433",
+      "shards": [
+        {
+          "month": "2026-09",
+          "url": "/data/practice-v2/v2/nq/nq-5m-60d/2026-09.lsmc.bin.gz",
+          "startTs": 1790568000,
+          "endTs": 1790812500,
+          "barCount": 778,
+          "rawBytes": 5722,
+          "gzBytes": 2861,
+          "sha256": "0afa2db81d10af59e20adfc55abb762d43bba1750b951a08dac5d65869996c6e"
+        },
+        {
+          "month": "2026-10",
+          "url": "/data/practice-v2/v2/nq/nq-5m-60d/2026-10.lsmc.bin.gz",
+          "startTs": 1790812800,
+          "endTs": 1793394000,
+          "barCount": 6017,
+          "rawBytes": 44174,
+          "gzBytes": 20875,
+          "sha256": "6896eadc63869cf57d9d53c64231da3b8c6f943d1fc3ed44633f19cc89304415"
+        },
+        {
+          "month": "2026-11",
+          "url": "/data/practice-v2/v2/nq/nq-5m-60d/2026-11.lsmc.bin.gz",
+          "startTs": 1793574600,
+          "endTs": 1796082900,
+          "barCount": 5342,
+          "rawBytes": 40989,
+          "gzBytes": 21025,
+          "sha256": "c8f0d1b1c05d293b8b8c2df9ad80d2a01ef732598d85aad7b03f5f4ae69a8e4b"
+        },
+        {
+          "month": "2026-12",
+          "url": "/data/practice-v2/v2/nq/nq-5m-60d/2026-12.lsmc.bin.gz",
+          "startTs": 1796083200,
+          "endTs": 1796629800,
+          "barCount": 1193,
+          "rawBytes": 9029,
+          "gzBytes": 4744,
+          "sha256": "cb2d31e2b5e299701e775476ecc13801b9d8a7f4bf57da3220397e8860af7ac1"
+        }
+      ]
+    },
+    "nq-15m-60d": {
+      "url": "/data/practice-v2/v2/nq/nq-15m-60d.lsmc.bin.gz",
+      "tickScale": 4,
+      "startTs": 1790568000,
+      "endTs": 1796629500,
+      "barCount": 4468,
+      "rawBytes": 35282,
+      "gzBytes": 18758,
+      "sha256": "3c8b7fd4cd841512cb44c14fbd379047fc69245fd9fbf4be248a774e9dbdd2f4",
+      "shards": [
+        {
+          "month": "2026-09",
+          "url": "/data/practice-v2/v2/nq/nq-15m-60d/2026-09.lsmc.bin.gz",
+          "startTs": 1790568000,
+          "endTs": 1790811900,
+          "barCount": 260,
+          "rawBytes": 2006,
+          "gzBytes": 1140,
+          "sha256": "1af5e2afff7b3e9444af5dcc72f690699b2f02e7f34a818474887f6d9a4915cd"
+        },
+        {
+          "month": "2026-10",
+          "url": "/data/practice-v2/v2/nq/nq-15m-60d/2026-10.lsmc.bin.gz",
+          "startTs": 1790812800,
+          "endTs": 1793394000,
+          "barCount": 2017,
+          "rawBytes": 15523,
+          "gzBytes": 8208,
+          "sha256": "4fa4381455d3bbfc9a369f72aeada5830fe9003141b1765c5642fbafd6d07439"
+        },
+        {
+          "month": "2026-11",
+          "url": "/data/practice-v2/v2/nq/nq-15m-60d/2026-11.lsmc.bin.gz",
+          "startTs": 1793574000,
+          "endTs": 1796082300,
+          "barCount": 1791,
+          "rawBytes": 14600,
+          "gzBytes": 8155,
+          "sha256": "567f7351bbe4fec3f4bfb07b00e38a99442ea1c35892e4f3b20d89c6de0dc3de"
+        },
+        {
+          "month": "2026-12",
+          "url": "/data/practice-v2/v2/nq/nq-15m-60d/2026-12.lsmc.bin.gz",
+          "startTs": 1796083200,
+          "endTs": 1796629500,
+          "barCount": 400,
+          "rawBytes": 3202,
+          "gzBytes": 1848,
+          "sha256": "5a7b0de0fb205ba82fb3239b941733009e949a06ee22f18bbacbb36fd5511618"
+        }
+      ]
+    },
+    "nq-1d-4y": {
+      "url": "/data/practice-v2/v2/nq/nq-1d-4y.lsmc.bin.gz",
+      "tickScale": 100,
+      "startTs": 1641220200,
+      "endTs": 1767191400,
+      "barCount": 1003,
+      "rawBytes": 17175,
+      "gzBytes": 13639,
+      "sha256": "9abc3381c3866caf80c3af0547d1722975f7c23be9375e91169cd6a3b632c724",
+      "shards": [
+        {
+          "month": "2022-01",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2022-01.lsmc.bin.gz",
+          "startTs": 1641220200,
+          "endTs": 1643639400,
+          "barCount": 20,
+          "rawBytes": 372,
+          "gzBytes": 370,
+          "sha256": "3c31db75c9a2a0cfca372afc8949b8195ac279aa2aa3a20c57dffa2888befc95"
+        },
+        {
+          "month": "2022-02",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2022-02.lsmc.bin.gz",
+          "startTs": 1643725800,
+          "endTs": 1646058600,
+          "barCount": 19,
+          "rawBytes": 347,
+          "gzBytes": 347,
+          "sha256": "d7c960fc9b712da7e82b2f2b91d2e222d60ea35b4d14acef9a441ef5eb773550"
+        },
+        {
+          "month": "2022-03",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2022-03.lsmc.bin.gz",
+          "startTs": 1646145000,
+          "endTs": 1648733400,
+          "barCount": 23,
+          "rawBytes": 415,
+          "gzBytes": 411,
+          "sha256": "90339462cca1de65dafe1408433ab506498a7ffc42a0bf8493d7779c1648f46c"
+        },
+        {
+          "month": "2022-04",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2022-04.lsmc.bin.gz",
+          "startTs": 1648819800,
+          "endTs": 1651239000,
+          "barCount": 20,
+          "rawBytes": 357,
+          "gzBytes": 355,
+          "sha256": "8730d86259132205189a4a473855bb548012fb3e6e9d98983bf2bacc55e92d19"
+        },
+        {
+          "month": "2022-05",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2022-05.lsmc.bin.gz",
+          "startTs": 1651498200,
+          "endTs": 1654003800,
+          "barCount": 21,
+          "rawBytes": 385,
+          "gzBytes": 378,
+          "sha256": "87d0e23ebad0f00527deb39a23098d6780e9759c2e88beeb5638522a39910004"
+        },
+        {
+          "month": "2022-06",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2022-06.lsmc.bin.gz",
+          "startTs": 1654090200,
+          "endTs": 1656595800,
+          "barCount": 21,
+          "rawBytes": 382,
+          "gzBytes": 379,
+          "sha256": "7bd207deddc52df1214000b7fe049af697f91bf3751061d1d467c28adda4354f"
+        },
+        {
+          "month": "2022-07",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2022-07.lsmc.bin.gz",
+          "startTs": 1656682200,
+          "endTs": 1659101400,
+          "barCount": 20,
+          "rawBytes": 362,
+          "gzBytes": 358,
+          "sha256": "505c2800ed86e18942ce9d3e08033d86bded9861d134232299332b23879f7885"
+        },
+        {
+          "month": "2022-08",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2022-08.lsmc.bin.gz",
+          "startTs": 1659360600,
+          "endTs": 1661952600,
+          "barCount": 23,
+          "rawBytes": 407,
+          "gzBytes": 392,
+          "sha256": "c549806b535af774c659a475b997707ab8b87753b3caf391de7d2bdc134b7c77"
+        },
+        {
+          "month": "2022-09",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2022-09.lsmc.bin.gz",
+          "startTs": 1662039000,
+          "endTs": 1664544600,
+          "barCount": 21,
+          "rawBytes": 381,
+          "gzBytes": 378,
+          "sha256": "79b03c5de9e9887022ba4d56e9edddd24cfddd75b2efe4f103f0c31e1e1ded93"
+        },
+        {
+          "month": "2022-10",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2022-10.lsmc.bin.gz",
+          "startTs": 1664803800,
+          "endTs": 1667223000,
+          "barCount": 21,
+          "rawBytes": 375,
+          "gzBytes": 366,
+          "sha256": "7eec196e710f3efd00bfdbfcd56a4eac663878b70368807f091ce4c71d44e9a3"
+        },
+        {
+          "month": "2022-11",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2022-11.lsmc.bin.gz",
+          "startTs": 1667309400,
+          "endTs": 1669818600,
+          "barCount": 21,
+          "rawBytes": 374,
+          "gzBytes": 373,
+          "sha256": "39a0b86b0eea79f81487b4378f4bb2d786a42234e3168165e3e6e7926a63e4be"
+        },
+        {
+          "month": "2022-12",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2022-12.lsmc.bin.gz",
+          "startTs": 1669905000,
+          "endTs": 1672410600,
+          "barCount": 21,
+          "rawBytes": 374,
+          "gzBytes": 370,
+          "sha256": "cca61b7aaca89238d6eae381f517d6f7493e3d2ab6bb4323f2ebb3ee1d727943"
+        },
+        {
+          "month": "2023-01",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2023-01.lsmc.bin.gz",
+          "startTs": 1672756200,
+          "endTs": 1675175400,
+          "barCount": 20,
+          "rawBytes": 355,
+          "gzBytes": 355,
+          "sha256": "b39fd79852681354951ac95e6411a680453f3543c19a4d583575dbb71be5f6a6"
+        },
+        {
+          "month": "2023-02",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2023-02.lsmc.bin.gz",
+          "startTs": 1675261800,
+          "endTs": 1677594600,
+          "barCount": 19,
+          "rawBytes": 340,
+          "gzBytes": 339,
+          "sha256": "e0a37c7a98fc34e79b557cdfe53097b1883a97f09e923cef290664d82699a151"
+        },
+        {
+          "month": "2023-03",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2023-03.lsmc.bin.gz",
+          "startTs": 1677681000,
+          "endTs": 1680269400,
+          "barCount": 23,
+          "rawBytes": 403,
+          "gzBytes": 396,
+          "sha256": "0c35cccc15b3c41b8b59253fe32d8f7228363ed3551adbc132596f9b6f4fe3f2"
+        },
+        {
+          "month": "2023-04",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2023-04.lsmc.bin.gz",
+          "startTs": 1680528600,
+          "endTs": 1682688600,
+          "barCount": 19,
+          "rawBytes": 334,
+          "gzBytes": 334,
+          "sha256": "769c8372fe3212888e2a169bdcd7a223232303c435c162f335a99f77fb5a9095"
+        },
+        {
+          "month": "2023-05",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2023-05.lsmc.bin.gz",
+          "startTs": 1682947800,
+          "endTs": 1685539800,
+          "barCount": 22,
+          "rawBytes": 380,
+          "gzBytes": 372,
+          "sha256": "9f7c09f50adbd71d0e0d713649eb05e1fb955071f4a23cbb46608782fdc7f68e"
+        },
+        {
+          "month": "2023-06",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2023-06.lsmc.bin.gz",
+          "startTs": 1685626200,
+          "endTs": 1688131800,
+          "barCount": 21,
+          "rawBytes": 371,
+          "gzBytes": 367,
+          "sha256": "259df26dbfe4e49cb6a99e87b92b1b146f6b77e24df1d4ee2abc885eeab2d7fa"
+        },
+        {
+          "month": "2023-07",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2023-07.lsmc.bin.gz",
+          "startTs": 1688391000,
+          "endTs": 1690810200,
+          "barCount": 20,
+          "rawBytes": 349,
+          "gzBytes": 344,
+          "sha256": "6d30996b91e87ad68218652cb84c913705f238df8df63d834f42d4d8257a00b8"
+        },
+        {
+          "month": "2023-08",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2023-08.lsmc.bin.gz",
+          "startTs": 1690896600,
+          "endTs": 1693488600,
+          "barCount": 23,
+          "rawBytes": 404,
+          "gzBytes": 391,
+          "sha256": "77af4ff71c55d4efca7e4a074f8e7a6be0aa18ee595153f6a0c1fe4aff034b37"
+        },
+        {
+          "month": "2023-09",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2023-09.lsmc.bin.gz",
+          "startTs": 1693575000,
+          "endTs": 1695994200,
+          "barCount": 20,
+          "rawBytes": 353,
+          "gzBytes": 349,
+          "sha256": "adeed866fefa180767f569c84623205629c68a879743c0b3dcb72097361027d1"
+        },
+        {
+          "month": "2023-10",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2023-10.lsmc.bin.gz",
+          "startTs": 1696253400,
+          "endTs": 1698759000,
+          "barCount": 22,
+          "rawBytes": 390,
+          "gzBytes": 378,
+          "sha256": "01fdefc3c4d2c766082dc20f3818a7e426586cf44eac80534df65c1788ab7f1e"
+        },
+        {
+          "month": "2023-11",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2023-11.lsmc.bin.gz",
+          "startTs": 1698845400,
+          "endTs": 1701354600,
+          "barCount": 21,
+          "rawBytes": 361,
+          "gzBytes": 361,
+          "sha256": "5eec81bfcb421f6222fed4120418abb44c676c5e0f6ec74b108df610c8a251d2"
+        },
+        {
+          "month": "2023-12",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2023-12.lsmc.bin.gz",
+          "startTs": 1701441000,
+          "endTs": 1703860200,
+          "barCount": 20,
+          "rawBytes": 346,
+          "gzBytes": 341,
+          "sha256": "64a36479cb2764519ab57e16253440fbd09dfcb7c92936ed82135dd645aa39dd"
+        },
+        {
+          "month": "2024-01",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2024-01.lsmc.bin.gz",
+          "startTs": 1704205800,
+          "endTs": 1706711400,
+          "barCount": 21,
+          "rawBytes": 369,
+          "gzBytes": 367,
+          "sha256": "b7fb9f3bbb6c29c16df9ac721e6b92b6304b8fcc1cfb34a14b5d4acb8a330cb6"
+        },
+        {
+          "month": "2024-02",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2024-02.lsmc.bin.gz",
+          "startTs": 1706797800,
+          "endTs": 1709217000,
+          "barCount": 20,
+          "rawBytes": 350,
+          "gzBytes": 348,
+          "sha256": "dc634c7f197f2cb9eeffa42338959e58070498075baa25f997186ba2a5fc520e"
+        },
+        {
+          "month": "2024-03",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2024-03.lsmc.bin.gz",
+          "startTs": 1709303400,
+          "endTs": 1711632600,
+          "barCount": 20,
+          "rawBytes": 358,
+          "gzBytes": 356,
+          "sha256": "4398020b1c0acc9ed32632fa49e6e4eac3731ce79c315e873feadd11faa24504"
+        },
+        {
+          "month": "2024-04",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2024-04.lsmc.bin.gz",
+          "startTs": 1711978200,
+          "endTs": 1714483800,
+          "barCount": 22,
+          "rawBytes": 394,
+          "gzBytes": 383,
+          "sha256": "a09a34b05ea904a150bfbb71aff2ea9be8f9e795d9cc645e657a2a52d3e1d7e8"
+        },
+        {
+          "month": "2024-05",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2024-05.lsmc.bin.gz",
+          "startTs": 1714570200,
+          "endTs": 1717162200,
+          "barCount": 22,
+          "rawBytes": 383,
+          "gzBytes": 375,
+          "sha256": "bf903d5d37ca5943332477fe63fb79cdd1868e4680414de9a6aec2243fecd0dc"
+        },
+        {
+          "month": "2024-06",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2024-06.lsmc.bin.gz",
+          "startTs": 1717421400,
+          "endTs": 1719581400,
+          "barCount": 19,
+          "rawBytes": 334,
+          "gzBytes": 332,
+          "sha256": "e23f5ff345e2beb9fb630401700434107a2e11e02c8c587fb80910667a5c449a"
+        },
+        {
+          "month": "2024-07",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2024-07.lsmc.bin.gz",
+          "startTs": 1719840600,
+          "endTs": 1722432600,
+          "barCount": 22,
+          "rawBytes": 390,
+          "gzBytes": 383,
+          "sha256": "758a0e609eaab07f7465ee000de0d0242b310e8e27f1e1bf268509e9c74ba3b9"
+        },
+        {
+          "month": "2024-08",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2024-08.lsmc.bin.gz",
+          "startTs": 1722519000,
+          "endTs": 1725024600,
+          "barCount": 22,
+          "rawBytes": 397,
+          "gzBytes": 388,
+          "sha256": "d4dff3a3ba400a1d32ea195639a406f4ae8a94b2a75ba30f15f46f7e40f68de0"
+        },
+        {
+          "month": "2024-09",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2024-09.lsmc.bin.gz",
+          "startTs": 1725370200,
+          "endTs": 1727703000,
+          "barCount": 20,
+          "rawBytes": 355,
+          "gzBytes": 347,
+          "sha256": "a25bea448b3ba6fac227450566a50f07754b85e391af1218eba486be0dc474f7"
+        },
+        {
+          "month": "2024-10",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2024-10.lsmc.bin.gz",
+          "startTs": 1727789400,
+          "endTs": 1730381400,
+          "barCount": 23,
+          "rawBytes": 412,
+          "gzBytes": 400,
+          "sha256": "3c2462e597ec5297bfc7f25919a1c800b13413060d27b3d21f0a8471474418fc"
+        },
+        {
+          "month": "2024-11",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2024-11.lsmc.bin.gz",
+          "startTs": 1730467800,
+          "endTs": 1732890600,
+          "barCount": 20,
+          "rawBytes": 351,
+          "gzBytes": 348,
+          "sha256": "b3652d939478564b7f308a055424f34157a21a4925cfdfc518539faa53ce505d"
+        },
+        {
+          "month": "2024-12",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2024-12.lsmc.bin.gz",
+          "startTs": 1733149800,
+          "endTs": 1735655400,
+          "barCount": 21,
+          "rawBytes": 377,
+          "gzBytes": 371,
+          "sha256": "317174dab45cb01bae241f497b5ce6daaae21cbbe353f3881952d9b7dc614952"
+        },
+        {
+          "month": "2025-01",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2025-01.lsmc.bin.gz",
+          "startTs": 1735828200,
+          "endTs": 1738333800,
+          "barCount": 20,
+          "rawBytes": 368,
+          "gzBytes": 373,
+          "sha256": "1f89c4f22040e093dbcf2fe0b46b2cc7710dada9ed49176566c95adf4f4f266a"
+        },
+        {
+          "month": "2025-02",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2025-02.lsmc.bin.gz",
+          "startTs": 1738593000,
+          "endTs": 1740753000,
+          "barCount": 19,
+          "rawBytes": 341,
+          "gzBytes": 338,
+          "sha256": "a16a092f27da217a816a314a5c58dc19e4f048f58b0216fe8c336aed51a3ea11"
+        },
+        {
+          "month": "2025-03",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2025-03.lsmc.bin.gz",
+          "startTs": 1741012200,
+          "endTs": 1743427800,
+          "barCount": 21,
+          "rawBytes": 394,
+          "gzBytes": 392,
+          "sha256": "9b388db1f4009e16b33922e17fb8d15cd3ce183e3ead65dc7cb9365c34505ffa"
+        },
+        {
+          "month": "2025-04",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2025-04.lsmc.bin.gz",
+          "startTs": 1743514200,
+          "endTs": 1746019800,
+          "barCount": 21,
+          "rawBytes": 395,
+          "gzBytes": 393,
+          "sha256": "9b168a1c9fdba8c4ae7eea98bbdcbac8add5050831f9e738cf2476adc0f9cb97"
+        },
+        {
+          "month": "2025-05",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2025-05.lsmc.bin.gz",
+          "startTs": 1746106200,
+          "endTs": 1748611800,
+          "barCount": 21,
+          "rawBytes": 377,
+          "gzBytes": 374,
+          "sha256": "7364b8fe8eeaf1d1c45e7e553d7ae7a6a45a7d9d19615dc00ee1be5fda8b79a8"
+        },
+        {
+          "month": "2025-06",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2025-06.lsmc.bin.gz",
+          "startTs": 1748871000,
+          "endTs": 1751290200,
+          "barCount": 20,
+          "rawBytes": 355,
+          "gzBytes": 351,
+          "sha256": "2dde553eaee65ff7b1c38c16bab046570463b3f5f9dbf903e0f1f23c9425ad9f"
+        },
+        {
+          "month": "2025-07",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2025-07.lsmc.bin.gz",
+          "startTs": 1751376600,
+          "endTs": 1753968600,
+          "barCount": 22,
+          "rawBytes": 381,
+          "gzBytes": 374,
+          "sha256": "dde67da5494aa8011b21d404faa83bbe49a9b756ebd8d8bb51fec2b92627c812"
+        },
+        {
+          "month": "2025-08",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2025-08.lsmc.bin.gz",
+          "startTs": 1754055000,
+          "endTs": 1756474200,
+          "barCount": 21,
+          "rawBytes": 372,
+          "gzBytes": 362,
+          "sha256": "5ec1246371f6d8f0df57934378e5fb5a190f7250baf85a16a7066abac156b536"
+        },
+        {
+          "month": "2025-09",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2025-09.lsmc.bin.gz",
+          "startTs": 1756819800,
+          "endTs": 1759239000,
+          "barCount": 21,
+          "rawBytes": 373,
+          "gzBytes": 364,
+          "sha256": "b88bd43afca187664487e3c20ecad6c20fd1de92072a948414775113f4528ef8"
+        },
+        {
+          "month": "2025-10",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2025-10.lsmc.bin.gz",
+          "startTs": 1759325400,
+          "endTs": 1761917400,
+          "barCount": 23,
+          "rawBytes": 418,
+          "gzBytes": 403,
+          "sha256": "229f7516facb60ce1dd7c950b4179d16f800f9cf42d63c6944b8aa6eb86d37ff"
+        },
+        {
+          "month": "2025-11",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2025-11.lsmc.bin.gz",
+          "startTs": 1762180200,
+          "endTs": 1764340200,
+          "barCount": 19,
+          "rawBytes": 357,
+          "gzBytes": 355,
+          "sha256": "6eff42de5e3b93c8f2d3e732d8e0510e2b8a961b63b77d155697b335d4e185cd"
+        },
+        {
+          "month": "2025-12",
+          "url": "/data/practice-v2/v2/nq/nq-1d-4y/2025-12.lsmc.bin.gz",
+          "startTs": 1764599400,
+          "endTs": 1767191400,
+          "barCount": 22,
+          "rawBytes": 389,
+          "gzBytes": 381,
+          "sha256": "e2b62cb11c660c1deaa595b14340266b20944a939bd4e8ff13c3638f3841ee57"
+        }
+      ]
+    }
+  }
+}

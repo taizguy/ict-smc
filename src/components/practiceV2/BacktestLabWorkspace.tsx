@@ -2269,7 +2269,8 @@ export const BacktestLabWorkspace: React.FC<BacktestLabWorkspaceProps> = ({
                 onClick={() => {
                   setIsPlaying(false);
                   if (baseBars.length > 0) {
-                    const idx = Math.min(baseBars.length - 1, Math.max(14, trade.entryBarIdx - 1));
+                    const rawIdx = findCursorIndexAtOrBefore(baseBars, trade.entryEpoch);
+                    const idx = Math.max(0, Math.min(baseBars.length - 1, rawIdx));
                     setCursorTs(baseBars[idx].time);
                   }
                 }}
